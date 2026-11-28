@@ -1,0 +1,197 @@
+#!/usr/bin/env python3
+"""Compile one candidate, gate it, and record it only if it matches.
+
+    python3 Decompile/tools/match/submit.py \
+        --addr 0x008a8c20 \
+        --source Decompile/src/matched/engine/bank_0088_stream_puts.cpp \
+        --tag luna --kind stream_puts \
+        --relocations '{"?write@Stream@@QAEIPBDHH@Z": "0x008a8960"}'
+
+This is the worker-facing entry point. It compiles with the original compiler,
+compares against the original bytes, and writes the worker's fragment only when
+the comparison passes; on a miss it prints the verifier's detail *and* the
+instruction-level score, so the worker gets a direction instead of a boolean.
+
+It never touches `config/matched.json`. The orchestrator merges fragments with
+`merge.py`. That is the sandbox: a worker can only submit source.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+DEC = ROOT / "Decompile"
+sys.path.insert(0, str(HERE))
+
+import score as scoremod  # noqa: E402
+from coff import Coff, undecorate  # noqa: E402
+from compare import compare_one, norm_addr  # noqa: E402
+from pe import PE  # noqa: E402
+from symbols import Resolver  # noqa: E402
+
+IMAGE = ROOT / "work/inputs/exe/ShootManyRobots.exe"
+
+
+def load_units() -> dict[str, dict]:
+    data = json.loads((DEC / "build/game/units.json").read_text())
+    return {f["address"].lower(): f for u in data["units"] for f in u["functions"]}
+
+
+def find_symbol(coff: Coff, record: dict, wanted: str | None) -> str:
+    names = [s.name for s, _, _ in coff.functions()]
+    if wanted:
+        if wanted in names:
+            return wanted
+        for name in names:
+            if undecorate(name) == undecorate(wanted):
+                return name
+        raise SystemExit(f"symbol {wanted!r} not in the object; have: {names}")
+    for name in names:
+        if undecorate(name) == record["name"]:
+            return name
+    raise SystemExit(f"no symbol for {record['name']} in the object; have: {names}\n"
+                     f"pass --symbol")
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--addr", required=True)
+    ap.add_argument("--source", required=True, help="source file (repo-relative or absolute)")
+    ap.add_argument("--tag", required=True, help="fragment name in work/dev/match")
+    ap.add_argument("--symbol", help="COFF symbol; default: the units.json name")
+    ap.add_argument("--kind", default="function")
+    ap.add_argument("--flags", help="comma separated; default /O2 + /TC|/TP + /MD")
+    ap.add_argument("--relocations", default="{}",
+                    help="JSON object, or a path to a JSON file")
+    ap.add_argument("--allow-registered", action="store_true",
+                    help="test only: allow an address already in the registry")
+    ap.add_argument("--json", action="store_true")
+    args = ap.parse_args()
+
+    addr = args.addr.lower()
+    units = load_units()
+    record = units.get(addr)
+    if record is None:
+        raise SystemExit(f"{addr} is not a units.json function")
+
+    registry = json.loads((DEC / "config/matched.json").read_text())
+    if not args.allow_registered and any(
+            e["address"].lower() == addr for e in registry["functions"]):
+        raise SystemExit(f"{addr} is already registered; nothing to submit")
+
+    source = Path(args.source)
+    if not source.is_absolute():
+        source = ROOT / source
+    if not source.is_file():
+        raise SystemExit(f"no such source: {source}")
+    try:
+        source_rel = source.relative_to(DEC).as_posix()
+    except ValueError:
+        raise SystemExit(f"source must live under Decompile/: {source}")
+
+    cpp = source.suffix.lower() == ".cpp"
+    if args.flags:
+        flags = [f.strip() for f in args.flags.split(",") if f.strip()]
+    else:
+        flags = ["/O2", "/TP" if cpp else "/TC", "/MD"]
+    if cpp and "/TP" not in flags:
+        raise SystemExit("a .cpp source needs /TP in --flags")
+
+    obj_rel = f"work/match/obj/{source.stem}.obj"
+    obj = ROOT / obj_rel
+    (ROOT / "work/match/obj").mkdir(parents=True, exist_ok=True)
+    cmd = [str(DEC / "tools/msvc/cl.sh"), "/nologo", "/c", *flags,
+           f"/Fo{obj_rel}", str(source.relative_to(ROOT))]
+    built = subprocess.run(cmd, cwd=ROOT)
+    if built.returncode != 0 or not obj.is_file():
+        raise SystemExit("compile failed")
+
+    coff = Coff.load(obj)
+    symbol = find_symbol(coff, record, args.symbol)
+    symbol_map = {norm_addr(addr): symbol}
+    obj_map: dict = {}
+    for sym, size, sec in coff.functions():
+        obj_map[sym.name] = (sym, size, sec, coff)
+        obj_map.setdefault(undecorate(sym.name), (sym, size, sec, coff))
+
+    raw = args.relocations
+    relocs = json.loads(Path(raw).read_text()) if Path(raw).is_file() else json.loads(raw)
+    pe = PE(str(IMAGE))
+    resolver = Resolver(pe, str(DEC / "build/game/units.json"), {}).overlay(relocs)
+    rec = {"address": addr, "name": record["name"], "size": record["size"]}
+    result = compare_one(pe, rec, obj_map, symbol_map, False, True, resolver)
+
+    # The score is advisory on a miss and confirmation on a hit.
+    orig = scoremod.image_instructions(pe, int(addr, 16), record["size"])
+    cand = scoremod.symbol_instructions(obj, symbol)
+    scored = scoremod.score(
+        [scoremod.normalize(i["text"]) for i in orig],
+        [scoremod.normalize(i["text"]) for i in cand],
+    ) if orig and cand else None
+
+    if result["status"] != "match":
+        if args.json:
+            print(json.dumps({"status": result["status"], "detail": result["detail"],
+                              "score": scored}, indent=2))
+            return 1
+        print(f"{result['status'].upper()} {addr} {symbol}: {result['detail']}")
+        if scored:
+            print(f"  score {scored['percent']:.2f}% "
+                  f"({scored['matched']}/{max(scored['instructions_orig'], scored['instructions_cand'])} insns, "
+                  f"opcodes {scored['opcode_percent']:.1f}%)")
+            first = scored["first_diff"]
+            if first:
+                print(f"  first difference: {first['category']}")
+                print(f"    original  [{first['orig_index']}] {first['orig'] or '<end>'}")
+                print(f"    candidate [{first['cand_index']}] {first['cand'] or '<end>'}")
+        return 1
+
+    fragment_path = ROOT / "work/dev/match" / f"{args.tag}.json"
+    fragment_path.parent.mkdir(parents=True, exist_ok=True)
+    if fragment_path.is_file():
+        fragment = json.loads(fragment_path.read_text())
+    else:
+        fragment = {
+            "compiler": registry.get("compiler", "msvc9-sp1"),
+            "cl_version": registry.get("cl_version", "15.00.30729.01"),
+            "image": registry.get("image", "smr-msvc9"),
+            "flags": flags,
+            "functions": [],
+        }
+    entry = {
+        "address": addr,
+        "size": record["size"],
+        "symbol": symbol,
+        "source": source_rel,
+        "kind": args.kind,
+        "flags": flags,
+    }
+    if relocs:
+        entry["relocations"] = relocs
+    fragment["functions"] = [e for e in fragment["functions"]
+                             if e["address"].lower() != addr]
+    fragment["functions"].append(entry)
+    fragment["functions"].sort(key=lambda e: e["address"].lower())
+    fragment_path.write_text(json.dumps(fragment, indent=2) + "\n")
+
+    check = subprocess.run([sys.executable, str(HERE / "verify.py"),
+                            "--config", str(fragment_path)],
+                           capture_output=True, text=True)
+    print(f"MATCH {addr} {symbol}: {result['detail']}")
+    print(f"  wrote {fragment_path.relative_to(ROOT)} "
+          f"({len(fragment['functions'])} entries)")
+    if check.returncode != 0:
+        print(check.stdout[-1500:], file=sys.stderr)
+        raise SystemExit("fragment verification failed")
+    print("  verify --config: green")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
