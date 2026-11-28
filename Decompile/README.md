@@ -16,11 +16,11 @@ to play it, and nothing here is playable.
 > plus Ghidra RTTI, and 2,850 recovered from **608 RTTI vtables across 527
 > classes** (class/slot labels, recorded as guesses). The other 43,095 are
 > `FUN_` placeholders. The 6 Steam-packer stubs in `.bind` are deliberately
-> excluded. **203 functions (1,892 bytes) have been rebuilt byte-identical** with
+> excluded. **211 functions (2,304 bytes) have been rebuilt byte-identical** with
 > MSVC 2008, which now runs under Wine/Docker. They include 149 tail-call thunks,
 > 19 field accessors, 11 C++ `thiscall` constructors/methods, wrappers,
-> setters, copy operators and a cleanup routine. `bank_0088` is at **41/250**
-> functions. The next milestone is a full bank. See [docs/STATUS.md](docs/STATUS.md),
+> setters, copy operators, copy+call methods and a cleanup routine.
+> `bank_0088` is at **49/250** functions. The next milestone is a full bank. See [docs/STATUS.md](docs/STATUS.md),
 > [docs/FINDINGS.md](docs/FINDINGS.md) and [docs/MSVC2008.md](docs/MSVC2008.md).
 
 ---
@@ -164,8 +164,8 @@ much is actually unknown. See [docs/METHOD.md](docs/METHOD.md).
 - Original function names for 92.8% of the code.
 - Original struct layouts, enums, and class hierarchies beyond RTTI basics.
 - Original source file boundaries and compiler flags.
-- Whether most Ghidra bodies compile to the original bytes (203 tested, mostly
-  thunks/accessors plus 41 in bank_0088; a full bank is next).
+- Whether most Ghidra bodies compile to the original bytes (211 tested, mostly
+  thunks/accessors plus 49 in bank_0088; a full bank is next).
 
 ---
 
@@ -183,7 +183,7 @@ compilers are installed; see [docs/MSVC2008.md](docs/MSVC2008.md).
 python3 Decompile/tools/match/verify.py
 ```
 
-Current registry: **203/203 functions matched, 1,892 bytes**, with relocations
+Current registry: **211/211 functions matched, 2,304 bytes**, with relocations
 resolved through callee addresses, the import IAT, validated data pointers, and
 per-entry C++ method targets:
 
@@ -196,15 +196,15 @@ per-entry C++ method targets:
   4  bank_0088 float-copy methods  field copy + tail call
   3  bank_0088 wrappers            conditional method calls
   2  bank_0088 copy operators      cross-layout copies
-  2  bank_0088 copy + call         interleaved field copy and call
+ 10  bank_0088 copy + call         field copy with one/two method calls
   1  FUN_00401000 (rand * 2^-15)   27 bytes, 2 relocations
   1  bank_0088 destructor/free
   1  bank_0088 cleanup             free + zero fields
   1  bank_0088 call + copy
 ```
 
-`bank_0088` is the first bank under active reconstruction: **41 of 250**
-functions are verified (1,002 bytes).
+`bank_0088` is the first bank under active reconstruction: **49 of 250**
+functions are verified (1,414 bytes).
 
 A useful warning from the same harness: clang encodes `xor eax,eax` as
 `31 c0`, the game's MSVC 2008 build as `33 c0`, so only the original compiler

@@ -174,3 +174,124 @@ F::F() {
     f18=1.0f;
     f1c=0; f20=0;
 }
+
+/* Copy/two-call family: fields at 0x18/0x2c/0x30 and 0x18/0x44/0x48. */
+struct C55;
+struct B55b;
+struct S55 { char pad[0x18]; int f18; char gap[0x10]; int f2c; float f30; };
+struct B55 { void m1(C55 *, S55 *); void m2(C55 *, S55 *); };
+struct C55 {
+    char pad[0x18];
+    int f18;
+    char gap[0x28];
+    float f44;
+    int f48;
+    void f(S55 *, B55 *);
+    void copyTo(S55 *, B55b *);
+};
+struct B55b { void m1(S55 *, C55 *); void m2(S55 *, C55 *); };
+void C55::f(S55 *s, B55 *b) {
+    f44 = s->f30;
+    f48 = s->f2c;
+    b->m1(this, s);
+    f18 = s->f18;
+    b->m2(this, s);
+}
+void C55::copyTo(S55 *s, B55b *b) {
+    s->f18 = f18;
+    b->m1(s, this);
+    s->f30 = f44;
+    s->f2c = f48;
+    b->m2(s, this);
+}
+
+/* Copy/two-call family with fields 0x18/0x24/0x28/0x30 and 0x18/0x34/0x38/0x50. */
+struct C61;
+struct B61;
+struct B61b;
+struct S61 { char pad[0x18]; int f18; char g1[8]; int f24; float f28; char g2[4]; float f30; };
+struct B61 { void m1(C61 *, S61 *); void m2(C61 *, S61 *); };
+struct B61b { void m1(S61 *, C61 *); void m2(S61 *, C61 *); };
+struct C61 {
+    char pad[0x18];
+    int f18;
+    char g1[0x18];
+    int f34;
+    float f38;
+    char g2[0x14];
+    float f50;
+    void f(S61 *, B61 *);
+    void copyTo(S61 *, B61b *);
+};
+void C61::f(S61 *s, B61 *b) {
+    f34 = s->f24;
+    f38 = s->f28;
+    f50 = s->f30;
+    b->m1(this, s);
+    f18 = s->f18;
+    b->m2(this, s);
+}
+void C61::copyTo(S61 *s, B61b *b) {
+    s->f18 = f18;
+    b->m1(s, this);
+    s->f24 = f34;
+    s->f28 = f38;
+    s->f30 = f50;
+    b->m2(s, this);
+}
+
+/* Copy + method call + base call; base uses the same slot in both directions
+ * but different target addresses, so the helper classes differ. */
+struct C70A; struct B70A;
+struct S70 { char pad[0x70]; int f70; };
+struct B70A { void m1(C70A *, S70 *); };
+struct C70A {
+    char pad[0x74]; int f74;
+    void base(S70 *, void *);
+    void f(S70 *, B70A *);
+};
+void C70A::f(S70 *s, B70A *b) {
+    f74 = s->f70;
+    b->m1(this, s);
+    base(s, b);
+}
+
+struct C70B; struct B70B;
+struct B70B { void m2(S70 *, C70B *); };
+struct C70B {
+    char pad[0x74]; int f74;
+    void base(S70 *, void *);
+    void copyTo(S70 *, B70B *);
+};
+void C70B::copyTo(S70 *s, B70B *b) {
+    base(s, b);
+    s->f70 = f74;
+    b->m2(s, this);
+}
+
+/* Copy/two-call family with fields 0x70/0x74 and 0x74/0x78. */
+struct C72A; struct B72A;
+struct S72 { char pad[0x70]; int f70, f74; };
+struct B72A { void m1(C72A *, S72 *); };
+struct C72A {
+    char pad[0x74]; int f74, f78;
+    void base(S72 *, void *);
+    void f(S72 *, B72A *);
+};
+void C72A::f(S72 *s, B72A *b) {
+    f74 = s->f70; f78 = s->f74;
+    b->m1(this, s);
+    base(s, b);
+}
+struct C72B; struct B72B;
+struct B72B { void m2(S72 *, C72B *); };
+struct C72B {
+    char pad[0x74]; int f74, f78;
+    void base(S72 *, void *);
+    void copyTo(S72 *, B72B *);
+};
+void C72B::copyTo(S72 *s, B72B *b) {
+    base(s, b);
+    s->f70 = f74; s->f74 = f78;
+    b->m2(s, this);
+}

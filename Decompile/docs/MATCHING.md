@@ -69,6 +69,22 @@ SMR_MSVC_FLAVOR=rtm Decompile/tools/msvc/cl.sh
 in this environment that wrapper hangs while starting Xvfb. See
 [MSVC2008.md](MSVC2008.md) for the full setup and troubleshooting notes.
 
+## Build-model spike (2026-11-28)
+
+We tested whether the game's code shape comes from `/GL` + link-time codegen:
+
+- A `/GL /LTCG` DLL was linked successfully with the VC9 toolchain
+  (`cl /LD /GL ... /link /LTCG /NOENTRY /NODEFAULTLIB`).
+- Exporting the member kept the thiscall ABI (`ecx`), but the emitted code
+  still did not match the original scheduling.
+- The function that failed under every per-file flag (`0x00402890`) still used
+  `eax` for the pointer under LTCG, not the original `ecx`.
+
+Conclusion: **LTCG alone is not the missing flag.** The original may have used
+PGO, a different source shape, or flags not yet identified. Do not assume LTCG
+when matching; record each unit's inferred flags. The `/GL`/LTCG test is kept as
+a manual spike, not wired into `verify.py`.
+
 ## Units
 
 `build/game/units.json` is generated from the bank index. Each unit is a
@@ -125,12 +141,12 @@ matter how convincing the C looks.
   `INCLUDE`/`LIB` paths.
 - `tools/match/verify.py`: compiles every entry in `config/matched.json`,
   compares it at its original address, and reports functions and bytes.
-- The current registry has **203/203 functions matched (1,892 bytes)**:
+- The current registry has **211/211 functions matched (2,304 bytes)**:
   - 149 pure tail-call thunks (`jmp target`, REL32 resolved),
   - 19 32-bit field accessors (`mov eax,[eax+off]`),
-  - 30 `bank_0088` functions: C++ `thiscall` constructors, copy/clear
-    methods, setters, cross-layout copy operators, wrappers, cleanup, and a
-    destructor/free helper,
+  - 38 `bank_0088` functions: C++ `thiscall` constructors, copy/clear
+    methods, setters, cross-layout copy operators, copy/call families,
+    wrappers, cleanup, and a destructor/free helper,
   - 1 real function with two relocations (`rand() * 2^-15`),
   - 4 trivial leaf functions that proved the initial loop.
 - Per-entry `relocations` in `config/matched.json` bind object symbols for

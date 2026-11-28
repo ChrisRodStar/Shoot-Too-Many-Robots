@@ -1974,6 +1974,142 @@
         "/MD"
       ],
       "note": "constructor with 100.0f and 1.0f constants"
+    },
+    {
+      "address": "0x008b0eb0",
+      "size": 55,
+      "symbol": "?f@C55@@QAEXPAUS55@@PAUB55@@@Z",
+      "source": "src/matched/engine/bank_0088_methods.cpp",
+      "kind": "copy_call2",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "?m1@B55@@QAEXPAUC55@@PAUS55@@@Z": "0x8d5810",
+        "?m2@B55@@QAEXPAUC55@@PAUS55@@@Z": "0x8d5770"
+      },
+      "note": "copy fields and two method calls"
+    },
+    {
+      "address": "0x008b0ef0",
+      "size": 55,
+      "symbol": "?copyTo@C55@@QAEXPAUS55@@PAUB55b@@@Z",
+      "source": "src/matched/engine/bank_0088_methods.cpp",
+      "kind": "copy_call2",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "?m1@B55b@@QAEXPAUS55@@PAUC55@@@Z": "0x8d34b0",
+        "?m2@B55b@@QAEXPAUS55@@PAUC55@@@Z": "0x8d3540"
+      },
+      "note": "reverse copy fields and two method calls"
+    },
+    {
+      "address": "0x008b07f0",
+      "size": 61,
+      "symbol": "?f@C61@@QAEXPAUS61@@PAUB61@@@Z",
+      "source": "src/matched/engine/bank_0088_methods.cpp",
+      "kind": "copy_call2",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "?m1@B61@@QAEXPAUC61@@PAUS61@@@Z": "0x8d5540",
+        "?m2@B61@@QAEXPAUC61@@PAUS61@@@Z": "0x8d5770"
+      },
+      "note": "copy three fields then copy 0x18 and two calls"
+    },
+    {
+      "address": "0x008b0830",
+      "size": 61,
+      "symbol": "?copyTo@C61@@QAEXPAUS61@@PAUB61b@@@Z",
+      "source": "src/matched/engine/bank_0088_methods.cpp",
+      "kind": "copy_call2",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "?m1@B61b@@QAEXPAUS61@@PAUC61@@@Z": "0x8d34b0",
+        "?m2@B61b@@QAEXPAUS61@@PAUC61@@@Z": "0x8d3200"
+      },
+      "note": "reverse copy of the 61-byte variant"
+    },
+    {
+      "address": "0x008b2530",
+      "size": 43,
+      "symbol": "?f@C70A@@QAEXPAUS70@@PAUB70A@@@Z",
+      "source": "src/matched/engine/bank_0088_methods.cpp",
+      "kind": "copy_call2",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "?m1@B70A@@QAEXPAUC70A@@PAUS70@@@Z": "0x8d4a10",
+        "?base@C70A@@QAEXPAUS70@@PAX@Z": "0x8b1fa0"
+      },
+      "note": "copy field, method call, base call"
+    },
+    {
+      "address": "0x008b2560",
+      "size": 41,
+      "symbol": "?copyTo@C70B@@QAEXPAUS70@@PAUB70B@@@Z",
+      "source": "src/matched/engine/bank_0088_methods.cpp",
+      "kind": "copy_call2",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "?base@C70B@@QAEXPAUS70@@PAX@Z": "0x8b2020",
+        "?m2@B70B@@QAEXPAUS70@@PAUC70B@@@Z": "0x8d4a30"
+      },
+      "note": "base call, copy field, method call"
+    },
+    {
+      "address": "0x008b26e0",
+      "size": 49,
+      "symbol": "?f@C72A@@QAEXPAUS72@@PAUB72A@@@Z",
+      "source": "src/matched/engine/bank_0088_methods.cpp",
+      "kind": "copy_call2",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "?m1@B72A@@QAEXPAUC72A@@PAUS72@@@Z": "0x8d4a50",
+        "?base@C72A@@QAEXPAUS72@@PAX@Z": "0x8b1fa0"
+      },
+      "note": "copy two fields, method call, base call"
+    },
+    {
+      "address": "0x008b2720",
+      "size": 47,
+      "symbol": "?copyTo@C72B@@QAEXPAUS72@@PAUB72B@@@Z",
+      "source": "src/matched/engine/bank_0088_methods.cpp",
+      "kind": "copy_call2",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "?base@C72B@@QAEXPAUS72@@PAX@Z": "0x8b2020",
+        "?m2@B72B@@QAEXPAUS72@@PAUC72B@@@Z": "0x8d4a70"
+      },
+      "note": "base call, copy two fields, method call"
     }
   ]
 }
