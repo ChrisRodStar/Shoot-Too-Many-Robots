@@ -81,6 +81,24 @@ class Resolver:
             return int(m.group(1), 16)
         return None
 
+    def overlay(self, extra: dict[str, int]) -> "Resolver":
+        """Copy of this resolver with one entry's own relocations applied.
+
+        Relocation bindings are per registry entry: two entries may bind the
+        same placeholder symbol name (``?serialize@Desc@@...``) to different
+        original addresses, and unioning every entry's map would let the last
+        one win. The copy is cheap: the units/exports/imports table is shared,
+        and only the names in ``extra`` are overridden.
+        """
+        other = object.__new__(Resolver)
+        other.pe = self.pe
+        other.by_name = dict(self.by_name)
+        for name, va in extra.items():
+            # The entry's binding is explicit, so it overrides whatever the
+            # units/exports/imports tables already said for that name.
+            other.by_name[name] = va if isinstance(va, int) else int(va, 16)
+        return other
+
     def resolve_data(self, coff: Coff, sym, addend: int, length: int = 16) -> int | None:
         """Find the original VA of an object data symbol by matching its bytes."""
         sec_idx = sym.section - 1

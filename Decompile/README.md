@@ -16,11 +16,12 @@ to play it, and nothing here is playable.
 > plus Ghidra RTTI, and 2,850 recovered from **608 RTTI vtables across 527
 > classes** (class/slot labels, recorded as guesses). The other 43,095 are
 > `FUN_` placeholders. The 6 Steam-packer stubs in `.bind` are deliberately
-> excluded. **211 functions (2,304 bytes) have been rebuilt byte-identical** with
+> excluded. **365 functions (34,245 bytes) have been rebuilt byte-identical** with
 > MSVC 2008, which now runs under Wine/Docker. They include 149 tail-call thunks,
-> 19 field accessors, 11 C++ `thiscall` constructors/methods, wrappers,
-> setters, copy operators, copy+call methods and a cleanup routine.
-> `bank_0088` is at **49/250** functions. The next milestone is a full bank. See [docs/STATUS.md](docs/STATUS.md),
+> 19 field accessors, the 27-member NxuStream EH-holder family, PhysX
+> name/enum tables, C++ copy families, COLLADA writers and the string/stream
+> helpers around them.
+> `bank_0088` is at **203/250** functions and is the active target. See [docs/STATUS.md](docs/STATUS.md),
 > [docs/FINDINGS.md](docs/FINDINGS.md) and [docs/MSVC2008.md](docs/MSVC2008.md).
 
 ---
@@ -183,28 +184,33 @@ compilers are installed; see [docs/MSVC2008.md](docs/MSVC2008.md).
 python3 Decompile/tools/match/verify.py
 ```
 
-Current registry: **211/211 functions matched, 2,304 bytes**, with relocations
-resolved through callee addresses, the import IAT, validated data pointers, and
-per-entry C++ method targets:
+Current registry: **365/365 functions matched, 34,245 verified bytes**, with
+relocations resolved through callee addresses, the import IAT, validated data
+pointers, and per-entry C++ method targets:
 
 ```text
 149  tail-call thunks              jmp target
+ 27  NxuStream EH holders          ctor / guarded call / dtor, /EHs
  19  field accessors               mov eax,[eax+off]
- 11  bank_0088 C++ thiscall        constructors / clear / copy
+ 21  PhysX name <-> enum tables    _stricmp chains, switch printers
+ 15  schema serialize              descriptor read/write, ret 8
+ 13  copy + call                   field copy with method calls
+ 11  C++ thiscall                  constructors / clear / copy
+  8  PhysX descriptor clears       setToDefault field stores
+  6  struct copies                 cross-layout, rep movsl
   5  leaf checks                   return 0/1, identity, out-param
-  4  bank_0088 setters             field copy + method call
-  4  bank_0088 float-copy methods  field copy + tail call
-  3  bank_0088 wrappers            conditional method calls
-  2  bank_0088 copy operators      cross-layout copies
- 10  bank_0088 copy + call         field copy with one/two method calls
-  1  FUN_00401000 (rand * 2^-15)   27 bytes, 2 relocations
-  1  bank_0088 destructor/free
-  1  bank_0088 cleanup             free + zero fields
-  1  bank_0088 call + copy
+  5  static switch maps            dense/sparse, jump table in symbol
+  4  setters, 4 float copies, 3 wrappers, ...
+  1  FUN_00401000 (rand * 2^-15), stream/COLLADA helpers, ...
 ```
 
-`bank_0088` is the first bank under active reconstruction: **49 of 250**
-functions are verified (1,414 bytes).
+The verifier's byte count is higher than the sum of `units.json` sizes because
+a `switch` jump table and a short final instruction can sit outside the unit
+but inside the COFF symbol; those extents are verified against the image and
+reported, never assumed (see [docs/MATCHING.md](docs/MATCHING.md)).
+
+`bank_0088` is the first bank under active reconstruction: **203 of 250**
+functions are verified.
 
 A useful warning from the same harness: clang encodes `xor eax,eax` as
 `31 c0`, the game's MSVC 2008 build as `33 c0`, so only the original compiler

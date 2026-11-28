@@ -104,7 +104,82 @@ resends. That is consistent with the game's co-op focus.
   cloud, overlay, Push-to-Talk.
 - **boost** (`bind_t`, `fusion`, `error_info_injector`): RPC argument binding.
 
+## Matching limits found in bank_0088
+
+`bank_0088` is the first bank under reconstruction, and it exposed limits that
+apply to the whole image.
+
+### A unit is not always the function's true extent
+
+Ghidra's function range is a best effort, and the compiler puts more bytes in
+the same COFF symbol than the range covers:
+
+| Case | Example | What the checker does |
+| --- | --- | --- |
+| Linker fill after the final `ret`/`jmp` | 1,724 units (3.7% of `.text`) end in `int3`/`nop` fill | accepted when the object is an exact prefix that ends in a terminator; reported as trailing pad bytes |
+| Unit stops inside the last instruction | `0x008b22d0` ends mid `ret 8` (243 recorded, 246 real); `0x008a6570` 320/331; `0x008a3a90` 361/368; `0x008a4080` 122/129 | accepted when the object's overhang equals the original image bytes and ends in a terminator; reported as "unit size short" |
+| Switch tables live inside the symbol | `0x008aaa30` +33 bytes, `0x008a66c0` +28, `0x008aab20` +62 | internal `$LN` labels resolved from the original field (required to land inside the function), table bytes compared against the image with relocation slots masked; reported as "compiler table after unit" |
+
+`build/game/units.json` also **omits functions entirely**. Bank_0088 code calls
+`0x008a3e30`, `0x008a3eb0`, `0x008a3f90`, `0x008a3fe0`, `0x008a4030`,
+`0x008a4190`, `0x008a41f0`, `0x008a4290` and the whole `0x008a4600`–`0x008a4739`
+block, none of which is a unit. Function-coverage percentages are therefore
+approximate: the denominator is Ghidra's function count, not the true one.
+
+Some entries are not functions at all: `0x008a636d` is the cold tail block of
+`0x008a62b0` (reached by `jp` with the value already in `ST(0)` and the buffer
+in `ESI`), so it has no standalone unit to match.
+
+### Some functions cannot be produced by per-unit compilation
+
+In `0x008a3a90`–`0x008a46ae` there is a cluster of functions that take their
+object in **ESI or EBX**, have no prologue at all, and end in a plain `ret`
+with the caller releasing the stack:
+
+```text
+008a3c40:  mov (%esi),%eax        ; this from ESI, no prologue
+           ...
+           add $0x10,%esp
+           ret                     ; caller cleans up
+
+008a4080:  sub $8,%esp
+           mov (%ebx),%eax        ; this from EBX, EBX never saved
+
+caller 008a4712:  push %esi
+                  mov  %ebx,%eax   ; argument in EAX
+                  call 0x8a3fe0
+                  add  $0x40,%esp  ; 16 pushes released by the caller
+```
+
+That is a whole-program-optimised calling convention, not `__thiscall` or
+`__cdecl`: MSVC 2008 `__thiscall` always emits `ret n`, and variadic forms move
+`this` onto the stack instead. The same pattern appears outside that range:
+`0x008a93e0` keeps `this` in ECX but ends in a plain `ret` (every caller does
+`add esp,4`), and `0x008a94f0` receives its second vector in **EAX**
+(`lea eax,…; lea ecx,…; call`). `/GL` objects are LTCG IL rather than COFF, so
+`verify.py` cannot compare them either. Until there is a different strategy for
+these, treat such functions as out of reach; do not record near misses as
+matches.
+
+### Codegen details that decide whether a function matches
+
+- **`this` in ECX with `ret n`** ⇒ in C write `__fastcall f(T *self, int unused, ...)`;
+  the dummy EDX parameter keeps the stack argument count right.
+- **Real `bool` return** ⇒ MSVC keeps the value in `BL` (`xor bl,bl` … `mov al,bl`).
+  C `unsigned char` produces `xor al,al` and a merged exit instead, so write C++ `bool`.
+- **Exception frames** need `/EHsc`; `__ehhandler$<mangled>` and
+  `___security_cookie` must be bound in the entry's `relocations`, because no
+  resolver can recover them.
+- **`char[]` locals trigger `/GS`** and add a cookie slot. Use `int[]` padding to
+  reproduce a frame that has only the pushed cookie.
+- **Store order is source order.** Zero `8, c, 10, 14, 20, 1c, 18` in that order
+  when the original does; do not sort struct members by offset.
+- **Switch case order is source order**, and MSVC tail-merges identical
+  push/call prefixes only when the source writes separate calls rather than a
+  shared format variable.
+
 ## Why this matters for the tree
+
 
 - The 432 RTTI classes can be turned into a class map and used to name vtable
   slots and constructors without guessing.

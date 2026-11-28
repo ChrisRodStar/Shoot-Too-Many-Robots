@@ -40,6 +40,7 @@ def main() -> int:
     ap.add_argument("--units", default=str(ROOT / "build/game/units.json"))
     ap.add_argument("--strict-relocs", action="store_true")
     ap.add_argument("--verbose", action="store_true")
+    ap.add_argument("--summary", help="write a JSON result summary here when verification passes")
     args = ap.parse_args()
 
     cfg = json.loads(Path(args.config).read_text(encoding="utf-8"))
@@ -77,11 +78,10 @@ def main() -> int:
             obj_map.setdefault(undecorate(sym.name), (sym, size, sec, co))
 
     pe = PE(args.image)
-    extra = {}
-    for e in entries:
-        for name, va in e.get("relocations", {}).items():
-            extra[name] = int(va, 16)
-    resolver = Resolver(pe, args.units, extra)
+    # Bindings belong to the entry, not to the whole registry: two entries may
+    # legitimately map the same placeholder symbol name to different addresses,
+    # so there is deliberately no union fallback.
+    base_resolver = Resolver(pe, args.units, {})
     symbol_map = {norm_addr(e["address"]): e["symbol"] for e in entries}
     results = []
     for e in entries:
@@ -90,8 +90,9 @@ def main() -> int:
             "name": e.get("symbol", e["address"]),
             "size": e["size"],
         }
+        entry_resolver = base_resolver.overlay(e.get("relocations", {}))
         results.append(compare_one(pe, rec, obj_map, symbol_map,
-                                   args.strict_relocs, args.verbose, resolver))
+                                   args.strict_relocs, args.verbose, entry_resolver))
 
     matched_bytes = 0
     counts = {"match": 0, "mismatch": 0, "missing": 0, "unresolved": 0}
@@ -109,8 +110,27 @@ def main() -> int:
     version = {"sp1": "15.00.30729.01", "rtm": "15.00.21022.08"}.get(
         flavor, cfg.get("cl_version"))
     print(f"compiler: msvc9-{flavor} {version}")
-    return 0 if (counts["mismatch"] == 0 and counts["missing"] == 0
-                 and counts["unresolved"] == 0) else 1
+
+    ok = (counts["mismatch"] == 0 and counts["missing"] == 0
+          and counts["unresolved"] == 0)
+    if ok and args.summary:
+        import datetime
+        summary = {
+            "generatedAt": datetime.datetime.now(datetime.timezone.utc)
+            .strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "compiler": f"msvc9-{flavor}",
+            "clVersion": version,
+            "functions": len(results),
+            "matched": counts["match"],
+            "bytes": matched_bytes,
+            "mismatch": counts["mismatch"],
+            "missing": counts["missing"],
+            "unresolved": counts["unresolved"],
+        }
+        out = Path(args.summary)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
+    return 0 if ok else 1
 
 
 if __name__ == "__main__":

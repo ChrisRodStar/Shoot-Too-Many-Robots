@@ -65,12 +65,136 @@ def first_diff(a: bytes, b: bytes) -> int | None:
     return None
 
 
+PAD_BYTES = {0xCC, 0x90}      # int3 / nop fill the linker puts between functions
+
+
+def _ends_in_terminator(b: bytes) -> bool:
+    """True when the object function ends in ret or an unconditional jmp/call."""
+    if not b:
+        return False
+    if b[-1] in (0xC3, 0xCB):            # ret / retf
+        return True
+    if len(b) >= 3 and b[-3] == 0xC2:    # ret imm16
+        return True
+    if len(b) >= 2 and b[-2] in (0xE9, 0xE8, 0xEB):   # jmp/call rel
+        return True
+    if len(b) >= 2 and b[-2] == 0xFF:    # jmp/call r/m
+        return True
+    return False
+
+
+def _unit_short(pe: PE, va: int, want: bytes, got: bytes) -> int:
+    """Bytes by which a unit size undershoots the real function end.
+
+    Ghidra occasionally records a function one instruction early, so the unit
+    can stop in the middle of the final `pop; ret n`. When the object continues
+    past the unit and those bytes equal the original image exactly, and the
+    object ends in a terminator, the unit size is the wrong number, not the code.
+    Bounded to one short instruction's worth of bytes.
+    """
+    extra = len(got) - len(want)
+    if extra <= 0 or extra > 15:
+        return 0
+    if not _ends_in_terminator(got):
+        return 0
+    try:
+        orig = pe.read_va(va + len(want), extra)
+    except ValueError:
+        return 0
+    if got[len(want):] != orig:
+        return 0
+    return extra
+
+
+def _trailing_pad(want: bytes, got: bytes) -> int:
+    """Bytes of linker alignment fill the unit includes beyond the object code.
+
+    Ghidra's function range runs to the next function, so a unit can include the
+    linker's `int3`/`nop` fill after a `ret` or `jmp`. Those bytes are not code:
+    they are not reproducible from source. Accept exactly that tail, and only
+    when the object's bytes are an otherwise exact prefix. Nothing else is
+    excused, and the caller reports the span.
+    """
+    extra = len(want) - len(got)
+    if extra <= 0 or extra > 15:
+        return 0
+    if not all(b in PAD_BYTES for b in want[len(got):]):
+        return 0
+    if not _ends_in_terminator(got):
+        return 0
+    return extra
+
+
+def _internal_target(pe: PE, coff: Coff, reloc_sym, addend: int, want: bytes,
+                     off: int, va: int, got_len: int):
+    """Resolve a compiler-generated label ($LN, jump-table slot) inside the unit.
+
+    MSVC turns a `switch` into a dispatch, the case bodies, and then the jump
+    table inside the same function extent; the table lives after the last
+    instruction Ghidra records. Its entries and the dispatch's base are DIR32
+    relocations to local `$LN` labels, which have no PE symbol to resolve
+    against. The original field holds the absolute target, so subtract the
+    addend and accept it only when it lands inside this function's own extent.
+    That is the linker's fixup and nothing outside the function can satisfy it.
+    """
+    if reloc_sym.section <= 0 or off < 0 or off + 4 > len(want):
+        return None
+    sec = coff.sections[reloc_sym.section - 1]
+    if not sec.is_code:
+        return None
+    field = struct.unpack_from("<I", want, off)[0]
+    cand = field - addend
+    if va <= cand < va + got_len:
+        return cand
+    return None
+
+
+def _table_tail(pe: PE, va: int, want: bytes, got: bytes, relocs, sym) -> int:
+    """Bytes of a compiler-emitted switch table that follow the unit.
+
+    Returns the extra length when the tail is provably the original table: every
+    tail byte either sits in a relocation span (a table slot the linker fixes up)
+    or equals the original image byte at the same address. The unit prefix has
+    already matched, so the tail is verified, not assumed.
+    """
+    extra = len(got) - len(want)
+    if extra <= 0 or extra > 1024:
+        return 0
+    tail_relocs = 0
+    masked: set[int] = set()
+    for r in relocs:
+        roff = r.offset - sym.value
+        if roff < len(want):
+            continue
+        off = roff - len(want)
+        masked.update(range(off, off + 4))
+        tail_relocs += 1
+    if tail_relocs == 0:
+        return 0
+    try:
+        orig = pe.read_va(va + len(want), extra)
+    except ValueError:
+        return 0
+    tail = got[len(want):]
+    for i in range(extra):
+        if i not in masked and tail[i] != orig[i]:
+            return 0
+    return extra
+
+
 def _reloc_target(pe: PE, coff: Coff, reloc_sym, addend: int, resolver):
     if resolver is None:
         return None
     if reloc_sym.section > 0:
         sec = coff.sections[reloc_sym.section - 1]
         if not sec.is_code:
+            # An explicit binding in the entry's `relocations` map wins: a
+            # global in uninitialised .data has no file bytes to match against,
+            # so only the entry can say where it lives. The patched field still
+            # has to equal the original instruction's pointer for the match.
+            bound = resolver.resolve(reloc_sym.name)
+            if bound is not None:
+                return bound
             return resolver.resolve_data(coff, reloc_sym, addend)
     return resolver.resolve(reloc_sym.name)
 
@@ -95,15 +219,32 @@ def _data_fallback(pe: PE, coff: Coff, reloc_sym, addend: int, want: bytes,
         cand += pe.image_base
     if cand < pe.image_base or cand >= pe.image_base + pe.size_of_image:
         return None
+    # `start` is the symbol base plus the addend, so it corresponds to the
+    # referenced address, which is base + addend, not the base itself.
+    ref = cand + addend
     for ln in (16, 8, 4):
         blob = sec.data[start:start + ln]
         if len(blob) < 4:
             continue
         try:
-            orig = pe.read_va(cand, len(blob))
+            orig = pe.read_va(ref, len(blob))
         except ValueError:
             continue
         if orig == blob:
+            return cand
+
+    # Short literals: an object section can hold "." (2 bytes) with no padding
+    # while the image pads the string out to a dword, and an addend can point
+    # into the middle of a literal (the NUL of "-1"). Compare the literal's own
+    # remaining bytes; the candidate still comes from the original instruction,
+    # so this only checks content, not placement.
+    short = sec.data[start:start + 4]
+    if 0 < len(short) < 4:
+        try:
+            orig = pe.read_va(ref, len(short))
+        except ValueError:
+            return None
+        if orig == short:
             return cand
     return None
 
@@ -131,10 +272,13 @@ def compare_one(pe: PE, rec: dict, obj_map: dict, symbol_map: dict,
 
     if strict_relocs:
         d = first_diff(want, got)
-        if d is None and len(want) == len(got):
+        pad = 0 if d is not None else _trailing_pad(want, got)
+        if d is None and (len(want) == len(got) or pad):
+            detail = f"{len(got)} bytes (strict, {len(relocs)} reloc)"
+            if pad:
+                detail += f", {pad} trailing pad byte(s)"
             return {"addr": addr_hex, "name": name, "status": "match",
-                    "detail": f"{len(want)} bytes (strict, {len(relocs)} reloc)",
-                    "size": len(want)}
+                    "detail": detail, "size": len(got)}
         detail = f"first diff +{d:#x}: want {format_bytes(want[d:d+8])} got {format_bytes(got[d:d+8])}"
         return {"addr": addr_hex, "name": name, "status": "mismatch", "detail": detail}
 
@@ -155,6 +299,8 @@ def compare_one(pe: PE, rec: dict, obj_map: dict, symbol_map: dict,
         if target is None and r.typ in (0x06, 0x07):
             target = _data_fallback(pe, coff, reloc_sym, addend, want, off, r.typ)
         if target is None:
+            target = _internal_target(pe, coff, reloc_sym, addend, want, off, va, len(got))
+        if target is None:
             unresolved.update(range(off, off + 4))
             continue
         if r.typ == 0x14:          # REL32
@@ -172,15 +318,32 @@ def compare_one(pe: PE, rec: dict, obj_map: dict, symbol_map: dict,
 
     n = min(len(want), len(got))
     diffs = [i for i in range(n) if i not in unresolved and want[i] != got[i]]
-    if not diffs and len(want) == len(got):
+    pad = 0 if diffs else _trailing_pad(want, got)
+    table = 0
+    short = 0
+    if not diffs and len(got) > len(want):
+        table = _table_tail(pe, va, want, got, relocs, sym)
+        if table:
+            # tail slots are linker-fixed table entries; they are verified by
+            # _table_tail, not by the unresolved-span check below
+            unresolved = {u for u in unresolved if u < len(want)}
+        else:
+            short = _unit_short(pe, va, want, got)
+    if not diffs and (len(want) == len(got) or pad or table or short):
         if unresolved:
             return {"addr": addr_hex, "name": name, "status": "unresolved",
                     "detail": f"{len(unresolved)} relocation byte(s) unresolved"}
-        detail = f"{len(want)} bytes"
+        detail = f"{len(got)} bytes"
         if resolved:
             detail += f", {resolved} relocation(s) resolved"
+        if pad:
+            detail += f", {pad} trailing pad byte(s)"
+        if table:
+            detail += f", compiler table after unit (+{table} bytes)"
+        if short:
+            detail += f", unit size short by {short} byte(s)"
         return {"addr": addr_hex, "name": name, "status": "match",
-                "detail": detail, "size": len(want)}
+                "detail": detail, "size": len(got)}
 
     d = diffs[0] if diffs else n
     detail = f"first diff +{d:#x}: want {format_bytes(want[d:d+8])} got {format_bytes(got[d:d+8])}"

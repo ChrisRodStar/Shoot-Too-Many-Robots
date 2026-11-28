@@ -52,11 +52,11 @@ Ghidra `undefined*` types, and still decompiles consistently.
 
 - [x] MSVC 2008 SP1 + RTM running under Wine/Docker (`tools/msvc/`)
 - [x] `tools/match/verify.py`: compile and compare the matched registry
-- [x] First matched units: 149 tail thunks + 19 accessors + 38 bank_0088 methods + 5 leaf/reloc (211 functions, 2,304 bytes)
+- [x] First matched units: 149 tail thunks + 19 accessors + bank_0088 families (365 functions, 34,245 verified bytes)
 - [ ] Relocation-aware comparison through the unit symbol map
 - [ ] Per-unit flags inferred from the binary
 - [ ] Exception-handling and `fold_alias` accounting
-- [ ] First fully matched bank (bank_0088 is at 49/250)
+- [ ] First fully matched bank (bank_0088 is at 203/250)
 - [ ] CI-style check that compares changed banks only
 
 Exit test: a bank reports `N/N functions match`, reproduced from a clean

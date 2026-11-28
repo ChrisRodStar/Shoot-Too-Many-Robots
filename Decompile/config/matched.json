@@ -9,44 +9,20 @@
   ],
   "functions": [
     {
-      "address": "0x00401050",
-      "size": 5,
-      "symbol": "_FUN_00401050@16",
-      "source": "src/matched/engine/simple.c",
-      "note": "stdcall, 4 args, returns 0; original ret 0x10",
-      "kind": "leaf"
-    },
-    {
-      "address": "0x00941900",
-      "size": 5,
-      "symbol": "_FUN_00941900",
-      "source": "src/matched/engine/simple.c",
-      "note": "identity, one int argument",
-      "kind": "leaf"
-    },
-    {
-      "address": "0x00403740",
-      "size": 3,
-      "symbol": "_FUN_00403740",
-      "source": "src/matched/engine/simple.c",
-      "note": "returns 0; current tree name SomervillePC::vfunc_05",
-      "kind": "leaf"
-    },
-    {
-      "address": "0x0049eb30",
-      "size": 6,
-      "symbol": "_FUN_0049eb30",
-      "source": "src/matched/engine/simple.c",
-      "note": "returns 1; current tree name SaveGameSettings::vfunc_02",
-      "kind": "leaf"
-    },
-    {
       "address": "0x00401000",
       "size": 27,
       "symbol": "_FUN_00401000",
       "source": "src/matched/engine/rand_scale.c",
       "note": "rand()*2^-15; resolves __imp__rand and a double constant",
       "kind": "reloc"
+    },
+    {
+      "address": "0x00401050",
+      "size": 5,
+      "symbol": "_FUN_00401050@16",
+      "source": "src/matched/engine/simple.c",
+      "note": "stdcall, 4 args, returns 0; original ret 0x10",
+      "kind": "leaf"
     },
     {
       "address": "0x00401130",
@@ -56,6 +32,14 @@
       "kind": "tail_thunk",
       "target": "0x005d4c20",
       "note": "single jmp; ABI passthrough, signature not reconstructed"
+    },
+    {
+      "address": "0x00403740",
+      "size": 3,
+      "symbol": "_FUN_00403740",
+      "source": "src/matched/engine/simple.c",
+      "note": "returns 0; current tree name SomervillePC::vfunc_05",
+      "kind": "leaf"
     },
     {
       "address": "0x00404730",
@@ -155,6 +139,14 @@
       "kind": "tail_thunk",
       "target": "0x0049a500",
       "note": "single jmp; ABI passthrough, signature not reconstructed"
+    },
+    {
+      "address": "0x0049eb30",
+      "size": 6,
+      "symbol": "_FUN_0049eb30",
+      "source": "src/matched/engine/simple.c",
+      "note": "returns 1; current tree name SaveGameSettings::vfunc_02",
+      "kind": "leaf"
     },
     {
       "address": "0x004dc270",
@@ -931,6 +923,14 @@
       "note": "single jmp; ABI passthrough, signature not reconstructed"
     },
     {
+      "address": "0x007e9730",
+      "size": 8,
+      "symbol": "_FUN_007e9730",
+      "source": "src/matched/engine/field_getters.c",
+      "kind": "accessor",
+      "note": "32-bit field read at +0x20"
+    },
+    {
       "address": "0x007ef9e0",
       "size": 5,
       "symbol": "_FUN_007ef9e0",
@@ -956,6 +956,30 @@
       "kind": "tail_thunk",
       "target": "0x007fe580",
       "note": "single jmp; ABI passthrough, signature not reconstructed"
+    },
+    {
+      "address": "0x008155c0",
+      "size": 8,
+      "symbol": "_FUN_008155c0",
+      "source": "src/matched/engine/field_getters.c",
+      "kind": "accessor",
+      "note": "32-bit field read at +0x2c"
+    },
+    {
+      "address": "0x008163b0",
+      "size": 8,
+      "symbol": "_FUN_008163b0",
+      "source": "src/matched/engine/field_getters.c",
+      "kind": "accessor",
+      "note": "32-bit field read at +0x34"
+    },
+    {
+      "address": "0x008163c0",
+      "size": 8,
+      "symbol": "_FUN_008163c0",
+      "source": "src/matched/engine/field_getters.c",
+      "kind": "accessor",
+      "note": "32-bit field read at +0x38"
     },
     {
       "address": "0x008202d0",
@@ -1021,6 +1045,14 @@
       "note": "single jmp; ABI passthrough, signature not reconstructed"
     },
     {
+      "address": "0x008457b0",
+      "size": 8,
+      "symbol": "_FUN_008457b0",
+      "source": "src/matched/engine/field_getters.c",
+      "kind": "accessor",
+      "note": "32-bit field read at +0x1c"
+    },
+    {
       "address": "0x008493b0",
       "size": 5,
       "symbol": "_FUN_008493b0",
@@ -1028,6 +1060,30 @@
       "kind": "tail_thunk",
       "target": "0x00843630",
       "note": "single jmp; ABI passthrough, signature not reconstructed"
+    },
+    {
+      "address": "0x0084acb0",
+      "size": 7,
+      "symbol": "_FUN_0084acb0",
+      "source": "src/matched/engine/field_getters.c",
+      "kind": "accessor",
+      "note": "32-bit field read at +0x0"
+    },
+    {
+      "address": "0x0084bf20",
+      "size": 8,
+      "symbol": "_FUN_0084bf20",
+      "source": "src/matched/engine/field_getters.c",
+      "kind": "accessor",
+      "note": "32-bit field read at +0x58"
+    },
+    {
+      "address": "0x0084f8b0",
+      "size": 8,
+      "symbol": "_FUN_0084f8b0",
+      "source": "src/matched/engine/field_getters.c",
+      "kind": "accessor",
+      "note": "32-bit field read at +0x8"
     },
     {
       "address": "0x008586c0",
@@ -1057,6 +1113,70 @@
       "note": "single jmp; ABI passthrough, signature not reconstructed"
     },
     {
+      "address": "0x00859950",
+      "size": 8,
+      "symbol": "_FUN_00859950",
+      "source": "src/matched/engine/field_getters.c",
+      "kind": "accessor",
+      "note": "32-bit field read at +0x30"
+    },
+    {
+      "address": "0x008599f0",
+      "size": 8,
+      "symbol": "_FUN_008599f0",
+      "source": "src/matched/engine/field_getters.c",
+      "kind": "accessor",
+      "note": "32-bit field read at +0x3c"
+    },
+    {
+      "address": "0x00859a00",
+      "size": 8,
+      "symbol": "_FUN_00859a00",
+      "source": "src/matched/engine/field_getters.c",
+      "kind": "accessor",
+      "note": "32-bit field read at +0x40"
+    },
+    {
+      "address": "0x0085b520",
+      "size": 8,
+      "symbol": "_FUN_0085b520",
+      "source": "src/matched/engine/field_getters.c",
+      "kind": "accessor",
+      "note": "32-bit field read at +0x4"
+    },
+    {
+      "address": "0x0085b5b0",
+      "size": 8,
+      "symbol": "_FUN_0085b5b0",
+      "source": "src/matched/engine/field_getters.c",
+      "kind": "accessor",
+      "note": "32-bit field read at +0x14"
+    },
+    {
+      "address": "0x0086c7d0",
+      "size": 8,
+      "symbol": "_FUN_0086c7d0",
+      "source": "src/matched/engine/field_getters.c",
+      "kind": "accessor",
+      "note": "32-bit field read at +0x18"
+    },
+    {
+      "address": "0x0086d5b0",
+      "size": 8,
+      "symbol": "_FUN_0086d5b0",
+      "source": "src/matched/engine/field_getters.c",
+      "kind": "accessor",
+      "note": "32-bit field read at +0xc"
+    },
+    {
+      "address": "0x0086f190",
+      "size": 8,
+      "symbol": "_FUN_0086f190",
+      "source": "src/matched/engine/field_getters.c",
+      "kind": "accessor",
+      "note": "32-bit field read at +0x10"
+    },
+    {
       "address": "0x00871710",
       "size": 5,
       "symbol": "_FUN_00871710",
@@ -1073,6 +1193,14 @@
       "kind": "tail_thunk",
       "target": "0x00845c20",
       "note": "single jmp; ABI passthrough, signature not reconstructed"
+    },
+    {
+      "address": "0x00876520",
+      "size": 8,
+      "symbol": "_FUN_00876520",
+      "source": "src/matched/engine/field_getters.c",
+      "kind": "accessor",
+      "note": "32-bit field read at +0x68"
     },
     {
       "address": "0x0087d280",
@@ -1174,6 +1302,1491 @@
       "note": "single jmp; ABI passthrough, signature not reconstructed"
     },
     {
+      "address": "0x008a2530",
+      "size": 60,
+      "symbol": "_FUN_008a2530",
+      "source": "src/matched/engine/bank_0088_vec.c",
+      "kind": "vec_eq",
+      "note": "thiscall vec3 equality; __fastcall + dummy EDX",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008a2650",
+      "size": 128,
+      "symbol": "_FUN_008a2650",
+      "source": "src/matched/engine/bank_0088_w1.cpp",
+      "kind": "file_write",
+      "note": "cdecl (data, name); open 'wb', invalid-data branch, fclose; byte result",
+      "relocations": {
+        "_DAT_009f5e20": "0x009f5e20",
+        "_DAT_00a3fad8": "0x00a3fad8",
+        "_DAT_009cc32c": "0x009cc32c"
+      },
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/EHs"
+      ]
+    },
+    {
+      "address": "0x008a26d0",
+      "size": 131,
+      "symbol": "_FUN_008a26d0",
+      "source": "src/matched/engine/bank_0088_w1.cpp",
+      "kind": "guarded_scope",
+      "note": "5 cdecl args; null -> false; O(p) then o.M(a,d,b,c); EH state 0",
+      "relocations": {
+        "??0O@@QAE@PAX@Z": "0x008c9520",
+        "?M@O@@QAEXHHHH@Z": "0x008cd4f0",
+        "??1O@@QAE@XZ": "0x008c9560",
+        "__ehhandler$_FUN_008a26d0": "0x009afcd8",
+        "___security_cookie": "0x00ace428"
+      },
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/EHs"
+      ]
+    },
+    {
+      "address": "0x008a2760",
+      "size": 144,
+      "symbol": "_FUN_008a2760",
+      "source": "src/matched/engine/bank_0088_w1.cpp",
+      "kind": "guarded_scope",
+      "note": "O(p) + 0x58-byte Inner default ctor; field +8 = FUN_008a5ab0(q); two dtors; returns 0",
+      "relocations": {
+        "??0O@@QAE@PAX@Z": "0x008c9520",
+        "??1O@@QAE@XZ": "0x008c9560",
+        "??0Inner@@QAE@XZ": "0x008bf9d0",
+        "??1Inner@@QAE@XZ": "0x008bfa50",
+        "__ehhandler$_FUN_008a2760": "0x009afd03",
+        "___security_cookie": "0x00ace428"
+      },
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/EHs"
+      ]
+    },
+    {
+      "address": "0x008a27f0",
+      "size": 27,
+      "symbol": "?f@@YAXPAUC@@@Z",
+      "source": "src/matched/engine/bank_0088_methods.cpp",
+      "kind": "dtor_wrapper",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "??1C@@QAE@XZ": "0x8c6d30",
+        "?del@@YAXPAX@Z": "0x821090"
+      },
+      "note": "if non-null: destructor at 0x8c6d30 then free at 0x821090"
+    },
+    {
+      "address": "0x008a2810",
+      "size": 48,
+      "symbol": "_FUN_008a2810",
+      "source": "src/matched/engine/bank_0088_w1.cpp",
+      "kind": "global_release",
+      "note": "delete the global D* (dtor + operator delete), zero it, two flush calls, last one tail-jumped",
+      "relocations": {
+        "_DAT_00c1277c": "0x00c1277c",
+        "??1D@@QAE@XZ": "0x008c6d30",
+        "??3@YAXPAX@Z": "0x00821090"
+      },
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/EHs"
+      ]
+    },
+    {
+      "address": "0x008a28e0",
+      "size": 116,
+      "symbol": "_FUN_008a28e0",
+      "source": "src/matched/engine/bank_0088_w1.cpp",
+      "kind": "guarded_scope",
+      "note": "H h(a) 4-byte holder, then h.Add(b, float c); bool result kept in bl across the dtor",
+      "relocations": {
+        "??0H@@QAE@PAX@Z": "0x008cdfd0",
+        "?Add@H@@QAE_NHM@Z": "0x008ce7f0",
+        "??1H@@QAE@XZ": "0x008cdfe0",
+        "__ehhandler$_FUN_008a28e0": "0x009afd4c",
+        "___security_cookie": "0x00ace428"
+      },
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/EHs"
+      ]
+    },
+    {
+      "address": "0x008a2960",
+      "size": 136,
+      "symbol": "_FUN_008a2960",
+      "source": "src/matched/engine/bank_0088_w2.c",
+      "kind": "ehscoped_holder",
+      "note": "A: t.m(b,strlen(c),strlen(d)); return result",
+      "relocations": {
+        "__ehhandler$_FUN_008a2960": "0x009afd6f",
+        "___security_cookie": "0x00ace428",
+        "??0W2Holder@@QAE@PAX@Z": "0x008cdfd0",
+        "_w2_strlen": "0x008a5ab0",
+        "?m8d0240@W2Holder@@QAEDPBDII@Z": "0x008d0240",
+        "??1W2Holder@@QAE@XZ": "0x008cdfe0"
+      },
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/GS",
+        "/EHs"
+      ]
+    },
+    {
+      "address": "0x008a29f0",
+      "size": 136,
+      "symbol": "_FUN_008a29f0",
+      "source": "src/matched/engine/bank_0088_w2.c",
+      "kind": "ehscoped_holder",
+      "note": "A: t.m(b,strlen(c),strlen(d)); return result",
+      "relocations": {
+        "__ehhandler$_FUN_008a29f0": "0x009afd92",
+        "___security_cookie": "0x00ace428",
+        "??0W2Holder@@QAE@PAX@Z": "0x008cdfd0",
+        "_w2_strlen": "0x008a5ab0",
+        "?m8d1020@W2Holder@@QAEDPBDII@Z": "0x008d1020",
+        "??1W2Holder@@QAE@XZ": "0x008cdfe0"
+      },
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/GS",
+        "/EHs"
+      ]
+    },
+    {
+      "address": "0x008a2a80",
+      "size": 136,
+      "symbol": "_FUN_008a2a80",
+      "source": "src/matched/engine/bank_0088_w2.c",
+      "kind": "ehscoped_holder",
+      "note": "A: t.m(b,strlen(c),strlen(d)); return result",
+      "relocations": {
+        "__ehhandler$_FUN_008a2a80": "0x009afdb5",
+        "___security_cookie": "0x00ace428",
+        "??0W2Holder@@QAE@PAX@Z": "0x008cdfd0",
+        "_w2_strlen": "0x008a5ab0",
+        "?m8d1af0@W2Holder@@QAEDPBDII@Z": "0x008d1af0",
+        "??1W2Holder@@QAE@XZ": "0x008cdfe0"
+      },
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/GS",
+        "/EHs"
+      ]
+    },
+    {
+      "address": "0x008a2b10",
+      "size": 136,
+      "symbol": "_FUN_008a2b10",
+      "source": "src/matched/engine/bank_0088_w2.c",
+      "kind": "ehscoped_holder",
+      "note": "A: t.m(b,strlen(c),strlen(d)); return result",
+      "relocations": {
+        "__ehhandler$_FUN_008a2b10": "0x009afdd8",
+        "___security_cookie": "0x00ace428",
+        "??0W2Holder@@QAE@PAX@Z": "0x008cdfd0",
+        "_w2_strlen": "0x008a5ab0",
+        "?m8cfb30@W2Holder@@QAEDPBDII@Z": "0x008cfb30",
+        "??1W2Holder@@QAE@XZ": "0x008cdfe0"
+      },
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/GS",
+        "/EHs"
+      ]
+    },
+    {
+      "address": "0x008a2ba0",
+      "size": 136,
+      "symbol": "_FUN_008a2ba0",
+      "source": "src/matched/engine/bank_0088_w2.c",
+      "kind": "ehscoped_holder",
+      "note": "A: t.m(b,strlen(c),strlen(d)); return result",
+      "relocations": {
+        "__ehhandler$_FUN_008a2ba0": "0x009afdfb",
+        "___security_cookie": "0x00ace428",
+        "??0W2Holder@@QAE@PAX@Z": "0x008cdfd0",
+        "_w2_strlen": "0x008a5ab0",
+        "?m8d0050@W2Holder@@QAEDPBDII@Z": "0x008d0050",
+        "??1W2Holder@@QAE@XZ": "0x008cdfe0"
+      },
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/GS",
+        "/EHs"
+      ]
+    },
+    {
+      "address": "0x008a2c30",
+      "size": 136,
+      "symbol": "_FUN_008a2c30",
+      "source": "src/matched/engine/bank_0088_w2.c",
+      "kind": "ehscoped_holder",
+      "note": "A: t.m(b,strlen(c),strlen(d)); return result",
+      "relocations": {
+        "__ehhandler$_FUN_008a2c30": "0x009afe1e",
+        "___security_cookie": "0x00ace428",
+        "??0W2Holder@@QAE@PAX@Z": "0x008cdfd0",
+        "_w2_strlen": "0x008a5ab0",
+        "?m8cea80@W2Holder@@QAEDPBDII@Z": "0x008cea80",
+        "??1W2Holder@@QAE@XZ": "0x008cdfe0"
+      },
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/GS",
+        "/EHs"
+      ]
+    },
+    {
+      "address": "0x008a2cc0",
+      "size": 136,
+      "symbol": "_FUN_008a2cc0",
+      "source": "src/matched/engine/bank_0088_w2.c",
+      "kind": "ehscoped_holder",
+      "note": "A: t.m(b,strlen(c),strlen(d)); return result",
+      "relocations": {
+        "__ehhandler$_FUN_008a2cc0": "0x009afe41",
+        "___security_cookie": "0x00ace428",
+        "??0W2Holder@@QAE@PAX@Z": "0x008cdfd0",
+        "_w2_strlen": "0x008a5ab0",
+        "?m8cf2e0@W2Holder@@QAEDPBDII@Z": "0x008cf2e0",
+        "??1W2Holder@@QAE@XZ": "0x008cdfe0"
+      },
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/GS",
+        "/EHs"
+      ]
+    },
+    {
+      "address": "0x008a2d50",
+      "size": 136,
+      "symbol": "_FUN_008a2d50",
+      "source": "src/matched/engine/bank_0088_w2.c",
+      "kind": "ehscoped_holder",
+      "note": "A: t.m(b,strlen(c),strlen(d)); return result",
+      "relocations": {
+        "__ehhandler$_FUN_008a2d50": "0x009afe64",
+        "___security_cookie": "0x00ace428",
+        "??0W2Holder@@QAE@PAX@Z": "0x008cdfd0",
+        "_w2_strlen": "0x008a5ab0",
+        "?m8ce2a0@W2Holder@@QAEDPBDII@Z": "0x008ce2a0",
+        "??1W2Holder@@QAE@XZ": "0x008cdfe0"
+      },
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/GS",
+        "/EHs"
+      ]
+    },
+    {
+      "address": "0x008a2de0",
+      "size": 138,
+      "symbol": "_FUN_008a2de0",
+      "source": "src/matched/engine/bank_0088_w2.c",
+      "kind": "ehscoped_holder",
+      "note": "B: t.m(b,strlen(c),strlen(d)) != 0 (int result)",
+      "relocations": {
+        "__ehhandler$_FUN_008a2de0": "0x009afe87",
+        "___security_cookie": "0x00ace428",
+        "??0W2Holder@@QAE@PAX@Z": "0x008cdfd0",
+        "_w2_strlen": "0x008a5ab0",
+        "?m8ce4a0@W2Holder@@QAEHPBDII@Z": "0x008ce4a0",
+        "??1W2Holder@@QAE@XZ": "0x008cdfe0"
+      },
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/GS",
+        "/EHs"
+      ]
+    },
+    {
+      "address": "0x008a2e70",
+      "size": 136,
+      "symbol": "_FUN_008a2e70",
+      "source": "src/matched/engine/bank_0088_w2.c",
+      "kind": "ehscoped_holder",
+      "note": "A: t.m(b,strlen(c),strlen(d)); return result",
+      "relocations": {
+        "__ehhandler$_FUN_008a2e70": "0x009afeaa",
+        "___security_cookie": "0x00ace428",
+        "??0W2Holder@@QAE@PAX@Z": "0x008cdfd0",
+        "_w2_strlen": "0x008a5ab0",
+        "?m8cf950@W2Holder@@QAEDPBDII@Z": "0x008cf950",
+        "??1W2Holder@@QAE@XZ": "0x008cdfe0"
+      },
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/GS",
+        "/EHs"
+      ]
+    },
+    {
+      "address": "0x008a2f00",
+      "size": 136,
+      "symbol": "_FUN_008a2f00",
+      "source": "src/matched/engine/bank_0088_w2.c",
+      "kind": "ehscoped_holder",
+      "note": "A: t.m(b,strlen(c),strlen(d)); return result",
+      "relocations": {
+        "__ehhandler$_FUN_008a2f00": "0x009afecd",
+        "___security_cookie": "0x00ace428",
+        "??0W2Holder@@QAE@PAX@Z": "0x008cdfd0",
+        "_w2_strlen": "0x008a5ab0",
+        "?m8cf450@W2Holder@@QAEDPBDII@Z": "0x008cf450",
+        "??1W2Holder@@QAE@XZ": "0x008cdfe0"
+      },
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/GS",
+        "/EHs"
+      ]
+    },
+    {
+      "address": "0x008a2f90",
+      "size": 121,
+      "symbol": "_FUN_008a2f90",
+      "source": "src/matched/engine/bank_0088_w2.c",
+      "kind": "ehscoped_holder",
+      "note": "C: t.m(b,c,d) with float d passed on stack",
+      "relocations": {
+        "__ehhandler$_FUN_008a2f90": "0x009afef0",
+        "___security_cookie": "0x00ace428",
+        "??0W2Holder@@QAE@PAX@Z": "0x008cdfd0",
+        "?m8d0d80@W2Holder@@QAEDPBDIM@Z": "0x008d0d80",
+        "??1W2Holder@@QAE@XZ": "0x008cdfe0"
+      },
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/GS",
+        "/EHs"
+      ]
+    },
+    {
+      "address": "0x008a3010",
+      "size": 136,
+      "symbol": "_FUN_008a3010",
+      "source": "src/matched/engine/bank_0088_w2.c",
+      "kind": "ehscoped_holder",
+      "note": "A: t.m(b,strlen(c),strlen(d)); return result",
+      "relocations": {
+        "__ehhandler$_FUN_008a3010": "0x009aff13",
+        "___security_cookie": "0x00ace428",
+        "??0W2Holder@@QAE@PAX@Z": "0x008cdfd0",
+        "_w2_strlen": "0x008a5ab0",
+        "?m8cf650@W2Holder@@QAEDPBDII@Z": "0x008cf650",
+        "??1W2Holder@@QAE@XZ": "0x008cdfe0"
+      },
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/GS",
+        "/EHs"
+      ]
+    },
+    {
+      "address": "0x008a30a0",
+      "size": 136,
+      "symbol": "_FUN_008a30a0",
+      "source": "src/matched/engine/bank_0088_w2.c",
+      "kind": "ehscoped_holder",
+      "note": "A: t.m(b,strlen(c),strlen(d)); return result",
+      "relocations": {
+        "__ehhandler$_FUN_008a30a0": "0x009aff36",
+        "___security_cookie": "0x00ace428",
+        "??0W2Holder@@QAE@PAX@Z": "0x008cdfd0",
+        "_w2_strlen": "0x008a5ab0",
+        "?m8cf7e0@W2Holder@@QAEDPBDII@Z": "0x008cf7e0",
+        "??1W2Holder@@QAE@XZ": "0x008cdfe0"
+      },
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/GS",
+        "/EHs"
+      ]
+    },
+    {
+      "address": "0x008a3130",
+      "size": 136,
+      "symbol": "_FUN_008a3130",
+      "source": "src/matched/engine/bank_0088_w2.c",
+      "kind": "ehscoped_holder",
+      "note": "A: t.m(b,strlen(c),strlen(d)); return result",
+      "relocations": {
+        "__ehhandler$_FUN_008a3130": "0x009aff59",
+        "___security_cookie": "0x00ace428",
+        "??0W2Holder@@QAE@PAX@Z": "0x008cdfd0",
+        "_w2_strlen": "0x008a5ab0",
+        "?m8d1e20@W2Holder@@QAEDPBDII@Z": "0x008d1e20",
+        "??1W2Holder@@QAE@XZ": "0x008cdfe0"
+      },
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/GS",
+        "/EHs"
+      ]
+    },
+    {
+      "address": "0x008a31c0",
+      "size": 124,
+      "symbol": "_FUN_008a31c0",
+      "source": "src/matched/engine/bank_0088_w2.c",
+      "kind": "ehscoped_holder",
+      "note": "D: t.m(b,c,p[0],p[1]); p is 4th pointer arg",
+      "relocations": {
+        "__ehhandler$_FUN_008a31c0": "0x009aff7c",
+        "___security_cookie": "0x00ace428",
+        "??0W2Holder@@QAE@PAX@Z": "0x008cdfd0",
+        "?m8d0e50@W2Holder@@QAEDPBDIII@Z": "0x008d0e50",
+        "??1W2Holder@@QAE@XZ": "0x008cdfe0"
+      },
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/GS",
+        "/EHs"
+      ]
+    },
+    {
+      "address": "0x008a3260",
+      "size": 118,
+      "symbol": "_FUN_008a3260",
+      "source": "src/matched/engine/bank_0088_w2.c",
+      "kind": "ehscoped_holder",
+      "note": "E: t.m(b,c,d); three stack args",
+      "relocations": {
+        "__ehhandler$_FUN_008a3260": "0x009aff9f",
+        "___security_cookie": "0x00ace428",
+        "??0W2Holder@@QAE@PAX@Z": "0x008cdfd0",
+        "?m8d0bf0@W2Holder@@QAEDPBDII@Z": "0x008d0bf0",
+        "??1W2Holder@@QAE@XZ": "0x008cdfe0"
+      },
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/GS",
+        "/EHs"
+      ]
+    },
+    {
+      "address": "0x008a32e0",
+      "size": 118,
+      "symbol": "_FUN_008a32e0",
+      "source": "src/matched/engine/bank_0088_w2.c",
+      "kind": "ehscoped_holder",
+      "note": "E: t.m(b,c,d); three stack args",
+      "relocations": {
+        "__ehhandler$_FUN_008a32e0": "0x009affc2",
+        "___security_cookie": "0x00ace428",
+        "??0W2Holder@@QAE@PAX@Z": "0x008cdfd0",
+        "?m8d0cb0@W2Holder@@QAEDPBDII@Z": "0x008d0cb0",
+        "??1W2Holder@@QAE@XZ": "0x008cdfe0"
+      },
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/GS",
+        "/EHs"
+      ]
+    },
+    {
+      "address": "0x008a3360",
+      "size": 133,
+      "symbol": "_FUN_008a3360",
+      "source": "src/matched/engine/bank_0088_w2.c",
+      "kind": "ehscoped_holder",
+      "note": "F: t.m(b,c,d,e,f,g); six stack args",
+      "relocations": {
+        "__ehhandler$_FUN_008a3360": "0x009affe5",
+        "___security_cookie": "0x00ace428",
+        "??0W2Holder@@QAE@PAX@Z": "0x008cdfd0",
+        "?m8d0b70@W2Holder@@QAEDPBDIIIII@Z": "0x008d0b70",
+        "??1W2Holder@@QAE@XZ": "0x008cdfe0"
+      },
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/GS",
+        "/EHs"
+      ]
+    },
+    {
+      "address": "0x008a33f0",
+      "size": 128,
+      "symbol": "_FUN_008a33f0",
+      "source": "src/matched/engine/bank_0088_w2.c",
+      "kind": "ehscoped_holder",
+      "note": "G: t.m(b,c,d,e,f); five stack args",
+      "relocations": {
+        "__ehhandler$_FUN_008a33f0": "0x009b0008",
+        "___security_cookie": "0x00ace428",
+        "??0W2Holder@@QAE@PAX@Z": "0x008cdfd0",
+        "?m8cebd0@W2Holder@@QAEDPBDIIII@Z": "0x008cebd0",
+        "??1W2Holder@@QAE@XZ": "0x008cdfe0"
+      },
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/GS",
+        "/EHs"
+      ]
+    },
+    {
+      "address": "0x008a3470",
+      "size": 128,
+      "symbol": "_FUN_008a3470",
+      "source": "src/matched/engine/bank_0088_w2.c",
+      "kind": "ehscoped_holder",
+      "note": "G: t.m(b,c,d,e,f); five stack args",
+      "relocations": {
+        "__ehhandler$_FUN_008a3470": "0x009b002b",
+        "___security_cookie": "0x00ace428",
+        "??0W2Holder@@QAE@PAX@Z": "0x008cdfd0",
+        "?m8ced10@W2Holder@@QAEDPBDIIII@Z": "0x008ced10",
+        "??1W2Holder@@QAE@XZ": "0x008cdfe0"
+      },
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/GS",
+        "/EHs"
+      ]
+    },
+    {
+      "address": "0x008a3540",
+      "size": 108,
+      "symbol": "_FUN_008a3540",
+      "source": "src/matched/engine/bank_0088_w2.c",
+      "kind": "ehscoped_holder",
+      "note": "H: t.m(b); single arg",
+      "relocations": {
+        "__ehhandler$_FUN_008a3540": "0x009b004e",
+        "___security_cookie": "0x00ace428",
+        "??0W2Holder@@QAE@PAX@Z": "0x008cdfd0",
+        "?m8cdff0@W2Holder@@QAEDPBD@Z": "0x008cdff0",
+        "??1W2Holder@@QAE@XZ": "0x008cdfe0"
+      },
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/GS",
+        "/EHs"
+      ]
+    },
+    {
+      "address": "0x008a35b0",
+      "size": 115,
+      "symbol": "_FUN_008a35b0",
+      "source": "src/matched/engine/bank_0088_w2.c",
+      "kind": "ehscoped_holder",
+      "note": "I: t.m(b,c) != 0 (int result)",
+      "relocations": {
+        "__ehhandler$_FUN_008a35b0": "0x009b0071",
+        "___security_cookie": "0x00ace428",
+        "??0W2Holder@@QAE@PAX@Z": "0x008cdfd0",
+        "?m8cfea0@W2Holder@@QAEHPBDI@Z": "0x008cfea0",
+        "??1W2Holder@@QAE@XZ": "0x008cdfe0"
+      },
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/GS",
+        "/EHs"
+      ]
+    },
+    {
+      "address": "0x008a3670",
+      "size": 136,
+      "symbol": "_FUN_008a3670",
+      "source": "src/matched/engine/bank_0088_w2.c",
+      "kind": "ehscoped_holder",
+      "note": "A: t.m(b,strlen(c),strlen(d)); return result",
+      "relocations": {
+        "__ehhandler$_FUN_008a3670": "0x009b0094",
+        "___security_cookie": "0x00ace428",
+        "??0W2Holder@@QAE@PAX@Z": "0x008cdfd0",
+        "_w2_strlen": "0x008a5ab0",
+        "?m8d2080@W2Holder@@QAEDPBDII@Z": "0x008d2080",
+        "??1W2Holder@@QAE@XZ": "0x008cdfe0"
+      },
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/GS",
+        "/EHs"
+      ]
+    },
+    {
+      "address": "0x008a3700",
+      "size": 118,
+      "symbol": "_FUN_008a3700",
+      "source": "src/matched/engine/bank_0088_w2.c",
+      "kind": "ehscoped_holder",
+      "note": "J: t.m(b,strlen(c)); result discarded, returns 0",
+      "relocations": {
+        "__ehhandler$_FUN_008a3700": "0x009b00b7",
+        "___security_cookie": "0x00ace428",
+        "??0W2Holder@@QAE@PAX@Z": "0x008cdfd0",
+        "_w2_strlen": "0x008a5ab0",
+        "?m8ce0e0@W2Holder@@QAEXPBDI@Z": "0x008ce0e0",
+        "??1W2Holder@@QAE@XZ": "0x008cdfe0"
+      },
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/GS",
+        "/EHs"
+      ]
+    },
+    {
+      "address": "0x008a3780",
+      "size": 109,
+      "symbol": "_FUN_008a3780",
+      "source": "src/matched/engine/bank_0088_w2.c",
+      "kind": "ehscoped_holder",
+      "note": "K: t.m(b,c); result discarded, returns 0",
+      "relocations": {
+        "__ehhandler$_FUN_008a3780": "0x009b00da",
+        "___security_cookie": "0x00ace428",
+        "??0W2Holder@@QAE@PAX@Z": "0x008cdfd0",
+        "?m8ce640@W2Holder@@QAEXPBDI@Z": "0x008ce640",
+        "??1W2Holder@@QAE@XZ": "0x008cdfe0"
+      },
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/GS",
+        "/EHs"
+      ]
+    },
+    {
+      "address": "0x008a37f0",
+      "size": 137,
+      "symbol": "_FUN_008a37f0",
+      "source": "src/matched/engine/bank_0088_w2.c",
+      "kind": "ehscoped_holder",
+      "note": "L: t.m(b,c,strlen(d),strlen(e)); result discarded, returns 0",
+      "relocations": {
+        "__ehhandler$_FUN_008a37f0": "0x009b00fd",
+        "___security_cookie": "0x00ace428",
+        "??0W2Holder@@QAE@PAX@Z": "0x008cdfd0",
+        "_w2_strlen": "0x008a5ab0",
+        "?m8cef60@W2Holder@@QAEXPBD0II@Z": "0x008cef60",
+        "??1W2Holder@@QAE@XZ": "0x008cdfe0"
+      },
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/GS",
+        "/EHs"
+      ]
+    },
+    {
+      "address": "0x008a3a90",
+      "size": 361,
+      "symbol": "?FUN_008a3a90@@YAXPAXPAUScene@@@Z",
+      "source": "src/matched/engine/bank_0088_w3.cpp",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/EHsc"
+      ],
+      "kind": "nxu_save_group_flags",
+      "note": "cdecl saveGroupFlags(collection, NxScene*); 368 bytes, unit is 7 bytes short (Ghidra dropped the epilogue). 32x32 group-collision flags, new NxActorGroupPair[gcount] + assert(count==gcount), then by-value NxGroupsMask16 returns and setFilterOps by reference",
+      "relocations": {
+        "_FUN_008a3260": "0x008a3260",
+        "_FUN_008a32e0": "0x008a32e0",
+        "_FUN_008a3360": "0x008a3360",
+        "??_U@YAPAXI@Z": "0x00820e70",
+        "??3@YAXPAX@Z": "0x00821090"
+      }
+    },
+    {
+      "address": "0x008a4330",
+      "size": 201,
+      "symbol": "?FUN_008a4330@@YA_NPAXPAUIface@@PBD2@Z",
+      "source": "src/matched/engine/bank_0088_w3.cpp",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/EHsc"
+      ],
+      "kind": "physx_scene_desc_load",
+      "note": "cdecl bool(void*,Iface*,char*,char*); local 0xb0 NxSceneDesc + Helper with dtor (C++ EH frame); Intern() results pushed as arguments",
+      "relocations": {
+        "__ehhandler$?FUN_008a4330@@YA_NPAXPAUIface@@PBD2@Z": "0x009b0146",
+        "___security_cookie": "0x00ace428",
+        "??0Desc@@QAE@XZ": "0x007326c0",
+        "??0Helper@@QAE@PAX@Z": "0x008cdfd0",
+        "??1Helper@@QAE@XZ": "0x008cdfe0",
+        "?Load@Helper@@QAE_NPBUDesc@@PBD1@Z": "0x008ce880",
+        "_FUN_008a5ab0": "0x008a5ab0"
+      }
+    },
+    {
+      "address": "0x008a55e0",
+      "size": 372,
+      "symbol": "_FUN_008a55e0",
+      "source": "src/matched/engine/bank_0088_y2.cpp",
+      "kind": "save_collection",
+      "note": "save NxuPhysicsCollection: intern sid unless already set, version 0x11c/0x67, debug render, then XML path (mode 2) or a Stream ctor/dtor pair (file vs binary)",
+      "relocations": {
+        "??0Stream@@QAE@PBD_N0II@Z": "0x008da030",
+        "??1Stream@@QAE@XZ": "0x008da4c0",
+        "?load@Coll@@QAEXPAUStream@@H@Z": "0x008c71c0",
+        "_FUN_008a2650": "0x008a2650",
+        "_FUN_008a4740": "0x008a4740",
+        "_FUN_008a5ab0": "0x008a5ab0",
+        "_DAT_00c12778": "0x00c12778",
+        "_DAT_00c12779": "0x00c12779",
+        "_DAT_00ad1354": "0x00ad1354",
+        "_DAT_00ad1358": "0x00ad1358",
+        "_DAT_00ad15ca": "0x00ad15ca",
+        "??_C@_02GMLFBBN@wb?$AA@": "0x009f5e20",
+        "__ehhandler$_FUN_008a55e0": "0x009b02c2",
+        "___security_cookie": "0x00ace428",
+        "@__security_check_cookie@4": "0x0083dd5a"
+      },
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/EHs"
+      ]
+    },
+    {
+      "address": "0x008a5a70",
+      "size": 64,
+      "symbol": "?cleanup@E@@QAEXXZ",
+      "source": "src/matched/engine/bank_0088_methods.cpp",
+      "kind": "cleanup",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "note": "free two pointers, zero four fields",
+      "relocations": {
+        "?gamefree@@YAXPAX@Z": "0x821090"
+      }
+    },
+    {
+      "address": "0x008a5b70",
+      "size": 65,
+      "symbol": "_FUN_008a5b70",
+      "source": "src/matched/engine/bank_0088_w4.c",
+      "kind": "string_pool_free",
+      "note": "frees the 00c12788 intern pool, zeroes head/count/bytes",
+      "relocations": {
+        "_DAT_00c12788": "0x00c12788",
+        "_DAT_00c1278c": "0x00c1278c",
+        "_DAT_00c12790": "0x00c12790"
+      },
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008a5bc0",
+      "size": 90,
+      "symbol": "_FUN_008a5bc0",
+      "source": "src/matched/engine/bank_0088_w4.c",
+      "kind": "string_map_lookup",
+      "note": "strcmp walk of the 00c12794 map, returns node->value or 0",
+      "relocations": {
+        "_DAT_00c12794": "0x00c12794"
+      },
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008a5c90",
+      "size": 65,
+      "symbol": "_FUN_008a5c90",
+      "source": "src/matched/engine/bank_0088_w4.c",
+      "kind": "string_map_free",
+      "note": "frees the 00c12794 name->value map, zeroes head/count/bytes",
+      "relocations": {
+        "_DAT_00c12794": "0x00c12794",
+        "_DAT_00c12798": "0x00c12798",
+        "_DAT_00c1279c": "0x00c1279c"
+      },
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008a5ce0",
+      "size": 99,
+      "symbol": "_FUN_008a5ce0",
+      "source": "src/matched/engine/bank_0088_w4b.cpp",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "kind": "log_format_1",
+      "note": "vsprintf into an 0x800 stack buffer, then logger->slot1(1, buffer); /GS cookie",
+      "relocations": {
+        "_DAT_00c12780": "0x00c12780",
+        "__security_cookie": "0x00ace428",
+        "@__security_check_cookie@4": "0x0083dd5a"
+      }
+    },
+    {
+      "address": "0x008a5d50",
+      "size": 99,
+      "symbol": "_FUN_008a5d50",
+      "source": "src/matched/engine/bank_0088_w4b.cpp",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "kind": "log_format_0",
+      "note": "same helper with level 0",
+      "relocations": {
+        "_DAT_00c12780": "0x00c12780",
+        "__security_cookie": "0x00ace428",
+        "@__security_check_cookie@4": "0x0083dd5a"
+      }
+    },
+    {
+      "address": "0x008a5dc0",
+      "size": 218,
+      "symbol": "@FUN_008a5dc0@16",
+      "source": "src/matched/engine/bank_0088_z2.cpp",
+      "kind": "quat_to_angle_axis",
+      "note": "thiscall quat -> (angle, axis): acos path (double a, 2.0f*(float)a), then sqrt(1-w*w) with y/s,z/s temps; zero case stores the canonical (1,0,0) from the compare's 0.0f",
+      "relocations": {
+        "__CIacos": "0x0083e2b0",
+        "__CIsqrt": "0x0083e298",
+        "_DAT_00a3fc40": "0x00a3fc40",
+        "__real@bf800000": "0x009ce334",
+        "__real@404ca5dc1a63c1f8": "0x009db3f8"
+      },
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008a5ea0",
+      "size": 379,
+      "symbol": "@FUN_008a5ea0@12",
+      "source": "src/matched/engine/bank_0088_z2.cpp",
+      "kind": "mat33_to_quat",
+      "note": "thiscall 3x3 row-major matrix -> quaternion; trace branch with 0.5/1.0 double literals, largest-diagonal branch with i/j=(1<<i)&3/k=(1<<j)&3",
+      "relocations": {
+        "__CIsqrt": "0x0083e298",
+        "__real@3ff0000000000000": "0x009ff3e0",
+        "__real@3fe0000000000000": "0x009d11c8"
+      },
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008a6020",
+      "size": 63,
+      "symbol": "_FUN_008a6020",
+      "source": "src/matched/engine/bank_0088_w4.c",
+      "kind": "switch_map_9",
+      "note": "dense switch x-33 -> 0..7, default 2; compiler jump table follows the unit",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008a6090",
+      "size": 82,
+      "symbol": "_FUN_008a6090",
+      "source": "src/matched/engine/bank_0088_w4.c",
+      "kind": "switch_map_sparse",
+      "note": "sparse switch 46..67 -> 0..9, default 8; byte index table + jump table follow the unit",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008a6130",
+      "size": 27,
+      "symbol": "_FUN_008a6130",
+      "source": "src/matched/engine/bank_0088_w4b.cpp",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "kind": "forward_thunk",
+      "note": "forwards (a,b,c) to thiscall 008a8030 with an uninitialised 4-byte stack slot as receiver",
+      "relocations": {
+        "_FUN_008a8030": "0x008a8030"
+      }
+    },
+    {
+      "address": "0x008a6220",
+      "size": 56,
+      "symbol": "_FUN_008a6220",
+      "source": "src/matched/engine/bank_0088_w4.c",
+      "kind": "string_table_reset",
+      "note": "thiscall Table reset: free list, zero head/count/bytes",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008a6260",
+      "size": 75,
+      "symbol": "_FUN_008a6260@4",
+      "source": "src/matched/engine/bank_0088_w4.c",
+      "kind": "ring_buffer_copy",
+      "note": "stdcall; copies into the next of four 512-byte ring buffers at 00c127a0, blanks to underscores",
+      "relocations": {
+        "_DAT_00c12fa0": "0x00c12fa0",
+        "_DAT_00c127a0": "0x00c127a0"
+      },
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008a62b0",
+      "size": 189,
+      "symbol": "_FUN_008a62b0@4",
+      "source": "src/matched/engine/bank_0088_w4.c",
+      "kind": "float_to_string",
+      "note": "stdcall float->string: 16x64-byte ring at 00c12fa8, index 00c133a8; FLT_MIN/FLT_MAX/1/0/-1 special cases; sprintf(\"%.9f\") + zero trim in the cold block at 008a636d (same symbol)",
+      "relocations": {
+        "_DAT_00c133a8": "0x00c133a8",
+        "_DAT_00c12fa8": "0x00c12fa8",
+        "??_C@_02PGHGPEOM@?91?$AA@": "0x00a3fc54",
+        "??_C@_01LFCBOECM@?4?$AA@": "0x009ed8f8"
+      },
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008a63d0",
+      "size": 173,
+      "symbol": "?FUN_008a63d0@@YGHPBDHH@Z",
+      "source": "src/matched/engine/bank_0088_w5.c",
+      "kind": "collada_make_id",
+      "note": "__stdcall; builds/interns a COLLADA id, /GS stack cookie, asserts wasNew",
+      "relocations": {
+        "_sprintf": "0x9cc508",
+        "__imp__sprintf": "0x9cc508",
+        "__imp__wassert": "0x9cc32c",
+        "_wassert": "0x9cc32c",
+        "?intern@Interner@@QAEHPBDPAD@Z": "0x008a6150",
+        "?g_interner@@3UInterner@@A": "0x00c133ac",
+        "___security_cookie": "0x00ace428",
+        "__security_cookie": "0x00ace428",
+        "@__security_check_cookie@4": "0x0083dd5a"
+      },
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008a6480",
+      "size": 238,
+      "symbol": "?instance_rigid_body@Pool@@QAEXPAX0@Z",
+      "source": "src/matched/engine/bank_0088_w5.c",
+      "kind": "collada_rigid_body",
+      "note": "Pool member (ECX=string pool); writes <instance_rigid_body> + velocities",
+      "relocations": {
+        "_FUN_008a8af0": "0x008a8af0",
+        "?nm@Pool@@QAEPADPBD@Z": "0x008a6260",
+        "?num@Pool@@QAEPADM@Z": "0x008a62b0"
+      },
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008a6570",
+      "size": 320,
+      "symbol": "?node_transform@Pool@@QAEXHPAX0@Z",
+      "source": "src/matched/engine/bank_0088_w5.c",
+      "kind": "collada_node_transform",
+      "note": "Pool member (ECX=pool); <translate>/<rotate>; real body is 331 bytes, units.json stops mid-epilogue (11 bytes shorter)",
+      "relocations": {
+        "_FUN_008a8af0": "0x008a8af0",
+        "?num@Pool@@QAEPADM@Z": "0x008a62b0",
+        "?getMatrix@NodeSrc@@QAEXPAUFrame4@@@Z": "0x008a5ea0",
+        "?getRotation@Frame4@@QAEXPAM0@Z": "0x008a5dc0",
+        "_g_indent_pad": "0x9cead0"
+      },
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008a66c0",
+      "size": 720,
+      "symbol": "?shape_element@Pool@@QAEXPAX0H@Z",
+      "source": "src/matched/engine/bank_0088_w5.c",
+      "kind": "collada_shape",
+      "note": "Pool member; <shape> block + per-shape-type body; 7-entry jump table is emitted after the unit at 0x8a6990",
+      "relocations": {
+        "_FUN_008a8af0": "0x008a8af0",
+        "?num@Pool@@QAEPADM@Z": "0x008a62b0",
+        "?node_transform@Pool@@QAEXHPAX0@Z": "0x008a6570",
+        "_FUN_008d7a10": "0x008d7a10",
+        "_FUN_008d7a90": "0x008d7a90",
+        "_FUN_008a6020": "0x008a6020"
+      },
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008a69b0",
+      "size": 189,
+      "symbol": "?joint_drive@Pool@@QAEXPAXPBD0@Z",
+      "source": "src/matched/engine/bank_0088_w5.c",
+      "kind": "collada_joint_drive",
+      "note": "Pool member; <NxJointDriveDesc> block, drive-type enum 1/2/3",
+      "relocations": {
+        "_FUN_008a8af0": "0x008a8af0",
+        "?num@Pool@@QAEPADM@Z": "0x008a62b0"
+      },
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008a7460",
+      "size": 236,
+      "symbol": "?physics_material@Pool@@QAEXPAX0HH@Z",
+      "source": "src/matched/engine/bank_0088_y3.cpp",
+      "kind": "collada_physics_material",
+      "note": "Pool member; <physics_material> with 512-byte sprintf buffer and /GS cookie",
+      "relocations": {
+        "_FUN_008a8af0": "0x008a8af0",
+        "?num@Pool@@QAEPADM@Z": "0x008a62b0",
+        "_sprintf": "0x9cc508",
+        "__imp__sprintf": "0x9cc508",
+        "___security_cookie": "0x00ace428",
+        "__security_cookie": "0x00ace428",
+        "@__security_check_cookie@4": "0x0083dd5a"
+      },
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008a7550",
+      "size": 420,
+      "symbol": "?library_materials@Pool@@QAEXPAX@Z",
+      "source": "src/matched/engine/bank_0088_y3.cpp",
+      "kind": "collada_library_materials",
+      "note": "Pool member (ECX unused); static <library_materials>/<library_effects> block",
+      "relocations": {
+        "_FUN_008a8af0": "0x008a8af0"
+      },
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008a7970",
+      "size": 111,
+      "symbol": "?visual_scene@Pool@@QAEXPAX0H@Z",
+      "source": "src/matched/engine/bank_0088_y3.cpp",
+      "kind": "collada_visual_scene",
+      "note": "Pool member; <visual_scene> wrapper looping node_element",
+      "relocations": {
+        "_FUN_008a8af0": "0x008a8af0",
+        "?node_element@Pool@@QAEXPAX0@Z": "0x008a7700"
+      },
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008a79e0",
+      "size": 927,
+      "symbol": "?rigid_body@Pool@@QAEXPAX0H@Z",
+      "source": "src/matched/engine/bank_0088_y3.cpp",
+      "kind": "collada_rigid_body_full",
+      "note": "Pool member; <rigid_body> with material, shapes, mass/inertia and PhysX technique extras",
+      "relocations": {
+        "_FUN_008a8af0": "0x008a8af0",
+        "?nm@Pool@@QAEPADPBD@Z": "0x008a6260",
+        "?num@Pool@@QAEPADM@Z": "0x008a62b0",
+        "?shape_element@Pool@@QAEXPAX0H@Z": "0x008a66c0",
+        "?node_transform@Pool@@QAEXHPAX0@Z": "0x008a6570",
+        "_g_true": "0x009db260",
+        "_g_false": "0x009db258"
+      },
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008a8790",
+      "size": 165,
+      "symbol": "??0Stream@@QAE@PBD0HH@Z",
+      "source": "src/matched/engine/bank_0088_y4.cpp",
+      "kind": "stream_ctor",
+      "note": "NXU_File.cpp Stream::Stream(const char *name, const char *mode, int buf, int len); zeroes owned/flag/fp/buf/size/pos in that store order, \"wmem\" mode allocates a 1,000,000-byte memory buffer, otherwise fopen(name, mode), then strncpy the name into +0x11 (0x200 bytes); returns this",
+      "relocations": {
+        "??2@YAPAXI@Z": "0x820e70"
+      },
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/EHs"
+      ]
+    },
+    {
+      "address": "0x008a8840",
+      "size": 140,
+      "symbol": "@FUN_008a8840@16",
+      "source": "src/matched/engine/bank_0088_y4.cpp",
+      "kind": "stream_write_block",
+      "note": "Stream::writeBlock(const void *, unsigned) thiscall ret 8; grows the owned memory buffer to max(size,n)+0x1e8480 with operator new/memcpy/operator delete when pos+n >= size, then memcpy(buf+pos, src, n) and pos += n; returns int 1/0",
+      "relocations": {
+        "??2@YAPAXI@Z": "0x820e70",
+        "??3@YAXPAX@Z": "0x821090",
+        "_memcpy": "0x0083e29e"
+      },
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/EHs"
+      ]
+    },
+    {
+      "address": "0x008a8a70",
+      "size": 57,
+      "symbol": "_FUN_008a8a70",
+      "source": "src/matched/engine/bank_0088_x1.cpp",
+      "kind": "stream_destroy",
+      "note": "cdecl; NXU stream dtor: operator delete(buf) when owned, fclose(fp), operator delete(self)",
+      "relocations": {
+        "??3@YAXPAX@Z": "0x821090",
+        "__imp__fclose": "0x9cc524"
+      },
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/EHs"
+      ]
+    },
+    {
+      "address": "0x008a8ab0",
+      "size": 31,
+      "symbol": "?FUN_008a8ab0@@YAHPAUC@@HH0@Z",
+      "source": "src/matched/engine/bank_0088_methods.cpp",
+      "kind": "wrapper",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "?g@C@@QAEHPAU1@HH@Z": "0x8a88d0"
+      },
+      "note": "wrapper: conditional call to method at 0x8a88d0"
+    },
+    {
+      "address": "0x008a8ad0",
+      "size": 31,
+      "symbol": "?FUN_008a8ad0@@YAHPAUD@@HH0@Z",
+      "source": "src/matched/engine/bank_0088_methods.cpp",
+      "kind": "wrapper",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "?g@D@@QAEHPAU1@HH@Z": "0x8a8960"
+      },
+      "note": "conditional call to method at 0x8a8960"
+    },
+    {
+      "address": "0x008a8ba0",
+      "size": 26,
+      "symbol": "?FUN_008a8ba0@@YAHPAUC@@HH@Z",
+      "source": "src/matched/engine/bank_0088_methods.cpp",
+      "kind": "wrapper",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "?g@C@@QAEHHH@Z": "0x8a89d0"
+      },
+      "note": "wrapper: conditional call to method at 0x8a89d0"
+    },
+    {
+      "address": "0x008a8bc0",
+      "size": 30,
+      "symbol": "_FUN_008a8bc0",
+      "source": "src/matched/engine/bank_0088_x1.cpp",
+      "kind": "stream_tell",
+      "note": "cdecl; ftell(fp) as a tail jmp, else the memory cursor at +0xc",
+      "relocations": {
+        "__imp__ftell": "0x9cc538"
+      },
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/EHs"
+      ]
+    },
+    {
+      "address": "0x008a8cb0",
+      "size": 38,
+      "symbol": "_FUN_008a8cb0",
+      "source": "src/matched/engine/bank_0088_misc.c",
+      "kind": "leaf",
+      "note": "reads field, writes out-param and byte flag"
+    },
+    {
+      "address": "0x008a8ce0",
+      "size": 201,
+      "symbol": "_FUN_008a8ce0",
+      "source": "src/matched/engine/bank_0088_x1.cpp",
+      "kind": "stream_create",
+      "note": "new Stream(name,mode,a,b) over a 0x214-byte class; the throwing ctor is what emits the C++ EH frame + /GS frame. Keeps the stream when a!=0 || buf || fp, else destroys and returns 0. The inline destroy passes 0 to operator delete(buf) because the guard proved buf==0.",
+      "relocations": {
+        "??2@YAPAXI@Z": "0x820e70",
+        "??3@YAXPAX@Z": "0x821090",
+        "??0Stream@@QAE@PBD0HH@Z": "0x008a8790",
+        "__imp__fclose": "0x9cc524",
+        "__ehhandler$_FUN_008a8ce0": "0x009b032b",
+        "___security_cookie": "0xace428",
+        "__security_cookie": "0xace428"
+      },
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/EHs"
+      ]
+    },
+    {
+      "address": "0x008a8db0",
+      "size": 93,
+      "symbol": "@FUN_008a8db0@12",
+      "source": "src/matched/engine/bank_0088_x1.cpp",
+      "kind": "mat34_to_4x4",
+      "note": "__fastcall (this=ECX source, one stack arg dst, ret 4); NxMat34 -> row-major 4x4, bottom row 0,0,0,1",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/EHs"
+      ]
+    },
+    {
+      "address": "0x008a9050",
+      "size": 9,
+      "symbol": "?clear@NxEffectorDesc@@QAEXXZ",
+      "source": "src/matched/engine/bank_0088_methods.cpp",
+      "kind": "thiscall",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "note": "NxEffectorDesc: clear two fields"
+    },
+    {
+      "address": "0x008a9070",
+      "size": 62,
+      "symbol": "?FUN_008a9070@@YIXPAUEffectorDesc@@H@Z",
+      "source": "src/matched/engine/bank_0088_w6.c",
+      "kind": "desc_clear",
+      "note": "NxSpringAndDamperEffectorDesc::setToDefault",
+      "relocations": {
+        "?setToDefault@NxJointDescBase@@QAEXXZ": "0x00747f00"
+      },
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008a90b0",
+      "size": 51,
+      "symbol": "?FUN_008a90b0@@YIXPAUShapeDesc@@H@Z",
+      "source": "src/matched/engine/bank_0088_w6.c",
+      "kind": "desc_clear",
+      "note": "NxForceFieldShapeDesc::setToDefault",
+      "relocations": {
+        "?setToDefault@NxJointDescBase@@QAEXXZ": "0x00747f00"
+      },
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008a90f0",
+      "size": 140,
+      "symbol": "?FUN_008a90f0@@YIXPAUBigDesc@@H@Z",
+      "source": "src/matched/engine/bank_0088_w6.c",
+      "kind": "desc_clear",
+      "note": "large descriptor clear",
+      "relocations": {
+        "?setToDefault@NxJointDescBase@@QAEXXZ": "0x00747f00"
+      },
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008a9190",
+      "size": 62,
+      "symbol": "?FUN_008a9190@@YIXPAUBoxShapeDesc@@H@Z",
+      "source": "src/matched/engine/bank_0088_w6.c",
+      "kind": "desc_clear",
+      "note": "NxBoxForceFieldShapeDesc::setToDefault",
+      "relocations": {
+        "?setToDefault@NxJointDescBase@@QAEXXZ": "0x00747f00"
+      },
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008a9250",
+      "size": 54,
+      "symbol": "?FUN_008a9250@@YIXPAUConvexShapeDesc@@H@Z",
+      "source": "src/matched/engine/bank_0088_w6.c",
+      "kind": "desc_clear",
+      "note": "NxConvexForceFieldShapeDesc::setToDefault",
+      "relocations": {
+        "?setToDefault@NxJointDescBase@@QAEXXZ": "0x00747f00"
+      },
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
       "address": "0x008a92a0",
       "size": 5,
       "symbol": "_FUN_008a92a0",
@@ -1181,6 +2794,1719 @@
       "kind": "tail_thunk",
       "target": "0x00747f00",
       "note": "single jmp; ABI passthrough, signature not reconstructed"
+    },
+    {
+      "address": "0x008a92b0",
+      "size": 117,
+      "symbol": "?FUN_008a92b0@@YIXPAUSphericalDesc@@H@Z",
+      "source": "src/matched/engine/bank_0088_w6.c",
+      "kind": "desc_clear",
+      "relocations": {
+        "?setToDefault@NxJointDescBase@@QAEXXZ": "0x00747f00"
+      },
+      "note": "NxSphericalJointDesc::setToDefault; calls NxJointDesc::setToDefault",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008a9330",
+      "size": 43,
+      "symbol": "?FUN_008a9330@@YIXPAUDistanceDesc@@H@Z",
+      "source": "src/matched/engine/bank_0088_w6.c",
+      "kind": "desc_clear",
+      "relocations": {
+        "?setToDefault@NxJointDescBase@@QAEXXZ": "0x00747f00"
+      },
+      "note": "NxDistanceJointDesc::setToDefault; calls NxJointDesc::setToDefault",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008a9360",
+      "size": 118,
+      "symbol": "?FUN_008a9360@@YIXPAUPulleyDesc@@H@Z",
+      "source": "src/matched/engine/bank_0088_w6.c",
+      "kind": "desc_clear",
+      "relocations": {
+        "?setToDefault@NxJointDescBase@@QAEXXZ": "0x00747f00",
+        "__CIsqrt": "0x0083e298"
+      },
+      "note": "NxPulleyJointDesc::setToDefault; tail-calls NxJointDesc::setToDefault",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008a9440",
+      "size": 166,
+      "symbol": "?FUN_008a9440@@YI_NPAM0@Z",
+      "source": "src/matched/engine/bank_0088_w6.c",
+      "kind": "mat34_cmp",
+      "note": "3x3 matrix equality: transposed 9-float stack copies from EDX then ECX, dword compare loop; object is 172 bytes, unit size short by 6 (epilogue)",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008a9580",
+      "size": 97,
+      "symbol": "?FUN_008a9580@@YI_NPAM0@Z",
+      "source": "src/matched/engine/bank_0088_w6.c",
+      "kind": "vec_eq",
+      "note": "six-float field equality (b first, then a); bool result variable",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008a9640",
+      "size": 646,
+      "symbol": "_FUN_008a9640",
+      "source": "src/matched/engine/bank_0088_y4.cpp",
+      "kind": "nx_parameter_name",
+      "note": "PhysX NxGetParameterName: unsigned switch 0..0x67 (103) returning the NX_* string table entries; the 104-entry absolute jump table follows the unit (+418 bytes). Source is `const char *name = 0; switch { case N: name = \"...\"; break; } return name;`, which is what makes MSVC sink the return into every case body",
+      "relocations": {},
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/EHs"
+      ]
+    },
+    {
+      "address": "0x008a9a70",
+      "size": 3455,
+      "symbol": "_FUN_008a9a70",
+      "source": "src/matched/engine/bank_0088_y4.cpp",
+      "kind": "nx_parameter_id",
+      "note": "PhysX NxGetParameter(const char *name, unsigned *param): flat else-if chain of 104 _stricmp() calls against the same NX_* strings as 0x008a9640, storing 0..0x67 and returning true; false for a null/unknown name. The importer pointer is hoisted into EDI and the bool result lives in BL",
+      "relocations": {},
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/EHs"
+      ]
+    },
+    {
+      "address": "0x008aa820",
+      "size": 123,
+      "symbol": "_FUN_008aa820",
+      "source": "src/matched/engine/bank_0088_w7.c",
+      "kind": "physx_name_to_enum",
+      "note": "NxShapeType name -> enum (NX_SCT_*); bool ret lives in BL, needs /TP + extern \"C\"",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008aa8f0",
+      "size": 189,
+      "symbol": "_FUN_008aa8f0",
+      "source": "src/matched/engine/bank_0088_w7.c",
+      "kind": "physx_name_to_enum",
+      "note": "NxPruningMode name -> enum 0..4 (NX_PRUNING_*)",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008aa9d0",
+      "size": 92,
+      "symbol": "_FUN_008aa9d0",
+      "source": "src/matched/engine/bank_0088_w7.c",
+      "kind": "physx_name_to_enum",
+      "note": "NxBroadPhaseType name -> enum (NX_BP_TYPE_SAP_*)",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008aaa30",
+      "size": 43,
+      "symbol": "_FUN_008aaa30",
+      "source": "src/matched/engine/bank_0088_w7.c",
+      "kind": "switch_static",
+      "note": "switch to a static string; jump table follows the unit (+33 verified bytes)",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008aab20",
+      "size": 62,
+      "symbol": "_FUN_008aab20",
+      "source": "src/matched/engine/bank_0088_w7.c",
+      "kind": "switch_static",
+      "note": "switch to a static string; byte index table + jump table (+62 verified bytes)",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008aaca0",
+      "size": 123,
+      "symbol": "_FUN_008aaca0",
+      "source": "src/matched/engine/bank_0088_w7.c",
+      "kind": "physx_name_to_enum",
+      "note": "axis name NX_X/NX_Y/NX_Z -> 0/1/2; same shape as 0x008aa820",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008aae20",
+      "size": 121,
+      "symbol": "_FUN_008aae20",
+      "source": "src/matched/engine/bank_0088_w7.c",
+      "kind": "switch_static",
+      "note": "flat 10-case switch; jump table after the unit (+43 verified bytes)",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008ab240",
+      "size": 60,
+      "symbol": "_FUN_008ab240",
+      "source": "src/matched/engine/bank_0088_w7.c",
+      "kind": "switch_static",
+      "note": "7-case switch; jump table after the unit (+28 verified bytes)",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008ab2a0",
+      "size": 254,
+      "symbol": "_FUN_008ab2a0",
+      "source": "src/matched/engine/bank_0088_w7.c",
+      "kind": "physx_name_to_enum",
+      "note": "NxFilterOp name -> enum 0..6 (NX_FILTEROP_*)",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008ab3c0",
+      "size": 92,
+      "symbol": "_FUN_008ab3c0",
+      "source": "src/matched/engine/bank_0088_w7.c",
+      "kind": "physx_name_to_enum",
+      "note": "NxTimeStepMethod name -> enum (NX_TIMESTEP_*)",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008ab440",
+      "size": 92,
+      "symbol": "_FUN_008ab440",
+      "source": "src/matched/engine/bank_0088_w7.c",
+      "kind": "physx_name_to_enum",
+      "note": "NxSimulationType name -> enum (NX_SIMULATION_*); same shape as 0x008ab3c0",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008ab4f0",
+      "size": 189,
+      "symbol": "_FUN_008ab4f0",
+      "source": "src/matched/engine/bank_0088_w7.c",
+      "kind": "physx_name_to_enum",
+      "note": "NxThreadPriority name -> enum 0..4 (NX_TP_*)",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008ab5b0",
+      "size": 121,
+      "symbol": "_FUN_008ab5b0",
+      "source": "src/matched/engine/bank_0088_w7.c",
+      "kind": "switch_static",
+      "note": "flat switch; jump table after the unit (+43 verified bytes)",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008ab800",
+      "size": 158,
+      "symbol": "_FUN_008ab800",
+      "source": "src/matched/engine/bank_0088_x5.cpp",
+      "kind": "physx_name_to_enum",
+      "note": "NxCombineMode name -> enum 0..3 (NX_CM_AVERAGE/MIN/MULTIPLY/MAX); bool ret in BL",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008ab8a0",
+      "size": 62,
+      "symbol": "_FUN_008ab8a0",
+      "source": "src/matched/engine/bank_0088_x5.cpp",
+      "kind": "physx_enum_to_name",
+      "note": "NxMaterialFlag -> name; compressed 32-byte index table + jump table after unit",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008ab9f0",
+      "size": 147,
+      "symbol": "_FUN_008ab9f0",
+      "source": "src/matched/engine/bank_0088_x5.cpp",
+      "kind": "physx_enum_to_name",
+      "note": "NxBodyFlag -> name; signed switch (int), table for 1..32 + compare chain for 0x40..0x800",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008abc60",
+      "size": 68,
+      "symbol": "_FUN_008abc60",
+      "source": "src/matched/engine/bank_0088_x5.cpp",
+      "kind": "physx_enum_to_name",
+      "note": "NxActorFlag -> name; 64-byte index table + jump table after unit",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008abf90",
+      "size": 74,
+      "symbol": "_FUN_008abf90",
+      "source": "src/matched/engine/bank_0088_x5.cpp",
+      "kind": "physx_enum_to_name",
+      "note": "NxCompartmentType (SW/HW x rigidbody/fluid/cloth/softbody) -> name",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008ac1a0",
+      "size": 299,
+      "symbol": "_FUN_008ac1a0",
+      "source": "src/matched/engine/bank_0088_x5.cpp",
+      "kind": "physx_enum_to_name",
+      "note": "NxShapeFlag (+ NxTriggerFlag low bits) -> name; signed switch, 21 cases",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008ac620",
+      "size": 68,
+      "symbol": "_FUN_008ac620",
+      "source": "src/matched/engine/bank_0088_x5.cpp",
+      "kind": "physx_enum_to_name",
+      "note": "NxWheelFlag -> name; same shape as 0x008abc60",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008ac7f0",
+      "size": 123,
+      "symbol": "_FUN_008ac7f0",
+      "source": "src/matched/engine/bank_0088_x5.cpp",
+      "kind": "physx_name_to_enum",
+      "note": "NxMeshPagingMode name -> enum 0..2 (NX_MESH_PAGING_*)",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008acb90",
+      "size": 123,
+      "symbol": "_FUN_008acb90",
+      "source": "src/matched/engine/bank_0088_x5.cpp",
+      "kind": "physx_name_to_enum",
+      "note": "NxD6JointMotion name -> enum 0..2 (NX_D6JOINT_MOTION_*)",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008accc0",
+      "size": 123,
+      "symbol": "_FUN_008accc0",
+      "source": "src/matched/engine/bank_0088_x5.cpp",
+      "kind": "physx_name_to_enum",
+      "note": "NxJointProjectionMode name -> enum 0..2 (NX_JPM_*)",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008acf20",
+      "size": 62,
+      "symbol": "_FUN_008acf20",
+      "source": "src/matched/engine/bank_0088_x5.cpp",
+      "kind": "physx_enum_to_name",
+      "note": "NxJointFlag -> name; same shape as 0x008ab8a0",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008ad0f0",
+      "size": 147,
+      "symbol": "_FUN_008ad0f0",
+      "source": "src/matched/engine/bank_0088_x5.cpp",
+      "kind": "physx_enum_to_name",
+      "note": "NxContactPairFlag -> name; same shape as 0x008ab9f0, includes NX_NOTIFY_CONTACT_MODIFICATION = 0x10000",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008ad490",
+      "size": 74,
+      "symbol": "_FUN_008ad490",
+      "source": "src/matched/engine/bank_0088_x5.cpp",
+      "kind": "physx_enum_to_name",
+      "note": "NxForceFieldType flags -> name; same shape as 0x008abf90",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008ad8b0",
+      "size": 331,
+      "symbol": "_FUN_008ad8b0",
+      "source": "src/matched/engine/bank_0088_x6.cpp",
+      "kind": "flag_to_name",
+      "note": "NX_CLF_* collision flag to string; one switch with assign+break and null-initialised result (code 331, +41 table bytes)",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008add80",
+      "size": 158,
+      "symbol": "_FUN_008add80",
+      "source": "src/matched/engine/bank_0088_x6.cpp",
+      "kind": "name_to_enum",
+      "note": "NX_FFC_* coordinate-system name parser; C++ bool kept in BL, _stricmp pointer hoisted into EDI",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008ade70",
+      "size": 189,
+      "symbol": "_FUN_008ade70",
+      "source": "src/matched/engine/bank_0088_x6.cpp",
+      "kind": "name_to_enum",
+      "note": "NX_FF_TYPE_* force-field type name parser; C++ bool kept in BL",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008adf30",
+      "size": 105,
+      "symbol": "_FUN_008adf30",
+      "source": "src/matched/engine/bank_0088_x6.cpp",
+      "kind": "flag_to_name",
+      "note": "NX_FFF_* force-field flag to string; two dense clusters lower as jump tables after the unit (code 105, +280 table bytes)",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008ae5f0",
+      "size": 317,
+      "symbol": "_FUN_008ae5f0",
+      "source": "src/matched/engine/bank_0088_x6.cpp",
+      "kind": "flag_to_name",
+      "note": "NX_SBF_* soft-body flag to string; assign+break switch (code 317, +43 table bytes)",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008aeb20",
+      "size": 676,
+      "symbol": "_FUN_008aeb20",
+      "source": "src/matched/engine/bank_0088_x6.cpp",
+      "kind": "id_to_name",
+      "note": "dense 0..0x6c switch mapping SC_* NxuStream chunk id to name (code 676, +436 table bytes)",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008afdb0",
+      "size": 48,
+      "symbol": "??0F@@QAE@XZ",
+      "source": "src/matched/engine/bank_0088_methods.cpp",
+      "kind": "thiscall",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "note": "constructor with 100.0f and 1.0f constants"
+    },
+    {
+      "address": "0x008afdf0",
+      "size": 565,
+      "symbol": "?serialize@Desc@@QAEXPAUSer@@H@Z",
+      "source": "src/matched/engine/bank_0088_x6.cpp",
+      "kind": "schema_write",
+      "note": "NxuStream schema writer for the scene-description header; __thiscall, ret 8; stream methods are bank_0090 NXU_SchemaStream calls (code 565, +35 table bytes)",
+      "relocations": {
+        "?sbegin@Ser@@QAE_NHH@Z": "0x008d96a0",
+        "?sname@Ser@@QAEXHPBDH@Z": "0x008d9a40",
+        "?sint@Ser@@QAEXHPBDH@Z": "0x008d9990",
+        "?sflt@Ser@@QAEXMPBDH@Z": "0x008d99e0",
+        "?sflag@Ser@@QAEXHPBDH@Z": "0x008d9940",
+        "?send@Ser@@QAEXXZ": "0x008d9150",
+        "?DAT_00ad15ca@@3DA": "0x00ad15ca"
+      },
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008b01d0",
+      "size": 48,
+      "symbol": "?copy@CD@@QAEXABUCS@@H@Z",
+      "source": "src/matched/engine/bank_0088_methods.cpp",
+      "kind": "copyop",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "note": "cross-layout copy into this"
+    },
+    {
+      "address": "0x008b0200",
+      "size": 48,
+      "symbol": "?copyTo@CD@@QAEXAAUCS@@H@Z",
+      "source": "src/matched/engine/bank_0088_methods.cpp",
+      "kind": "copyop",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "note": "cross-layout copy out of this"
+    },
+    {
+      "address": "0x008b0230",
+      "size": 21,
+      "symbol": "??0Anon_8b0230@@QAE@XZ",
+      "source": "src/matched/engine/bank_0088_methods.cpp",
+      "kind": "thiscall",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "note": "constructor: int, float, int"
+    },
+    {
+      "address": "0x008b0260",
+      "size": 186,
+      "symbol": "?write@D_paramW@@QAEXPAUBag@@PBD@Z",
+      "source": "src/matched/engine/bank_0088_x3.cpp",
+      "kind": "enum_writer",
+      "note": "writer: begin(3,0), optional canonical source name, enum int as binary int or text name (008a9640), then float 'value'",
+      "relocations": {
+        "?DAT_00ad15ca@@3DA": "0x00ad15ca",
+        "?S_empty@@3QBDB": "0x00a44cc8",
+        "?S_param@@3QBDB": "0x00a44ccc",
+        "?S_value@@3QBDB": "0x009ceb10",
+        "?begin@Bag@@QAE_NHH@Z": "0x008d96a0",
+        "?end@Bag@@QAEXXZ": "0x008d9150",
+        "?wFloat@Bag@@QAEXMPBDH@Z": "0x008d99e0",
+        "?wInt@Bag@@QAEXHPBDH@Z": "0x008d9990",
+        "?wStr@Bag@@QAEXPBD0H@Z": "0x008d9a40",
+        "_FUN_008a9640": "0x008a9640",
+        "_FUN_008d7170": "0x008d7170",
+        "__real@0000000000000000": "0x009ceaa8"
+      },
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008b0320",
+      "size": 126,
+      "symbol": "?read@D_param@@QAEXPAUBag@@H@Z",
+      "source": "src/matched/engine/bank_0088_x3.cpp",
+      "kind": "enum_reader",
+      "note": "reader: begin(3,v), enum int as binary int or text name (008a9a70), then float 'value'",
+      "relocations": {
+        "?S_param@@3QBDB": "0x00a44ccc",
+        "?S_value@@3QBDB": "0x009ceb10",
+        "?begin@Bag@@QAE_NHH@Z": "0x008d96a0",
+        "?end@Bag@@QAEXXZ": "0x008d9150",
+        "?rFloat@Bag@@QAEXPAMPBDH@Z": "0x008d8dd0",
+        "?rInt@Bag@@QAEXPAHPBDH@Z": "0x008d8d80",
+        "?rStr@Bag@@QAEXPAPADPBDH@Z": "0x008d8e20",
+        "_FUN_008a9a70": "0x008a9a70"
+      },
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008b04d0",
+      "size": 24,
+      "symbol": "?f@C1@@QAEXPAUA1@@PAUB1@@@Z",
+      "source": "src/matched/engine/bank_0088_methods.cpp",
+      "kind": "setter",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "?method@B1@@QAEXPAXPAUA1@@@Z": "0x8d5420"
+      },
+      "note": "copy a->18 to this->20, call method at 0x8d5420"
+    },
+    {
+      "address": "0x008b04f0",
+      "size": 24,
+      "symbol": "?f@C2@@QAEXPAUA2@@PAUB2@@@Z",
+      "source": "src/matched/engine/bank_0088_methods.cpp",
+      "kind": "setter",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "?method@B2@@QAEXPAUA2@@PAX@Z": "0x8d31a0"
+      },
+      "note": "copy this->20 to a->18, call method at 0x8d31a0"
+    },
+    {
+      "address": "0x008b0610",
+      "size": 24,
+      "symbol": "?f@C3@@QAEXPAUA3@@PAUB3@@@Z",
+      "source": "src/matched/engine/bank_0088_methods.cpp",
+      "kind": "setter",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "?method@B3@@QAEXPAXPAUA3@@@Z": "0x8d5770"
+      },
+      "note": "copy a->18 to this->18, call method at 0x8d5770"
+    },
+    {
+      "address": "0x008b0630",
+      "size": 24,
+      "symbol": "?f@C4@@QAEXPAUA4@@PAUB4@@@Z",
+      "source": "src/matched/engine/bank_0088_methods.cpp",
+      "kind": "setter",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "?method@B4@@QAEXPAUA4@@PAX@Z": "0x8d34b0"
+      },
+      "note": "copy this->18 to a->18, call method at 0x8d34b0"
+    },
+    {
+      "address": "0x008b06b0",
+      "size": 306,
+      "symbol": "?read@D_convexMesh@@QAEXPAUBag@@H@Z",
+      "source": "src/matched/engine/bank_0088_x3.cpp",
+      "kind": "serialize",
+      "note": "convex mesh reader: name/user props/material indices, vertical axis int-or-name (008aaca0), pmap+cooked data, then base D_meshFlags::read(008b0510)",
+      "relocations": {
+        "?S_convexEdgeThreshold@@3QBDB": "0x00a44d14",
+        "?S_empty@@3QBDB": "0x00a44cc8",
+        "?S_heightFieldVerticalAxis@@3QBDB": "0x00a44d6c",
+        "?S_heightFieldVerticalExtent@@3QBDB": "0x00a44d50",
+        "?S_mCookedData@@3QBDB": "0x00a44cd4",
+        "?S_mCookedDataSize@@3QBDB": "0x00a44ce0",
+        "?S_mMaterialIndices@@3QBDB": "0x00a44d84",
+        "?S_mPmapData@@3QBDB": "0x00a44d28",
+        "?S_mPmapDensity@@3QBDB": "0x00a44d34",
+        "?S_mPmapSize@@3QBDB": "0x00a44d44",
+        "?S_mUserProperties@@3QBDB": "0x00a44d04",
+        "?begin@Bag@@QAE_NHH@Z": "0x008d96a0",
+        "?end@Bag@@QAEXXZ": "0x008d9150",
+        "?rArr4@Bag@@QAEXPAXPBDH@Z": "0x008d9400",
+        "?rArr@Bag@@QAEXPAXPBDH@Z": "0x008d92c0",
+        "?rFloat@Bag@@QAEXPAMPBDH@Z": "0x008d8dd0",
+        "?rInt@Bag@@QAEXPAHPBDH@Z": "0x008d8d80",
+        "?rStr@Bag@@QAEXPAPADPBDH@Z": "0x008d8e20",
+        "?read@D_meshFlags@@QAEXPAUBag@@H@Z": "0x008b0510",
+        "_FUN_008aaca0": "0x008aaca0"
+      },
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008b07f0",
+      "size": 61,
+      "symbol": "?f@C61@@QAEXPAUS61@@PAUB61@@@Z",
+      "source": "src/matched/engine/bank_0088_methods.cpp",
+      "kind": "copy_call2",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "?m1@B61@@QAEXPAUC61@@PAUS61@@@Z": "0x8d5540",
+        "?m2@B61@@QAEXPAUC61@@PAUS61@@@Z": "0x8d5770"
+      },
+      "note": "copy three fields then copy 0x18 and two calls"
+    },
+    {
+      "address": "0x008b0830",
+      "size": 61,
+      "symbol": "?copyTo@C61@@QAEXPAUS61@@PAUB61b@@@Z",
+      "source": "src/matched/engine/bank_0088_methods.cpp",
+      "kind": "copy_call2",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "?m1@B61b@@QAEXPAUS61@@PAUC61@@@Z": "0x8d34b0",
+        "?m2@B61b@@QAEXPAUS61@@PAUC61@@@Z": "0x8d3200"
+      },
+      "note": "reverse copy of the 61-byte variant"
+    },
+    {
+      "address": "0x008b09c0",
+      "size": 53,
+      "symbol": "?f@C9@@QAEXPAUS9@@PAUB9@@@Z",
+      "source": "src/matched/engine/bank_0088_methods.cpp",
+      "kind": "copy_call",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "?method@B9@@QAEXPAUC9@@PAUS9@@@Z": "0x8d57e0"
+      },
+      "note": "copy fields in, then call method"
+    },
+    {
+      "address": "0x008b0a00",
+      "size": 53,
+      "symbol": "?copyTo@C9@@QAEXPAUS9@@PAUB9b@@@Z",
+      "source": "src/matched/engine/bank_0088_methods.cpp",
+      "kind": "copy_call",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "?method@B9b@@QAEXPAUS9@@PAUC9@@@Z": "0x8d3510"
+      },
+      "note": "copy fields out, then call method"
+    },
+    {
+      "address": "0x008b0a40",
+      "size": 22,
+      "symbol": "??0Anon_8b0a40@@QAE@XZ",
+      "source": "src/matched/engine/bank_0088_methods.cpp",
+      "kind": "thiscall",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "note": "constructor: six int fields to zero"
+    },
+    {
+      "address": "0x008b0a70",
+      "size": 235,
+      "symbol": "?write@D_attachW@@QAEXPAUBag@@PBD@Z",
+      "source": "src/matched/engine/bank_0088_x3.cpp",
+      "kind": "serialize",
+      "note": "writer: optional canonical source name, attach actor string, shape index, mTwoWay/mTearable bools and mCore flag",
+      "relocations": {
+        "?DAT_00ad15ca@@3DA": "0x00ad15ca",
+        "?S_empty@@3QBDB": "0x00a44cc8",
+        "?S_mAttachActor@@3QBDB": "0x00a44e04",
+        "?S_mAttachShapeIndex@@3QBDB": "0x00a44df0",
+        "?S_mCore@@3QBDB": "0x00a44dd4",
+        "?S_mTearable@@3QBDB": "0x00a44ddc",
+        "?S_mTwoWay@@3QBDB": "0x00a44de8",
+        "?begin@Bag@@QAE_NHH@Z": "0x008d96a0",
+        "?end@Bag@@QAEXXZ": "0x008d9150",
+        "?wBool@Bag@@QAEXHPBDH@Z": "0x008d9940",
+        "?wInt@Bag@@QAEXHPBDH@Z": "0x008d9990",
+        "?wStr@Bag@@QAEXPBD0H@Z": "0x008d9a40",
+        "_FUN_008d7170": "0x008d7170"
+      },
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008b0b60",
+      "size": 125,
+      "symbol": "?read@D_attach@@QAEXPAUBag@@H@Z",
+      "source": "src/matched/engine/bank_0088_x3.cpp",
+      "kind": "serialize",
+      "note": "reader: attach actor string, shape index, mTwoWay/mTearable/mCore bools",
+      "relocations": {
+        "?S_mAttachActor@@3QBDB": "0x00a44e04",
+        "?S_mAttachShapeIndex@@3QBDB": "0x00a44df0",
+        "?S_mCore@@3QBDB": "0x00a44dd4",
+        "?S_mTearable@@3QBDB": "0x00a44ddc",
+        "?S_mTwoWay@@3QBDB": "0x00a44de8",
+        "?begin@Bag@@QAE_NHH@Z": "0x008d96a0",
+        "?end@Bag@@QAEXXZ": "0x008d9150",
+        "?rBool@Bag@@QAEXPAHPBDH@Z": "0x008d8ce0",
+        "?rInt@Bag@@QAEXPAHPBDH@Z": "0x008d8d80",
+        "?rStr@Bag@@QAEXPAPADPBDH@Z": "0x008d8e20"
+      },
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008b0be0",
+      "size": 25,
+      "symbol": "??0Anon_8b0be0@@QAE@XZ",
+      "source": "src/matched/engine/bank_0088_methods.cpp",
+      "kind": "thiscall",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "note": "constructor: shorts and two floats"
+    },
+    {
+      "address": "0x008b0c10",
+      "size": 234,
+      "symbol": "?write@D_dom@@QAEXPAUBag@@PBD@Z",
+      "source": "src/matched/engine/bank_0088_x3.cpp",
+      "kind": "serialize",
+      "note": "writer: optional canonical source name, two unsigned short group ids, two dominance floats",
+      "relocations": {
+        "?DAT_00ad15ca@@3DA": "0x00ad15ca",
+        "?S_empty@@3QBDB": "0x00a44cc8",
+        "?S_mDominance0@@3QBDB": "0x00a44e20",
+        "?S_mDominance1@@3QBDB": "0x00a44e14",
+        "?S_mGroup0@@3QBDB": "0x00a44e34",
+        "?S_mGroup1@@3QBDB": "0x00a44e2c",
+        "?begin@Bag@@QAE_NHH@Z": "0x008d96a0",
+        "?end@Bag@@QAEXXZ": "0x008d9150",
+        "?wFloat@Bag@@QAEXMPBDH@Z": "0x008d99e0",
+        "?wShort@Bag@@QAEXHPBDH@Z": "0x008d9f40",
+        "?wStr@Bag@@QAEXPBD0H@Z": "0x008d9a40",
+        "_FUN_008d7170": "0x008d7170",
+        "__real@0000000000000000": "0x009ceaa8"
+      },
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008b0eb0",
+      "size": 55,
+      "symbol": "?f@C55@@QAEXPAUS55@@PAUB55@@@Z",
+      "source": "src/matched/engine/bank_0088_methods.cpp",
+      "kind": "copy_call2",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "?m1@B55@@QAEXPAUC55@@PAUS55@@@Z": "0x8d5810",
+        "?m2@B55@@QAEXPAUC55@@PAUS55@@@Z": "0x8d5770"
+      },
+      "note": "copy fields and two method calls"
+    },
+    {
+      "address": "0x008b0ef0",
+      "size": 55,
+      "symbol": "?copyTo@C55@@QAEXPAUS55@@PAUB55b@@@Z",
+      "source": "src/matched/engine/bank_0088_methods.cpp",
+      "kind": "copy_call2",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "?m1@B55b@@QAEXPAUS55@@PAUC55@@@Z": "0x8d34b0",
+        "?m2@B55b@@QAEXPAUS55@@PAUC55@@@Z": "0x8d3540"
+      },
+      "note": "reverse copy fields and two method calls"
+    },
+    {
+      "address": "0x008b0f60",
+      "size": 202,
+      "symbol": "?write@D_bitsW@@QAEXPAUBag@@PBD@Z",
+      "source": "src/matched/engine/bank_0088_x3.cpp",
+      "kind": "serialize",
+      "note": "writer: optional canonical source name, four int bit fields; begin(0x11,0) result unused",
+      "relocations": {
+        "?DAT_00ad15ca@@3DA": "0x00ad15ca",
+        "?S_bits0@@3QBDB": "0x00a44ea4",
+        "?S_bits1@@3QBDB": "0x00a44e9c",
+        "?S_bits2@@3QBDB": "0x00a44e94",
+        "?S_bits3@@3QBDB": "0x00a44e8c",
+        "?S_empty@@3QBDB": "0x00a44cc8",
+        "?begin@Bag@@QAE_NHH@Z": "0x008d96a0",
+        "?end@Bag@@QAEXXZ": "0x008d9150",
+        "?wInt@Bag@@QAEXHPBDH@Z": "0x008d9990",
+        "?wStr@Bag@@QAEXPBD0H@Z": "0x008d9a40",
+        "_FUN_008d7170": "0x008d7170"
+      },
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008b1030",
+      "size": 107,
+      "symbol": "?read@D_bits@@QAEXPAUBag@@H@Z",
+      "source": "src/matched/engine/bank_0088_x3.cpp",
+      "kind": "serialize",
+      "note": "reader: begin(0x11,v), four int bit fields",
+      "relocations": {
+        "?S_bits0@@3QBDB": "0x00a44ea4",
+        "?S_bits1@@3QBDB": "0x00a44e9c",
+        "?S_bits2@@3QBDB": "0x00a44e94",
+        "?S_bits3@@3QBDB": "0x00a44e8c",
+        "?begin@Bag@@QAE_NHH@Z": "0x008d96a0",
+        "?end@Bag@@QAEXXZ": "0x008d9150",
+        "?rInt@Bag@@QAEXPAHPBDH@Z": "0x008d8d80"
+      },
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008b10a0",
+      "size": 29,
+      "symbol": "?copyFrom@Anon_8b10a0@@QAEXABU1@H@Z",
+      "source": "src/matched/engine/bank_0088_methods.cpp",
+      "kind": "thiscall",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "note": "copy 4 ints; thiscall + two stack args"
+    },
+    {
+      "address": "0x008b10c0",
+      "size": 29,
+      "symbol": "?copyTo@Anon_8b10c0@@QAEXAAU1@H@Z",
+      "source": "src/matched/engine/bank_0088_methods.cpp",
+      "kind": "thiscall",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "note": "copy 4 ints outward; thiscall + two stack args"
+    },
+    {
+      "address": "0x008b10e0",
+      "size": 17,
+      "symbol": "??0Anon_8b10e0@@QAE@XZ",
+      "source": "src/matched/engine/bank_0088_methods.cpp",
+      "kind": "thiscall",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "note": "constructor: two shorts and an int"
+    },
+    {
+      "address": "0x008b13a0",
+      "size": 235,
+      "symbol": "?write@SceneNamesX4@@QAEXPAUXW8@@PBD@Z",
+      "source": "src/matched/engine/bank_0088_x4.cpp",
+      "kind": "serialize",
+      "note": "scene desc with five name-valued counts; begin(0x13,0) result unused",
+      "relocations": {
+        "?begin@XW8@@QAE_NHH@Z": "0x008d96a0",
+        "?end@XW8@@QAEXXZ": "0x008d9150",
+        "?sN@XW8@@QAEXPBD0H@Z": "0x008d9990",
+        "?sM@XW8@@QAEXPBD0H@Z": "0x008d9a40",
+        "?g_ad15ca@@3DA": "0x00ad15ca",
+        "?FUN_008d7170@@YAPADPBD@Z": "0x008d7170"
+      },
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008b1490",
+      "size": 125,
+      "symbol": "?write@SceneX4@@QAEXPAUXW8@@H@Z",
+      "source": "src/matched/engine/bank_0088_x4.cpp",
+      "kind": "serialize",
+      "note": "scene desc: five int counts",
+      "relocations": {
+        "?begin@XW8@@QAE_NHH@Z": "0x008d96a0",
+        "?end@XW8@@QAEXXZ": "0x008d9150",
+        "?fB@XW8@@QAEXPAXPBDH@Z": "0x008d8d80"
+      },
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008b1510",
+      "size": 35,
+      "symbol": "?copyFrom@Anon_8b1510@@QAEXABU1@H@Z",
+      "source": "src/matched/engine/bank_0088_methods.cpp",
+      "kind": "thiscall",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "note": "copy 5 ints; thiscall + two stack args"
+    },
+    {
+      "address": "0x008b1580",
+      "size": 89,
+      "symbol": "?write@SpringX4@@QAEXPAUXW8@@PBD@Z",
+      "source": "src/matched/engine/bank_0088_x4.cpp",
+      "kind": "serialize",
+      "note": "spring desc: spring/damper/targetValue",
+      "relocations": {
+        "?begin@XW8@@QAE_NHH@Z": "0x008d96a0",
+        "?end@XW8@@QAEXXZ": "0x008d9150",
+        "?fI@XW8@@QAEXPAXPBDH@Z": "0x008d8dd0"
+      },
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008b15e0",
+      "size": 23,
+      "symbol": "?copyFrom@Anon_8b15e0@@QAEXABU1@H@Z",
+      "source": "src/matched/engine/bank_0088_methods.cpp",
+      "kind": "thiscall",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "note": "copy 3 floats; thiscall + two stack args"
+    },
+    {
+      "address": "0x008b1840",
+      "size": 83,
+      "symbol": "?copyFrom@DX4@@QAEXPAUSX4@@PAUBX4A@@@Z",
+      "source": "src/matched/engine/bank_0088_x4.cpp",
+      "kind": "struct_copy",
+      "note": "layout A -> descriptor 0x10..0x38, then b->m1(this, s)",
+      "relocations": {
+        "?m1@BX4A@@QAEXPAXPAUSX4@@@Z": "0x008d30d0"
+      },
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008b18a0",
+      "size": 83,
+      "symbol": "?copyTo@DX4@@QAEXPAUSX4@@PAUBX4B@@@Z",
+      "source": "src/matched/engine/bank_0088_x4.cpp",
+      "kind": "struct_copy",
+      "note": "reverse of 0x008b1840, ends with b->m2(s, this)",
+      "relocations": {
+        "?m2@BX4B@@QAEXPAUSX4@@PAX@Z": "0x008d3100"
+      },
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008b1b00",
+      "size": 186,
+      "symbol": "?copyFrom@CX4@@QAEXABU1@H@Z",
+      "source": "src/matched/engine/bank_0088_x4.cpp",
+      "kind": "struct_copy",
+      "note": "9-dword rep movsl block, 18 floats, int/float/float/int, 3-float rotation",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008b1bc0",
+      "size": 186,
+      "symbol": "?copyTo@CX4@@QAEXAAU1@H@Z",
+      "source": "src/matched/engine/bank_0088_x4.cpp",
+      "kind": "struct_copy",
+      "note": "mirror of 0x008b1b00 with the rotation reversed",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008b1c90",
+      "size": 125,
+      "symbol": "?write@FrictionX4@@QAEXPAUXW8@@H@Z",
+      "source": "src/matched/engine/bank_0088_x4.cpp",
+      "kind": "serialize",
+      "note": "friction curve: five int fields",
+      "relocations": {
+        "?begin@XW8@@QAE_NHH@Z": "0x008d96a0",
+        "?end@XW8@@QAEXXZ": "0x008d9150",
+        "?fI@XW8@@QAEXPAXPBDH@Z": "0x008d8dd0"
+      },
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008b1d80",
+      "size": 535,
+      "symbol": "?sub@CW8@@QAEXPAUXW8@@H@Z",
+      "source": "src/matched/engine/bank_0088_x4.cpp",
+      "kind": "serialize",
+      "note": "shape desc: head, strings, pose, shapeFlags block, shape metrics, nested groupsMask, compartment bitset",
+      "relocations": {
+        "?head@XW8@@QAEXPAX@Z": "0x008d7490",
+        "?begin@XW8@@QAE_NHH@Z": "0x008d96a0",
+        "?end@XW8@@QAEXXZ": "0x008d9150",
+        "?fS@XW8@@QAEXPAXPBDH@Z": "0x008d8d30",
+        "?fB@XW8@@QAEXPAXPBDH@Z": "0x008d8d80",
+        "?fC@XW8@@QAEXPAXPBDH@Z": "0x008d8ce0",
+        "?fI@XW8@@QAEXPAXPBDH@Z": "0x008d8dd0",
+        "?fE@XW8@@QAEXPAXPBDH@Z": "0x008d8e20",
+        "?fG@XW8@@QAEXPAXPBDH@Z": "0x008d9000",
+        "?g_9cc490@@3P6AHPBD0@ZA": "0x009cc490",
+        "?FUN_008ac1a0@@YAPBDH@Z": "0x008ac1a0",
+        "?write@GroupMaskX4@@QAEXPAUXW8@@PBD@Z": "0x008b1030",
+        "?FUN_008abf90@@YAPBDH@Z": "0x008abf90"
+      },
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008b1fa0",
+      "size": 127,
+      "symbol": "?copyFrom@CW8@@QAEXPAUSW8@@PAUB1W8@@@Z",
+      "source": "src/matched/engine/bank_0088_w8.cpp",
+      "kind": "struct_copy",
+      "note": "packed->runtime core sync: 9-dword block copy, three floats, int/short/float fields then b->m1",
+      "relocations": {
+        "?m1@B1W8@@QAEXPAUCW8@@PAUSW8@@@Z": "0x008d4850"
+      },
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008b2020",
+      "size": 127,
+      "symbol": "?copyTo@CW8@@QAEXPAUSW8@@PAUB2W8@@@Z",
+      "source": "src/matched/engine/bank_0088_w8.cpp",
+      "kind": "struct_copy",
+      "note": "runtime->packed mirror of 0x008b1fa0, ends with b->m2",
+      "relocations": {
+        "?m2@B2W8@@QAEXPAUSW8@@PAUCW8@@@Z": "0x008d4880"
+      },
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008b20b0",
+      "size": 74,
+      "symbol": "?r1@CW8@@QAEXPAUXW8@@H@Z",
+      "kind": "serialize",
+      "note": "serialize float field 'dimensions' then sub(s,0)",
+      "source": "src/matched/engine/bank_0088_w8.cpp",
+      "relocations": {
+        "?head@XW8@@QAEXPAX@Z": "0x008d7490",
+        "?begin@XW8@@QAE_NHH@Z": "0x008d96a0",
+        "?fF@XW8@@QAEXPAXPBDH@Z": "0x008d8f30",
+        "?sub@CW8@@QAEXPAUXW8@@H@Z": "0x008b1d80",
+        "?end@XW8@@QAEXXZ": "0x008d9150"
+      },
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008b2100",
+      "size": 31,
+      "symbol": "?f@FC3@@QAEXPAUFA3@@@Z",
+      "source": "src/matched/engine/bank_0088_methods.cpp",
+      "kind": "float_copy",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "?base@FC3@@QAEXPAUFA3@@@Z": "0x8b1fa0"
+      },
+      "note": "copy three floats then tail-call 0x8b1fa0"
+    },
+    {
+      "address": "0x008b2120",
+      "size": 42,
+      "symbol": "?f1@CW8@@QAEXPAUSW8@@PAUB2W8@@@Z",
+      "source": "src/matched/engine/bank_0088_w8.cpp",
+      "kind": "copy_call2",
+      "note": "copyTo base then three float fields",
+      "relocations": {
+        "?copyTo@CW8@@QAEXPAUSW8@@PAUB2W8@@@Z": "0x008b2020"
+      },
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008b2160",
+      "size": 92,
+      "symbol": "?r2@CW8@@QAEXPAUXW8@@H@Z",
+      "kind": "serialize",
+      "note": "serialize 'normal' float and 'd' float",
+      "source": "src/matched/engine/bank_0088_w8.cpp",
+      "relocations": {
+        "?head@XW8@@QAEXPAX@Z": "0x008d7490",
+        "?begin@XW8@@QAE_NHH@Z": "0x008d96a0",
+        "?fF@XW8@@QAEXPAXPBDH@Z": "0x008d8f30",
+        "?fI@XW8@@QAEXPAXPBDH@Z": "0x008d8dd0",
+        "?sub@CW8@@QAEXPAUXW8@@H@Z": "0x008b1d80",
+        "?end@XW8@@QAEXXZ": "0x008d9150",
+        "??_C@_06IKLLLDHL@normal?$AA@": "0x009cfdf4",
+        "??_C@_01LPLHEDKD@d?$AA@": "0x009f4668",
+        "?S_normal@@3QBDB": "0x009cfdf4",
+        "?S_d@@3QBDB": "0x009f4668"
+      },
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008b21c0",
+      "size": 37,
+      "symbol": "?f@FC4@@QAEXPAUFA4@@@Z",
+      "source": "src/matched/engine/bank_0088_methods.cpp",
+      "kind": "float_copy",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "?base@FC4@@QAEXPAUFA4@@@Z": "0x8b1fa0"
+      },
+      "note": "copy four floats then tail-call 0x8b1fa0"
+    },
+    {
+      "address": "0x008b21f0",
+      "size": 48,
+      "symbol": "?f2@CW8@@QAEXPAUSW8@@PAUB2W8@@@Z",
+      "source": "src/matched/engine/bank_0088_w8.cpp",
+      "kind": "copy_call2",
+      "note": "copyTo base then four float fields",
+      "relocations": {
+        "?copyTo@CW8@@QAEXPAUSW8@@PAUB2W8@@@Z": "0x008b2020"
+      },
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008b2230",
+      "size": 74,
+      "symbol": "?r3@CW8@@QAEXPAUXW8@@H@Z",
+      "kind": "serialize",
+      "note": "serialize 'radius' float",
+      "source": "src/matched/engine/bank_0088_w8.cpp",
+      "relocations": {
+        "?head@XW8@@QAEXPAX@Z": "0x008d7490",
+        "?begin@XW8@@QAE_NHH@Z": "0x008d96a0",
+        "?fI@XW8@@QAEXPAXPBDH@Z": "0x008d8dd0",
+        "?sub@CW8@@QAEXPAUXW8@@H@Z": "0x008b1d80",
+        "?end@XW8@@QAEXXZ": "0x008d9150",
+        "?S_radius@@3QBDB": "0x00a451d8"
+      },
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008b2280",
+      "size": 19,
+      "symbol": "?f@FC1@@QAEXPAUFA1@@@Z",
+      "source": "src/matched/engine/bank_0088_methods.cpp",
+      "kind": "float_copy",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "?base@FC1@@QAEXPAUFA1@@@Z": "0x8b1fa0"
+      },
+      "note": "copy one float then tail-call 0x8b1fa0"
+    },
+    {
+      "address": "0x008b22a0",
+      "size": 30,
+      "symbol": "?f@CC@@QAEXPAUCCA@@H@Z",
+      "source": "src/matched/engine/bank_0088_methods.cpp",
+      "kind": "call_copy",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "?g@CC@@QAEXPAUCCA@@H@Z": "0x8b2020"
+      },
+      "note": "call method at 0x8b2020, then copy float"
+    },
+    {
+      "address": "0x008b22d0",
+      "size": 243,
+      "symbol": "?r4@HW8@@QAEXPAUXW8@@H@Z",
+      "source": "src/matched/engine/bank_0088_w8.cpp",
+      "kind": "serialize",
+      "note": "heightfield-desc reader: 'radius'/'height' floats, then binary 'flags' or a flag scan that stops at the first unknown bit; unit size is 3 bytes short (body really ends 0x8b23c6)",
+      "relocations": {
+        "?head@XW8@@QAEXPAX@Z": "0x008d7490",
+        "?begin@XW8@@QAE_NHH@Z": "0x008d96a0",
+        "?fI@XW8@@QAEXPAXPBDH@Z": "0x008d8dd0",
+        "?fB@XW8@@QAEXPAXPBDH@Z": "0x008d8d80",
+        "?g_9cc490@@3P6AHPBD0@ZA": "0x009cc490",
+        "?fC@XW8@@QAEXPAXPBDH@Z": "0x008d8ce0",
+        "?sub@HW8@@QAEXPAUXW8@@H@Z": "0x008b1d80",
+        "?end@XW8@@QAEXXZ": "0x008d9150",
+        "?S_radius@@3QBDB": "0x00a451d8",
+        "?S_height@@3QBDB": "0x009f6214",
+        "?S_flags@@3QBDB": "0x00a44c8c",
+        "?S_swept@@3QBDB": "0x00a433b4",
+        "?S_DUMMY@@3QBDB": "0x00a44c84"
+      },
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008b23d0",
+      "size": 31,
+      "symbol": "?f@FC2@@QAEXPAUFA2@@@Z",
+      "source": "src/matched/engine/bank_0088_methods.cpp",
+      "kind": "float_copy",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "?base@FC2@@QAEXPAUFA2@@@Z": "0x8b1fa0"
+      },
+      "note": "copy two floats and an int then tail-call"
+    },
+    {
+      "address": "0x008b23f0",
+      "size": 42,
+      "symbol": "?f3@CW8C@@QAEXPAUSW8@@PAUB2W8@@@Z",
+      "source": "src/matched/engine/bank_0088_w8.cpp",
+      "kind": "copy_call2",
+      "note": "copyTo base then two floats and an int",
+      "relocations": {
+        "?to@CW8C@@QAEXPAUSW8@@PAUB2W8@@@Z": "0x008b2020"
+      },
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008b2530",
+      "size": 43,
+      "symbol": "?f@C70A@@QAEXPAUS70@@PAUB70A@@@Z",
+      "source": "src/matched/engine/bank_0088_methods.cpp",
+      "kind": "copy_call2",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "?m1@B70A@@QAEXPAUC70A@@PAUS70@@@Z": "0x8d4a10",
+        "?base@C70A@@QAEXPAUS70@@PAX@Z": "0x8b1fa0"
+      },
+      "note": "copy field, method call, base call"
+    },
+    {
+      "address": "0x008b2560",
+      "size": 41,
+      "symbol": "?copyTo@C70B@@QAEXPAUS70@@PAUB70B@@@Z",
+      "source": "src/matched/engine/bank_0088_methods.cpp",
+      "kind": "copy_call2",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "?base@C70B@@QAEXPAUS70@@PAX@Z": "0x8b2020",
+        "?m2@B70B@@QAEXPAUS70@@PAUC70B@@@Z": "0x8d4a30"
+      },
+      "note": "base call, copy field, method call"
+    },
+    {
+      "address": "0x008b26e0",
+      "size": 49,
+      "symbol": "?f@C72A@@QAEXPAUS72@@PAUB72A@@@Z",
+      "source": "src/matched/engine/bank_0088_methods.cpp",
+      "kind": "copy_call2",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "?m1@B72A@@QAEXPAUC72A@@PAUS72@@@Z": "0x8d4a50",
+        "?base@C72A@@QAEXPAUS72@@PAX@Z": "0x8b1fa0"
+      },
+      "note": "copy two fields, method call, base call"
+    },
+    {
+      "address": "0x008b2720",
+      "size": 47,
+      "symbol": "?copyTo@C72B@@QAEXPAUS72@@PAUB72B@@@Z",
+      "source": "src/matched/engine/bank_0088_methods.cpp",
+      "kind": "copy_call2",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "?base@C72B@@QAEXPAUS72@@PAX@Z": "0x8b2020",
+        "?m2@B72B@@QAEXPAUS72@@PAUC72B@@@Z": "0x8d4a70"
+      },
+      "note": "base call, copy two fields, method call"
+    },
+    {
+      "address": "0x008b28f0",
+      "size": 227,
+      "symbol": "?f4@CW8@@QAEXPAUSW8@@PAUB1W8@@@Z",
+      "source": "src/matched/engine/bank_0088_w8.cpp",
+      "kind": "copy_call2",
+      "note": "extended field sync then tail-call copyFrom",
+      "relocations": {
+        "?copyFrom@CW8@@QAEXPAUSW8@@PAUB1W8@@@Z": "0x008b1fa0"
+      },
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008b29e0",
+      "size": 237,
+      "symbol": "?f5@CW8@@QAEXPAUSW8@@PAUB2W8@@@Z",
+      "source": "src/matched/engine/bank_0088_w8.cpp",
+      "kind": "copy_call2",
+      "note": "copyTo base then extended float sync",
+      "relocations": {
+        "?copyTo@CW8@@QAEXPAUSW8@@PAUB2W8@@@Z": "0x008b2020"
+      },
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008b2c40",
+      "size": 89,
+      "symbol": "?forward@Dx2S@@QAEXPAUSx2S@@PAUBx2S1@@@Z",
+      "source": "src/matched/engine/bank_0088_x2.cpp",
+      "kind": "copy_forward_small",
+      "relocations": {
+        "?m@Bx2S1@@QAEXPAUDx2S@@PAUSx2S@@@Z": "0x008d4a90",
+        "?base@Dx2S@@QAEXPAUSx2S@@PAUBx2S1@@@Z": "0x008b1fa0"
+      },
+      "note": "tail floats + shorts + int into own members, then core copy",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008b2ca0",
+      "size": 87,
+      "symbol": "?reverse@Dx2S@@QAEXPAUSx2S@@PAUBx2S2@@@Z",
+      "source": "src/matched/engine/bank_0088_x2.cpp",
+      "kind": "copy_reverse_small",
+      "relocations": {
+        "?m@Bx2S2@@QAEXPAUSx2S@@PAUDx2S@@@Z": "0x008d4ab0",
+        "?copyBase@Dx2S@@QAEXPAUSx2S@@PAUBx2S2@@@Z": "0x008b2020"
+      },
+      "note": "core copy first, then tail floats + shorts + int back to packed",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008b2d00",
+      "size": 124,
+      "symbol": "?copyFrom@Dx2D@@QAEXPAUSx2D@@PAUBx2E1@@@Z",
+      "source": "src/matched/engine/bank_0088_x2.cpp",
+      "kind": "packed_to_runtime",
+      "relocations": {
+        "?m@Bx2E1@@QAEXPAUDx2D@@PAUSx2D@@@Z": "0x008d63d0"
+      },
+      "note": "9-word rep movsl core plus name/ordinal fields; chains on packed object",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008b2d80",
+      "size": 124,
+      "symbol": "?copyTo@Dx2D@@QAEXPAUSx2D@@PAUBx2E2@@@Z",
+      "source": "src/matched/engine/bank_0088_x2.cpp",
+      "kind": "runtime_to_packed",
+      "relocations": {
+        "?m@Bx2E2@@QAEXPAUSx2D@@PAUDx2D@@@Z": "0x008d48f0"
+      },
+      "note": "reverse of 0x008b2d00",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008b2e00",
+      "size": 26,
+      "symbol": "??0Anon_8b2e00@@QAE@XZ",
+      "source": "src/matched/engine/bank_0088_methods.cpp",
+      "kind": "thiscall",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "note": "constructor: five floats and an int"
+    },
+    {
+      "address": "0x008b2e30",
+      "size": 225,
+      "symbol": "?write@Plane@@QAEXPAUStream@@PBD@Z",
+      "source": "src/matched/engine/bank_0088_x2.cpp",
+      "kind": "props_write",
+      "relocations": {
+        "?begin@Stream@@QAE_NHH@Z": "0x008d96a0",
+        "?str@Stream@@QAEXPBD0H@Z": "0x008d9a40",
+        "?vec3@Stream@@QAEXPAXPBDH@Z": "0x008d9c50",
+        "?num@Stream@@QAEXMPBDH@Z": "0x008d99e0",
+        "?end@Stream@@QAEXXZ": "0x008d9150",
+        "_nxuName": "0x008d7170",
+        "?DAT_ad15ca@@3DA": "0x00ad15ca",
+        "?nxuName@@YAPBDPBD@Z": "0x008d7170"
+      },
+      "note": "plane collider: mId, mPlaneNormal, mPlaneD, restitution",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008b2f80",
+      "size": 162,
+      "symbol": "?base@Dx2B@@QAEXPAUSx2B@@PAUBx2F@@@Z",
+      "source": "src/matched/engine/bank_0088_x2.cpp",
+      "kind": "shared_base_forward",
+      "relocations": {
+        "?m@Bx2F@@QAEXPAUDx2B@@PAUSx2B@@@Z": "0x008d4910"
+      },
+      "note": "core block 0x10..0x70 -> 0x08/0x14..0x6c, then chained serializer call",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008b3030",
+      "size": 162,
+      "symbol": "?copyBase@Dx2B@@QAEXPAUSx2B@@PAUBx2R@@@Z",
+      "source": "src/matched/engine/bank_0088_x2.cpp",
+      "kind": "shared_base_reverse",
+      "relocations": {
+        "?m@Bx2R@@QAEXPAUSx2B@@PAUDx2B@@@Z": "0x008d4940"
+      },
+      "note": "reverse of 0x008b2f80; chained serializer call first",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
     },
     {
       "address": "0x008b30e0",
@@ -1199,6 +4525,122 @@
       "kind": "tail_thunk",
       "target": "0x008b3030",
       "note": "single jmp; ABI passthrough, signature not reconstructed"
+    },
+    {
+      "address": "0x008b3110",
+      "size": 107,
+      "symbol": "?reg@Obj2@@QAEXPAUStream@@H@Z",
+      "source": "src/matched/engine/bank_0088_x2.cpp",
+      "kind": "props_register",
+      "relocations": {
+        "?begin@Stream@@QAE_NHH@Z": "0x008d96a0",
+        "?add@Stream@@QAEXPAXPBDH@Z": "0x008d8dd0",
+        "?end@Stream@@QAEXXZ": "0x008d9150"
+      },
+      "note": "value/restitution/spring/damping when kind 0x2f is present",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008b32e0",
+      "size": 399,
+      "symbol": "?write@Drive@@QAEXPAUStream@@PBD@Z",
+      "source": "src/matched/engine/bank_0088_x2.cpp",
+      "kind": "props_write",
+      "relocations": {
+        "?begin@Stream@@QAE_NHH@Z": "0x008d96a0",
+        "?str@Stream@@QAEXPBD0H@Z": "0x008d9a40",
+        "?num@Stream@@QAEXMPBDH@Z": "0x008d99e0",
+        "?end@Stream@@QAEXXZ": "0x008d9150",
+        "?nxuName@@YAPBDPBD@Z": "0x008d7170",
+        "?DAT_ad15ca@@3DA": "0x00ad15ca",
+        "?g_9cc490@@3P6AHPBD0@ZA": "0x009cc490",
+        "?S_mId@@3QBDB": "0x00a44cc8",
+        "?S_driveType@@3QBDB": "0x00a45338",
+        "?S_spring@@3QBDB": "0x00a44f1c",
+        "?S_damping@@3QBDB": "0x00a45318",
+        "?S_forceLimit@@3QBDB": "0x00a4532c",
+        "?S_DUMMY@@3QBDB": "0x00a44c84",
+        "?S_pos@@3QBDB": "0x00a401b0",
+        "?S_vel@@3QBDB": "0x00a401cc",
+        "?K_zero@@3NB": "0x009ceaa8",
+        "?K_maxF32@@3NB": "0x009e17d0",
+        "?numInt@Stream@@QAEXHPBDH@Z": "0x008d9990",
+        "?flag@Stream@@QAEXHPBDH@Z": "0x008d9940"
+      },
+      "note": "D6 drive: driveType flag scan, spring/damping/forceLimit",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008b35d0",
+      "size": 821,
+      "symbol": "?forward@Dx2XL@@QAEXPAUSx2XL@@PAUBx2F@@@Z",
+      "source": "src/matched/engine/bank_0088_x2.cpp",
+      "kind": "copy_forward_xl",
+      "relocations": {
+        "?base@Dx2XL@@QAEXPAUSx2XL@@PAUBx2F@@@Z": "0x008b2f80"
+      },
+      "note": "68-field tail then tail-calls the shared base copier",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008b3910",
+      "size": 831,
+      "symbol": "?reverse@Dx2XL@@QAEXPAUSx2XL@@PAUBx2R@@@Z",
+      "source": "src/matched/engine/bank_0088_x2.cpp",
+      "kind": "copy_reverse_xl",
+      "relocations": {
+        "?copyBase@Dx2XL@@QAEXPAUSx2XL@@PAUBx2R@@@Z": "0x008b3030"
+      },
+      "note": "shared reverse copier then the 68-field tail back",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008b3c50",
+      "size": 77,
+      "symbol": "?forward@DstSmall@@QAEXPAUSrcSmall@@@Z",
+      "source": "src/matched/engine/bank_0088_tail.cpp",
+      "kind": "copy_forward",
+      "relocations": {
+        "?base@DstSmall@@QAEXPAUSrcSmall@@@Z": "0x8b2f80"
+      },
+      "note": "copies 5 floats + int, tail-calls base copier; 1 trailing pad byte",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008b3ca0",
+      "size": 87,
+      "symbol": "?reverse@DstSmall@@QAEXPAUSrcSmall@@H@Z",
+      "source": "src/matched/engine/bank_0088_tail.cpp",
+      "kind": "copy_reverse",
+      "relocations": {
+        "?copyBase@DstSmall@@QAEXPAUSrcSmall@@H@Z": "0x8b3030"
+      },
+      "note": "base copier first, then writes 5 floats + int back, ret 8",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
     },
     {
       "address": "0x008b3d00",
@@ -1273,6 +4715,75 @@
       "note": "single jmp; ABI passthrough, signature not reconstructed"
     },
     {
+      "address": "0x008b3d90",
+      "size": 89,
+      "symbol": "?reg@Obj@@QAEXPAUProps@@H@Z",
+      "source": "src/matched/engine/bank_0088_props.cpp",
+      "kind": "prop_register",
+      "relocations": {
+        "?get@Props@@QAE_NHH@Z": "0x008d96a0",
+        "?add@Props@@QAEXPAXPBDH@Z": "0x008d8dd0",
+        "?done@Props@@QAEXXZ": "0x008d9150"
+      },
+      "note": "registers value/restitution/hardness when kind 0x3b is present",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008b3f00",
+      "size": 89,
+      "symbol": "?regSpin@Obj@@QAEXPAUProps@@H@Z",
+      "source": "src/matched/engine/bank_0088_props.cpp",
+      "kind": "prop_register",
+      "relocations": {
+        "?get@Props@@QAE_NHH@Z": "0x008d96a0",
+        "?add@Props@@QAEXPAXPBDH@Z": "0x008d8dd0",
+        "?addF@Props@@QAEXPAXPBDH@Z": "0x008d8ce0",
+        "?done@Props@@QAEXXZ": "0x008d9150"
+      },
+      "note": "registers velTarget/maxForce/freeSpin; last uses the 0x8d8ce0 overload",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008b3fa0",
+      "size": 197,
+      "symbol": "?forward@DstLarge@@QAEXPAUSrcLarge@@@Z",
+      "source": "src/matched/engine/bank_0088_tail.cpp",
+      "kind": "copy_forward",
+      "relocations": {
+        "?base@DstLarge@@QAEXPAUSrcLarge@@@Z": "0x8b2f80"
+      },
+      "note": "larger layout with gaps at a4/b4/b8/c8/d8; tail-calls base; 1 pad byte",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008b4070",
+      "size": 207,
+      "symbol": "?reverse@DstLarge@@QAEXPAUSrcLarge@@H@Z",
+      "source": "src/matched/engine/bank_0088_tail.cpp",
+      "kind": "copy_reverse",
+      "relocations": {
+        "?copyBase@DstLarge@@QAEXPAUSrcLarge@@H@Z": "0x8b3030"
+      },
+      "note": "larger reverse copy, forwards its second argument to the base copier",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
       "address": "0x009078b0",
       "size": 5,
       "symbol": "_FUN_009078b0",
@@ -1336,6 +4847,14 @@
       "note": "single jmp; ABI passthrough, signature not reconstructed"
     },
     {
+      "address": "0x0092b1a0",
+      "size": 8,
+      "symbol": "_FUN_0092b1a0",
+      "source": "src/matched/engine/field_getters.c",
+      "kind": "accessor",
+      "note": "32-bit field read at +0x60"
+    },
+    {
       "address": "0x0092c870",
       "size": 5,
       "symbol": "_FUN_0092c870",
@@ -1363,6 +4882,22 @@
       "note": "single jmp; ABI passthrough, signature not reconstructed"
     },
     {
+      "address": "0x00941900",
+      "size": 5,
+      "symbol": "_FUN_00941900",
+      "source": "src/matched/engine/simple.c",
+      "note": "identity, one int argument",
+      "kind": "leaf"
+    },
+    {
+      "address": "0x009613e0",
+      "size": 11,
+      "symbol": "_FUN_009613e0",
+      "source": "src/matched/engine/field_getters.c",
+      "kind": "accessor",
+      "note": "32-bit field read at +0xec"
+    },
+    {
       "address": "0x00974b00",
       "size": 5,
       "symbol": "_FUN_00974b00",
@@ -1388,728 +4923,6 @@
       "kind": "tail_thunk",
       "target": "0x00821200",
       "note": "single jmp; ABI passthrough, signature not reconstructed"
-    },
-    {
-      "address": "0x007e9730",
-      "size": 8,
-      "symbol": "_FUN_007e9730",
-      "source": "src/matched/engine/field_getters.c",
-      "kind": "accessor",
-      "note": "32-bit field read at +0x20"
-    },
-    {
-      "address": "0x008155c0",
-      "size": 8,
-      "symbol": "_FUN_008155c0",
-      "source": "src/matched/engine/field_getters.c",
-      "kind": "accessor",
-      "note": "32-bit field read at +0x2c"
-    },
-    {
-      "address": "0x008163b0",
-      "size": 8,
-      "symbol": "_FUN_008163b0",
-      "source": "src/matched/engine/field_getters.c",
-      "kind": "accessor",
-      "note": "32-bit field read at +0x34"
-    },
-    {
-      "address": "0x008163c0",
-      "size": 8,
-      "symbol": "_FUN_008163c0",
-      "source": "src/matched/engine/field_getters.c",
-      "kind": "accessor",
-      "note": "32-bit field read at +0x38"
-    },
-    {
-      "address": "0x008457b0",
-      "size": 8,
-      "symbol": "_FUN_008457b0",
-      "source": "src/matched/engine/field_getters.c",
-      "kind": "accessor",
-      "note": "32-bit field read at +0x1c"
-    },
-    {
-      "address": "0x0084acb0",
-      "size": 7,
-      "symbol": "_FUN_0084acb0",
-      "source": "src/matched/engine/field_getters.c",
-      "kind": "accessor",
-      "note": "32-bit field read at +0x0"
-    },
-    {
-      "address": "0x0084bf20",
-      "size": 8,
-      "symbol": "_FUN_0084bf20",
-      "source": "src/matched/engine/field_getters.c",
-      "kind": "accessor",
-      "note": "32-bit field read at +0x58"
-    },
-    {
-      "address": "0x0084f8b0",
-      "size": 8,
-      "symbol": "_FUN_0084f8b0",
-      "source": "src/matched/engine/field_getters.c",
-      "kind": "accessor",
-      "note": "32-bit field read at +0x8"
-    },
-    {
-      "address": "0x00859950",
-      "size": 8,
-      "symbol": "_FUN_00859950",
-      "source": "src/matched/engine/field_getters.c",
-      "kind": "accessor",
-      "note": "32-bit field read at +0x30"
-    },
-    {
-      "address": "0x008599f0",
-      "size": 8,
-      "symbol": "_FUN_008599f0",
-      "source": "src/matched/engine/field_getters.c",
-      "kind": "accessor",
-      "note": "32-bit field read at +0x3c"
-    },
-    {
-      "address": "0x00859a00",
-      "size": 8,
-      "symbol": "_FUN_00859a00",
-      "source": "src/matched/engine/field_getters.c",
-      "kind": "accessor",
-      "note": "32-bit field read at +0x40"
-    },
-    {
-      "address": "0x0085b520",
-      "size": 8,
-      "symbol": "_FUN_0085b520",
-      "source": "src/matched/engine/field_getters.c",
-      "kind": "accessor",
-      "note": "32-bit field read at +0x4"
-    },
-    {
-      "address": "0x0085b5b0",
-      "size": 8,
-      "symbol": "_FUN_0085b5b0",
-      "source": "src/matched/engine/field_getters.c",
-      "kind": "accessor",
-      "note": "32-bit field read at +0x14"
-    },
-    {
-      "address": "0x0086c7d0",
-      "size": 8,
-      "symbol": "_FUN_0086c7d0",
-      "source": "src/matched/engine/field_getters.c",
-      "kind": "accessor",
-      "note": "32-bit field read at +0x18"
-    },
-    {
-      "address": "0x0086d5b0",
-      "size": 8,
-      "symbol": "_FUN_0086d5b0",
-      "source": "src/matched/engine/field_getters.c",
-      "kind": "accessor",
-      "note": "32-bit field read at +0xc"
-    },
-    {
-      "address": "0x0086f190",
-      "size": 8,
-      "symbol": "_FUN_0086f190",
-      "source": "src/matched/engine/field_getters.c",
-      "kind": "accessor",
-      "note": "32-bit field read at +0x10"
-    },
-    {
-      "address": "0x00876520",
-      "size": 8,
-      "symbol": "_FUN_00876520",
-      "source": "src/matched/engine/field_getters.c",
-      "kind": "accessor",
-      "note": "32-bit field read at +0x68"
-    },
-    {
-      "address": "0x0092b1a0",
-      "size": 8,
-      "symbol": "_FUN_0092b1a0",
-      "source": "src/matched/engine/field_getters.c",
-      "kind": "accessor",
-      "note": "32-bit field read at +0x60"
-    },
-    {
-      "address": "0x009613e0",
-      "size": 11,
-      "symbol": "_FUN_009613e0",
-      "source": "src/matched/engine/field_getters.c",
-      "kind": "accessor",
-      "note": "32-bit field read at +0xec"
-    },
-    {
-      "address": "0x008b0a40",
-      "size": 22,
-      "symbol": "??0Anon_8b0a40@@QAE@XZ",
-      "source": "src/matched/engine/bank_0088_methods.cpp",
-      "kind": "thiscall",
-      "flags": [
-        "/O2",
-        "/TP",
-        "/MD"
-      ],
-      "note": "constructor: six int fields to zero"
-    },
-    {
-      "address": "0x008b10e0",
-      "size": 17,
-      "symbol": "??0Anon_8b10e0@@QAE@XZ",
-      "source": "src/matched/engine/bank_0088_methods.cpp",
-      "kind": "thiscall",
-      "flags": [
-        "/O2",
-        "/TP",
-        "/MD"
-      ],
-      "note": "constructor: two shorts and an int"
-    },
-    {
-      "address": "0x008b0230",
-      "size": 21,
-      "symbol": "??0Anon_8b0230@@QAE@XZ",
-      "source": "src/matched/engine/bank_0088_methods.cpp",
-      "kind": "thiscall",
-      "flags": [
-        "/O2",
-        "/TP",
-        "/MD"
-      ],
-      "note": "constructor: int, float, int"
-    },
-    {
-      "address": "0x008b0be0",
-      "size": 25,
-      "symbol": "??0Anon_8b0be0@@QAE@XZ",
-      "source": "src/matched/engine/bank_0088_methods.cpp",
-      "kind": "thiscall",
-      "flags": [
-        "/O2",
-        "/TP",
-        "/MD"
-      ],
-      "note": "constructor: shorts and two floats"
-    },
-    {
-      "address": "0x008b2e00",
-      "size": 26,
-      "symbol": "??0Anon_8b2e00@@QAE@XZ",
-      "source": "src/matched/engine/bank_0088_methods.cpp",
-      "kind": "thiscall",
-      "flags": [
-        "/O2",
-        "/TP",
-        "/MD"
-      ],
-      "note": "constructor: five floats and an int"
-    },
-    {
-      "address": "0x008a9050",
-      "size": 9,
-      "symbol": "?clear@NxEffectorDesc@@QAEXXZ",
-      "source": "src/matched/engine/bank_0088_methods.cpp",
-      "kind": "thiscall",
-      "flags": [
-        "/O2",
-        "/TP",
-        "/MD"
-      ],
-      "note": "NxEffectorDesc: clear two fields"
-    },
-    {
-      "address": "0x008b1510",
-      "size": 35,
-      "symbol": "?copyFrom@Anon_8b1510@@QAEXABU1@H@Z",
-      "source": "src/matched/engine/bank_0088_methods.cpp",
-      "kind": "thiscall",
-      "flags": [
-        "/O2",
-        "/TP",
-        "/MD"
-      ],
-      "note": "copy 5 ints; thiscall + two stack args"
-    },
-    {
-      "address": "0x008b10a0",
-      "size": 29,
-      "symbol": "?copyFrom@Anon_8b10a0@@QAEXABU1@H@Z",
-      "source": "src/matched/engine/bank_0088_methods.cpp",
-      "kind": "thiscall",
-      "flags": [
-        "/O2",
-        "/TP",
-        "/MD"
-      ],
-      "note": "copy 4 ints; thiscall + two stack args"
-    },
-    {
-      "address": "0x008b10c0",
-      "size": 29,
-      "symbol": "?copyTo@Anon_8b10c0@@QAEXAAU1@H@Z",
-      "source": "src/matched/engine/bank_0088_methods.cpp",
-      "kind": "thiscall",
-      "flags": [
-        "/O2",
-        "/TP",
-        "/MD"
-      ],
-      "note": "copy 4 ints outward; thiscall + two stack args"
-    },
-    {
-      "address": "0x008b15e0",
-      "size": 23,
-      "symbol": "?copyFrom@Anon_8b15e0@@QAEXABU1@H@Z",
-      "source": "src/matched/engine/bank_0088_methods.cpp",
-      "kind": "thiscall",
-      "flags": [
-        "/O2",
-        "/TP",
-        "/MD"
-      ],
-      "note": "copy 3 floats; thiscall + two stack args"
-    },
-    {
-      "address": "0x008a8ba0",
-      "size": 26,
-      "symbol": "?FUN_008a8ba0@@YAHPAUC@@HH@Z",
-      "source": "src/matched/engine/bank_0088_methods.cpp",
-      "kind": "wrapper",
-      "flags": [
-        "/O2",
-        "/TP",
-        "/MD"
-      ],
-      "relocations": {
-        "?g@C@@QAEHHH@Z": "0x8a89d0"
-      },
-      "note": "wrapper: conditional call to method at 0x8a89d0"
-    },
-    {
-      "address": "0x008a8ab0",
-      "size": 31,
-      "symbol": "?FUN_008a8ab0@@YAHPAUC@@HH0@Z",
-      "source": "src/matched/engine/bank_0088_methods.cpp",
-      "kind": "wrapper",
-      "flags": [
-        "/O2",
-        "/TP",
-        "/MD"
-      ],
-      "relocations": {
-        "?g@C@@QAEHPAU1@HH@Z": "0x8a88d0"
-      },
-      "note": "wrapper: conditional call to method at 0x8a88d0"
-    },
-    {
-      "address": "0x008a8cb0",
-      "size": 38,
-      "symbol": "_FUN_008a8cb0",
-      "source": "src/matched/engine/bank_0088_misc.c",
-      "kind": "leaf",
-      "note": "reads field, writes out-param and byte flag"
-    },
-    {
-      "address": "0x008b04d0",
-      "size": 24,
-      "symbol": "?f@C1@@QAEXPAUA1@@PAUB1@@@Z",
-      "source": "src/matched/engine/bank_0088_methods.cpp",
-      "kind": "setter",
-      "flags": [
-        "/O2",
-        "/TP",
-        "/MD"
-      ],
-      "relocations": {
-        "?method@B1@@QAEXPAXPAUA1@@@Z": "0x8d5420"
-      },
-      "note": "copy a->18 to this->20, call method at 0x8d5420"
-    },
-    {
-      "address": "0x008b04f0",
-      "size": 24,
-      "symbol": "?f@C2@@QAEXPAUA2@@PAUB2@@@Z",
-      "source": "src/matched/engine/bank_0088_methods.cpp",
-      "kind": "setter",
-      "flags": [
-        "/O2",
-        "/TP",
-        "/MD"
-      ],
-      "relocations": {
-        "?method@B2@@QAEXPAUA2@@PAX@Z": "0x8d31a0"
-      },
-      "note": "copy this->20 to a->18, call method at 0x8d31a0"
-    },
-    {
-      "address": "0x008b0610",
-      "size": 24,
-      "symbol": "?f@C3@@QAEXPAUA3@@PAUB3@@@Z",
-      "source": "src/matched/engine/bank_0088_methods.cpp",
-      "kind": "setter",
-      "flags": [
-        "/O2",
-        "/TP",
-        "/MD"
-      ],
-      "relocations": {
-        "?method@B3@@QAEXPAXPAUA3@@@Z": "0x8d5770"
-      },
-      "note": "copy a->18 to this->18, call method at 0x8d5770"
-    },
-    {
-      "address": "0x008b0630",
-      "size": 24,
-      "symbol": "?f@C4@@QAEXPAUA4@@PAUB4@@@Z",
-      "source": "src/matched/engine/bank_0088_methods.cpp",
-      "kind": "setter",
-      "flags": [
-        "/O2",
-        "/TP",
-        "/MD"
-      ],
-      "relocations": {
-        "?method@B4@@QAEXPAUA4@@PAX@Z": "0x8d34b0"
-      },
-      "note": "copy this->18 to a->18, call method at 0x8d34b0"
-    },
-    {
-      "address": "0x008b2280",
-      "size": 19,
-      "symbol": "?f@FC1@@QAEXPAUFA1@@@Z",
-      "source": "src/matched/engine/bank_0088_methods.cpp",
-      "kind": "float_copy",
-      "flags": [
-        "/O2",
-        "/TP",
-        "/MD"
-      ],
-      "relocations": {
-        "?base@FC1@@QAEXPAUFA1@@@Z": "0x8b1fa0"
-      },
-      "note": "copy one float then tail-call 0x8b1fa0"
-    },
-    {
-      "address": "0x008b2100",
-      "size": 31,
-      "symbol": "?f@FC3@@QAEXPAUFA3@@@Z",
-      "source": "src/matched/engine/bank_0088_methods.cpp",
-      "kind": "float_copy",
-      "flags": [
-        "/O2",
-        "/TP",
-        "/MD"
-      ],
-      "relocations": {
-        "?base@FC3@@QAEXPAUFA3@@@Z": "0x8b1fa0"
-      },
-      "note": "copy three floats then tail-call 0x8b1fa0"
-    },
-    {
-      "address": "0x008b21c0",
-      "size": 37,
-      "symbol": "?f@FC4@@QAEXPAUFA4@@@Z",
-      "source": "src/matched/engine/bank_0088_methods.cpp",
-      "kind": "float_copy",
-      "flags": [
-        "/O2",
-        "/TP",
-        "/MD"
-      ],
-      "relocations": {
-        "?base@FC4@@QAEXPAUFA4@@@Z": "0x8b1fa0"
-      },
-      "note": "copy four floats then tail-call 0x8b1fa0"
-    },
-    {
-      "address": "0x008b23d0",
-      "size": 31,
-      "symbol": "?f@FC2@@QAEXPAUFA2@@@Z",
-      "source": "src/matched/engine/bank_0088_methods.cpp",
-      "kind": "float_copy",
-      "flags": [
-        "/O2",
-        "/TP",
-        "/MD"
-      ],
-      "relocations": {
-        "?base@FC2@@QAEXPAUFA2@@@Z": "0x8b1fa0"
-      },
-      "note": "copy two floats and an int then tail-call"
-    },
-    {
-      "address": "0x008b22a0",
-      "size": 30,
-      "symbol": "?f@CC@@QAEXPAUCCA@@H@Z",
-      "source": "src/matched/engine/bank_0088_methods.cpp",
-      "kind": "call_copy",
-      "flags": [
-        "/O2",
-        "/TP",
-        "/MD"
-      ],
-      "relocations": {
-        "?g@CC@@QAEXPAUCCA@@H@Z": "0x8b2020"
-      },
-      "note": "call method at 0x8b2020, then copy float"
-    },
-    {
-      "address": "0x008a27f0",
-      "size": 27,
-      "symbol": "?f@@YAXPAUC@@@Z",
-      "source": "src/matched/engine/bank_0088_methods.cpp",
-      "kind": "dtor_wrapper",
-      "flags": [
-        "/O2",
-        "/TP",
-        "/MD"
-      ],
-      "relocations": {
-        "??1C@@QAE@XZ": "0x8c6d30",
-        "?del@@YAXPAX@Z": "0x821090"
-      },
-      "note": "if non-null: destructor at 0x8c6d30 then free at 0x821090"
-    },
-    {
-      "address": "0x008a8ad0",
-      "size": 31,
-      "symbol": "?FUN_008a8ad0@@YAHPAUD@@HH0@Z",
-      "source": "src/matched/engine/bank_0088_methods.cpp",
-      "kind": "wrapper",
-      "flags": [
-        "/O2",
-        "/TP",
-        "/MD"
-      ],
-      "relocations": {
-        "?g@D@@QAEHPAU1@HH@Z": "0x8a8960"
-      },
-      "note": "conditional call to method at 0x8a8960"
-    },
-    {
-      "address": "0x008b01d0",
-      "size": 48,
-      "symbol": "?copy@CD@@QAEXABUCS@@H@Z",
-      "source": "src/matched/engine/bank_0088_methods.cpp",
-      "kind": "copyop",
-      "flags": [
-        "/O2",
-        "/TP",
-        "/MD"
-      ],
-      "note": "cross-layout copy into this"
-    },
-    {
-      "address": "0x008b0200",
-      "size": 48,
-      "symbol": "?copyTo@CD@@QAEXAAUCS@@H@Z",
-      "source": "src/matched/engine/bank_0088_methods.cpp",
-      "kind": "copyop",
-      "flags": [
-        "/O2",
-        "/TP",
-        "/MD"
-      ],
-      "note": "cross-layout copy out of this"
-    },
-    {
-      "address": "0x008b09c0",
-      "size": 53,
-      "symbol": "?f@C9@@QAEXPAUS9@@PAUB9@@@Z",
-      "source": "src/matched/engine/bank_0088_methods.cpp",
-      "kind": "copy_call",
-      "flags": [
-        "/O2",
-        "/TP",
-        "/MD"
-      ],
-      "relocations": {
-        "?method@B9@@QAEXPAUC9@@PAUS9@@@Z": "0x8d57e0"
-      },
-      "note": "copy fields in, then call method"
-    },
-    {
-      "address": "0x008b0a00",
-      "size": 53,
-      "symbol": "?copyTo@C9@@QAEXPAUS9@@PAUB9b@@@Z",
-      "source": "src/matched/engine/bank_0088_methods.cpp",
-      "kind": "copy_call",
-      "flags": [
-        "/O2",
-        "/TP",
-        "/MD"
-      ],
-      "relocations": {
-        "?method@B9b@@QAEXPAUS9@@PAUC9@@@Z": "0x8d3510"
-      },
-      "note": "copy fields out, then call method"
-    },
-    {
-      "address": "0x008a5a70",
-      "size": 64,
-      "symbol": "?cleanup@E@@QAEXXZ",
-      "source": "src/matched/engine/bank_0088_methods.cpp",
-      "kind": "cleanup",
-      "flags": [
-        "/O2",
-        "/TP",
-        "/MD"
-      ],
-      "note": "free two pointers, zero four fields",
-      "relocations": {
-        "?gamefree@@YAXPAX@Z": "0x821090"
-      }
-    },
-    {
-      "address": "0x008afdb0",
-      "size": 48,
-      "symbol": "??0F@@QAE@XZ",
-      "source": "src/matched/engine/bank_0088_methods.cpp",
-      "kind": "thiscall",
-      "flags": [
-        "/O2",
-        "/TP",
-        "/MD"
-      ],
-      "note": "constructor with 100.0f and 1.0f constants"
-    },
-    {
-      "address": "0x008b0eb0",
-      "size": 55,
-      "symbol": "?f@C55@@QAEXPAUS55@@PAUB55@@@Z",
-      "source": "src/matched/engine/bank_0088_methods.cpp",
-      "kind": "copy_call2",
-      "flags": [
-        "/O2",
-        "/TP",
-        "/MD"
-      ],
-      "relocations": {
-        "?m1@B55@@QAEXPAUC55@@PAUS55@@@Z": "0x8d5810",
-        "?m2@B55@@QAEXPAUC55@@PAUS55@@@Z": "0x8d5770"
-      },
-      "note": "copy fields and two method calls"
-    },
-    {
-      "address": "0x008b0ef0",
-      "size": 55,
-      "symbol": "?copyTo@C55@@QAEXPAUS55@@PAUB55b@@@Z",
-      "source": "src/matched/engine/bank_0088_methods.cpp",
-      "kind": "copy_call2",
-      "flags": [
-        "/O2",
-        "/TP",
-        "/MD"
-      ],
-      "relocations": {
-        "?m1@B55b@@QAEXPAUS55@@PAUC55@@@Z": "0x8d34b0",
-        "?m2@B55b@@QAEXPAUS55@@PAUC55@@@Z": "0x8d3540"
-      },
-      "note": "reverse copy fields and two method calls"
-    },
-    {
-      "address": "0x008b07f0",
-      "size": 61,
-      "symbol": "?f@C61@@QAEXPAUS61@@PAUB61@@@Z",
-      "source": "src/matched/engine/bank_0088_methods.cpp",
-      "kind": "copy_call2",
-      "flags": [
-        "/O2",
-        "/TP",
-        "/MD"
-      ],
-      "relocations": {
-        "?m1@B61@@QAEXPAUC61@@PAUS61@@@Z": "0x8d5540",
-        "?m2@B61@@QAEXPAUC61@@PAUS61@@@Z": "0x8d5770"
-      },
-      "note": "copy three fields then copy 0x18 and two calls"
-    },
-    {
-      "address": "0x008b0830",
-      "size": 61,
-      "symbol": "?copyTo@C61@@QAEXPAUS61@@PAUB61b@@@Z",
-      "source": "src/matched/engine/bank_0088_methods.cpp",
-      "kind": "copy_call2",
-      "flags": [
-        "/O2",
-        "/TP",
-        "/MD"
-      ],
-      "relocations": {
-        "?m1@B61b@@QAEXPAUS61@@PAUC61@@@Z": "0x8d34b0",
-        "?m2@B61b@@QAEXPAUS61@@PAUC61@@@Z": "0x8d3200"
-      },
-      "note": "reverse copy of the 61-byte variant"
-    },
-    {
-      "address": "0x008b2530",
-      "size": 43,
-      "symbol": "?f@C70A@@QAEXPAUS70@@PAUB70A@@@Z",
-      "source": "src/matched/engine/bank_0088_methods.cpp",
-      "kind": "copy_call2",
-      "flags": [
-        "/O2",
-        "/TP",
-        "/MD"
-      ],
-      "relocations": {
-        "?m1@B70A@@QAEXPAUC70A@@PAUS70@@@Z": "0x8d4a10",
-        "?base@C70A@@QAEXPAUS70@@PAX@Z": "0x8b1fa0"
-      },
-      "note": "copy field, method call, base call"
-    },
-    {
-      "address": "0x008b2560",
-      "size": 41,
-      "symbol": "?copyTo@C70B@@QAEXPAUS70@@PAUB70B@@@Z",
-      "source": "src/matched/engine/bank_0088_methods.cpp",
-      "kind": "copy_call2",
-      "flags": [
-        "/O2",
-        "/TP",
-        "/MD"
-      ],
-      "relocations": {
-        "?base@C70B@@QAEXPAUS70@@PAX@Z": "0x8b2020",
-        "?m2@B70B@@QAEXPAUS70@@PAUC70B@@@Z": "0x8d4a30"
-      },
-      "note": "base call, copy field, method call"
-    },
-    {
-      "address": "0x008b26e0",
-      "size": 49,
-      "symbol": "?f@C72A@@QAEXPAUS72@@PAUB72A@@@Z",
-      "source": "src/matched/engine/bank_0088_methods.cpp",
-      "kind": "copy_call2",
-      "flags": [
-        "/O2",
-        "/TP",
-        "/MD"
-      ],
-      "relocations": {
-        "?m1@B72A@@QAEXPAUC72A@@PAUS72@@@Z": "0x8d4a50",
-        "?base@C72A@@QAEXPAUS72@@PAX@Z": "0x8b1fa0"
-      },
-      "note": "copy two fields, method call, base call"
-    },
-    {
-      "address": "0x008b2720",
-      "size": 47,
-      "symbol": "?copyTo@C72B@@QAEXPAUS72@@PAUB72B@@@Z",
-      "source": "src/matched/engine/bank_0088_methods.cpp",
-      "kind": "copy_call2",
-      "flags": [
-        "/O2",
-        "/TP",
-        "/MD"
-      ],
-      "relocations": {
-        "?base@C72B@@QAEXPAUS72@@PAX@Z": "0x8b2020",
-        "?m2@B72B@@QAEXPAUS72@@PAUC72B@@@Z": "0x8d4a70"
-      },
-      "note": "base call, copy two fields, method call"
     }
   ]
 }

@@ -11,7 +11,15 @@ For every function in `build/game/units.json`:
 1. the function's machine code is compiled by the **original toolchain**
    (Microsoft Visual C++ 2008, `cl 15.00.xxxxx`) with the unit's flags;
 2. its bytes are identical to the bytes at the original virtual address,
-   same length, same instructions and immediates;
+   same length, same instructions and immediates. Ghidra's function range runs
+   to the next function, so a unit can include the linker's `int3`/`nop`
+   alignment fill after a final `ret`/`jmp`; that tail is accepted only when the
+   object's bytes are an otherwise exact prefix ending in a terminator, and the
+   report says how many fill bytes were excused. The same allowance runs the
+   other way: a unit that stops inside its final instruction, and a `switch`
+   jump table that the compiler places after the last instruction but inside the
+   symbol, are accepted only when the extra bytes match the original image and
+   are reported as `unit size short` or `compiler table after unit`;
 3. every relocation resolves to the same original address: relative `call` /
    `jmp` displacements and absolute data references are compared through the
    symbol map, not just as four bytes;
@@ -136,7 +144,11 @@ matter how convincing the C looks.
 - `compare.py` parses PE32 sections and i386 COFF symbols/relocations, matches
   object functions by name (with C decoration removal), resolves relocations
   against original VAs, reports the first difference, and refuses to count
-  unresolved relocation bytes as a match.
+  unresolved relocation bytes as a match. Compiler-generated `$LN` labels are
+  resolved only when the original target lands inside the same function, which
+  covers switch tables. Trailing linker fill, short unit sizes and compiler
+  tables are accepted only when the extra bytes match the original image, and
+  are reported separately.
 - `tools/msvc/cl.sh`: runs the selected `cl.exe` under Wine with the SDK
   `INCLUDE`/`LIB` paths.
 - `tools/match/verify.py`: compiles every entry in `config/matched.json`,
@@ -154,7 +166,13 @@ matter how convincing the C looks.
   `?base@FC1@@QAEXPAUFA1@@@Z -> 0x008b1fa0`).
 - Relocations are resolved symbolically: `REL32` through callee addresses,
   `DIR32` through the import IAT, and data constants/strings via the original
-  instruction's pointer validated against the object's bytes.
+  instruction's pointer validated against the object's bytes. That includes
+  literals shorter than a dword and references with a non-zero addend (a pointer
+  into the middle of a literal), which are compared over the bytes the object
+  actually has. A data symbol named in the entry's `relocations` map resolves by
+  name first, which is the only way to reach a global in uninitialised `.data`;
+  the patched field still has to equal the original pointer, so the binding is
+  checked, not trusted.
 
 ## Next steps
 

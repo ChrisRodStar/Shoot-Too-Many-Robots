@@ -19,7 +19,7 @@ export.
 | Functions with string references | **4,314** |
 | Call edges recorded | **81,390** |
 | Medium/high name suggestions | **4,026** |
-| Byte-verified functions | **211** (2,304 bytes) |
+| Byte-verified functions | **365** (34,245 bytes) |
 | Compiler | MSVC 2008 SP1 + RTM, under Wine/Docker |
 | Steam `.bind` packer stubs excluded | 6 |
 
@@ -73,7 +73,7 @@ PhysX imports.
 - `Class::vfunc_N` is a **locator**, not a source method name. Secondary base
   vtables and shared thunks mean 98 names repeat across 405 records (C++
   overloads account for some of that too).
-- **211 functions (2,304 bytes)** have been shown to rebuild to the original
+- **365 functions (34,245 bytes)** have been shown to rebuild to the original
   bytes with MSVC 2008: 149 pure tail-call thunks, 19 field accessors, one real
   function with two resolved relocations (`rand() * 2^-15`), and 38
   reconstructed C++/C functions in `bank_0088` (constructors, copy methods,
