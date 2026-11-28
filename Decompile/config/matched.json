@@ -6364,6 +6364,82 @@
       ]
     },
     {
+      "address": "0x008d7d00",
+      "size": 245,
+      "symbol": "?write@SchemaStream@@QAEXI@Z",
+      "source": "src/matched/engine/bank_0090_t1.cpp",
+      "kind": "schema_scalar",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "_nxu_fread": "0x8a8ab0",
+        "_nxu_fwrite": "0x8a8ad0",
+        "?invalidate@@YAXPAVSchemaStream@@PBD@Z": "0x8d73d0",
+        "_DAT_00a46b48": "0xa46b48",
+        "_DAT_00a46b7c": "0xa46b7c"
+      }
+    },
+    {
+      "address": "0x008d7e00",
+      "size": 245,
+      "symbol": "?write@SchemaStream@@QAEXH@Z",
+      "source": "src/matched/engine/bank_0090_t1.cpp",
+      "kind": "schema_scalar",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "_nxu_fread": "0x8a8ab0",
+        "_nxu_fwrite": "0x8a8ad0",
+        "?invalidate@@YAXPAVSchemaStream@@PBD@Z": "0x8d73d0",
+        "_DAT_00a46b48": "0xa46b48",
+        "_DAT_00a46b7c": "0xa46b7c"
+      }
+    },
+    {
+      "address": "0x008d8510",
+      "size": 235,
+      "symbol": "?read@SchemaStream@@QAEXAAI@Z",
+      "source": "src/matched/engine/bank_0090_t1.cpp",
+      "kind": "schema_scalar",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "_nxu_fread": "0x8a8ab0",
+        "_nxu_fwrite": "0x8a8ad0",
+        "?invalidate@@YAXPAVSchemaStream@@PBD@Z": "0x8d73d0",
+        "_DAT_00a46b48": "0xa46b48",
+        "_DAT_00a46b7c": "0xa46b7c"
+      }
+    },
+    {
+      "address": "0x008d8600",
+      "size": 235,
+      "symbol": "?read@SchemaStream@@QAEXAAH@Z",
+      "source": "src/matched/engine/bank_0090_t1.cpp",
+      "kind": "schema_scalar",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "_nxu_fread": "0x8a8ab0",
+        "_nxu_fwrite": "0x8a8ad0",
+        "?invalidate@@YAXPAVSchemaStream@@PBD@Z": "0x8d73d0",
+        "_DAT_00a46b48": "0xa46b48",
+        "_DAT_00a46b7c": "0xa46b7c"
+      }
+    },
+    {
       "address": "0x008d8ce0",
       "size": 71,
       "symbol": "?fC@XW8@@QAEXPAXPBDH@Z",
