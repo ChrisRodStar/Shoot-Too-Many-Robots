@@ -69,6 +69,20 @@ starts at [http://localhost:3001](http://localhost:3001). To force a port:
 SMR_PROGRESS_PORT=4000 npm --prefix Decompile/tools/progress run dev
 ```
 
+### View it on your phone
+
+Both devices need to be on the same network. Use the LAN variants, which bind
+`0.0.0.0` and print every local IPv4 URL:
+
+```sh
+npm --prefix Decompile/tools/progress run dev:lan
+# or, for the production build:
+npm --prefix Decompile/tools/progress run start:lan
+```
+
+The readout is read-only, but there is no authentication. Keep LAN mode on a
+trusted home/office network; do not expose it to the public internet.
+
 ### What actually updates
 
 The dashboard is a view over completed data, not a stream of compiler output.
@@ -144,3 +158,6 @@ as a fallback. The registry table filters locally.
 `scripts/run.mjs` is the dev/start launcher. It probes ports 3000 and 3001
 before spawning Next.js, so `npm run dev` and `npm run start` behave the same
 way. Set `SMR_PROGRESS_PORT` to pin a different port.
+
+Use `npm run dev:lan` / `npm run start:lan` to bind `0.0.0.0` and print the LAN
+URLs for phone access. There is no auth; trusted networks only.

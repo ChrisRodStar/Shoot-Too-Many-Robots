@@ -124,6 +124,10 @@ The launcher uses `localhost:3000`, falling back to `localhost:3001` if 3000 is
 already serving. Do not kill another project's listener to free 3000; the
 fallback exists for that case. `SMR_PROGRESS_PORT` pins a port.
 
+For phone access on the same network use `npm run dev:lan` or
+`npm run start:lan`. That binds `0.0.0.0` and prints the LAN URLs. The dashboard
+has no auth; do not put LAN mode on an untrusted network.
+
 Before handing back:
 
 ```sh

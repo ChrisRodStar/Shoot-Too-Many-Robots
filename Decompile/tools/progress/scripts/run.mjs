@@ -1,11 +1,14 @@
 #!/usr/bin/env node
 import { spawn } from 'node:child_process';
 import net from 'node:net';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const appRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const mode = process.argv[2] === 'start' ? 'start' : 'dev';
+const lan = process.argv.includes('--lan') || process.env.SMR_PROGRESS_LAN === '1';
+const host = lan ? '0.0.0.0' : 'localhost';
 const override = process.env.SMR_PROGRESS_PORT;
 const candidates = override ? [Number(override)] : [3000, 3001];
 
@@ -71,7 +74,7 @@ if (port === null) {
 const nextBin = path.join(appRoot, 'node_modules', 'next', 'dist', 'bin', 'next');
 const child = spawn(
   process.execPath,
-  [nextBin, mode, '--hostname', 'localhost', '--port', String(port)],
+  [nextBin, mode, '--hostname', host, '--port', String(port)],
   { cwd: appRoot, env: process.env, stdio: 'inherit' },
 );
 
@@ -88,4 +91,21 @@ for (const signal of ['SIGINT', 'SIGTERM']) {
   process.on(signal, () => child.kill(signal));
 }
 
-console.log(`\n  SMR decomp progress → http://localhost:${port}\n`);
+console.log(`\n  SMR decomp progress → http://localhost:${port}`);
+
+if (lan) {
+  const addresses = [
+    ...new Set(
+      Object.values(os.networkInterfaces())
+        .flat()
+        .filter((entry) => entry && entry.family === 'IPv4' && !entry.internal)
+        .map((entry) => entry.address),
+    ),
+  ];
+  for (const address of addresses) {
+    console.log(`                        http://${address}:${port}  (LAN)`);
+  }
+  console.log('\n  LAN mode binds 0.0.0.0. Keep this on a trusted network.');
+}
+
+console.log('');
