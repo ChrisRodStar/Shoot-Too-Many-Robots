@@ -125,11 +125,12 @@ matter how convincing the C looks.
   `INCLUDE`/`LIB` paths.
 - `tools/match/verify.py`: compiles every entry in `config/matched.json`,
   compares it at its original address, and reports functions and bytes.
-- The current registry has **196/196 functions matched (1,547 bytes)**:
+- The current registry has **203/203 functions matched (1,892 bytes)**:
   - 149 pure tail-call thunks (`jmp target`, REL32 resolved),
   - 19 32-bit field accessors (`mov eax,[eax+off]`),
-  - 23 `bank_0088` functions: C++ `thiscall` constructors, copy/clear
-    methods, setters, wrappers, and a destructor/free helper,
+  - 30 `bank_0088` functions: C++ `thiscall` constructors, copy/clear
+    methods, setters, cross-layout copy operators, wrappers, cleanup, and a
+    destructor/free helper,
   - 1 real function with two relocations (`rand() * 2^-15`),
   - 4 trivial leaf functions that proved the initial loop.
 - Per-entry `relocations` in `config/matched.json` bind object symbols for

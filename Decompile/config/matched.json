@@ -1871,6 +1871,109 @@
         "?del@@YAXPAX@Z": "0x821090"
       },
       "note": "if non-null: destructor at 0x8c6d30 then free at 0x821090"
+    },
+    {
+      "address": "0x008a8ad0",
+      "size": 31,
+      "symbol": "?FUN_008a8ad0@@YAHPAUD@@HH0@Z",
+      "source": "src/matched/engine/bank_0088_methods.cpp",
+      "kind": "wrapper",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "?g@D@@QAEHPAU1@HH@Z": "0x8a8960"
+      },
+      "note": "conditional call to method at 0x8a8960"
+    },
+    {
+      "address": "0x008b01d0",
+      "size": 48,
+      "symbol": "?copy@CD@@QAEXABUCS@@H@Z",
+      "source": "src/matched/engine/bank_0088_methods.cpp",
+      "kind": "copyop",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "note": "cross-layout copy into this"
+    },
+    {
+      "address": "0x008b0200",
+      "size": 48,
+      "symbol": "?copyTo@CD@@QAEXAAUCS@@H@Z",
+      "source": "src/matched/engine/bank_0088_methods.cpp",
+      "kind": "copyop",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "note": "cross-layout copy out of this"
+    },
+    {
+      "address": "0x008b09c0",
+      "size": 53,
+      "symbol": "?f@C9@@QAEXPAUS9@@PAUB9@@@Z",
+      "source": "src/matched/engine/bank_0088_methods.cpp",
+      "kind": "copy_call",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "?method@B9@@QAEXPAUC9@@PAUS9@@@Z": "0x8d57e0"
+      },
+      "note": "copy fields in, then call method"
+    },
+    {
+      "address": "0x008b0a00",
+      "size": 53,
+      "symbol": "?copyTo@C9@@QAEXPAUS9@@PAUB9b@@@Z",
+      "source": "src/matched/engine/bank_0088_methods.cpp",
+      "kind": "copy_call",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "?method@B9b@@QAEXPAUS9@@PAUC9@@@Z": "0x8d3510"
+      },
+      "note": "copy fields out, then call method"
+    },
+    {
+      "address": "0x008a5a70",
+      "size": 64,
+      "symbol": "?cleanup@E@@QAEXXZ",
+      "source": "src/matched/engine/bank_0088_methods.cpp",
+      "kind": "cleanup",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "note": "free two pointers, zero four fields",
+      "relocations": {
+        "?gamefree@@YAXPAX@Z": "0x821090"
+      }
+    },
+    {
+      "address": "0x008afdb0",
+      "size": 48,
+      "symbol": "??0F@@QAE@XZ",
+      "source": "src/matched/engine/bank_0088_methods.cpp",
+      "kind": "thiscall",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "note": "constructor with 100.0f and 1.0f constants"
     }
   ]
 }

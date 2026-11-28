@@ -19,7 +19,7 @@ export.
 | Functions with string references | **4,314** |
 | Call edges recorded | **81,390** |
 | Medium/high name suggestions | **4,026** |
-| Byte-verified functions | **196** (1,547 bytes) |
+| Byte-verified functions | **203** (1,892 bytes) |
 | Compiler | MSVC 2008 SP1 + RTM, under Wine/Docker |
 | Steam `.bind` packer stubs excluded | 6 |
 
@@ -73,13 +73,14 @@ PhysX imports.
 - `Class::vfunc_N` is a **locator**, not a source method name. Secondary base
   vtables and shared thunks mean 98 names repeat across 405 records (C++
   overloads account for some of that too).
-- **196 functions (1,547 bytes)** have been shown to rebuild to the original
+- **203 functions (1,892 bytes)** have been shown to rebuild to the original
   bytes with MSVC 2008: 149 pure tail-call thunks, 19 field accessors, one real
-  function with two resolved relocations (`rand() * 2^-15`), and 23
+  function with two resolved relocations (`rand() * 2^-15`), and 30
   reconstructed C++/C functions in `bank_0088` (constructors, copy methods,
-  setters, wrappers). Run `python3 Decompile/tools/match/verify.py`.
-- `bank_0088` progress: **34 / 250 functions, 657 bytes**. It is the first bank
-  under active reconstruction; the other banks are still reference-only.
+  setters, wrappers, cross-layout copies, cleanup). Run
+  `python3 Decompile/tools/match/verify.py`.
+- `bank_0088` progress: **41 / 250 functions, 1,002 bytes**. It is the first
+  bank under active reconstruction; the other banks are still reference-only.
 
 ## Toolchain
 

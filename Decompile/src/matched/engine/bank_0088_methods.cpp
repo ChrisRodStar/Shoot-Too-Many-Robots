@@ -98,3 +98,79 @@ void FC2::f(FA2 *a) { f70 = a->f6c; f74 = a->f70; f78 = a->f74; base(a); }
 struct CCA { char pad[0x6c]; float f6c; };
 struct CC { char pad[0x70]; float f70; void g(CCA *, int); void f(CCA *, int); };
 void CC::f(CCA *a, int x) { g(a, x); a->f6c = f70; }
+
+/* Same wrapper shape as FUN_008a8ab0, with a distinct method target. */
+struct D { int g(D *, int, int); };
+int FUN_008a8ad0(D *a1, int a2, int a3, D *a4)
+{ int r = 0; if (a4) r = a4->g(a1, a2, a3); return r; }
+
+/* Cross-layout copy operators: fields move between different offsets. */
+struct CS { int f0, f4; float f8; int fc, f10, f14; float f18; };
+struct CD {
+    char pad[4];
+    int f4, f8;
+    float fc;
+    int f10, f14;
+    float f18;
+    int f1c;
+    void copy(const CS &, int);
+    void copyTo(CS &, int);
+};
+void CD::copy(const CS &o, int) {
+    f4=o.f0; f8=o.f4; fc=o.f8; f10=o.fc; f14=o.f10; f18=o.f18; f1c=o.f14;
+}
+void CD::copyTo(CS &o, int) {
+    o.f0=f4; o.f4=f8; o.f8=fc; o.fc=f10; o.f10=f14; o.f18=f18; o.f14=f1c;
+}
+
+/* Cross-layout field copy + method call; the call is interleaved with the
+ * stores, so field order in the source matters. */
+struct C9;
+struct S9 { int f0, f4; char gap[0xc]; float f14, f18, f1c; int f20; };
+struct B9 { void method(C9 *, S9 *); };
+struct B9b { void method(S9 *, C9 *); };
+struct C9 {
+    char pad[8];
+    int f8, fc;
+    char gap[0xc];
+    float f1c, f20, f24;
+    int f28;
+    void f(S9 *, B9 *);
+    void copyTo(S9 *, B9b *);
+};
+void C9::f(S9 *s, B9 *b) {
+    f8 = s->f0; fc = s->f4; f1c = s->f14;
+    f20 = s->f18; f24 = s->f1c; f28 = s->f20;
+    b->method(this, s);
+}
+void C9::copyTo(S9 *s, B9b *b) {
+    s->f0 = f8; s->f4 = fc; s->f14 = f1c;
+    s->f18 = f20; s->f1c = f24; s->f20 = f28;
+    b->method(s, this);
+}
+
+/* Cleanup: free two owned pointers, then zero four fields. */
+void gamefree(void *);
+struct E { void *f0, *f4, *f8, *fc; void cleanup(); };
+void E::cleanup() {
+    if (f4) gamefree(f4);
+    if (fc) gamefree(fc);
+    f0=0; f4=0; f8=0; fc=0;
+}
+
+/* Constructor with an embedded 100.0f constant and fld1 for 1.0f. */
+struct F {
+    int f0, f4, f8;
+    float fc;
+    int f10, f14;
+    float f18;
+    int f1c, f20;
+    F();
+};
+F::F() {
+    f0=0; f4=0; f8=0xffff0000;
+    fc=100.0f;
+    f10=8; f14=8;
+    f18=1.0f;
+    f1c=0; f20=0;
+}
