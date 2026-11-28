@@ -6336,6 +6336,31 @@
       ]
     },
     {
+      "address": "0x008ce0e0",
+      "size": 440,
+      "symbol": "?FUN_008ce0e0@@YIPBDPAUSaver@@HPAUDesc@@PBD@Z",
+      "source": "src/matched/engine/bank_0090_v1.cpp",
+      "kind": "schema_add",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/EHs"
+      ],
+      "relocations": {
+        "__ehhandler$?FUN_008ce0e0@@YIPBDPAUSaver@@HPAUDesc@@PBD@Z": "0x009b0e0e",
+        "___security_cookie": "0x00ace428",
+        "??2@YAPAXI@Z": "0x00820e70",
+        "??0Node@@QAE@XZ": "0x008bb220",
+        "??_C@_0N@OFDKMDPA@ClothMesh_?$CFd?$AA@": "0x00a466d0",
+        "__imp__sprintf": "0x009cc508",
+        "?intern@@YAPBDPBD@Z": "0x008a5ab0",
+        "?init@Node@@QAEXPAX0@Z": "0x008b0eb0",
+        "?reserve@PtrArray@@QAEXI@Z": "0x008c8980",
+        "@__security_check_cookie@4": "0x0083dd5a"
+      }
+    },
+    {
       "address": "0x008d3100",
       "size": 23,
       "symbol": "_FUN_008d3100@8",
