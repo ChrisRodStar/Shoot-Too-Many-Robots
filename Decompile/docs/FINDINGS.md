@@ -178,6 +178,62 @@ cannot be produced by any single-object source. The frame shape or the `c3`
 alone is not the tell — the receiver register **and** a stack argument together
 are.
 
+### A build-wide by-value `esp` spill
+
+`mov [esp+disp8], esp` — storing the address of a by-value aggregate argument
+temp into a dead frame slot — occurs **2,808 times in 1,207 functions**, in every
+bank. Every one is dead (nothing in the image reads the slot back), it is always
+the first/deepest frame local (`push ecx` at entry, or `frame+0`), and one slot
+is reused for successive temps. The value is always `&(temp)` for a by-value
+class or aggregate argument (`Id`, `Vec3`, `Quat`).
+
+At `0x008a2460` the missing frame local is exactly this store. The callee
+`0x0051ede0` (`Bits::add`, `ret 4`, reads a 2-byte argument) has **47 call sites
+and all 47 carry the store**, yet MSVC 2008 SP1 (`/O2 /MD`) emits it for none of
+the ~190 source shapes tried across two workers
+(`Id` copy ctor/dtor/member/reference variants, every call spelling, and a wide
+flag sweep). The cause is therefore in the `Id`/`Bits` header declaration or a
+build-wide flag, not in the call site. `0x008a2460` (196 B) and `0x008b1110`
+(338 B) both hinge on it; do not spend another wave guessing class shapes until
+the declaration is identified.
+
+### An address-taken local blocks a tail call
+
+`0x008a8be0` (`Stream::putc`, 54 B) needs a live, address-taken `char` local
+*and* a `jmp [__imp__fputc]` tail call in the same body. A per-object MSVC 2008
+SP1/RTM compile cannot produce it: the compiler emits `push/push/call/add
+esp,8/ret` whenever the local's address escapes, and a local that is live but not
+address-taken still tail-calls. A byte scan of `.text` for a 1-byte store into
+the argument area followed by `jmp [IAT]` finds exactly this one site.
+
+It **is** reachable with whole-program optimisation, proven by a linked PE probe
+(VC9 SP1, `/GL` + `/LTCG`): compile the body and a visible address-nonescaping
+`__declspec(noinline)` `writeBlock` with `/GL`, and link a plain non-`/GL` COFF
+object that pins `&Stream::writeBlock` so LTCG keeps the member's thiscall ABI.
+All 54 bytes then reproduce with both relocation targets checked independently
+(`MSVCR90.dll::fputc`, and the linked writer corresponding to `0x008a8840`). The
+probe lives in the bank-0089 worktree at
+`work/dev/scratch/bank0088-assist/` (`verify_putc_linked.py`). The match also
+holds with the **real reconstructed `writeBlock` body** (`putc_real_writer.cpp`,
+adapted to its thiscall member signature) instead of the probe writer, so the
+result does not depend on a stub's behaviour.
+
+`verify.py` compares COFF objects, not linked images, so this function is
+**proven reachable but not countable** until a sound linked-PE verification path
+exists. Do not register it from a `/GL` object, and do not count it as matched.
+
+### A schedule tie-break can be purely positional
+
+`0x008a5ab0` (the global string interner, 180 B, called by 23 matched
+functions) is byte-identical in instruction multiset, operands and encodings
+except that the inline-`strcpy` destination copy (`mov edx, esi; add esp, 4`)
+sits **after** the two field stores in every reproducible shape and **before**
+them in the image. Roughly 1,000 compiles across two workers — declaration and
+store orders, barriers, block shapes, typedefs, `/TC` vs `/TP`, and the flag
+sweep — move the pair only at the cost of the rest of the body. With the front
+bytes pinned, VC9 always schedules it late. Treat it as an allocator/scheduler
+tie-break and do not re-spend a wave on it without a new compiler-level idea.
+
 ### Codegen details that decide whether a function matches
 
 - **`this` in ECX with `ret n`** ⇒ in C write `__fastcall f(T *self, int unused, ...)`;
