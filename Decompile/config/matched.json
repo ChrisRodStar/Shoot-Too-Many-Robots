@@ -6435,6 +6435,133 @@
       "note": "single jmp; ABI passthrough, signature not reconstructed"
     },
     {
+      "address": "0x00983179",
+      "size": 10,
+      "symbol": "_FUN_00983179",
+      "source": "src/matched/engine/bank_0118_thunks.c",
+      "kind": "global_dtor_thunk",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ],
+      "relocations": {
+        "_g_ada7e0": "0xada7e0",
+        "@destroy_container@4": "0x8214a0"
+      }
+    },
+    {
+      "address": "0x00983183",
+      "size": 10,
+      "symbol": "_FUN_00983183",
+      "source": "src/matched/engine/bank_0118_thunks.c",
+      "kind": "global_dtor_thunk",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ],
+      "relocations": {
+        "_g_ada7f8": "0xada7f8",
+        "@destroy_container@4": "0x8214a0"
+      }
+    },
+    {
+      "address": "0x0098318d",
+      "size": 10,
+      "symbol": "_FUN_0098318d",
+      "source": "src/matched/engine/bank_0118_thunks.c",
+      "kind": "global_dtor_thunk",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ],
+      "relocations": {
+        "_g_ada810": "0xada810",
+        "@destroy_container@4": "0x8214a0"
+      }
+    },
+    {
+      "address": "0x00983197",
+      "size": 10,
+      "symbol": "_FUN_00983197",
+      "source": "src/matched/engine/bank_0118_thunks.c",
+      "kind": "global_dtor_thunk",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ],
+      "relocations": {
+        "_g_ada828": "0xada828",
+        "@destroy_container@4": "0x8214a0"
+      }
+    },
+    {
+      "address": "0x009831a1",
+      "size": 10,
+      "symbol": "_FUN_009831a1",
+      "source": "src/matched/engine/bank_0118_thunks.c",
+      "kind": "global_dtor_thunk",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ],
+      "relocations": {
+        "_g_ada840": "0xada840",
+        "@destroy_container@4": "0x8214a0"
+      }
+    },
+    {
+      "address": "0x009831ab",
+      "size": 10,
+      "symbol": "_FUN_009831ab",
+      "source": "src/matched/engine/bank_0118_thunks.c",
+      "kind": "global_dtor_thunk",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ],
+      "relocations": {
+        "_g_ada858": "0xada858",
+        "@destroy_container@4": "0x8214a0"
+      }
+    },
+    {
+      "address": "0x009831b5",
+      "size": 10,
+      "symbol": "_FUN_009831b5",
+      "source": "src/matched/engine/bank_0118_thunks.c",
+      "kind": "global_dtor_thunk",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ],
+      "relocations": {
+        "_g_ada870": "0xada870",
+        "@destroy_container@4": "0x8214a0"
+      }
+    },
+    {
+      "address": "0x009837df",
+      "size": 14,
+      "symbol": "_FUN_009837df",
+      "source": "src/matched/engine/bank_0118_thunks.c",
+      "kind": "field_clear",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ],
+      "relocations": {
+        "_g_ada994": "0xada994"
+      }
+    },
+    {
       "address": "0x009c9770",
       "size": 5,
       "symbol": "_FUN_009c9770",
