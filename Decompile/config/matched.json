@@ -6457,6 +6457,41 @@
       }
     },
     {
+      "address": "0x008d7f00",
+      "size": 245,
+      "symbol": "?write@SchemaStream@@QAEXM@Z",
+      "source": "src/matched/engine/bank_0090_u1.cpp",
+      "kind": "schema_scalar",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "_nxu_fwrite": "0x8a8ad0",
+        "?invalidate@@YAXPAVSchemaStream@@PBD@Z": "0x8d73d0",
+        "_DAT_00a46b7c": "0xa46b7c"
+      }
+    },
+    {
+      "address": "0x008d8000",
+      "size": 108,
+      "symbol": "?write@SchemaStream@@QAEXPBM@Z",
+      "source": "src/matched/engine/bank_0090_u1.cpp",
+      "kind": "schema_vec3",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "_nxu_fwrite": "0x8a8ad0",
+        "?invalidate@@YAXPAVSchemaStream@@PBD@Z": "0x8d73d0",
+        "_DAT_00a46b7c": "0xa46b7c",
+        "?write@SchemaStream@@QAEXM@Z": "0x8d7f00"
+      }
+    },
+    {
       "address": "0x008d8510",
       "size": 235,
       "symbol": "?read@SchemaStream@@QAEXAAI@Z",
@@ -6492,6 +6527,39 @@
         "?invalidate@@YAXPAVSchemaStream@@PBD@Z": "0x8d73d0",
         "_DAT_00a46b48": "0xa46b48",
         "_DAT_00a46b7c": "0xa46b7c"
+      }
+    },
+    {
+      "address": "0x008d86f0",
+      "size": 235,
+      "symbol": "?read@SchemaStream@@QAEXAAM@Z",
+      "source": "src/matched/engine/bank_0090_u1.cpp",
+      "kind": "schema_scalar",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "_nxu_fread": "0x8a8ab0",
+        "?invalidate@@YAXPAVSchemaStream@@PBD@Z": "0x8d73d0",
+        "_DAT_00a46b48": "0xa46b48"
+      }
+    },
+    {
+      "address": "0x008d8930",
+      "size": 82,
+      "symbol": "?read@SchemaStream@@QAEXPAMI@Z",
+      "source": "src/matched/engine/bank_0090_u1.cpp",
+      "kind": "schema_array",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "?readRawBlock@SchemaStream@@QAEXPAXI@Z": "0x8d77b0",
+        "?read@SchemaStream@@QAEXAAM@Z": "0x8d86f0"
       }
     },
     {
