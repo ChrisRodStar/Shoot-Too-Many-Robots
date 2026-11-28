@@ -84,6 +84,17 @@ def _ends_in_terminator(b: bytes) -> bool:
     return False
 
 
+def _ends_in_jmp_rel32(b: bytes) -> bool:
+    """True when the object function ends in a whole `jmp rel32` (E9 + disp32).
+
+    `_ends_in_terminator` looks for the opcode in the last two bytes, which only
+    recognises this form when the displacement happens to end in E9/E8/EB/FF.
+    A tail call to a nearby callee (small positive displacement) ends in `00 00`
+    instead, so the pad test gets a precise check here.
+    """
+    return len(b) >= 5 and b[-5] == 0xE9
+
+
 def _unit_short(pe: PE, va: int, want: bytes, got: bytes) -> int:
     """Bytes by which a unit size undershoots the real function end.
 
@@ -121,7 +132,7 @@ def _trailing_pad(want: bytes, got: bytes) -> int:
         return 0
     if not all(b in PAD_BYTES for b in want[len(got):]):
         return 0
-    if not _ends_in_terminator(got):
+    if not (_ends_in_terminator(got) or _ends_in_jmp_rel32(got)):
         return 0
     return extra
 
