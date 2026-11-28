@@ -6312,6 +6312,58 @@
       "note": "Compare absolute floating-point difference against the export tolerance."
     },
     {
+      "address": "0x008cdfd0",
+      "size": 11,
+      "symbol": "@FUN_008cdfd0@12",
+      "source": "src/matched/engine/bank_0090_s3.cpp",
+      "kind": "schema_stream",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008cdfe0",
+      "size": 1,
+      "symbol": "_FUN_008cdfe0",
+      "source": "src/matched/engine/bank_0090_s3.cpp",
+      "kind": "schema_stream",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008d7170",
+      "size": 114,
+      "symbol": "_FUN_008d7170",
+      "source": "src/matched/engine/bank_0090_s3.cpp",
+      "kind": "name_canon",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "_g_nxu_name_slot": "0x00c143b8",
+        "_g_nxu_name_buf": "0x00c13bb8"
+      }
+    },
+    {
+      "address": "0x008d7490",
+      "size": 13,
+      "symbol": "@FUN_008d7490@12",
+      "source": "src/matched/engine/bank_0090_s3.cpp",
+      "kind": "schema_stream",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
       "address": "0x008d8ce0",
       "size": 71,
       "symbol": "?fC@XW8@@QAEXPAXPBDH@Z",
@@ -6394,6 +6446,60 @@
         "_FUN_008d7170": "0x008d7170",
         "?putBin@XW8@@QAEXPAX@Z": "0x008d87e0",
         "?putTxt@NxuWriter@@QAEXPAXPBDH@Z": "0x008da9e0"
+      }
+    },
+    {
+      "address": "0x008d9150",
+      "size": 202,
+      "symbol": "?endHeader@SchemaStream@@QAEXXZ",
+      "source": "src/matched/engine/bank_0090_s1.cpp",
+      "kind": "schema_stream",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "?endHeader@SchemaXML@@QAEXXZ": "0x008da740",
+        "?closeLast@SchemaStream@@QAEXXZ": "0x008d7700",
+        "??1SchemaBlock@@QAE@XZ": "0x008db510",
+        "??3@YAXPAX@Z": "0x00821090"
+      }
+    },
+    {
+      "address": "0x008d96a0",
+      "size": 657,
+      "symbol": "?beginHeader@SchemaStream@@QAE_NHPBD@Z",
+      "source": "src/matched/engine/bank_0090_s1.cpp",
+      "kind": "schema_stream",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "_nxu_ftell": "0x008a8bc0",
+        "_nxu_fseek": "0x008a8ba0",
+        "_EnumToString": "0x008aeb20",
+        "__imp___wassert": "0x009cc32c",
+        "?read@SchemaStream@@QAEXAAI@Z": "0x008d8510",
+        "?read@SchemaStream@@QAEXAAH@Z": "0x008d8600",
+        "?write@SchemaStream@@QAEXI@Z": "0x008d7d00",
+        "?write@SchemaStream@@QAEXH@Z": "0x008d7e00",
+        "?pushLast@SchemaStream@@QAEXI@Z": "0x008d7340",
+        "?isValid@SchemaHeader@@QAE_NXZ": "0x008d73a0",
+        "?flush@SchemaBlock@@QAEXXZ": "0x008db6b0",
+        "?beginHeader@SchemaXML@@QAE_NHPBD@Z": "0x008dad20",
+        "??0SchemaBlock@@QAE@PBDPAVSchemaStream@@I@Z": "0x008dc4b0",
+        "??2@YAPAXI@Z": "0x00820e70",
+        "?push_back@?$NxArray@PAVSchemaBlock@@@@QAEXABQAVSchemaBlock@@@Z": "0x008e26a0",
+        "?invalidate@@YAXPAVSchemaStream@@PBD@Z": "0x008d73d0",
+        "??_C@_1FA@KJIHLIDA@?$AA?4?$AA?2?$AAT?$AAo?$AAo?$AAl?$AAs?$AA?2?$AAN?$AAx?$AAu?$AAS?$AAt?$AAr?$AAe?$AAa?$AAm?$AA2?$AA?2?$AAN?$AAX?$AAU?$AA_?$AAS?$AAc?$AAh?$AAe?$AAm?$AAa?$AAS?$AAt?$AAr@": "0x00a46a40",
+        "??_C@_1EC@HPKFPDHK@?$AAm?$AAC?$AAu?$AAr?$AAr?$AAe?$AAn?$AAt?$AAH?$AAe?$AAa?$AAd?$AAe?$AAr?$AA?4?$AAm?$AAT?$AAy?$AAp?$AAe?$AA?5?$AA?$DN?$AA?$DN?$AA?5?$AAh?$AAe?$AAa?$AAd?$AAe?$AAr?$AAI?$AAd@": "0x00a46e80",
+        "??_C@_1CA@LBHMJHHG@?$AAm?$AAH?$AAe?$AAa?$AAd?$AAe?$AAr?$AAS?$AAt?$AAa?$AAc?$AAk?$AAP?$AAt?$AAr?$AA?$AA@": "0x00a46e5c",
+        "??_C@_17OJIHJBCF@?$AAs?$AAt?$AAr?$AA?$AA@": "0x00a46e08",
+        "??_C@_0BH@FHHEKGMP@Header?5stack?5overflow?4?$AA@": "0x00a46e44",
+        "??_C@_0DB@JLMGLLLF@Encountered?5invalid?5header?5ID?0?5f@": "0x00a46e10"
       }
     },
     {
