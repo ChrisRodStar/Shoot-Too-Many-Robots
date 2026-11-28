@@ -27,6 +27,7 @@ export async function GET(request: Request) {
   const cleanup = () => {
     if (closed) return;
     closed = true;
+    request.signal.removeEventListener('abort', cleanup);
     for (const watcher of watchers) watcher.close();
     watchers.length = 0;
     if (heartbeat) clearInterval(heartbeat);
@@ -63,22 +64,33 @@ export async function GET(request: Request) {
       if (!root) {
         send('ready', { watching: false, reason: 'no-decompile-root' });
       } else {
-        send('ready', { watching: true });
-        for (const directory of [
+        const directories = [
           path.join(root, 'config'),
           path.join(root, 'build', 'game'),
           path.dirname(agentStatusPath(root)),
-        ]) {
+        ];
+        for (const directory of directories) {
           try {
-            watchers.push(watch(directory, { persistent: false }, onChange));
+            const watcher = watch(directory, { persistent: false }, onChange);
+            watcher.on('error', () => {
+              watcher.close();
+              send('ready', { watching: false, reason: 'watcher-error' });
+            });
+            watchers.push(watcher);
           } catch {
             // The client still polls every 30 seconds if a watch cannot be set up.
           }
+        }
+        if (watchers.length === directories.length) {
+          send('ready', { watching: true });
+        } else {
+          send('ready', { watching: false, reason: 'watcher-unavailable' });
         }
       }
 
       heartbeat = setInterval(() => write(': keepalive\n\n'), 20_000);
       request.signal.addEventListener('abort', cleanup, { once: true });
+      if (request.signal.aborted) cleanup();
     },
     cancel() {
       cleanup();

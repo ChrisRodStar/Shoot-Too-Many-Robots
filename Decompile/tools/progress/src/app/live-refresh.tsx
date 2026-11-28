@@ -14,25 +14,26 @@ export function LiveRefresh() {
   }, [router, startTransition]);
 
   useEffect(() => {
+    // Poll even if the browser or server cannot open a live watch.
+    const poll = window.setInterval(refresh, 30_000);
+    if (typeof EventSource === 'undefined') return () => window.clearInterval(poll);
+
     const source = new EventSource('/api/progress/watch');
 
-    const onReady = () => setWatching(true);
+    const onReady = (event: MessageEvent<string>) => {
+      setWatching(JSON.parse(event.data).watching === true);
+    };
     const onError = () => setWatching(false);
     const onChange = () => {
       window.clearTimeout(pendingRefresh.current);
       pendingRefresh.current = window.setTimeout(refresh, 250);
     };
 
-    source.addEventListener('open', onReady);
     source.addEventListener('ready', onReady);
     source.addEventListener('error', onError);
     source.addEventListener('change', onChange);
 
-    // Fallback in case EventSource is unavailable or the watcher cannot start.
-    const poll = window.setInterval(refresh, 30_000);
-
     return () => {
-      source.removeEventListener('open', onReady);
       source.removeEventListener('ready', onReady);
       source.removeEventListener('error', onError);
       source.removeEventListener('change', onChange);
