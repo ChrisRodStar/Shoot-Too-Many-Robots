@@ -5350,6 +5350,22 @@
       }
     },
     {
+      "address": "0x008c8130",
+      "size": 90,
+      "symbol": "@FUN_008c8130@4",
+      "source": "src/matched/engine/bank_0089_physx_descriptor_checks.cpp",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "kind": "descriptor_validation",
+      "note": "Check the dimensions of a PhysX box force-field shape.",
+      "relocations": {
+        "?isFinite@CheckedVector3@@QAE_NXZ": "0x0073d520"
+      }
+    },
+    {
       "address": "0x008c8190",
       "size": 11,
       "symbol": "@FUN_008c8190@4",
@@ -5430,6 +5446,24 @@
       "relocations": {
         "_NxPointOnLineJointVtable": "0x00a45744",
         "?setToDefault@JointDescriptor@@QAEXXZ": "0x00747f00"
+      }
+    },
+    {
+      "address": "0x008c8580",
+      "size": 128,
+      "symbol": "@FUN_008c8580@4",
+      "source": "src/matched/engine/bank_0089_physx_descriptor_checks.cpp",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "kind": "descriptor_validation",
+      "note": "Validate revolute descriptor parameters and propagate base errors.",
+      "relocations": {
+        "?isValid@JointLimits@@QAE_NXZ": "0x008c8530",
+        "?isValid@MotorParameters@@QAE_NXZ": "0x00740e30",
+        "?validateBase@RevoluteDescriptor@@QAEHXZ": "0x00747f70"
       }
     },
     {
