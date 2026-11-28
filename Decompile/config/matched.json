@@ -6019,6 +6019,22 @@
       }
     },
     {
+      "address": "0x008c8370",
+      "size": 73,
+      "symbol": "@FUN_008c8370@4",
+      "source": "src/matched/engine/bank_0089_physx_force_field.cpp",
+      "kind": "initialization",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "?initialize@ForceFieldShapeDefaults@@QAEXI@Z": "0x008c8060",
+        "_NxConvexForceFieldShapeDescVtable": "0x00a45724"
+      }
+    },
+    {
       "address": "0x008c83e0",
       "size": 32,
       "symbol": "@FUN_008c83e0@4",
