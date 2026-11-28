@@ -1,12 +1,15 @@
 /*
- * bank_0090 (worker v3): the NXU binary array readers, plus the NxQuat
- * field adder built on top of them.
+ * bank_0090 (worker v3): the NXU binary array readers, plus the NxQuat /
+ * matrix field adders built on top of them.
  *
  *   0x008d8a00  read(void *p, NxU32 n)          NxU32     (4-byte elements)
  *   0x008d8ab0  read(void *p, NxU32 n)          NxVec3    (12-byte, 3 floats)
  *   0x008d8b60  read(void *p, NxU32 n)          NxTriangle(12-byte, 3 NxU32)
  *   0x008d8c00  read(void *p, NxU32 n)          16-byte   (4 NxU32)
- *   0x008d8f80  fQ(void *q, char *name, int flags)        NxQuat field
+ *   0x008d8f80  fQ(void *q, name, flags)        NxQuat  (4 floats via buffer)
+ *   0x008d8990  fMat33(void *m, name, flags)    3x3     (9 floats via buffer)
+ *   0x008d9070  fMat23(void *m, name, flags)    2x3     (6 floats, permuted)
+ *   0x008d90f0  fQuatV(void *q, name, flags)    NxVec3 + float
  *
  * The four readers are the read counterparts of the `NxArray<T>` field adders
  * in bank_0090_t2.cpp: same `mFlipEndian` dispatch, same `readRawBlock` tail,
@@ -36,13 +39,23 @@
  *    call, so 0x008d8c00 is `read(uint4[i])` bound to 0x008d88c0.
  *  - Register colouring follows from that: the vec3/triangle loops compute
  *    `p + 8` first and address the middle element as `-0x4(%ebx)`.
- *  - 0x008d8f80 reuses `read(float *, NxU32)` (0x008d8930), which already
- *    contains the endianness decision, so the body has no `mFlipEndian` test
- *    of its own: canonicalise the name, bail on `!mIsValid`, and either read
- *    four floats into a scratch buffer and copy them into the NxQuat with
- *    x87 `flds`/`fstps`, or tail-jump to the XML handler 0x008daa50 with the
- *    canonical name written into its own outgoing argument slot
- *    (`mov %eax,0x8(%esp); jmp`).
+ *  - The field adders all canonicalise the name first, bail on `!mIsValid`,
+ *    then dispatch on `mBinary` only — never on `mFlipEndian`, which already
+ *    lives inside the scalar/array reader they call.  The XML path is a tail
+ *    jump that writes the canonical name into its own outgoing argument slot
+ *    (`pop esi; [add esp,frame]; mov %eax,0x8(%esp); jmp`), which falls out
+ *    for free from an ordinary `mSchemaXML->handler(dst, nm, flags)` call.
+ *  - 0x008d8f80 and 0x008d8990 read into a stack buffer and then copy.  The
+ *    quat copy is nine inline x87 pairs for the 4-float case and, for the
+ *    3x3 matrix, a real `NxMat33::operator=` call (0x008d6d40) — the type's
+ *    copy assignment is out of line in the image, so declaring it on the
+ *    struct is what keeps the call instead of an inline move loop.
+ *  - 0x008d9070 reads its six floats straight into the destination in the
+ *    order 0, 3, 1, 4, 2, 5 (column-major walk of a 2x3), so there is no
+ *    buffer and no copy step; the XML handler writes the six sequentially.
+ *  - 0x008d90f0 goes through the *standalone* vec3 reader 0x008d87e0 plus
+ *    one `read(float&)` at +0xc, so it needs the out-of-line name
+ *    (`readVec3`) rather than the inline `read(NxVec3&)` the array loop uses.
  */
 
 typedef unsigned int NxU32;
@@ -77,11 +90,23 @@ struct NxQuat {
     float x, y, z, w;
 };
 
-/* The XML (non-binary) side.  Only the one handler this file tail-calls is
- * declared; 0x008daa50 parses four floats out of the text node. */
+/* 3x3 matrix whose copy assignment is out of line in the image (0x008d6d40:
+ * nine `flds`/`fstps` pairs), so 0x008d8990 copies the scratch buffer through
+ * a real `operator=` call rather than inline moves. */
+struct NxMat33 {
+    float m[9];
+    NxMat33 &operator=(const NxMat33 &src);                     /* 0x008d6d40 */
+};
+
+/* The XML (non-binary) side.  Only the handlers this file tail-calls are
+ * declared; each parses its floats out of the text node and copies them
+ * into the same destination the binary path fills. */
 class SchemaXML {
 public:
     void quat(void *q, const char *name, int flags);            /* 0x008daa50 */
+    void mat33(void *m, const char *name, int flags);           /* 0x008dab70 */
+    void mat23(void *m, const char *name, int flags);           /* 0x008dabf0 */
+    void quatVec(void *q, const char *name, int flags);         /* 0x008dac90 */
 };
 
 extern "C" char *FUN_008d7170(char *name);                      /* 0x008d7170 */
@@ -95,12 +120,19 @@ public:
     void read(NxU32x4 &v);                      /* 0x008d88c0 - a real call */
     void read(float *p, NxU32 n);               /* 0x008d8930 */
 
+    /* the out-of-line vec3 reader 0x008d87e0, which 0x008d90f0 really calls
+     * (the array readers above get it inline, hence the second name) */
+    void readVec3(NxVec3 &v);                   /* 0x008d87e0 */
+
     void readArrayU32(void *p, NxU32 n);        /* 0x008d8a00 */
     void readArrayVec3(void *p, NxU32 n);       /* 0x008d8ab0 */
     void readArrayTri(void *p, NxU32 n);        /* 0x008d8b60 */
     void readArrayVec4(void *p, NxU32 n);       /* 0x008d8c00 */
 
     void fQ(void *q, char *name, int flags);    /* 0x008d8f80 */
+    void fMat33(void *m, char *name, int flags);/* 0x008d8990 */
+    void fMat23(void *m, char *name, int flags);/* 0x008d9070 */
+    void fQuatV(void *q, char *name, int flags);/* 0x008d90f0 */
 
 private:
     void readRaw(void *p, unsigned int size);
@@ -233,5 +265,69 @@ void SchemaStream::fQ(void *q, char *name, int flags)
     } else {
         if (mSchemaXML)
             mSchemaXML->quat(q, nm, flags);
+    }
+}
+
+/* ------------------------------------------------------------------ */
+/* 0x008d8990: NxMat33 field.  Same shape as fQ, but the nine floats are
+ * copied through `NxMat33::operator=` (0x008d6d40) instead of nine inline
+ * x87 moves. */
+void SchemaStream::fMat33(void *m, char *name, int flags)
+{
+    char *nm = FUN_008d7170(name);
+    if (!mIsValid)
+        return;
+    if (mBinary) {
+        float v[9];
+        read(v, 9);
+        if (!mIsValid)
+            return;
+        NxMat33 *dst = (NxMat33 *)m;
+        *dst = *(NxMat33 *)v;
+    } else {
+        if (mSchemaXML)
+            mSchemaXML->mat33(m, nm, flags);
+    }
+}
+
+/* ------------------------------------------------------------------ */
+/* 0x008d9070: six-float matrix field, read element-wise in the order
+ * 0, 3, 1, 4, 2, 5 — the column-major walk of a 2x3, i.e. the binary
+ * layout is transposed with respect to the six floats the XML handler
+ * writes.  There is no scratch buffer, so no copy step. */
+void SchemaStream::fMat23(void *m, char *name, int flags)
+{
+    char *nm = FUN_008d7170(name);
+    if (!mIsValid)
+        return;
+    if (mBinary) {
+        float *f = (float *)m;
+        read(f[0]);
+        read(f[3]);
+        read(f[1]);
+        read(f[4]);
+        read(f[2]);
+        read(f[5]);
+    } else {
+        if (mSchemaXML)
+            mSchemaXML->mat23(m, nm, flags);
+    }
+}
+
+/* ------------------------------------------------------------------ */
+/* 0x008d90f0: quat field read as an NxVec3 plus a trailing float, so both
+ * halves go through the standalone readers 0x008d87e0 and 0x008d86f0. */
+void SchemaStream::fQuatV(void *q, char *name, int flags)
+{
+    char *nm = FUN_008d7170(name);
+    if (!mIsValid)
+        return;
+    if (mBinary) {
+        NxVec3 *v = (NxVec3 *)q;
+        readVec3(*v);
+        read(*(float *)((char *)q + 12));
+    } else {
+        if (mSchemaXML)
+            mSchemaXML->quatVec(q, nm, flags);
     }
 }

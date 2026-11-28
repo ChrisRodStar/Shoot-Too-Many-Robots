@@ -6689,6 +6689,24 @@
       }
     },
     {
+      "address": "0x008d8990",
+      "size": 105,
+      "symbol": "?fMat33@SchemaStream@@QAEXPAXPADH@Z",
+      "source": "src/matched/engine/bank_0090_v3.cpp",
+      "kind": "schema_field",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "_FUN_008d7170": "0x008d7170",
+        "?read@SchemaStream@@QAEXPAMI@Z": "0x008d8930",
+        "??4NxMat33@@QAEAAU0@ABU0@@Z": "0x008d6d40",
+        "?mat33@SchemaXML@@QAEXPAXPBDH@Z": "0x008dab70"
+      }
+    },
+    {
       "address": "0x008d8a00",
       "size": 82,
       "symbol": "?readArrayU32@SchemaStream@@QAEXPAXI@Z",
@@ -6911,6 +6929,41 @@
         "?read@XW8@@QAEXPAXH@Z": "0x008d8930",
         "?setFromM44@Mat34Ops@@QAEXPBM@Z": "0x007f04a0",
         "?putTxt@NxuWriter@@QAEXPAXPBDH@Z": "0x008daae0"
+      }
+    },
+    {
+      "address": "0x008d9070",
+      "size": 128,
+      "symbol": "?fMat23@SchemaStream@@QAEXPAXPADH@Z",
+      "source": "src/matched/engine/bank_0090_v3.cpp",
+      "kind": "schema_field",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "_FUN_008d7170": "0x008d7170",
+        "?read@SchemaStream@@QAEXAAM@Z": "0x008d86f0",
+        "?mat23@SchemaXML@@QAEXPAXPBDH@Z": "0x008dabf0"
+      }
+    },
+    {
+      "address": "0x008d90f0",
+      "size": 84,
+      "symbol": "?fQuatV@SchemaStream@@QAEXPAXPADH@Z",
+      "source": "src/matched/engine/bank_0090_v3.cpp",
+      "kind": "schema_field",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "_FUN_008d7170": "0x008d7170",
+        "?readVec3@SchemaStream@@QAEXAAUNxVec3@@@Z": "0x008d87e0",
+        "?read@SchemaStream@@QAEXAAM@Z": "0x008d86f0",
+        "?quatVec@SchemaXML@@QAEXPAXPBDH@Z": "0x008dac90"
       }
     },
     {
