@@ -2659,6 +2659,21 @@
       ]
     },
     {
+      "address": "0x008a7d90",
+      "size": 669,
+      "symbol": "?mesh@Pool@@QAEXPAXPBDPAUVec3Array@@PAUTriArray@@_N@Z",
+      "source": "src/matched/engine/bank_0088_b2.cpp",
+      "kind": "collada_mesh",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "?num@Pool@@QAEPADM@Z": "0x008a62b0"
+      }
+    },
+    {
       "address": "0x008a8030",
       "size": 1853,
       "symbol": "@FUN_008a8030@20",
