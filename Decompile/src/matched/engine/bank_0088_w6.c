@@ -95,6 +95,50 @@ void __fastcall FUN_008a9190(BoxShapeDesc *self, int unused)
     self->dims[2] = 1.0f;
 }
 
+struct SphereShapeDesc : ShapeDesc {
+    float radius;
+};
+
+struct CapsuleShapeDesc : ShapeDesc {
+    float radius;
+    float height;
+};
+
+static __forceinline void resetShapePose(ShapeDesc *self)
+{
+    volatile Mat34 &pose = self->pose;
+    pose.M.m[0][0] = 1.0f;
+    pose.M.m[0][1] = 0.0f;
+    pose.M.m[0][2] = 0.0f;
+    pose.M.m[1][0] = 0.0f;
+    pose.M.m[1][2] = 0.0f;
+    pose.M.m[2][0] = 0.0f;
+    pose.M.m[2][1] = 0.0f;
+    pose.M.m[1][1] = 1.0f;
+    pose.M.m[2][2] = 1.0f;
+    pose.t[2] = 0.0f;
+    pose.t[1] = 0.0f;
+    pose.t[0] = 0.0f;
+    volatile ShapeDesc *ordered = self;
+    ordered->a3c = 0;
+    ordered->a38 = 0;
+}
+
+void __fastcall FUN_008a91d0(SphereShapeDesc *self, int unused)
+{
+    (void)unused;
+    resetShapePose(self);
+    self->radius = 1.0f;
+}
+
+void __fastcall FUN_008a9210(CapsuleShapeDesc *self, int unused)
+{
+    (void)unused;
+    resetShapePose(self);
+    self->radius = 1.0f;
+    self->height = 1.0f;
+}
+
 /* 008a9250: NxConvexForceFieldShapeDesc::setToDefault */
 void __fastcall FUN_008a9250(ConvexShapeDesc *self, int unused)
 {

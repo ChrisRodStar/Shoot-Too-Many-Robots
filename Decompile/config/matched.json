@@ -2787,6 +2787,32 @@
       ]
     },
     {
+      "address": "0x008a91d0",
+      "size": 56,
+      "symbol": "?FUN_008a91d0@@YIXPAUSphereShapeDesc@@H@Z",
+      "source": "src/matched/engine/bank_0088_w6.c",
+      "kind": "desc_clear",
+      "note": "Sphere descriptor defaults",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008a9210",
+      "size": 59,
+      "symbol": "?FUN_008a9210@@YIXPAUCapsuleShapeDesc@@H@Z",
+      "source": "src/matched/engine/bank_0088_w6.c",
+      "kind": "desc_clear",
+      "note": "Capsule descriptor defaults",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
       "address": "0x008a9250",
       "size": 54,
       "symbol": "?FUN_008a9250@@YIXPAUConvexShapeDesc@@H@Z",
