@@ -1,0 +1,127 @@
+# Several matching sessions at once
+
+The project is set up so that different banks can be worked in parallel, each in
+its own checkout, and still land on `main` without stepping on each other. The
+rule that makes it work: **one bank per branch and worktree, and the registry is
+append-only by address with a union merge driver.**
+
+## Why the registry used to fight us
+
+`Decompile/config/matched.json` is a single JSON array that every branch appends
+to. Git's line-based merge treats two branches that added entries in different
+places as a conflict, even when they touched completely different functions.
+A fast-forward when you are first and a conflict when you are second is not a
+workflow.
+
+## What is set up now
+
+`.gitattributes` marks the file:
+
+```
+Decompile/config/matched.json merge=registry
+```
+
+and the driver is configured once per clone (shared by all its worktrees):
+
+```sh
+git config merge.registry.name "union registry entries by address"
+git config merge.registry.driver \
+  'python3 Decompile/tools/match/registry_merge.py %O %A %B'
+```
+
+`registry_merge.py` unions the two sides by address:
+
+- an address on one side only is kept;
+- an address on both sides with the same size, symbol and **source** is kept
+  once;
+- an address on both sides with *different* entries means two sessions matched
+  the same function differently. The merge is **refused**, with both entries
+  printed, rather than guessed.
+
+Everything else in the file (`compiler`, `cl_version`, `image`, `flags`) is taken
+from the branch being merged into. Those are toolchain decisions, not matching
+progress.
+
+## The model
+
+| Resource | Owner | Where |
+| --- | --- | --- |
+| one bank's functions | one branch / worktree | `decompile/bank-<n>-<topic>` |
+| hand-written source | that branch | `Decompile/src/matched/engine/bank_<n>_*.c|.cpp` |
+| worker fragments | that checkout only | `work/dev/match/<tag>.json` (ignored) |
+| registry entries | the branch, via `merge.py` or `submit.py` | `Decompile/config/matched.json` |
+| integration | `main` | nothing else commits to `main` directly |
+
+Disjoint function ownership is the only hard requirement: two branches must not
+match the same address. Different banks are disjoint by construction; within a
+bank, partition by address range.
+
+## Working in a second bank
+
+```sh
+git worktree add "../Shoot Too Many Robots bank-0089" -b decompile/bank-0089-validation main
+cd "../Shoot Too Many Robots bank-0089"
+
+# ... match, merge fragments, verify ...
+python3 Decompile/tools/match/verify.py
+
+git add Decompile/config/matched.json Decompile/src/matched
+git commit -m "feat(decompile): match N functions in bank_0089"
+```
+
+The worktree has its own registry file and its own `work/`, so it cannot disturb
+the bank being worked on `main`.
+
+## Landing on main
+
+```sh
+# on main, with a clean tree
+git merge --no-ff decompile/bank-0089-validation
+python3 Decompile/tools/match/verify.py      # the merged registry must be green
+git commit                                     # the merge commit, if git did not
+```
+
+The merge driver fills in the registry union; everything else merges normally
+because the sources are disjoint. If the driver refuses, stop: two sessions
+produced different entries for one address, and a human has to pick.
+
+## Commit cadence
+
+The registry is the shared resource, so it must not sit dirty for hours:
+
+- after every wave: `merge.py` the fragments, run the full verifier, commit;
+- a dirty `config/matched.json` blocks every merge into that branch, including
+  the automatic one;
+- `work/dev/` is ignored and never travels between worktrees — fragments must be
+  merged before a cleanup or a checkout can lose them.
+
+## The dashboard
+
+The dashboard reads whatever checkout it is pointed at, so it shows `main`.
+Merging a bank into `main` updates it within a second; there is nothing to
+restart.
+
+To watch a second checkout live, run a second instance with its own root and
+port:
+
+```sh
+SMR_DECOMPILE_ROOT="../Shoot Too Many Robots bank-0089/Decompile" \
+SMR_PROGRESS_PORT=3002 npm --prefix Decompile/tools/progress run start:lan
+```
+
+## What still conflicts, on purpose
+
+- **Same address, different entry** — the driver refuses. That is a real
+  disagreement about what the function is, not merge noise.
+- **Shared docs and tooling** (`docs/`, `tools/match/`) — keep edits small and
+  land them quickly; they are not auto-merged.
+- **`AGENTS.md`** — same rule: short edits, landed early.
+
+## Checklist for a parallel session
+
+1. `git worktree add … -b decompile/bank-<n>-<topic> main`
+2. Work only under that bank's sources and one tag's fragment.
+3. `submit.py` (or `merge.py --tag`) then `verify.py`.
+4. Commit the wave; do not leave the registry dirty.
+5. Merge back to `main`, run `verify.py` on the merged tree, commit the merge.
+6. Remove the worktree when the bank is done: `git worktree remove <dir>`.

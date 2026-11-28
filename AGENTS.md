@@ -25,6 +25,14 @@ This repository has two halves:
 **Any agent doing compilation or matching work must commit its tracked changes
 before handing back.** Do not leave verified work uncommitted.
 
+Several banks may be worked at once in separate worktrees. The registry is
+mergeable by construction: `.gitattributes` routes `config/matched.json` through
+`Decompile/tools/match/registry_merge.py`, which unions entries by address and
+refuses only a genuine same-address disagreement. See
+[`Decompile/docs/MULTI-AGENT.md`](Decompile/docs/MULTI-AGENT.md) for the branch,
+worktree and landing rules. Two hard requirements: one bank per branch, and do
+not leave `config/matched.json` dirty across hours — it blocks every merge.
+
 1. Run the verifier first:
 
    ```sh
