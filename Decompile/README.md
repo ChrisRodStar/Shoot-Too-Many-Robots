@@ -50,11 +50,11 @@ to play it, and nothing here is playable.
 | `tools/analyze_vtables.py` | MSVC RTTI + vtable scanner |
 | `tools/apply_names.py` | Apply a rename map to the tree, with provenance |
 | `tools/ghidra/` | Export scripts |
-| `tools/match/` | PE + COFF readers, comparison harness, `verify.py` |
+| `tools/match/` | PE + COFF readers, comparison harness, `verify.py`, fragment `merge.py` |
 | `tools/msvc/` | Dockerfile + Wine wrapper for Visual C++ 2008 |
 | `tools/progress/` | Next.js 16 dashboard: byte-exact coverage, 186-bank map, verified registry, naming stats |
 | `config/project.json` | Image fingerprint, PE facts, toolchain |
-| `docs/` | [Method](docs/METHOD.md), [status](docs/STATUS.md), [findings](docs/FINDINGS.md), [matching](docs/MATCHING.md), [MSVC 2008](docs/MSVC2008.md), [roadmap](docs/ROADMAP.md) |
+| `docs/` | [Agent workflow](docs/AGENT-WORKFLOW.md), [method](docs/METHOD.md), [status](docs/STATUS.md), [findings](docs/FINDINGS.md), [matching](docs/MATCHING.md), [MSVC 2008](docs/MSVC2008.md), [roadmap](docs/ROADMAP.md) |
 
 Generated output is intentionally kept out of Git: `src/game/`, `build/`,
 `include/game/` and `share/` are ignored. `src/matched/` is tracked because it
@@ -90,6 +90,9 @@ python3 Decompile/tools/decompile.py search lobby --field strings
 
 # compile and verify the matched-function registry (needs Docker)
 python3 Decompile/tools/match/verify.py
+
+# merge a worker's fragment, then verify (see docs/AGENT-WORKFLOW.md)
+python3 Decompile/tools/match/merge.py --tag <tag>
 ```
 
 ### Track progress

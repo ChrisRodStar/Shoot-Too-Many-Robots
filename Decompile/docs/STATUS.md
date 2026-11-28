@@ -91,8 +91,10 @@ OrbStack. Verified versions: **15.00.30729.01** (SP1) and **15.00.21022.08**
 
 ## Immediate next work
 
-1. Match the first real bank: start with the 200 Seoul Engine exports and
-   infer per-unit flags from the binary.
+1. Finish the first bank: `bank_0088` is at 203/250. The next session should
+   read [AGENT-WORKFLOW.md](AGENT-WORKFLOW.md) first; the remaining functions
+   are six large bodies (7,429 bytes), a documented whole-program-ABI cluster,
+   and one-instruction register-allocation near misses.
 2. Grow the non-thunk matched set; the thunk unit is byte-verified but does not
    exercise argument or type reconstruction.
 3. Locate the RakNet RPC registration tables and turn the 142

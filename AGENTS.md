@@ -9,6 +9,9 @@ This repository has two halves:
 
 ## Before doing decompilation or matching work
 
+- Read [`Decompile/docs/AGENT-WORKFLOW.md`](Decompile/docs/AGENT-WORKFLOW.md) —
+  the operational playbook: the loop, fragment format, codegen findings,
+  parallel orchestration and known limits.
 - Read [`Decompile/README.md`](Decompile/README.md),
   [`Decompile/docs/STATUS.md`](Decompile/docs/STATUS.md), and
   [`Decompile/docs/MATCHING.md`](Decompile/docs/MATCHING.md).
