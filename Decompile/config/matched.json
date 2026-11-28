@@ -2170,6 +2170,21 @@
       ]
     },
     {
+      "address": "0x008a5c20",
+      "size": 100,
+      "symbol": "_FUN_008a5c20",
+      "source": "src/matched/engine/bank_0088_string_registry.c",
+      "kind": "string_map",
+      "relocations": {
+        "_lookup": "0x008a5bc0",
+        "_intern": "0x008a5ab0",
+        "_allocate": "0x00820e70",
+        "_count": "0x00c12798",
+        "_bytes": "0x00c1279c",
+        "_head": "0x00c12794"
+      }
+    },
+    {
       "address": "0x008a5c90",
       "size": 65,
       "symbol": "_FUN_008a5c90",
