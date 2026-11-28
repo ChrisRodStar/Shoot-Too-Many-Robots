@@ -213,7 +213,10 @@ object that pins `&Stream::writeBlock` so LTCG keeps the member's thiscall ABI.
 All 54 bytes then reproduce with both relocation targets checked independently
 (`MSVCR90.dll::fputc`, and the linked writer corresponding to `0x008a8840`). The
 probe lives in the bank-0089 worktree at
-`work/dev/scratch/bank0088-assist/` (`verify_putc_linked.py`).
+`work/dev/scratch/bank0088-assist/` (`verify_putc_linked.py`). The match also
+holds with the **real reconstructed `writeBlock` body** (`putc_real_writer.cpp`,
+adapted to its thiscall member signature) instead of the probe writer, so the
+result does not depend on a stub's behaviour.
 
 `verify.py` compares COFF objects, not linked images, so this function is
 **proven reachable but not countable** until a sound linked-PE verification path
