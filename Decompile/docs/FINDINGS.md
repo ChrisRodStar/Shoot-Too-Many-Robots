@@ -197,6 +197,15 @@ build-wide flag, not in the call site. `0x008a2460` (196 B) and `0x008b1110`
 (338 B) both hinge on it; do not spend another wave guessing class shapes until
 the declaration is identified.
 
+### An address-taken local blocks a tail call
+
+`0x008a8be0` (`Stream::putc`, 54 B) needs a live, address-taken `char` local
+*and* a `jmp [__imp__fputc]` tail call in the same body. SP1 and RTM always emit
+`push/push/call/add esp,8/ret` when the local's address is taken; a local that is
+live but not address-taken still tail-calls. A byte scan of `.text` for a 1-byte
+store into the argument area followed by `jmp [IAT]` finds exactly this one site,
+so no other function demonstrates the compiler producing the pairing. Blocked.
+
 ### Codegen details that decide whether a function matches
 
 - **`this` in ECX with `ret n`** ⇒ in C write `__fastcall f(T *self, int unused, ...)`;
