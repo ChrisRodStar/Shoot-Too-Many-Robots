@@ -2,10 +2,12 @@
  * bank_0090 (worker v3): the NXU binary array readers, plus the NxQuat /
  * matrix field adders built on top of them.
  *
+ *   0x008d8850  read(NxTriangle &t)             3 x NxU32, one element
  *   0x008d8a00  read(void *p, NxU32 n)          NxU32     (4-byte elements)
  *   0x008d8ab0  read(void *p, NxU32 n)          NxVec3    (12-byte, 3 floats)
  *   0x008d8b60  read(void *p, NxU32 n)          NxTriangle(12-byte, 3 NxU32)
  *   0x008d8c00  read(void *p, NxU32 n)          16-byte   (4 NxU32)
+ *   0x008d8c50  writeFormat(s, fmt, ...)        printf-style raw writer
  *   0x008d8f80  fQ(void *q, name, flags)        NxQuat  (4 floats via buffer)
  *   0x008d8990  fMat33(void *m, name, flags)    3x3     (9 floats via buffer)
  *   0x008d9070  fMat23(void *m, name, flags)    2x3     (6 floats, permuted)
@@ -56,7 +58,20 @@
  *  - 0x008d90f0 goes through the *standalone* vec3 reader 0x008d87e0 plus
  *    one `read(float&)` at +0xc, so it needs the out-of-line name
  *    (`readVec3`) rather than the inline `read(NxVec3&)` the array loop uses.
+ *  - 0x008d8850 is that same standalone reader with three `NxU32` components:
+ *    it is literally the out-of-line body 0x008d8b60 inlines (97 bytes, same
+ *    relocation set), so redeclaring it non-inline reproduces it exactly.
+ *  - 0x008d8c50 is not a member: it is a cdecl varargs helper
+ *    `(SchemaStream *s, const char *fmt, ...)` — `this` never arrives in ECX,
+ *    the stream is the first stack argument, and the body returns with a bare
+ *    `ret`.  The 0x800-byte `vsprintf` buffer is what pulls in /GS; `strlen`
+ *    is the usual inlined scan, and the write is plain `writeRaw` (no
+ *    `mBinary` test at this layer).
  */
+
+#include <stdio.h>
+#include <string.h>
+#include <stdarg.h>
 
 typedef unsigned int NxU32;
 
@@ -64,11 +79,14 @@ class SchemaStream;
 class SchemaBlock;
 class SchemaXML;
 
-/* NXU_FILE::read as the image calls it (cdecl, 4 args). */
+/* NXU_FILE::read / write as the image calls them (cdecl, 4 args). */
 extern "C" int nxu_fread(void *p, unsigned int size, unsigned int count,
                          void *fph);                             /* 0x008a8ab0 */
+extern "C" int nxu_fwrite(const void *p, unsigned int size, unsigned int count,
+                          void *fph);                            /* 0x008a8ad0 */
 
 extern "C" const char DAT_00a46b48[];  /* "Read failure loading NxuStream file." */
+extern "C" const char DAT_00a46b7c[];  /* "Write failure saving NxuStream data"  */
 
 /* not a member call site: the image passes the stream as a stack argument */
 void invalidate(SchemaStream *ss, const char *msg);              /* 0x008d73d0 */
@@ -134,9 +152,11 @@ public:
     void fMat23(void *m, char *name, int flags);/* 0x008d9070 */
     void fQuatV(void *q, char *name, int flags);/* 0x008d90f0 */
 
+    /* the raw byte writer the formatted writer below calls */
+    void writeRaw(const void *p, unsigned int size);
+
 private:
     void readRaw(void *p, unsigned int size);
-    void writeRaw(const void *p, unsigned int size);
     void writeByte(unsigned char c);
 
 public:
@@ -163,6 +183,14 @@ inline void SchemaStream::readRaw(void *p, unsigned int size)
     if (mFph) {
         if (!nxu_fread(p, size, 1, mFph))
             invalidate(this, DAT_00a46b48);
+    }
+}
+
+inline void SchemaStream::writeRaw(const void *p, unsigned int size)
+{
+    if (mFph) {
+        if (!nxu_fwrite(p, size, 1, mFph))
+            invalidate(this, DAT_00a46b7c);
     }
 }
 
@@ -330,4 +358,24 @@ void SchemaStream::fQuatV(void *q, char *name, int flags)
         if (mSchemaXML)
             mSchemaXML->quatVec(q, nm, flags);
     }
+}
+
+/* ------------------------------------------------------------------ */
+/* 0x008d8c50: printf into a 0x800-byte buffer and push the result through
+ * the raw writer.  Not a member — the stream arrives as the first stack
+ * argument (cdecl + varargs), which is why the frame is a plain
+ * `sub esp,0x804` with the /GS cookie in the last dword. */
+extern "C" void __cdecl FUN_008d8c50(SchemaStream *s, const char *fmt, ...)
+{
+    char buf[0x800];
+    va_list ap;
+
+    va_start(ap, fmt);
+    vsprintf(buf, fmt, ap);
+    va_end(ap);
+
+    unsigned int len = strlen(buf);
+    if (!len)
+        return;
+    s->writeRaw(buf, len);
 }
