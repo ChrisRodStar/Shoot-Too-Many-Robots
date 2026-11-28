@@ -222,6 +222,18 @@ result does not depend on a stub's behaviour.
 **proven reachable but not countable** until a sound linked-PE verification path
 exists. Do not register it from a `/GL` object, and do not count it as matched.
 
+### A schedule tie-break can be purely positional
+
+`0x008a5ab0` (the global string interner, 180 B, called by 23 matched
+functions) is byte-identical in instruction multiset, operands and encodings
+except that the inline-`strcpy` destination copy (`mov edx, esi; add esp, 4`)
+sits **after** the two field stores in every reproducible shape and **before**
+them in the image. Roughly 1,000 compiles across two workers — declaration and
+store orders, barriers, block shapes, typedefs, `/TC` vs `/TP`, and the flag
+sweep — move the pair only at the cost of the rest of the body. With the front
+bytes pinned, VC9 always schedules it late. Treat it as an allocator/scheduler
+tie-break and do not re-spend a wave on it without a new compiler-level idea.
+
 ### Codegen details that decide whether a function matches
 
 - **`this` in ECX with `ret n`** ⇒ in C write `__fastcall f(T *self, int unused, ...)`;
