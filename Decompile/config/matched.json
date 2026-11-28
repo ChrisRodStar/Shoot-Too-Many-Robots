@@ -6977,6 +6977,76 @@
       }
     },
     {
+      "address": "0x008da030",
+      "size": 1014,
+      "symbol": "??0SchemaStream@@QAE@PBD_N0PAXH@Z",
+      "source": "src/matched/engine/bank_0090_u2.cpp",
+      "kind": "schema_stream",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/EHs"
+      ],
+      "relocations": {
+        "__ehhandler$??0SchemaStream@@QAE@PBD_N0PAXH@Z": "0x009b1906",
+        "___security_cookie": "0xace428",
+        "@__security_check_cookie@4": "0x83dd5a",
+        "_DAT_009f5e28": "0x009f5e28",
+        "__imp___stricmp": "0x009cc4d4",
+        "_nxu_fopen": "0x008a8ce0",
+        "_nxu_fread": "0x008a8ab0",
+        "_nxu_fwrite": "0x008a8ad0",
+        "_invalidate": "0x008d73d0",
+        "_reportError": "0x008a5ce0",
+        "?read@SchemaStream@@QAEXAAE@Z": "0x008d8430",
+        "?read@SchemaStream@@QAEXAAI@Z": "0x008d8510",
+        "?write@SchemaStream@@QAEXE@Z": "0x008d7c30",
+        "?write@SchemaStream@@QAEXI@Z": "0x008d7d00",
+        "?beginHeader@SchemaStream@@QAE_NHPBD@Z": "0x008d96a0",
+        "??0SchemaXML@@QAE@PBDPAXHPAVSchemaStream@@@Z": "0x008dc390",
+        "??1SchemaXML@@QAE@XZ": "0x008dafd0",
+        "??2@YAPAXI@Z": "0x00820e70",
+        "??3@YAXPAX@Z": "0x00821090",
+        "_DAT_00a46ad4": "0x00a46ad4",
+        "_DAT_00a46b48": "0x00a46b48",
+        "_DAT_00a46b7c": "0x00a46b7c",
+        "_DAT_00a46edc": "0x00a46edc",
+        "_DAT_00a46f08": "0x00a46f08",
+        "_DAT_00a46f4c": "0x00a46f4c",
+        "_DAT_00a46f80": "0x00a46f80",
+        "_DAT_00a46fa8": "0x00a46fa8",
+        "_DAT_00a47018": "0x00a47018",
+        "_DAT_00a47084": "0x00a47084",
+        "_DAT_00a470a4": "0x00a470a4",
+        "_DAT_00c12786": "0x00c12786",
+        "_DAT_00c12787": "0x00c12787"
+      }
+    },
+    {
+      "address": "0x008da4c0",
+      "size": 140,
+      "symbol": "??1SchemaStream@@QAE@XZ",
+      "source": "src/matched/engine/bank_0090_u2.cpp",
+      "kind": "schema_stream",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/EHs"
+      ],
+      "relocations": {
+        "__ehhandler$??1SchemaStream@@QAE@XZ": "0x009b1939",
+        "___security_cookie": "0xace428",
+        "?endFlush@SchemaStream@@QAEXXZ": "0x008da430",
+        "_nxu_fclose": "0x008a8a70",
+        "??1SchemaXML@@QAE@XZ": "0x008dafd0",
+        "??3@YAXPAX@Z": "0x00821090",
+        "__imp__free": "0x009cc434",
+        "??1?$NxArray@PAVSchemaBlock@@@@QAE@XZ": "0x008dade0"
+      }
+    },
+    {
       "address": "0x009078b0",
       "size": 5,
       "symbol": "_FUN_009078b0",
