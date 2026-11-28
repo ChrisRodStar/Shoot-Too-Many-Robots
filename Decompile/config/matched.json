@@ -6432,6 +6432,41 @@
       }
     },
     {
+      "address": "0x008d8e20",
+      "size": 262,
+      "symbol": "?rStr@Bag@@QAEXPAPADPBDH@Z",
+      "source": "src/matched/engine/bank_0090_s4.cpp",
+      "kind": "schema_field",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "?wBool@Out@@QAEXHPBDH@Z": "0x8dc520",
+        "?wInt@Out@@QAEXHPBDH@Z": "0x8dc5c0",
+        "?wFloat@Out@@QAEXMPBDH@Z": "0x8dc6f0",
+        "?wStr@Out@@QAEXPBD0H@Z": "0x8dc7a0",
+        "?wIntBE@Bag@@QAEXH@Z": "0x8d7e00",
+        "?wBigI@Bag@@QAEXH@Z": "0x8d7d00",
+        "?wBigF@Bag@@QAEXM@Z": "0x8d7f00",
+        "?wBytes@Bag@@QAEXPBXH@Z": "0x8d8270",
+        "?rBigI@Bag@@QAEXPAH@Z": "0x8d8510",
+        "?rBytes@Bag@@QAEXPAXH@Z": "0x8d77b0",
+        "?lookup@TextLookup@@QAEPADPBD@Z": "0x8da600",
+        "FUN_008d7170": "0x8d7170",
+        "FUN_008a5ab0": "0x8a5ab0",
+        "FUN_008d6f30": "0x8d6f30",
+        "__imp___wassert": "0x9cc32c",
+        "DAT_00a46a40": "0xa46a40",
+        "DAT_00a46ec4": "0xa46ec4",
+        "DAT_00a46ba0": "0xa46ba0",
+        "___security_cookie": "0xace428",
+        "@__security_check_cookie@4": "0x83dd5a",
+        "_memset": "0x83de2c"
+      }
+    },
+    {
       "address": "0x008d8f30",
       "size": 71,
       "symbol": "?fF@XW8@@QAEXPAXPBDH@Z",
@@ -6500,6 +6535,118 @@
         "??_C@_17OJIHJBCF@?$AAs?$AAt?$AAr?$AA?$AA@": "0x00a46e08",
         "??_C@_0BH@FHHEKGMP@Header?5stack?5overflow?4?$AA@": "0x00a46e44",
         "??_C@_0DB@JLMGLLLF@Encountered?5invalid?5header?5ID?0?5f@": "0x00a46e10"
+      }
+    },
+    {
+      "address": "0x008d9940",
+      "size": 66,
+      "symbol": "?wBool@Bag@@QAEXHPBDH@Z",
+      "source": "src/matched/engine/bank_0090_s4.cpp",
+      "kind": "schema_field",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "?wBool@Out@@QAEXHPBDH@Z": "0x8dc520",
+        "?wInt@Out@@QAEXHPBDH@Z": "0x8dc5c0",
+        "?wFloat@Out@@QAEXMPBDH@Z": "0x8dc6f0",
+        "?wStr@Out@@QAEXPBD0H@Z": "0x8dc7a0",
+        "?wIntBE@Bag@@QAEXH@Z": "0x8d7e00",
+        "?wBigI@Bag@@QAEXH@Z": "0x8d7d00",
+        "?wBigF@Bag@@QAEXM@Z": "0x8d7f00",
+        "?wBytes@Bag@@QAEXPBXH@Z": "0x8d8270",
+        "?rBigI@Bag@@QAEXPAH@Z": "0x8d8510",
+        "?rBytes@Bag@@QAEXPAXH@Z": "0x8d77b0",
+        "FUN_008d7170": "0x8d7170",
+        "FUN_008a5ab0": "0x8a5ab0",
+        "FUN_008d6f30": "0x8d6f30"
+      }
+    },
+    {
+      "address": "0x008d9990",
+      "size": 66,
+      "symbol": "?wInt@Bag@@QAEXHPBDH@Z",
+      "source": "src/matched/engine/bank_0090_s4.cpp",
+      "kind": "schema_field",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "?wBool@Out@@QAEXHPBDH@Z": "0x8dc520",
+        "?wInt@Out@@QAEXHPBDH@Z": "0x8dc5c0",
+        "?wFloat@Out@@QAEXMPBDH@Z": "0x8dc6f0",
+        "?wStr@Out@@QAEXPBD0H@Z": "0x8dc7a0",
+        "?wIntBE@Bag@@QAEXH@Z": "0x8d7e00",
+        "?wBigI@Bag@@QAEXH@Z": "0x8d7d00",
+        "?wBigF@Bag@@QAEXM@Z": "0x8d7f00",
+        "?wBytes@Bag@@QAEXPBXH@Z": "0x8d8270",
+        "?rBigI@Bag@@QAEXPAH@Z": "0x8d8510",
+        "?rBytes@Bag@@QAEXPAXH@Z": "0x8d77b0",
+        "FUN_008d7170": "0x8d7170",
+        "FUN_008a5ab0": "0x8a5ab0",
+        "FUN_008d6f30": "0x8d6f30"
+      }
+    },
+    {
+      "address": "0x008d99e0",
+      "size": 82,
+      "symbol": "?wFloat@Bag@@QAEXMPBDH@Z",
+      "source": "src/matched/engine/bank_0090_s4.cpp",
+      "kind": "schema_field",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "?wBool@Out@@QAEXHPBDH@Z": "0x8dc520",
+        "?wInt@Out@@QAEXHPBDH@Z": "0x8dc5c0",
+        "?wFloat@Out@@QAEXMPBDH@Z": "0x8dc6f0",
+        "?wStr@Out@@QAEXPBD0H@Z": "0x8dc7a0",
+        "?wIntBE@Bag@@QAEXH@Z": "0x8d7e00",
+        "?wBigI@Bag@@QAEXH@Z": "0x8d7d00",
+        "?wBigF@Bag@@QAEXM@Z": "0x8d7f00",
+        "?wBytes@Bag@@QAEXPBXH@Z": "0x8d8270",
+        "?rBigI@Bag@@QAEXPAH@Z": "0x8d8510",
+        "?rBytes@Bag@@QAEXPAXH@Z": "0x8d77b0",
+        "FUN_008d7170": "0x8d7170",
+        "FUN_008a5ab0": "0x8a5ab0",
+        "FUN_008d6f30": "0x8d6f30"
+      }
+    },
+    {
+      "address": "0x008d9a40",
+      "size": 144,
+      "symbol": "?wStr@Bag@@QAEXPBD0H@Z",
+      "source": "src/matched/engine/bank_0090_s4.cpp",
+      "kind": "schema_field",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "?wBool@Out@@QAEXHPBDH@Z": "0x8dc520",
+        "?wInt@Out@@QAEXHPBDH@Z": "0x8dc5c0",
+        "?wFloat@Out@@QAEXMPBDH@Z": "0x8dc6f0",
+        "?wStr@Out@@QAEXPBD0H@Z": "0x8dc7a0",
+        "?wIntBE@Bag@@QAEXH@Z": "0x8d7e00",
+        "?wBigI@Bag@@QAEXH@Z": "0x8d7d00",
+        "?wBigF@Bag@@QAEXM@Z": "0x8d7f00",
+        "?wBytes@Bag@@QAEXPBXH@Z": "0x8d8270",
+        "?rBigI@Bag@@QAEXPAH@Z": "0x8d8510",
+        "?rBytes@Bag@@QAEXPAXH@Z": "0x8d77b0",
+        "FUN_008d7170": "0x8d7170",
+        "FUN_008a5ab0": "0x8a5ab0",
+        "FUN_008d6f30": "0x8d6f30",
+        "__imp___wassert": "0x9cc32c",
+        "DAT_00a46a40": "0xa46a40",
+        "DAT_00a46ec4": "0xa46ec4",
+        "DAT_00a46ba0": "0xa46ba0"
       }
     },
     {
