@@ -6336,6 +6336,18 @@
       ]
     },
     {
+      "address": "0x008d34b0",
+      "size": 94,
+      "symbol": "_FUN_008d34b0@8",
+      "source": "src/matched/engine/bank_0090_t4.cpp",
+      "kind": "schema_range",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
       "address": "0x008d7170",
       "size": 114,
       "symbol": "_FUN_008d7170",
@@ -6349,6 +6361,25 @@
       "relocations": {
         "_g_nxu_name_slot": "0x00c143b8",
         "_g_nxu_name_buf": "0x00c13bb8"
+      }
+    },
+    {
+      "address": "0x008d73d0",
+      "size": 125,
+      "symbol": "_invalidate",
+      "source": "src/matched/engine/bank_0090_t4.cpp",
+      "kind": "invalidate",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "_FUN_008a8a70": "0x008a8a70",
+        "_FUN_008a5ce0": "0x008a5ce0",
+        "__imp__vsprintf": "0x009cc320",
+        "___security_cookie": "0x00ace428",
+        "@__security_check_cookie@4": "0x0083dd5a"
       }
     },
     {
@@ -6799,6 +6830,40 @@
         "DAT_00a46a40": "0xa46a40",
         "DAT_00a46ec4": "0xa46ec4",
         "DAT_00a46ba0": "0xa46ba0"
+      }
+    },
+    {
+      "address": "0x008d9c50",
+      "size": 66,
+      "symbol": "?fF@XW8@@QAEXPBUNxVec3@@PBDH@Z",
+      "source": "src/matched/engine/bank_0090_t4.cpp",
+      "kind": "schema_field",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "_FUN_008d7170": "0x008d7170",
+        "?fF@SchemaBlock@@QAEXPBUNxVec3@@PBDH@Z": "0x008dcd80",
+        "?writeF@XW8@@QAEXPBUNxVec3@@@Z": "0x008d8000"
+      }
+    },
+    {
+      "address": "0x008d9f40",
+      "size": 48,
+      "symbol": "?fU16@XW8@@QAEXGPBDH@Z",
+      "source": "src/matched/engine/bank_0090_t4.cpp",
+      "kind": "schema_field",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "_FUN_008d7170": "0x008d7170",
+        "?fU16@SchemaBlock@@QAEXGPBDH@Z": "0x008dc650",
+        "?writeU16@XW8@@QAEXG@Z": "0x008d7c70"
       }
     },
     {
