@@ -90,6 +90,15 @@ export interface ProgressData {
   matchedFunctions: MatchedFunction[];
   namespaces: NamespaceCount[];
   agent: AgentStatus;
+  verification: VerificationSummary | null;
+}
+
+export interface VerificationSummary {
+  matched: number;
+  functions: number;
+  bytes: number;
+  generatedAt: string;
+  clVersion: string;
 }
 
 export interface ProgressMissing {
@@ -199,6 +208,35 @@ function pct(part: number, whole: number): number {
 
 export function agentStatusPath(root: string): string {
   return path.join(path.dirname(root), 'work', 'dev', 'agent-status.json');
+}
+
+export function verificationSummaryPath(root: string): string {
+  return path.join(path.dirname(root), 'work', 'dev', 'verify-summary.json');
+}
+
+function readVerificationSummary(root: string): VerificationSummary | null {
+  const file = verificationSummaryPath(root);
+  if (!existsSync(file)) return null;
+  try {
+    // A summary older than the registry describes a different registry.
+    if (statSync(file).mtimeMs < statSync(path.join(root, 'config', 'matched.json')).mtimeMs) {
+      return null;
+    }
+    const raw = JSON.parse(readFileSync(file, 'utf8')) as Record<string, unknown>;
+    const matched = Number(raw.matched) || 0;
+    const functions = Number(raw.functions) || 0;
+    const bytes = Number(raw.bytes) || 0;
+    if (matched <= 0 || functions <= 0) return null;
+    return {
+      matched,
+      functions,
+      bytes,
+      generatedAt: typeof raw.generatedAt === 'string' ? raw.generatedAt : '',
+      clVersion: typeof raw.clVersion === 'string' ? raw.clVersion : '',
+    };
+  } catch {
+    return null;
+  }
 }
 
 function readAgentStatus(root: string): AgentStatus {
@@ -432,6 +470,7 @@ function buildProgress(root: string): ProgressResult {
       .sort((a, b) => b.count - a.count)
       .slice(0, 8),
     agent: readAgentStatus(root),
+    verification: readVerificationSummary(root),
   };
 }
 
@@ -459,6 +498,9 @@ export function loadProgress(): ProgressResult {
 
   const statusFile = agentStatusPath(root);
   if (existsSync(statusFile)) watched.push(statusFile);
+
+  const summaryFile = verificationSummaryPath(root);
+  if (existsSync(summaryFile)) watched.push(summaryFile);
 
   let key: string;
   try {

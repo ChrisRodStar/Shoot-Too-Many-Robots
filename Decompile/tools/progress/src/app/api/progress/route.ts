@@ -22,10 +22,20 @@ export async function GET() {
       clVersion: data.game.clVersion,
       dataBuiltAt: data.dataBuiltAt,
       matched: {
-        functions: data.totals.matched,
-        bytes: data.totals.matchedBytes,
-        percent: Number(data.totals.matchedPct.toFixed(4)),
-        bytePercent: Number(data.totals.matchedBytesPct.toFixed(4)),
+        functions: data.verification?.matched ?? data.totals.matched,
+        bytes: data.verification?.bytes ?? data.totals.matchedBytes,
+        percent: Number(
+          (
+            ((data.verification?.matched ?? data.totals.matched) / data.totals.functions) *
+            100
+          ).toFixed(4),
+        ),
+        bytePercent: Number(
+          (
+            ((data.verification?.bytes ?? data.totals.matchedBytes) / data.totals.bytes) *
+            100
+          ).toFixed(4),
+        ),
         banks: data.totals.matchedBanks,
       },
       total: {
@@ -49,6 +59,14 @@ export async function GET() {
         updatedAt: data.agent.updatedAt,
       },
       kinds: data.kinds,
+      verification: data.verification
+        ? {
+            matched: data.verification.matched,
+            functions: data.verification.functions,
+            bytes: data.verification.bytes,
+            generatedAt: data.verification.generatedAt,
+          }
+        : null,
     },
     { headers: { 'Cache-Control': 'no-store' } },
   );

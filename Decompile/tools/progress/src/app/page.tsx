@@ -150,7 +150,26 @@ export default function Page() {
 
   const { totals, game, kinds, banks, matchedFunctions, namespaces } = data;
   const maxNamespace = Math.max(1, ...namespaces.map((item) => item.count));
-  const remaining = totals.functions - totals.matched;
+
+  // The verifier's own totals when its last run covers the current registry;
+  // otherwise fall back to the registry's declared sizes. The two differ only
+  // where the compiler also emits a switch table inside the function symbol.
+  const verified = data.verification;
+  const verifiedCount = verified?.matched ?? totals.matched;
+  const verifiedBytes = verified?.bytes ?? totals.matchedBytes;
+  const verifiedPct = totals.functions > 0 ? (verifiedCount / totals.functions) * 100 : 0;
+  const verifiedBytesPct = totals.bytes > 0 ? (verifiedBytes / totals.bytes) * 100 : 0;
+  const remaining = totals.functions - verifiedCount;
+
+  // The bank under active reconstruction: the incomplete bank with the most
+  // verified functions. This is the current goal; the hero readout above is
+  // whole-image coverage. They are deliberately different numbers.
+  const targetBank =
+    [...banks]
+      .filter((bank) => bank.matched < bank.total)
+      .sort((a, b) => b.matched - a.matched || a.index - b.index)[0] ?? null;
+  const targetPct = targetBank ? (targetBank.matched / Math.max(1, targetBank.total)) * 100 : 0;
+
 
   return (
     <div className="term">
@@ -185,12 +204,12 @@ export default function Page() {
             </h1>
 
             <div className="readout">
-              <span className="readout-value">{formatPercent(totals.matchedPct, 2)}</span>
+              <span className="readout-value">{formatPercent(verifiedPct, 2)}</span>
               <p className="readout-copy">
                 of <b>{formatInt(totals.functions)}</b> <code>.text</code> functions rebuilt to
                 the original bytes.
                 <span className="readout-sub">
-                  {formatInt(totals.matchedBytes)} B · {formatPercent(totals.matchedBytesPct, 3)}{' '}
+                  {formatInt(verifiedBytes)} B · {formatPercent(verifiedBytesPct, 3)}{' '}
                   of {formatBytes(totals.bytes)} of code
                 </span>
               </p>
@@ -199,12 +218,12 @@ export default function Page() {
             <div className="meter-caption">
               <span>FUNCTION COVERAGE</span>
               <span>
-                {formatInt(totals.matched)} / {formatInt(totals.functions)} ·{' '}
-                {formatPercent(totals.matchedPct, 2)}
+                {formatInt(verifiedCount)} / {formatInt(totals.functions)} ·{' '}
+                {formatPercent(verifiedPct, 2)}
               </span>
             </div>
             <Meter
-              value={totals.matched}
+              value={verifiedCount}
               max={totals.functions}
               label="Functions matched byte-exactly"
               tone="amber"
@@ -220,7 +239,7 @@ export default function Page() {
 
             <div className="hero-counts">
               <div>
-                <b>{formatInt(totals.matched)}</b>
+                <b>{formatInt(verifiedCount)}</b>
                 <span>MATCHED</span>
               </div>
               <div>
@@ -228,7 +247,7 @@ export default function Page() {
                 <span>STILL STANDING</span>
               </div>
               <div>
-                <b>{formatInt(totals.matchedBytes)}</b>
+                <b>{formatInt(verifiedBytes)}</b>
                 <span>BYTES PROVEN</span>
               </div>
               <div>
@@ -243,9 +262,38 @@ export default function Page() {
 
           <aside className="hero-side">
             <div className="side-block">
-              <p className="mini-label">REGISTRY INTEGRITY</p>
+              <p className="mini-label">ACTIVE GOAL · CURRENT BANK</p>
+              <p className="side-next">
+                {targetBank ? `${targetBank.name.replace('_', ' ')} fully matched` : 'Every bank matched'}
+                <span className="blink">_</span>
+              </p>
+              {targetBank ? (
+                <>
+                  <p className="side-value">
+                    {formatInt(targetBank.matched)}
+                    <span>/{formatInt(targetBank.total)}</span>
+                  </p>
+                  <Meter
+                    value={targetBank.matched}
+                    max={targetBank.total}
+                    label={`${targetBank.name} functions matched byte-exactly`}
+                    tone="amber"
+                  />
+                  <p className="side-copy">
+                    {formatPercent(targetPct, 1)} of this bank ·{' '}
+                    {formatInt(targetBank.matchedBytes)} of {formatInt(targetBank.bytes)} B
+                  </p>
+                </>
+              ) : (
+                <p className="side-copy">All {formatInt(totals.banks)} banks rebuilt.</p>
+              )}
+            </div>
+
+            <div className="side-block">
+              <p className="mini-label">REGISTRY INTEGRITY · SCOPED TO THE REGISTRY</p>
               <p className="side-value">
-                100<span>%</span>
+                {formatInt(verifiedCount)}
+                <span>/{formatInt(verifiedCount)}</span>
               </p>
               <div className="star-row" role="img" aria-label="Five out of five stars">
                 {Array.from({ length: 5 }, (_, index) => (
@@ -253,18 +301,9 @@ export default function Page() {
                 ))}
               </div>
               <p className="side-copy">
-                {formatInt(totals.matched)} registered · {formatInt(totals.matched)} verified · 0
-                mismatches
-              </p>
-            </div>
-
-            <div className="side-block">
-              <p className="mini-label">NEXT MILESTONE</p>
-              <p className="side-next">
-                First fully matched bank<span className="blink">_</span>
-              </p>
-              <p className="side-copy">
-                Start with a small Seoul Engine export, then widen the unit map.
+                every registered entry re-verified · 0 mismatches. That is{' '}
+                {formatPercent(verifiedPct, 2)} of all {formatInt(totals.functions)}{' '}
+                functions, not {formatPercent(100)} of the project.
               </p>
             </div>
 
@@ -278,8 +317,8 @@ export default function Page() {
                 <b>{game.image}</b>
               </div>
               <div>
-                <span>INDEX BUILT</span>
-                <b>{formatTimestamp(data.dataBuiltAt)} UTC</b>
+                <span>{verified ? 'LAST VERIFIED' : 'INDEX BUILT'}</span>
+                <b>{formatTimestamp(verified?.generatedAt || data.dataBuiltAt)} UTC</b>
               </div>
             </div>
           </aside>
@@ -324,21 +363,24 @@ export default function Page() {
 
           <div className="rail">
             <div className="rail-head">
-              <span className="mini-label">REGISTRY VERIFIED</span>
-              <span className="rail-pct">100.0%</span>
+              <span className="mini-label">
+                {targetBank ? `TARGET ${targetBank.name.replace('_', ' ').toUpperCase()}` : 'TARGET BANK'}
+              </span>
+              <span className="rail-pct">{formatPercent(targetPct, 1)}</span>
             </div>
             <p className="rail-value">
-              {formatInt(totals.matched)}
-              <span> / {formatInt(totals.matched)}</span>
+              {formatInt(targetBank?.matched ?? totals.matched)}
+              <span> / {formatInt(targetBank?.total ?? totals.functions)}</span>
             </p>
             <Meter
-              value={totals.matched}
-              max={totals.matched}
-              label="Registered functions verified byte-identical"
+              value={targetBank?.matched ?? totals.matched}
+              max={targetBank?.total ?? totals.functions}
+              label="Functions matched in the bank under active reconstruction"
               tone="amber"
             />
             <p className="rail-note">
-              {formatBytes(totals.matchedBytes)} across {kinds.length} match classes
+              current goal, not the registry · {formatBytes(targetBank?.matchedBytes ?? 0)} of{' '}
+              {formatBytes(targetBank?.bytes ?? 0)}
             </p>
           </div>
         </section>
@@ -468,10 +510,10 @@ export default function Page() {
 
       <footer>
         <div className="next-milestone">
-          <span className="tag">NEXT</span>
+          <span className="tag">AFTER THIS</span>
           <p>
-            Match the first complete bank, then track progress in bytes rather than function
-            counts.
+            Finish bank_0088 at 250/250, then open the next bank. Whole-image coverage is the
+            headline number above; a verified registry entry is progress, not completion.
           </p>
         </div>
         <div className="footer-meta">

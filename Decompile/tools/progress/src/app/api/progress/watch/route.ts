@@ -13,6 +13,7 @@ const WATCHED = new Set([
   'names_applied.csv',
   'suggested_names.csv',
   'agent-status.json',
+  'verify-summary.json',
 ]);
 
 export async function GET(request: Request) {
