@@ -4890,6 +4890,38 @@
       ]
     },
     {
+      "address": "0x008b5910",
+      "size": 29,
+      "symbol": "@FUN_008b5910@16",
+      "source": "src/matched/engine/bank_0089_physx_record_operations.cpp",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "kind": "record_copy",
+      "note": "Copy fixed descriptor fields and invoke the appropriate layout converter.",
+      "relocations": {
+        "?expandA@ConversionContext@@QAEXPAUExpandedRecord@@PBUCompactRecord@@@Z": "0x008d65d0"
+      }
+    },
+    {
+      "address": "0x008b5930",
+      "size": 29,
+      "symbol": "@FUN_008b5930@16",
+      "source": "src/matched/engine/bank_0089_physx_record_operations.cpp",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "kind": "record_copy",
+      "note": "Copy fixed descriptor fields and invoke the appropriate layout converter.",
+      "relocations": {
+        "?compactA@ConversionContext@@QAEXPAUCompactRecord@@PBUExpandedRecord@@@Z": "0x008d5d30"
+      }
+    },
+    {
       "address": "0x008b5c10",
       "size": 22,
       "symbol": "@FUN_008b5c10@4",
@@ -4914,6 +4946,38 @@
       ]
     },
     {
+      "address": "0x008b6270",
+      "size": 24,
+      "symbol": "@FUN_008b6270@16",
+      "source": "src/matched/engine/bank_0089_physx_record_operations.cpp",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "kind": "record_copy",
+      "note": "Copy fixed descriptor fields and invoke the appropriate layout converter.",
+      "relocations": {
+        "?expandB@ConversionContext@@QAEXPAUExpandedRecord@@PBUWideCompactRecord@@@Z": "0x008d5b70"
+      }
+    },
+    {
+      "address": "0x008b6290",
+      "size": 24,
+      "symbol": "@FUN_008b6290@16",
+      "source": "src/matched/engine/bank_0089_physx_record_operations.cpp",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "kind": "record_copy",
+      "note": "Copy fixed descriptor fields and invoke the appropriate layout converter.",
+      "relocations": {
+        "?compactB@ConversionContext@@QAEXPAUWideCompactRecord@@PBUExpandedRecord@@@Z": "0x008d4630"
+      }
+    },
+    {
       "address": "0x008b62b0",
       "size": 13,
       "symbol": "@FUN_008b62b0@4",
@@ -4924,6 +4988,19 @@
         "/TC",
         "/MD"
       ]
+    },
+    {
+      "address": "0x008b6bd0",
+      "size": 23,
+      "symbol": "@FUN_008b6bd0@16",
+      "source": "src/matched/engine/bank_0089_physx_record_operations.cpp",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "kind": "record_copy",
+      "note": "Copy a packed three-word record."
     },
     {
       "address": "0x008b7e80",
@@ -5054,6 +5131,19 @@
       "note": "Initialize a PhysX export record and return the receiver."
     },
     {
+      "address": "0x008ba4c0",
+      "size": 83,
+      "symbol": "@FUN_008ba4c0@4",
+      "source": "src/matched/engine/bank_0089_physx_record_operations.cpp",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "kind": "buffer_cleanup",
+      "note": "Free any allocated buffers and reset all range pointers in reverse order."
+    },
+    {
       "address": "0x008baa50",
       "size": 64,
       "symbol": "@FUN_008baa50@4",
@@ -5104,6 +5194,19 @@
       ],
       "kind": "initialization",
       "note": "Initialize integer and floating-point PhysX export fields."
+    },
+    {
+      "address": "0x008bb270",
+      "size": 103,
+      "symbol": "@FUN_008bb270@4",
+      "source": "src/matched/engine/bank_0089_physx_record_operations.cpp",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "kind": "buffer_cleanup",
+      "note": "Free any allocated buffers and reset all range pointers in reverse order."
     },
     {
       "address": "0x008bbc80",
@@ -5202,6 +5305,19 @@
       ],
       "kind": "initialization",
       "note": "Initialize a PhysX export record and return the receiver."
+    },
+    {
+      "address": "0x008beb40",
+      "size": 105,
+      "symbol": "@FUN_008beb40@4",
+      "source": "src/matched/engine/bank_0089_physx_record_operations.cpp",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "kind": "buffer_cleanup",
+      "note": "Free any allocated buffers and reset all range pointers in reverse order."
     },
     {
       "address": "0x008c0210",
@@ -5441,6 +5557,19 @@
       "note": "Release an allocated range and clear its three pointers."
     },
     {
+      "address": "0x008c8db0",
+      "size": 42,
+      "symbol": "@FUN_008c8db0@4",
+      "source": "src/matched/engine/bank_0089_physx_record_operations.cpp",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "kind": "vector_check",
+      "note": "Check whether all three vector components are zero."
+    },
+    {
       "address": "0x008c9520",
       "size": 26,
       "symbol": "@FUN_008c9520@12",
@@ -5471,6 +5600,19 @@
       "relocations": {
         "_NxuPhysicsInstantiatorVtable": "0x00a461d4"
       }
+    },
+    {
+      "address": "0x008c9570",
+      "size": 48,
+      "symbol": "_FUN_008c9570",
+      "source": "src/matched/engine/bank_0089_physx_record_operations.cpp",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "kind": "float_comparison",
+      "note": "Compare absolute floating-point difference against the export tolerance."
     },
     {
       "address": "0x009078b0",
