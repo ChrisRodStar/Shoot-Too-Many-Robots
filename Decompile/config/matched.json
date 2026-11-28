@@ -6336,6 +6336,30 @@
       ]
     },
     {
+      "address": "0x008d3100",
+      "size": 23,
+      "symbol": "_FUN_008d3100@8",
+      "source": "src/matched/engine/bank_0090_v2.cpp",
+      "kind": "desc_util",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008d3200",
+      "size": 30,
+      "symbol": "_FUN_008d3200@8",
+      "source": "src/matched/engine/bank_0090_v2.cpp",
+      "kind": "desc_util",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
       "address": "0x008d34b0",
       "size": 94,
       "symbol": "_FUN_008d34b0@8",
@@ -6346,6 +6370,24 @@
         "/TP",
         "/MD"
       ]
+    },
+    {
+      "address": "0x008d6c40",
+      "size": 146,
+      "symbol": "?resize@?$NxArray@PAX@@QAEXIABQAX@Z",
+      "source": "src/matched/engine/bank_0090_v2.cpp",
+      "kind": "nxarray_resize",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "?erase@?$NxArray@PAX@@QAEXPAPAX0@Z": "0x008d6720",
+        "?insert@?$NxArray@PAX@@QAEXPAPAXIABQAX@Z": "0x008d6ad0",
+        "__imp__free": "0x009cc434",
+        "__imp__realloc": "0x009cc438"
+      }
     },
     {
       "address": "0x008d7170",
@@ -6362,6 +6404,18 @@
         "_g_nxu_name_slot": "0x00c143b8",
         "_g_nxu_name_buf": "0x00c13bb8"
       }
+    },
+    {
+      "address": "0x008d73a0",
+      "size": 34,
+      "symbol": "?isValid@SchemaHeader@@QAE_NXZ",
+      "source": "src/matched/engine/bank_0090_v2.cpp",
+      "kind": "schema_header",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
     },
     {
       "address": "0x008d73d0",
@@ -6598,6 +6652,24 @@
         "_nxu_fread": "0x8a8ab0",
         "?invalidate@@YAXPAVSchemaStream@@PBD@Z": "0x8d73d0",
         "_DAT_00a46b48": "0xa46b48"
+      }
+    },
+    {
+      "address": "0x008d87e0",
+      "size": 97,
+      "symbol": "?read@SchemaStream@@QAEXAAVNxVec3@@@Z",
+      "source": "src/matched/engine/bank_0090_v2.cpp",
+      "kind": "schema_stream",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "?read@SchemaStream@@QAEXAAM@Z": "0x008d86f0",
+        "?invalidate@@YAXPAXPBD@Z": "0x008d73d0",
+        "_DAT_00a46b48": "0xa46b48",
+        "_nxu_fread": "0x008a8ab0"
       }
     },
     {
@@ -7162,6 +7234,25 @@
         "_DAT_00a470a4": "0x00a470a4",
         "_DAT_00c12786": "0x00c12786",
         "_DAT_00c12787": "0x00c12787"
+      }
+    },
+    {
+      "address": "0x008da430",
+      "size": 137,
+      "symbol": "?endFlush@SchemaStream@@QAEXXZ",
+      "source": "src/matched/engine/bank_0090_v2.cpp",
+      "kind": "schema_stream",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "?closeLast@SchemaStream@@QAEXXZ": "0x008d7700",
+        "??3@YAXPAX@Z": "0x00821090",
+        "?flush@SchemaBlock@@QAEXXZ": "0x008db510",
+        "?beginHeader@SchemaStream@@QAE_NHPBD@Z": "0x008d96a0",
+        "?endHeader@SchemaStream@@QAEXXZ": "0x008d9150"
       }
     },
     {
