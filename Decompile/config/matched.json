@@ -5909,6 +5909,18 @@
       "note": "Free any allocated buffers and reset all range pointers in reverse order."
     },
     {
+      "address": "0x008bfc80",
+      "size": 154,
+      "symbol": "@FUN_008bfc80@4",
+      "source": "src/matched/engine/bank_0089_physx_collection_helpers.cpp",
+      "kind": "initialization",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
       "address": "0x008c0210",
       "size": 28,
       "symbol": "@FUN_008c0210@4",
@@ -6003,6 +6015,21 @@
       }
     },
     {
+      "address": "0x008c82d0",
+      "size": 135,
+      "symbol": "@FUN_008c82d0@4",
+      "source": "src/matched/engine/bank_0089_physx_collection_helpers.cpp",
+      "kind": "descriptor_validation",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "__imp___fpclass": "0x009cc420"
+      }
+    },
+    {
       "address": "0x008c8360",
       "size": 11,
       "symbol": "@FUN_008c8360@4",
@@ -6016,6 +6043,22 @@
       "note": "PhysX capsule force-field shape slot 2 returns 1 when validation reports zero.",
       "relocations": {
         "?validationError@ForceFieldCapsuleDescriptor@@QAEHXZ": "0x008c82d0"
+      }
+    },
+    {
+      "address": "0x008c8370",
+      "size": 73,
+      "symbol": "@FUN_008c8370@4",
+      "source": "src/matched/engine/bank_0089_physx_force_field.cpp",
+      "kind": "initialization",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "?initialize@ForceFieldShapeDefaults@@QAEXI@Z": "0x008c8060",
+        "_NxConvexForceFieldShapeDescVtable": "0x00a45724"
       }
     },
     {
@@ -6118,6 +6161,22 @@
       "note": "PhysX spherical joint slot 2 returns 1 when validation reports zero.",
       "relocations": {
         "?validationError@SphericalJointDescriptor@@QAEHXZ": "0x008c86e0"
+      }
+    },
+    {
+      "address": "0x008c8840",
+      "size": 102,
+      "symbol": "@FUN_008c8840@4",
+      "source": "src/matched/engine/bank_0089_physx_collection_helpers.cpp",
+      "kind": "descriptor_validation",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "?isValid@DistanceSpring@@QAE_NXZ": "0x00740e30",
+        "?validateBase@DistanceJointLimits@@QAEHXZ": "0x00747f70"
       }
     },
     {
