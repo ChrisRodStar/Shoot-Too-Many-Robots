@@ -4865,6 +4865,19 @@
       ]
     },
     {
+      "address": "0x008b44f0",
+      "size": 35,
+      "symbol": "@FUN_008b44f0@4",
+      "source": "src/matched/engine/bank_0089_physx_helpers.cpp",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "kind": "initialization",
+      "note": "Initialize a PhysX export record and return the receiver."
+    },
+    {
       "address": "0x008b4840",
       "size": 16,
       "symbol": "@FUN_008b4840@4",
@@ -4913,6 +4926,314 @@
       ]
     },
     {
+      "address": "0x008b7e80",
+      "size": 55,
+      "symbol": "@FUN_008b7e80@4",
+      "source": "src/matched/engine/bank_0089_physx_helpers.cpp",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "kind": "initialization",
+      "note": "Initialize the export joint record and its type-specific defaults.",
+      "relocations": {
+        "?initialize@?$ExportJointScratch@$0BM@@@QAEXXZ": "0x0073d6b0",
+        "?initializeBase@ExportJointFields@@QAEXXZ": "0x008b7810"
+      }
+    },
+    {
+      "address": "0x008b7f70",
+      "size": 62,
+      "symbol": "@FUN_008b7f70@4",
+      "source": "src/matched/engine/bank_0089_physx_helpers.cpp",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "kind": "initialization",
+      "note": "Initialize the export joint record and its type-specific defaults.",
+      "relocations": {
+        "?initialize@JointDefaults3@@QAEXXZ": "0x00740800",
+        "?initializeBase@ExportJointFields@@QAEXXZ": "0x008b7810"
+      }
+    },
+    {
+      "address": "0x008b8130",
+      "size": 49,
+      "symbol": "@FUN_008b8130@4",
+      "source": "src/matched/engine/bank_0089_physx_helpers.cpp",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "kind": "initialization",
+      "note": "Initialize the export joint record and its type-specific defaults.",
+      "relocations": {
+        "?initialize@?$ExportJointScratch@$0BN@@@QAEXXZ": "0x00740b00",
+        "?initializeBase@ExportJointFields@@QAEXXZ": "0x008b7810"
+      }
+    },
+    {
+      "address": "0x008b9a60",
+      "size": 48,
+      "symbol": "@FUN_008b9a60@4",
+      "source": "src/matched/engine/bank_0089_physx_helpers.cpp",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "kind": "initialization",
+      "note": "Initialize a force-field shape export record.",
+      "relocations": {
+        "?initialize@?$ForceFieldDefaultsScratch@$0BB@@@QAEXH@Z": "0x008c8060",
+        "?initializeBase@ShapeExportRecord@@QAEXXZ": "0x008b9800"
+      }
+    },
+    {
+      "address": "0x008b9b30",
+      "size": 51,
+      "symbol": "@FUN_008b9b30@4",
+      "source": "src/matched/engine/bank_0089_physx_helpers.cpp",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "kind": "initialization",
+      "note": "Initialize a force-field shape export record.",
+      "relocations": {
+        "?initialize@?$ForceFieldDefaultsScratch@$0BC@@@QAEXH@Z": "0x008c8060",
+        "?initializeBase@ShapeExportRecord@@QAEXXZ": "0x008b9800"
+      }
+    },
+    {
+      "address": "0x008b9c40",
+      "size": 44,
+      "symbol": "@FUN_008b9c40@4",
+      "source": "src/matched/engine/bank_0089_physx_helpers.cpp",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "kind": "initialization",
+      "note": "Initialize a force-field shape export record.",
+      "relocations": {
+        "?initialize@?$ForceFieldDefaultsScratch@$0BB@@@QAEXH@Z": "0x008c8060",
+        "?initializeBase@ShapeExportRecord@@QAEXXZ": "0x008b9800"
+      }
+    },
+    {
+      "address": "0x008ba140",
+      "size": 69,
+      "symbol": "@FUN_008ba140@4",
+      "source": "src/matched/engine/bank_0089_physx_helpers.cpp",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "kind": "initialization",
+      "note": "Initialize a PhysX export control record and its float coefficients."
+    },
+    {
+      "address": "0x008ba480",
+      "size": 49,
+      "symbol": "@FUN_008ba480@4",
+      "source": "src/matched/engine/bank_0089_physx_helpers.cpp",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "kind": "initialization",
+      "note": "Initialize a PhysX export record and return the receiver."
+    },
+    {
+      "address": "0x008baa50",
+      "size": 64,
+      "symbol": "@FUN_008baa50@4",
+      "source": "src/matched/engine/bank_0089_physx_helpers.cpp",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "kind": "initialization",
+      "note": "Initialize integer and floating-point PhysX export fields."
+    },
+    {
+      "address": "0x008baf90",
+      "size": 42,
+      "symbol": "@FUN_008baf90@4",
+      "source": "src/matched/engine/bank_0089_physx_helpers.cpp",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "kind": "initialization",
+      "note": "Initialize integer and floating-point PhysX export fields."
+    },
+    {
+      "address": "0x008bafc0",
+      "size": 43,
+      "symbol": "@FUN_008bafc0@4",
+      "source": "src/matched/engine/bank_0089_physx_helpers.cpp",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "kind": "buffer_cleanup",
+      "note": "Release an allocated range and clear its three pointers."
+    },
+    {
+      "address": "0x008bb220",
+      "size": 66,
+      "symbol": "@FUN_008bb220@4",
+      "source": "src/matched/engine/bank_0089_physx_helpers.cpp",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "kind": "initialization",
+      "note": "Initialize integer and floating-point PhysX export fields."
+    },
+    {
+      "address": "0x008bbc80",
+      "size": 56,
+      "symbol": "@FUN_008bbc80@4",
+      "source": "src/matched/engine/bank_0089_physx_helpers.cpp",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "kind": "initialization",
+      "note": "Initialize default joint export metadata with its record type.",
+      "relocations": {
+        "?initializeBase@ExportJointDescriptor@@QAEXXZ": "0x008bb5c0",
+        "?setToDefault@JointDefaultsScratch@@QAEXXZ": "0x00747f00"
+      }
+    },
+    {
+      "address": "0x008bca60",
+      "size": 56,
+      "symbol": "@FUN_008bca60@4",
+      "source": "src/matched/engine/bank_0089_physx_helpers.cpp",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "kind": "initialization",
+      "note": "Initialize default joint export metadata with its record type.",
+      "relocations": {
+        "?initializeBase@ExportJointDescriptor@@QAEXXZ": "0x008bb5c0",
+        "?setToDefault@JointDefaultsScratch@@QAEXXZ": "0x00747f00"
+      }
+    },
+    {
+      "address": "0x008bcba0",
+      "size": 56,
+      "symbol": "@FUN_008bcba0@4",
+      "source": "src/matched/engine/bank_0089_physx_helpers.cpp",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "kind": "initialization",
+      "note": "Initialize default joint export metadata with its record type.",
+      "relocations": {
+        "?initializeBase@ExportJointDescriptor@@QAEXXZ": "0x008bb5c0",
+        "?setToDefault@JointDefaultsScratch@@QAEXXZ": "0x00747f00"
+      }
+    },
+    {
+      "address": "0x008bcce0",
+      "size": 56,
+      "symbol": "@FUN_008bcce0@4",
+      "source": "src/matched/engine/bank_0089_physx_helpers.cpp",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "kind": "initialization",
+      "note": "Initialize default joint export metadata with its record type.",
+      "relocations": {
+        "?initializeBase@ExportJointDescriptor@@QAEXXZ": "0x008bb5c0",
+        "?setToDefault@JointDefaultsScratch@@QAEXXZ": "0x00747f00"
+      }
+    },
+    {
+      "address": "0x008bce20",
+      "size": 56,
+      "symbol": "@FUN_008bce20@4",
+      "source": "src/matched/engine/bank_0089_physx_helpers.cpp",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "kind": "initialization",
+      "note": "Initialize default joint export metadata with its record type.",
+      "relocations": {
+        "?initializeBase@ExportJointDescriptor@@QAEXXZ": "0x008bb5c0",
+        "?setToDefault@JointDefaultsScratch@@QAEXXZ": "0x00747f00"
+      }
+    },
+    {
+      "address": "0x008beb00",
+      "size": 52,
+      "symbol": "@FUN_008beb00@4",
+      "source": "src/matched/engine/bank_0089_physx_helpers.cpp",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "kind": "initialization",
+      "note": "Initialize a PhysX export record and return the receiver."
+    },
+    {
+      "address": "0x008c0210",
+      "size": 28,
+      "symbol": "@FUN_008c0210@4",
+      "source": "src/matched/engine/bank_0089_physx_helpers.cpp",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "kind": "initialization",
+      "note": "Initialize a PhysX export record and return the receiver."
+    },
+    {
+      "address": "0x008c8040",
+      "size": 31,
+      "symbol": "@FUN_008c8040@12",
+      "source": "src/matched/engine/bank_0089_physx_helpers.cpp",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "kind": "deleting_destructor",
+      "note": "Restore the descriptor base vtable and release storage when flag bit 0 is set.",
+      "relocations": {
+        "_EffectorVtable": "0x00a41c94",
+        "_ReleaseDescriptor": "0x00821090"
+      }
+    },
+    {
       "address": "0x008c8190",
       "size": 11,
       "symbol": "@FUN_008c8190@4",
@@ -4929,6 +5250,23 @@
       }
     },
     {
+      "address": "0x008c81a0",
+      "size": 31,
+      "symbol": "@FUN_008c81a0@12",
+      "source": "src/matched/engine/bank_0089_physx_helpers.cpp",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "kind": "deleting_destructor",
+      "note": "Restore the descriptor base vtable and release storage when flag bit 0 is set.",
+      "relocations": {
+        "_ForceFieldShapeVtable": "0x00a41ca4",
+        "_ReleaseDescriptor": "0x00821090"
+      }
+    },
+    {
       "address": "0x008c8360",
       "size": 11,
       "symbol": "@FUN_008c8360@4",
@@ -4942,6 +5280,74 @@
       "note": "PhysX capsule force-field shape slot 2 returns 1 when validation reports zero.",
       "relocations": {
         "?validationError@ForceFieldCapsuleDescriptor@@QAEHXZ": "0x008c82d0"
+      }
+    },
+    {
+      "address": "0x008c83e0",
+      "size": 32,
+      "symbol": "@FUN_008c83e0@4",
+      "source": "src/matched/engine/bank_0089_physx_helpers.cpp",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "kind": "initialization",
+      "note": "Set the joint type and vtable while initializing base descriptor defaults.",
+      "relocations": {
+        "_NxPointInPlaneJointVtable": "0x00a45734",
+        "?setToDefault@JointDescriptor@@QAEXXZ": "0x00747f00"
+      }
+    },
+    {
+      "address": "0x008c8400",
+      "size": 32,
+      "symbol": "@FUN_008c8400@4",
+      "source": "src/matched/engine/bank_0089_physx_helpers.cpp",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "kind": "initialization",
+      "note": "Set the joint type and vtable while initializing base descriptor defaults.",
+      "relocations": {
+        "_NxPointOnLineJointVtable": "0x00a45744",
+        "?setToDefault@JointDescriptor@@QAEXXZ": "0x00747f00"
+      }
+    },
+    {
+      "address": "0x008c8600",
+      "size": 32,
+      "symbol": "@FUN_008c8600@4",
+      "source": "src/matched/engine/bank_0089_physx_helpers.cpp",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "kind": "initialization",
+      "note": "Set the joint type and vtable while initializing base descriptor defaults.",
+      "relocations": {
+        "_NxPrismaticJointVtable": "0x00a45764",
+        "?setToDefault@JointDescriptor@@QAEXXZ": "0x00747f00"
+      }
+    },
+    {
+      "address": "0x008c8620",
+      "size": 32,
+      "symbol": "@FUN_008c8620@4",
+      "source": "src/matched/engine/bank_0089_physx_helpers.cpp",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "kind": "initialization",
+      "note": "Set the joint type and vtable while initializing base descriptor defaults.",
+      "relocations": {
+        "_NxCylindricalJointVtable": "0x00a45774",
+        "?setToDefault@JointDescriptor@@QAEXXZ": "0x00747f00"
       }
     },
     {
@@ -5006,6 +5412,64 @@
       "note": "PhysX distance joint slot 2 returns 1 when validation reports zero.",
       "relocations": {
         "?validationError@DistanceJointDescriptor@@QAEHXZ": "0x008c8840"
+      }
+    },
+    {
+      "address": "0x008c8c80",
+      "size": 43,
+      "symbol": "@FUN_008c8c80@4",
+      "source": "src/matched/engine/bank_0089_physx_helpers.cpp",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "kind": "buffer_cleanup",
+      "note": "Release an allocated range and clear its three pointers."
+    },
+    {
+      "address": "0x008c8cf0",
+      "size": 55,
+      "symbol": "@FUN_008c8cf0@4",
+      "source": "src/matched/engine/bank_0089_physx_helpers.cpp",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "kind": "buffer_cleanup",
+      "note": "Release an allocated range and clear its three pointers."
+    },
+    {
+      "address": "0x008c9520",
+      "size": 26,
+      "symbol": "@FUN_008c9520@12",
+      "source": "src/matched/engine/bank_0089_physx_helpers.cpp",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "kind": "initialization",
+      "note": "Bind the instantiator context, install its vtable, and clear state.",
+      "relocations": {
+        "_NxuPhysicsInstantiatorVtable": "0x00a461d4"
+      }
+    },
+    {
+      "address": "0x008c9560",
+      "size": 7,
+      "symbol": "@FUN_008c9560@4",
+      "source": "src/matched/engine/bank_0089_physx_helpers.cpp",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "kind": "vtable_reset",
+      "note": "Restore the NxuPhysicsInstantiator vtable.",
+      "relocations": {
+        "_NxuPhysicsInstantiatorVtable": "0x00a461d4"
       }
     },
     {
