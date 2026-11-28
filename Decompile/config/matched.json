@@ -6578,6 +6578,82 @@
       }
     },
     {
+      "address": "0x008d92c0",
+      "size": 152,
+      "symbol": "@FUN_008d92c0@20",
+      "source": "src/matched/engine/bank_0090_t2.cpp",
+      "kind": "schema_array",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "_FUN_008d7170": "0x008d7170",
+        "?read@SchemaStream@@QAEXAAI@Z": "0x008d8510",
+        "?resizeU32@NxArray@@QAEXIABI@Z": "0x008d6c40",
+        "?readArrayU32@SchemaStream@@QAEXPAXI@Z": "0x008d8a00",
+        "?arrayU32@SchemaXML@@QAEXPAUNxArray@@PBDH@Z": "0x008dbe40"
+      }
+    },
+    {
+      "address": "0x008d9400",
+      "size": 149,
+      "symbol": "@FUN_008d9400@20",
+      "source": "src/matched/engine/bank_0090_t2.cpp",
+      "kind": "schema_array",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "_FUN_008d7170": "0x008d7170",
+        "?read@SchemaStream@@QAEXAAI@Z": "0x008d8510",
+        "?resizeU8@NxArray@@QAEXIABE@Z": "0x008db900",
+        "?readBytes@SchemaStream@@QAEXPAXI@Z": "0x008d77b0",
+        "?arrayU8@SchemaXML@@QAEXPAUNxArray@@PBDH@Z": "0x008dbfc0"
+      }
+    },
+    {
+      "address": "0x008d94a0",
+      "size": 153,
+      "symbol": "@FUN_008d94a0@20",
+      "source": "src/matched/engine/bank_0090_t2.cpp",
+      "kind": "schema_array",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "_FUN_008d7170": "0x008d7170",
+        "?read@SchemaStream@@QAEXAAI@Z": "0x008d8510",
+        "?resizeVec3@NxArray@@QAEXIABUNxVec3@@@Z": "0x008db760",
+        "?readArrayVec3@SchemaStream@@QAEXPAXI@Z": "0x008d8ab0",
+        "?arrayVec3@SchemaXML@@QAEXPAUNxArray@@PBDH@Z": "0x008dc080"
+      }
+    },
+    {
+      "address": "0x008d9540",
+      "size": 162,
+      "symbol": "@FUN_008d9540@20",
+      "source": "src/matched/engine/bank_0090_t2.cpp",
+      "kind": "schema_array",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "_FUN_008d7170": "0x008d7170",
+        "?read@SchemaStream@@QAEXAAI@Z": "0x008d8510",
+        "?resizeTri@NxArray@@QAEXIABUNxTriangle@@@Z": "0x008db830",
+        "?readArrayTri@SchemaStream@@QAEXPAXI@Z": "0x008d8b60",
+        "?arrayTri@SchemaXML@@QAEXPAUNxArray@@PBDH@Z": "0x008dc140"
+      }
+    },
+    {
       "address": "0x008d96a0",
       "size": 657,
       "symbol": "?beginHeader@SchemaStream@@QAE_NHPBD@Z",
