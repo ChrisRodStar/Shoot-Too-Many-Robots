@@ -5350,6 +5350,21 @@
       }
     },
     {
+      "address": "0x008c8060",
+      "size": 106,
+      "symbol": "@FUN_008c8060@12",
+      "source": "src/matched/engine/bank_0089_physx_force_field.cpp",
+      "kind": "initialization",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "_NxForceFieldShapeDescVtable": "0x00a41ca4"
+      }
+    },
+    {
       "address": "0x008c8130",
       "size": 90,
       "symbol": "@FUN_008c8130@4",
