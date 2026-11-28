@@ -2770,6 +2770,38 @@
       ]
     },
     {
+      "address": "0x008a88d0",
+      "size": 129,
+      "symbol": "?read@Stream@@QAEIPAXHH@Z",
+      "source": "src/matched/engine/bank_0088_b3.cpp",
+      "kind": "stream_io",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "__imp__fread": "0x009cc52c",
+        "_memcpy": "0x0083e29e"
+      }
+    },
+    {
+      "address": "0x008a8960",
+      "size": 109,
+      "symbol": "?write@Stream@@QAEIPBDHH@Z",
+      "source": "src/matched/engine/bank_0088_b3.cpp",
+      "kind": "stream_io",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "__imp__fwrite": "0x009cc534",
+        "?writeBlock@Stream@@QAEIPBDH@Z": "0x008a8840"
+      }
+    },
+    {
       "address": "0x008a89d0",
       "size": 145,
       "symbol": "?seek@Stream@@QAEHIH@Z",
