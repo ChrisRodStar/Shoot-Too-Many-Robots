@@ -2649,6 +2649,22 @@
       ]
     },
     {
+      "address": "0x008a8c20",
+      "size": 53,
+      "symbol": "_FUN_008a8c20",
+      "source": "src/matched/engine/bank_0088_stream_puts.cpp",
+      "kind": "stream_puts",
+      "note": "stream->write(text, strlen(text), 1) when both are non-null; strlen is MSVC's inlined expansion",
+      "relocations": {
+        "?write@Stream@@QAEIPBDHH@Z": "0x008a8960"
+      },
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
       "address": "0x008a8cb0",
       "size": 38,
       "symbol": "_FUN_008a8cb0",

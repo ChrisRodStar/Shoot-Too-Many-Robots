@@ -182,6 +182,11 @@ These each turned a stubborn function into a match during the `bank_0088` wave.
   (`0.0f != field`) so MSVC emits `fcompl 0` instead of `fldz; fcomp [field]`.
   Untyped `double` constants (`1.0`, `0.5`) produce `faddl`/`fldl`; `1.0f`
   produces `fadds`.
+* **`strlen` is inlined.** If the original body scans a string with
+  `mov dl,[eax]; inc eax; test dl,dl; jne` and computes the length with
+  `lea edi,[eax+1] … sub eax,edi`, that is MSVC's inline expansion of `strlen`,
+  not a hand-written loop. Calling `strlen` reproduces it; writing the loop
+  yourself produces a shorter, different schedule.
 * **Interning calls inline as arguments.** Storing `Intern(a)` in a local keeps
   the result in a callee-saved register and shifts every later offset.
 * **Register colouring is a tie-break you cannot always win.** When the code is
