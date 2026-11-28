@@ -4913,6 +4913,102 @@
       ]
     },
     {
+      "address": "0x008c8190",
+      "size": 11,
+      "symbol": "@FUN_008c8190@4",
+      "source": "src/matched/engine/bank_0089_physx_validity.cpp",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "kind": "validation_wrapper",
+      "note": "PhysX box force-field shape slot 2 returns 1 when validation reports zero.",
+      "relocations": {
+        "?validationError@ForceFieldBoxDescriptor@@QAEHXZ": "0x008c8130"
+      }
+    },
+    {
+      "address": "0x008c8360",
+      "size": 11,
+      "symbol": "@FUN_008c8360@4",
+      "source": "src/matched/engine/bank_0089_physx_validity.cpp",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "kind": "validation_wrapper",
+      "note": "PhysX capsule force-field shape slot 2 returns 1 when validation reports zero.",
+      "relocations": {
+        "?validationError@ForceFieldCapsuleDescriptor@@QAEHXZ": "0x008c82d0"
+      }
+    },
+    {
+      "address": "0x008c87d0",
+      "size": 11,
+      "symbol": "@FUN_008c87d0@4",
+      "source": "src/matched/engine/bank_0089_physx_validity.cpp",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "kind": "validation_wrapper",
+      "note": "PhysX spherical joint slot 2 returns 1 when validation reports zero.",
+      "relocations": {
+        "?validationError@SphericalJointDescriptor@@QAEHXZ": "0x008c86e0"
+      }
+    },
+    {
+      "address": "0x008c8970",
+      "size": 11,
+      "symbol": "@FUN_008c8970@4",
+      "source": "src/matched/engine/bank_0089_physx_validity.cpp",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "kind": "validation_wrapper",
+      "note": "PhysX pulley joint slot 2 returns 1 when validation reports zero.",
+      "relocations": {
+        "?validationError@PulleyJointDescriptor@@QAEHXZ": "0x008c8900"
+      }
+    },
+    {
+      "address": "0x008c8c60",
+      "size": 11,
+      "symbol": "@FUN_008c8c60@4",
+      "source": "src/matched/engine/bank_0089_physx_validity.cpp",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "kind": "validation_wrapper",
+      "note": "PhysX revolute joint slot 2 returns 1 when validation reports zero.",
+      "relocations": {
+        "?validationError@RevoluteJointDescriptor@@QAEHXZ": "0x008c8580"
+      }
+    },
+    {
+      "address": "0x008c8c70",
+      "size": 11,
+      "symbol": "@FUN_008c8c70@4",
+      "source": "src/matched/engine/bank_0089_physx_validity.cpp",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "kind": "validation_wrapper",
+      "note": "PhysX distance joint slot 2 returns 1 when validation reports zero.",
+      "relocations": {
+        "?validationError@DistanceJointDescriptor@@QAEHXZ": "0x008c8840"
+      }
+    },
+    {
       "address": "0x009078b0",
       "size": 5,
       "symbol": "_FUN_009078b0",
