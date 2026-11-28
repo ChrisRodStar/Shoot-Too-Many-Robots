@@ -187,8 +187,25 @@ These each turned a stubborn function into a match during the `bank_0088` wave.
   `lea edi,[eax+1] … sub eax,edi`, that is MSVC's inline expansion of `strlen`,
   not a hand-written loop. Calling `strlen` reproduces it; writing the loop
   yourself produces a shorter, different schedule.
+* **`strstr` through a function pointer vs the CRT prototype.** A flag filter
+  written as `int (*p)(const char*, const char*) = ...; p(nm, "DUMMY")` emits the
+  same `ff 15 <IAT>` call, but MSVC's allocator colours the loop differently.
+  Calling `strstr` directly (binding `__imp__strstr` to the IAT slot) reproduces
+  the original's `mask→EDI / name→ESI` assignment. Any
+  `strstr(name, "DUMMY")` flag scan should call the CRT function.
 * **Interning calls inline as arguments.** Storing `Intern(a)` in a local keeps
   the result in a callee-saved register and shifts every later offset.
+* **A value kept in EAX/ECX/EDX across a `call`** means the callee was defined in
+  the **same translation unit**. MSVC 2008 only assumes a caller-saved register
+  survives a call when it can see the callee (e.g. `mov (%edx),%edx` … `call` …
+  `mov 0x70(%edx),%ecx`). Define a same-TU copy of the callee under a unique name
+  (`FUN_008a6020_a5`) and bind the call to the real address by relocation; an
+  `extern` declaration forces a reload and loses the match. Use a unique symbol
+  so it cannot shadow another entry in `verify.py`'s object map. This is not
+  whole-program ABI — it is reachable with the normal harness.
+* **`_wassert` is imported.** The image calls it as
+  `call dword ptr [__imp___wassert]` (6 bytes), not a 5-byte REL32. Declare it
+  `__declspec(dllimport)` when reproducing an assert.
 * **Register colouring is a tie-break you cannot always win.** When the code is
   byte-identical except two callee-saved registers are swapped, try: declaration
   order, moving a declaration into or out of a block, evaluating the other call
@@ -198,13 +215,15 @@ These each turned a stubborn function into a match during the `bank_0088` wave.
 ## 7. What the checker accepts, and what it reports
 
 Ghidra's function range is not always the function's true extent. The verifier
-handles each case and **says so in the detail line**:
+handles each case and **says so in the detail line** (the first four are
+accepted only because the bytes are compared against the original image):
 
 | Detail | Meaning |
 | --- | --- |
 | `trailing pad byte(s)` | unit includes linker `int3`/`nop` fill after the final `ret`/`jmp` |
 | `unit size short by N byte(s)` | unit stops inside the last instruction; the overhang is compared with the image |
 | `compiler table after unit (+N bytes)` | a `switch` jump table sits after the code inside the COFF symbol; `$LN` targets are resolved only when the original points inside the same function, and the table bytes are compared with the image |
+| `unit is a chunk of a longer function (+N bytes verified)` | Ghidra exported only the primary chunk of a function split by switch case bodies; the object's overhang is byte-identical to the image and does not reach the next unit |
 | `N trailing pad byte(s), M relocation(s) resolved` | normal match |
 | `unresolved reloc` | a call/data reference has no binding — add it to `relocations` |
 | `first diff +0xNN: want ... got ...` | the actual difference; `--verbose` prints full hex |

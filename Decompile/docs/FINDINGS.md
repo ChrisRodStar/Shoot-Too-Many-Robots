@@ -161,6 +161,23 @@ That is a whole-program-optimised calling convention, not `__thiscall` or
 these, treat such functions as out of reach; do not record near misses as
 matches.
 
+The cluster's shape is confirmed by its caller: `0x008a46b0`–`0x008a4739` is a
+single function (itself missing from `units.json`) that calls fourteen of these
+helpers with three different ad-hoc incoming registers — `ecx`, `ebx`, `eax` —
+and releases all sixteen stack slots at once with `add esp,0x40` at `0x008a4717`.
+None of the seven is address-taken anywhere in the image (no `.data`/`.rdata`/
+vtable dword), so LTCG was free to invent the conventions.
+
+A probe with the same compiler (`cl 15.00.30729.01`, `/O2 /TP /MD`) pins the
+impossibility precisely: `__thiscall` with one stack argument emits `ret 4`
+(`c2 04 00`), a C++ member with one argument emits `ret 4`, `__stdcall` emits
+`ret 8`, and `__cdecl` emits `c3` but takes the object from `[esp+4]`. Only
+`__thiscall` with **zero** stack arguments emits `c3`. So an ECX receiver plus a
+stack argument plus a plain `ret` (`0x008a3cc0`, `0x008a44d0`, `0x008a45c0`)
+cannot be produced by any single-object source. The frame shape or the `c3`
+alone is not the tell — the receiver register **and** a stack argument together
+are.
+
 ### Codegen details that decide whether a function matches
 
 - **`this` in ECX with `ret n`** ⇒ in C write `__fastcall f(T *self, int unused, ...)`;

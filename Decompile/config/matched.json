@@ -1413,6 +1413,27 @@
       ]
     },
     {
+      "address": "0x008a2840",
+      "size": 156,
+      "symbol": "?FUN_008a2840@@YAPAUNode008a2840@@PAD0@Z",
+      "source": "src/matched/engine/bank_0088_a6.cpp",
+      "kind": "nxu_node",
+      "note": "new 0x9c-byte NXU node (ctor 0x8bfc80), two optional name conversions via 0x8a5ab0, fields 0x11c/0x67; /EHs state machine, 156 bytes",
+      "relocations": {
+        "__ehhandler$?FUN_008a2840@@YAPAUNode008a2840@@PAD0@Z": "0x009afd29",
+        "___security_cookie": "0x00ace428",
+        "??2@YAPAXI@Z": "0x00820e70",
+        "??0Node008a2840@@QAE@XZ": "0x008bfc80",
+        "_FUN_008a5ab0": "0x008a5ab0"
+      },
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/EHs"
+      ]
+    },
+    {
       "address": "0x008a28e0",
       "size": 116,
       "symbol": "_FUN_008a28e0",
@@ -2089,6 +2110,43 @@
       }
     },
     {
+      "address": "0x008a5450",
+      "size": 395,
+      "symbol": "_FUN_008a5450",
+      "source": "src/matched/engine/bank_0088_a4.cpp",
+      "kind": "load_collection_stream",
+      "note": "NXU::loadCollection: nxu_fopen('rb') probe, FT_COLLADA path (colladaImport) or a 0x2d0 SchemaStream scope (binary = type==FT_BINARY) feeding a fresh 0x9c NxuPhysicsCollection; delete + ret=0 when the stream goes invalid, else the skeleton hook. The named 'bool binary' local is what makes MSVC spill the bool to a byte and reload it for the ctor argument.",
+      "relocations": {
+        "??0Stream@@QAE@PBD_N0PAXH@Z": "0x008da030",
+        "??1Stream@@QAE@XZ": "0x008da4c0",
+        "?load@LoadedColl@@QAEXPAUStream@@H@Z": "0x008c74a0",
+        "??0LoadedColl@@QAE@XZ": "0x008bfc80",
+        "??1LoadedColl@@QAE@XZ": "0x008c6d30",
+        "??2@YAPAXI@Z": "0x00820e70",
+        "??3@YAXPAX@Z": "0x00821090",
+        "_FUN_008a4740": "0x008a4740",
+        "_FUN_008a5ce0": "0x008a5ce0",
+        "_FUN_008a8ce0": "0x008a8ce0",
+        "_FUN_008a8a70": "0x008a8a70",
+        "_FUN_008de810": "0x008de810",
+        "_DAT_00c12779": "0x00c12779",
+        "_DAT_00ad1354": "0x00ad1354",
+        "_DAT_00ad1358": "0x00ad1358",
+        "??_C@_02JDPG@rb?$AA@": "0x009f5e28",
+        "??_C@_0BP@DGGNCIEG@Failed?5to?5load?5collection?5?8?$CFs?8?$AA@": "0x00a3fb90",
+        "??_C@_0DG@LFKKDGJF@Failed?5to?5open?5physics?5data?5file@": "0x00a3fb58",
+        "__ehhandler$_FUN_008a5450": "0x009b028b",
+        "___security_cookie": "0x00ace428",
+        "@__security_check_cookie@4": "0x0083dd5a"
+      },
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/EHs"
+      ]
+    },
+    {
       "address": "0x008a55e0",
       "size": 372,
       "symbol": "_FUN_008a55e0",
@@ -2109,6 +2167,41 @@
         "_DAT_00ad15ca": "0x00ad15ca",
         "??_C@_02GMLFBBN@wb?$AA@": "0x009f5e20",
         "__ehhandler$_FUN_008a55e0": "0x009b02c2",
+        "___security_cookie": "0x00ace428",
+        "@__security_check_cookie@4": "0x0083dd5a"
+      },
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/EHs"
+      ]
+    },
+    {
+      "address": "0x008a5800",
+      "size": 514,
+      "symbol": "_FUN_008a5800",
+      "source": "src/matched/engine/bank_0088_a4.cpp",
+      "kind": "save_collection_stream",
+      "note": "NXU::saveCollectionToMemory: setId inline (sid intern + 0x11c/0x67 stamps), skeleton hook, then the 'wmem' COLLADA path or one of two 0x2d0 SchemaStream scopes (binary/text) gated by isValid(). The 0x11c/0x67 stores are written in both arms of the gAutoGenerateSkeletons if/else so MSVC hoists the cmpb above them, exactly as the image does.",
+      "relocations": {
+        "??0Stream@@QAE@PBD_N0PAXH@Z": "0x008da030",
+        "??1Stream@@QAE@XZ": "0x008da4c0",
+        "?flush@Stream@@QAEHPAH@Z": "0x008da550",
+        "?load@Coll@@QAEXPAUStream@@H@Z": "0x008c71c0",
+        "_FUN_008a4740": "0x008a4740",
+        "_FUN_008a5ab0": "0x008a5ab0",
+        "_FUN_008a8ce0": "0x008a8ce0",
+        "_FUN_008a6130": "0x008a6130",
+        "_FUN_008a8cb0": "0x008a8cb0",
+        "_FUN_008a8a70": "0x008a8a70",
+        "_DAT_00c12779": "0x00c12779",
+        "_DAT_00c12778": "0x00c12778",
+        "_DAT_00ad15ca": "0x00ad15ca",
+        "_DAT_00ad1354": "0x00ad1354",
+        "_DAT_00ad1358": "0x00ad1358",
+        "??_C@_04CFCMAHMC@wmem?$AA@": "0x00a3fbb0",
+        "__ehhandler$_FUN_008a5800": "0x009b02f9",
         "___security_cookie": "0x00ace428",
         "@__security_check_cookie@4": "0x0083dd5a"
       },
@@ -2506,6 +2599,27 @@
       ]
     },
     {
+      "address": "0x008a7700",
+      "size": 154,
+      "symbol": "?node_element@Pool@@QAEXPAX0@Z",
+      "source": "src/matched/engine/bank_0088_a5.cpp",
+      "kind": "collada_node_element",
+      "note": "Pool member; <node id/name> + transform + one geometry ref; shape ptr stays in EDX across 008a6020 because the callee is defined in the same TU",
+      "relocations": {
+        "_FUN_008a8af0": "0x008a8af0",
+        "?nm@Pool@@QAEPADPBD@Z": "0x008a6260",
+        "?node_transform@Pool@@QAEXHPAX0@Z": "0x008a6570",
+        "_FUN_008a6020_a5": "0x008a6020",
+        "_FUN_008d7a10": "0x008d7a10",
+        "_FUN_008d7a90": "0x008d7a90"
+      },
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
       "address": "0x008a7970",
       "size": 111,
       "symbol": "?visual_scene@Pool@@QAEXPAX0H@Z",
@@ -2545,6 +2659,81 @@
       ]
     },
     {
+      "address": "0x008a8030",
+      "size": 1853,
+      "symbol": "@FUN_008a8030@20",
+      "source": "src/matched/engine/bank_0088_a2.cpp",
+      "kind": "collada_export",
+      "note": "NXU Collada document writer: xml/COLLADA header, asset block, actor+joint name interning, geometry list, visual scenes, physics materials/models/scenes, gravity, then the intern pool teardown. Unit is 34 bytes short (real body 1887); the overhang is the epilogue + the last two pool-counter clears.",
+      "relocations": {
+        "??_C@_0CJ@DMHDPBJO@?$DM?$DPxml?7version?$DN?$CC1?40?$CC?7encoding?$DN?$CCut@": "0x00a41bdc",
+        "_FUN_008a8af0": "0x008a8af0",
+        "??_C@_0FB@JGEPNIDI@?$DMCOLLADA?5version?$DN?$CC1?44?40?$CC?5xmlns?$DN?$CC@": "0x00a41b88",
+        "??_C@_0L@JPBFPHKP@?7?$DMasset?$DO?$AN?6?$AA@": "0x00a41b78",
+        "??_C@_0BC@JAPFLOIE@?7?7?$DMcontributor?$DO?$AN?6?$AA@": "0x00a41b64",
+        "??_C@_0ED@JHPBBIAK@?7?7?7?$DMauthor?$DONxuStream2?5converter?5@": "0x00a41b20",
+        "??_C@_0FE@HOOHDEFB@?7?7?7?$DMauthoring_tool?$DOPhysX?7Rocket?0@": "0x00a41ac8",
+        "??_C@_0DM@HJFFDIMM@?7?7?7?$DMcomments?$DOquestions?7to?3?7jratc@": "0x00a41a88",
+        "??_C@_0CD@OIEHAHDP@?7?7?7?$DMsource_data?$DO?$CFs?$DM?1source_data?$DO@": "0x00a41a64",
+        "??_C@_0BD@PBBGOIBM@?7?7?$DM?1contributor?$DO?$AN?6?$AA@": "0x00a41a50",
+        "??_C@_0CD@DIADDOLD@?7?7?$DMunit?7meter?$DN?$CC1?$CC?7name?$DN?$CCmeter?$CC?1?$DO@": "0x00a41a2c",
+        "??_C@_0BM@HEONAMJ@?7?7?$DMup_axis?$DOY_UP?$DM?1up_axis?$DO?$AN?6?$AA@": "0x00a41a10",
+        "??_C@_0M@IHEKGHAI@?7?$DM?1asset?$DO?$AN?6?$AA@": "0x00a41a04",
+        "??_C@_05OOHECKKK@Actor?$AA@": "0x009e80c0",
+        "?iname@Pool@@QAEPADPBDHH@Z": "0x008a63d0",
+        "??_C@_05LEKIHFJL@Joint?$AA@": "0x00a419fc",
+        "?library_materials@Pool@@QAEXPAX@Z": "0x008a7550",
+        "??_C@_0BI@KOODCPLA@?7?$DMlibrary_geometries?$DO?$AN?6?$AA@": "0x00a419e4",
+        "??_C@_0CL@GHLONOOG@?7?7?$DMgeometry?7id?$DN?$CC?$CFs?9Mesh?$CC?5name?$DN?$CC?$CF@": "0x00a416c4",
+        "?mesh@Pool@@QAEXPAXPBD00D@Z": "0x008a7d90",
+        "??_C@_0BA@INCOOAGJ@?7?7?$DM?1geometry?$DO?$AN?6?$AA@": "0x00a416b4",
+        "??_C@_0BJ@HDGECNOI@?7?$DM?1library_geometries?$DO?$AN?6?$AA@": "0x00a419c8",
+        "??_C@_0BL@CCHMJBCA@?7?$DMlibrary_visual_scenes?$DO?$AN?6?$AA@": "0x00a419ac",
+        "?visual_scene@Pool@@QAEXPAX0H@Z": "0x008a7970",
+        "??_C@_0DN@OBIACAJE@?7?7?$DMvisual_scene?7id?$DN?$CCSceneInstanc@": "0x00a4196c",
+        "??_C@_0DM@IPJECNMH@?7?7?7?$DMnode?7id?$DN?$CCSceneInstance?$CFd?9Nod@": "0x00a40e34",
+        "?node_transform@Pool@@QAEXHPAX0@Z": "0x008a6570",
+        "??_C@_0N@CGJGFHPK@?7?7?7?$DM?1node?$DO?$AN?6?$AA@": "0x00a40e24",
+        "??_C@_0BF@ECHCCNML@?7?7?7?$DM?1visual_scene?$DO?$AN?6?$AA@": "0x00a40fa0",
+        "??_C@_0BM@BDJJKPE@?7?$DM?1library_visual_scenes?$DO?$AN?6?$AA@": "0x00a41950",
+        "??_C@_0BP@JLEKCECD@?7?$DMlibrary_physics_materials?$DO?$AN?6?$AA@": "0x00a41930",
+        "?physics_material@Pool@@QAEXPAX0HH@Z": "0x008a7460",
+        "??_C@_0CA@BBEACPDO@?7?$DM?1library_physics_materials?$DO?$AN?6?$AA@": "0x00a41910",
+        "??_C@_0BM@LELBCGDI@?7?$DMlibrary_physics_models?$DO?$AN?6?$AA@": "0x00a418f4",
+        "??_C@_0CO@KHHGAPIE@?7?7?$DMphysics_model?5id?$DN?$CCScene?$CFd?9Phy@": "0x00a418c4",
+        "?rigid_body@Pool@@QAEXPAX0H@Z": "0x008a79e0",
+        "?physics_joint@Pool@@QAEXPAX0H0@Z": "0x008a6a70",
+        "??_C@_0BF@IOMMFACK@?7?7?$DM?1physics_model?$DO?$AN?6?$AA@": "0x00a40ea0",
+        "?physics_model@Pool@@QAEXPAX0H@Z": "0x008a77a0",
+        "??_C@_0BN@DFCMHFPO@?7?$DM?1library_physics_models?$DO?$AN?6?$AA@": "0x00a418a4",
+        "??_C@_0BM@ICEAGBNL@?7?$DMlibrary_physics_scenes?$DO?$AN?6?$AA@": "0x00a41888",
+        "??_C@_0DA@HHMEKMCJ@?7?7?$DMphysics_scene?5id?$DN?$CCSceneInstan@": "0x00a41858",
+        "_FUN_008d7990": "0x008d7990",
+        "??_C@_0FN@FEAFGDIA@?7?7?7?$DMinstance_physics_model?7url?$DN?$CC@": "0x00a417f8",
+        "??_C@_0DO@LMJDJJGM@?7?7?7?$DMinstance_physics_model?7url?$DN?$CC@": "0x00a417b4",
+        "__real@c11ccccd": "0x00a417b0",
+        "??_C@_0BI@BOGEHIJH@?7?7?7?$DMtechnique_common?$DO?$AN?6?$AA@": "0x00a4098c",
+        "?num@Pool@@QAEPADM@Z": "0x008a62b0",
+        "??_C@_0CC@FNCMBILA@?7?7?7?7?$DMgravity?$DO?$CFs?7?$CFs?5?$CFs?$DM?1gravity?$DO?$AN@": "0x00a4178c",
+        "??_C@_0BJ@IHPBAAMM@?7?7?7?$DM?1technique_common?$DO?$AN?6?$AA@": "0x00a408f0",
+        "??_C@_0BF@HMMBEFIA@?7?7?$DM?1physics_scene?$DO?$AN?6?$AA@": "0x00a41774",
+        "??_C@_0BN@DNNDCBN@?7?$DM?1library_physics_scenes?$DO?$AN?6?$AA@": "0x00a41754",
+        "??_C@_0L@FCNBELHG@?7?$DMscene?$DO?$AN?6?$AA@": "0x00a41748",
+        "??_C@_0DM@HECPMPHB@?7?7?$DMinstance_physics_scene?7url?$DN?$CC?$CD@": "0x00a4170c",
+        "??_C@_0M@EKIONLNB@?7?$DM?1scene?$DO?$AN?6?$AA@": "0x00a41700",
+        "??_C@_0N@JAIHBOFH@?$DM?1COLLADA?$DO?$AN?6?$AA@": "0x00a416f0",
+        "_g_internHead": "0x00c133ac",
+        "_FUN_00821090": "0x00821090",
+        "_g_internCount": "0x00c133b0",
+        "_g_internCap": "0x00c133b4"
+      },
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
       "address": "0x008a8790",
       "size": 165,
       "symbol": "??0Stream@@QAE@PBD0HH@Z",
@@ -2572,6 +2761,27 @@
         "??2@YAPAXI@Z": "0x820e70",
         "??3@YAXPAX@Z": "0x821090",
         "_memcpy": "0x0083e29e"
+      },
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/EHs"
+      ]
+    },
+    {
+      "address": "0x008a89d0",
+      "size": 145,
+      "symbol": "?seek@Stream@@QAEHIH@Z",
+      "source": "src/matched/engine/bank_0088_a6.cpp",
+      "kind": "stream_io",
+      "note": "Stream::seek: fseek for a file stream, memory cursor for a wmem stream; `int r = 0` keeps the zero in EDI; _wassert is dllimport (6-byte IAT call)",
+      "relocations": {
+        "__imp__fseek": "0x009cc528",
+        "__imp___wassert": "0x009cc32c",
+        "_DAT_00a41c30": "0x00a41c30",
+        "_DAT_00a41c0c": "0x00a41c0c",
+        "_DAT_00a41c08": "0x00a41c08"
       },
       "flags": [
         "/O2",
@@ -2629,6 +2839,26 @@
         "?g@D@@QAEHPAU1@HH@Z": "0x8a8960"
       },
       "note": "conditional call to method at 0x8a8960"
+    },
+    {
+      "address": "0x008a8af0",
+      "size": 144,
+      "symbol": "?print@Stream@@QAAHPBDZZ",
+      "source": "src/matched/engine/bank_0088_a6.cpp",
+      "kind": "stream_io",
+      "note": "Stream::print: vsprintf into a 2 KB /GS buffer, then one write(buf,len,1); variadic member, receiver on the stack",
+      "relocations": {
+        "__imp__vsprintf": "0x009cc320",
+        "___security_cookie": "0x00ace428",
+        "@__security_check_cookie@4": "0x0083dd5a",
+        "?write@Stream@@QAEIPBXII@Z": "0x008a8960"
+      },
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/EHs"
+      ]
     },
     {
       "address": "0x008a8ba0",
@@ -3433,6 +3663,39 @@
       ]
     },
     {
+      "address": "0x008b0050",
+      "size": 377,
+      "symbol": "?read@D_compartmentDesc@@QAEXPAUBag@@H@Z",
+      "source": "src/matched/engine/bank_0088_a7.cpp",
+      "kind": "serialize",
+      "note": "NxCompartmentDesc reader (SC 2): begin(2,v), mId, type int-or-name (008aa820), deviceCode/cellSize/tablePower, flags int-or-bitset (0x1 block, NxSceneFlag names), timeScale, threadMask. Mask->EBX/name->EBP only when strstr is called through the CRT prototype",
+      "relocations": {
+        "?begin@Bag@@QAE_NHH@Z": "0x008d96a0",
+        "?end@Bag@@QAEXXZ": "0x008d9150",
+        "?rStr@Bag@@QAEXPAPADPBDH@Z": "0x008d8e20",
+        "?rInt@Bag@@QAEXPAHPBDH@Z": "0x008d8d80",
+        "?rBool@Bag@@QAEXPAHPBDH@Z": "0x008d8ce0",
+        "?rFloat@Bag@@QAEXPAMPBDH@Z": "0x008d8dd0",
+        "__imp__strstr": "0x009cc490",
+        "?FUN_008aaa30@@YAPBDH@Z": "0x008aaa30",
+        "_FUN_008aa820": "0x008aa820",
+        "?S_mId@@3QBDB": "0x00a44cc8",
+        "?S_type@@3QBDB": "0x009f29a4",
+        "?S_deviceCode@@3QBDB": "0x00a44cbc",
+        "?S_gridHashCellSize@@3QBDB": "0x00a44ca8",
+        "?S_gridHashTablePower@@3QBDB": "0x00a44c94",
+        "?S_flags@@3QBDB": "0x00a44c8c",
+        "?S_DUMMY@@3QBDB": "0x00a44c84",
+        "?S_timeScale@@3QBDB": "0x00a44c78",
+        "?S_threadMask@@3QBDB": "0x00a44c6c"
+      },
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
       "address": "0x008b01d0",
       "size": 48,
       "symbol": "?copy@CD@@QAEXABUCS@@H@Z",
@@ -3522,6 +3785,39 @@
       ]
     },
     {
+      "address": "0x008b03a0",
+      "size": 301,
+      "symbol": "?read@D_convexMeshDesc@@QAEXPAUBag@@H@Z",
+      "source": "src/matched/engine/bank_0088_a7.cpp",
+      "kind": "serialize",
+      "note": "NxConvexMeshDesc reader (SC 5): begin(5,v), mId/user props, points/triangles arrays, flags int-or-bitset (0x4 block, NxConvexFlags names), cooked data. Mask->EBX/name->EBP only with the direct strstr call",
+      "relocations": {
+        "?begin@Bag@@QAE_NHH@Z": "0x008d96a0",
+        "?end@Bag@@QAEXXZ": "0x008d9150",
+        "?rStr@Bag@@QAEXPAPADPBDH@Z": "0x008d8e20",
+        "?rInt@Bag@@QAEXPAHPBDH@Z": "0x008d8d80",
+        "?rBool@Bag@@QAEXPAHPBDH@Z": "0x008d8ce0",
+        "?rArr2@Bag@@QAEXPAXPBDH@Z": "0x008d94a0",
+        "?rArr3@Bag@@QAEXPAXPBDH@Z": "0x008d9540",
+        "?rArr4@Bag@@QAEXPAXPBDH@Z": "0x008d9400",
+        "__imp__strstr": "0x009cc490",
+        "?FUN_008aab20@@YAPBDH@Z": "0x008aab20",
+        "?S_mId@@3QBDB": "0x00a44cc8",
+        "?S_mUserProperties@@3QBDB": "0x00a44d04",
+        "?S_mPoints@@3QBDB": "0x00a44cfc",
+        "?S_mTriangles@@3QBDB": "0x00a44cf0",
+        "?S_flags@@3QBDB": "0x00a44c8c",
+        "?S_DUMMY@@3QBDB": "0x00a44c84",
+        "?S_mCookedDataSize@@3QBDB": "0x00a44ce0",
+        "?S_mCookedData@@3QBDB": "0x00a44cd4"
+      },
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
       "address": "0x008b04d0",
       "size": 24,
       "symbol": "?f@C1@@QAEXPAUA1@@PAUB1@@@Z",
@@ -3552,6 +3848,35 @@
         "?method@B2@@QAEXPAUA2@@PAX@Z": "0x8d31a0"
       },
       "note": "copy this->20 to a->18, call method at 0x8d31a0"
+    },
+    {
+      "address": "0x008b0510",
+      "size": 253,
+      "symbol": "?read@D_meshFlags@@QAEXPAUBag@@H@Z",
+      "source": "src/matched/engine/bank_0088_a7.cpp",
+      "kind": "serialize",
+      "note": "NxSimpleTriangleMesh reader: begin(7,v), points/triangles arrays, flags int-or-bitset (0x6 block, three NxMeshFlag names via a switch)",
+      "relocations": {
+        "?begin@Bag@@QAE_NHH@Z": "0x008d96a0",
+        "?end@Bag@@QAEXXZ": "0x008d9150",
+        "?rInt@Bag@@QAEXPAHPBDH@Z": "0x008d8d80",
+        "?rBool@Bag@@QAEXPAHPBDH@Z": "0x008d8ce0",
+        "?rArr2@Bag@@QAEXPAXPBDH@Z": "0x008d94a0",
+        "?rArr3@Bag@@QAEXPAXPBDH@Z": "0x008d9540",
+        "?g_9cc490@@3P6AHPBD0@ZA": "0x009cc490",
+        "?S_mPoints@@3QBDB": "0x00a44cfc",
+        "?S_mTriangles@@3QBDB": "0x00a44cf0",
+        "?S_flags@@3QBDB": "0x00a44c8c",
+        "?S_DUMMY@@3QBDB": "0x00a44c84",
+        "?S_NX_MF_FLIPNORMALS@@3QBDB": "0x00a429ac",
+        "?S_NX_MF_16_BIT_INDICES@@3QBDB": "0x00a429c0",
+        "?S_NX_MF_HARDWARE_MESH@@3QBDB": "0x00a429d8"
+      },
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
     },
     {
       "address": "0x008b0610",
@@ -3653,6 +3978,40 @@
         "?m2@B61b@@QAEXPAUS61@@PAUC61@@@Z": "0x8d3200"
       },
       "note": "reverse copy of the 61-byte variant"
+    },
+    {
+      "address": "0x008b0870",
+      "size": 332,
+      "symbol": "?read@D_heightField@@QAEXPAUBag@@H@Z",
+      "source": "src/matched/engine/bank_0088_a7.cpp",
+      "kind": "serialize",
+      "note": "NxHeightFieldDesc reader: begin(0xb,v), rows/cols/samples, three floats, flags int-or-bitset (0xa block, NX_HF_NO_BOUNDARY_EDGES)",
+      "relocations": {
+        "?begin@Bag@@QAE_NHH@Z": "0x008d96a0",
+        "?end@Bag@@QAEXXZ": "0x008d9150",
+        "?rStr@Bag@@QAEXPAPADPBDH@Z": "0x008d8e20",
+        "?rInt@Bag@@QAEXPAHPBDH@Z": "0x008d8d80",
+        "?rBool@Bag@@QAEXPAHPBDH@Z": "0x008d8ce0",
+        "?rFloat@Bag@@QAEXPAMPBDH@Z": "0x008d8dd0",
+        "?rArr@Bag@@QAEXPAXPBDH@Z": "0x008d92c0",
+        "?g_9cc490@@3P6AHPBD0@ZA": "0x009cc490",
+        "?S_mId@@3QBDB": "0x00a44cc8",
+        "?S_mUserProperties@@3QBDB": "0x00a44d04",
+        "?S_nbRows@@3QBDB": "0x00a44dcc",
+        "?S_nbColumns@@3QBDB": "0x00a44dc0",
+        "?S_mSamples@@3QBDB": "0x00a44db4",
+        "?S_verticalExtent@@3QBDB": "0x00a44da4",
+        "?S_thickness@@3QBDB": "0x00a44d98",
+        "?S_convexEdgeThreshold@@3QBDB": "0x00a44d14",
+        "?S_flags@@3QBDB": "0x00a44c8c",
+        "?S_DUMMY@@3QBDB": "0x00a44c84",
+        "?S_NX_HF_NO_BOUNDARY_EDGES@@3QBDB": "0x00a429ec"
+      },
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
     },
     {
       "address": "0x008b09c0",
@@ -3794,6 +4153,40 @@
       ]
     },
     {
+      "address": "0x008b0d70",
+      "size": 312,
+      "symbol": "?read@D_clothMesh@@QAEXPAUBag@@H@Z",
+      "source": "src/matched/engine/bank_0088_a7.cpp",
+      "kind": "serialize",
+      "note": "NxClothMeshDesc reader (SC 0x10): begin(0x10,v), mId/user props, vertex mass/flag arrays, cloth mesh bitset (0xe block, NxClothMeshFlags), weld distance, hierarchy levels, then the NxSimpleTriangleMesh base reader",
+      "relocations": {
+        "?begin@Bag@@QAE_NHH@Z": "0x008d96a0",
+        "?end@Bag@@QAEXXZ": "0x008d9150",
+        "?rStr@Bag@@QAEXPAPADPBDH@Z": "0x008d8e20",
+        "?rInt@Bag@@QAEXPAHPBDH@Z": "0x008d8d80",
+        "?rBool@Bag@@QAEXPAHPBDH@Z": "0x008d8ce0",
+        "?rFloat@Bag@@QAEXPAMPBDH@Z": "0x008d8dd0",
+        "?rArr@Bag@@QAEXPAXPBDH@Z": "0x008d92c0",
+        "__imp__strstr": "0x009cc490",
+        "?FUN_008aae20@@YAPBDH@Z": "0x008aae20",
+        "?read@D_meshFlags@@QAEXPAUBag@@H@Z": "0x008b0510",
+        "?S_mId@@3QBDB": "0x00a44cc8",
+        "?S_mUserProperties@@3QBDB": "0x00a44d04",
+        "?S_mVertexMasses@@3QBDB": "0x00a44e7c",
+        "?S_mVertexFlags@@3QBDB": "0x00a44e6c",
+        "?S_mMeshFlags@@3QBDB": "0x00a44e60",
+        "?S_weldingDistance@@3QBDB": "0x00a44e50",
+        "?S_numHierarchyLevels@@3QBDB": "0x00a44e3c",
+        "?S_flags@@3QBDB": "0x00a44c8c",
+        "?S_DUMMY@@3QBDB": "0x00a44c84"
+      },
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
       "address": "0x008b0eb0",
       "size": 55,
       "symbol": "?f@C55@@QAEXPAUS55@@PAUB55@@@Z",
@@ -3915,6 +4308,32 @@
       "note": "constructor: two shorts and an int"
     },
     {
+      "address": "0x008b1270",
+      "size": 243,
+      "symbol": "?read@D_groupPair@@QAEXPAUBag@@H@Z",
+      "source": "src/matched/engine/bank_0088_a7.cpp",
+      "kind": "serialize",
+      "note": "NxActorGroupPair reader (SC 0x12): begin(0x12,v), two group shorts, flags int-or-bitset (0x44 block, NxContactPairFlag names). Mask->EDI/name->ESI only with the direct strstr call",
+      "relocations": {
+        "?begin@Bag@@QAE_NHH@Z": "0x008d96a0",
+        "?end@Bag@@QAEXXZ": "0x008d9150",
+        "?rShort@Bag@@QAEXPAFPBDH@Z": "0x008d8d30",
+        "?rInt@Bag@@QAEXPAHPBDH@Z": "0x008d8d80",
+        "?rBool@Bag@@QAEXPAHPBDH@Z": "0x008d8ce0",
+        "__imp__strstr": "0x009cc490",
+        "?FUN_008ad0f0@@YAPBDH@Z": "0x008ad0f0",
+        "?S_group0@@3QBDB": "0x00a44eb4",
+        "?S_group1@@3QBDB": "0x00a44eac",
+        "?S_flags@@3QBDB": "0x00a44c8c",
+        "?S_DUMMY@@3QBDB": "0x00a44c84"
+      },
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
       "address": "0x008b13a0",
       "size": 235,
       "symbol": "?write@SceneNamesX4@@QAEXPAUXW8@@PBD@Z",
@@ -3998,6 +4417,33 @@
       "note": "copy 3 floats; thiscall + two stack args"
     },
     {
+      "address": "0x008b1630",
+      "size": 526,
+      "symbol": "?read@MaterialDesc@@QAEXPAUXW8@@H@Z",
+      "source": "src/matched/engine/bank_0088_a8.cpp",
+      "kind": "schema_read",
+      "note": "NxMaterialDesc reader (kind 0x17): mId/mUserProperties/mHasSpring/mMeshIndex, five friction floats, two NX_CM_* enum parses, dirOfAnisotropy, flags bit scan (0x15), then a nested NxSpringDesc when mHasSpring is set",
+      "relocations": {
+        "?begin@XW8@@QAE_NHH@Z": "0x008d96a0",
+        "?end@XW8@@QAEXXZ": "0x008d9150",
+        "?fE@XW8@@QAEXPAXPBDH@Z": "0x008d8e20",
+        "?fC@XW8@@QAEXPAXPBDH@Z": "0x008d8ce0",
+        "?fS@XW8@@QAEXPAXPBDH@Z": "0x008d8d30",
+        "?fI@XW8@@QAEXPAXPBDH@Z": "0x008d8dd0",
+        "?fB@XW8@@QAEXPAXPBDH@Z": "0x008d8d80",
+        "?fF@XW8@@QAEXPAXPBDH@Z": "0x008d8f30",
+        "?write@SpringPart@@QAEXPAUXW8@@PBD@Z": "0x008b1580",
+        "_FUN_008ab800": "0x008ab800",
+        "_FUN_008ab8a0": "0x008ab8a0",
+        "__imp__strstr": "0x009cc490"
+      },
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
       "address": "0x008b1840",
       "size": 83,
       "symbol": "?copyFrom@DX4@@QAEXPAUSX4@@PAUBX4A@@@Z",
@@ -4022,6 +4468,30 @@
       "note": "reverse of 0x008b1840, ends with b->m2(s, this)",
       "relocations": {
         "?m2@BX4B@@QAEXPAUSX4@@PAX@Z": "0x008d3100"
+      },
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008b1910",
+      "size": 485,
+      "symbol": "?read@BodyDesc@@QAEXPAUXW8@@H@Z",
+      "source": "src/matched/engine/bank_0088_a8.cpp",
+      "kind": "schema_read",
+      "note": "NxBodyDesc reader (kind 0x19): massLocalPose pose, massSpaceInertia/linearVelocity/angularVelocity vec3s, damping floats, NX_BF_* flags bit scan (0x18), then the sleep/solver tail",
+      "relocations": {
+        "?begin@XW8@@QAE_NHH@Z": "0x008d96a0",
+        "?end@XW8@@QAEXXZ": "0x008d9150",
+        "?fG@XW8@@QAEXPAXPBDH@Z": "0x008d9000",
+        "?fF@XW8@@QAEXPAXPBDH@Z": "0x008d8f30",
+        "?fI@XW8@@QAEXPAXPBDH@Z": "0x008d8dd0",
+        "?fB@XW8@@QAEXPAXPBDH@Z": "0x008d8d80",
+        "?fC@XW8@@QAEXPAXPBDH@Z": "0x008d8ce0",
+        "_FUN_008ab9f0": "0x008ab9f0",
+        "__imp__strstr": "0x009cc490"
       },
       "flags": [
         "/O2",
@@ -4356,6 +4826,29 @@
       ]
     },
     {
+      "address": "0x008b2430",
+      "size": 246,
+      "symbol": "?read@MeshDesc@@QAEXPAUXW8@@H@Z",
+      "source": "src/matched/engine/bank_0088_a8.cpp",
+      "kind": "schema_read",
+      "note": "convex/triangle mesh data (kind 0x26): mMeshData at 0x70, meshFlags NX_MESH_* bit scan (0x25) at 0x74, then the CW8 shape base sub(p,0)",
+      "relocations": {
+        "?head@XW8@@QAEXPAX@Z": "0x008d7490",
+        "?begin@XW8@@QAE_NHH@Z": "0x008d96a0",
+        "?end@XW8@@QAEXXZ": "0x008d9150",
+        "?fE@XW8@@QAEXPAXPBDH@Z": "0x008d8e20",
+        "?fB@XW8@@QAEXPAXPBDH@Z": "0x008d8d80",
+        "?fC@XW8@@QAEXPAXPBDH@Z": "0x008d8ce0",
+        "?sub@MeshDesc@@QAEXPAUXW8@@H@Z": "0x008b1d80",
+        "__imp__strstr": "0x009cc490"
+      },
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
       "address": "0x008b2530",
       "size": 43,
       "symbol": "?f@C70A@@QAEXPAUS70@@PAUB70A@@@Z",
@@ -4388,6 +4881,30 @@
         "?m2@B70B@@QAEXPAUS70@@PAUC70B@@@Z": "0x8d4a30"
       },
       "note": "base call, copy field, method call"
+    },
+    {
+      "address": "0x008b25a0",
+      "size": 320,
+      "symbol": "?read@MeshDesc2@@QAEXPAUXW8@@H@Z",
+      "source": "src/matched/engine/bank_0088_a8.cpp",
+      "kind": "schema_read",
+      "note": "the 0x008b2430 block plus NxMeshPagingMode (kind 0x27): meshPagingMode at 0x78, binary int or an NX_MESH_PAGING_* name parsed by FUN_008ac7f0",
+      "relocations": {
+        "?head@XW8@@QAEXPAX@Z": "0x008d7490",
+        "?begin@XW8@@QAE_NHH@Z": "0x008d96a0",
+        "?end@XW8@@QAEXXZ": "0x008d9150",
+        "?fE@XW8@@QAEXPAXPBDH@Z": "0x008d8e20",
+        "?fB@XW8@@QAEXPAXPBDH@Z": "0x008d8d80",
+        "?fC@XW8@@QAEXPAXPBDH@Z": "0x008d8ce0",
+        "?sub@MeshDesc2@@QAEXPAUXW8@@H@Z": "0x008b1d80",
+        "_FUN_008ac7f0": "0x008ac7f0",
+        "__imp__strstr": "0x009cc490"
+      },
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
     },
     {
       "address": "0x008b26e0",
@@ -4424,6 +4941,32 @@
       "note": "base call, copy two fields, method call"
     },
     {
+      "address": "0x008b2760",
+      "size": 390,
+      "symbol": "?read@WheelDesc@@QAEXPAUXW8@@H@Z",
+      "source": "src/matched/engine/bank_0088_a8.cpp",
+      "kind": "schema_read",
+      "note": "NxWheelShapeDesc reader (kind 0x28): radius/suspensionTravel, nested NxSpringDesc at 0x78, two NxTireFunctionDesc at 0x88/0xa0, inverseWheelMass, NX_WF_* wheelFlags bit scan (0x1f), motorTorque/brakeTorque/steerAngle",
+      "relocations": {
+        "?head@XW8@@QAEXPAX@Z": "0x008d7490",
+        "?begin@XW8@@QAE_NHH@Z": "0x008d96a0",
+        "?end@XW8@@QAEXXZ": "0x008d9150",
+        "?fI@XW8@@QAEXPAXPBDH@Z": "0x008d8dd0",
+        "?fB@XW8@@QAEXPAXPBDH@Z": "0x008d8d80",
+        "?fC@XW8@@QAEXPAXPBDH@Z": "0x008d8ce0",
+        "?write@SpringPart@@QAEXPAUXW8@@PBD@Z": "0x008b1580",
+        "?write@FrictionPart@@QAEXPAUXW8@@PBD@Z": "0x008b1c90",
+        "?sub@WheelDesc@@QAEXPAUXW8@@H@Z": "0x008b1d80",
+        "_FUN_008ac620": "0x008ac620",
+        "__imp__strstr": "0x009cc490"
+      },
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
       "address": "0x008b28f0",
       "size": 227,
       "symbol": "?f4@CW8@@QAEXPAUSW8@@PAUB1W8@@@Z",
@@ -4448,6 +4991,31 @@
       "note": "copyTo base then extended float sync",
       "relocations": {
         "?copyTo@CW8@@QAEXPAUSW8@@PAUB2W8@@@Z": "0x008b2020"
+      },
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008b2ae0",
+      "size": 346,
+      "symbol": "?read@HeightFieldDesc@@QAEXPAUXW8@@H@Z",
+      "source": "src/matched/engine/bank_0088_a8.cpp",
+      "kind": "schema_read",
+      "note": "NxHeightFieldShapeDesc reader (kind 0x29): mHeightField, heightScale/rowScale/columnScale, two shorts, meshFlags NX_MESH_* bit scan (0x25) at 0x84",
+      "relocations": {
+        "?head@XW8@@QAEXPAX@Z": "0x008d7490",
+        "?begin@XW8@@QAE_NHH@Z": "0x008d96a0",
+        "?end@XW8@@QAEXXZ": "0x008d9150",
+        "?fE@XW8@@QAEXPAXPBDH@Z": "0x008d8e20",
+        "?fI@XW8@@QAEXPAXPBDH@Z": "0x008d8dd0",
+        "?fS@XW8@@QAEXPAXPBDH@Z": "0x008d8d30",
+        "?fB@XW8@@QAEXPAXPBDH@Z": "0x008d8d80",
+        "?fC@XW8@@QAEXPAXPBDH@Z": "0x008d8ce0",
+        "?sub@HeightFieldDesc@@QAEXPAUXW8@@H@Z": "0x008b1d80",
+        "__imp__strstr": "0x009cc490"
       },
       "flags": [
         "/O2",
@@ -4653,6 +5221,27 @@
         "?flag@Stream@@QAEXHPBDH@Z": "0x008d9940"
       },
       "note": "D6 drive: driveType flag scan, spring/damping/forceLimit",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008b3470",
+      "size": 273,
+      "symbol": "?read@DriveDesc@@QAEXPAUXW8@@H@Z",
+      "source": "src/matched/engine/bank_0088_a8.cpp",
+      "kind": "schema_read",
+      "note": "NxD6JointDriveDesc reader (kind 0x32, nested 0x31): driveType NX_D6JOINT_DRIVE_* bit scan, then spring/damping/forceLimit",
+      "relocations": {
+        "?begin@XW8@@QAE_NHH@Z": "0x008d96a0",
+        "?end@XW8@@QAEXXZ": "0x008d9150",
+        "?fB@XW8@@QAEXPAXPBDH@Z": "0x008d8d80",
+        "?fC@XW8@@QAEXPAXPBDH@Z": "0x008d8ce0",
+        "?fI@XW8@@QAEXPAXPBDH@Z": "0x008d8dd0",
+        "__imp__strstr": "0x009cc490"
+      },
       "flags": [
         "/O2",
         "/TP",

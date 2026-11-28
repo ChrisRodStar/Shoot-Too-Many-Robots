@@ -10,6 +10,7 @@ Requires the MSVC 2008 Docker toolchain; see docs/MSVC2008.md.
 from __future__ import annotations
 
 import argparse
+import bisect
 import json
 import os
 import subprocess
@@ -82,6 +83,9 @@ def main() -> int:
     # legitimately map the same placeholder symbol name to different addresses,
     # so there is deliberately no union fallback.
     base_resolver = Resolver(pe, args.units, {})
+    units_data = json.loads(Path(args.units).read_text(encoding="utf-8"))
+    unit_addrs = sorted(int(f["address"], 16)
+                        for u in units_data["units"] for f in u["functions"])
     symbol_map = {norm_addr(e["address"]): e["symbol"] for e in entries}
     results = []
     for e in entries:
@@ -90,9 +94,13 @@ def main() -> int:
             "name": e.get("symbol", e["address"]),
             "size": e["size"],
         }
+        va = int(e["address"], 16)
+        i = bisect.bisect_right(unit_addrs, va)
+        next_va = unit_addrs[i] if i < len(unit_addrs) else None
         entry_resolver = base_resolver.overlay(e.get("relocations", {}))
         results.append(compare_one(pe, rec, obj_map, symbol_map,
-                                   args.strict_relocs, args.verbose, entry_resolver))
+                                   args.strict_relocs, args.verbose,
+                                   entry_resolver, next_va))
 
     matched_bytes = 0
     counts = {"match": 0, "mismatch": 0, "missing": 0, "unresolved": 0}

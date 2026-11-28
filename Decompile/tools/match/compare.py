@@ -21,6 +21,7 @@ Matching rules:
 from __future__ import annotations
 
 import argparse
+import bisect
 import json
 import struct
 import sys
@@ -121,6 +122,38 @@ def _trailing_pad(want: bytes, got: bytes) -> int:
     if not all(b in PAD_BYTES for b in want[len(got):]):
         return 0
     if not _ends_in_terminator(got):
+        return 0
+    return extra
+
+
+def _unit_chunk(pe: PE, va: int, want: bytes, got: bytes,
+                next_va: int | None) -> int:
+    """Bytes by which a unit is one chunk of a longer function.
+
+    Ghidra splits a function with switch case bodies into chunks and exports only
+    the primary chunk as a unit, so a perfect recompile is longer than the unit.
+    Accept the overhang only when all three hold:
+
+      * the unit stops mid-instruction (it does not end in a terminator),
+      * the object does not reach the next unit's address, and
+      * every overhang byte equals the original image at the same address.
+
+    The last test is the same proof the rest of the checker uses: the bytes are
+    compared, not excused. The next-unit guard means the rule can never swallow
+    a different function.
+    """
+    extra = len(got) - len(want)
+    if extra <= 15 or extra > 16384:
+        return 0
+    if _ends_in_terminator(want):
+        return 0
+    if next_va is not None and va + len(got) > next_va:
+        return 0
+    try:
+        orig = pe.read_va(va + len(want), extra)
+    except ValueError:
+        return 0
+    if got[len(want):] != orig:
         return 0
     return extra
 
@@ -250,7 +283,8 @@ def _data_fallback(pe: PE, coff: Coff, reloc_sym, addend: int, want: bytes,
 
 
 def compare_one(pe: PE, rec: dict, obj_map: dict, symbol_map: dict,
-                strict_relocs: bool, verbose: bool, resolver=None):
+                strict_relocs: bool, verbose: bool, resolver=None,
+                next_va: int | None = None):
     addr_hex = rec["address"][2:] if rec["address"].startswith("0x") else rec["address"]
     addr_hex = norm_addr(addr_hex)
     va = int(addr_hex, 16)
@@ -321,6 +355,7 @@ def compare_one(pe: PE, rec: dict, obj_map: dict, symbol_map: dict,
     pad = 0 if diffs else _trailing_pad(want, got)
     table = 0
     short = 0
+    chunk = 0
     if not diffs and len(got) > len(want):
         table = _table_tail(pe, va, want, got, relocs, sym)
         if table:
@@ -329,7 +364,13 @@ def compare_one(pe: PE, rec: dict, obj_map: dict, symbol_map: dict,
             unresolved = {u for u in unresolved if u < len(want)}
         else:
             short = _unit_short(pe, va, want, got)
-    if not diffs and (len(want) == len(got) or pad or table or short):
+            if not short:
+                chunk = _unit_chunk(pe, va, want, got, next_va)
+                if chunk:
+                    # the overhang is byte-identical to the image; nothing in it
+                    # can be an unresolved relocation
+                    unresolved = {u for u in unresolved if u < len(want)}
+    if not diffs and (len(want) == len(got) or pad or table or short or chunk):
         if unresolved:
             return {"addr": addr_hex, "name": name, "status": "unresolved",
                     "detail": f"{len(unresolved)} relocation byte(s) unresolved"}
@@ -342,6 +383,8 @@ def compare_one(pe: PE, rec: dict, obj_map: dict, symbol_map: dict,
             detail += f", compiler table after unit (+{table} bytes)"
         if short:
             detail += f", unit size short by {short} byte(s)"
+        if chunk:
+            detail += f", unit is a chunk of a longer function (+{chunk} bytes verified)"
         return {"addr": addr_hex, "name": name, "status": "match",
                 "detail": detail, "size": len(got)}
 
@@ -462,8 +505,16 @@ def main() -> int:
             extra = {k: int(v, 16) for k, v in
                      json.loads(Path(args.reloc_symbols).read_text()).items()}
         resolver = Resolver(pe, units_path, extra)
+
+    unit_addrs = sorted(int(k, 16) for k in units)
+
+    def next_unit(rec):
+        va = int(rec["address"], 16)
+        i = bisect.bisect_right(unit_addrs, va)
+        return unit_addrs[i] if i < len(unit_addrs) else None
+
     results = [compare_one(pe, r, obj_map, symbol_map, args.strict_relocs,
-                           args.verbose, resolver)
+                           args.verbose, resolver, next_unit(r))
                for r in wanted]
 
     counts = {"match": 0, "mismatch": 0, "missing": 0, "unresolved": 0}
