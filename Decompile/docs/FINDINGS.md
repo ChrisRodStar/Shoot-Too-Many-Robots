@@ -178,6 +178,25 @@ cannot be produced by any single-object source. The frame shape or the `c3`
 alone is not the tell — the receiver register **and** a stack argument together
 are.
 
+### A build-wide by-value `esp` spill
+
+`mov [esp+disp8], esp` — storing the address of a by-value aggregate argument
+temp into a dead frame slot — occurs **2,808 times in 1,207 functions**, in every
+bank. Every one is dead (nothing in the image reads the slot back), it is always
+the first/deepest frame local (`push ecx` at entry, or `frame+0`), and one slot
+is reused for successive temps. The value is always `&(temp)` for a by-value
+class or aggregate argument (`Id`, `Vec3`, `Quat`).
+
+At `0x008a2460` the missing frame local is exactly this store. The callee
+`0x0051ede0` (`Bits::add`, `ret 4`, reads a 2-byte argument) has **47 call sites
+and all 47 carry the store**, yet MSVC 2008 SP1 (`/O2 /MD`) emits it for none of
+the ~190 source shapes tried across two workers
+(`Id` copy ctor/dtor/member/reference variants, every call spelling, and a wide
+flag sweep). The cause is therefore in the `Id`/`Bits` header declaration or a
+build-wide flag, not in the call site. `0x008a2460` (196 B) and `0x008b1110`
+(338 B) both hinge on it; do not spend another wave guessing class shapes until
+the declaration is identified.
+
 ### Codegen details that decide whether a function matches
 
 - **`this` in ECX with `ret n`** ⇒ in C write `__fastcall f(T *self, int unused, ...)`;
