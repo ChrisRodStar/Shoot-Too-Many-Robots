@@ -297,7 +297,9 @@ convention and **cannot** be produced by per-unit MSVC 2008 compilation:
 
 `/GL` output is LTCG IL, not COFF, so the harness cannot compare it either.
 Report these and move on; do not spend hours on them. Examples and evidence are
-in [FINDINGS.md](FINDINGS.md).
+in [FINDINGS.md](FINDINGS.md). A `/GL` + `/LTCG` linked PE is occasionally
+usable as **manual evidence** (see `0x008a8be0`), but it is not registered: the
+registry stays COFF-only until `verify.py` has a sound linked-image path.
 
 Also skip units that are not functions at all: a cold tail block reached by `jp`
 with a value still on the x87 stack has no prologue and no standalone body.

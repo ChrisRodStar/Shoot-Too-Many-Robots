@@ -200,11 +200,24 @@ the declaration is identified.
 ### An address-taken local blocks a tail call
 
 `0x008a8be0` (`Stream::putc`, 54 B) needs a live, address-taken `char` local
-*and* a `jmp [__imp__fputc]` tail call in the same body. SP1 and RTM always emit
-`push/push/call/add esp,8/ret` when the local's address is taken; a local that is
-live but not address-taken still tail-calls. A byte scan of `.text` for a 1-byte
-store into the argument area followed by `jmp [IAT]` finds exactly this one site,
-so no other function demonstrates the compiler producing the pairing. Blocked.
+*and* a `jmp [__imp__fputc]` tail call in the same body. A per-object MSVC 2008
+SP1/RTM compile cannot produce it: the compiler emits `push/push/call/add
+esp,8/ret` whenever the local's address escapes, and a local that is live but not
+address-taken still tail-calls. A byte scan of `.text` for a 1-byte store into
+the argument area followed by `jmp [IAT]` finds exactly this one site.
+
+It **is** reachable with whole-program optimisation, proven by a linked PE probe
+(VC9 SP1, `/GL` + `/LTCG`): compile the body and a visible address-nonescaping
+`__declspec(noinline)` `writeBlock` with `/GL`, and link a plain non-`/GL` COFF
+object that pins `&Stream::writeBlock` so LTCG keeps the member's thiscall ABI.
+All 54 bytes then reproduce with both relocation targets checked independently
+(`MSVCR90.dll::fputc`, and the linked writer corresponding to `0x008a8840`). The
+probe lives in the bank-0089 worktree at
+`work/dev/scratch/bank0088-assist/` (`verify_putc_linked.py`).
+
+`verify.py` compares COFF objects, not linked images, so this function is
+**proven reachable but not countable** until a sound linked-PE verification path
+exists. Do not register it from a `/GL` object, and do not count it as matched.
 
 ### Codegen details that decide whether a function matches
 
