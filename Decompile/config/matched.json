@@ -6312,6 +6312,91 @@
       "note": "Compare absolute floating-point difference against the export tolerance."
     },
     {
+      "address": "0x008d8ce0",
+      "size": 71,
+      "symbol": "?fC@XW8@@QAEXPAXPBDH@Z",
+      "source": "src/matched/engine/bank_0090_s2.cpp",
+      "kind": "schema_field",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "_FUN_008d7170": "0x008d7170",
+        "?putBin@XW8@@QAEXPAX@Z": "0x008d8600",
+        "?putTxt@NxuWriter@@QAEXPAXPBDH@Z": "0x008da810"
+      }
+    },
+    {
+      "address": "0x008d8d30",
+      "size": 71,
+      "symbol": "?fS@XW8@@QAEXPAXPBDH@Z",
+      "source": "src/matched/engine/bank_0090_s2.cpp",
+      "kind": "schema_field",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "_FUN_008d7170": "0x008d7170",
+        "?putBin@XW8@@QAEXPAX@Z": "0x008d8470",
+        "?putTxt@NxuWriter@@QAEXPAXPBDH@Z": "0x008da8b0"
+      }
+    },
+    {
+      "address": "0x008d8d80",
+      "size": 71,
+      "symbol": "?fB@XW8@@QAEXPAXPBDH@Z",
+      "source": "src/matched/engine/bank_0090_s2.cpp",
+      "kind": "schema_field",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "_FUN_008d7170": "0x008d7170",
+        "?putBin@XW8@@QAEXPAX@Z": "0x008d8510",
+        "?putTxt@NxuWriter@@QAEXPAXPBDH@Z": "0x008da910"
+      }
+    },
+    {
+      "address": "0x008d8dd0",
+      "size": 71,
+      "symbol": "?fI@XW8@@QAEXPAXPBDH@Z",
+      "source": "src/matched/engine/bank_0090_s2.cpp",
+      "kind": "schema_field",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "_FUN_008d7170": "0x008d7170",
+        "?putBin@XW8@@QAEXPAX@Z": "0x008d86f0",
+        "?putTxt@NxuWriter@@QAEXPAXPBDH@Z": "0x008da970"
+      }
+    },
+    {
+      "address": "0x008d8f30",
+      "size": 71,
+      "symbol": "?fF@XW8@@QAEXPAXPBDH@Z",
+      "source": "src/matched/engine/bank_0090_s2.cpp",
+      "kind": "schema_field",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "_FUN_008d7170": "0x008d7170",
+        "?putBin@XW8@@QAEXPAX@Z": "0x008d87e0",
+        "?putTxt@NxuWriter@@QAEXPAXPBDH@Z": "0x008da9e0"
+      }
+    },
+    {
       "address": "0x009078b0",
       "size": 5,
       "symbol": "_FUN_009078b0",
