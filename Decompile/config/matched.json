@@ -6395,6 +6395,30 @@
       ]
     },
     {
+      "address": "0x008d7a10",
+      "size": 120,
+      "symbol": "_FUN_008d7a10",
+      "source": "src/matched/engine/bank_0090_t3.cpp",
+      "kind": "schema_lookup",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008d7a90",
+      "size": 120,
+      "symbol": "_FUN_008d7a90",
+      "source": "src/matched/engine/bank_0090_t3.cpp",
+      "kind": "schema_lookup",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
       "address": "0x008d7d00",
       "size": 245,
       "symbol": "?write@SchemaStream@@QAEXI@Z",
@@ -6588,6 +6612,24 @@
         "_FUN_008d7170": "0x008d7170",
         "?putBin@XW8@@QAEXPAX@Z": "0x008d87e0",
         "?putTxt@NxuWriter@@QAEXPAXPBDH@Z": "0x008da9e0"
+      }
+    },
+    {
+      "address": "0x008d9000",
+      "size": 105,
+      "symbol": "?fG@XW8@@QAEXPAXPBDH@Z",
+      "source": "src/matched/engine/bank_0090_t3.cpp",
+      "kind": "schema_field",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "_FUN_008d7170": "0x008d7170",
+        "?read@XW8@@QAEXPAXH@Z": "0x008d8930",
+        "?setFromM44@Mat34Ops@@QAEXPBM@Z": "0x007f04a0",
+        "?putTxt@NxuWriter@@QAEXPAXPBDH@Z": "0x008daae0"
       }
     },
     {
