@@ -2412,6 +2412,21 @@
       }
     },
     {
+      "address": "0x008a6150",
+      "size": 196,
+      "symbol": "@FUN_008a6150@16",
+      "source": "src/matched/engine/bank_0088_b1.cpp",
+      "kind": "nxu_intern_member",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "FUN_00820e70": "0x00820e70"
+      }
+    },
+    {
       "address": "0x008a6220",
       "size": 56,
       "symbol": "_FUN_008a6220",
