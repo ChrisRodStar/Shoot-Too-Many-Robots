@@ -205,6 +205,18 @@
       ]
     },
     {
+      "address": "0x00405150",
+      "size": 12,
+      "symbol": "_FUN_00405150",
+      "source": "src/matched/engine/w2_outparam.c",
+      "kind": "asm_verified",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
       "address": "0x004092a0",
       "size": 5,
       "symbol": "_FUN_004092a0",
@@ -2110,6 +2122,18 @@
       "symbol": "@FUN_0059d760@8",
       "source": "src/matched/engine/cluster_get68_w2.c",
       "kind": "field_get68",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x0059d880",
+      "size": 14,
+      "symbol": "_FUN_0059d880",
+      "source": "src/matched/engine/w2_outparam.c",
+      "kind": "asm_verified",
       "flags": [
         "/O2",
         "/TC",
