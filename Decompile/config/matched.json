@@ -569,6 +569,18 @@
       "note": "single jmp; ABI passthrough, signature not reconstructed"
     },
     {
+      "address": "0x00588af0",
+      "size": 4,
+      "symbol": "@FUN_00588af0@8",
+      "source": "src/matched/engine/cluster_get_w2.c",
+      "kind": "field_get_4",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
       "address": "0x00588ca0",
       "size": 3,
       "symbol": "@cluster_ret4@12",
@@ -670,6 +682,30 @@
       "symbol": "@cluster_true4@12",
       "source": "src/matched/engine/cluster_true4.c",
       "kind": "return_true",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x0059cc30",
+      "size": 4,
+      "symbol": "@FUN_00588af0@8",
+      "source": "src/matched/engine/cluster_get_w2.c",
+      "kind": "field_get_4",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x0059d040",
+      "size": 4,
+      "symbol": "@FUN_00588af0@8",
+      "source": "src/matched/engine/cluster_get_w2.c",
+      "kind": "field_get_4",
       "flags": [
         "/O2",
         "/TC",
@@ -2399,6 +2435,18 @@
       "note": "single jmp; ABI passthrough, signature not reconstructed"
     },
     {
+      "address": "0x006413c0",
+      "size": 4,
+      "symbol": "@FUN_00588af0@8",
+      "source": "src/matched/engine/cluster_get_w2.c",
+      "kind": "field_get_4",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
       "address": "0x0064aa00",
       "size": 5,
       "symbol": "_FUN_0064aa00",
@@ -2841,6 +2889,18 @@
       "kind": "tail_thunk",
       "target": "0x007271a0",
       "note": "single jmp; ABI passthrough, signature not reconstructed"
+    },
+    {
+      "address": "0x0072eb70",
+      "size": 4,
+      "symbol": "@FUN_00588af0@8",
+      "source": "src/matched/engine/cluster_get_w2.c",
+      "kind": "field_get_4",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
     },
     {
       "address": "0x007325e0",
