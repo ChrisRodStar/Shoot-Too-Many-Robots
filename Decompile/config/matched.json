@@ -17906,6 +17906,144 @@
       }
     },
     {
+      "address": "0x0083e56c",
+      "size": 6,
+      "symbol": "_FUN_0083e56c",
+      "source": "src/matched/engine/w2_thunks3.c",
+      "kind": "import_thunk",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ],
+      "relocations": {
+        "_slot_9cc54c": "0x9cc54c",
+        "_slot_9cc538": "0x9cc538",
+        "_slot_9cc52c": "0x9cc52c",
+        "_slot_9cc520": "0x9cc520",
+        "_slot_9cc514": "0x9cc514",
+        "_slot_9cc508": "0x9cc508",
+        "_slot_9cc2ac": "0x9cc2ac",
+        "_slot_9cc2bc": "0x9cc2bc",
+        "_slot_9cc2dc": "0x9cc2dc",
+        "_slot_9cc304": "0x9cc304",
+        "_slot_9cc6b0": "0x9cc6b0",
+        "_slot_9cc6cc": "0x9cc6cc",
+        "_slot_9cc6a0": "0x9cc6a0",
+        "_slot_9cc7a8": "0x9cc7a8",
+        "_slot_9cc76c": "0x9cc76c",
+        "_slot_9cc778": "0x9cc778",
+        "_slot_9cc784": "0x9cc784",
+        "_slot_9cc794": "0x9cc794",
+        "_slot_9cc7a4": "0x9cc7a4",
+        "_slot_9cc710": "0x9cc710",
+        "_slot_9cc704": "0x9cc704",
+        "_slot_9cc6f8": "0x9cc6f8",
+        "_slot_9cc6ec": "0x9cc6ec",
+        "_slot_9cc6e0": "0x9cc6e0",
+        "_slot_9cc72c": "0x9cc72c",
+        "_slot_9cc738": "0x9cc738",
+        "_slot_9cc744": "0x9cc744",
+        "_slot_9cc71c": "0x9cc71c",
+        "_slot_9cc728": "0x9cc728",
+        "_slot_9cc714": "0x9cc714",
+        "_slot_9cc3cc": "0x9cc3cc",
+        "_slot_9cc340": "0x9cc340",
+        "_slot_9cc6c0": "0x9cc6c0",
+        "_slot_9cc6b8": "0x9cc6b8"
+      }
+    },
+    {
+      "address": "0x0083e572",
+      "size": 6,
+      "symbol": "_FUN_0083e572",
+      "source": "src/matched/engine/w3_wave5.c",
+      "kind": "import_thunk",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ],
+      "relocations": {
+        "_rewind_iat": "0x009cc540"
+      }
+    },
+    {
+      "address": "0x0083e584",
+      "size": 6,
+      "symbol": "_FUN_0083e584",
+      "source": "src/matched/engine/w3_wave5.c",
+      "kind": "import_thunk",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ],
+      "relocations": {
+        "_fwrite_iat": "0x009cc534"
+      }
+    },
+    {
+      "address": "0x0083e596",
+      "size": 6,
+      "symbol": "_FUN_0083e596",
+      "source": "src/matched/engine/w3_wave5.c",
+      "kind": "import_thunk",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ],
+      "relocations": {
+        "_fseek_iat": "0x009cc528"
+      }
+    },
+    {
+      "address": "0x0083e5d0",
+      "size": 6,
+      "symbol": "_FUN_0083e5d0",
+      "source": "src/matched/engine/w3_wave5.c",
+      "kind": "import_thunk",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ],
+      "relocations": {
+        "__CIatan_iat": "0x009cc51c"
+      }
+    },
+    {
+      "address": "0x0083e832",
+      "size": 6,
+      "symbol": "_FUN_0083e832",
+      "source": "src/matched/engine/w3_wave5.c",
+      "kind": "import_thunk",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ],
+      "relocations": {
+        "__itoa_s_iat": "0x009cc510"
+      }
+    },
+    {
+      "address": "0x0083e844",
+      "size": 6,
+      "symbol": "_FUN_0083e844",
+      "source": "src/matched/engine/w3_wave5.c",
+      "kind": "import_thunk",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ],
+      "relocations": {
+        "_fprintf_iat": "0x009cc504"
+      }
+    },
+    {
       "address": "0x0083e850",
       "size": 6,
       "symbol": "_FUN_0083e850",
@@ -17965,6 +18103,51 @@
       }
     },
     {
+      "address": "0x0083ea08",
+      "size": 6,
+      "symbol": "_FUN_0083ea08",
+      "source": "src/matched/engine/w3_wave5.c",
+      "kind": "import_thunk",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ],
+      "relocations": {
+        "__unlock_iat": "0x009cc2b0"
+      }
+    },
+    {
+      "address": "0x0083ea1a",
+      "size": 6,
+      "symbol": "_FUN_0083ea1a",
+      "source": "src/matched/engine/w3_wave5.c",
+      "kind": "import_thunk",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ],
+      "relocations": {
+        "_except_handler4_common_iat": "0x009cc2c8"
+      }
+    },
+    {
+      "address": "0x0083ec1e",
+      "size": 6,
+      "symbol": "_FUN_0083ec1e",
+      "source": "src/matched/engine/w3_wave5.c",
+      "kind": "import_thunk",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ],
+      "relocations": {
+        "_initterm_iat": "0x009cc2e4"
+      }
+    },
+    {
       "address": "0x0083ec55",
       "size": 3,
       "symbol": "_cluster_zero",
@@ -17975,6 +18158,111 @@
         "/TC",
         "/MD"
       ]
+    },
+    {
+      "address": "0x0083edb4",
+      "size": 6,
+      "symbol": "_FUN_0083edb4",
+      "source": "src/matched/engine/w3_wave5.c",
+      "kind": "import_thunk",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ],
+      "relocations": {
+        "__crt_debugger_hook_iat": "0x009cc308"
+      }
+    },
+    {
+      "address": "0x0083edc6",
+      "size": 6,
+      "symbol": "_FUN_0083edc6",
+      "source": "src/matched/engine/w3_wave5.c",
+      "kind": "import_thunk",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ],
+      "relocations": {
+        "_D3DXCreateEffect_iat": "0x009cc6c4"
+      }
+    },
+    {
+      "address": "0x0083edd8",
+      "size": 6,
+      "symbol": "_FUN_0083edd8",
+      "source": "src/matched/engine/w3_wave5.c",
+      "kind": "import_thunk",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ],
+      "relocations": {
+        "_D3DXCompileShader_iat": "0x009cc6d0"
+      }
+    },
+    {
+      "address": "0x0083edea",
+      "size": 6,
+      "symbol": "_FUN_0083edea",
+      "source": "src/matched/engine/w3_wave5.c",
+      "kind": "import_thunk",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ],
+      "relocations": {
+        "_Ordinal_3_iat": "0x009cc6a4"
+      }
+    },
+    {
+      "address": "0x0083edfc",
+      "size": 6,
+      "symbol": "_FUN_0083edfc",
+      "source": "src/matched/engine/w3_wave5.c",
+      "kind": "import_thunk",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ],
+      "relocations": {
+        "_setSoftwareFormat_iat": "0x009cc764"
+      }
+    },
+    {
+      "address": "0x0083ee0e",
+      "size": 6,
+      "symbol": "_FUN_0083ee0e",
+      "source": "src/matched/engine/w3_wave5.c",
+      "kind": "import_thunk",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ],
+      "relocations": {
+        "_setSpeakerMode_iat": "0x009cc770"
+      }
+    },
+    {
+      "address": "0x0083ee20",
+      "size": 6,
+      "symbol": "_FUN_0083ee20",
+      "source": "src/matched/engine/w3_wave5.c",
+      "kind": "import_thunk",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ],
+      "relocations": {
+        "_getNumDrivers_iat": "0x009cc77c"
+      }
     },
     {
       "address": "0x008457b0",
