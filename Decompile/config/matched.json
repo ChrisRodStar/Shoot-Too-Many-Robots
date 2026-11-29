@@ -3844,6 +3844,18 @@
       "note": "single jmp; ABI passthrough, signature not reconstructed"
     },
     {
+      "address": "0x00753870",
+      "size": 10,
+      "symbol": "@FUN_00753870@8",
+      "source": "src/matched/engine/bank_0059_dispatch_2.cpp",
+      "kind": "virtual_dispatch",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
       "address": "0x00754fd0",
       "size": 5,
       "symbol": "_FUN_00754fd0",
@@ -3921,6 +3933,18 @@
       "flags": [
         "/O2",
         "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x00760de0",
+      "size": 10,
+      "symbol": "@FUN_00753870@8",
+      "source": "src/matched/engine/bank_0059_dispatch_2.cpp",
+      "kind": "virtual_dispatch",
+      "flags": [
+        "/O2",
+        "/TP",
         "/MD"
       ]
     },
@@ -4023,6 +4047,18 @@
         "___RTDynamicCast": "0x0083dd6a",
         "_convert_trigger_flags": "0x0077c5f0"
       },
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x0077d9e0",
+      "size": 10,
+      "symbol": "@FUN_00753870@8",
+      "source": "src/matched/engine/bank_0059_dispatch_2.cpp",
+      "kind": "virtual_dispatch",
       "flags": [
         "/O2",
         "/TP",
