@@ -9140,6 +9140,42 @@
       ]
     },
     {
+      "address": "0x007d34f0",
+      "size": 13,
+      "symbol": "_FUN_007d34f0",
+      "source": "src/matched/engine/bank_0072_init_pointer.c",
+      "kind": "pointer_init",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x007d3500",
+      "size": 13,
+      "symbol": "_FUN_007d34f0",
+      "source": "src/matched/engine/bank_0072_init_pointer.c",
+      "kind": "pointer_init",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x007d3510",
+      "size": 13,
+      "symbol": "_FUN_007d34f0",
+      "source": "src/matched/engine/bank_0072_init_pointer.c",
+      "kind": "pointer_init",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
       "address": "0x007d3530",
       "size": 18,
       "symbol": "_cluster_writepair",
