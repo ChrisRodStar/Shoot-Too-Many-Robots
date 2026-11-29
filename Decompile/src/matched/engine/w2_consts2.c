@@ -85,7 +85,6 @@ void FUN_009a0ff3(void)
 
 /* plain tail call into another unit */
 void FUN_006eeae0(void);
-void FUN_00999990(void) { FUN_006eeae0(); }
 
 /* tail jump into FUN_006eeae0 (same body shape, distinct symbol) */
 void FUN_00799990(void) { FUN_006eeae0(); }
