@@ -531,6 +531,18 @@
       ]
     },
     {
+      "address": "0x00520260",
+      "size": 31,
+      "symbol": "@FUN_00520260@12",
+      "source": "src/matched/engine/bank_0015_flags_setter2.cpp",
+      "kind": "flag_setter",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
       "address": "0x00528af0",
       "size": 5,
       "symbol": "_FUN_00528af0",
@@ -556,6 +568,18 @@
       "size": 31,
       "symbol": "@FUN_00520230@12",
       "source": "src/matched/engine/bank_0015_flags_setter.cpp",
+      "kind": "flag_setter",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x0052c6d0",
+      "size": 31,
+      "symbol": "@FUN_00520260@12",
+      "source": "src/matched/engine/bank_0015_flags_setter2.cpp",
       "kind": "flag_setter",
       "flags": [
         "/O2",
@@ -616,6 +640,18 @@
       "size": 31,
       "symbol": "@FUN_00520230@12",
       "source": "src/matched/engine/bank_0015_flags_setter.cpp",
+      "kind": "flag_setter",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x0053fdd0",
+      "size": 31,
+      "symbol": "@FUN_00520260@12",
+      "source": "src/matched/engine/bank_0015_flags_setter2.cpp",
       "kind": "flag_setter",
       "flags": [
         "/O2",
