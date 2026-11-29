@@ -352,9 +352,10 @@ function isPaddingBody(body: Buffer): boolean {
 function isFrameFunclet(body: Buffer): boolean {
   return (
     body.length >= 8 &&
-    body[0] === 0x8d &&
+    body.length <= 24 &&
     body[body.length - 6] === 0xff &&
-    body[body.length - 5] === 0x25
+    body[body.length - 5] === 0x25 &&
+    (body[1] === 0x4d || body[1] === 0x8d)
   );
 }
 

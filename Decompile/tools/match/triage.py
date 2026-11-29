@@ -69,10 +69,10 @@ def is_frame_funclet(body: bytes) -> bool:
     section 10.
     """
     return (
-        len(body) >= 8
-        and body[0] == 0x8D
+        8 <= len(body) <= 24
         and body[-6] == 0xFF
         and body[-5] == 0x25
+        and body[1] in (0x4D, 0x8D)  # [ebp-disp8] / [ebp-disp32]
     )
 
 
