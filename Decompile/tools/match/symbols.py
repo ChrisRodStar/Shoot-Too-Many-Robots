@@ -25,6 +25,7 @@ class Resolver:
                  extra: dict[str, int] | None = None):
         self.pe = pe
         self.by_name: dict[str, int] = {}
+        self.extra: dict[str, int] = {}
 
         if units_path and Path(units_path).is_file():
             data = json.loads(Path(units_path).read_text(encoding="utf-8"))
@@ -74,6 +75,8 @@ class Resolver:
 
     def resolve(self, name: str) -> int | None:
         for cand in self._variants(name):
+            if cand in self.extra:
+                return self.extra[cand]
             if cand in self.by_name:
                 return self.by_name[cand]
         m = re.search(r"(?:FUN|sub)_([0-9A-Fa-f]{8})", name)
@@ -90,13 +93,19 @@ class Resolver:
         one win. The copy is cheap: the units/exports/imports table is shared,
         and only the names in ``extra`` are overridden.
         """
+        # Most entries override nothing, and copying a ~190k-entry dict per
+        # entry costs seconds across a full verify. No overrides means the base
+        # resolver is already the answer.
+        if not extra:
+            return self
         other = object.__new__(Resolver)
         other.pe = self.pe
-        other.by_name = dict(self.by_name)
-        for name, va in extra.items():
-            # The entry's binding is explicit, so it overrides whatever the
-            # units/exports/imports tables already said for that name.
-            other.by_name[name] = va if isinstance(va, int) else int(va, 16)
+        # Share the base table and keep the overrides separate: a deep copy of a
+        # ~190k-entry dict per entry is what made a full verify take seconds.
+        other.by_name = self.by_name
+        other.extra = {name: (va if isinstance(va, int) else int(va, 16))
+                       for name, va in extra.items()}
+        other._data_cache = getattr(self, "_data_cache", {})
         return other
 
     def resolve_data(self, coff: Coff, sym, addend: int, length: int = 16) -> int | None:
@@ -111,9 +120,20 @@ class Resolver:
         blob = sec.data[off:off + length]
         if len(blob) < 4:
             return None
-        # A longer probe is safer; trim to what is available.
+        cache = getattr(self, "_data_cache", None)
+        if cache is None:
+            cache = self._data_cache = {}
+        # A longer probe is safer; trim to what is available. The result depends
+        # only on the image and the probe bytes, so it is safe to reuse across
+        # entries - the same global is resolved by many functions.
         for probe in (blob, blob[:8], blob[:4]):
             if len(probe) < 4:
+                continue
+            key = bytes(probe)
+            if key in cache:
+                found = cache[key]
+                if found is not None:
+                    return found
                 continue
             hits: list[int] = []
             for s in self.pe.sections:
@@ -132,5 +152,7 @@ class Resolver:
                 if len(hits) > 3:
                     break
             if len(hits) == 1:
+                cache[key] = hits[0]
                 return hits[0]
+            cache[key] = None
         return None
