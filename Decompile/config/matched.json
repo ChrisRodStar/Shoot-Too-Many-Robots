@@ -2531,6 +2531,18 @@
       ]
     },
     {
+      "address": "0x005cdfb0",
+      "size": 5,
+      "symbol": "@FUN_005cdfb0@12",
+      "source": "src/matched/engine/cluster_zero4_w2.c",
+      "kind": "zero_ret4",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
       "address": "0x005cdfc0",
       "size": 3,
       "symbol": "_cluster_zero",
@@ -2670,6 +2682,18 @@
       "kind": "tail_thunk",
       "target": "0x0064a990",
       "note": "single jmp; ABI passthrough, signature not reconstructed"
+    },
+    {
+      "address": "0x00651e30",
+      "size": 5,
+      "symbol": "@FUN_005cdfb0@12",
+      "source": "src/matched/engine/cluster_zero4_w2.c",
+      "kind": "zero_ret4",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
     },
     {
       "address": "0x00658a00",
@@ -3085,6 +3109,18 @@
       "symbol": "@FUN_006c7bb0@8",
       "source": "src/matched/engine/cluster_get12_w2.c",
       "kind": "field_get12",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x00715410",
+      "size": 5,
+      "symbol": "@FUN_005cdfb0@12",
+      "source": "src/matched/engine/cluster_zero4_w2.c",
+      "kind": "zero_ret4",
       "flags": [
         "/O2",
         "/TC",
