@@ -3312,6 +3312,18 @@
       "note": "single jmp; ABI passthrough, signature not reconstructed"
     },
     {
+      "address": "0x006f4e70",
+      "size": 9,
+      "symbol": "@FUN_006f4e70@8",
+      "source": "src/matched/engine/bank_0051_clear_word.c",
+      "kind": "clear_word",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
       "address": "0x006f5220",
       "size": 5,
       "symbol": "_FUN_006f5220",
@@ -3350,6 +3362,18 @@
       "symbol": "@cluster_this@8",
       "source": "src/matched/engine/cluster_this.c",
       "kind": "return_receiver",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x0070d9c0",
+      "size": 9,
+      "symbol": "@FUN_006f4e70@8",
+      "source": "src/matched/engine/bank_0051_clear_word.c",
+      "kind": "clear_word",
       "flags": [
         "/O2",
         "/TC",
@@ -3593,6 +3617,18 @@
       "symbol": "_FUN_00728150@20",
       "source": "src/matched/engine/cluster_ret20_w2.c",
       "kind": "ret20",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x0072aa60",
+      "size": 9,
+      "symbol": "@FUN_006f4e70@8",
+      "source": "src/matched/engine/bank_0051_clear_word.c",
+      "kind": "clear_word",
       "flags": [
         "/O2",
         "/TC",
