@@ -410,6 +410,18 @@
       ]
     },
     {
+      "address": "0x004f2f30",
+      "size": 3,
+      "symbol": "_FUN_004f2f30",
+      "source": "src/matched/engine/cluster_floatzero_w2.c",
+      "kind": "floatzero",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
       "address": "0x004f99c0",
       "size": 5,
       "symbol": "_FUN_004f99c0",
@@ -454,6 +466,18 @@
       "symbol": "_FUN_0052aed0@28",
       "source": "src/matched/engine/cluster_ret28_w2.c",
       "kind": "empty_ret28",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x005303c0",
+      "size": 3,
+      "symbol": "_FUN_004f2f30",
+      "source": "src/matched/engine/cluster_floatzero_w2.c",
+      "kind": "floatzero",
       "flags": [
         "/O2",
         "/TC",
