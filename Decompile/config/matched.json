@@ -3856,6 +3856,18 @@
       ]
     },
     {
+      "address": "0x00753880",
+      "size": 10,
+      "symbol": "@FUN_00753880@8",
+      "source": "src/matched/engine/bank_0059_dispatch_3.cpp",
+      "kind": "virtual_dispatch",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
       "address": "0x00754fd0",
       "size": 5,
       "symbol": "_FUN_00754fd0",
@@ -3941,6 +3953,18 @@
       "size": 10,
       "symbol": "@FUN_00753870@8",
       "source": "src/matched/engine/bank_0059_dispatch_2.cpp",
+      "kind": "virtual_dispatch",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x00760df0",
+      "size": 10,
+      "symbol": "@FUN_00753880@8",
+      "source": "src/matched/engine/bank_0059_dispatch_3.cpp",
       "kind": "virtual_dispatch",
       "flags": [
         "/O2",
@@ -4058,6 +4082,18 @@
       "size": 10,
       "symbol": "@FUN_00753870@8",
       "source": "src/matched/engine/bank_0059_dispatch_2.cpp",
+      "kind": "virtual_dispatch",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x0077d9f0",
+      "size": 10,
+      "symbol": "@FUN_00753880@8",
+      "source": "src/matched/engine/bank_0059_dispatch_3.cpp",
       "kind": "virtual_dispatch",
       "flags": [
         "/O2",
