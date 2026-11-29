@@ -34,8 +34,12 @@ fi
 trap 'rmdir "$lock" 2>/dev/null || true' EXIT
 
 # --- budget ----------------------------------------------------------------
+# Only free-model requests draw on the daily allowance; the orchestrator runs on
+# a paid model and must not be counted here (it also must not be spent freely).
 used=$(sqlite3 "$db" "select count(*) from session_message
-  where type='assistant' and time_created > (strftime('%s','now','utc','start of day'))*1000;" 2>/dev/null || echo 0)
+  where type='assistant'
+    and json_extract(data,'$.model.id') = 'deepseek-v4.1-flash-free'
+    and time_created > (strftime('%s','now','utc','start of day'))*1000;" 2>/dev/null || echo 0)
 case "$used" in ''|*[!0-9]*) used=0 ;; esac
 if [ "$used" -ge "$cap" ]; then
   say "budget $used/$cap used; not feeding"
