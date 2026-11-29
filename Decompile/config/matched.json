@@ -281,6 +281,30 @@
       "kind": "leaf"
     },
     {
+      "address": "0x0049eb40",
+      "size": 6,
+      "symbol": "_FUN_0049eb40",
+      "source": "src/matched/engine/bank_0008_worker3.c",
+      "kind": "constant_return",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x0049eb50",
+      "size": 6,
+      "symbol": "_FUN_0049eb40",
+      "source": "src/matched/engine/bank_0008_worker3.c",
+      "kind": "constant_return",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
       "address": "0x0049edb0",
       "size": 3,
       "symbol": "_cluster_zero",
@@ -3478,6 +3502,18 @@
       "kind": "tail_thunk",
       "target": "0x00754570",
       "note": "single jmp; ABI passthrough, signature not reconstructed"
+    },
+    {
+      "address": "0x00759b20",
+      "size": 6,
+      "symbol": "_FUN_0049eb40",
+      "source": "src/matched/engine/bank_0008_worker3.c",
+      "kind": "constant_return",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
     },
     {
       "address": "0x0075d5b0",
