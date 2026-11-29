@@ -240,6 +240,18 @@
       "note": "single jmp; ABI passthrough, signature not reconstructed"
     },
     {
+      "address": "0x00496aa0",
+      "size": 5,
+      "symbol": "@FUN_00496aa0@8",
+      "source": "src/matched/engine/cluster_set_w2.c",
+      "kind": "field_set_25",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
       "address": "0x00498ef0",
       "size": 5,
       "symbol": "_FUN_00498ef0",
@@ -766,6 +778,30 @@
       "symbol": "@cluster_ret4@12",
       "source": "src/matched/engine/cluster_ret4.c",
       "kind": "empty_slot",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x005a3270",
+      "size": 5,
+      "symbol": "@FUN_00496aa0@8",
+      "source": "src/matched/engine/cluster_set_w2.c",
+      "kind": "field_set_25",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x005a4c30",
+      "size": 5,
+      "symbol": "@FUN_00496aa0@8",
+      "source": "src/matched/engine/cluster_set_w2.c",
+      "kind": "field_set_25",
       "flags": [
         "/O2",
         "/TC",
@@ -3038,6 +3074,18 @@
       "symbol": "_cluster_true",
       "source": "src/matched/engine/cluster_true.c",
       "kind": "return_true",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x00760ad0",
+      "size": 5,
+      "symbol": "@FUN_00496aa0@8",
+      "source": "src/matched/engine/cluster_set_w2.c",
+      "kind": "field_set_25",
       "flags": [
         "/O2",
         "/TC",
@@ -16656,6 +16704,18 @@
       "symbol": "@cluster_false8@16",
       "source": "src/matched/engine/cluster_false8.c",
       "kind": "return_false",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008feb40",
+      "size": 5,
+      "symbol": "@FUN_00496aa0@8",
+      "source": "src/matched/engine/cluster_set_w2.c",
+      "kind": "field_set_25",
       "flags": [
         "/O2",
         "/TC",
