@@ -914,6 +914,23 @@
       ]
     },
     {
+      "address": "0x0077c670",
+      "size": 178,
+      "symbol": "?on_trigger@PhysXTriggerCallback@@QAEXPAX0I@Z",
+      "source": "src/matched/engine/bank_0062_physx_trigger_callback.cpp",
+      "kind": "physx_trigger_callback",
+      "note": "Validate both PhysX user-data handles and enqueue the trigger event.",
+      "relocations": {
+        "?trigger_handle_table@@3PAIA": "0x00c0f190",
+        "?enqueue@PhysXTriggerQueue@@QAEXPAI@Z": "0x0077c620"
+      },
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
       "address": "0x0077c730",
       "size": 318,
       "symbol": "?process@TriggerDispatcher@@QAE_NXZ",
