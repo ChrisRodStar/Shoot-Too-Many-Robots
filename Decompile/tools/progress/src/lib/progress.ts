@@ -210,7 +210,7 @@ interface ProgressCache {
   value: ProgressResult;
 }
 
-const PROGRESS_CACHE_VERSION = 3;
+const PROGRESS_CACHE_VERSION = 4;
 
 const globalForCache = globalThis as typeof globalThis & {
   __smrProgressCache?: ProgressCache;
@@ -933,6 +933,12 @@ export function loadProgress(): ProgressResult {
 
   const statusFile = agentStatusPath(root);
   if (existsSync(statusFile)) watched.push(statusFile);
+
+  const orchestrationFile = orchestrationPath(root);
+  if (existsSync(orchestrationFile)) watched.push(orchestrationFile);
+
+  const quotaFile = quotaPath(root);
+  if (existsSync(quotaFile)) watched.push(quotaFile);
 
   const summaryFile = verificationSummaryPath(root);
   if (existsSync(summaryFile)) watched.push(summaryFile);
