@@ -180,7 +180,8 @@ void __fastcall FUN_0070d9f0(long *self, int unused)
 }
 
 /* Constant data pointers: return the address of a fixed object. */
-extern char data_9e7bd4;extern char data_9dba08;
+extern char data_9e7bd4;
+extern char data_9dba08;
 extern char data_9e7c94;
 extern char data_9e7d04;
 extern char data_9e7d70;

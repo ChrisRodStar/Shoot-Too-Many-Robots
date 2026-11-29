@@ -297,6 +297,18 @@
       ]
     },
     {
+      "address": "0x0044da80",
+      "size": 4,
+      "symbol": "@FUN_0044da80@8",
+      "source": "src/matched/engine/w1_accessors2.c",
+      "kind": "field_accessor",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
       "address": "0x004767c0",
       "size": 9,
       "symbol": "@FUN_004767c0@8",
@@ -325,6 +337,18 @@
       "size": 4,
       "symbol": "@FUN_0047ee00@8",
       "source": "src/matched/engine/bank_0005_accessor_0047ee00.c",
+      "kind": "field_accessor",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x0047ee10",
+      "size": 4,
+      "symbol": "@FUN_0047ee10@8",
+      "source": "src/matched/engine/w2_accessors2.c",
       "kind": "field_accessor",
       "flags": [
         "/O2",
@@ -389,6 +413,18 @@
       "symbol": "@FUN_0049b3d0@8",
       "source": "src/matched/engine/bank_0008_accessor_0049b3d0.c",
       "kind": "field_accessor",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x0049e7d0",
+      "size": 6,
+      "symbol": "_FUN_0049e7d0",
+      "source": "src/matched/engine/w3_consts2.c",
+      "kind": "constant",
       "flags": [
         "/O2",
         "/TC",
@@ -657,6 +693,18 @@
       ]
     },
     {
+      "address": "0x004f02d0",
+      "size": 6,
+      "symbol": "_FUN_004f02d0",
+      "source": "src/matched/engine/w3_consts2.c",
+      "kind": "constant",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
       "address": "0x004f02e0",
       "size": 4,
       "symbol": "@FUN_0044da40@8",
@@ -703,6 +751,18 @@
       "size": 4,
       "symbol": "@FUN_0051ecd0@8",
       "source": "src/matched/engine/w1_accessors.c",
+      "kind": "field_accessor",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x0051ece0",
+      "size": 4,
+      "symbol": "@FUN_0051ece0@8",
+      "source": "src/matched/engine/w1_accessors2.c",
       "kind": "field_accessor",
       "flags": [
         "/O2",
@@ -1071,6 +1131,18 @@
         "_begin_items": "0x00adaa84",
         "_end_items": "0x00adaa88"
       }
+    },
+    {
+      "address": "0x0057b6f0",
+      "size": 4,
+      "symbol": "@FUN_0057b6f0@8",
+      "source": "src/matched/engine/w1_accessors2.c",
+      "kind": "field_accessor",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
     },
     {
       "address": "0x0057b770",
@@ -1620,6 +1692,18 @@
       ]
     },
     {
+      "address": "0x0058b920",
+      "size": 4,
+      "symbol": "@FUN_0058b920@8",
+      "source": "src/matched/engine/w2_accessors2.c",
+      "kind": "field_accessor",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
       "address": "0x0058b930",
       "size": 7,
       "symbol": "@FUN_0058b930@8",
@@ -1709,6 +1793,18 @@
       "symbol": "@FUN_0059d760@8",
       "source": "src/matched/engine/cluster_get68_w2.c",
       "kind": "field_get68",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x0059d930",
+      "size": 4,
+      "symbol": "@FUN_0059d930@8",
+      "source": "src/matched/engine/w1_accessors2.c",
+      "kind": "field_accessor",
       "flags": [
         "/O2",
         "/TC",
@@ -3798,6 +3894,18 @@
       ]
     },
     {
+      "address": "0x005d1020",
+      "size": 4,
+      "symbol": "@FUN_005d1020@8",
+      "source": "src/matched/engine/w1_accessors2.c",
+      "kind": "field_accessor",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
       "address": "0x005d27a0",
       "size": 6,
       "symbol": "@FUN_005d27a0@8",
@@ -3829,6 +3937,18 @@
       "kind": "tail_thunk",
       "target": "0x0083e178",
       "note": "single jmp; ABI passthrough, signature not reconstructed"
+    },
+    {
+      "address": "0x005deaf0",
+      "size": 4,
+      "symbol": "@FUN_005deaf0@8",
+      "source": "src/matched/engine/w1_accessors2.c",
+      "kind": "field_accessor",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
     },
     {
       "address": "0x005df560",
@@ -3885,6 +4005,18 @@
       ]
     },
     {
+      "address": "0x005e5210",
+      "size": 6,
+      "symbol": "_FUN_005e5210",
+      "source": "src/matched/engine/w3_consts2.c",
+      "kind": "constant",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
       "address": "0x005f1970",
       "size": 3,
       "symbol": "_FUN_005f1970@16",
@@ -3904,6 +4036,18 @@
       "kind": "tail_thunk",
       "target": "0x005f39d0",
       "note": "single jmp; ABI passthrough, signature not reconstructed"
+    },
+    {
+      "address": "0x005f9410",
+      "size": 4,
+      "symbol": "@FUN_005f9410@8",
+      "source": "src/matched/engine/w1_accessors2.c",
+      "kind": "field_accessor",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
     },
     {
       "address": "0x005faa60",
@@ -3951,6 +4095,18 @@
       ]
     },
     {
+      "address": "0x00610330",
+      "size": 4,
+      "symbol": "@FUN_00610330@8",
+      "source": "src/matched/engine/w2_accessors2.c",
+      "kind": "field_accessor",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
       "address": "0x0061ab40",
       "size": 5,
       "symbol": "_FUN_0061ab40",
@@ -3958,6 +4114,18 @@
       "kind": "tail_thunk",
       "target": "0x0061aad0",
       "note": "single jmp; ABI passthrough, signature not reconstructed"
+    },
+    {
+      "address": "0x0061b0b0",
+      "size": 6,
+      "symbol": "_FUN_0061b0b0",
+      "source": "src/matched/engine/w3_consts2.c",
+      "kind": "constant",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
     },
     {
       "address": "0x0061b730",
@@ -3989,6 +4157,18 @@
       "symbol": "@FUN_0061e8c0@12",
       "source": "src/matched/engine/bank_0036_return_one.c",
       "kind": "constant_return",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x0061fb10",
+      "size": 6,
+      "symbol": "_FUN_0061fb10",
+      "source": "src/matched/engine/w3_consts2.c",
+      "kind": "constant",
       "flags": [
         "/O2",
         "/TC",
@@ -4065,6 +4245,18 @@
       ]
     },
     {
+      "address": "0x006491e0",
+      "size": 6,
+      "symbol": "_FUN_006491e0",
+      "source": "src/matched/engine/w3_consts2.c",
+      "kind": "constant",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
       "address": "0x0064aa00",
       "size": 5,
       "symbol": "_FUN_0064aa00",
@@ -4079,6 +4271,18 @@
       "symbol": "@FUN_005cdfb0@12",
       "source": "src/matched/engine/cluster_zero4_w2.c",
       "kind": "zero_ret4",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x00652a20",
+      "size": 6,
+      "symbol": "_FUN_00652a20",
+      "source": "src/matched/engine/w3_consts2.c",
+      "kind": "constant",
       "flags": [
         "/O2",
         "/TC",
@@ -4104,6 +4308,18 @@
       "note": "single jmp; ABI passthrough, signature not reconstructed"
     },
     {
+      "address": "0x00670330",
+      "size": 6,
+      "symbol": "_FUN_00670330",
+      "source": "src/matched/engine/w3_consts2.c",
+      "kind": "constant",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
       "address": "0x006746a0",
       "size": 6,
       "symbol": "_FUN_0049edc0",
@@ -4123,6 +4339,54 @@
       "kind": "tail_thunk",
       "target": "0x006780c0",
       "note": "single jmp; ABI passthrough, signature not reconstructed"
+    },
+    {
+      "address": "0x00678d50",
+      "size": 6,
+      "symbol": "_FUN_00678d50",
+      "source": "src/matched/engine/w3_consts2.c",
+      "kind": "constant",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x0067c620",
+      "size": 4,
+      "symbol": "@FUN_0067c620@8",
+      "source": "src/matched/engine/w1_accessors2.c",
+      "kind": "field_accessor",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x00684bb0",
+      "size": 6,
+      "symbol": "_FUN_00684bb0",
+      "source": "src/matched/engine/w3_consts2.c",
+      "kind": "constant",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x00690ed0",
+      "size": 4,
+      "symbol": "@FUN_00690ed0@8",
+      "source": "src/matched/engine/w2_accessors2.c",
+      "kind": "field_accessor",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
     },
     {
       "address": "0x00690f60",
@@ -4201,6 +4465,30 @@
       "kind": "tail_thunk",
       "target": "0x006967e0",
       "note": "single jmp; ABI passthrough, signature not reconstructed"
+    },
+    {
+      "address": "0x00696cc0",
+      "size": 4,
+      "symbol": "@FUN_00696cc0@8",
+      "source": "src/matched/engine/w1_accessors2.c",
+      "kind": "field_accessor",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x006973d0",
+      "size": 4,
+      "symbol": "@FUN_006973d0@8",
+      "source": "src/matched/engine/w2_accessors2.c",
+      "kind": "field_accessor",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
     },
     {
       "address": "0x00698cf0",
@@ -4927,6 +5215,18 @@
       ]
     },
     {
+      "address": "0x00717080",
+      "size": 4,
+      "symbol": "@FUN_00717080@8",
+      "source": "src/matched/engine/w1_accessors2.c",
+      "kind": "field_accessor",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
       "address": "0x00717250",
       "size": 7,
       "symbol": "@FUN_00717250@8",
@@ -5113,6 +5413,18 @@
       "note": "single jmp; ABI passthrough, signature not reconstructed"
     },
     {
+      "address": "0x00728130",
+      "size": 4,
+      "symbol": "@FUN_00728130@8",
+      "source": "src/matched/engine/w1_accessors2.c",
+      "kind": "field_accessor",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
       "address": "0x00728150",
       "size": 3,
       "symbol": "_FUN_00728150@20",
@@ -5224,6 +5536,18 @@
       ]
     },
     {
+      "address": "0x007481a0",
+      "size": 4,
+      "symbol": "@FUN_007481a0@8",
+      "source": "src/matched/engine/w1_accessors2.c",
+      "kind": "field_accessor",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
       "address": "0x007481d0",
       "size": 4,
       "symbol": "@FUN_007481d0@8",
@@ -5288,6 +5612,30 @@
       ]
     },
     {
+      "address": "0x0074bcc0",
+      "size": 4,
+      "symbol": "@FUN_0074bcc0@8",
+      "source": "src/matched/engine/w1_accessors2.c",
+      "kind": "field_accessor",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x0074bcd0",
+      "size": 4,
+      "symbol": "@FUN_0074bcd0@8",
+      "source": "src/matched/engine/w2_accessors2.c",
+      "kind": "field_accessor",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
       "address": "0x0074d730",
       "size": 5,
       "symbol": "_FUN_0074d730",
@@ -5316,6 +5664,18 @@
       "kind": "tail_thunk",
       "target": "0x0074ff50",
       "note": "single jmp; ABI passthrough, signature not reconstructed"
+    },
+    {
+      "address": "0x00752980",
+      "size": 6,
+      "symbol": "_FUN_00752980",
+      "source": "src/matched/engine/w3_consts2.c",
+      "kind": "constant",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
     },
     {
       "address": "0x00752be0",
@@ -5479,6 +5839,30 @@
       "flags": [
         "/O2",
         "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x00763590",
+      "size": 4,
+      "symbol": "@FUN_00763590@8",
+      "source": "src/matched/engine/w1_accessors2.c",
+      "kind": "field_accessor",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x00763660",
+      "size": 4,
+      "symbol": "@FUN_00763660@8",
+      "source": "src/matched/engine/w2_accessors2.c",
+      "kind": "field_accessor",
+      "flags": [
+        "/O2",
+        "/TC",
         "/MD"
       ]
     },
@@ -5775,6 +6159,18 @@
       "relocations": {
         "_bank64_data_00795160": "0xa12eac"
       },
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x007951b0",
+      "size": 6,
+      "symbol": "_FUN_007951b0",
+      "source": "src/matched/engine/w3_consts2.c",
+      "kind": "constant",
       "flags": [
         "/O2",
         "/TC",
@@ -10428,6 +10824,18 @@
       "note": "single jmp; ABI passthrough, signature not reconstructed"
     },
     {
+      "address": "0x007a2930",
+      "size": 4,
+      "symbol": "@FUN_007a2930@8",
+      "source": "src/matched/engine/w1_accessors2.c",
+      "kind": "field_accessor",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
       "address": "0x007a68a0",
       "size": 5,
       "symbol": "@cluster_false4@12",
@@ -12314,6 +12722,18 @@
       ]
     },
     {
+      "address": "0x007ef700",
+      "size": 4,
+      "symbol": "@FUN_007ef700@8",
+      "source": "src/matched/engine/w2_accessors2.c",
+      "kind": "field_accessor",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
       "address": "0x007ef710",
       "size": 4,
       "symbol": "@FUN_0059d940@8",
@@ -12505,6 +12925,18 @@
       "symbol": "@FUN_008270e0@8",
       "source": "src/matched/engine/w3_tiny.c",
       "kind": "accessor",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008270f0",
+      "size": 4,
+      "symbol": "@FUN_008270f0@8",
+      "source": "src/matched/engine/w1_accessors2.c",
+      "kind": "field_accessor",
       "flags": [
         "/O2",
         "/TC",
@@ -13364,6 +13796,18 @@
       "symbol": "@cluster_ret4@12",
       "source": "src/matched/engine/cluster_ret4.c",
       "kind": "empty_slot",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x0089ce90",
+      "size": 4,
+      "symbol": "@FUN_0089ce90@8",
+      "source": "src/matched/engine/w1_accessors2.c",
+      "kind": "field_accessor",
       "flags": [
         "/O2",
         "/TC",
@@ -20129,6 +20573,30 @@
       ]
     },
     {
+      "address": "0x008fe030",
+      "size": 4,
+      "symbol": "@FUN_008fe030@8",
+      "source": "src/matched/engine/w1_accessors2.c",
+      "kind": "field_accessor",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008fe120",
+      "size": 4,
+      "symbol": "@FUN_008fe120@8",
+      "source": "src/matched/engine/w2_accessors2.c",
+      "kind": "field_accessor",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
       "address": "0x008fe730",
       "size": 10,
       "symbol": "@FUN_006ceef0@12",
@@ -20262,6 +20730,30 @@
       "size": 4,
       "symbol": "@FUN_0091a7b0@8",
       "source": "src/matched/engine/w1_accessors.c",
+      "kind": "field_accessor",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x0091a7c0",
+      "size": 4,
+      "symbol": "@FUN_0091a7c0@8",
+      "source": "src/matched/engine/w1_accessors2.c",
+      "kind": "field_accessor",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x0091a7d0",
+      "size": 4,
+      "symbol": "@FUN_0091a7d0@8",
+      "source": "src/matched/engine/w2_accessors2.c",
       "kind": "field_accessor",
       "flags": [
         "/O2",
@@ -20508,6 +21000,21 @@
       ],
       "relocations": {
         "_g_ada994": "0xada994"
+      }
+    },
+    {
+      "address": "0x00984340",
+      "size": 8,
+      "symbol": "_FUN_00984340",
+      "source": "src/matched/engine/w2_chunk.c",
+      "kind": "asm_verified",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ],
+      "relocations": {
+        "_FUN_0044c2d0": "0x44c2d0"
       }
     },
     {
