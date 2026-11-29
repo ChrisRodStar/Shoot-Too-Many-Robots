@@ -34,6 +34,30 @@
       "note": "single jmp; ABI passthrough, signature not reconstructed"
     },
     {
+      "address": "0x00403720",
+      "size": 3,
+      "symbol": "_cluster_false",
+      "source": "src/matched/engine/cluster_false.c",
+      "kind": "return_false",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x00403730",
+      "size": 3,
+      "symbol": "_cluster_false",
+      "source": "src/matched/engine/cluster_false.c",
+      "kind": "return_false",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
       "address": "0x00403740",
       "size": 3,
       "symbol": "_FUN_00403740",
@@ -254,6 +278,18 @@
       ]
     },
     {
+      "address": "0x004ef880",
+      "size": 3,
+      "symbol": "_cluster_false",
+      "source": "src/matched/engine/cluster_false.c",
+      "kind": "return_false",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
       "address": "0x004ef8c0",
       "size": 3,
       "symbol": "@cluster_ret4@12",
@@ -403,6 +439,18 @@
       "symbol": "@cluster_ret4@12",
       "source": "src/matched/engine/cluster_ret4.c",
       "kind": "empty_slot",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x0056abd0",
+      "size": 3,
+      "symbol": "_cluster_false",
+      "source": "src/matched/engine/cluster_false.c",
+      "kind": "return_false",
       "flags": [
         "/O2",
         "/TC",
@@ -2528,6 +2576,18 @@
       "note": "single jmp; ABI passthrough, signature not reconstructed"
     },
     {
+      "address": "0x006f62f0",
+      "size": 3,
+      "symbol": "_cluster_false",
+      "source": "src/matched/engine/cluster_false.c",
+      "kind": "return_false",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
       "address": "0x007134c0",
       "size": 5,
       "symbol": "_FUN_007134c0",
@@ -2750,6 +2810,18 @@
       "symbol": "_cluster_true",
       "source": "src/matched/engine/cluster_true.c",
       "kind": "return_true",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x00773220",
+      "size": 3,
+      "symbol": "_cluster_false",
+      "source": "src/matched/engine/cluster_false.c",
+      "kind": "return_false",
       "flags": [
         "/O2",
         "/TC",
@@ -16051,6 +16123,18 @@
       ]
     },
     {
+      "address": "0x008f9f40",
+      "size": 3,
+      "symbol": "_cluster_false",
+      "source": "src/matched/engine/cluster_false.c",
+      "kind": "return_false",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
       "address": "0x008fa510",
       "size": 5,
       "symbol": "@cluster_true4@12",
@@ -16135,6 +16219,30 @@
       ]
     },
     {
+      "address": "0x008fab00",
+      "size": 3,
+      "symbol": "_cluster_false",
+      "source": "src/matched/engine/cluster_false.c",
+      "kind": "return_false",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008fab10",
+      "size": 3,
+      "symbol": "_cluster_false",
+      "source": "src/matched/engine/cluster_false.c",
+      "kind": "return_false",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
       "address": "0x008fab40",
       "size": 5,
       "symbol": "@cluster_false8@16",
@@ -16200,6 +16308,18 @@
       "symbol": "@cluster_ret4@12",
       "source": "src/matched/engine/cluster_ret4.c",
       "kind": "empty_slot",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x009047c0",
+      "size": 3,
+      "symbol": "_cluster_false",
+      "source": "src/matched/engine/cluster_false.c",
+      "kind": "return_false",
       "flags": [
         "/O2",
         "/TC",
