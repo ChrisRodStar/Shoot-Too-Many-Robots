@@ -869,6 +869,58 @@
       "note": "single jmp; ABI passthrough, signature not reconstructed"
     },
     {
+      "address": "0x0077c5f0",
+      "size": 40,
+      "symbol": "_FUN_0077c5f0",
+      "source": "src/matched/engine/bank_0062_trigger_flags.cpp",
+      "kind": "trigger_flags",
+      "note": "Map the three low PhysX trigger-status bits into listener flags.",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x0077c620",
+      "size": 75,
+      "symbol": "?enqueue@TriggerEventQueue@@QAEXPAI@Z",
+      "source": "src/matched/engine/bank_0062_trigger_queue.cpp",
+      "kind": "trigger_queue",
+      "note": "Enqueue a copied trigger event on the intrusive queue; allocation binding verified.",
+      "relocations": {
+        "??2@YAPAXII@Z": "0x00820e90"
+      },
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x0077c730",
+      "size": 318,
+      "symbol": "?process@TriggerDispatcher@@QAE_NXZ",
+      "source": "src/matched/engine/bank_0062_trigger_dispatch.cpp",
+      "kind": "trigger_dispatch",
+      "note": "Pop one queued trigger event, validate both handles and notify matching listeners.",
+      "relocations": {
+        "_release_trigger_node": "0x00821090",
+        "?trigger_handles@@3PAUTriggerHandleEntry@@A": "0x00c0f190",
+        "?count@TriggerTarget@@QAEIXZ": "0x00720de0",
+        "?trigger_listener_type@@3HA": "0x00ac3ff8",
+        "?trigger_source_type@@3HA": "0x00ab963c",
+        "?get@TriggerTarget@@QAEPAXI@Z": "0x00720df0",
+        "___RTDynamicCast": "0x0083dd6a",
+        "_convert_trigger_flags": "0x0077c5f0"
+      },
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
       "address": "0x007877d0",
       "size": 5,
       "symbol": "_FUN_007877d0",
