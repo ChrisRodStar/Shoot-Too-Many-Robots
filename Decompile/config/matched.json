@@ -3114,6 +3114,18 @@
       ]
     },
     {
+      "address": "0x006ceef0",
+      "size": 10,
+      "symbol": "@FUN_006ceef0@12",
+      "source": "src/matched/engine/bank_0049_store_field.c",
+      "kind": "field_store",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
       "address": "0x006e4610",
       "size": 3,
       "symbol": "@FUN_006e4610@8",
@@ -3362,6 +3374,18 @@
       "symbol": "@cluster_this@8",
       "source": "src/matched/engine/cluster_this.c",
       "kind": "return_receiver",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x007067a0",
+      "size": 10,
+      "symbol": "@FUN_006ceef0@12",
+      "source": "src/matched/engine/bank_0049_store_field.c",
+      "kind": "field_store",
       "flags": [
         "/O2",
         "/TC",
@@ -17986,6 +18010,18 @@
       "symbol": "@cluster_false8@16",
       "source": "src/matched/engine/cluster_false8.c",
       "kind": "return_false",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008fe730",
+      "size": 10,
+      "symbol": "@FUN_006ceef0@12",
+      "source": "src/matched/engine/bank_0049_store_field.c",
+      "kind": "field_store",
       "flags": [
         "/O2",
         "/TC",
