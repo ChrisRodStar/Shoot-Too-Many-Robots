@@ -954,6 +954,18 @@
       ]
     },
     {
+      "address": "0x00784e80",
+      "size": 7,
+      "symbol": "@FUN_00784e80@8",
+      "source": "src/matched/engine/bank_0063_getter.c",
+      "kind": "field_accessor",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
       "address": "0x007877d0",
       "size": 5,
       "symbol": "_FUN_007877d0",
