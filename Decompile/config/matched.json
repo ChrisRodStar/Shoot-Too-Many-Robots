@@ -350,6 +350,22 @@
       ]
     },
     {
+      "address": "0x004e3680",
+      "size": 36,
+      "symbol": "@FUN_004e3680@8",
+      "source": "src/matched/engine/bank_0010_objective_total.c",
+      "kind": "aggregate",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ],
+      "relocations": {
+        "_begin_items": "0x00adaa84",
+        "_end_items": "0x00adaa88"
+      }
+    },
+    {
       "address": "0x004ef860",
       "size": 3,
       "symbol": "@cluster_ret4@12",
@@ -660,6 +676,54 @@
         "/TC",
         "/MD"
       ]
+    },
+    {
+      "address": "0x00578d50",
+      "size": 36,
+      "symbol": "@FUN_004e3680@8",
+      "source": "src/matched/engine/bank_0010_objective_total.c",
+      "kind": "aggregate",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ],
+      "relocations": {
+        "_begin_items": "0x00adaa84",
+        "_end_items": "0x00adaa88"
+      }
+    },
+    {
+      "address": "0x005791d0",
+      "size": 36,
+      "symbol": "@FUN_004e3680@8",
+      "source": "src/matched/engine/bank_0010_objective_total.c",
+      "kind": "aggregate",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ],
+      "relocations": {
+        "_begin_items": "0x00adaa84",
+        "_end_items": "0x00adaa88"
+      }
+    },
+    {
+      "address": "0x0057b770",
+      "size": 36,
+      "symbol": "@FUN_004e3680@8",
+      "source": "src/matched/engine/bank_0010_objective_total.c",
+      "kind": "aggregate",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ],
+      "relocations": {
+        "_begin_items": "0x00adaa84",
+        "_end_items": "0x00adaa88"
+      }
     },
     {
       "address": "0x0057f090",
