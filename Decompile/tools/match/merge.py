@@ -10,7 +10,7 @@ Each fragment is `work/dev/match/<tag>.json` with the same shape as the real
 registry (see Decompile/docs/AGENT-WORKFLOW.md). The merger:
 
   * appends entries whose address is not already registered,
-  * refuses duplicate addresses, duplicate symbols and missing sources,
+  * refuses conflicting addresses, conflicting symbols and missing sources,
   * sorts the registry by address,
   * runs the full verifier, and restores the registry if it fails,
   * writes `work/dev/verify-summary.json` on success for the dashboard.
@@ -55,7 +55,7 @@ def main() -> int:
 
     reg = load(REG)
     existing = {e["address"].lower(): e for e in reg["functions"]}
-    symbols = {e["symbol"] for e in reg["functions"]}
+    symbols = {e["symbol"]: e for e in reg["functions"]}
 
     added: list[dict] = []
     problems: list[str] = []
@@ -83,11 +83,13 @@ def main() -> int:
                     problems.append(f"{tag}: {addr} conflicts with registry "
                                     f"({existing[addr]['symbol']} vs {e['symbol']})")
                 continue
-            if e["symbol"] in symbols:
-                problems.append(f"{tag}: {addr} duplicate symbol {e['symbol']}")
+            previous = symbols.get(e["symbol"])
+            if previous and (previous["source"] != e["source"]
+                             or previous.get("flags") != e.get("flags")):
+                problems.append(f"{tag}: {addr} conflicting symbol {e['symbol']}")
                 continue
             existing[addr] = e
-            symbols.add(e["symbol"])
+            symbols[e["symbol"]] = e
             added.append(e)
 
     print(f"{len(added)} new entries from {len(tags)} fragment(s): " + ", ".join(tags))
