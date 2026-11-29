@@ -317,6 +317,30 @@
       ]
     },
     {
+      "address": "0x0049edc0",
+      "size": 6,
+      "symbol": "_FUN_0049edc0",
+      "source": "src/matched/engine/bank_0008_return18.c",
+      "kind": "constant_return",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x0049edd0",
+      "size": 6,
+      "symbol": "_FUN_0049edc0",
+      "source": "src/matched/engine/bank_0008_return18.c",
+      "kind": "constant_return",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
       "address": "0x004dc270",
       "size": 5,
       "symbol": "_FUN_004dc270",
@@ -2932,6 +2956,18 @@
       "kind": "tail_thunk",
       "target": "0x0065f9e0",
       "note": "single jmp; ABI passthrough, signature not reconstructed"
+    },
+    {
+      "address": "0x006746a0",
+      "size": 6,
+      "symbol": "_FUN_0049edc0",
+      "source": "src/matched/engine/bank_0008_return18.c",
+      "kind": "constant_return",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
     },
     {
       "address": "0x00678700",
