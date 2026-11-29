@@ -612,6 +612,19 @@ svg {
 
 /* ---------- daily quota ---------- */
 
+.registry-integrity {
+  margin-top: 14px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  color: var(--cream);
+  background: var(--wood) url("/textures/wood.jpg");
+}
+
+.quota-head,
+.quota-meta {
+  flex-wrap: wrap;
+}
+
 .quota {
   margin-top: 14px;
   border: 1px solid var(--line);

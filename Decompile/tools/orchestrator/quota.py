@@ -28,6 +28,7 @@ import datetime
 import json
 import os
 import sys
+import tempfile
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -78,9 +79,14 @@ def fetch(key: str, timeout: int = 20) -> dict:
 
 def write(record: dict) -> None:
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    tmp = OUT.with_suffix(".json.tmp")
-    tmp.write_text(json.dumps(record, indent=2) + "\n")
-    tmp.replace(OUT)
+    stream = tempfile.NamedTemporaryFile(mode="w", dir=OUT.parent, delete=False)
+    tmp = Path(stream.name)
+    try:
+        with stream:
+            stream.write(json.dumps(record, indent=2) + "\n")
+        tmp.replace(OUT)
+    finally:
+        tmp.unlink(missing_ok=True)
 
 
 def main() -> int:

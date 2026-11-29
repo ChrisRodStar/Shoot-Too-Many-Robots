@@ -105,14 +105,13 @@ function AgentStrip({ agent = UNKNOWN_AGENT }: { agent?: AgentStatus }) {
  * feeds another wave.
  */
 function QuotaPanel({ quota }: { quota: QuotaStatus | null }) {
-  if (!quota) return null;
-  if (!quota.ok) {
+  if (!quota?.ok) {
     return (
       <section className="quota is-empty" aria-labelledby="quota-title">
         <p className="mini-label" id="quota-title">
           DAILY QUOTA · OPENROUTER FREE MODELS
         </p>
-        <p className="quota-error">{quota.error || 'quota unavailable'}</p>
+        <p className="quota-error">{quota?.error || 'Waiting for quota data'}</p>
       </section>
     );
   }
@@ -126,8 +125,8 @@ function QuotaPanel({ quota }: { quota: QuotaStatus | null }) {
       </div>
       <div className="quota-body">
         <p className="quota-value">
-          {formatInt(quota.used)}
-          <span> / {formatInt(quota.limit)}</span>
+          {formatInt(quota.remaining)}
+          <span> REQUESTS LEFT</span>
         </p>
         <Meter
           value={quota.used}
@@ -138,14 +137,17 @@ function QuotaPanel({ quota }: { quota: QuotaStatus | null }) {
         />
         <div className="quota-meta">
           <div>
-            <b>{formatInt(quota.remaining)}</b>
-            <span>REMAINING REQUESTS</span>
+            <b>{formatInt(quota.used)} / {formatInt(quota.limit)}</b>
+            <span>USED TODAY</span>
           </div>
           <div>
             <b>{quota.resetsAtLabel || '00:00 UTC'}</b>
             <span>DAILY RESET</span>
           </div>
         </div>
+        {quota.checkedAt ? (
+          <p className="side-copy dim">CHECKED {formatTimestamp(quota.checkedAt)} UTC</p>
+        ) : null}
       </div>
     </section>
   );
@@ -440,23 +442,7 @@ export default function Page() {
               )}
             </div>
 
-            <div className="side-block">
-              <p className="mini-label">REGISTRY INTEGRITY · SCOPED TO THE REGISTRY</p>
-              <p className="side-value">
-                {formatInt(verifiedCount)}
-                <span>/{formatInt(verifiedCount)}</span>
-              </p>
-              <div className="star-row" role="img" aria-label="Five out of five stars">
-                {Array.from({ length: 5 }, (_, index) => (
-                  <Star key={index} />
-                ))}
-              </div>
-              <p className="side-copy">
-                every registered entry re-verified · 0 mismatches. That is{' '}
-                {formatPercent(verifiedPct, 2)} of all {formatInt(totals.functions)}{' '}
-                functions, not {formatPercent(100)} of the project.
-              </p>
-            </div>
+            <QuotaPanel quota={data.quota} />
 
             <div className="side-meta">
               <div>
@@ -476,8 +462,6 @@ export default function Page() {
         </section>
 
         <QueuePanel plan={plan} />
-
-        <QuotaPanel quota={data.quota} />
 
         <section className="rails" aria-label="Pipeline coverage">
           <div className="rail">
@@ -576,6 +560,26 @@ export default function Page() {
                 </article>
               );
             })}
+          </div>
+        </section>
+
+        <section className="registry-integrity" aria-label="Registry integrity">
+          <div className="side-block">
+            <p className="mini-label">REGISTRY INTEGRITY · SCOPED TO THE REGISTRY</p>
+            <p className="side-value">
+              {formatInt(verifiedCount)}
+              <span>/{formatInt(verifiedCount)}</span>
+            </p>
+            <div className="star-row" role="img" aria-label="Five out of five stars">
+              {Array.from({ length: 5 }, (_, index) => (
+                <Star key={index} />
+              ))}
+            </div>
+            <p className="side-copy">
+              every registered entry re-verified · 0 mismatches. That is{' '}
+              {formatPercent(verifiedPct, 2)} of all {formatInt(totals.functions)}{' '}
+              functions, not {formatPercent(100)} of the project.
+            </p>
           </div>
         </section>
 

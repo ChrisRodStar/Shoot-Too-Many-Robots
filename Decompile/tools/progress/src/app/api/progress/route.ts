@@ -60,6 +60,19 @@ export async function GET() {
         workers: data.agent.workers,
         session: data.agent.session,
       },
+      quota: data.quota
+        ? {
+            ok: data.quota.ok,
+            used: data.quota.used,
+            limit: data.quota.limit,
+            remaining: data.quota.remaining,
+            percent: data.quota.percent,
+            resetsAt: data.quota.resetsAt,
+            resetsAtLabel: data.quota.resetsAtLabel,
+            checkedAt: data.quota.checkedAt,
+            error: data.quota.error,
+          }
+        : null,
       kinds: data.kinds,
       goal: data.plan
         ? {

@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-import { spawn } from 'node:child_process';
+import { execFile, spawn } from 'node:child_process';
+import { existsSync } from 'node:fs';
 import net from 'node:net';
 import os from 'node:os';
 import path from 'node:path';
@@ -8,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 const appRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const mode = process.argv[2] === 'start' ? 'start' : 'dev';
 const lan = process.argv.includes('--lan') || process.env.SMR_PROGRESS_LAN === '1';
-const host = lan ? '0.0.0.0' : 'localhost';
+const host = lan ? '0.0.0.0' : '127.0.0.1';
 const override = process.env.SMR_PROGRESS_PORT;
 const candidates = override ? [Number(override)] : [3000, 3001];
 
@@ -78,6 +79,21 @@ const child = spawn(
   { cwd: appRoot, env: process.env, stdio: 'inherit' },
 );
 
+// Keep the existing quota cache fresh for both the dashboard and the feeder.
+const quotaScript = path.resolve(appRoot, '../orchestrator/quota.py');
+const quotaKey = path.resolve(appRoot, '../../../work/dev/openrouter.key');
+let quotaRequest;
+function refreshQuota() {
+  if (quotaRequest || (!process.env.OPENROUTER_API_KEY && !existsSync(quotaKey))) return;
+  quotaRequest = execFile('python3', [quotaScript, '--timeout', '10'], { timeout: 15000 }, (error) => {
+    quotaRequest = undefined;
+    if (error) console.warn('OpenRouter quota refresh failed.');
+  });
+}
+refreshQuota();
+const quotaTimer = setInterval(refreshQuota, 60000);
+quotaTimer.unref();
+
 child.on('error', (error) => {
   console.error(`Failed to start Next.js: ${error.message}`);
   process.exit(1);
@@ -88,7 +104,11 @@ child.on('exit', (code) => {
 });
 
 for (const signal of ['SIGINT', 'SIGTERM']) {
-  process.on(signal, () => child.kill(signal));
+  process.on(signal, () => {
+    clearInterval(quotaTimer);
+    quotaRequest?.kill();
+    child.kill(signal);
+  });
 }
 
 console.log(`\n  SMR decomp progress → http://localhost:${port}`);
