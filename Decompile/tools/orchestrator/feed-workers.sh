@@ -43,7 +43,8 @@ if [ "$used" -ge "$cap" ]; then
 fi
 
 # --- worker list -----------------------------------------------------------
-mapfile -t threads < <(python3 - "$state_file" <<'PY' 2>/dev/null
+thread_file="$repo/work/dev/feed-workers.threads"
+python3 - "$state_file" >"$thread_file" 2>/dev/null <<'PY'
 import json, sys
 try:
     d = json.load(open(sys.argv[1]))
@@ -54,8 +55,8 @@ for w in d.get("workers", []):
     if t:
         print(t)
 PY
-)
-if [ ${#threads[@]} -eq 0 ]; then
+
+if [ ! -s "$thread_file" ]; then
   say "no workers in orchestration.json"
   exit 0
 fi
@@ -77,16 +78,15 @@ if [ "$n" -ge 8 ]; then
 fi
 
 # --- feed each idle thread -------------------------------------------------
-read -r -d '' message <<'MSG'
-CONTINUE. Next wave, same rules.
+message='CONTINUE. Next wave, same rules.
 
 Work only on addresses in your partition file (work/dev/partition/). Run triage filters only to understand a target, never to pick outside your file. Land up to 6 commits this run, easiest first. verify.py --config on your own fragment must be green before you submit. 5-shape budget per address; never register a near miss.
 
-IMPORTANT: do not run git and do not edit Decompile/config/matched.json. submit.py writes your fragment; the orchestrator merges and commits. Do not touch Decompile/tools/progress. Stop and report at 6 commits or a real blocker.
-MSG
+IMPORTANT: do not run git and do not edit Decompile/config/matched.json. submit.py writes your fragment; the orchestrator merges and commits. Do not touch Decompile/tools/progress. Stop and report at 6 commits or a real blocker.'
 
 fed=0
-for thread in "${threads[@]}"; do
+while IFS= read -r thread; do
+  [ -z "$thread" ] && continue
   status=$(t3 thread show "$thread" --json 2>/dev/null | python3 -c \
     'import json,sys; print(json.load(sys.stdin)["thread"]["status"])' 2>/dev/null)
   [ -z "$status" ] && { say "could not read $thread"; continue; }
@@ -104,5 +104,5 @@ for thread in "${threads[@]}"; do
   else
     say "send failed for $thread"
   fi
-done
+done < "$thread_file"
 say "cycle done: fed=$fed used=$used/$cap"
