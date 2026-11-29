@@ -489,6 +489,127 @@ svg {
   color: var(--cream);
 }
 
+/* ---------- agent stack + match queue ---------- */
+
+.agent-stack {
+  display: grid;
+  gap: 4px;
+  margin-top: 16px;
+}
+
+.agent-stack .agent-strip {
+  margin-top: 0;
+}
+
+.agent-strip.is-sub {
+  padding: 7px 12px;
+  border-left-color: var(--line-strong);
+  background: rgba(14, 11, 8, 0.86);
+}
+
+.agent-strip.is-sub.is-working {
+  border-left-color: var(--green);
+  background: linear-gradient(90deg, rgba(150, 202, 75, 0.06), rgba(14, 11, 8, 0.9) 40%);
+}
+
+.agent-session {
+  padding-left: 11px;
+  border-left: 1px solid var(--line);
+  color: var(--cream-mute);
+  font-family: var(--mono);
+  font-size: 8.5px;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+.queue {
+  margin-top: 18px;
+  border: 1px solid var(--line);
+  background: rgba(18, 14, 10, 0.88);
+}
+
+.queue-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.queue-head .mini-label {
+  margin: 0;
+}
+
+.queue-meta {
+  color: var(--cream-mute);
+  font-family: var(--mono);
+  font-size: 9px;
+  white-space: nowrap;
+}
+
+.queue-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.queue-row {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr) 62px 120px;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  border-bottom: 1px solid rgba(241, 230, 207, 0.07);
+}
+
+.queue-row:last-child {
+  border-bottom: 0;
+}
+
+.queue-row.is-current {
+  background: linear-gradient(90deg, rgba(240, 189, 50, 0.1), rgba(240, 189, 50, 0) 60%);
+  box-shadow: inset 3px 0 0 var(--yellow);
+}
+
+.queue-index {
+  color: var(--cream-mute);
+  font-family: var(--mono);
+  font-size: 9px;
+}
+
+.queue-body {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.queue-body b {
+  color: var(--cream);
+  font-family: var(--display);
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+.queue-body em {
+  overflow: hidden;
+  color: var(--cream-mute);
+  font-family: var(--mono);
+  font-size: 8.5px;
+  font-style: normal;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.queue-count {
+  color: var(--cream-dim);
+  font-family: var(--mono);
+  font-size: 9.5px;
+  text-align: right;
+}
+
 /* ---------- paper + wood surfaces ---------- */
 
 .hero,
@@ -2286,6 +2407,25 @@ footer::before {
 
   .missing-panel {
     padding: 24px;
+  }
+}
+
+@media (max-width: 700px) {
+  .agent-session {
+    display: none;
+  }
+
+  .queue-head .queue-meta {
+    display: none;
+  }
+
+  .queue-row {
+    grid-template-columns: 24px minmax(0, 1fr) 54px;
+    gap: 10px;
+  }
+
+  .queue-row .meter {
+    display: none;
   }
 }
 

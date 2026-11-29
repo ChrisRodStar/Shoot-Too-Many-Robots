@@ -57,6 +57,8 @@ export async function GET() {
         state: data.agent.state,
         task: data.agent.task,
         updatedAt: data.agent.updatedAt,
+        workers: data.agent.workers,
+        session: data.agent.session,
       },
       kinds: data.kinds,
       goal: data.plan

@@ -111,3 +111,15 @@ export function formatAge(iso: string, now = Date.now()): string {
   if (hours < 24) return `${hours}H AGO`;
   return `${Math.floor(hours / 24)}D AGO`;
 }
+
+/** Elapsed time, not time since: "16M", "2H 05M". For session duration. */
+export function formatDuration(iso: string, now = Date.now()): string {
+  const time = Date.parse(iso);
+  if (!Number.isFinite(time)) return '—';
+  const minutes = Math.floor(Math.max(0, now - time) / 60000);
+  if (minutes < 1) return '<1M';
+  if (minutes < 60) return `${minutes}M`;
+  const hours = Math.floor(minutes / 60);
+  const rest = minutes % 60;
+  return rest ? `${hours}H ${String(rest).padStart(2, '0')}M` : `${hours}H`;
+}

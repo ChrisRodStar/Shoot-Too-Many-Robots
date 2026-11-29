@@ -4,12 +4,13 @@ import { LiveRefresh } from './live-refresh';
 import {
   formatAge,
   formatBytes,
+  formatDuration,
   formatInt,
   formatPercent,
   formatTimestamp,
   kindMeta,
 } from '@/lib/format';
-import { loadProgress, type AgentStatus, type ProgressMissing } from '@/lib/progress';
+import { loadProgress, type AgentStatus, type FamilyPlan, type ProgressMissing } from '@/lib/progress';
 
 export const dynamic = 'force-dynamic';
 
@@ -22,48 +23,130 @@ const UNKNOWN_AGENT: AgentStatus = {
   task: '',
   detail: '',
   updatedAt: null,
+  workers: [],
+  session: null,
 };
 
-function AgentStrip({ agent = UNKNOWN_AGENT }: { agent?: AgentStatus }) {
-  const ageMs = agent.updatedAt ? Date.now() - Date.parse(agent.updatedAt) : null;
+function rowState(state: AgentStatus['state'], updatedAt: string | null) {
+  const ageMs = updatedAt ? Date.now() - Date.parse(updatedAt) : null;
   const fresh = ageMs !== null && Number.isFinite(ageMs) && ageMs >= 0 && ageMs < AGENT_ACTIVE_MS;
-  const working = agent.state === 'working' && fresh;
-  const blocked = agent.state === 'blocked' && fresh;
+  const working = state === 'working' && fresh;
+  const blocked = state === 'blocked' && fresh;
+  const label = working
+    ? 'WORKING'
+    : blocked
+      ? 'BLOCKED'
+      : state === 'idle'
+        ? 'IDLE'
+        : fresh
+          ? state.toUpperCase()
+          : 'LAST SEEN';
+  return { fresh, working, blocked, label };
+}
 
-  const state = !agent.attached
-    ? 'NOT ATTACHED'
-    : working
-      ? 'WORKING'
-      : blocked
-        ? 'BLOCKED'
-        : agent.state === 'idle'
-          ? 'IDLE'
-          : fresh
-            ? agent.state.toUpperCase()
-            : 'LAST SEEN';
-
-  const task = agent.attached
-    ? [agent.task, agent.detail].filter(Boolean).join(' — ')
-    : agent.detail || 'No status file at work/dev/agent-status.json';
+function AgentStrip({ agent = UNKNOWN_AGENT }: { agent?: AgentStatus }) {
+  const rows =
+    agent.workers.length > 0
+      ? agent.workers
+      : [
+          {
+            label: 'DECOMPILATION AGENT',
+            state: agent.state,
+            task: agent.task,
+            detail: agent.detail,
+            updatedAt: agent.updatedAt,
+          },
+        ];
+  const session = agent.session;
 
   return (
-    <div
-      className={`agent-strip${working ? ' is-working' : ''}${blocked ? ' is-blocked' : ''}`}
-    >
-      <span className="agent-pulse" aria-hidden="true" />
-      <span className="agent-label" title={agent.agent || undefined}>
-        DECOMPILATION AGENT
-      </span>
-      <span className="agent-state" role="status">
-        {state}
-      </span>
-      <span className="agent-task" title={task}>
-        {task}
-      </span>
-      <span className="agent-updated">
-        {agent.updatedAt ? `UPDATED ${formatAge(agent.updatedAt)}` : 'NO TIMESTAMP'}
-      </span>
+    <div className="agent-stack">
+      {rows.map((row, index) => {
+        const view = rowState(row.state, row.updatedAt);
+        const task =
+          [row.task, row.detail].filter(Boolean).join(' — ') ||
+          (agent.attached ? '' : 'No status file at work/dev/agent-status.json');
+        return (
+          <div
+            key={`${row.label}-${index}`}
+            className={`agent-strip${view.working ? ' is-working' : ''}${
+              view.blocked ? ' is-blocked' : ''
+            }${index > 0 ? ' is-sub' : ''}`}
+          >
+            <span className="agent-pulse" aria-hidden="true" />
+            <span className="agent-label" title={agent.agent || undefined}>
+              {row.label}
+            </span>
+            <span className="agent-state" role="status">
+              {agent.attached ? view.label : 'NOT ATTACHED'}
+            </span>
+            <span className="agent-task" title={task}>
+              {task}
+            </span>
+            {index === 0 && session ? (
+              <span className="agent-session">
+                SESSION {session.startedAt ? formatDuration(session.startedAt) : '—'} ·{' '}
+                {formatInt(session.waves)} WAVES · +{formatInt(session.functions)}
+              </span>
+            ) : null}
+            <span className="agent-updated">
+              {row.updatedAt ? `UPDATED ${formatAge(row.updatedAt)}` : 'NO TIMESTAMP'}
+            </span>
+          </div>
+        );
+      })}
     </div>
+  );
+}
+
+/**
+ * The queue the agents are actually working through. Derived from the same
+ * shared-body scan as the goal, so it cannot drift from the registry: a family
+ * leaves the list when its last member is verified.
+ */
+function QueuePanel({ plan }: { plan: FamilyPlan | null }) {
+  if (!plan || plan.open.length === 0) return null;
+  const rows = plan.open.slice(0, 6);
+  return (
+    <section className="queue" aria-labelledby="queue-title">
+      <div className="queue-head">
+        <p className="mini-label" id="queue-title">
+          MATCH QUEUE · SHARED-BODY FAMILIES
+        </p>
+        <span className="queue-meta">
+          {formatInt(plan.landed)} / {formatInt(plan.families)} families landed ·{' '}
+          {formatInt(plan.members - plan.matchedMembers)} bodies open
+        </span>
+      </div>
+      <ol className="queue-list">
+        {rows.map((family, index) => (
+          <li
+            key={`${family.size}-${family.sample}`}
+            className={`queue-row${index === 0 ? ' is-current' : ''}`}
+          >
+            <span className="queue-index">{String(index + 1).padStart(2, '0')}</span>
+            <span className="queue-body">
+              <b>
+                {formatInt(family.open)} × {family.size} B
+              </b>
+              <em>
+                {family.sample} · {family.sampleName} · {family.bank}
+              </em>
+            </span>
+            <span className="queue-count">
+              {formatInt(family.matched)}/{formatInt(family.count)}
+            </span>
+            <Meter
+              value={family.matched}
+              max={family.count}
+              label={`${family.count} bodies of ${family.size} bytes, ${family.matched} matched`}
+              tone={index === 0 ? 'amber' : 'green'}
+              size="sm"
+            />
+          </li>
+        ))}
+      </ol>
+    </section>
   );
 }
 
@@ -339,6 +422,8 @@ export default function Page() {
             </div>
           </aside>
         </section>
+
+        <QueuePanel plan={plan} />
 
         <section className="rails" aria-label="Pipeline coverage">
           <div className="rail">

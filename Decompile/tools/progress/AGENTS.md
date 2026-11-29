@@ -40,6 +40,7 @@ Data paths:
 | `../../config/project.json` | Image and toolchain metadata |
 | `work/inputs/exe/ShootManyRobots.exe` | Original image, read in-process for the body-byte family plan; never copied or served |
 | `work/dev/agent-status.json` (repo root) | Agent presence heartbeat; **git-ignored** |
+| `work/dev/orchestration.json` (repo root) | Orchestrator row + session line; **git-ignored**, optional |
 
 Never fabricate progress. If a function is not in the registry and verified, it
 is not matched.
@@ -62,6 +63,34 @@ Start of a session:
   "updatedAt": "2026-11-28T09:16:18Z"
 }
 ```
+
+When an orchestrator is running worker threads, it writes a **second file**,
+`work/dev/orchestration.json`, so a worker heartbeat can never erase it. The
+dashboard merges the two: the orchestrator row comes from this file, the worker
+row from `agent-status.json`, and `session` is orchestrator bookkeeping —
+rotation is a decision, so unlike the derived goal it cannot be computed from
+the registry.
+
+```json
+{
+  "orchestrator": {
+    "label": "ORCHESTRATOR",
+    "state": "working",
+    "task": "Wave 6 · 448 bodies queued",
+    "detail": "Dispatching the next family; worker landed 18 families.",
+    "updatedAt": "2026-11-28T09:34:02Z"
+  },
+  "session": {
+    "thread": "mcp:…",
+    "startedAt": "2026-11-29T03:33:15Z",
+    "waves": 18,
+    "functions": 361
+  }
+}
+```
+
+Both files are optional and both are git-ignored. Without `orchestration.json`
+the strip renders exactly as before — one row from `agent-status.json`.
 
 Rules:
 

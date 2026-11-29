@@ -26,6 +26,13 @@ The dashboard shows a **DECOMPILATION AGENT** strip so the user can tell whether
 a session is active. It reads `work/dev/agent-status.json` at the repository
 root (git-ignored); the app never invents this state.
 
+When an orchestrator is dispatching worker threads it also writes
+`work/dev/orchestration.json` (same directory, git-ignored). The strip then
+shows one row for the orchestrator and one for the worker, plus a session line
+(elapsed, waves, functions added). The two files are separate on purpose: a
+worker heartbeat cannot erase the orchestrator's state. Without the second file
+the strip renders the single row below, exactly as before.
+
 ```json
 {
   "state": "working",
@@ -36,6 +43,10 @@ root (git-ignored); the app never invents this state.
   "updatedAt": "2026-11-28T09:16:18Z"
 }
 ```
+
+The **MATCH QUEUE** panel is derived, not written: it lists the largest
+shared-body families that still have unmatched members, recomputed from the
+image on every request, so it always agrees with `triage.py --clusters`.
 
 - `state` is `working`, `idle`, or `blocked`.
 - A `working` entry is shown as active for 10 minutes after `updatedAt`, then
@@ -111,6 +122,7 @@ It moves when these files change:
 - `build/game/functions.jsonl` — totals, names, bank membership
 - `build/game/vtables.csv`, `names_applied.csv`, `suggested_names.csv`
 - `work/dev/agent-status.json` — agent presence strip
+- `work/dev/orchestration.json` — orchestrator row + session line (optional)
 - `work/inputs/exe/ShootManyRobots.exe` — body bytes for the derived goal
   (only when the image itself is replaced)
 

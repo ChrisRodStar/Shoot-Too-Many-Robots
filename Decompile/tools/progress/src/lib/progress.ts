@@ -33,6 +33,15 @@ export interface NamespaceCount {
 
 export type AgentState = 'working' | 'idle' | 'blocked' | 'unknown';
 
+/** One worker thread the orchestrator is running. */
+export interface WorkerStatus {
+  label: string;
+  state: AgentState;
+  task: string;
+  detail: string;
+  updatedAt: string | null;
+}
+
 export interface AgentStatus {
   attached: boolean;
   state: AgentState;
@@ -40,6 +49,20 @@ export interface AgentStatus {
   task: string;
   detail: string;
   updatedAt: string | null;
+  /** Present when the orchestrator reports more than the top-level session. */
+  workers: WorkerStatus[];
+  session: SessionStatus | null;
+}
+
+/**
+ * Session bookkeeping the orchestrator writes by hand: rotation is a decision it
+ * makes, so unlike the goal it cannot be derived from the registry.
+ */
+export interface SessionStatus {
+  startedAt: string | null;
+  thread: string;
+  waves: number;
+  functions: number;
 }
 
 export interface ProgressTotals {
@@ -419,6 +442,57 @@ export function agentStatusPath(root: string): string {
   return path.join(path.dirname(root), 'work', 'dev', 'agent-status.json');
 }
 
+/**
+ * The orchestrator's own file, separate from the worker heartbeat so the two
+ * never overwrite each other. Optional: the dashboard falls back to the single
+ * agent row when it is absent.
+ */
+export function orchestrationPath(root: string): string {
+  return path.join(path.dirname(root), 'work', 'dev', 'orchestration.json');
+}
+
+interface OrchestrationFile {
+  orchestrator: WorkerStatus | null;
+  session: SessionStatus | null;
+}
+
+function readOrchestration(root: string): OrchestrationFile {
+  const file = orchestrationPath(root);
+  if (!existsSync(file)) return { orchestrator: null, session: null };
+  try {
+    const raw = JSON.parse(readFileSync(file, 'utf8')) as Record<string, unknown>;
+    const o = (raw.orchestrator ?? null) as Record<string, unknown> | null;
+    let orchestrator: WorkerStatus | null = null;
+    if (o && typeof o === 'object') {
+      const value = typeof o.state === 'string' ? o.state.toLowerCase() : '';
+      const state: AgentState =
+        value === 'working' || value === 'idle' || value === 'blocked' ? value : 'unknown';
+      const updated = typeof o.updatedAt === 'string' ? Date.parse(o.updatedAt) : NaN;
+      orchestrator = {
+        label: typeof o.label === 'string' ? o.label : 'ORCHESTRATOR',
+        state,
+        task: typeof o.task === 'string' ? o.task : '',
+        detail: typeof o.detail === 'string' ? o.detail : '',
+        updatedAt: Number.isNaN(updated) ? null : new Date(updated).toISOString(),
+      };
+    }
+    let session: SessionStatus | null = null;
+    if (raw.session && typeof raw.session === 'object') {
+      const s = raw.session as Record<string, unknown>;
+      const started = typeof s.startedAt === 'string' ? Date.parse(s.startedAt) : NaN;
+      session = {
+        startedAt: Number.isNaN(started) ? null : new Date(started).toISOString(),
+        thread: typeof s.thread === 'string' ? s.thread : '',
+        waves: typeof s.waves === 'number' ? s.waves : 0,
+        functions: typeof s.functions === 'number' ? s.functions : 0,
+      };
+    }
+    return { orchestrator, session };
+  } catch {
+    return { orchestrator: null, session: null };
+  }
+}
+
 export function verificationSummaryPath(root: string): string {
   return path.join(path.dirname(root), 'work', 'dev', 'verify-summary.json');
 }
@@ -457,6 +531,8 @@ function readAgentStatus(root: string): AgentStatus {
     task: '',
     detail: '',
     updatedAt: null,
+    workers: [],
+    session: null,
   };
 
   if (!existsSync(file)) return empty;
@@ -470,14 +546,66 @@ function readAgentStatus(root: string): AgentStatus {
         : 'unknown';
     const updatedValue = typeof raw.updatedAt === 'string' ? Date.parse(raw.updatedAt) : NaN;
 
-    return {
+    const workers: WorkerStatus[] = Array.isArray(raw.workers)
+      ? raw.workers.flatMap((entry): WorkerStatus[] => {
+          if (!entry || typeof entry !== 'object') return [];
+          const w = entry as Record<string, unknown>;
+          const value = typeof w.state === 'string' ? w.state.toLowerCase() : '';
+          const wState: AgentState =
+            value === 'working' || value === 'idle' || value === 'blocked' ? value : 'unknown';
+          const wUpdated = typeof w.updatedAt === 'string' ? Date.parse(w.updatedAt) : NaN;
+          return [
+            {
+              label: typeof w.label === 'string' ? w.label : 'WORKER',
+              state: wState,
+              task: typeof w.task === 'string' ? w.task : '',
+              detail: typeof w.detail === 'string' ? w.detail : '',
+              updatedAt: Number.isNaN(wUpdated) ? null : new Date(wUpdated).toISOString(),
+            },
+          ];
+        })
+      : [];
+
+    let session: SessionStatus | null = null;
+    if (raw.session && typeof raw.session === 'object') {
+      const s = raw.session as Record<string, unknown>;
+      const started = typeof s.startedAt === 'string' ? Date.parse(s.startedAt) : NaN;
+      session = {
+        startedAt: Number.isNaN(started) ? null : new Date(started).toISOString(),
+        thread: typeof s.thread === 'string' ? s.thread : '',
+        waves: typeof s.waves === 'number' ? s.waves : 0,
+        functions: typeof s.functions === 'number' ? s.functions : 0,
+      };
+    }
+
+    const status: AgentStatus = {
       attached: true,
       state,
       agent: typeof raw.agent === 'string' ? raw.agent : '',
       task: typeof raw.task === 'string' ? raw.task : '',
       detail: typeof raw.detail === 'string' ? raw.detail : '',
       updatedAt: Number.isNaN(updatedValue) ? null : new Date(updatedValue).toISOString(),
+      workers,
+      session,
     };
+
+    // The orchestrator keeps its own file so a worker heartbeat cannot erase it.
+    const orchestration = readOrchestration(root);
+    if (orchestration.orchestrator) {
+      status.workers = [
+        orchestration.orchestrator,
+        {
+          label: `WORKER · ${status.agent || 'AGENT'}`,
+          state: status.state,
+          task: status.task,
+          detail: status.detail,
+          updatedAt: status.updatedAt,
+        },
+      ];
+      status.session = orchestration.session;
+    }
+
+    return status;
   } catch {
     return {
       ...empty,
