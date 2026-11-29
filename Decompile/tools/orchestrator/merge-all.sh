@@ -25,10 +25,22 @@ trap 'rmdir "$lock" 2>/dev/null || true' EXIT
 cd "$repo" || exit 0
 
 tags="${SMR_MERGE_TAGS:-w1 w2 w3}"
+# Drop duplicates against the registry first: a partition generated before the
+# last merge can leave an already-registered address in a fragment, and merge.py
+# refuses the whole batch over it.
+python3 Decompile/tools/orchestrator/prune-fragments.py $tags >>"$log" 2>&1
 args=(); for t in $tags; do [ -f "work/dev/match/$t.json" ] && args+=(--tag "$t"); done
 [ ${#args[@]} -eq 0 ] && exit 0
 out=$(python3 Decompile/tools/match/merge.py "${args[@]}" 2>&1)
 code=$?
+if [ $code -ne 0 ]; then
+  # One near miss blocks the whole batch: find the failing addresses, drop them
+  # from the fragments, and try once more.
+  if python3 Decompile/tools/orchestrator/drop-bad.py $tags >>"$log" 2>&1; then
+    out=$(python3 Decompile/tools/match/merge.py "${args[@]}" 2>&1)
+    code=$?
+  fi
+fi
 if [ $code -ne 0 ]; then
   say "merge refused (exit $code):"
   printf '%s\n' "$out" | tail -5 >>"$log"
