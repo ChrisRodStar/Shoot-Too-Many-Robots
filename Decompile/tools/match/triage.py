@@ -59,6 +59,23 @@ def is_padding(body: bytes) -> bool:
     return bool(body) and all(b in (0xC3, 0xCC, 0x90) for b in body)
 
 
+def is_frame_funclet(body: bytes) -> bool:
+    """An EH cleanup funclet, not a standalone function.
+
+    Shape: `lea ecx,[ebp-0xNN]` followed by `jmp dword ptr [__ehhandler]`
+    (`8d 4d xx` / `8d 8d ...` then `ff 25 <abs>`). It reads a parent frame
+    through EBP and jumps into shared unwind code, so it has no callable body
+    and cannot be produced by a per-unit compile. See AGENT-WORKFLOW.md
+    section 10.
+    """
+    return (
+        len(body) >= 8
+        and body[0] == 0x8D
+        and body[-6] == 0xFF
+        and body[-5] == 0x25
+    )
+
+
 def size_score(size: int) -> int:
     if size <= 16:
         return 50
@@ -92,9 +109,13 @@ def load():
 
 def body_clusters(unmatched: list[tuple[str, dict]], pe: PE,
                   max_size: int) -> tuple[dict[str, tuple[bytes, int]], set[str]]:
-    """(address -> (body, cluster size), padding addresses), call-free bodies."""
+    """(address -> (body, cluster size), excluded addresses), call-free bodies.
+
+    Excluded = linker padding and EBP-frame EH funclets: neither is a function,
+    so registering one would move the counter without documenting anything.
+    """
     bodies: dict[bytes, list[str]] = collections.defaultdict(list)
-    padding: set[str] = set()
+    excluded: set[str] = set()
     for addr, rec in unmatched:
         if rec["size"] > max_size:
             continue
@@ -104,15 +125,15 @@ def body_clusters(unmatched: list[tuple[str, dict]], pe: PE,
             body = pe.read_va(int(addr, 16), rec["size"])
         except Exception:
             continue
-        if is_padding(body):
-            padding.add(addr)
+        if is_padding(body) or is_frame_funclet(body):
+            excluded.add(addr)
             continue
         bodies[body].append(addr)
     out: dict[str, tuple[bytes, int]] = {}
     for body, addrs in bodies.items():
         for addr in addrs:
             out[addr] = (body, len(addrs))
-    return out, padding
+    return out, excluded
 
 
 def main() -> int:
