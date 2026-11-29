@@ -142,12 +142,6 @@ void __fastcall FUN_0089cad0(char *self, int unused, char v)
     *(self + 0x64) = v;
 }
 
-/* write this->field_0x60 through an out pointer */
-void __fastcall FUN_0074bed0(char *self, int unused, int *out)
-{
-    *out = *(int *)(self + 0x60);
-}
-
 /* float / int constants and argument pass-through */
 float FUN_004f2ed0(void)
 {
