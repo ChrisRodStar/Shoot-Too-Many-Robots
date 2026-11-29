@@ -278,6 +278,18 @@
       "note": "single jmp; ABI passthrough, signature not reconstructed"
     },
     {
+      "address": "0x004e0910",
+      "size": 3,
+      "symbol": "@cluster_this@8",
+      "source": "src/matched/engine/cluster_this.c",
+      "kind": "return_receiver",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
       "address": "0x004ef860",
       "size": 3,
       "symbol": "@cluster_ret4@12",
@@ -2641,6 +2653,30 @@
       "symbol": "_cluster_false",
       "source": "src/matched/engine/cluster_false.c",
       "kind": "return_false",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x007066f0",
+      "size": 3,
+      "symbol": "@cluster_this@8",
+      "source": "src/matched/engine/cluster_this.c",
+      "kind": "return_receiver",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x0070e7e0",
+      "size": 3,
+      "symbol": "@cluster_this@8",
+      "source": "src/matched/engine/cluster_this.c",
+      "kind": "return_receiver",
       "flags": [
         "/O2",
         "/TC",
@@ -9378,6 +9414,18 @@
       "note": "single jmp; ABI passthrough, signature not reconstructed"
     },
     {
+      "address": "0x00824010",
+      "size": 3,
+      "symbol": "@cluster_this@8",
+      "source": "src/matched/engine/cluster_this.c",
+      "kind": "return_receiver",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
       "address": "0x008248f0",
       "size": 5,
       "symbol": "_FUN_008248f0",
@@ -9403,6 +9451,18 @@
       "kind": "tail_thunk",
       "target": "0x008225d0",
       "note": "single jmp; ABI passthrough, signature not reconstructed"
+    },
+    {
+      "address": "0x00831d40",
+      "size": 3,
+      "symbol": "@cluster_this@8",
+      "source": "src/matched/engine/cluster_this.c",
+      "kind": "return_receiver",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
     },
     {
       "address": "0x0083c150",
@@ -16224,6 +16284,18 @@
       "symbol": "_cluster_zero",
       "source": "src/matched/engine/cluster_zero.c",
       "kind": "return_zero",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008f66b0",
+      "size": 3,
+      "symbol": "@cluster_this@8",
+      "source": "src/matched/engine/cluster_this.c",
+      "kind": "return_receiver",
       "flags": [
         "/O2",
         "/TC",
