@@ -1,10 +1,45 @@
 # Matching tooling
 
-Three tools sit around `verify.py` to give workers a direction and the
-orchestrator a queue. `verify.py` remains the only authority on whether a
+Four tools sit around `verify.py` to give workers a direction, a search loop and
+the orchestrator a queue. `verify.py` remains the only authority on whether a
 function is matched; everything here is advisory.
 
-## `frontier.py` — what to work on next
+## `triage.py` — what to work on next, by hit rate
+
+```sh
+python3 Decompile/tools/match/triage.py --limit 25
+python3 Decompile/tools/match/triage.py --bank bank_0010 --limit 40
+python3 Decompile/tools/match/triage.py --clusters
+```
+
+Scores every unmatched function on evidence rather than address order: size
+bucket, call-free (or every callee already matched), identical-body cluster size,
+matched callers, minus unmatched callees. Linker padding (`ret`, `int3`, `nop`
+runs) is excluded, because it is not a function.
+
+`--clusters` is the bulk view: bodies that are byte-identical across the image,
+so one verified source lands N functions. Verify one member, then register the
+rest against the same symbol with their own addresses.
+
+## `sweep.py` — many source shapes per step
+
+```sh
+python3 Decompile/tools/match/sweep.py --addr 0x008a8c20 \
+    --source work/dev/scratch/x/base.cpp \
+    --matrix "GUARD=if(a),if(a&&b)" --matrix "ORDER=1,2"
+```
+
+One base file with `{{PLACEHOLDER}}` holes, every combination compiled in
+parallel, one table out: size, verifier status, instruction score, first
+differing instruction. A manifest of find/replace patches works too
+(`--variants patches.json`), which is what a "change this one line" experiment
+wants.
+
+This is the difference between one hypothesis per model round-trip and ten per
+round-trip. Compile errors are reported per variant with the compiler's first
+error line, so a typo costs a table row.
+
+## `frontier.py` — what to work on next, by call-graph value
 
 ```sh
 python3 Decompile/tools/match/frontier.py --bank bank_0088
@@ -22,8 +57,9 @@ Ranks unmatched functions by how much matching one would unblock:
 
 Columns: `address`, `size`, `in(matched/all)` callers, unmatched callees.
 
-Use it before partitioning a wave: the top of this list is worth more than the
-next 20 functions in address order.
+Use it when a wave is otherwise equal: the top of this list is worth more than
+the next 20 functions in address order. `triage.py` answers a different
+question — what will actually match.
 
 ## `score.py` — how far from a match
 
@@ -83,12 +119,27 @@ live under `Decompile/` because the registry stores paths relative to it.
 ## The loop they fit into
 
 ```sh
-1. frontier.py            pick the highest-value targets
-2. write the source       Decompile/src/matched/engine/bank_0088_<tag>.c|.cpp
-3. submit.py              compile, gate, score, fragment, verify
-4. score.py               only when stuck: read the distance and the category
+1. triage.py              pick what will actually match (or --clusters for a family)
+2. write the source       one base file with {{PLACEHOLDER}} holes
+3. sweep.py               compile 6-10 shapes at once, read the first-diff column
+4. submit.py              compile the winner, gate, score, fragment, verify
 5. merge.py (orchestrator) append fragments, full verify, commit
 ```
 
 Workers run steps 2–4. The orchestrator runs 1 and 5, and is the only process
 that writes the registry.
+
+## `verify.py` and the object cache
+
+`verify.py` compiles each distinct registry source with MSVC 2008 and compares
+every entry. That used to be 84 compiles per run (~2.5 min); objects are now
+content-addressed in `work/match/cache` by source bytes, flags, toolchain
+flavour and `cl.sh`, so:
+
+- a green rerun takes seconds;
+- editing one bank compiles one source;
+- compiles run in parallel (`--jobs`, default 8).
+
+`--force-build` ignores the cache. `cache.py --purge` empties it. A cache hit is
+not a shortcut around verification: all inputs that decide codegen are in the
+key, so a hit means the object the verifier would have built.

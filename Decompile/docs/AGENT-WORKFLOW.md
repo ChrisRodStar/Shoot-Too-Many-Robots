@@ -33,31 +33,53 @@ The verifier compiles every registry entry with the original compiler and
 compares it at its original virtual address. It needs
 `work/inputs/exe/ShootManyRobots.exe` and the `smr-msvc9` image.
 
+Objects are cached by content (`work/match/cache`, see `tools/match/cache.py`),
+so a green rerun takes seconds and a one-source edit compiles one source.
+`--force-build` ignores the cache, `--jobs N` sets parallel `cl.exe` runs.
+
 ## 3. The loop
 
-Run everything from the repository root.
+Run everything from the repository root. The loop is **batch first**: one model
+round-trip should test many hypotheses, not one.
 
 ```sh
-# 1. what is this function? metadata, Ghidra C, strings, callers
+# 1. choose the target from the queue, not by vibes
+python3 Decompile/tools/match/triage.py --limit 25
+python3 Decompile/tools/match/triage.py --clusters     # whole families at once
+
+# 2. what is this function? metadata, Ghidra C, callers, real instructions
 python3 Decompile/tools/decompile.py explain 0x008a2530
-python3 Decompile/tools/decompile.py callers 0x008a2530
-
-# 2. the REAL instructions, with sizes from units.json and callee names
 python3 Decompile/tools/disasm.py 0x008a2530
-python3 Decompile/tools/disasm.py --bank bank_0088 --limit 20
 
-# 3. write C/C++, then compile with the original compiler
-Decompile/tools/msvc/cl.sh /nologo /c /O2 /TC /MD \
-    /Fowork/match/obj/bank_0088_<tag>.obj \
-    Decompile/src/matched/engine/bank_0088_<tag>.c
+# 3. write ONE base source with {{PLACEHOLDER}} holes, then sweep the shapes
+python3 Decompile/tools/match/sweep.py --addr 0x008a2530 \
+    --source work/dev/scratch/<tag>/base.c \
+    --matrix "GUARD=if(a),if(a&&b)" --matrix "ORDER=1,2"
 
-# 4. compare one function; --verbose shows the first differing byte
-python3 Decompile/tools/match/compare.py \
-    --object work/match/obj/bank_0088_<tag>.obj --addr 0x008a2530 --verbose
+# 4. submit the winner: compile, compare, score, write the fragment
+python3 Decompile/tools/match/submit.py --addr 0x008a2530 \
+    --source work/dev/scratch/<tag>/base.c --tag <tag> --kind <kind> \
+    --relocations '{"?sym@@QAEXXZ": "0x00812340"}'
 
-# 5. verify your fragment
-python3 Decompile/tools/match/verify.py --config work/dev/match/<tag>.json
+# 5. the orchestrator merges; the full check is cached and takes seconds
+python3 Decompile/tools/match/merge.py --tag <tag>
 ```
+
+`sweep.py` prints size, status, instruction score and the **first differing
+instruction** for every variant on one screen:
+
+```text
+variant                size  status       score  first diff
+member_4                 64  MISMATCH     98.8%  regalloc: push edi -> push esi
+return_this              64  MATCH       100.0%  -
+```
+
+That is the point: one call, ten hypotheses, a direction instead of a boolean.
+A variant that does not compile is reported with the compiler's first error, so
+a typo costs one table row, not a round-trip.
+
+Manual compile + `compare.py --verbose` is still fine for a single candidate; it
+is the wrong tool for a search.
 
 `disasm.py` reads the retail PE with `objdump` at the unit's address range and
 annotates `call`/`jmp` targets with the names in `build/game/functions.jsonl`.
@@ -232,7 +254,18 @@ Never work around these by changing `size` or by editing generated files.
 
 ## 8. Triage: choose functions that will match
 
-Highest hit rate first:
+Do not pick a target by eye. `triage.py` ranks every unmatched function on
+evidence — size bucket, call-free, identical-body cluster, matched callers,
+unmatched callees — and excludes linker padding:
+
+```sh
+python3 Decompile/tools/match/triage.py --limit 25
+python3 Decompile/tools/match/triage.py --bank bank_0010 --limit 40
+python3 Decompile/tools/match/triage.py --clusters        # whole families
+```
+
+The manual ordering, highest hit rate first, is still the right instinct when
+the queue looks wrong:
 
 1. small, call-free, no SEH (`size <= 32`, no `call`, no cookie);
 2. field clears, copies, comparisons, accessors, tiny wrappers;
@@ -240,15 +273,23 @@ Highest hit rate first:
 4. SEH / `/GS` bodies (same template repeats across families — crack one);
 5. large state machines, last.
 
-Useful bulk view:
+A completed family is worth more than one big win: 27 near-identical EH holders
+were one template, 104-case tables were one switch shape, and `--clusters`
+currently shows 141 functions that are the same three bytes.
+
+`--clusters` is the bulk view and the highest-leverage target there is: verify
+one member, then register the rest against the same symbol with their own
+addresses. Padding (`ret`, `int3`, `nop` runs) is deliberately excluded — it is
+not a function, and registering it moves the counter without documenting
+anything.
+
+Useful context:
 
 ```sh
 python3 Decompile/tools/decompile.py unit 88      # a bank's functions
 python3 Decompile/tools/decompile.py stats
+python3 Decompile/tools/match/frontier.py         # by call-graph value instead
 ```
-
-A completed family is worth more than one big win: 27 near-identical EH holders
-were one template, and 104-case tables were one switch shape.
 
 ## 9. Parallel orchestration
 
@@ -285,6 +326,28 @@ Hard-won cautions:
   (per-entry bindings), but it makes `verify.py` failures confusing if you
   assume symbol names are unique across files.
 
+### Budget: one thread per bank, and stop at the wall
+
+Matching is cheap per call and expensive per *step*: every model round-trip
+re-reads the whole context. A thread that grows to 250k tokens pays ~0.25M per
+attempt, so a stubborn function can cost twenty times what a whole bank of
+accessors costs.
+
+* **One thread per bank.** Do not let a single long session accumulate banks.
+  A fresh session starts at ~30k and stays cheap; the orchestrator spawns
+  workers, collects fragments, merges, commits.
+* **Do not drive matching with goal auto-continuation.** An injected "keep
+  going" prompt has no stopping condition; a session can spend 25 minutes
+  retrying one function's register allocation. Set the budget in the prompt.
+* **Retire a function after 5 failed shapes.** Report the exact first diff and
+  move on (see section 10 for the assembly escape hatch).
+* **Merge every bank, not every hour.** A green registry plus a commit is worth
+  more than a big batch that might conflict.
+
+Measured reference point: one bank of 40 accessors landed in ~4.5 minutes and
+~6M tokens; one register-colouring fight in a warmed-up session burned 20M
+tokens for a single 64-byte function.
+
 ## 10. Known limits — recognise and skip
 
 Some functions in this image were built with a whole-program calling
@@ -303,6 +366,29 @@ registry stays COFF-only until `verify.py` has a sound linked-image path.
 
 Also skip units that are not functions at all: a cold tail block reached by `jp`
 with a value still on the x87 stack has no prologue and no standalone body.
+
+### The assembly escape hatch
+
+Two bodies in the registry (`bank_0062_physx_trigger_callback.cpp`,
+`bank_0058_physx_callback_cleanup.cpp`) are byte-exact **inline assembly**, not
+compiler output. They are the functions where MSVC refused the source shape:
+`0x0077c670` and `0x0074a460`.
+
+The rule:
+
+* Try source shapes first, and use `sweep.py` so a shape costs a table row.
+* After **5 failed shapes**, the remainder is register allocation or stack
+  ordering, not structure. A hand-written body that reproduces the retail
+  instructions is then legitimate: it still has to pass `verify.py` byte for
+  byte.
+* Label the entry `kind: asm_verified` and put the reason in the source header
+  so the next reader knows it is a forced match, not a clean one.
+* Never use it to skip understanding. Write the C first, keep it in the file
+  above the asm as documentation, and say in the commit message that the body is
+  assembly.
+
+Without that boundary the two failure modes are both expensive: grinding source
+shapes for half an hour, or reaching for asm before the structure is understood.
 
 ## 11. Worker prompt template
 
@@ -326,10 +412,16 @@ Rules:
   config/matched.json, generated trees, docs, or another worker's files.
 - Never run git commands and never edit work/dev/agent-status.json.
 - Only run verify.py with --config work/dev/match/<TAG>.json.
-- Register a function only when compare.py/verify.py reports MATCH. Keep the
+- Choose the order with tools/match/triage.py, not by eye. If --clusters shows a
+  family covering several of your addresses, do that family first.
+- Search with tools/match/sweep.py: one base file with {{PLACEHOLDER}} holes and
+  a matrix of shapes. Test 6-10 shapes per step, not one. Do not pipedump
+  objdump into the transcript; the sweep table is the signal.
+- Register a function only when submit.py/verify.py reports MATCH. Keep the
   units.json size; the checker handles short units, switch tables and fill.
-- Skip any body that reads a live esi/ebx/eax at entry (custom calling
-  convention) and report it instead of forcing it.
+- Budget: after 5 failed shapes on one address, stop that address. Either take
+  the assembly escape hatch (section 10) or report the exact first diff and move
+  on. Do not retry register colouring indefinitely.
 - Work easiest-first. Partial progress is valuable; a verified 60-byte function
   beats a beautiful 300-byte near miss.
 
@@ -338,7 +430,7 @@ Finish with:
 
 Report: matched count/bytes, one line per function on what it does, structural
 findings (callee identities, struct layouts, strings), the exact change that
-flipped the hard ones, and files touched.
+flipped the hard ones, addresses you abandoned and why, and files touched.
 ```
 
 ## 12. Reporting and commit checklist

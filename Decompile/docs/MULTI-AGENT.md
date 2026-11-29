@@ -95,6 +95,27 @@ The registry is the shared resource, so it must not sit dirty for hours:
 - `work/dev/` is ignored and never travels between worktrees — fragments must be
   merged before a cleanup or a checkout can lose them.
 
+## Session shape (this is the expensive part)
+
+Cost is driven by model round-trips, not by compiles: each step re-reads the
+whole context of the session. A session that has grown to 250k tokens pays
+~0.25M tokens per attempted shape, so a single stubborn function can cost more
+than a whole bank.
+
+- **One thread per bank.** Spawn a fresh worker per bank instead of letting one
+  long session accumulate banks. A fresh session starts around 30k.
+- **Do not resume with goal auto-continuation.** An injected "keep going" prompt
+  has no stopping condition; one session spent 25 minutes and 20M tokens
+  retrying register allocation for a 64-byte function.
+- **Budget per worker:** retire an address after 5 failed shapes, report its
+  exact first diff, and move on.
+- **Reuse what is verified.** A green registry (and its object cache) is the
+  state that lets the next session start at 30k instead of re-reading a
+  transcript.
+
+Measured: a worker bank of 40 accessors landed in ~4.5 minutes and ~6M tokens;
+the same session shape burned 20M tokens on one hand-matched callback.
+
 ## The dashboard
 
 The dashboard reads whatever checkout it is pointed at, so it shows `main`.

@@ -17,6 +17,12 @@ This repository has two halves:
   [`Decompile/docs/MATCHING.md`](Decompile/docs/MATCHING.md).
 - A function is only "matched" if it is in `Decompile/config/matched.json` and
   passes `Decompile/tools/match/verify.py`. Never claim otherwise.
+- Pick targets with `Decompile/tools/match/triage.py`, not by eye, and search
+  source shapes in batches with `Decompile/tools/match/sweep.py` (6–10 shapes
+  per step). Retire an address after 5 failed shapes instead of grinding it.
+- One bank per session. A long session that accumulates banks pays for its whole
+  context on every step; the budget and session-shape rules are in
+  [`Decompile/docs/MULTI-AGENT.md`](Decompile/docs/MULTI-AGENT.md).
 - Do not edit generated trees (`Decompile/build/`, `Decompile/src/game/`,
   `Decompile/include/game/`) by hand.
 

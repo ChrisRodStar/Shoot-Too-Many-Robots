@@ -4,6 +4,10 @@
     python3 Decompile/tools/match/verify.py
     python3 Decompile/tools/match/verify.py --no-build --verbose
     python3 Decompile/tools/match/verify.py --strict-relocs
+    python3 Decompile/tools/match/verify.py --force-build --jobs 4
+
+Objects are content-addressed in work/match/cache (see cache.py), so a run that
+changes one source compiles one source. --force-build ignores the cache.
 
 Requires the MSVC 2008 Docker toolchain; see docs/MSVC2008.md.
 """
@@ -13,8 +17,9 @@ import argparse
 import bisect
 import json
 import os
-import subprocess
 import sys
+import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -22,6 +27,7 @@ ROOT = HERE.parents[1]          # Decompile/
 REPO = ROOT.parent              # repository root
 sys.path.insert(0, str(HERE))
 
+from cache import compile_source  # noqa: E402
 from coff import Coff, undecorate  # noqa: E402
 from compare import compare_one, norm_addr  # noqa: E402
 from pe import PE  # noqa: E402
@@ -41,6 +47,11 @@ def main() -> int:
     ap.add_argument("--units", default=str(ROOT / "build/game/units.json"))
     ap.add_argument("--strict-relocs", action="store_true")
     ap.add_argument("--verbose", action="store_true")
+    ap.add_argument("--force-build", action="store_true",
+                    help="ignore the object cache and recompile every source")
+    ap.add_argument("--jobs", type=int, default=min(8, os.cpu_count() or 4),
+                    help="parallel cl.exe invocations (default: 8 or CPU count)")
+    ap.add_argument("--quiet", action="store_true", help="suppress the build summary")
     ap.add_argument("--summary", help="write a JSON result summary here when verification passes")
     args = ap.parse_args()
 
@@ -52,8 +63,21 @@ def main() -> int:
     for e in entries:
         groups.setdefault((e["source"], tuple(e.get("flags", flags))), []).append(e)
 
+    # One object path per source basename: two flag sets for one file would race
+    # each other's /Fo output under the parallel build.
+    seen_flags: dict[str, tuple[str, ...]] = {}
+    for e in entries:
+        src = e["source"]
+        fl = tuple(e.get("flags", flags))
+        if src in seen_flags and seen_flags[src] != fl:
+            raise SystemExit(f"{src} is registered with two flag sets "
+                             f"({list(seen_flags[src])} and {list(fl)}); "
+                             f"split it into two source files")
+        seen_flags[src] = fl
+
     (REPO / "work/match/obj").mkdir(parents=True, exist_ok=True)
     objects: dict[str, Path] = {}
+    plan: list[tuple[str, list[str]]] = []
     for (source, group_flags), group in groups.items():
         obj = REPO / object_name(source)
         objects[source] = obj
@@ -63,13 +87,30 @@ def main() -> int:
         if not src.is_file():
             print(f"missing source: {src}", file=sys.stderr)
             return 2
-        cmd = [str(ROOT / "tools/msvc/cl.sh"), "/nologo", "/c", *group_flags,
-               f"/Fo{object_name(source)}", str(src.relative_to(REPO))]
-        print("compile:", " ".join(cmd))
-        res = subprocess.run(cmd, cwd=REPO)
-        if res.returncode != 0 or not obj.is_file():
-            print(f"compile failed: {source}", file=sys.stderr)
-            return 2
+        plan.append((source, list(group_flags)))
+
+    built = reused = 0
+    if plan:
+        started = time.monotonic()
+
+        def build(item: tuple[str, list[str]]) -> tuple[str, bool]:
+            source, group_flags = item
+            _, was_cached = compile_source(source, group_flags,
+                                           force=args.force_build)
+            return source, was_cached
+
+        with ThreadPoolExecutor(max_workers=max(1, args.jobs)) as pool:
+            for source, was_cached in pool.map(build, plan):
+                if was_cached:
+                    reused += 1
+                else:
+                    built += 1
+                    if not args.quiet:
+                        print(f"compile: {source}")
+        elapsed = time.monotonic() - started
+        if not args.quiet:
+            print(f"build: {built} compiled, {reused} cached "
+                  f"({elapsed:.1f}s, {max(1, args.jobs)} jobs)")
 
     obj_map = {}
     for source, obj in objects.items():

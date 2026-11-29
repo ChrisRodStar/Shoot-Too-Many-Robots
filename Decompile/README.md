@@ -91,6 +91,11 @@ python3 Decompile/tools/decompile.py search lobby --field strings
 # compile and verify the matched-function registry (needs Docker)
 python3 Decompile/tools/match/verify.py
 
+# pick the next target, then search shapes in a batch
+python3 Decompile/tools/match/triage.py --limit 25
+python3 Decompile/tools/match/sweep.py --addr 0x008a8c20 \
+    --source work/dev/scratch/x/base.cpp --matrix "A=v1,v2"
+
 # merge a worker's fragment, then verify (see docs/AGENT-WORKFLOW.md)
 python3 Decompile/tools/match/merge.py --tag <tag>
 ```
