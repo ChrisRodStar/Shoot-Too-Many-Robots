@@ -975,6 +975,38 @@
       "note": "single jmp; ABI passthrough, signature not reconstructed"
     },
     {
+      "address": "0x00792c40",
+      "size": 6,
+      "symbol": "_FUN_00792c40",
+      "source": "src/matched/engine/bank_0064_data.c",
+      "kind": "static_data_address",
+      "note": "Return a static data address.",
+      "relocations": {
+        "_bank64_data_00792c40": "0xa12ca4"
+      },
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x00792df0",
+      "size": 6,
+      "symbol": "_FUN_00792df0",
+      "source": "src/matched/engine/bank_0064_data.c",
+      "kind": "static_data_address",
+      "note": "Return a static data address.",
+      "relocations": {
+        "_bank64_data_00792df0": "0xa12d1c"
+      },
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
       "address": "0x00792fb0",
       "size": 5,
       "symbol": "_FUN_00792fb0",
@@ -982,6 +1014,614 @@
       "kind": "tail_thunk",
       "target": "0x00727280",
       "note": "single jmp; ABI passthrough, signature not reconstructed"
+    },
+    {
+      "address": "0x007950b0",
+      "size": 6,
+      "symbol": "_FUN_007950b0",
+      "source": "src/matched/engine/bank_0064_data.c",
+      "kind": "static_data_address",
+      "note": "Return a static data address.",
+      "relocations": {
+        "_bank64_data_007950b0": "0xa12dac"
+      },
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x00795110",
+      "size": 6,
+      "symbol": "_FUN_00795110",
+      "source": "src/matched/engine/bank_0064_data.c",
+      "kind": "static_data_address",
+      "note": "Return a static data address.",
+      "relocations": {
+        "_bank64_data_00795110": "0xa12e2c"
+      },
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x00795160",
+      "size": 6,
+      "symbol": "_FUN_00795160",
+      "source": "src/matched/engine/bank_0064_data.c",
+      "kind": "static_data_address",
+      "note": "Return a static data address.",
+      "relocations": {
+        "_bank64_data_00795160": "0xa12eac"
+      },
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x007951c0",
+      "size": 6,
+      "symbol": "_FUN_007951c0",
+      "source": "src/matched/engine/bank_0064_data.c",
+      "kind": "static_data_address",
+      "note": "Return a static data address.",
+      "relocations": {
+        "_bank64_data_007951c0": "0xa12f34"
+      },
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x00795270",
+      "size": 6,
+      "symbol": "_FUN_00795270",
+      "source": "src/matched/engine/bank_0064_data.c",
+      "kind": "static_data_address",
+      "note": "Return a static data address.",
+      "relocations": {
+        "_bank64_data_00795270": "0xa12fbc"
+      },
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x00795320",
+      "size": 6,
+      "symbol": "_FUN_00795320",
+      "source": "src/matched/engine/bank_0064_data.c",
+      "kind": "static_data_address",
+      "note": "Return a static data address.",
+      "relocations": {
+        "_bank64_data_00795320": "0xa1303c"
+      },
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x007953e0",
+      "size": 6,
+      "symbol": "_FUN_007953e0",
+      "source": "src/matched/engine/bank_0064_data.c",
+      "kind": "static_data_address",
+      "note": "Return a static data address.",
+      "relocations": {
+        "_bank64_data_007953e0": "0xa130cc"
+      },
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x007954b0",
+      "size": 6,
+      "symbol": "_FUN_007954b0",
+      "source": "src/matched/engine/bank_0064_data.c",
+      "kind": "static_data_address",
+      "note": "Return a static data address.",
+      "relocations": {
+        "_bank64_data_007954b0": "0xa13144"
+      },
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x00795580",
+      "size": 6,
+      "symbol": "_FUN_00795580",
+      "source": "src/matched/engine/bank_0064_data.c",
+      "kind": "static_data_address",
+      "note": "Return a static data address.",
+      "relocations": {
+        "_bank64_data_00795580": "0xa131c4"
+      },
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x00795640",
+      "size": 6,
+      "symbol": "_FUN_00795640",
+      "source": "src/matched/engine/bank_0064_data.c",
+      "kind": "static_data_address",
+      "note": "Return a static data address.",
+      "relocations": {
+        "_bank64_data_00795640": "0xa1323c"
+      },
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x00795700",
+      "size": 6,
+      "symbol": "_FUN_00795700",
+      "source": "src/matched/engine/bank_0064_data.c",
+      "kind": "static_data_address",
+      "note": "Return a static data address.",
+      "relocations": {
+        "_bank64_data_00795700": "0xa132ac"
+      },
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x00795750",
+      "size": 6,
+      "symbol": "_FUN_00795750",
+      "source": "src/matched/engine/bank_0064_data.c",
+      "kind": "static_data_address",
+      "note": "Return a static data address.",
+      "relocations": {
+        "_bank64_data_00795750": "0xa1332c"
+      },
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x00795800",
+      "size": 6,
+      "symbol": "_FUN_00795800",
+      "source": "src/matched/engine/bank_0064_data.c",
+      "kind": "static_data_address",
+      "note": "Return a static data address.",
+      "relocations": {
+        "_bank64_data_00795800": "0xa133a4"
+      },
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x007958c0",
+      "size": 6,
+      "symbol": "_FUN_007958c0",
+      "source": "src/matched/engine/bank_0064_data.c",
+      "kind": "static_data_address",
+      "note": "Return a static data address.",
+      "relocations": {
+        "_bank64_data_007958c0": "0xa1343c"
+      },
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x00795980",
+      "size": 6,
+      "symbol": "_FUN_00795980",
+      "source": "src/matched/engine/bank_0064_data.c",
+      "kind": "static_data_address",
+      "note": "Return a static data address.",
+      "relocations": {
+        "_bank64_data_00795980": "0xa134c4"
+      },
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x007959d0",
+      "size": 6,
+      "symbol": "_FUN_007959d0",
+      "source": "src/matched/engine/bank_0064_data.c",
+      "kind": "static_data_address",
+      "note": "Return a static data address.",
+      "relocations": {
+        "_bank64_data_007959d0": "0xa1354c"
+      },
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x00795a90",
+      "size": 6,
+      "symbol": "_FUN_00795a90",
+      "source": "src/matched/engine/bank_0064_data.c",
+      "kind": "static_data_address",
+      "note": "Return a static data address.",
+      "relocations": {
+        "_bank64_data_00795a90": "0xa135d4"
+      },
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x00795b50",
+      "size": 6,
+      "symbol": "_FUN_00795b50",
+      "source": "src/matched/engine/bank_0064_data.c",
+      "kind": "static_data_address",
+      "note": "Return a static data address.",
+      "relocations": {
+        "_bank64_data_00795b50": "0xa1365c"
+      },
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x00795c10",
+      "size": 6,
+      "symbol": "_FUN_00795c10",
+      "source": "src/matched/engine/bank_0064_data.c",
+      "kind": "static_data_address",
+      "note": "Return a static data address.",
+      "relocations": {
+        "_bank64_data_00795c10": "0xa1370c"
+      },
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x00795cd0",
+      "size": 6,
+      "symbol": "_FUN_00795cd0",
+      "source": "src/matched/engine/bank_0064_data.c",
+      "kind": "static_data_address",
+      "note": "Return a static data address.",
+      "relocations": {
+        "_bank64_data_00795cd0": "0xa137bc"
+      },
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x00795d90",
+      "size": 6,
+      "symbol": "_FUN_00795d90",
+      "source": "src/matched/engine/bank_0064_data.c",
+      "kind": "static_data_address",
+      "note": "Return a static data address.",
+      "relocations": {
+        "_bank64_data_00795d90": "0xa1383c"
+      },
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x00795e50",
+      "size": 6,
+      "symbol": "_FUN_00795e50",
+      "source": "src/matched/engine/bank_0064_data.c",
+      "kind": "static_data_address",
+      "note": "Return a static data address.",
+      "relocations": {
+        "_bank64_data_00795e50": "0xa138bc"
+      },
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x00795f00",
+      "size": 6,
+      "symbol": "_FUN_00795f00",
+      "source": "src/matched/engine/bank_0064_data.c",
+      "kind": "static_data_address",
+      "note": "Return a static data address.",
+      "relocations": {
+        "_bank64_data_00795f00": "0xa13954"
+      },
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x00795fd0",
+      "size": 6,
+      "symbol": "_FUN_00795fd0",
+      "source": "src/matched/engine/bank_0064_data.c",
+      "kind": "static_data_address",
+      "note": "Return a static data address.",
+      "relocations": {
+        "_bank64_data_00795fd0": "0xa139d4"
+      },
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x007960a0",
+      "size": 6,
+      "symbol": "_FUN_007960a0",
+      "source": "src/matched/engine/bank_0064_data.c",
+      "kind": "static_data_address",
+      "note": "Return a static data address.",
+      "relocations": {
+        "_bank64_data_007960a0": "0xa13a54"
+      },
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x00796160",
+      "size": 6,
+      "symbol": "_FUN_00796160",
+      "source": "src/matched/engine/bank_0064_data.c",
+      "kind": "static_data_address",
+      "note": "Return a static data address.",
+      "relocations": {
+        "_bank64_data_00796160": "0xa13ad4"
+      },
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x007961b0",
+      "size": 6,
+      "symbol": "_FUN_007961b0",
+      "source": "src/matched/engine/bank_0064_data.c",
+      "kind": "static_data_address",
+      "note": "Return a static data address.",
+      "relocations": {
+        "_bank64_data_007961b0": "0xa13b5c"
+      },
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x00796210",
+      "size": 6,
+      "symbol": "_FUN_00796210",
+      "source": "src/matched/engine/bank_0064_data.c",
+      "kind": "static_data_address",
+      "note": "Return a static data address.",
+      "relocations": {
+        "_bank64_data_00796210": "0xa13bd4"
+      },
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x007962e0",
+      "size": 6,
+      "symbol": "_FUN_007962e0",
+      "source": "src/matched/engine/bank_0064_data.c",
+      "kind": "static_data_address",
+      "note": "Return a static data address.",
+      "relocations": {
+        "_bank64_data_007962e0": "0xa13c54"
+      },
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x007963a0",
+      "size": 6,
+      "symbol": "_FUN_007963a0",
+      "source": "src/matched/engine/bank_0064_data.c",
+      "kind": "static_data_address",
+      "note": "Return a static data address.",
+      "relocations": {
+        "_bank64_data_007963a0": "0xa13cdc"
+      },
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x00796460",
+      "size": 6,
+      "symbol": "_FUN_00796460",
+      "source": "src/matched/engine/bank_0064_data.c",
+      "kind": "static_data_address",
+      "note": "Return a static data address.",
+      "relocations": {
+        "_bank64_data_00796460": "0xa13d6c"
+      },
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x007964c0",
+      "size": 6,
+      "symbol": "_FUN_007964c0",
+      "source": "src/matched/engine/bank_0064_data.c",
+      "kind": "static_data_address",
+      "note": "Return a static data address.",
+      "relocations": {
+        "_bank64_data_007964c0": "0xa13dec"
+      },
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x00796590",
+      "size": 6,
+      "symbol": "_FUN_00796590",
+      "source": "src/matched/engine/bank_0064_data.c",
+      "kind": "static_data_address",
+      "note": "Return a static data address.",
+      "relocations": {
+        "_bank64_data_00796590": "0xa13e74"
+      },
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x00796660",
+      "size": 6,
+      "symbol": "_FUN_00796660",
+      "source": "src/matched/engine/bank_0064_data.c",
+      "kind": "static_data_address",
+      "note": "Return a static data address.",
+      "relocations": {
+        "_bank64_data_00796660": "0xa13efc"
+      },
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x00796730",
+      "size": 6,
+      "symbol": "_FUN_00796730",
+      "source": "src/matched/engine/bank_0064_data.c",
+      "kind": "static_data_address",
+      "note": "Return a static data address.",
+      "relocations": {
+        "_bank64_data_00796730": "0xa13f7c"
+      },
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x00796800",
+      "size": 6,
+      "symbol": "_FUN_00796800",
+      "source": "src/matched/engine/bank_0064_data.c",
+      "kind": "static_data_address",
+      "note": "Return a static data address.",
+      "relocations": {
+        "_bank64_data_00796800": "0xa13ffc"
+      },
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x007968d0",
+      "size": 6,
+      "symbol": "_FUN_007968d0",
+      "source": "src/matched/engine/bank_0064_data.c",
+      "kind": "static_data_address",
+      "note": "Return a static data address.",
+      "relocations": {
+        "_bank64_data_007968d0": "0xa1407c"
+      },
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x007969a0",
+      "size": 6,
+      "symbol": "_FUN_007969a0",
+      "source": "src/matched/engine/bank_0064_data.c",
+      "kind": "static_data_address",
+      "note": "Return a static data address.",
+      "relocations": {
+        "_bank64_data_007969a0": "0xa1410c"
+      },
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
     },
     {
       "address": "0x007969b0",
