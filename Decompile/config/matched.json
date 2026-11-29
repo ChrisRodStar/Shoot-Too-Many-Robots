@@ -10696,6 +10696,21 @@
       }
     },
     {
+      "address": "0x0083de2c",
+      "size": 6,
+      "symbol": "_FUN_0083de2c",
+      "source": "src/matched/engine/bank_0078_import_thunks.c",
+      "kind": "import_thunk",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ],
+      "relocations": {
+        "_memset_iat": "0x009cc4e4"
+      }
+    },
+    {
       "address": "0x0083e298",
       "size": 6,
       "symbol": "_FUN_0083e298",
@@ -10708,6 +10723,36 @@
       ],
       "relocations": {
         "__imp__imported_sqrt": "0x009cc4cc"
+      }
+    },
+    {
+      "address": "0x0083e29e",
+      "size": 6,
+      "symbol": "_FUN_0083e29e",
+      "source": "src/matched/engine/bank_0078_import_thunks.c",
+      "kind": "import_thunk",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ],
+      "relocations": {
+        "_memcpy_iat": "0x009cc4c8"
+      }
+    },
+    {
+      "address": "0x0083e2b0",
+      "size": 6,
+      "symbol": "_FUN_0083e2b0",
+      "source": "src/matched/engine/bank_0078_import_thunks.c",
+      "kind": "import_thunk",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ],
+      "relocations": {
+        "_ciacos_iat": "0x009cc4bc"
       }
     },
     {
