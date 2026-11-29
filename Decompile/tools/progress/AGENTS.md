@@ -18,6 +18,16 @@ service and it does not execute or stream matching jobs. The only definition of
 "matched" is an entry in `../../config/matched.json` that passes
 `tools/match/verify.py`.
 
+The **active goal is derived, never set**. On each cache rebuild the loader reads
+the original image named by `config/project.json` (`original_image`), groups
+every function by its exact original bytes, and treats a body that appears more
+than once as one family. The next wave is the largest family that still has
+unmatched members; when its last member is registered the family drops out and
+the next one moves up. The test matches `triage.py --clusters` (padding and
+bodies that call an internal function are skipped), so the dashboard and the
+matching tool agree on what is next. If the image is absent the plan is `null`
+and the panel says so instead of inventing a target.
+
 Data paths:
 
 | Path | Meaning |
@@ -28,6 +38,7 @@ Data paths:
 | `../../build/game/names_applied.csv` | Vtable-derived labels |
 | `../../build/game/suggested_names.csv` | Pending name suggestions |
 | `../../config/project.json` | Image and toolchain metadata |
+| `work/inputs/exe/ShootManyRobots.exe` | Original image, read in-process for the body-byte family plan; never copied or served |
 | `work/dev/agent-status.json` (repo root) | Agent presence heartbeat; **git-ignored** |
 
 Never fabricate progress. If a function is not in the registry and verified, it
@@ -103,11 +114,11 @@ green/cyan cell meters, rust and tape.
 
 | File | Role |
 | --- | --- |
-| `src/app/page.tsx` | Server-rendered layout, coverage meters, agent strip, naming stats |
+| `src/app/page.tsx` | Server-rendered layout, coverage meters, agent strip, derived goal, naming stats |
 | `src/app/explorer.tsx` | Client bank map, registry filters/search/table |
-| `src/lib/progress.ts` | Filesystem loader, types, mtime cache, agent status reader |
+| `src/lib/progress.ts` | Filesystem loader, family plan, mtime cache, agent status reader |
 | `src/app/live-refresh.tsx` | SSE client, fallback polling, manual refresh |
-| `src/app/api/progress/route.ts` | Summary JSON (`/api/progress`) |
+| `src/app/api/progress/route.ts` | Summary JSON (`/api/progress`), including the derived goal |
 | `src/app/api/progress/watch/route.ts` | SSE feed (`/api/progress/watch`) |
 | `src/app/globals.css` | Terminal theme, layout, responsive rules |
 | `scripts/run.mjs` | Port launcher: 3000, then 3001 |

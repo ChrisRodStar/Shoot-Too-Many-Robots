@@ -161,14 +161,13 @@ export default function Page() {
   const verifiedBytesPct = totals.bytes > 0 ? (verifiedBytes / totals.bytes) * 100 : 0;
   const remaining = totals.functions - verifiedCount;
 
-  // The bank under active reconstruction: the incomplete bank with the most
-  // verified functions. This is the current goal; the hero readout above is
-  // whole-image coverage. They are deliberately different numbers.
-  const targetBank =
-    [...banks]
-      .filter((bank) => bank.matched < bank.total)
-      .sort((a, b) => b.matched - a.matched || a.index - b.index)[0] ?? null;
-  const targetPct = targetBank ? (targetBank.matched / Math.max(1, targetBank.total)) * 100 : 0;
+  // The active goal is derived, not set: the largest shared-body family that
+  // still has unmatched members, recomputed from the image on every load. When
+  // a family lands it drops out and the next one moves up.
+  const plan = data.plan;
+  const nextFamily = plan?.open[0] ?? null;
+  const laterFamilies = plan?.open.slice(1, 3) ?? [];
+  const familyCoverage = plan && plan.members > 0 ? (plan.matchedMembers / plan.members) * 100 : 0;
 
 
   return (
@@ -262,30 +261,47 @@ export default function Page() {
 
           <aside className="hero-side">
             <div className="side-block">
-              <p className="mini-label">ACTIVE GOAL · CURRENT BANK</p>
-              <p className="side-next">
-                {targetBank ? `${targetBank.name.replace('_', ' ')} fully matched` : 'Every bank matched'}
-                <span className="blink">_</span>
-              </p>
-              {targetBank ? (
+              <p className="mini-label">ACTIVE GOAL · NEXT SHARED-BODY FAMILY</p>
+              {nextFamily ? (
                 <>
+                  <p className="side-next">
+                    {formatInt(nextFamily.open)} bodies at {nextFamily.sample}
+                    <span className="blink">_</span>
+                  </p>
                   <p className="side-value">
-                    {formatInt(targetBank.matched)}
-                    <span>/{formatInt(targetBank.total)}</span>
+                    {formatInt(nextFamily.open)}
+                    <span>× {nextFamily.size} B</span>
                   </p>
                   <Meter
-                    value={targetBank.matched}
-                    max={targetBank.total}
-                    label={`${targetBank.name} functions matched byte-exactly`}
+                    value={plan?.matchedMembers ?? 0}
+                    max={plan?.members ?? 0}
+                    label="Bodies in shared-body families matched byte-exactly"
                     tone="amber"
                   />
                   <p className="side-copy">
-                    {formatPercent(targetPct, 1)} of this bank ·{' '}
-                    {formatInt(targetBank.matchedBytes)} of {formatInt(targetBank.bytes)} B
+                    one verified source lands all {formatInt(nextFamily.open)} ·{' '}
+                    {nextFamily.sampleName}
+                  </p>
+                  {laterFamilies.length > 0 ? (
+                    <p className="side-copy dim">
+                      THEN{' '}
+                      {laterFamilies
+                        .map((family) => `${formatInt(family.open)} at ${family.sample}`)
+                        .join(' · ')}
+                    </p>
+                  ) : null}
+                  <p className="side-copy dim">
+                    {formatInt(plan?.landed ?? 0)} / {formatInt(plan?.families ?? 0)} families
+                    landed · {formatInt(plan?.matchedMembers ?? 0)} /{' '}
+                    {formatInt(plan?.members ?? 0)} bodies
                   </p>
                 </>
               ) : (
-                <p className="side-copy">All {formatInt(totals.banks)} banks rebuilt.</p>
+                <p className="side-copy">
+                  {plan
+                    ? `Every family in the ${plan.maxSize}-byte scan is landed. The triage queue now owns the goal.`
+                    : 'Shared-body plan unavailable: the dashboard could not read the original image.'}
+                </p>
               )}
             </div>
 
@@ -363,24 +379,26 @@ export default function Page() {
 
           <div className="rail">
             <div className="rail-head">
-              <span className="mini-label">
-                {targetBank ? `TARGET ${targetBank.name.replace('_', ' ').toUpperCase()}` : 'TARGET BANK'}
-              </span>
-              <span className="rail-pct">{formatPercent(targetPct, 1)}</span>
+              <span className="mini-label">SHARED-BODY FAMILIES</span>
+              <span className="rail-pct">{formatPercent(familyCoverage, 1)}</span>
             </div>
             <p className="rail-value">
-              {formatInt(targetBank?.matched ?? totals.matched)}
-              <span> / {formatInt(targetBank?.total ?? totals.functions)}</span>
+              {formatInt(plan?.matchedMembers ?? 0)}
+              <span> / {formatInt(plan?.members ?? 0)}</span>
             </p>
             <Meter
-              value={targetBank?.matched ?? totals.matched}
-              max={targetBank?.total ?? totals.functions}
-              label="Functions matched in the bank under active reconstruction"
+              value={plan?.matchedMembers ?? 0}
+              max={plan?.members ?? 0}
+              label="Bodies in shared-body families matched byte-exactly"
               tone="amber"
             />
             <p className="rail-note">
-              current goal, not the registry · {formatBytes(targetBank?.matchedBytes ?? 0)} of{' '}
-              {formatBytes(targetBank?.bytes ?? 0)}
+              {nextFamily
+                ? `next: ${formatInt(nextFamily.open)} bodies at ${nextFamily.sample}`
+                : 'no shared bodies left in the scan'}{' '}
+              · {formatBytes(plan?.matchedMembersBytes ?? 0)} of{' '}
+              {formatBytes(plan?.membersBytes ?? 0)} · {formatInt(plan?.landed ?? 0)} /{' '}
+              {formatInt(plan?.families ?? 0)} families landed
             </p>
           </div>
         </section>
@@ -510,10 +528,15 @@ export default function Page() {
 
       <footer>
         <div className="next-milestone">
-          <span className="tag">AFTER THIS</span>
+          <span className="tag">NEXT WAVE</span>
           <p>
-            Finish bank_0088 at 250/250, then open the next bank. Whole-image coverage is the
-            headline number above; a verified registry entry is progress, not completion.
+            {nextFamily
+              ? `${formatInt(nextFamily.open)} identical ${nextFamily.size}-byte bodies at ${nextFamily.sample}; one verified source lands the whole family. ${formatInt(plan?.landed ?? 0)} of ${formatInt(plan?.families ?? 0)} shared-body families are landed.`
+              : plan
+                ? `Every shared-body family in the ${plan.maxSize}-byte scan is landed; the triage queue is the next goal.`
+                : 'Shared-body plan unavailable: point the dashboard at a tree with the original image to derive the active goal.'}{' '}
+            Whole-image coverage is the headline number above; a verified registry entry is
+            progress, not completion.
           </p>
         </div>
         <div className="footer-meta">

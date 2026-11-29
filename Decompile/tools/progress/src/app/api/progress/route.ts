@@ -59,6 +59,20 @@ export async function GET() {
         updatedAt: data.agent.updatedAt,
       },
       kinds: data.kinds,
+      goal: data.plan
+        ? {
+            next: data.plan.open[0] ?? null,
+            later: data.plan.open.slice(1),
+            families: data.plan.families,
+            landed: data.plan.landed,
+            members: data.plan.members,
+            matchedMembers: data.plan.matchedMembers,
+            membersBytes: data.plan.membersBytes,
+            matchedMembersBytes: data.plan.matchedMembersBytes,
+            maxSize: data.plan.maxSize,
+            image: data.plan.image,
+          }
+        : null,
       verification: data.verification
         ? {
             matched: data.verification.matched,

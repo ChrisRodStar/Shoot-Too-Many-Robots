@@ -12,8 +12,10 @@ second copy of the numbers to drift:
 | `Decompile/build/game/names_applied.csv` | vtable-derived labels |
 | `Decompile/build/game/suggested_names.csv` | pending name suggestions |
 | `Decompile/config/project.json` | game, image, compiler metadata |
+| `work/inputs/exe/ShootManyRobots.exe` | original body bytes, read in-process to derive the active goal |
 
-No game bytes, assets, or generated C are copied into this app.
+No game bytes, assets, or generated C are copied into this app. The image is
+read only to compare function bodies; nothing is stored or served.
 
 > Working on this app as an agent? Read [`AGENTS.md`](AGENTS.md) first — it
 > covers the data contract, the live watcher, and the status heartbeat.
@@ -45,6 +47,23 @@ root (git-ignored); the app never invents this state.
 
 The full agent contract is in [`AGENTS.md`](AGENTS.md). Root
 [`AGENTS.md`](../../../AGENTS.md) points sessions here.
+
+## Active goal
+
+The **ACTIVE GOAL** panel is derived on every load; nobody sets it. The loader
+reads `project.original_image`, groups functions by their exact original body
+bytes, and treats a body that appears at more than one address as one family.
+
+- The next wave is the largest family that still has unmatched members; the
+  panel also lists the two after it.
+- Landing the family's last member removes it from the list automatically, so
+  the goal follows the work instead of going stale.
+- The eligibility test is the same one `triage.py --clusters` uses (padding and
+  bodies that call an internal function are skipped), so the dashboard and the
+  matcher agree on what is next.
+- `GET /api/progress` exposes the same goal as JSON under `goal`.
+- If the original image is not present, the panel says the plan is unavailable
+  rather than falling back to a hand-picked bank.
 
 ## Run it
 
@@ -92,6 +111,8 @@ It moves when these files change:
 - `build/game/functions.jsonl` — totals, names, bank membership
 - `build/game/vtables.csv`, `names_applied.csv`, `suggested_names.csv`
 - `work/dev/agent-status.json` — agent presence strip
+- `work/inputs/exe/ShootManyRobots.exe` — body bytes for the derived goal
+  (only when the image itself is replaced)
 
 Running `verify.py` on its own does **not** modify the registry; it prints
 results to stdout. Add the verified entries to `config/matched.json` (or use the

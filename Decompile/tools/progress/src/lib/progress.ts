@@ -91,6 +91,7 @@ export interface ProgressData {
   namespaces: NamespaceCount[];
   agent: AgentStatus;
   verification: VerificationSummary | null;
+  plan: FamilyPlan | null;
 }
 
 export interface VerificationSummary {
@@ -99,6 +100,40 @@ export interface VerificationSummary {
   bytes: number;
   generatedAt: string;
   clVersion: string;
+}
+
+/**
+ * A body that appears byte-identically at more than one address. One verified
+ * source covers every member, which is how matching waves are actually built.
+ */
+export interface BodyFamily {
+  size: number;
+  count: number;
+  matched: number;
+  open: number;
+  bytes: number;
+  openBytes: number;
+  sample: string;
+  sampleName: string;
+  bank: string;
+  addresses: string[];
+}
+
+/**
+ * The live plan, derived from the image on every load. Nothing here is set by
+ * hand: the next wave is the largest family that still has unmatched members,
+ * and it disappears from the list as soon as its last member is registered.
+ */
+export interface FamilyPlan {
+  image: string;
+  maxSize: number;
+  families: number;
+  landed: number;
+  members: number;
+  matchedMembers: number;
+  membersBytes: number;
+  matchedMembersBytes: number;
+  open: BodyFamily[];
 }
 
 export interface ProgressMissing {
@@ -116,6 +151,7 @@ interface FunctionRecord {
   name: string;
   size: number;
   bank: string;
+  region?: string;
   decompiled: boolean;
   signature?: string;
   calls?: string[];
@@ -137,7 +173,7 @@ interface ProgressCache {
   value: ProgressResult;
 }
 
-const PROGRESS_CACHE_VERSION = 2;
+const PROGRESS_CACHE_VERSION = 3;
 
 const globalForCache = globalThis as typeof globalThis & {
   __smrProgressCache?: ProgressCache;
@@ -200,6 +236,179 @@ function readVtableFacts(file: string): { vtables: number; classes: number; slot
     if (Number.isFinite(count)) slots += count;
   }
   return { vtables: lines.length, classes: classes.size, slots };
+}
+
+const FAMILY_MAX_SIZE = 64;
+const DEFAULT_IMAGE = 'work/inputs/exe/ShootManyRobots.exe';
+const INTERNAL_ADDRESS = /^[0-9a-fA-F]{8}$/;
+
+interface PeSection {
+  va: number;
+  vsize: number;
+  rawSize: number;
+  rawOff: number;
+}
+
+interface PeImage {
+  data: Buffer;
+  imageBase: number;
+  sections: PeSection[];
+}
+
+export function originalImagePath(root: string, label?: string): string {
+  const value = label && label.trim() ? label.trim() : DEFAULT_IMAGE;
+  return path.isAbsolute(value) ? value : path.resolve(root, '..', value);
+}
+
+/**
+ * Minimal PE32 reader: header plus section table. The dashboard only needs
+ * virtual address -> file offset so it can read the original body bytes; it
+ * never copies them out of this process.
+ */
+function loadPeImage(file: string): PeImage | null {
+  try {
+    const data = readFileSync(file);
+    if (data.length < 0x40 || data[0] !== 0x4d || data[1] !== 0x5a) return null;
+    const peOffset = data.readUInt32LE(0x3c);
+    if (peOffset + 24 > data.length) return null;
+    if (data.subarray(peOffset, peOffset + 4).toString('latin1') !== 'PE\u0000\u0000') return null;
+
+    const sectionCount = data.readUInt16LE(peOffset + 6);
+    const optionalSize = data.readUInt16LE(peOffset + 20);
+    const optional = peOffset + 24;
+    if (data.readUInt16LE(optional) !== 0x10b) return null;
+
+    const imageBase = data.readUInt32LE(optional + 28);
+    const sectionTable = optional + optionalSize;
+    const sections: PeSection[] = [];
+    for (let index = 0; index < sectionCount; index += 1) {
+      const offset = sectionTable + index * 40;
+      if (offset + 40 > data.length) return null;
+      sections.push({
+        vsize: data.readUInt32LE(offset + 8),
+        va: data.readUInt32LE(offset + 12),
+        rawSize: data.readUInt32LE(offset + 16),
+        rawOff: data.readUInt32LE(offset + 20),
+      });
+    }
+    return { data, imageBase, sections };
+  } catch {
+    return null;
+  }
+}
+
+function readPeBytes(image: PeImage, va: number, size: number): Buffer | null {
+  const rva = va - image.imageBase;
+  for (const section of image.sections) {
+    const span = Math.max(section.vsize, section.rawSize);
+    if (rva < section.va || rva >= section.va + span) continue;
+    const delta = rva - section.va;
+    if (delta + size > section.rawSize) return null;
+    const offset = section.rawOff + delta;
+    if (offset + size > image.data.length) return null;
+    return image.data.subarray(offset, offset + size);
+  }
+  return null;
+}
+
+/** `ret`, `int3`, `nop` and runs of them are padding, not a function body. */
+function isPaddingBody(body: Buffer): boolean {
+  if (body.length === 0) return true;
+  for (let index = 0; index < body.length; index += 1) {
+    const byte = body[index];
+    if (byte !== 0xc3 && byte !== 0xcc && byte !== 0x90) return false;
+  }
+  return true;
+}
+
+/**
+ * Group every function by its exact original bytes, then treat a body that
+ * appears more than once as one family. This is the same test `triage.py
+ * --clusters` uses: padding and bodies that call another internal function are
+ * skipped, so one symbol can cover every member of a family. Matched functions
+ * stay in the scan, which is what lets a family report that it has landed.
+ */
+function buildFamilyPlan(
+  root: string,
+  imageLabel: string,
+  functions: FunctionRecord[],
+  matchedAddresses: Set<string>,
+): FamilyPlan | null {
+  const image = loadPeImage(originalImagePath(root, imageLabel));
+  if (!image) return null;
+
+  const groups = new Map<string, FunctionRecord[]>();
+  for (const fn of functions) {
+    if (fn.size < 2 || fn.size > FAMILY_MAX_SIZE) continue;
+    // Same eligibility as `triage.py --clusters`: a body that calls another
+    // internal function needs its own target, so it is not a one-symbol family.
+    if ((fn.calls ?? []).some((callee) => INTERNAL_ADDRESS.test(callee))) continue;
+    const body = readPeBytes(image, Number.parseInt(fn.addr, 16), fn.size);
+    if (!body || isPaddingBody(body)) continue;
+    const key = body.toString('latin1');
+    const group = groups.get(key);
+    if (group) group.push(fn);
+    else groups.set(key, [fn]);
+  }
+
+  const open: BodyFamily[] = [];
+  let families = 0;
+  let landed = 0;
+  let members = 0;
+  let matchedMembers = 0;
+  let membersBytes = 0;
+  let matchedMembersBytes = 0;
+
+  for (const group of groups.values()) {
+    if (group.length < 2) continue;
+    families += 1;
+    members += group.length;
+
+    const size = group[0].size;
+    membersBytes += size * group.length;
+
+    const unmatched = group
+      .filter((fn) => !matchedAddresses.has(fn.addr))
+      .sort((a, b) => a.addr.localeCompare(b.addr));
+    const matched = group.length - unmatched.length;
+    matchedMembers += matched;
+    matchedMembersBytes += size * matched;
+
+    if (unmatched.length === 0) {
+      landed += 1;
+      continue;
+    }
+
+    open.push({
+      size,
+      count: group.length,
+      matched,
+      open: unmatched.length,
+      bytes: size * group.length,
+      openBytes: size * unmatched.length,
+      sample: `0x${unmatched[0].addr}`,
+      sampleName: unmatched[0].name,
+      bank: unmatched[0].bank,
+      addresses: unmatched.slice(0, 8).map((fn) => `0x${fn.addr}`),
+    });
+  }
+
+  open.sort(
+    (a, b) =>
+      b.open - a.open || b.openBytes - a.openBytes || a.sample.localeCompare(b.sample),
+  );
+
+  return {
+    image: imageLabel || DEFAULT_IMAGE,
+    maxSize: FAMILY_MAX_SIZE,
+    families,
+    landed,
+    members,
+    matchedMembers,
+    membersBytes,
+    matchedMembersBytes,
+    open: open.slice(0, 6),
+  };
 }
 
 function pct(part: number, whole: number): number {
@@ -315,6 +524,7 @@ function buildProgress(root: string): ProgressResult {
     developer?: string;
     engine?: string;
     release?: string;
+    original_image?: string;
     toolchain?: { compiler?: string };
     pe?: { exports?: number };
     sha256?: string;
@@ -360,6 +570,7 @@ function buildProgress(root: string): ProgressResult {
 
   const kinds = new Map<string, KindProgress>();
   const matchedFunctions: MatchedFunction[] = [];
+  const matchedAddresses = new Set(matchedRecords.map((record) => normalizeAddress(record.address)));
 
   for (const record of matchedRecords) {
     const address = normalizeAddress(record.address);
@@ -391,6 +602,15 @@ function buildProgress(root: string): ProgressResult {
   }
 
   matchedFunctions.sort((a, b) => a.address.localeCompare(b.address));
+
+  // The active goal: the largest shared-body family that still has unmatched
+  // members. Recomputed from the image on every load, so it needs no upkeep.
+  const plan = buildFamilyPlan(
+    root,
+    project.original_image ?? DEFAULT_IMAGE,
+    functions,
+    matchedAddresses,
+  );
 
   const banks = [...byBank.values()].sort((a, b) => a.index - b.index);
   const matchedBytes = matchedFunctions.reduce((sum, fn) => sum + fn.size, 0);
@@ -471,6 +691,7 @@ function buildProgress(root: string): ProgressResult {
       .slice(0, 8),
     agent: readAgentStatus(root),
     verification: readVerificationSummary(root),
+    plan,
   };
 }
 
@@ -501,6 +722,9 @@ export function loadProgress(): ProgressResult {
 
   const summaryFile = verificationSummaryPath(root);
   if (existsSync(summaryFile)) watched.push(summaryFile);
+
+  const imageFile = originalImagePath(root);
+  if (existsSync(imageFile)) watched.push(imageFile);
 
   let key: string;
   try {
