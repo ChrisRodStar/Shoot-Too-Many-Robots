@@ -8707,11 +8707,35 @@
       ]
     },
     {
+      "address": "0x007d33b0",
+      "size": 17,
+      "symbol": "_FUN_007d33b0",
+      "source": "src/matched/engine/bank_0072_worker3.c",
+      "kind": "copy_field",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
       "address": "0x007d33d0",
       "size": 18,
       "symbol": "_cluster_writepair",
       "source": "src/matched/engine/cluster_writepair.c",
       "kind": "field_init",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x007d33f0",
+      "size": 17,
+      "symbol": "_FUN_007d33b0",
+      "source": "src/matched/engine/bank_0072_worker3.c",
+      "kind": "copy_field",
       "flags": [
         "/O2",
         "/TC",
@@ -8820,6 +8844,30 @@
       "symbol": "_FUN_007d3570",
       "source": "src/matched/engine/cluster_init_w2.c",
       "kind": "initialize_48_16",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x007d3820",
+      "size": 17,
+      "symbol": "_FUN_007d33b0",
+      "source": "src/matched/engine/bank_0072_worker3.c",
+      "kind": "copy_field",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x007d3860",
+      "size": 17,
+      "symbol": "_FUN_007d33b0",
+      "source": "src/matched/engine/bank_0072_worker3.c",
+      "kind": "copy_field",
       "flags": [
         "/O2",
         "/TC",
@@ -9024,6 +9072,102 @@
       "symbol": "_cluster_true",
       "source": "src/matched/engine/cluster_true.c",
       "kind": "return_true",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x007d4050",
+      "size": 17,
+      "symbol": "_FUN_007d4050",
+      "source": "src/matched/engine/bank_0072_worker3.c",
+      "kind": "adjust_offset",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x007d4070",
+      "size": 10,
+      "symbol": "_FUN_007d4070",
+      "source": "src/matched/engine/bank_0072_worker3.c",
+      "kind": "adjust_offset",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x007d41d0",
+      "size": 17,
+      "symbol": "_FUN_007d4050",
+      "source": "src/matched/engine/bank_0072_worker3.c",
+      "kind": "adjust_offset",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x007d41f0",
+      "size": 10,
+      "symbol": "_FUN_007d4070",
+      "source": "src/matched/engine/bank_0072_worker3.c",
+      "kind": "adjust_offset",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x007d4350",
+      "size": 17,
+      "symbol": "_FUN_007d4050",
+      "source": "src/matched/engine/bank_0072_worker3.c",
+      "kind": "adjust_offset",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x007d4370",
+      "size": 10,
+      "symbol": "_FUN_007d4070",
+      "source": "src/matched/engine/bank_0072_worker3.c",
+      "kind": "adjust_offset",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x007d4580",
+      "size": 17,
+      "symbol": "_FUN_007d4050",
+      "source": "src/matched/engine/bank_0072_worker3.c",
+      "kind": "adjust_offset",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x007d45a0",
+      "size": 10,
+      "symbol": "_FUN_007d4070",
+      "source": "src/matched/engine/bank_0072_worker3.c",
+      "kind": "adjust_offset",
       "flags": [
         "/O2",
         "/TC",
