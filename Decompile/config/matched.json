@@ -2817,6 +2817,21 @@
       "note": "single jmp; ABI passthrough, signature not reconstructed"
     },
     {
+      "address": "0x005e2710",
+      "size": 8,
+      "symbol": "@FUN_005e2710@8",
+      "source": "src/matched/engine/bank_0030_critical_section.c",
+      "kind": "critical_section",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ],
+      "relocations": {
+        "__imp__DeleteCriticalSection@4": "0x009cc114"
+      }
+    },
+    {
       "address": "0x005e35b0",
       "size": 5,
       "symbol": "_FUN_005e35b0",
@@ -3199,6 +3214,21 @@
       "kind": "tail_thunk",
       "target": "0x006f3a10",
       "note": "single jmp; ABI passthrough, signature not reconstructed"
+    },
+    {
+      "address": "0x006f3bb0",
+      "size": 8,
+      "symbol": "@FUN_005e2710@8",
+      "source": "src/matched/engine/bank_0030_critical_section.c",
+      "kind": "critical_section",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ],
+      "relocations": {
+        "__imp__DeleteCriticalSection@4": "0x009cc114"
+      }
     },
     {
       "address": "0x006f3db0",
@@ -10661,6 +10691,21 @@
         "/TC",
         "/MD"
       ]
+    },
+    {
+      "address": "0x00839780",
+      "size": 8,
+      "symbol": "@FUN_005e2710@8",
+      "source": "src/matched/engine/bank_0030_critical_section.c",
+      "kind": "critical_section",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ],
+      "relocations": {
+        "__imp__DeleteCriticalSection@4": "0x009cc114"
+      }
     },
     {
       "address": "0x0083c150",
