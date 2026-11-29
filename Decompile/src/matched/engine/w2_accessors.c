@@ -60,3 +60,10 @@ int __fastcall FUN_00720de0(unsigned char *self, int unused)
 {
     return (*(int *)(self + 0xe8) - *(int *)(self + 0xe4)) >> 2;
 }
+
+/* store -1 through the receiver and return it */
+void *__fastcall FUN_0070d930(void *self, int unused)
+{
+    *(int *)self = -1;
+    return self;
+}

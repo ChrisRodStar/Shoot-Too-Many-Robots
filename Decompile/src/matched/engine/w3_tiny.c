@@ -180,8 +180,7 @@ void __fastcall FUN_0070d9f0(long *self, int unused)
 }
 
 /* Constant data pointers: return the address of a fixed object. */
-extern char data_9e7bd4;
-extern char data_9dba08;
+extern char data_9e7bd4;extern char data_9dba08;
 extern char data_9e7c94;
 extern char data_9e7d04;
 extern char data_9e7d70;
@@ -207,3 +206,21 @@ void *FUN_005c0310(void) { return &data_9e7d28; }   /* 0x005c0310 */
 void *FUN_005c0fe0(void) { return &data_9e7db8; }   /* 0x005c0fe0 */
 void *FUN_0089a250(void) { return &data_a3e64c; }   /* 0x0089a250 */
 void *FUN_0089cf60(void) { return &data_a3e64c; }   /* 0x0089cf60 */
+
+/* 0x006f3d40 / 0x0083e850  jmp dword ptr [__imp_malloc]
+ * A plain `return malloc(n);` tail call.  MSVC emits `jmp [IAT]` for the CRT
+ * import, but its own prototype carries a /GS-invisible frame and the harness
+ * cannot bind the __imp_ symbol through the CRT prototype, so the two import
+ * thunks are written as naked jumps exactly like bank_0078_import_thunks.c
+ * (kind: import_thunk), which is the established shape for this family. */
+extern void (*malloc_iat)(void);
+
+__declspec(naked) void FUN_006f3d40(void)
+{
+    __asm { jmp dword ptr [malloc_iat] }
+}
+
+__declspec(naked) void FUN_0083e850(void)
+{
+    __asm { jmp dword ptr [malloc_iat] }
+}
