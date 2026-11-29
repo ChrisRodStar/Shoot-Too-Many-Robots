@@ -1,7 +1,7 @@
 'use client';
 
 import { useDeferredValue, useMemo, useState } from 'react';
-import type { CSSProperties } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import type { BankProgress, KindProgress, MatchedFunction } from '@/lib/progress';
 import { formatInt, formatPercent, kindMeta } from '@/lib/format';
 
@@ -9,6 +9,8 @@ interface ExplorerProps {
   banks: BankProgress[];
   functions: MatchedFunction[];
   kinds: KindProgress[];
+  /** Registry-wide integrity note, shown inside this section so it scopes to the registry. */
+  integrity?: ReactNode;
 }
 
 function bankLevel(matched: number): number {
@@ -22,7 +24,7 @@ function shortSource(source: string): string {
   return source.split('/').pop() ?? source;
 }
 
-export function Explorer({ banks, functions, kinds }: ExplorerProps) {
+export function Explorer({ banks, functions, kinds, integrity }: ExplorerProps) {
   const [selectedBank, setSelectedBank] = useState<string | null>(null);
   const [selectedKind, setSelectedKind] = useState('all');
   const [query, setQuery] = useState('');
@@ -60,6 +62,8 @@ export function Explorer({ banks, functions, kinds }: ExplorerProps) {
           {matchedBanks} OF {banks.length} BANKS LIT
         </p>
       </div>
+
+      {integrity}
 
       <div className="bank-layout">
         <div className="bank-panel">

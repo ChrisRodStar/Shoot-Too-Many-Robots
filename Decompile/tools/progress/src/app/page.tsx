@@ -563,27 +563,32 @@ export default function Page() {
           </div>
         </section>
 
-        <section className="registry-integrity" aria-label="Registry integrity">
-          <div className="side-block">
-            <p className="mini-label">REGISTRY INTEGRITY · SCOPED TO THE REGISTRY</p>
-            <p className="side-value">
-              {formatInt(verifiedCount)}
-              <span>/{formatInt(verifiedCount)}</span>
-            </p>
-            <div className="star-row" role="img" aria-label="Five out of five stars">
-              {Array.from({ length: 5 }, (_, index) => (
-                <Star key={index} />
-              ))}
-            </div>
-            <p className="side-copy">
-              every registered entry re-verified · 0 mismatches. That is{' '}
-              {formatPercent(verifiedPct, 2)} of all {formatInt(totals.functions)}{' '}
-              functions, not {formatPercent(100)} of the project.
-            </p>
-          </div>
-        </section>
-
-        <Explorer banks={banks} functions={matchedFunctions} kinds={kinds} />
+        <Explorer
+          banks={banks}
+          functions={matchedFunctions}
+          kinds={kinds}
+          integrity={
+            <section className="registry-integrity" aria-label="Registry integrity">
+              <div className="side-block">
+                <p className="mini-label">REGISTRY INTEGRITY · SCOPED TO THE REGISTRY</p>
+                <p className="side-value">
+                  {formatInt(verifiedCount)}
+                  <span>/{formatInt(verifiedCount)}</span>
+                </p>
+                <div className="star-row" role="img" aria-label="Five out of five stars">
+                  {Array.from({ length: 5 }, (_, index) => (
+                    <Star key={index} />
+                  ))}
+                </div>
+                <p className="side-copy">
+                  every registered entry re-verified · 0 mismatches. That is{' '}
+                  {formatPercent(verifiedPct, 2)} of all {formatInt(totals.functions)}{' '}
+                  functions, not {formatPercent(100)} of the project.
+                </p>
+              </div>
+            </section>
+          }
+        />
 
         <section className="section naming" id="naming">
           <div className="section-head">
