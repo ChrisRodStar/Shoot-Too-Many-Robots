@@ -480,6 +480,18 @@
       "note": "single jmp; ABI passthrough, signature not reconstructed"
     },
     {
+      "address": "0x00520230",
+      "size": 31,
+      "symbol": "@FUN_00520230@12",
+      "source": "src/matched/engine/bank_0015_flags_setter.cpp",
+      "kind": "flag_setter",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
       "address": "0x00528af0",
       "size": 5,
       "symbol": "_FUN_00528af0",
@@ -497,6 +509,18 @@
       "flags": [
         "/O2",
         "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x0052c6a0",
+      "size": 31,
+      "symbol": "@FUN_00520230@12",
+      "source": "src/matched/engine/bank_0015_flags_setter.cpp",
+      "kind": "flag_setter",
+      "flags": [
+        "/O2",
+        "/TP",
         "/MD"
       ]
     },
@@ -545,6 +569,30 @@
       "flags": [
         "/O2",
         "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x0053fda0",
+      "size": 31,
+      "symbol": "@FUN_00520230@12",
+      "source": "src/matched/engine/bank_0015_flags_setter.cpp",
+      "kind": "flag_setter",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x00546cc0",
+      "size": 31,
+      "symbol": "@FUN_00520230@12",
+      "source": "src/matched/engine/bank_0015_flags_setter.cpp",
+      "kind": "flag_setter",
+      "flags": [
+        "/O2",
+        "/TP",
         "/MD"
       ]
     },
