@@ -273,6 +273,18 @@
       ]
     },
     {
+      "address": "0x0047ee00",
+      "size": 4,
+      "symbol": "@FUN_0047ee00@8",
+      "source": "src/matched/engine/bank_0005_accessor_0047ee00.c",
+      "kind": "field_accessor",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
       "address": "0x00482650",
       "size": 3,
       "symbol": "_cluster_true",
@@ -3926,6 +3938,18 @@
       "kind": "tail_thunk",
       "target": "0x0074ff50",
       "note": "single jmp; ABI passthrough, signature not reconstructed"
+    },
+    {
+      "address": "0x00752be0",
+      "size": 4,
+      "symbol": "@FUN_0047ee00@8",
+      "source": "src/matched/engine/bank_0005_accessor_0047ee00.c",
+      "kind": "field_accessor",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
     },
     {
       "address": "0x00753870",
