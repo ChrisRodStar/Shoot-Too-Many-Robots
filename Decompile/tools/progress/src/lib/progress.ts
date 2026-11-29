@@ -469,12 +469,13 @@ export function orchestrationPath(root: string): string {
 
 interface OrchestrationFile {
   orchestrator: WorkerStatus | null;
+  workers: WorkerStatus[];
   session: SessionStatus | null;
 }
 
 function readOrchestration(root: string): OrchestrationFile {
   const file = orchestrationPath(root);
-  if (!existsSync(file)) return { orchestrator: null, session: null };
+  if (!existsSync(file)) return { orchestrator: null, workers: [], session: null };
   try {
     const raw = JSON.parse(readFileSync(file, 'utf8')) as Record<string, unknown>;
     const o = (raw.orchestrator ?? null) as Record<string, unknown> | null;
@@ -503,9 +504,28 @@ function readOrchestration(root: string): OrchestrationFile {
         functions: typeof s.functions === 'number' ? s.functions : 0,
       };
     }
-    return { orchestrator, session };
+    const workers: WorkerStatus[] = Array.isArray(raw.workers)
+      ? raw.workers.flatMap((entry): WorkerStatus[] => {
+          if (!entry || typeof entry !== 'object') return [];
+          const w = entry as Record<string, unknown>;
+          const value = typeof w.state === 'string' ? w.state.toLowerCase() : '';
+          const state: AgentState =
+            value === 'working' || value === 'idle' || value === 'blocked' ? value : 'unknown';
+          const updated = typeof w.updatedAt === 'string' ? Date.parse(w.updatedAt) : NaN;
+          return [
+            {
+              label: typeof w.label === 'string' ? w.label : 'WORKER',
+              state,
+              task: typeof w.task === 'string' ? w.task : '',
+              detail: typeof w.detail === 'string' ? w.detail : '',
+              updatedAt: Number.isNaN(updated) ? null : new Date(updated).toISOString(),
+            },
+          ];
+        })
+      : [];
+    return { orchestrator, workers, session };
   } catch {
-    return { orchestrator: null, session: null };
+    return { orchestrator: null, workers: [], session: null };
   }
 }
 
@@ -608,16 +628,19 @@ function readAgentStatus(root: string): AgentStatus {
     // The orchestrator keeps its own file so a worker heartbeat cannot erase it.
     const orchestration = readOrchestration(root);
     if (orchestration.orchestrator) {
-      status.workers = [
-        orchestration.orchestrator,
-        {
-          label: `WORKER · ${status.agent || 'AGENT'}`,
-          state: status.state,
-          task: status.task,
-          detail: status.detail,
-          updatedAt: status.updatedAt,
-        },
-      ];
+      const rows =
+        orchestration.workers.length > 0
+          ? orchestration.workers
+          : [
+              {
+                label: `WORKER · ${status.agent || 'AGENT'}`,
+                state: status.state,
+                task: status.task,
+                detail: status.detail,
+                updatedAt: status.updatedAt,
+              },
+            ];
+      status.workers = [orchestration.orchestrator, ...rows];
       status.session = orchestration.session;
     }
 

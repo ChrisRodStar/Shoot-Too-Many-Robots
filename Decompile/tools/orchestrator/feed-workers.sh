@@ -1,0 +1,108 @@
+#!/usr/bin/env bash
+# Feed every parallel worker thread, and stop when the free-tier request budget
+# is spent.
+#
+# A T3 thread runs one turn per message. This is the message source: it reads
+# work/dev/orchestration.json for the worker list, asks the local T3 server for
+# each thread's status, and sends the standing brief to every idle thread.
+#
+# Budget: OpenRouter's free tier allows 1000 requests a day. Every assistant
+# message in the OpenCode database is one request, so the count is measured, not
+# estimated. Feeding stops at SMR_DAILY_CAP (default 850) to leave headroom for
+# the orchestrator and for retries.
+#
+# Exit 0 always; detail goes to work/dev/feed-workers.log.
+set -uo pipefail
+
+repo="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
+state_file="$repo/work/dev/orchestration.json"
+log="$repo/work/dev/feed-workers.log"
+lock="$repo/work/dev/feed-workers.lock"
+cap="${SMR_DAILY_CAP:-850}"
+db="$HOME/.local/share/opencode/opencode.db"
+
+mkdir -p "$repo/work/dev"
+say() { printf '%s %s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$*" >>"$log"; }
+
+if ! mkdir "$lock" 2>/dev/null; then
+  if [ -n "$(find "$lock" -maxdepth 0 -mmin +5 2>/dev/null)" ]; then
+    rmdir "$lock" 2>/dev/null || true
+  else
+    exit 0
+  fi
+fi
+trap 'rmdir "$lock" 2>/dev/null || true' EXIT
+
+# --- budget ----------------------------------------------------------------
+used=$(sqlite3 "$db" "select count(*) from session_message
+  where type='assistant' and time_created > (strftime('%s','now','utc','start of day'))*1000;" 2>/dev/null || echo 0)
+case "$used" in ''|*[!0-9]*) used=0 ;; esac
+if [ "$used" -ge "$cap" ]; then
+  say "budget $used/$cap used; not feeding"
+  exit 0
+fi
+
+# --- worker list -----------------------------------------------------------
+mapfile -t threads < <(python3 - "$state_file" <<'PY' 2>/dev/null
+import json, sys
+try:
+    d = json.load(open(sys.argv[1]))
+except Exception:
+    raise SystemExit
+for w in d.get("workers", []):
+    t = w.get("thread") or ""
+    if t:
+        print(t)
+PY
+)
+if [ ${#threads[@]} -eq 0 ]; then
+  say "no workers in orchestration.json"
+  exit 0
+fi
+
+# --- stall brake: no commit across 8 feeds ---------------------------------
+head_now=$(git -C "$repo" rev-parse --short HEAD 2>/dev/null || echo none)
+head_file="$repo/work/dev/feed-workers.head"
+stale_file="$repo/work/dev/feed-workers.stale"
+if [ "$head_now" = "$(cat "$head_file" 2>/dev/null || echo none)" ]; then
+  n=$(( $(cat "$stale_file" 2>/dev/null || echo 0) + 1 ))
+else
+  n=0
+  printf '%s' "$head_now" >"$head_file"
+fi
+printf '%s' "$n" >"$stale_file"
+if [ "$n" -ge 8 ]; then
+  say "paused: $n feeds since last commit (HEAD $head_now)"
+  exit 0
+fi
+
+# --- feed each idle thread -------------------------------------------------
+read -r -d '' message <<'MSG'
+CONTINUE. Next wave, same rules.
+
+Work only on addresses in your partition file (work/dev/partition/). Run triage filters only to understand a target, never to pick outside your file. Land up to 6 commits this run, easiest first. verify.py --config on your own fragment must be green before you submit. 5-shape budget per address; never register a near miss.
+
+IMPORTANT: do not run git and do not edit Decompile/config/matched.json. submit.py writes your fragment; the orchestrator merges and commits. Do not touch Decompile/tools/progress. Stop and report at 6 commits or a real blocker.
+MSG
+
+fed=0
+for thread in "${threads[@]}"; do
+  status=$(t3 thread show "$thread" --json 2>/dev/null | python3 -c \
+    'import json,sys; print(json.load(sys.stdin)["thread"]["status"])' 2>/dev/null)
+  [ -z "$status" ] && { say "could not read $thread"; continue; }
+  case "$status" in
+    running|starting|preparing|queued|waiting) continue ;;
+  esac
+  stamp="$repo/work/dev/feed-$(printf '%s' "$thread" | tr -c 'a-zA-Z0-9' '_').stamp"
+  now=$(date +%s)
+  last=$(cat "$stamp" 2>/dev/null || echo 0)
+  [ $((now - last)) -lt 90 ] && continue
+  if t3 thread send "$thread" "$message" --json >/dev/null 2>&1; then
+    printf '%s' "$now" >"$stamp"
+    say "fed $thread (was $status, budget $used/$cap)"
+    fed=$((fed + 1))
+  else
+    say "send failed for $thread"
+  fi
+done
+say "cycle done: fed=$fed used=$used/$cap"

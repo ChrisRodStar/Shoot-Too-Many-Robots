@@ -48,3 +48,24 @@ feeder follows it with no change.
 
 The stall counter is the brake: at 6 feeds with no commit the script stops
 feeding and logs `paused`, so a broken worker cannot burn turns forever.
+
+## Parallel mode
+
+Three workers run at once on sharded partitions, with no shared writes:
+
+| Piece | Role |
+| --- | --- |
+| `work/dev/partition/w{1,2,3}.txt` | the only addresses that worker may match, one per line |
+| `work/dev/match/w{1,2,3}.json` | that worker's fragment (written by `submit.py`) |
+| `feed-workers.sh` | every 2 min: feed every idle worker, stop at the daily request cap |
+| `merge-all.sh` | every 4 min: `merge.py --tag w1 --tag w2 --tag w3`, verify, commit |
+
+Workers never run git and never touch `config/matched.json`; the merge job is the
+single writer, which is what keeps three of them from fighting over the registry.
+
+Budget: `feed-workers.sh` counts assistant messages in the OpenCode database
+(one message = one model request) and stops feeding at `SMR_DAILY_CAP` (850), so
+the free-tier limit cannot be blown silently.
+
+Retire a shard by removing it from `workers` in `orchestration.json`; the feeder
+and the merge list follow.
