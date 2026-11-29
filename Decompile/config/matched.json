@@ -10485,6 +10485,21 @@
       "note": "single jmp; ABI passthrough, signature not reconstructed"
     },
     {
+      "address": "0x0083dd6a",
+      "size": 6,
+      "symbol": "_FUN_0083dd6a",
+      "source": "src/matched/engine/bank_0078_rtdynamiccast.c",
+      "kind": "import_thunk",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ],
+      "relocations": {
+        "_dynamic_cast_iat": "0x009cc4ec"
+      }
+    },
+    {
       "address": "0x0083e298",
       "size": 6,
       "symbol": "_FUN_0083e298",
