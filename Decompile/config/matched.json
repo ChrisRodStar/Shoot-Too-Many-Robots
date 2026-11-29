@@ -806,6 +806,22 @@
       "note": "single jmp; ABI passthrough, signature not reconstructed"
     },
     {
+      "address": "0x0074a460",
+      "size": 64,
+      "symbol": "?destroy@PhysXTriggerCallback@@QAEPAU1@E@Z",
+      "source": "src/matched/engine/bank_0058_physx_callback_cleanup.cpp",
+      "kind": "physx_callback_cleanup",
+      "note": "Drain trigger event queue, restore purecall vtable, and optionally free the callback.",
+      "relocations": {
+        "_free_physx_trigger_node": "0x00821090"
+      },
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ]
+    },
+    {
       "address": "0x0074d730",
       "size": 5,
       "symbol": "_FUN_0074d730",
