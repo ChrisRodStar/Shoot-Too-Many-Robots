@@ -2624,6 +2624,21 @@
       "note": "single jmp; ABI passthrough, signature not reconstructed"
     },
     {
+      "address": "0x006ed9f0",
+      "size": 9,
+      "symbol": "@FUN_006ed9f0@8",
+      "source": "src/matched/engine/single_006ed9f0_w2.c",
+      "kind": "vtable_init",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ],
+      "relocations": {
+        "_table_006ed9f0": "0x00ac6950"
+      }
+    },
+    {
       "address": "0x006eeae0",
       "size": 5,
       "symbol": "_FUN_006eeae0",
@@ -8092,6 +8107,21 @@
       "note": "single jmp; ABI passthrough, signature not reconstructed"
     },
     {
+      "address": "0x007b30b0",
+      "size": 15,
+      "symbol": "_FUN_007b30b0",
+      "source": "src/matched/engine/single_007b30b0_w2.c",
+      "kind": "status_lookup",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ],
+      "relocations": {
+        "_table_007b30b0": "0x00acc8a0"
+      }
+    },
+    {
       "address": "0x007b4d60",
       "size": 5,
       "symbol": "_FUN_007b4d60",
@@ -9793,6 +9823,21 @@
       "kind": "tail_thunk",
       "target": "0x0083e29e",
       "note": "single jmp; ABI passthrough, signature not reconstructed"
+    },
+    {
+      "address": "0x0083e298",
+      "size": 6,
+      "symbol": "_FUN_0083e298",
+      "source": "src/matched/engine/single_0083e298_w2.c",
+      "kind": "import_tail_thunk",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ],
+      "relocations": {
+        "__imp__imported_sqrt": "0x009cc4cc"
+      }
     },
     {
       "address": "0x0083ec55",
