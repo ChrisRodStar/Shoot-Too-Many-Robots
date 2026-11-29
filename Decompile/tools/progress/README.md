@@ -113,6 +113,23 @@ npm --prefix Decompile/tools/progress run start:lan
 The readout is read-only, but there is no authentication. Keep LAN mode on a
 trusted home/office network; do not expose it to the public internet.
 
+If both the Mac and the phone are on Tailscale, serve the dashboard over the
+tailnet instead of opening a LAN port:
+
+```sh
+tailscale serve --bg --https=443 http://127.0.0.1:3001
+tailscale serve status
+```
+
+The phone then opens `https://<machine>.<tailnet>.ts.net/` (Tailscale gives the
+name in `tailscale status`), or `http://<tailscale-ip>:3001/` directly. The
+proxy is tailnet-only; turning it off is `tailscale serve --https=443 off`.
+
+A macOS LaunchAgent cannot read this repo by default: launchd jobs are stopped
+by TCC with `Operation not permitted` on `~/Desktop`, which surfaces as
+`EX_CONFIG` (78). Grant the executable Full Disk Access in System Settings →
+Privacy & Security if the dashboard must start at login.
+
 ### What actually updates
 
 The dashboard is a view over completed data, not a stream of compiler output.
@@ -123,6 +140,9 @@ It moves when these files change:
 - `build/game/vtables.csv`, `names_applied.csv`, `suggested_names.csv`
 - `work/dev/agent-status.json` — agent presence strip
 - `work/dev/orchestration.json` — orchestrator row + session line (optional)
+- `work/dev/quota.json` — OpenRouter requests left; `scripts/run.mjs` refreshes
+  it through `tools/orchestrator/quota.py` once a minute while the server runs,
+  so the DAILY QUOTA panel and the feeder read the same numbers
 - `work/inputs/exe/ShootManyRobots.exe` — body bytes for the derived goal
   (only when the image itself is replaced)
 
