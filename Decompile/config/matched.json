@@ -711,6 +711,18 @@
       "note": "single jmp; ABI passthrough, signature not reconstructed"
     },
     {
+      "address": "0x0055d540",
+      "size": 25,
+      "symbol": "@FUN_0055d540@8",
+      "source": "src/matched/engine/bank_0019_check_flag.c",
+      "kind": "flag_check",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
       "address": "0x0055d650",
       "size": 3,
       "symbol": "@cluster_ret8@16",
@@ -730,6 +742,18 @@
       "kind": "tail_thunk",
       "target": "0x00568120",
       "note": "single jmp; ABI passthrough, signature not reconstructed"
+    },
+    {
+      "address": "0x0055ed50",
+      "size": 25,
+      "symbol": "@FUN_0055d540@8",
+      "source": "src/matched/engine/bank_0019_check_flag.c",
+      "kind": "flag_check",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
     },
     {
       "address": "0x00561550",
@@ -770,6 +794,18 @@
       "symbol": "_cluster_false",
       "source": "src/matched/engine/cluster_false.c",
       "kind": "return_false",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x0056abe0",
+      "size": 25,
+      "symbol": "@FUN_0055d540@8",
+      "source": "src/matched/engine/bank_0019_check_flag.c",
+      "kind": "flag_check",
       "flags": [
         "/O2",
         "/TC",
