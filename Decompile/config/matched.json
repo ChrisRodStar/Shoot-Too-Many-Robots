@@ -144,6 +144,21 @@
       "note": "single jmp; ABI passthrough, signature not reconstructed"
     },
     {
+      "address": "0x00411140",
+      "size": 7,
+      "symbol": "_FUN_00411140",
+      "source": "src/matched/engine/bank_0000_decrement.c",
+      "kind": "global_decrement",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ],
+      "relocations": {
+        "_global_count": "0x00ad8a04"
+      }
+    },
+    {
       "address": "0x0041ee90",
       "size": 5,
       "symbol": "_FUN_0041ee90",
