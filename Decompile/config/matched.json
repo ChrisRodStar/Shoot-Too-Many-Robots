@@ -2918,6 +2918,18 @@
       "note": "single jmp; ABI passthrough, signature not reconstructed"
     },
     {
+      "address": "0x006f1880",
+      "size": 3,
+      "symbol": "_FUN_006f1880@24",
+      "source": "src/matched/engine/cluster_ret24_w2.c",
+      "kind": "ret24",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
       "address": "0x006f3590",
       "size": 5,
       "symbol": "_FUN_006f3590",
@@ -2986,6 +2998,18 @@
       "symbol": "@FUN_0059cc40@12",
       "source": "src/matched/engine/cluster_set4_w2.c",
       "kind": "field_set_4",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x006f4cf0",
+      "size": 3,
+      "symbol": "_FUN_006f1880@24",
+      "source": "src/matched/engine/cluster_ret24_w2.c",
+      "kind": "ret24",
       "flags": [
         "/O2",
         "/TC",
