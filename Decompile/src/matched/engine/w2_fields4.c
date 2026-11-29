@@ -22,14 +22,9 @@ int __fastcall FUN_00577040(unsigned char *s, int u) { return *(int *)(s + 512);
 int __fastcall FUN_00577050(unsigned char *s, int u) { return *(int *)(s + 516); }
 int __fastcall FUN_00577100(unsigned char *s, int u) { return *(int *)(s + 524); }
 int __fastcall FUN_005c8070(unsigned char *s, int u) { return *(int *)(s + 204); }
-void *__fastcall FUN_0047ee30(unsigned char *s, int u) { return s + 196; }
 void *__fastcall FUN_0047ee40(unsigned char *s, int u) { return s + 248; }
 void *__fastcall FUN_0047ee50(unsigned char *s, int u) { return s + 272; }
-void *__fastcall FUN_0047ee60(unsigned char *s, int u) { return s + 284; }
-void *__fastcall FUN_00483fc0(unsigned char *s, int u) { return s + 1980; }
-void *__fastcall FUN_0051ecc0(unsigned char *s, int u) { return s + 160; }
 void *__fastcall FUN_00577070(unsigned char *s, int u) { return s + 580; }
-void *__fastcall FUN_00577080(unsigned char *s, int u) { return s + 604; }
 void *__fastcall FUN_00577090(unsigned char *s, int u) { return s + 628; }
 void *__fastcall FUN_005770a0(unsigned char *s, int u) { return s + 640; }
 void *__fastcall FUN_005770f0(unsigned char *s, int u) { return s + 1414; }
@@ -81,10 +76,8 @@ float FUN_005715e0(void) { return g_00ac2720; }
 double FUN_00608a00(void) { return d_009f3bec; }
 double FUN_00608a10(void) { return d_009f3bf4; }
 unsigned int FUN_0096ba10(void) { return i_00ad21e4; }
-char *FUN_00971380(void) { return p_00a61d68; }
 char *FUN_009743d0(void) { return p_00ad431c; }
 char *FUN_00974a50(void) { return p_00ad4344; }
-char *FUN_00974a60(void) { return p_00a62268; }
 char *FUN_00974aa0(void) { return p_00ad4364; }
 int FUN_0096c850(void) { return 7200; }
 int FUN_00971480(void) { return 300; }
