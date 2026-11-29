@@ -2795,6 +2795,18 @@
       "note": "single jmp; ABI passthrough, signature not reconstructed"
     },
     {
+      "address": "0x006c7bb0",
+      "size": 4,
+      "symbol": "@FUN_006c7bb0@8",
+      "source": "src/matched/engine/cluster_get12_w2.c",
+      "kind": "field_get12",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
       "address": "0x006e4610",
       "size": 3,
       "symbol": "@FUN_006e4610@8",
@@ -3061,6 +3073,18 @@
       "symbol": "@cluster_ret4@12",
       "source": "src/matched/engine/cluster_ret4.c",
       "kind": "empty_slot",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x007153f0",
+      "size": 4,
+      "symbol": "@FUN_006c7bb0@8",
+      "source": "src/matched/engine/cluster_get12_w2.c",
+      "kind": "field_get12",
       "flags": [
         "/O2",
         "/TC",
@@ -17169,6 +17193,18 @@
       "symbol": "_cluster_false",
       "source": "src/matched/engine/cluster_false.c",
       "kind": "return_false",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008fab30",
+      "size": 4,
+      "symbol": "@FUN_006c7bb0@8",
+      "source": "src/matched/engine/cluster_get12_w2.c",
+      "kind": "field_get12",
       "flags": [
         "/O2",
         "/TC",
