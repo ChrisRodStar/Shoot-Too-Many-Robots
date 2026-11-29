@@ -2603,6 +2603,18 @@
       "note": "single jmp; ABI passthrough, signature not reconstructed"
     },
     {
+      "address": "0x005f1970",
+      "size": 3,
+      "symbol": "_FUN_005f1970@16",
+      "source": "src/matched/engine/cluster_ret16_w2.c",
+      "kind": "ret16",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
       "address": "0x005f3af0",
       "size": 5,
       "symbol": "_FUN_005f3af0",
@@ -3064,6 +3076,18 @@
       "symbol": "_FUN_006f62d0@12",
       "source": "src/matched/engine/cluster_ret12_w2.c",
       "kind": "empty_ret12",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x0070e8d0",
+      "size": 3,
+      "symbol": "_FUN_005f1970@16",
+      "source": "src/matched/engine/cluster_ret16_w2.c",
+      "kind": "ret16",
       "flags": [
         "/O2",
         "/TC",
