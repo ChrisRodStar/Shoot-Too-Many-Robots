@@ -473,6 +473,18 @@
       ]
     },
     {
+      "address": "0x00588cb0",
+      "size": 5,
+      "symbol": "@cluster_true4@12",
+      "source": "src/matched/engine/cluster_true4.c",
+      "kind": "return_true",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
       "address": "0x00589130",
       "size": 3,
       "symbol": "@cluster_ret4@12",
@@ -485,11 +497,71 @@
       ]
     },
     {
+      "address": "0x00589140",
+      "size": 5,
+      "symbol": "@cluster_true4@12",
+      "source": "src/matched/engine/cluster_true4.c",
+      "kind": "return_true",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x005891a0",
+      "size": 5,
+      "symbol": "@cluster_true4@12",
+      "source": "src/matched/engine/cluster_true4.c",
+      "kind": "return_true",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x00589240",
+      "size": 5,
+      "symbol": "@cluster_true4@12",
+      "source": "src/matched/engine/cluster_true4.c",
+      "kind": "return_true",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
       "address": "0x00589270",
       "size": 3,
       "symbol": "@cluster_ret4@12",
       "source": "src/matched/engine/cluster_ret4.c",
       "kind": "empty_slot",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x00589280",
+      "size": 5,
+      "symbol": "@cluster_true4@12",
+      "source": "src/matched/engine/cluster_true4.c",
+      "kind": "return_true",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x0058b590",
+      "size": 5,
+      "symbol": "@cluster_true4@12",
+      "source": "src/matched/engine/cluster_true4.c",
+      "kind": "return_true",
       "flags": [
         "/O2",
         "/TC",
@@ -1680,6 +1752,18 @@
       "kind": "tail_thunk",
       "target": "0x005bf660",
       "note": "single jmp; ABI passthrough, signature not reconstructed"
+    },
+    {
+      "address": "0x005bf910",
+      "size": 5,
+      "symbol": "@cluster_true4@12",
+      "source": "src/matched/engine/cluster_true4.c",
+      "kind": "return_true",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
     },
     {
       "address": "0x005bf940",
@@ -15960,6 +16044,54 @@
       "symbol": "_cluster_zero",
       "source": "src/matched/engine/cluster_zero.c",
       "kind": "return_zero",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008fa510",
+      "size": 5,
+      "symbol": "@cluster_true4@12",
+      "source": "src/matched/engine/cluster_true4.c",
+      "kind": "return_true",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008fa520",
+      "size": 5,
+      "symbol": "@cluster_true4@12",
+      "source": "src/matched/engine/cluster_true4.c",
+      "kind": "return_true",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008fa530",
+      "size": 5,
+      "symbol": "@cluster_true4@12",
+      "source": "src/matched/engine/cluster_true4.c",
+      "kind": "return_true",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x008fa540",
+      "size": 5,
+      "symbol": "@cluster_true4@12",
+      "source": "src/matched/engine/cluster_true4.c",
+      "kind": "return_true",
       "flags": [
         "/O2",
         "/TC",
