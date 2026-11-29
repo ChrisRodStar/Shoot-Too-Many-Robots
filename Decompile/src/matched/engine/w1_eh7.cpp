@@ -44,3 +44,11 @@ int fn_5c_t1(int x) { C5c_t1 o; return may_throw(x); }
 int fn_60_t2(int x) { C60_t2 o; return may_throw(x); }
 int fn_60_t1(int x) { C60_t1 o; return may_throw(x); }
 int fn_64_t1(int x) { C64_t1 o; return may_throw(x); }
+
+/* By-value object parameters: the cleanup funclet is
+   `lea ecx,[ebp+8]` (first stack parameter) or `[ebp+0x10]` (third). */
+class P8  { public: ~P8();  char buf[0x14]; };
+class P10 { public: ~P10(); char buf[0x14]; };
+
+int fn_p8(int x, P8 byval) { return may_throw(x) + byval.buf[0]; }
+int fn_p10(int x, int y, int z, P10 byval) { return may_throw(x) + y + z + byval.buf[0]; }
