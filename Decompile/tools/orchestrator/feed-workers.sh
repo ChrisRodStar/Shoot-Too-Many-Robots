@@ -34,11 +34,22 @@ fi
 trap 'rmdir "$lock" 2>/dev/null || true' EXIT
 
 # --- budget ----------------------------------------------------------------
-# Only free-model requests draw on the daily allowance; the orchestrator runs on
-# a paid model and must not be counted here (it also must not be spent freely).
+# Budget. OpenRouter publishes the authoritative counter for free models; read
+# the cached copy so a network blip never stalls the loop. Falls back to the
+# local request count when no key is configured.
+quota_file="$repo/work/dev/quota.json"
+reserve="${SMR_QUOTA_RESERVE:-50}"
+if [ -f "$quota_file" ]; then
+  remaining=$(python3 -c "import json;d=json.load(open('$quota_file'));print(d['remaining'] if d.get('ok') else -1)" 2>/dev/null || echo -1)
+  case "$remaining" in ''|*[!0-9-]*) remaining=-1 ;; esac
+  if [ "$remaining" -ge 0 ] && [ "$remaining" -le "$reserve" ]; then
+    say "openrouter quota low: $remaining left (reserve $reserve); not feeding"
+    exit 0
+  fi
+fi
 used=$(sqlite3 "$db" "select count(*) from session_message
   where type='assistant'
-    and json_extract(data,'$.model.id') = 'deepseek-v4.1-flash-free'
+    and json_extract(data,'$.model.id') like '%:free'
     and time_created > (strftime('%s','now','utc','start of day'))*1000;" 2>/dev/null || echo 0)
 case "$used" in ''|*[!0-9]*) used=0 ;; esac
 if [ "$used" -ge "$cap" ]; then

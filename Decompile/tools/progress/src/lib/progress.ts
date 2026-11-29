@@ -113,8 +113,22 @@ export interface ProgressData {
   matchedFunctions: MatchedFunction[];
   namespaces: NamespaceCount[];
   agent: AgentStatus;
+  quota: QuotaStatus | null;
   verification: VerificationSummary | null;
   plan: FamilyPlan | null;
+}
+
+/** OpenRouter's free-model allowance, cached by tools/orchestrator/quota.py. */
+export interface QuotaStatus {
+  ok: boolean;
+  used: number;
+  limit: number;
+  remaining: number;
+  percent: number;
+  resetsAt: string;
+  resetsAtLabel: string;
+  checkedAt: string;
+  error: string;
 }
 
 export interface VerificationSummary {
@@ -653,6 +667,38 @@ function readAgentStatus(root: string): AgentStatus {
   }
 }
 
+export function quotaPath(root: string): string {
+  return path.join(path.dirname(root), 'work', 'dev', 'quota.json');
+}
+
+/**
+ * The quota numbers are fetched by quota.py from OpenRouter's own endpoint; the
+ * dashboard only displays the cached copy. When the fetch failed the record says
+ * so, and the panel shows the error instead of a number.
+ */
+function readQuota(root: string): QuotaStatus | null {
+  const file = quotaPath(root);
+  if (!existsSync(file)) return null;
+  try {
+    const raw = JSON.parse(readFileSync(file, 'utf8')) as Record<string, unknown>;
+    const num = (v: unknown): number => (typeof v === 'number' ? v : 0);
+    return {
+      ok: raw.ok === true,
+      used: num(raw.used),
+      limit: num(raw.limit),
+      remaining: num(raw.remaining),
+      percent: num(raw.percent),
+      resetsAt: typeof raw.resetsAt === 'string' ? raw.resetsAt : '',
+      resetsAtLabel:
+        typeof raw.resetsAtLocalShort === 'string' ? raw.resetsAtLocalShort : '',
+      checkedAt: typeof raw.checkedAt === 'string' ? raw.checkedAt : '',
+      error: typeof raw.error === 'string' ? raw.error : '',
+    };
+  } catch {
+    return null;
+  }
+}
+
 function buildProgress(root: string): ProgressResult {
   const buildDir = path.join(root, 'build', 'game');
   const configDir = path.join(root, 'config');
@@ -857,6 +903,7 @@ function buildProgress(root: string): ProgressResult {
       .sort((a, b) => b.count - a.count)
       .slice(0, 8),
     agent: readAgentStatus(root),
+    quota: readQuota(root),
     verification: readVerificationSummary(root),
     plan,
   };

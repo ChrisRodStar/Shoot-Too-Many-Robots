@@ -10,7 +10,7 @@ import {
   formatTimestamp,
   kindMeta,
 } from '@/lib/format';
-import { loadProgress, type AgentStatus, type FamilyPlan, type ProgressMissing } from '@/lib/progress';
+import { loadProgress, type AgentStatus, type FamilyPlan, type ProgressMissing, type QuotaStatus } from '@/lib/progress';
 
 export const dynamic = 'force-dynamic';
 
@@ -96,6 +96,58 @@ function AgentStrip({ agent = UNKNOWN_AGENT }: { agent?: AgentStatus }) {
         );
       })}
     </div>
+  );
+}
+
+/**
+ * OpenRouter's free-model allowance, as published by GET /api/v1/key and cached
+ * by tools/orchestrator/quota.py. The orchestrator reads the same file before it
+ * feeds another wave.
+ */
+function QuotaPanel({ quota }: { quota: QuotaStatus | null }) {
+  if (!quota) return null;
+  if (!quota.ok) {
+    return (
+      <section className="quota is-empty" aria-labelledby="quota-title">
+        <p className="mini-label" id="quota-title">
+          DAILY QUOTA · OPENROUTER FREE MODELS
+        </p>
+        <p className="quota-error">{quota.error || 'quota unavailable'}</p>
+      </section>
+    );
+  }
+  return (
+    <section className="quota" aria-labelledby="quota-title">
+      <div className="quota-head">
+        <p className="mini-label" id="quota-title">
+          DAILY QUOTA · OPENROUTER FREE MODELS
+        </p>
+        <span className="quota-pct">{quota.percent.toFixed(1)}% USED</span>
+      </div>
+      <div className="quota-body">
+        <p className="quota-value">
+          {formatInt(quota.used)}
+          <span> / {formatInt(quota.limit)}</span>
+        </p>
+        <Meter
+          value={quota.used}
+          max={quota.limit}
+          label="Free model requests used today"
+          tone="amber"
+          size="md"
+        />
+        <div className="quota-meta">
+          <div>
+            <b>{formatInt(quota.remaining)}</b>
+            <span>REMAINING REQUESTS</span>
+          </div>
+          <div>
+            <b>{quota.resetsAtLabel || '00:00 UTC'}</b>
+            <span>DAILY RESET</span>
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }
 
@@ -424,6 +476,8 @@ export default function Page() {
         </section>
 
         <QueuePanel plan={plan} />
+
+        <QuotaPanel quota={data.quota} />
 
         <section className="rails" aria-label="Pipeline coverage">
           <div className="rail">

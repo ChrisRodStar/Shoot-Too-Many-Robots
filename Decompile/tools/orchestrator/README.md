@@ -69,3 +69,31 @@ the free-tier limit cannot be blown silently.
 
 Retire a shard by removing it from `workers` in `orchestration.json`; the feeder
 and the merge list follow.
+
+## Daily request quota
+
+OpenRouter publishes the free-model allowance at `GET /api/v1/key` as
+`data.free_model_daily_requests = {used, limit, remaining}`. The day boundary is
+**UTC**, so it resets at 00:00 UTC (19:00 US Eastern), not local midnight.
+
+`quota.py` fetches it and caches the result in `work/dev/quota.json`:
+
+```sh
+Decompile/tools/orchestrator/quota.py          # fetch + cache
+Decompile/tools/orchestrator/quota.py --show   # read the cache
+```
+
+The key is read from `$OPENROUTER_API_KEY` or, failing that, one line in
+`work/dev/openrouter.key` (git-ignored, `chmod 600`). A missing key or a failed
+call writes `ok: false` and the error - it never invents numbers.
+
+Consumers:
+
+| Consumer | Uses it for |
+| --- | --- |
+| `feed-workers.sh` | stops feeding at `SMR_QUOTA_RESERVE` (default 50) remaining |
+| dashboard `QuotaPanel` | used / limit, percent, remaining, reset time |
+| orchestrator | decides whether another wave is affordable |
+
+`Refresh OpenRouter quota` automation runs it every five minutes, so the panel
+and the feeder never act on a stale number.
