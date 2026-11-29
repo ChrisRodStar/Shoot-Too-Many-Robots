@@ -336,6 +336,18 @@
       "note": "single jmp; ABI passthrough, signature not reconstructed"
     },
     {
+      "address": "0x0049b3d0",
+      "size": 4,
+      "symbol": "@FUN_0049b3d0@8",
+      "source": "src/matched/engine/bank_0008_accessor_0049b3d0.c",
+      "kind": "field_accessor",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
       "address": "0x0049eb30",
       "size": 6,
       "symbol": "_FUN_0049eb30",
@@ -3065,6 +3077,18 @@
       "symbol": "@FUN_0061e8c0@12",
       "source": "src/matched/engine/bank_0036_return_one.c",
       "kind": "constant_return",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x0063d310",
+      "size": 4,
+      "symbol": "@FUN_0049b3d0@8",
+      "source": "src/matched/engine/bank_0008_accessor_0049b3d0.c",
+      "kind": "field_accessor",
       "flags": [
         "/O2",
         "/TC",
