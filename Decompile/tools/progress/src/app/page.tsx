@@ -306,45 +306,61 @@ export default function Page() {
 
       <main id="top">
         <section className="hero" aria-labelledby="page-title">
-          <h1 id="page-title">Rebuilding the game, one byte at a time</h1>
-          <p className="lede">
-            Every function counted here was rewritten in C/C++, compiled with the original
-            MSVC 2008 compiler, and accepted only when its machine code is byte-identical
-            to the shipped game.
-          </p>
-          <div className="hero-stats">
-            <div className="hero-stat">
-              <span className="hero-stat-label">Functions</span>
-              <p className="hero-stat-value">
-                {formatInt(verifiedCount)}
-                <span> / {formatInt(totals.functions)}</span>
-              </p>
-              <p className="hero-stat-meta">
-                in scope · {formatPercent(verifiedPct, 2)} matched
-              </p>
+          <div className="hero-inner">
+            <h1 id="page-title">Rebuilding the game, one byte at a time</h1>
+            <p className="lede">
+              Every function counted here was rewritten in C/C++, compiled with the original
+              MSVC 2008 compiler, and accepted only when its machine code is byte-identical
+              to the shipped game.
+            </p>
+            <div className="stat-grid">
+              <div className="stat-card">
+                <span className="stat-label">Functions matched</span>
+                <p className="stat-value">{formatInt(verifiedCount)}</p>
+                <p className="stat-meta">of {formatInt(totals.functions)} in scope · {formatPercent(verifiedPct, 1)}</p>
+              </div>
+              <div className="stat-card">
+                <span className="stat-label">Bytes matched</span>
+                <p className="stat-value">{formatInt(verifiedBytes)}</p>
+                <p className="stat-meta">of {formatInt(totals.bytes)} in scope · {formatPercent(verifiedBytesPct, 2)}</p>
+              </div>
+              <div className="stat-card">
+                <span className="stat-label">Still to do</span>
+                <p className="stat-value">{formatInt(totals.functions - verifiedCount)}</p>
+                <p className="stat-meta">functions · {formatInt(totals.bytes - verifiedBytes)} bytes left</p>
+              </div>
+              {(() => {
+                const today = new Date().toISOString().slice(0, 10);
+                const row = data.report?.daily?.find((d) => d.day === today);
+                return (
+                  <div className="stat-card">
+                    <span className="stat-label">Matched today</span>
+                    <p className="stat-value">{row ? `+${formatInt(row.functions)}` : '+0'}</p>
+                    <p className="stat-meta">
+                      {row ? `functions · +${formatInt(row.bytes)} bytes` : 'functions · no cycle yet today'}
+                    </p>
+                  </div>
+                );
+              })()}
             </div>
-            <div className="hero-stat">
-              <span className="hero-stat-label">Bytes</span>
-              <p className="hero-stat-value">
-                {formatInt(verifiedBytes)}
-                <span> / {formatInt(totals.bytes)}</span>
-              </p>
-              <p className="hero-stat-meta">
-                in scope · {formatPercent(verifiedBytesPct, 3)} matched
-              </p>
+            <div className="meter-rows">
+              <div className="meter-row">
+                <span className="meter-name">Bytes</span>
+                <Meter value={verifiedBytes} max={totals.bytes} label="Bytes matched byte-for-byte" />
+                <span className="meter-pct">{formatPercent(verifiedBytesPct, 1)}</span>
+              </div>
+              <div className="meter-row">
+                <span className="meter-name">Functions</span>
+                <Meter value={verifiedCount} max={totals.functions} label="Functions matched byte-for-byte" />
+                <span className="meter-pct">{formatPercent(verifiedPct, 1)}</span>
+              </div>
             </div>
+            <p className="hero-left">
+              {formatInt(totals.functions - verifiedCount)} functions ·{' '}
+              {formatInt(totals.bytes - verifiedBytes)} bytes left
+            </p>
+            <a className="registry-link" href="#registry">Browse match registry <span aria-hidden="true">↓</span></a>
           </div>
-          <p className="hero-left">
-            {formatInt(totals.functions - verifiedCount)} functions ·{' '}
-            {formatInt(totals.bytes - verifiedBytes)} bytes left
-          </p>
-          <Meter
-            value={verifiedBytes}
-            max={totals.bytes}
-            label={verified ? 'Bytes matched byte-for-byte' : 'Bytes in the match registry'}
-            size="hero"
-          />
-          <a className="registry-link" href="#registry">Browse match registry <span aria-hidden="true">↓</span></a>
         </section>
 
         <section className="section" id="rebuild" aria-labelledby="rebuild-title">
