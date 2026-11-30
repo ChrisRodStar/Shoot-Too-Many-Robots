@@ -86,9 +86,11 @@ def main() -> int:
             if u:
                 votes[u] += 1
         total = sum(votes.values())
+        # At least two named callees in the same unit, otherwise a single
+        # unrelated call assigns huge bodies to the wrong class.
         if total >= 2:
             unit, n = votes.most_common(1)[0]
-            if n / total >= 0.6:
+            if n >= 2 and n / total >= 0.75:
                 assigned[a] = unit
 
     for a, r in funcs.items():

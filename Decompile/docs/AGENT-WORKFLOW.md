@@ -291,6 +291,15 @@ python3 Decompile/tools/decompile.py stats
 python3 Decompile/tools/match/frontier.py         # by call-graph value instead
 ```
 
+### 8b. Work in units, not scattered addresses
+
+Byte coverage is the test, the unit is the deliverable. Pick targets with
+`rebuild/unit_status.py` and give workers partitions from
+`rebuild/refresh_unit_partitions.py`, which groups addresses by inferred source
+unit. A migrated unit lives in `src/rebuild/<Unit>.cpp`, uses `include/rebuild/`
+headers, has no `asm_verified` entries and still passes `verify.py`. See
+[`UNITS.md`](UNITS.md).
+
 ## 9. Parallel orchestration
 
 The pattern that worked for a whole bank:

@@ -116,6 +116,29 @@ Flags: `--symbol` when the object symbol is not the units.json name, `--flags`
 to override the defaults, `--relocations` as inline JSON or a file. Sources must
 live under `Decompile/` because the registry stores paths relative to it.
 
+## `unit_map.py` / `unit_status.py` — work on whole source units
+
+The rebuild deliverable is a translation unit, so targets are grouped:
+
+```sh
+python3 Decompile/tools/rebuild/unit_map.py             # infer units -> config/units.json
+python3 Decompile/tools/rebuild/unit_status.py          # per-unit progress (named units)
+python3 Decompile/tools/rebuild/refresh_unit_partitions.py   # partitions grouped by unit
+```
+
+`unit_map.py` assigns every address to an inferred unit: `Class::method` names
+win, unnamed bodies inherit from two or more named callees in the same unit,
+and the rest fall back to `misc/<bank>`. `refresh_unit_partitions.py` allocates
+by unit, so a worker finishes coherent files instead of scattering matches.
+`unit_status.py` is the scoreboard for the moddable goal; `coverage.py` stays
+the whole-image byte count and now also reports assembly debt.
+
+## `lint_source.py` — source standards before submission
+
+`submit.py` runs it automatically: comments naming a model/tool, steering
+pragmas and a symbol rebound to another address are refused; decompiler
+leftovers are warned and recorded.
+
 ## The loop they fit into
 
 ```sh

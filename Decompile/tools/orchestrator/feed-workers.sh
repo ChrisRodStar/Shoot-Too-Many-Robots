@@ -61,7 +61,7 @@ fi
 # A worker may only match addresses in its partition file, so an exhausted file
 # turns every feed into a wasted "blocked" reply. Top up before feeding; this is
 # a no-op when the file already has open addresses.
-python3 "$repo/Decompile/tools/orchestrator/refresh-partitions.py" --target 100 \
+python3 "$repo/Decompile/tools/rebuild/refresh_unit_partitions.py" \
   >>"$log" 2>&1
 
 # --- worker list -----------------------------------------------------------
