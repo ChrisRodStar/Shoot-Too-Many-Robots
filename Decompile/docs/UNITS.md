@@ -37,6 +37,18 @@ Their 92% headline counts only hand-written code; ours currently counts every
 byte. When comparing projects, use "C-attributed matched bytes", not the raw
 percentage.
 
+## Assembling a unit
+
+```sh
+python3 Decompile/tools/rebuild/unit_assembly.py --unit GMatrix2D.cpp --dry-run
+python3 Decompile/tools/rebuild/unit_assembly.py --unit GMatrix2D.cpp
+```
+
+It extracts each matched function's source from its worker shard, writes
+`src/rebuild/<Unit>.cpp`, repoints the registry entries and runs the full
+verifier; on any diff it restores the registry and deletes the file. The first
+unit assembled this way is `GMatrix2D.cpp` (two accessors).
+
 ## Migration order
 
 1. **Core headers**: the types the most units use (matrix, vector, string,

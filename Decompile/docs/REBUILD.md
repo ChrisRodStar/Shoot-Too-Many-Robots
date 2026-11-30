@@ -57,8 +57,8 @@ large fraction of the tree at once. This is the list to work down for linkabilit
 4. **Data.** Reconstruct `.rdata`/`.data`: strings, RTTI, vtables, jump tables,
    globals.
 5. **Units and types.** Assign every function to an inferred source unit
-   (`tools/rebuild/unit_map.py`), migrate units into `src/rebuild/` with shared
-   headers (`docs/UNITS.md`). Replace per-function hacks with shared headers
+   (`tools/rebuild/unit_map.py`), assemble them into `src/rebuild/` with
+   `tools/rebuild/unit_assembly.py` and shared headers (`docs/UNITS.md`). Replace per-function hacks with shared headers
    (`include/rebuild/<subsystem>.h`) so the tree compiles as one program. This is a
    refactor on top of matching, not part of it; do it subsystem by subsystem.
 6. **Final link.** Match per-module flags, CRT, import libs and link order;
