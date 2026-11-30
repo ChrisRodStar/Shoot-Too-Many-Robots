@@ -17,10 +17,14 @@ This repository has two halves:
   [`Decompile/docs/MATCHING.md`](Decompile/docs/MATCHING.md).
 - A function is only "matched" if it is in `Decompile/config/matched.json` and
   passes `Decompile/tools/match/verify.py`. Never claim otherwise.
-- The end goal is a byte-identical rebuilt image; progress is measured in bytes
-  (`Decompile/tools/match/coverage.py`), not in registry length. Rank targets
-  with `rebuild_rank.py` and watch `link_report.py` for what blocks a link. See
+- The end goal is a **moddable, coherent codebase**: real translation units in
+  `Decompile/src/rebuild/`, shared headers in `Decompile/include/rebuild/`, no
+  inline assembly. Byte-exactness stays the test, the unit is the deliverable.
+  See [`Decompile/docs/UNITS.md`](Decompile/docs/UNITS.md) and
   [`Decompile/docs/REBUILD.md`](Decompile/docs/REBUILD.md).
+- Progress is measured in bytes (`Decompile/tools/match/coverage.py`) and per
+  unit (`Decompile/tools/rebuild/unit_status.py`), not in registry length.
+  Rank targets with `rebuild_rank.py`; `link_report.py` shows what blocks a link.
 - Pick targets with `Decompile/tools/match/triage.py`, not by eye, and search
   source shapes in batches with `Decompile/tools/match/sweep.py` (6–10 shapes
   per step). Retire an address after 5 failed shapes instead of grinding it.
