@@ -415,6 +415,18 @@
       ]
     },
     {
+      "address": "0x00441b80",
+      "size": 12,
+      "symbol": "@FUN_00441b80@12",
+      "source": "work/dev/scratch/w7/o3.c",
+      "kind": "leaf",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
       "address": "0x00447fe0",
       "size": 7,
       "symbol": "@FUN_00447fe0@8",
@@ -844,6 +856,21 @@
       ]
     },
     {
+      "address": "0x00484900",
+      "size": 11,
+      "symbol": "_FUN_00484900",
+      "source": "src/matched/engine/w9_simple.c",
+      "kind": "accessor",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ],
+      "relocations": {
+        "FUN_004f02d0": "0x004f02d0"
+      }
+    },
+    {
       "address": "0x004919f0",
       "size": 5,
       "symbol": "_FUN_004919f0",
@@ -1187,6 +1214,18 @@
         "_begin_items": "0x00adaa84",
         "_end_items": "0x00adaa88"
       }
+    },
+    {
+      "address": "0x004e6980",
+      "size": 13,
+      "symbol": "@FUN_004e6980@12",
+      "source": "src/matched/engine/w9_simple.c",
+      "kind": "accessor",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
     },
     {
       "address": "0x004eabb0",
@@ -1679,6 +1718,18 @@
       ]
     },
     {
+      "address": "0x004febd0",
+      "size": 14,
+      "symbol": "_FUN_004febd0",
+      "source": "src/matched/engine/w8_misc.c",
+      "kind": "misc",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
       "address": "0x00517890",
       "size": 7,
       "symbol": "@FUN_00517890@8",
@@ -1793,6 +1844,18 @@
       ]
     },
     {
+      "address": "0x0052c370",
+      "size": 13,
+      "symbol": "@FUN_0052c370@12",
+      "source": "src/matched/engine/w9_simple.c",
+      "kind": "accessor",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
       "address": "0x0052c6a0",
       "size": 31,
       "symbol": "@FUN_00520230@12",
@@ -1876,6 +1939,18 @@
       "symbol": "@cluster_ret4@12",
       "source": "src/matched/engine/cluster_ret4.c",
       "kind": "empty_slot",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x005392f0",
+      "size": 12,
+      "symbol": "@FUN_005392f0@12",
+      "source": "work/dev/scratch/w7/o5.c",
+      "kind": "leaf",
       "flags": [
         "/O2",
         "/TC",
@@ -2205,6 +2280,18 @@
         "_vt_009ce248": "0x9ce248",
         "_vt_009ce240": "0x9ce240"
       }
+    },
+    {
+      "address": "0x0055eb00",
+      "size": 13,
+      "symbol": "@FUN_0055eb00@12",
+      "source": "src/matched/engine/w9_simple.c",
+      "kind": "accessor",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
     },
     {
       "address": "0x0055ed50",
@@ -3500,11 +3587,35 @@
       ]
     },
     {
+      "address": "0x0058ba30",
+      "size": 13,
+      "symbol": "@FUN_0058ba30@12",
+      "source": "src/matched/engine/w9_simple.c",
+      "kind": "accessor",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
       "address": "0x00591290",
       "size": 3,
       "symbol": "_FUN_0052aed0@28",
       "source": "src/matched/engine/cluster_ret28_w2.c",
       "kind": "empty_ret28",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x00595000",
+      "size": 13,
+      "symbol": "@FUN_00595000@8",
+      "source": "src/matched/engine/w9_simple.c",
+      "kind": "accessor",
       "flags": [
         "/O2",
         "/TC",
@@ -3914,6 +4025,18 @@
         "_vt_009ce248": "0x9ce248",
         "_vt_009ce240": "0x9ce240"
       }
+    },
+    {
+      "address": "0x005b2e60",
+      "size": 13,
+      "symbol": "@FUN_005b2e60@8",
+      "source": "src/matched/engine/w9_simple.c",
+      "kind": "accessor",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
     },
     {
       "address": "0x005b46c0",
@@ -6373,6 +6496,18 @@
       ]
     },
     {
+      "address": "0x005f1920",
+      "size": 13,
+      "symbol": "@FUN_005f1920@8",
+      "source": "src/matched/engine/w9_simple.c",
+      "kind": "accessor",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
       "address": "0x005f1940",
       "size": 8,
       "symbol": "@FUN_005f1940@8",
@@ -6964,6 +7099,18 @@
       ]
     },
     {
+      "address": "0x006276c0",
+      "size": 13,
+      "symbol": "@FUN_006276c0@8",
+      "source": "src/matched/engine/w9_simple.c",
+      "kind": "accessor",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
       "address": "0x006344e0",
       "size": 7,
       "symbol": "@FUN_006344e0@8",
@@ -7037,6 +7184,18 @@
       "relocations": {
         "_FUN_00637640": "0x00637640"
       }
+    },
+    {
+      "address": "0x00637710",
+      "size": 15,
+      "symbol": "_FUN_00637710@4",
+      "source": "src/matched/engine/w9_simple.c",
+      "kind": "accessor",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
     },
     {
       "address": "0x00637740",
@@ -8679,6 +8838,18 @@
       ]
     },
     {
+      "address": "0x00710480",
+      "size": 11,
+      "symbol": "@FUN_00710480@8",
+      "source": "src/matched/engine/w9_simple.c",
+      "kind": "accessor",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
       "address": "0x00712120",
       "size": 5,
       "symbol": "_FUN_00712120",
@@ -9435,6 +9606,18 @@
       "note": "single jmp; ABI passthrough, signature not reconstructed"
     },
     {
+      "address": "0x007383f0",
+      "size": 11,
+      "symbol": "@FUN_007383f0@8",
+      "source": "work/dev/scratch/w7/f1.c",
+      "kind": "leaf",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
       "address": "0x00738ef0",
       "size": 8,
       "symbol": "@FUN_00738ef0@8",
@@ -9830,6 +10013,21 @@
       "kind": "tail_thunk",
       "target": "0x00754570",
       "note": "single jmp; ABI passthrough, signature not reconstructed"
+    },
+    {
+      "address": "0x007562c0",
+      "size": 17,
+      "symbol": "@FUN_007562c0@8",
+      "source": "src/matched/engine/w8_misc.c",
+      "kind": "misc",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ],
+      "relocations": {
+        "DAT_009ced28": "0x009ced28"
+      }
     },
     {
       "address": "0x00756840",
@@ -10392,6 +10590,18 @@
       "kind": "tail_thunk",
       "target": "0x00787740",
       "note": "single jmp; ABI passthrough, signature not reconstructed"
+    },
+    {
+      "address": "0x0078b8a0",
+      "size": 15,
+      "symbol": "@FUN_0078b8a0@8",
+      "source": "src/matched/engine/w8_misc.c",
+      "kind": "misc",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
     },
     {
       "address": "0x0078c030",
@@ -17519,6 +17729,21 @@
       ]
     },
     {
+      "address": "0x007ad710",
+      "size": 12,
+      "symbol": "@FUN_007ad710@8",
+      "source": "src/matched/engine/w8_misc.c",
+      "kind": "misc",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ],
+      "relocations": {
+        "FUN_006ed9f0": "0x006ed9f0"
+      }
+    },
+    {
       "address": "0x007adb20",
       "size": 8,
       "symbol": "@FUN_007adb20@8",
@@ -17906,6 +18131,18 @@
       "symbol": "_FUN_007d34f0",
       "source": "src/matched/engine/bank_0072_init_pointer.c",
       "kind": "pointer_init",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x007d3520",
+      "size": 16,
+      "symbol": "_FUN_007d3520",
+      "source": "src/matched/engine/w9_simple.c",
+      "kind": "accessor",
       "flags": [
         "/O2",
         "/TC",
@@ -19421,6 +19658,36 @@
       "note": "32-bit field read at +0x20"
     },
     {
+      "address": "0x007ea550",
+      "size": 11,
+      "symbol": "@FUN_007ea550@8",
+      "source": "work/dev/scratch/w7/b1.cpp",
+      "kind": "leaf",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "FUN_0080a820": "0x80a820"
+      }
+    },
+    {
+      "address": "0x007ef2a0",
+      "size": 11,
+      "symbol": "@FUN_007ef2a0@8",
+      "source": "work/dev/scratch/w7/b2.cpp",
+      "kind": "leaf",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "FUN_0080a820": "0x80a820"
+      }
+    },
+    {
       "address": "0x007ef6d0",
       "size": 3,
       "symbol": "_cluster_true",
@@ -19540,6 +19807,18 @@
       "symbol": "@FUN_007f0f10@8",
       "source": "src/matched/engine/w1_acc6.c",
       "kind": "field_accessor",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x007f8c70",
+      "size": 14,
+      "symbol": "@FUN_007f8c70@8",
+      "source": "src/matched/engine/w9_simple.c",
+      "kind": "accessor",
       "flags": [
         "/O2",
         "/TC",
@@ -19974,6 +20253,18 @@
       ]
     },
     {
+      "address": "0x00831e10",
+      "size": 13,
+      "symbol": "@FUN_00831e10@12",
+      "source": "src/matched/engine/w8_misc.c",
+      "kind": "misc",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
       "address": "0x00838350",
       "size": 8,
       "symbol": "@FUN_00838350@8",
@@ -20097,6 +20388,33 @@
       "symbol": "@FUN_0083a660@8",
       "source": "src/matched/engine/w3_wave3b.c",
       "kind": "accessor_pair",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x0083a7f0",
+      "size": 12,
+      "symbol": "@FUN_0083a7f0@8",
+      "source": "src/matched/engine/w8_misc.c",
+      "kind": "misc",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ],
+      "relocations": {
+        "FUN_0082ec40": "0x0082ec40"
+      }
+    },
+    {
+      "address": "0x0083b330",
+      "size": 12,
+      "symbol": "@FUN_0083b330@8",
+      "source": "src/matched/engine/w9_simple.c",
+      "kind": "accessor",
       "flags": [
         "/O2",
         "/TC",
@@ -23844,6 +24162,18 @@
       ]
     },
     {
+      "address": "0x0084bf80",
+      "size": 12,
+      "symbol": "_FUN_0084bf80",
+      "source": "src/matched/engine/w9_simple.c",
+      "kind": "accessor",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
       "address": "0x0084e050",
       "size": 6,
       "symbol": "_FUN_0084e050",
@@ -23999,6 +24329,18 @@
       "source": "src/matched/engine/field_getters.c",
       "kind": "accessor",
       "note": "32-bit field read at +0x30"
+    },
+    {
+      "address": "0x00859960",
+      "size": 12,
+      "symbol": "_FUN_00859960",
+      "source": "src/matched/engine/w9_simple.c",
+      "kind": "accessor",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
     },
     {
       "address": "0x008599f0",
@@ -27582,6 +27924,18 @@
         "_s_00a579f8": "0xa579f8",
         "_s_00a57ae8": "0xa57ae8"
       }
+    },
+    {
+      "address": "0x0087a8c0",
+      "size": 12,
+      "symbol": "_FUN_0087a8c0",
+      "source": "src/matched/engine/w9_simple.c",
+      "kind": "accessor",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
     },
     {
       "address": "0x0087a9d0",
@@ -37658,6 +38012,18 @@
       ]
     },
     {
+      "address": "0x008fb5c0",
+      "size": 12,
+      "symbol": "_FUN_008fb5c0@16",
+      "source": "src/matched/engine/w8_misc.c",
+      "kind": "misc",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
       "address": "0x008fdf10",
       "size": 7,
       "symbol": "@FUN_008fdf10@8",
@@ -38180,6 +38546,30 @@
       ]
     },
     {
+      "address": "0x0090ffb0",
+      "size": 11,
+      "symbol": "_FUN_0090ffb0",
+      "source": "work/dev/scratch/w7/h1.c",
+      "kind": "leaf",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
+      "address": "0x0090ffc0",
+      "size": 11,
+      "symbol": "_FUN_0090ffc0",
+      "source": "src/matched/engine/w9_simple.c",
+      "kind": "accessor",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
       "address": "0x0091a7a0",
       "size": 4,
       "symbol": "@FUN_0091a7a0@8",
@@ -38308,6 +38698,21 @@
       "note": "single jmp; ABI passthrough, signature not reconstructed"
     },
     {
+      "address": "0x0093d3e0",
+      "size": 14,
+      "symbol": "_FUN_0093d3e0",
+      "source": "src/matched/engine/w8_misc.c",
+      "kind": "misc",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ],
+      "relocations": {
+        "DAT_00ad20e8": "0x00ad20e8"
+      }
+    },
+    {
       "address": "0x00941760",
       "size": 5,
       "symbol": "_FUN_00941760",
@@ -38347,6 +38752,21 @@
       "source": "src/matched/engine/simple.c",
       "note": "identity, one int argument",
       "kind": "leaf"
+    },
+    {
+      "address": "0x009455d0",
+      "size": 14,
+      "symbol": "_FUN_009455d0",
+      "source": "src/matched/engine/w8_misc.c",
+      "kind": "misc",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ],
+      "relocations": {
+        "DAT_00ad20e8": "0x00ad20e8"
+      }
     },
     {
       "address": "0x00947d32",
@@ -53621,6 +54041,43 @@
       }
     },
     {
+      "address": "0x0097dd83",
+      "size": 11,
+      "symbol": "_FUN_0097dd83",
+      "source": "src/matched/engine/w9_ehtail.cpp",
+      "kind": "asm_verified",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "FUN_00404770": "0x00404770",
+        "FUN_0040ef10": "0x0040ef10",
+        "FUN_0044c2d0": "0x0044c2d0",
+        "FUN_0047a8c0": "0x0047a8c0",
+        "FUN_0047bf30": "0x0047bf30",
+        "FUN_0054a310": "0x0054a310",
+        "FUN_00569b20": "0x00569b20",
+        "FUN_005b4620": "0x005b4620",
+        "FUN_005d0f90": "0x005d0f90",
+        "FUN_006eeae0": "0x006eeae0",
+        "FUN_006f0050": "0x006f0050",
+        "FUN_007229c0": "0x007229c0",
+        "FUN_00725d60": "0x00725d60",
+        "FUN_0073d8c0": "0x0073d8c0",
+        "FUN_00767020": "0x00767020",
+        "FUN_00774c00": "0x00774c00",
+        "FUN_0079d490": "0x0079d490",
+        "FUN_007b2fd0": "0x007b2fd0",
+        "FUN_008214a0": "0x008214a0",
+        "FUN_00836a40": "0x00836a40",
+        "FUN_008a5a70": "0x008a5a70",
+        "FUN_008f4ee0": "0x008f4ee0",
+        "FUN_00901250": "0x00901250"
+      }
+    },
+    {
       "address": "0x0097dd8e",
       "size": 8,
       "symbol": "_FUN_0097dd8e",
@@ -55027,6 +55484,43 @@
       }
     },
     {
+      "address": "0x0097eccc",
+      "size": 11,
+      "symbol": "_FUN_0097eccc",
+      "source": "src/matched/engine/w9_ehtail.cpp",
+      "kind": "asm_verified",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "FUN_00404770": "0x00404770",
+        "FUN_0040ef10": "0x0040ef10",
+        "FUN_0044c2d0": "0x0044c2d0",
+        "FUN_0047a8c0": "0x0047a8c0",
+        "FUN_0047bf30": "0x0047bf30",
+        "FUN_0054a310": "0x0054a310",
+        "FUN_00569b20": "0x00569b20",
+        "FUN_005b4620": "0x005b4620",
+        "FUN_005d0f90": "0x005d0f90",
+        "FUN_006eeae0": "0x006eeae0",
+        "FUN_006f0050": "0x006f0050",
+        "FUN_007229c0": "0x007229c0",
+        "FUN_00725d60": "0x00725d60",
+        "FUN_0073d8c0": "0x0073d8c0",
+        "FUN_00767020": "0x00767020",
+        "FUN_00774c00": "0x00774c00",
+        "FUN_0079d490": "0x0079d490",
+        "FUN_007b2fd0": "0x007b2fd0",
+        "FUN_008214a0": "0x008214a0",
+        "FUN_00836a40": "0x00836a40",
+        "FUN_008a5a70": "0x008a5a70",
+        "FUN_008f4ee0": "0x008f4ee0",
+        "FUN_00901250": "0x00901250"
+      }
+    },
+    {
       "address": "0x0097ed66",
       "size": 8,
       "symbol": "_FUN_0097ed66",
@@ -55208,6 +55702,43 @@
         "FUN_008cdfe0": "0x008cdfe0",
         "FUN_008f6140": "0x008f6140",
         "FUN_008ffa70": "0x008ffa70"
+      }
+    },
+    {
+      "address": "0x0097f629",
+      "size": 11,
+      "symbol": "_FUN_0097f629",
+      "source": "src/matched/engine/w9_ehtail.cpp",
+      "kind": "asm_verified",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "FUN_00404770": "0x00404770",
+        "FUN_0040ef10": "0x0040ef10",
+        "FUN_0044c2d0": "0x0044c2d0",
+        "FUN_0047a8c0": "0x0047a8c0",
+        "FUN_0047bf30": "0x0047bf30",
+        "FUN_0054a310": "0x0054a310",
+        "FUN_00569b20": "0x00569b20",
+        "FUN_005b4620": "0x005b4620",
+        "FUN_005d0f90": "0x005d0f90",
+        "FUN_006eeae0": "0x006eeae0",
+        "FUN_006f0050": "0x006f0050",
+        "FUN_007229c0": "0x007229c0",
+        "FUN_00725d60": "0x00725d60",
+        "FUN_0073d8c0": "0x0073d8c0",
+        "FUN_00767020": "0x00767020",
+        "FUN_00774c00": "0x00774c00",
+        "FUN_0079d490": "0x0079d490",
+        "FUN_007b2fd0": "0x007b2fd0",
+        "FUN_008214a0": "0x008214a0",
+        "FUN_00836a40": "0x00836a40",
+        "FUN_008a5a70": "0x008a5a70",
+        "FUN_008f4ee0": "0x008f4ee0",
+        "FUN_00901250": "0x00901250"
       }
     },
     {
@@ -55878,6 +56409,43 @@
       }
     },
     {
+      "address": "0x009801ea",
+      "size": 11,
+      "symbol": "_FUN_009801ea",
+      "source": "src/matched/engine/w9_ehtail.cpp",
+      "kind": "asm_verified",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "FUN_00404770": "0x00404770",
+        "FUN_0040ef10": "0x0040ef10",
+        "FUN_0044c2d0": "0x0044c2d0",
+        "FUN_0047a8c0": "0x0047a8c0",
+        "FUN_0047bf30": "0x0047bf30",
+        "FUN_0054a310": "0x0054a310",
+        "FUN_00569b20": "0x00569b20",
+        "FUN_005b4620": "0x005b4620",
+        "FUN_005d0f90": "0x005d0f90",
+        "FUN_006eeae0": "0x006eeae0",
+        "FUN_006f0050": "0x006f0050",
+        "FUN_007229c0": "0x007229c0",
+        "FUN_00725d60": "0x00725d60",
+        "FUN_0073d8c0": "0x0073d8c0",
+        "FUN_00767020": "0x00767020",
+        "FUN_00774c00": "0x00774c00",
+        "FUN_0079d490": "0x0079d490",
+        "FUN_007b2fd0": "0x007b2fd0",
+        "FUN_008214a0": "0x008214a0",
+        "FUN_00836a40": "0x00836a40",
+        "FUN_008a5a70": "0x008a5a70",
+        "FUN_008f4ee0": "0x008f4ee0",
+        "FUN_00901250": "0x00901250"
+      }
+    },
+    {
       "address": "0x009808a8",
       "size": 8,
       "symbol": "_FUN_009808a8",
@@ -56179,6 +56747,43 @@
       "relocations": {
         "FUN_008214a0": "0x008214a0",
         "FUN_0040ef10": "0x0040ef10"
+      }
+    },
+    {
+      "address": "0x00980d80",
+      "size": 11,
+      "symbol": "_FUN_00980d80",
+      "source": "src/matched/engine/w9_ehtail.cpp",
+      "kind": "asm_verified",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "FUN_00404770": "0x00404770",
+        "FUN_0040ef10": "0x0040ef10",
+        "FUN_0044c2d0": "0x0044c2d0",
+        "FUN_0047a8c0": "0x0047a8c0",
+        "FUN_0047bf30": "0x0047bf30",
+        "FUN_0054a310": "0x0054a310",
+        "FUN_00569b20": "0x00569b20",
+        "FUN_005b4620": "0x005b4620",
+        "FUN_005d0f90": "0x005d0f90",
+        "FUN_006eeae0": "0x006eeae0",
+        "FUN_006f0050": "0x006f0050",
+        "FUN_007229c0": "0x007229c0",
+        "FUN_00725d60": "0x00725d60",
+        "FUN_0073d8c0": "0x0073d8c0",
+        "FUN_00767020": "0x00767020",
+        "FUN_00774c00": "0x00774c00",
+        "FUN_0079d490": "0x0079d490",
+        "FUN_007b2fd0": "0x007b2fd0",
+        "FUN_008214a0": "0x008214a0",
+        "FUN_00836a40": "0x00836a40",
+        "FUN_008a5a70": "0x008a5a70",
+        "FUN_008f4ee0": "0x008f4ee0",
+        "FUN_00901250": "0x00901250"
       }
     },
     {
@@ -56756,6 +57361,43 @@
       }
     },
     {
+      "address": "0x00981850",
+      "size": 11,
+      "symbol": "_FUN_00981850",
+      "source": "src/matched/engine/w9_ehtail.cpp",
+      "kind": "asm_verified",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "FUN_00404770": "0x00404770",
+        "FUN_0040ef10": "0x0040ef10",
+        "FUN_0044c2d0": "0x0044c2d0",
+        "FUN_0047a8c0": "0x0047a8c0",
+        "FUN_0047bf30": "0x0047bf30",
+        "FUN_0054a310": "0x0054a310",
+        "FUN_00569b20": "0x00569b20",
+        "FUN_005b4620": "0x005b4620",
+        "FUN_005d0f90": "0x005d0f90",
+        "FUN_006eeae0": "0x006eeae0",
+        "FUN_006f0050": "0x006f0050",
+        "FUN_007229c0": "0x007229c0",
+        "FUN_00725d60": "0x00725d60",
+        "FUN_0073d8c0": "0x0073d8c0",
+        "FUN_00767020": "0x00767020",
+        "FUN_00774c00": "0x00774c00",
+        "FUN_0079d490": "0x0079d490",
+        "FUN_007b2fd0": "0x007b2fd0",
+        "FUN_008214a0": "0x008214a0",
+        "FUN_00836a40": "0x00836a40",
+        "FUN_008a5a70": "0x008a5a70",
+        "FUN_008f4ee0": "0x008f4ee0",
+        "FUN_00901250": "0x00901250"
+      }
+    },
+    {
       "address": "0x009819bd",
       "size": 8,
       "symbol": "_FUN_009819bd",
@@ -57308,6 +57950,43 @@
       }
     },
     {
+      "address": "0x009831ca",
+      "size": 11,
+      "symbol": "_FUN_009831ca",
+      "source": "src/matched/engine/w9_ehtail.cpp",
+      "kind": "asm_verified",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "FUN_00404770": "0x00404770",
+        "FUN_0040ef10": "0x0040ef10",
+        "FUN_0044c2d0": "0x0044c2d0",
+        "FUN_0047a8c0": "0x0047a8c0",
+        "FUN_0047bf30": "0x0047bf30",
+        "FUN_0054a310": "0x0054a310",
+        "FUN_00569b20": "0x00569b20",
+        "FUN_005b4620": "0x005b4620",
+        "FUN_005d0f90": "0x005d0f90",
+        "FUN_006eeae0": "0x006eeae0",
+        "FUN_006f0050": "0x006f0050",
+        "FUN_007229c0": "0x007229c0",
+        "FUN_00725d60": "0x00725d60",
+        "FUN_0073d8c0": "0x0073d8c0",
+        "FUN_00767020": "0x00767020",
+        "FUN_00774c00": "0x00774c00",
+        "FUN_0079d490": "0x0079d490",
+        "FUN_007b2fd0": "0x007b2fd0",
+        "FUN_008214a0": "0x008214a0",
+        "FUN_00836a40": "0x00836a40",
+        "FUN_008a5a70": "0x008a5a70",
+        "FUN_008f4ee0": "0x008f4ee0",
+        "FUN_00901250": "0x00901250"
+      }
+    },
+    {
       "address": "0x00983238",
       "size": 8,
       "symbol": "_FUN_00983238",
@@ -57400,6 +58079,43 @@
         "FUN_008cdfe0": "0x008cdfe0",
         "FUN_008f6140": "0x008f6140",
         "FUN_008ffa70": "0x008ffa70"
+      }
+    },
+    {
+      "address": "0x00983c92",
+      "size": 11,
+      "symbol": "_FUN_00983c92",
+      "source": "src/matched/engine/w9_ehtail.cpp",
+      "kind": "asm_verified",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "FUN_00404770": "0x00404770",
+        "FUN_0040ef10": "0x0040ef10",
+        "FUN_0044c2d0": "0x0044c2d0",
+        "FUN_0047a8c0": "0x0047a8c0",
+        "FUN_0047bf30": "0x0047bf30",
+        "FUN_0054a310": "0x0054a310",
+        "FUN_00569b20": "0x00569b20",
+        "FUN_005b4620": "0x005b4620",
+        "FUN_005d0f90": "0x005d0f90",
+        "FUN_006eeae0": "0x006eeae0",
+        "FUN_006f0050": "0x006f0050",
+        "FUN_007229c0": "0x007229c0",
+        "FUN_00725d60": "0x00725d60",
+        "FUN_0073d8c0": "0x0073d8c0",
+        "FUN_00767020": "0x00767020",
+        "FUN_00774c00": "0x00774c00",
+        "FUN_0079d490": "0x0079d490",
+        "FUN_007b2fd0": "0x007b2fd0",
+        "FUN_008214a0": "0x008214a0",
+        "FUN_00836a40": "0x00836a40",
+        "FUN_008a5a70": "0x008a5a70",
+        "FUN_008f4ee0": "0x008f4ee0",
+        "FUN_00901250": "0x00901250"
       }
     },
     {
@@ -58317,6 +59033,43 @@
       "relocations": {
         "FUN_008214a0": "0x008214a0",
         "FUN_0040ef10": "0x0040ef10"
+      }
+    },
+    {
+      "address": "0x00984e18",
+      "size": 11,
+      "symbol": "_FUN_00984e18",
+      "source": "src/matched/engine/w9_ehtail.cpp",
+      "kind": "asm_verified",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "FUN_00404770": "0x00404770",
+        "FUN_0040ef10": "0x0040ef10",
+        "FUN_0044c2d0": "0x0044c2d0",
+        "FUN_0047a8c0": "0x0047a8c0",
+        "FUN_0047bf30": "0x0047bf30",
+        "FUN_0054a310": "0x0054a310",
+        "FUN_00569b20": "0x00569b20",
+        "FUN_005b4620": "0x005b4620",
+        "FUN_005d0f90": "0x005d0f90",
+        "FUN_006eeae0": "0x006eeae0",
+        "FUN_006f0050": "0x006f0050",
+        "FUN_007229c0": "0x007229c0",
+        "FUN_00725d60": "0x00725d60",
+        "FUN_0073d8c0": "0x0073d8c0",
+        "FUN_00767020": "0x00767020",
+        "FUN_00774c00": "0x00774c00",
+        "FUN_0079d490": "0x0079d490",
+        "FUN_007b2fd0": "0x007b2fd0",
+        "FUN_008214a0": "0x008214a0",
+        "FUN_00836a40": "0x00836a40",
+        "FUN_008a5a70": "0x008a5a70",
+        "FUN_008f4ee0": "0x008f4ee0",
+        "FUN_00901250": "0x00901250"
       }
     },
     {
@@ -59417,6 +60170,43 @@
         "FUN_008cdfe0": "0x008cdfe0",
         "FUN_008f6140": "0x008f6140",
         "FUN_008ffa70": "0x008ffa70"
+      }
+    },
+    {
+      "address": "0x00985c90",
+      "size": 11,
+      "symbol": "_FUN_00985c90",
+      "source": "src/matched/engine/w9_ehtail.cpp",
+      "kind": "asm_verified",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "FUN_00404770": "0x00404770",
+        "FUN_0040ef10": "0x0040ef10",
+        "FUN_0044c2d0": "0x0044c2d0",
+        "FUN_0047a8c0": "0x0047a8c0",
+        "FUN_0047bf30": "0x0047bf30",
+        "FUN_0054a310": "0x0054a310",
+        "FUN_00569b20": "0x00569b20",
+        "FUN_005b4620": "0x005b4620",
+        "FUN_005d0f90": "0x005d0f90",
+        "FUN_006eeae0": "0x006eeae0",
+        "FUN_006f0050": "0x006f0050",
+        "FUN_007229c0": "0x007229c0",
+        "FUN_00725d60": "0x00725d60",
+        "FUN_0073d8c0": "0x0073d8c0",
+        "FUN_00767020": "0x00767020",
+        "FUN_00774c00": "0x00774c00",
+        "FUN_0079d490": "0x0079d490",
+        "FUN_007b2fd0": "0x007b2fd0",
+        "FUN_008214a0": "0x008214a0",
+        "FUN_00836a40": "0x00836a40",
+        "FUN_008a5a70": "0x008a5a70",
+        "FUN_008f4ee0": "0x008f4ee0",
+        "FUN_00901250": "0x00901250"
       }
     },
     {
@@ -63120,6 +63910,43 @@
       }
     },
     {
+      "address": "0x0098790e",
+      "size": 11,
+      "symbol": "_FUN_0098790e",
+      "source": "src/matched/engine/w9_ehtail.cpp",
+      "kind": "asm_verified",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "FUN_00404770": "0x00404770",
+        "FUN_0040ef10": "0x0040ef10",
+        "FUN_0044c2d0": "0x0044c2d0",
+        "FUN_0047a8c0": "0x0047a8c0",
+        "FUN_0047bf30": "0x0047bf30",
+        "FUN_0054a310": "0x0054a310",
+        "FUN_00569b20": "0x00569b20",
+        "FUN_005b4620": "0x005b4620",
+        "FUN_005d0f90": "0x005d0f90",
+        "FUN_006eeae0": "0x006eeae0",
+        "FUN_006f0050": "0x006f0050",
+        "FUN_007229c0": "0x007229c0",
+        "FUN_00725d60": "0x00725d60",
+        "FUN_0073d8c0": "0x0073d8c0",
+        "FUN_00767020": "0x00767020",
+        "FUN_00774c00": "0x00774c00",
+        "FUN_0079d490": "0x0079d490",
+        "FUN_007b2fd0": "0x007b2fd0",
+        "FUN_008214a0": "0x008214a0",
+        "FUN_00836a40": "0x00836a40",
+        "FUN_008a5a70": "0x008a5a70",
+        "FUN_008f4ee0": "0x008f4ee0",
+        "FUN_00901250": "0x00901250"
+      }
+    },
+    {
       "address": "0x0098792f",
       "size": 8,
       "symbol": "_FUN_0098792f",
@@ -66618,6 +67445,43 @@
       }
     },
     {
+      "address": "0x0098900d",
+      "size": 11,
+      "symbol": "_FUN_0098900d",
+      "source": "src/matched/engine/w9_ehtail.cpp",
+      "kind": "asm_verified",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "FUN_00404770": "0x00404770",
+        "FUN_0040ef10": "0x0040ef10",
+        "FUN_0044c2d0": "0x0044c2d0",
+        "FUN_0047a8c0": "0x0047a8c0",
+        "FUN_0047bf30": "0x0047bf30",
+        "FUN_0054a310": "0x0054a310",
+        "FUN_00569b20": "0x00569b20",
+        "FUN_005b4620": "0x005b4620",
+        "FUN_005d0f90": "0x005d0f90",
+        "FUN_006eeae0": "0x006eeae0",
+        "FUN_006f0050": "0x006f0050",
+        "FUN_007229c0": "0x007229c0",
+        "FUN_00725d60": "0x00725d60",
+        "FUN_0073d8c0": "0x0073d8c0",
+        "FUN_00767020": "0x00767020",
+        "FUN_00774c00": "0x00774c00",
+        "FUN_0079d490": "0x0079d490",
+        "FUN_007b2fd0": "0x007b2fd0",
+        "FUN_008214a0": "0x008214a0",
+        "FUN_00836a40": "0x00836a40",
+        "FUN_008a5a70": "0x008a5a70",
+        "FUN_008f4ee0": "0x008f4ee0",
+        "FUN_00901250": "0x00901250"
+      }
+    },
+    {
       "address": "0x00989018",
       "size": 8,
       "symbol": "_FUN_00989018",
@@ -68362,6 +69226,43 @@
       }
     },
     {
+      "address": "0x00989d8e",
+      "size": 11,
+      "symbol": "_FUN_00989d8e",
+      "source": "src/matched/engine/w9_ehtail.cpp",
+      "kind": "asm_verified",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "FUN_00404770": "0x00404770",
+        "FUN_0040ef10": "0x0040ef10",
+        "FUN_0044c2d0": "0x0044c2d0",
+        "FUN_0047a8c0": "0x0047a8c0",
+        "FUN_0047bf30": "0x0047bf30",
+        "FUN_0054a310": "0x0054a310",
+        "FUN_00569b20": "0x00569b20",
+        "FUN_005b4620": "0x005b4620",
+        "FUN_005d0f90": "0x005d0f90",
+        "FUN_006eeae0": "0x006eeae0",
+        "FUN_006f0050": "0x006f0050",
+        "FUN_007229c0": "0x007229c0",
+        "FUN_00725d60": "0x00725d60",
+        "FUN_0073d8c0": "0x0073d8c0",
+        "FUN_00767020": "0x00767020",
+        "FUN_00774c00": "0x00774c00",
+        "FUN_0079d490": "0x0079d490",
+        "FUN_007b2fd0": "0x007b2fd0",
+        "FUN_008214a0": "0x008214a0",
+        "FUN_00836a40": "0x00836a40",
+        "FUN_008a5a70": "0x008a5a70",
+        "FUN_008f4ee0": "0x008f4ee0",
+        "FUN_00901250": "0x00901250"
+      }
+    },
+    {
       "address": "0x00989d99",
       "size": 8,
       "symbol": "_FUN_00989d99",
@@ -69176,6 +70077,43 @@
       }
     },
     {
+      "address": "0x0098a7df",
+      "size": 11,
+      "symbol": "_FUN_0098a7df",
+      "source": "src/matched/engine/w9_ehtail.cpp",
+      "kind": "asm_verified",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "FUN_00404770": "0x00404770",
+        "FUN_0040ef10": "0x0040ef10",
+        "FUN_0044c2d0": "0x0044c2d0",
+        "FUN_0047a8c0": "0x0047a8c0",
+        "FUN_0047bf30": "0x0047bf30",
+        "FUN_0054a310": "0x0054a310",
+        "FUN_00569b20": "0x00569b20",
+        "FUN_005b4620": "0x005b4620",
+        "FUN_005d0f90": "0x005d0f90",
+        "FUN_006eeae0": "0x006eeae0",
+        "FUN_006f0050": "0x006f0050",
+        "FUN_007229c0": "0x007229c0",
+        "FUN_00725d60": "0x00725d60",
+        "FUN_0073d8c0": "0x0073d8c0",
+        "FUN_00767020": "0x00767020",
+        "FUN_00774c00": "0x00774c00",
+        "FUN_0079d490": "0x0079d490",
+        "FUN_007b2fd0": "0x007b2fd0",
+        "FUN_008214a0": "0x008214a0",
+        "FUN_00836a40": "0x00836a40",
+        "FUN_008a5a70": "0x008a5a70",
+        "FUN_008f4ee0": "0x008f4ee0",
+        "FUN_00901250": "0x00901250"
+      }
+    },
+    {
       "address": "0x0098a8d1",
       "size": 8,
       "symbol": "_FUN_0098a8d1",
@@ -69906,6 +70844,43 @@
         "FUN_008cdfe0": "0x008cdfe0",
         "FUN_008f6140": "0x008f6140",
         "FUN_008ffa70": "0x008ffa70"
+      }
+    },
+    {
+      "address": "0x0098b34a",
+      "size": 11,
+      "symbol": "_FUN_0098b34a",
+      "source": "src/matched/engine/w9_ehtail.cpp",
+      "kind": "asm_verified",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "FUN_00404770": "0x00404770",
+        "FUN_0040ef10": "0x0040ef10",
+        "FUN_0044c2d0": "0x0044c2d0",
+        "FUN_0047a8c0": "0x0047a8c0",
+        "FUN_0047bf30": "0x0047bf30",
+        "FUN_0054a310": "0x0054a310",
+        "FUN_00569b20": "0x00569b20",
+        "FUN_005b4620": "0x005b4620",
+        "FUN_005d0f90": "0x005d0f90",
+        "FUN_006eeae0": "0x006eeae0",
+        "FUN_006f0050": "0x006f0050",
+        "FUN_007229c0": "0x007229c0",
+        "FUN_00725d60": "0x00725d60",
+        "FUN_0073d8c0": "0x0073d8c0",
+        "FUN_00767020": "0x00767020",
+        "FUN_00774c00": "0x00774c00",
+        "FUN_0079d490": "0x0079d490",
+        "FUN_007b2fd0": "0x007b2fd0",
+        "FUN_008214a0": "0x008214a0",
+        "FUN_00836a40": "0x00836a40",
+        "FUN_008a5a70": "0x008a5a70",
+        "FUN_008f4ee0": "0x008f4ee0",
+        "FUN_00901250": "0x00901250"
       }
     },
     {
@@ -71008,6 +71983,43 @@
       }
     },
     {
+      "address": "0x0098cad1",
+      "size": 11,
+      "symbol": "_FUN_0098cad1",
+      "source": "src/matched/engine/w9_ehtail.cpp",
+      "kind": "asm_verified",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "FUN_00404770": "0x00404770",
+        "FUN_0040ef10": "0x0040ef10",
+        "FUN_0044c2d0": "0x0044c2d0",
+        "FUN_0047a8c0": "0x0047a8c0",
+        "FUN_0047bf30": "0x0047bf30",
+        "FUN_0054a310": "0x0054a310",
+        "FUN_00569b20": "0x00569b20",
+        "FUN_005b4620": "0x005b4620",
+        "FUN_005d0f90": "0x005d0f90",
+        "FUN_006eeae0": "0x006eeae0",
+        "FUN_006f0050": "0x006f0050",
+        "FUN_007229c0": "0x007229c0",
+        "FUN_00725d60": "0x00725d60",
+        "FUN_0073d8c0": "0x0073d8c0",
+        "FUN_00767020": "0x00767020",
+        "FUN_00774c00": "0x00774c00",
+        "FUN_0079d490": "0x0079d490",
+        "FUN_007b2fd0": "0x007b2fd0",
+        "FUN_008214a0": "0x008214a0",
+        "FUN_00836a40": "0x00836a40",
+        "FUN_008a5a70": "0x008a5a70",
+        "FUN_008f4ee0": "0x008f4ee0",
+        "FUN_00901250": "0x00901250"
+      }
+    },
+    {
       "address": "0x0098cbb8",
       "size": 8,
       "symbol": "_FUN_0098cbb8",
@@ -71916,6 +72928,43 @@
       "relocations": {
         "FUN_008214a0": "0x008214a0",
         "FUN_0040ef10": "0x0040ef10"
+      }
+    },
+    {
+      "address": "0x0098d7bd",
+      "size": 11,
+      "symbol": "_FUN_0098d7bd",
+      "source": "src/matched/engine/w9_ehtail.cpp",
+      "kind": "asm_verified",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "FUN_00404770": "0x00404770",
+        "FUN_0040ef10": "0x0040ef10",
+        "FUN_0044c2d0": "0x0044c2d0",
+        "FUN_0047a8c0": "0x0047a8c0",
+        "FUN_0047bf30": "0x0047bf30",
+        "FUN_0054a310": "0x0054a310",
+        "FUN_00569b20": "0x00569b20",
+        "FUN_005b4620": "0x005b4620",
+        "FUN_005d0f90": "0x005d0f90",
+        "FUN_006eeae0": "0x006eeae0",
+        "FUN_006f0050": "0x006f0050",
+        "FUN_007229c0": "0x007229c0",
+        "FUN_00725d60": "0x00725d60",
+        "FUN_0073d8c0": "0x0073d8c0",
+        "FUN_00767020": "0x00767020",
+        "FUN_00774c00": "0x00774c00",
+        "FUN_0079d490": "0x0079d490",
+        "FUN_007b2fd0": "0x007b2fd0",
+        "FUN_008214a0": "0x008214a0",
+        "FUN_00836a40": "0x00836a40",
+        "FUN_008a5a70": "0x008a5a70",
+        "FUN_008f4ee0": "0x008f4ee0",
+        "FUN_00901250": "0x00901250"
       }
     },
     {
@@ -76743,6 +77792,43 @@
       }
     },
     {
+      "address": "0x0098f48d",
+      "size": 11,
+      "symbol": "_FUN_0098f48d",
+      "source": "src/matched/engine/w9_ehtail.cpp",
+      "kind": "asm_verified",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "FUN_00404770": "0x00404770",
+        "FUN_0040ef10": "0x0040ef10",
+        "FUN_0044c2d0": "0x0044c2d0",
+        "FUN_0047a8c0": "0x0047a8c0",
+        "FUN_0047bf30": "0x0047bf30",
+        "FUN_0054a310": "0x0054a310",
+        "FUN_00569b20": "0x00569b20",
+        "FUN_005b4620": "0x005b4620",
+        "FUN_005d0f90": "0x005d0f90",
+        "FUN_006eeae0": "0x006eeae0",
+        "FUN_006f0050": "0x006f0050",
+        "FUN_007229c0": "0x007229c0",
+        "FUN_00725d60": "0x00725d60",
+        "FUN_0073d8c0": "0x0073d8c0",
+        "FUN_00767020": "0x00767020",
+        "FUN_00774c00": "0x00774c00",
+        "FUN_0079d490": "0x0079d490",
+        "FUN_007b2fd0": "0x007b2fd0",
+        "FUN_008214a0": "0x008214a0",
+        "FUN_00836a40": "0x00836a40",
+        "FUN_008a5a70": "0x008a5a70",
+        "FUN_008f4ee0": "0x008f4ee0",
+        "FUN_00901250": "0x00901250"
+      }
+    },
+    {
       "address": "0x0098f500",
       "size": 8,
       "symbol": "_FUN_0098f500",
@@ -77899,6 +78985,43 @@
       ],
       "relocations": {
         "FUN_004ec630": "0x004ec630"
+      }
+    },
+    {
+      "address": "0x0098ff68",
+      "size": 11,
+      "symbol": "_FUN_0098ff68",
+      "source": "src/matched/engine/w9_ehtail.cpp",
+      "kind": "asm_verified",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "FUN_00404770": "0x00404770",
+        "FUN_0040ef10": "0x0040ef10",
+        "FUN_0044c2d0": "0x0044c2d0",
+        "FUN_0047a8c0": "0x0047a8c0",
+        "FUN_0047bf30": "0x0047bf30",
+        "FUN_0054a310": "0x0054a310",
+        "FUN_00569b20": "0x00569b20",
+        "FUN_005b4620": "0x005b4620",
+        "FUN_005d0f90": "0x005d0f90",
+        "FUN_006eeae0": "0x006eeae0",
+        "FUN_006f0050": "0x006f0050",
+        "FUN_007229c0": "0x007229c0",
+        "FUN_00725d60": "0x00725d60",
+        "FUN_0073d8c0": "0x0073d8c0",
+        "FUN_00767020": "0x00767020",
+        "FUN_00774c00": "0x00774c00",
+        "FUN_0079d490": "0x0079d490",
+        "FUN_007b2fd0": "0x007b2fd0",
+        "FUN_008214a0": "0x008214a0",
+        "FUN_00836a40": "0x00836a40",
+        "FUN_008a5a70": "0x008a5a70",
+        "FUN_008f4ee0": "0x008f4ee0",
+        "FUN_00901250": "0x00901250"
       }
     },
     {
@@ -79196,6 +80319,43 @@
       }
     },
     {
+      "address": "0x009910de",
+      "size": 11,
+      "symbol": "_FUN_009910de",
+      "source": "src/matched/engine/w9_ehtail.cpp",
+      "kind": "asm_verified",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "FUN_00404770": "0x00404770",
+        "FUN_0040ef10": "0x0040ef10",
+        "FUN_0044c2d0": "0x0044c2d0",
+        "FUN_0047a8c0": "0x0047a8c0",
+        "FUN_0047bf30": "0x0047bf30",
+        "FUN_0054a310": "0x0054a310",
+        "FUN_00569b20": "0x00569b20",
+        "FUN_005b4620": "0x005b4620",
+        "FUN_005d0f90": "0x005d0f90",
+        "FUN_006eeae0": "0x006eeae0",
+        "FUN_006f0050": "0x006f0050",
+        "FUN_007229c0": "0x007229c0",
+        "FUN_00725d60": "0x00725d60",
+        "FUN_0073d8c0": "0x0073d8c0",
+        "FUN_00767020": "0x00767020",
+        "FUN_00774c00": "0x00774c00",
+        "FUN_0079d490": "0x0079d490",
+        "FUN_007b2fd0": "0x007b2fd0",
+        "FUN_008214a0": "0x008214a0",
+        "FUN_00836a40": "0x00836a40",
+        "FUN_008a5a70": "0x008a5a70",
+        "FUN_008f4ee0": "0x008f4ee0",
+        "FUN_00901250": "0x00901250"
+      }
+    },
+    {
       "address": "0x00991130",
       "size": 8,
       "symbol": "_FUN_00991130",
@@ -80475,6 +81635,43 @@
       }
     },
     {
+      "address": "0x00991a6a",
+      "size": 11,
+      "symbol": "_FUN_00991a6a",
+      "source": "src/matched/engine/w9_ehtail.cpp",
+      "kind": "asm_verified",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "FUN_00404770": "0x00404770",
+        "FUN_0040ef10": "0x0040ef10",
+        "FUN_0044c2d0": "0x0044c2d0",
+        "FUN_0047a8c0": "0x0047a8c0",
+        "FUN_0047bf30": "0x0047bf30",
+        "FUN_0054a310": "0x0054a310",
+        "FUN_00569b20": "0x00569b20",
+        "FUN_005b4620": "0x005b4620",
+        "FUN_005d0f90": "0x005d0f90",
+        "FUN_006eeae0": "0x006eeae0",
+        "FUN_006f0050": "0x006f0050",
+        "FUN_007229c0": "0x007229c0",
+        "FUN_00725d60": "0x00725d60",
+        "FUN_0073d8c0": "0x0073d8c0",
+        "FUN_00767020": "0x00767020",
+        "FUN_00774c00": "0x00774c00",
+        "FUN_0079d490": "0x0079d490",
+        "FUN_007b2fd0": "0x007b2fd0",
+        "FUN_008214a0": "0x008214a0",
+        "FUN_00836a40": "0x00836a40",
+        "FUN_008a5a70": "0x008a5a70",
+        "FUN_008f4ee0": "0x008f4ee0",
+        "FUN_00901250": "0x00901250"
+      }
+    },
+    {
       "address": "0x00991a8b",
       "size": 8,
       "symbol": "_FUN_00991a8b",
@@ -81616,6 +82813,43 @@
       ],
       "relocations": {
         "FUN_00569b20": "0x569b20"
+      }
+    },
+    {
+      "address": "0x00992b2a",
+      "size": 11,
+      "symbol": "_FUN_00992b2a",
+      "source": "src/matched/engine/w9_ehtail.cpp",
+      "kind": "asm_verified",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "FUN_00404770": "0x00404770",
+        "FUN_0040ef10": "0x0040ef10",
+        "FUN_0044c2d0": "0x0044c2d0",
+        "FUN_0047a8c0": "0x0047a8c0",
+        "FUN_0047bf30": "0x0047bf30",
+        "FUN_0054a310": "0x0054a310",
+        "FUN_00569b20": "0x00569b20",
+        "FUN_005b4620": "0x005b4620",
+        "FUN_005d0f90": "0x005d0f90",
+        "FUN_006eeae0": "0x006eeae0",
+        "FUN_006f0050": "0x006f0050",
+        "FUN_007229c0": "0x007229c0",
+        "FUN_00725d60": "0x00725d60",
+        "FUN_0073d8c0": "0x0073d8c0",
+        "FUN_00767020": "0x00767020",
+        "FUN_00774c00": "0x00774c00",
+        "FUN_0079d490": "0x0079d490",
+        "FUN_007b2fd0": "0x007b2fd0",
+        "FUN_008214a0": "0x008214a0",
+        "FUN_00836a40": "0x00836a40",
+        "FUN_008a5a70": "0x008a5a70",
+        "FUN_008f4ee0": "0x008f4ee0",
+        "FUN_00901250": "0x00901250"
       }
     },
     {
@@ -83213,6 +84447,43 @@
       }
     },
     {
+      "address": "0x00993e9e",
+      "size": 11,
+      "symbol": "_FUN_00993e9e",
+      "source": "src/matched/engine/w9_ehtail.cpp",
+      "kind": "asm_verified",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "FUN_00404770": "0x00404770",
+        "FUN_0040ef10": "0x0040ef10",
+        "FUN_0044c2d0": "0x0044c2d0",
+        "FUN_0047a8c0": "0x0047a8c0",
+        "FUN_0047bf30": "0x0047bf30",
+        "FUN_0054a310": "0x0054a310",
+        "FUN_00569b20": "0x00569b20",
+        "FUN_005b4620": "0x005b4620",
+        "FUN_005d0f90": "0x005d0f90",
+        "FUN_006eeae0": "0x006eeae0",
+        "FUN_006f0050": "0x006f0050",
+        "FUN_007229c0": "0x007229c0",
+        "FUN_00725d60": "0x00725d60",
+        "FUN_0073d8c0": "0x0073d8c0",
+        "FUN_00767020": "0x00767020",
+        "FUN_00774c00": "0x00774c00",
+        "FUN_0079d490": "0x0079d490",
+        "FUN_007b2fd0": "0x007b2fd0",
+        "FUN_008214a0": "0x008214a0",
+        "FUN_00836a40": "0x00836a40",
+        "FUN_008a5a70": "0x008a5a70",
+        "FUN_008f4ee0": "0x008f4ee0",
+        "FUN_00901250": "0x00901250"
+      }
+    },
+    {
       "address": "0x00993ef6",
       "size": 8,
       "symbol": "_FUN_00993ef6",
@@ -84504,6 +85775,43 @@
       ],
       "relocations": {
         "FUN_55b650": "0x55b650"
+      }
+    },
+    {
+      "address": "0x009950ec",
+      "size": 11,
+      "symbol": "_FUN_009950ec",
+      "source": "src/matched/engine/w9_ehtail.cpp",
+      "kind": "asm_verified",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "FUN_00404770": "0x00404770",
+        "FUN_0040ef10": "0x0040ef10",
+        "FUN_0044c2d0": "0x0044c2d0",
+        "FUN_0047a8c0": "0x0047a8c0",
+        "FUN_0047bf30": "0x0047bf30",
+        "FUN_0054a310": "0x0054a310",
+        "FUN_00569b20": "0x00569b20",
+        "FUN_005b4620": "0x005b4620",
+        "FUN_005d0f90": "0x005d0f90",
+        "FUN_006eeae0": "0x006eeae0",
+        "FUN_006f0050": "0x006f0050",
+        "FUN_007229c0": "0x007229c0",
+        "FUN_00725d60": "0x00725d60",
+        "FUN_0073d8c0": "0x0073d8c0",
+        "FUN_00767020": "0x00767020",
+        "FUN_00774c00": "0x00774c00",
+        "FUN_0079d490": "0x0079d490",
+        "FUN_007b2fd0": "0x007b2fd0",
+        "FUN_008214a0": "0x008214a0",
+        "FUN_00836a40": "0x00836a40",
+        "FUN_008a5a70": "0x008a5a70",
+        "FUN_008f4ee0": "0x008f4ee0",
+        "FUN_00901250": "0x00901250"
       }
     },
     {
@@ -86795,6 +88103,43 @@
       }
     },
     {
+      "address": "0x00996545",
+      "size": 11,
+      "symbol": "_FUN_00996545",
+      "source": "src/matched/engine/w9_ehtail.cpp",
+      "kind": "asm_verified",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "FUN_00404770": "0x00404770",
+        "FUN_0040ef10": "0x0040ef10",
+        "FUN_0044c2d0": "0x0044c2d0",
+        "FUN_0047a8c0": "0x0047a8c0",
+        "FUN_0047bf30": "0x0047bf30",
+        "FUN_0054a310": "0x0054a310",
+        "FUN_00569b20": "0x00569b20",
+        "FUN_005b4620": "0x005b4620",
+        "FUN_005d0f90": "0x005d0f90",
+        "FUN_006eeae0": "0x006eeae0",
+        "FUN_006f0050": "0x006f0050",
+        "FUN_007229c0": "0x007229c0",
+        "FUN_00725d60": "0x00725d60",
+        "FUN_0073d8c0": "0x0073d8c0",
+        "FUN_00767020": "0x00767020",
+        "FUN_00774c00": "0x00774c00",
+        "FUN_0079d490": "0x0079d490",
+        "FUN_007b2fd0": "0x007b2fd0",
+        "FUN_008214a0": "0x008214a0",
+        "FUN_00836a40": "0x00836a40",
+        "FUN_008a5a70": "0x008a5a70",
+        "FUN_008f4ee0": "0x008f4ee0",
+        "FUN_00901250": "0x00901250"
+      }
+    },
+    {
       "address": "0x00996550",
       "size": 8,
       "symbol": "_FUN_00996550",
@@ -87756,6 +89101,43 @@
         "FUN_008cdfe0": "0x008cdfe0",
         "FUN_008f6140": "0x008f6140",
         "FUN_008ffa70": "0x008ffa70"
+      }
+    },
+    {
+      "address": "0x009971c5",
+      "size": 11,
+      "symbol": "_FUN_009971c5",
+      "source": "src/matched/engine/w9_ehtail.cpp",
+      "kind": "asm_verified",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "FUN_00404770": "0x00404770",
+        "FUN_0040ef10": "0x0040ef10",
+        "FUN_0044c2d0": "0x0044c2d0",
+        "FUN_0047a8c0": "0x0047a8c0",
+        "FUN_0047bf30": "0x0047bf30",
+        "FUN_0054a310": "0x0054a310",
+        "FUN_00569b20": "0x00569b20",
+        "FUN_005b4620": "0x005b4620",
+        "FUN_005d0f90": "0x005d0f90",
+        "FUN_006eeae0": "0x006eeae0",
+        "FUN_006f0050": "0x006f0050",
+        "FUN_007229c0": "0x007229c0",
+        "FUN_00725d60": "0x00725d60",
+        "FUN_0073d8c0": "0x0073d8c0",
+        "FUN_00767020": "0x00767020",
+        "FUN_00774c00": "0x00774c00",
+        "FUN_0079d490": "0x0079d490",
+        "FUN_007b2fd0": "0x007b2fd0",
+        "FUN_008214a0": "0x008214a0",
+        "FUN_00836a40": "0x00836a40",
+        "FUN_008a5a70": "0x008a5a70",
+        "FUN_008f4ee0": "0x008f4ee0",
+        "FUN_00901250": "0x00901250"
       }
     },
     {
@@ -89203,6 +90585,43 @@
       }
     },
     {
+      "address": "0x00997eb8",
+      "size": 11,
+      "symbol": "_FUN_00997eb8",
+      "source": "src/matched/engine/w9_ehtail.cpp",
+      "kind": "asm_verified",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "FUN_00404770": "0x00404770",
+        "FUN_0040ef10": "0x0040ef10",
+        "FUN_0044c2d0": "0x0044c2d0",
+        "FUN_0047a8c0": "0x0047a8c0",
+        "FUN_0047bf30": "0x0047bf30",
+        "FUN_0054a310": "0x0054a310",
+        "FUN_00569b20": "0x00569b20",
+        "FUN_005b4620": "0x005b4620",
+        "FUN_005d0f90": "0x005d0f90",
+        "FUN_006eeae0": "0x006eeae0",
+        "FUN_006f0050": "0x006f0050",
+        "FUN_007229c0": "0x007229c0",
+        "FUN_00725d60": "0x00725d60",
+        "FUN_0073d8c0": "0x0073d8c0",
+        "FUN_00767020": "0x00767020",
+        "FUN_00774c00": "0x00774c00",
+        "FUN_0079d490": "0x0079d490",
+        "FUN_007b2fd0": "0x007b2fd0",
+        "FUN_008214a0": "0x008214a0",
+        "FUN_00836a40": "0x00836a40",
+        "FUN_008a5a70": "0x008a5a70",
+        "FUN_008f4ee0": "0x008f4ee0",
+        "FUN_00901250": "0x00901250"
+      }
+    },
+    {
       "address": "0x00997f78",
       "size": 8,
       "symbol": "_FUN_00997f78",
@@ -89924,6 +91343,43 @@
         "FUN_008cdfe0": "0x008cdfe0",
         "FUN_008f6140": "0x008f6140",
         "FUN_008ffa70": "0x008ffa70"
+      }
+    },
+    {
+      "address": "0x00998c6a",
+      "size": 11,
+      "symbol": "_FUN_00998c6a",
+      "source": "src/matched/engine/w9_ehtail.cpp",
+      "kind": "asm_verified",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "FUN_00404770": "0x00404770",
+        "FUN_0040ef10": "0x0040ef10",
+        "FUN_0044c2d0": "0x0044c2d0",
+        "FUN_0047a8c0": "0x0047a8c0",
+        "FUN_0047bf30": "0x0047bf30",
+        "FUN_0054a310": "0x0054a310",
+        "FUN_00569b20": "0x00569b20",
+        "FUN_005b4620": "0x005b4620",
+        "FUN_005d0f90": "0x005d0f90",
+        "FUN_006eeae0": "0x006eeae0",
+        "FUN_006f0050": "0x006f0050",
+        "FUN_007229c0": "0x007229c0",
+        "FUN_00725d60": "0x00725d60",
+        "FUN_0073d8c0": "0x0073d8c0",
+        "FUN_00767020": "0x00767020",
+        "FUN_00774c00": "0x00774c00",
+        "FUN_0079d490": "0x0079d490",
+        "FUN_007b2fd0": "0x007b2fd0",
+        "FUN_008214a0": "0x008214a0",
+        "FUN_00836a40": "0x00836a40",
+        "FUN_008a5a70": "0x008a5a70",
+        "FUN_008f4ee0": "0x008f4ee0",
+        "FUN_00901250": "0x00901250"
       }
     },
     {
@@ -92743,6 +94199,43 @@
       }
     },
     {
+      "address": "0x0099aa9b",
+      "size": 11,
+      "symbol": "_FUN_0099aa9b",
+      "source": "src/matched/engine/w9_ehtail.cpp",
+      "kind": "asm_verified",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "FUN_00404770": "0x00404770",
+        "FUN_0040ef10": "0x0040ef10",
+        "FUN_0044c2d0": "0x0044c2d0",
+        "FUN_0047a8c0": "0x0047a8c0",
+        "FUN_0047bf30": "0x0047bf30",
+        "FUN_0054a310": "0x0054a310",
+        "FUN_00569b20": "0x00569b20",
+        "FUN_005b4620": "0x005b4620",
+        "FUN_005d0f90": "0x005d0f90",
+        "FUN_006eeae0": "0x006eeae0",
+        "FUN_006f0050": "0x006f0050",
+        "FUN_007229c0": "0x007229c0",
+        "FUN_00725d60": "0x00725d60",
+        "FUN_0073d8c0": "0x0073d8c0",
+        "FUN_00767020": "0x00767020",
+        "FUN_00774c00": "0x00774c00",
+        "FUN_0079d490": "0x0079d490",
+        "FUN_007b2fd0": "0x007b2fd0",
+        "FUN_008214a0": "0x008214a0",
+        "FUN_00836a40": "0x00836a40",
+        "FUN_008a5a70": "0x008a5a70",
+        "FUN_008f4ee0": "0x008f4ee0",
+        "FUN_00901250": "0x00901250"
+      }
+    },
+    {
       "address": "0x0099aac1",
       "size": 8,
       "symbol": "_FUN_0099aac1",
@@ -93629,6 +95122,43 @@
         "FUN_008cdfe0": "0x008cdfe0",
         "FUN_008f6140": "0x008f6140",
         "FUN_008ffa70": "0x008ffa70"
+      }
+    },
+    {
+      "address": "0x0099b860",
+      "size": 11,
+      "symbol": "_FUN_0099b860",
+      "source": "src/matched/engine/w9_ehtail.cpp",
+      "kind": "asm_verified",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "FUN_00404770": "0x00404770",
+        "FUN_0040ef10": "0x0040ef10",
+        "FUN_0044c2d0": "0x0044c2d0",
+        "FUN_0047a8c0": "0x0047a8c0",
+        "FUN_0047bf30": "0x0047bf30",
+        "FUN_0054a310": "0x0054a310",
+        "FUN_00569b20": "0x00569b20",
+        "FUN_005b4620": "0x005b4620",
+        "FUN_005d0f90": "0x005d0f90",
+        "FUN_006eeae0": "0x006eeae0",
+        "FUN_006f0050": "0x006f0050",
+        "FUN_007229c0": "0x007229c0",
+        "FUN_00725d60": "0x00725d60",
+        "FUN_0073d8c0": "0x0073d8c0",
+        "FUN_00767020": "0x00767020",
+        "FUN_00774c00": "0x00774c00",
+        "FUN_0079d490": "0x0079d490",
+        "FUN_007b2fd0": "0x007b2fd0",
+        "FUN_008214a0": "0x008214a0",
+        "FUN_00836a40": "0x00836a40",
+        "FUN_008a5a70": "0x008a5a70",
+        "FUN_008f4ee0": "0x008f4ee0",
+        "FUN_00901250": "0x00901250"
       }
     },
     {
@@ -95421,6 +96951,43 @@
       }
     },
     {
+      "address": "0x0099c796",
+      "size": 11,
+      "symbol": "_FUN_0099c796",
+      "source": "src/matched/engine/w9_ehtail.cpp",
+      "kind": "asm_verified",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "FUN_00404770": "0x00404770",
+        "FUN_0040ef10": "0x0040ef10",
+        "FUN_0044c2d0": "0x0044c2d0",
+        "FUN_0047a8c0": "0x0047a8c0",
+        "FUN_0047bf30": "0x0047bf30",
+        "FUN_0054a310": "0x0054a310",
+        "FUN_00569b20": "0x00569b20",
+        "FUN_005b4620": "0x005b4620",
+        "FUN_005d0f90": "0x005d0f90",
+        "FUN_006eeae0": "0x006eeae0",
+        "FUN_006f0050": "0x006f0050",
+        "FUN_007229c0": "0x007229c0",
+        "FUN_00725d60": "0x00725d60",
+        "FUN_0073d8c0": "0x0073d8c0",
+        "FUN_00767020": "0x00767020",
+        "FUN_00774c00": "0x00774c00",
+        "FUN_0079d490": "0x0079d490",
+        "FUN_007b2fd0": "0x007b2fd0",
+        "FUN_008214a0": "0x008214a0",
+        "FUN_00836a40": "0x00836a40",
+        "FUN_008a5a70": "0x008a5a70",
+        "FUN_008f4ee0": "0x008f4ee0",
+        "FUN_00901250": "0x00901250"
+      }
+    },
+    {
       "address": "0x0099c7ff",
       "size": 8,
       "symbol": "_FUN_0099c7ff",
@@ -97090,6 +98657,43 @@
       }
     },
     {
+      "address": "0x0099d510",
+      "size": 11,
+      "symbol": "_FUN_0099d510",
+      "source": "src/matched/engine/w9_ehtail.cpp",
+      "kind": "asm_verified",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "FUN_00404770": "0x00404770",
+        "FUN_0040ef10": "0x0040ef10",
+        "FUN_0044c2d0": "0x0044c2d0",
+        "FUN_0047a8c0": "0x0047a8c0",
+        "FUN_0047bf30": "0x0047bf30",
+        "FUN_0054a310": "0x0054a310",
+        "FUN_00569b20": "0x00569b20",
+        "FUN_005b4620": "0x005b4620",
+        "FUN_005d0f90": "0x005d0f90",
+        "FUN_006eeae0": "0x006eeae0",
+        "FUN_006f0050": "0x006f0050",
+        "FUN_007229c0": "0x007229c0",
+        "FUN_00725d60": "0x00725d60",
+        "FUN_0073d8c0": "0x0073d8c0",
+        "FUN_00767020": "0x00767020",
+        "FUN_00774c00": "0x00774c00",
+        "FUN_0079d490": "0x0079d490",
+        "FUN_007b2fd0": "0x007b2fd0",
+        "FUN_008214a0": "0x008214a0",
+        "FUN_00836a40": "0x00836a40",
+        "FUN_008a5a70": "0x008a5a70",
+        "FUN_008f4ee0": "0x008f4ee0",
+        "FUN_00901250": "0x00901250"
+      }
+    },
+    {
       "address": "0x0099d51b",
       "size": 8,
       "symbol": "_FUN_0099d51b",
@@ -98324,6 +99928,43 @@
       }
     },
     {
+      "address": "0x0099e437",
+      "size": 11,
+      "symbol": "_FUN_0099e437",
+      "source": "src/matched/engine/w9_ehtail.cpp",
+      "kind": "asm_verified",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "FUN_00404770": "0x00404770",
+        "FUN_0040ef10": "0x0040ef10",
+        "FUN_0044c2d0": "0x0044c2d0",
+        "FUN_0047a8c0": "0x0047a8c0",
+        "FUN_0047bf30": "0x0047bf30",
+        "FUN_0054a310": "0x0054a310",
+        "FUN_00569b20": "0x00569b20",
+        "FUN_005b4620": "0x005b4620",
+        "FUN_005d0f90": "0x005d0f90",
+        "FUN_006eeae0": "0x006eeae0",
+        "FUN_006f0050": "0x006f0050",
+        "FUN_007229c0": "0x007229c0",
+        "FUN_00725d60": "0x00725d60",
+        "FUN_0073d8c0": "0x0073d8c0",
+        "FUN_00767020": "0x00767020",
+        "FUN_00774c00": "0x00774c00",
+        "FUN_0079d490": "0x0079d490",
+        "FUN_007b2fd0": "0x007b2fd0",
+        "FUN_008214a0": "0x008214a0",
+        "FUN_00836a40": "0x00836a40",
+        "FUN_008a5a70": "0x008a5a70",
+        "FUN_008f4ee0": "0x008f4ee0",
+        "FUN_00901250": "0x00901250"
+      }
+    },
+    {
       "address": "0x0099e510",
       "size": 8,
       "symbol": "_FUN_0099e510",
@@ -99120,6 +100761,43 @@
         "FUN_008cdfe0": "0x008cdfe0",
         "FUN_008f6140": "0x008f6140",
         "FUN_008ffa70": "0x008ffa70"
+      }
+    },
+    {
+      "address": "0x0099f23a",
+      "size": 11,
+      "symbol": "_FUN_0099f23a",
+      "source": "src/matched/engine/w9_ehtail.cpp",
+      "kind": "asm_verified",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "FUN_00404770": "0x00404770",
+        "FUN_0040ef10": "0x0040ef10",
+        "FUN_0044c2d0": "0x0044c2d0",
+        "FUN_0047a8c0": "0x0047a8c0",
+        "FUN_0047bf30": "0x0047bf30",
+        "FUN_0054a310": "0x0054a310",
+        "FUN_00569b20": "0x00569b20",
+        "FUN_005b4620": "0x005b4620",
+        "FUN_005d0f90": "0x005d0f90",
+        "FUN_006eeae0": "0x006eeae0",
+        "FUN_006f0050": "0x006f0050",
+        "FUN_007229c0": "0x007229c0",
+        "FUN_00725d60": "0x00725d60",
+        "FUN_0073d8c0": "0x0073d8c0",
+        "FUN_00767020": "0x00767020",
+        "FUN_00774c00": "0x00774c00",
+        "FUN_0079d490": "0x0079d490",
+        "FUN_007b2fd0": "0x007b2fd0",
+        "FUN_008214a0": "0x008214a0",
+        "FUN_00836a40": "0x00836a40",
+        "FUN_008a5a70": "0x008a5a70",
+        "FUN_008f4ee0": "0x008f4ee0",
+        "FUN_00901250": "0x00901250"
       }
     },
     {
@@ -104432,6 +106110,43 @@
       }
     },
     {
+      "address": "0x009a3e6e",
+      "size": 11,
+      "symbol": "_FUN_009a3e6e",
+      "source": "src/matched/engine/w9_ehtail.cpp",
+      "kind": "asm_verified",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "FUN_00404770": "0x00404770",
+        "FUN_0040ef10": "0x0040ef10",
+        "FUN_0044c2d0": "0x0044c2d0",
+        "FUN_0047a8c0": "0x0047a8c0",
+        "FUN_0047bf30": "0x0047bf30",
+        "FUN_0054a310": "0x0054a310",
+        "FUN_00569b20": "0x00569b20",
+        "FUN_005b4620": "0x005b4620",
+        "FUN_005d0f90": "0x005d0f90",
+        "FUN_006eeae0": "0x006eeae0",
+        "FUN_006f0050": "0x006f0050",
+        "FUN_007229c0": "0x007229c0",
+        "FUN_00725d60": "0x00725d60",
+        "FUN_0073d8c0": "0x0073d8c0",
+        "FUN_00767020": "0x00767020",
+        "FUN_00774c00": "0x00774c00",
+        "FUN_0079d490": "0x0079d490",
+        "FUN_007b2fd0": "0x007b2fd0",
+        "FUN_008214a0": "0x008214a0",
+        "FUN_00836a40": "0x00836a40",
+        "FUN_008a5a70": "0x008a5a70",
+        "FUN_008f4ee0": "0x008f4ee0",
+        "FUN_00901250": "0x00901250"
+      }
+    },
+    {
       "address": "0x009a3e9f",
       "size": 8,
       "symbol": "_FUN_009a3e9f",
@@ -104958,6 +106673,43 @@
         "FUN_008cdfe0": "0x008cdfe0",
         "FUN_008f6140": "0x008f6140",
         "FUN_008ffa70": "0x008ffa70"
+      }
+    },
+    {
+      "address": "0x009a4f7a",
+      "size": 11,
+      "symbol": "_FUN_009a4f7a",
+      "source": "src/matched/engine/w9_ehtail.cpp",
+      "kind": "asm_verified",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "FUN_00404770": "0x00404770",
+        "FUN_0040ef10": "0x0040ef10",
+        "FUN_0044c2d0": "0x0044c2d0",
+        "FUN_0047a8c0": "0x0047a8c0",
+        "FUN_0047bf30": "0x0047bf30",
+        "FUN_0054a310": "0x0054a310",
+        "FUN_00569b20": "0x00569b20",
+        "FUN_005b4620": "0x005b4620",
+        "FUN_005d0f90": "0x005d0f90",
+        "FUN_006eeae0": "0x006eeae0",
+        "FUN_006f0050": "0x006f0050",
+        "FUN_007229c0": "0x007229c0",
+        "FUN_00725d60": "0x00725d60",
+        "FUN_0073d8c0": "0x0073d8c0",
+        "FUN_00767020": "0x00767020",
+        "FUN_00774c00": "0x00774c00",
+        "FUN_0079d490": "0x0079d490",
+        "FUN_007b2fd0": "0x007b2fd0",
+        "FUN_008214a0": "0x008214a0",
+        "FUN_00836a40": "0x00836a40",
+        "FUN_008a5a70": "0x008a5a70",
+        "FUN_008f4ee0": "0x008f4ee0",
+        "FUN_00901250": "0x00901250"
       }
     },
     {
@@ -105970,6 +107722,43 @@
       }
     },
     {
+      "address": "0x009a5e6c",
+      "size": 11,
+      "symbol": "_FUN_009a5e6c",
+      "source": "src/matched/engine/w9_ehtail.cpp",
+      "kind": "asm_verified",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "FUN_00404770": "0x00404770",
+        "FUN_0040ef10": "0x0040ef10",
+        "FUN_0044c2d0": "0x0044c2d0",
+        "FUN_0047a8c0": "0x0047a8c0",
+        "FUN_0047bf30": "0x0047bf30",
+        "FUN_0054a310": "0x0054a310",
+        "FUN_00569b20": "0x00569b20",
+        "FUN_005b4620": "0x005b4620",
+        "FUN_005d0f90": "0x005d0f90",
+        "FUN_006eeae0": "0x006eeae0",
+        "FUN_006f0050": "0x006f0050",
+        "FUN_007229c0": "0x007229c0",
+        "FUN_00725d60": "0x00725d60",
+        "FUN_0073d8c0": "0x0073d8c0",
+        "FUN_00767020": "0x00767020",
+        "FUN_00774c00": "0x00774c00",
+        "FUN_0079d490": "0x0079d490",
+        "FUN_007b2fd0": "0x007b2fd0",
+        "FUN_008214a0": "0x008214a0",
+        "FUN_00836a40": "0x00836a40",
+        "FUN_008a5a70": "0x008a5a70",
+        "FUN_008f4ee0": "0x008f4ee0",
+        "FUN_00901250": "0x00901250"
+      }
+    },
+    {
       "address": "0x009a5fae",
       "size": 8,
       "symbol": "_FUN_009a5fae",
@@ -106916,6 +108705,43 @@
       ],
       "relocations": {
         "_FUN_00752ab0": "0x752ab0"
+      }
+    },
+    {
+      "address": "0x009a7038",
+      "size": 11,
+      "symbol": "_FUN_009a7038",
+      "source": "src/matched/engine/w9_ehtail.cpp",
+      "kind": "asm_verified",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "FUN_00404770": "0x00404770",
+        "FUN_0040ef10": "0x0040ef10",
+        "FUN_0044c2d0": "0x0044c2d0",
+        "FUN_0047a8c0": "0x0047a8c0",
+        "FUN_0047bf30": "0x0047bf30",
+        "FUN_0054a310": "0x0054a310",
+        "FUN_00569b20": "0x00569b20",
+        "FUN_005b4620": "0x005b4620",
+        "FUN_005d0f90": "0x005d0f90",
+        "FUN_006eeae0": "0x006eeae0",
+        "FUN_006f0050": "0x006f0050",
+        "FUN_007229c0": "0x007229c0",
+        "FUN_00725d60": "0x00725d60",
+        "FUN_0073d8c0": "0x0073d8c0",
+        "FUN_00767020": "0x00767020",
+        "FUN_00774c00": "0x00774c00",
+        "FUN_0079d490": "0x0079d490",
+        "FUN_007b2fd0": "0x007b2fd0",
+        "FUN_008214a0": "0x008214a0",
+        "FUN_00836a40": "0x00836a40",
+        "FUN_008a5a70": "0x008a5a70",
+        "FUN_008f4ee0": "0x008f4ee0",
+        "FUN_00901250": "0x00901250"
       }
     },
     {
@@ -108843,6 +110669,43 @@
       }
     },
     {
+      "address": "0x009a8318",
+      "size": 11,
+      "symbol": "_FUN_009a8318",
+      "source": "src/matched/engine/w9_ehtail.cpp",
+      "kind": "asm_verified",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "FUN_00404770": "0x00404770",
+        "FUN_0040ef10": "0x0040ef10",
+        "FUN_0044c2d0": "0x0044c2d0",
+        "FUN_0047a8c0": "0x0047a8c0",
+        "FUN_0047bf30": "0x0047bf30",
+        "FUN_0054a310": "0x0054a310",
+        "FUN_00569b20": "0x00569b20",
+        "FUN_005b4620": "0x005b4620",
+        "FUN_005d0f90": "0x005d0f90",
+        "FUN_006eeae0": "0x006eeae0",
+        "FUN_006f0050": "0x006f0050",
+        "FUN_007229c0": "0x007229c0",
+        "FUN_00725d60": "0x00725d60",
+        "FUN_0073d8c0": "0x0073d8c0",
+        "FUN_00767020": "0x00767020",
+        "FUN_00774c00": "0x00774c00",
+        "FUN_0079d490": "0x0079d490",
+        "FUN_007b2fd0": "0x007b2fd0",
+        "FUN_008214a0": "0x008214a0",
+        "FUN_00836a40": "0x00836a40",
+        "FUN_008a5a70": "0x008a5a70",
+        "FUN_008f4ee0": "0x008f4ee0",
+        "FUN_00901250": "0x00901250"
+      }
+    },
+    {
       "address": "0x009a833f",
       "size": 8,
       "symbol": "_FUN_009a833f",
@@ -110302,6 +112165,43 @@
       }
     },
     {
+      "address": "0x009a8f69",
+      "size": 11,
+      "symbol": "_FUN_009a8f69",
+      "source": "src/matched/engine/w9_ehtail.cpp",
+      "kind": "asm_verified",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "FUN_00404770": "0x00404770",
+        "FUN_0040ef10": "0x0040ef10",
+        "FUN_0044c2d0": "0x0044c2d0",
+        "FUN_0047a8c0": "0x0047a8c0",
+        "FUN_0047bf30": "0x0047bf30",
+        "FUN_0054a310": "0x0054a310",
+        "FUN_00569b20": "0x00569b20",
+        "FUN_005b4620": "0x005b4620",
+        "FUN_005d0f90": "0x005d0f90",
+        "FUN_006eeae0": "0x006eeae0",
+        "FUN_006f0050": "0x006f0050",
+        "FUN_007229c0": "0x007229c0",
+        "FUN_00725d60": "0x00725d60",
+        "FUN_0073d8c0": "0x0073d8c0",
+        "FUN_00767020": "0x00767020",
+        "FUN_00774c00": "0x00774c00",
+        "FUN_0079d490": "0x0079d490",
+        "FUN_007b2fd0": "0x007b2fd0",
+        "FUN_008214a0": "0x008214a0",
+        "FUN_00836a40": "0x00836a40",
+        "FUN_008a5a70": "0x008a5a70",
+        "FUN_008f4ee0": "0x008f4ee0",
+        "FUN_00901250": "0x00901250"
+      }
+    },
+    {
       "address": "0x009a8f8a",
       "size": 8,
       "symbol": "_FUN_009a8f8a",
@@ -111281,6 +113181,43 @@
       }
     },
     {
+      "address": "0x009a9f13",
+      "size": 11,
+      "symbol": "_FUN_009a9f13",
+      "source": "src/matched/engine/w9_ehtail.cpp",
+      "kind": "asm_verified",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "FUN_00404770": "0x00404770",
+        "FUN_0040ef10": "0x0040ef10",
+        "FUN_0044c2d0": "0x0044c2d0",
+        "FUN_0047a8c0": "0x0047a8c0",
+        "FUN_0047bf30": "0x0047bf30",
+        "FUN_0054a310": "0x0054a310",
+        "FUN_00569b20": "0x00569b20",
+        "FUN_005b4620": "0x005b4620",
+        "FUN_005d0f90": "0x005d0f90",
+        "FUN_006eeae0": "0x006eeae0",
+        "FUN_006f0050": "0x006f0050",
+        "FUN_007229c0": "0x007229c0",
+        "FUN_00725d60": "0x00725d60",
+        "FUN_0073d8c0": "0x0073d8c0",
+        "FUN_00767020": "0x00767020",
+        "FUN_00774c00": "0x00774c00",
+        "FUN_0079d490": "0x0079d490",
+        "FUN_007b2fd0": "0x007b2fd0",
+        "FUN_008214a0": "0x008214a0",
+        "FUN_00836a40": "0x00836a40",
+        "FUN_008a5a70": "0x008a5a70",
+        "FUN_008f4ee0": "0x008f4ee0",
+        "FUN_00901250": "0x00901250"
+      }
+    },
+    {
       "address": "0x009a9f50",
       "size": 8,
       "symbol": "_FUN_009a9f50",
@@ -112122,6 +114059,43 @@
         "FUN_008cdfe0": "0x008cdfe0",
         "FUN_008f6140": "0x008f6140",
         "FUN_008ffa70": "0x008ffa70"
+      }
+    },
+    {
+      "address": "0x009aacd4",
+      "size": 11,
+      "symbol": "_FUN_009aacd4",
+      "source": "src/matched/engine/w9_ehtail.cpp",
+      "kind": "asm_verified",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "FUN_00404770": "0x00404770",
+        "FUN_0040ef10": "0x0040ef10",
+        "FUN_0044c2d0": "0x0044c2d0",
+        "FUN_0047a8c0": "0x0047a8c0",
+        "FUN_0047bf30": "0x0047bf30",
+        "FUN_0054a310": "0x0054a310",
+        "FUN_00569b20": "0x00569b20",
+        "FUN_005b4620": "0x005b4620",
+        "FUN_005d0f90": "0x005d0f90",
+        "FUN_006eeae0": "0x006eeae0",
+        "FUN_006f0050": "0x006f0050",
+        "FUN_007229c0": "0x007229c0",
+        "FUN_00725d60": "0x00725d60",
+        "FUN_0073d8c0": "0x0073d8c0",
+        "FUN_00767020": "0x00767020",
+        "FUN_00774c00": "0x00774c00",
+        "FUN_0079d490": "0x0079d490",
+        "FUN_007b2fd0": "0x007b2fd0",
+        "FUN_008214a0": "0x008214a0",
+        "FUN_00836a40": "0x00836a40",
+        "FUN_008a5a70": "0x008a5a70",
+        "FUN_008f4ee0": "0x008f4ee0",
+        "FUN_00901250": "0x00901250"
       }
     },
     {
@@ -113764,6 +115738,43 @@
       }
     },
     {
+      "address": "0x009ac068",
+      "size": 11,
+      "symbol": "_FUN_009ac068",
+      "source": "src/matched/engine/w9_ehtail.cpp",
+      "kind": "asm_verified",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "FUN_00404770": "0x00404770",
+        "FUN_0040ef10": "0x0040ef10",
+        "FUN_0044c2d0": "0x0044c2d0",
+        "FUN_0047a8c0": "0x0047a8c0",
+        "FUN_0047bf30": "0x0047bf30",
+        "FUN_0054a310": "0x0054a310",
+        "FUN_00569b20": "0x00569b20",
+        "FUN_005b4620": "0x005b4620",
+        "FUN_005d0f90": "0x005d0f90",
+        "FUN_006eeae0": "0x006eeae0",
+        "FUN_006f0050": "0x006f0050",
+        "FUN_007229c0": "0x007229c0",
+        "FUN_00725d60": "0x00725d60",
+        "FUN_0073d8c0": "0x0073d8c0",
+        "FUN_00767020": "0x00767020",
+        "FUN_00774c00": "0x00774c00",
+        "FUN_0079d490": "0x0079d490",
+        "FUN_007b2fd0": "0x007b2fd0",
+        "FUN_008214a0": "0x008214a0",
+        "FUN_00836a40": "0x00836a40",
+        "FUN_008a5a70": "0x008a5a70",
+        "FUN_008f4ee0": "0x008f4ee0",
+        "FUN_00901250": "0x00901250"
+      }
+    },
+    {
       "address": "0x009ac090",
       "size": 8,
       "symbol": "_FUN_009ac090",
@@ -115238,6 +117249,43 @@
         "FUN_008cdfe0": "0x008cdfe0",
         "FUN_008f6140": "0x008f6140",
         "FUN_008ffa70": "0x008ffa70"
+      }
+    },
+    {
+      "address": "0x009ad0eb",
+      "size": 11,
+      "symbol": "_FUN_009ad0eb",
+      "source": "src/matched/engine/w9_ehtail.cpp",
+      "kind": "asm_verified",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "FUN_00404770": "0x00404770",
+        "FUN_0040ef10": "0x0040ef10",
+        "FUN_0044c2d0": "0x0044c2d0",
+        "FUN_0047a8c0": "0x0047a8c0",
+        "FUN_0047bf30": "0x0047bf30",
+        "FUN_0054a310": "0x0054a310",
+        "FUN_00569b20": "0x00569b20",
+        "FUN_005b4620": "0x005b4620",
+        "FUN_005d0f90": "0x005d0f90",
+        "FUN_006eeae0": "0x006eeae0",
+        "FUN_006f0050": "0x006f0050",
+        "FUN_007229c0": "0x007229c0",
+        "FUN_00725d60": "0x00725d60",
+        "FUN_0073d8c0": "0x0073d8c0",
+        "FUN_00767020": "0x00767020",
+        "FUN_00774c00": "0x00774c00",
+        "FUN_0079d490": "0x0079d490",
+        "FUN_007b2fd0": "0x007b2fd0",
+        "FUN_008214a0": "0x008214a0",
+        "FUN_00836a40": "0x00836a40",
+        "FUN_008a5a70": "0x008a5a70",
+        "FUN_008f4ee0": "0x008f4ee0",
+        "FUN_00901250": "0x00901250"
       }
     },
     {
@@ -116973,6 +119021,43 @@
       }
     },
     {
+      "address": "0x009ae18a",
+      "size": 11,
+      "symbol": "_FUN_009ae18a",
+      "source": "src/matched/engine/w9_ehtail.cpp",
+      "kind": "asm_verified",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "FUN_00404770": "0x00404770",
+        "FUN_0040ef10": "0x0040ef10",
+        "FUN_0044c2d0": "0x0044c2d0",
+        "FUN_0047a8c0": "0x0047a8c0",
+        "FUN_0047bf30": "0x0047bf30",
+        "FUN_0054a310": "0x0054a310",
+        "FUN_00569b20": "0x00569b20",
+        "FUN_005b4620": "0x005b4620",
+        "FUN_005d0f90": "0x005d0f90",
+        "FUN_006eeae0": "0x006eeae0",
+        "FUN_006f0050": "0x006f0050",
+        "FUN_007229c0": "0x007229c0",
+        "FUN_00725d60": "0x00725d60",
+        "FUN_0073d8c0": "0x0073d8c0",
+        "FUN_00767020": "0x00767020",
+        "FUN_00774c00": "0x00774c00",
+        "FUN_0079d490": "0x0079d490",
+        "FUN_007b2fd0": "0x007b2fd0",
+        "FUN_008214a0": "0x008214a0",
+        "FUN_00836a40": "0x00836a40",
+        "FUN_008a5a70": "0x008a5a70",
+        "FUN_008f4ee0": "0x008f4ee0",
+        "FUN_00901250": "0x00901250"
+      }
+    },
+    {
       "address": "0x009ae1a0",
       "size": 8,
       "symbol": "_FUN_009ae1a0",
@@ -118054,6 +120139,43 @@
       ],
       "relocations": {
         "FUN_008214a0": "0x8214a0"
+      }
+    },
+    {
+      "address": "0x009af092",
+      "size": 11,
+      "symbol": "_FUN_009af092",
+      "source": "src/matched/engine/w9_ehtail.cpp",
+      "kind": "asm_verified",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "FUN_00404770": "0x00404770",
+        "FUN_0040ef10": "0x0040ef10",
+        "FUN_0044c2d0": "0x0044c2d0",
+        "FUN_0047a8c0": "0x0047a8c0",
+        "FUN_0047bf30": "0x0047bf30",
+        "FUN_0054a310": "0x0054a310",
+        "FUN_00569b20": "0x00569b20",
+        "FUN_005b4620": "0x005b4620",
+        "FUN_005d0f90": "0x005d0f90",
+        "FUN_006eeae0": "0x006eeae0",
+        "FUN_006f0050": "0x006f0050",
+        "FUN_007229c0": "0x007229c0",
+        "FUN_00725d60": "0x00725d60",
+        "FUN_0073d8c0": "0x0073d8c0",
+        "FUN_00767020": "0x00767020",
+        "FUN_00774c00": "0x00774c00",
+        "FUN_0079d490": "0x0079d490",
+        "FUN_007b2fd0": "0x007b2fd0",
+        "FUN_008214a0": "0x008214a0",
+        "FUN_00836a40": "0x00836a40",
+        "FUN_008a5a70": "0x008a5a70",
+        "FUN_008f4ee0": "0x008f4ee0",
+        "FUN_00901250": "0x00901250"
       }
     },
     {
@@ -119441,6 +121563,43 @@
       }
     },
     {
+      "address": "0x009b01ad",
+      "size": 11,
+      "symbol": "_FUN_009b01ad",
+      "source": "src/matched/engine/w9_ehtail.cpp",
+      "kind": "asm_verified",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "FUN_00404770": "0x00404770",
+        "FUN_0040ef10": "0x0040ef10",
+        "FUN_0044c2d0": "0x0044c2d0",
+        "FUN_0047a8c0": "0x0047a8c0",
+        "FUN_0047bf30": "0x0047bf30",
+        "FUN_0054a310": "0x0054a310",
+        "FUN_00569b20": "0x00569b20",
+        "FUN_005b4620": "0x005b4620",
+        "FUN_005d0f90": "0x005d0f90",
+        "FUN_006eeae0": "0x006eeae0",
+        "FUN_006f0050": "0x006f0050",
+        "FUN_007229c0": "0x007229c0",
+        "FUN_00725d60": "0x00725d60",
+        "FUN_0073d8c0": "0x0073d8c0",
+        "FUN_00767020": "0x00767020",
+        "FUN_00774c00": "0x00774c00",
+        "FUN_0079d490": "0x0079d490",
+        "FUN_007b2fd0": "0x007b2fd0",
+        "FUN_008214a0": "0x008214a0",
+        "FUN_00836a40": "0x00836a40",
+        "FUN_008a5a70": "0x008a5a70",
+        "FUN_008f4ee0": "0x008f4ee0",
+        "FUN_00901250": "0x00901250"
+      }
+    },
+    {
       "address": "0x009b12de",
       "size": 11,
       "symbol": "_FUN_009b12de",
@@ -119472,6 +121631,43 @@
         "FUN_008cdfe0": "0x008cdfe0",
         "FUN_008f6140": "0x008f6140",
         "FUN_008ffa70": "0x008ffa70"
+      }
+    },
+    {
+      "address": "0x009b12f7",
+      "size": 11,
+      "symbol": "_FUN_009b12f7",
+      "source": "src/matched/engine/w9_ehtail.cpp",
+      "kind": "asm_verified",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "FUN_00404770": "0x00404770",
+        "FUN_0040ef10": "0x0040ef10",
+        "FUN_0044c2d0": "0x0044c2d0",
+        "FUN_0047a8c0": "0x0047a8c0",
+        "FUN_0047bf30": "0x0047bf30",
+        "FUN_0054a310": "0x0054a310",
+        "FUN_00569b20": "0x00569b20",
+        "FUN_005b4620": "0x005b4620",
+        "FUN_005d0f90": "0x005d0f90",
+        "FUN_006eeae0": "0x006eeae0",
+        "FUN_006f0050": "0x006f0050",
+        "FUN_007229c0": "0x007229c0",
+        "FUN_00725d60": "0x00725d60",
+        "FUN_0073d8c0": "0x0073d8c0",
+        "FUN_00767020": "0x00767020",
+        "FUN_00774c00": "0x00774c00",
+        "FUN_0079d490": "0x0079d490",
+        "FUN_007b2fd0": "0x007b2fd0",
+        "FUN_008214a0": "0x008214a0",
+        "FUN_00836a40": "0x00836a40",
+        "FUN_008a5a70": "0x008a5a70",
+        "FUN_008f4ee0": "0x008f4ee0",
+        "FUN_00901250": "0x00901250"
       }
     },
     {
@@ -119509,6 +121705,43 @@
       }
     },
     {
+      "address": "0x009b2396",
+      "size": 11,
+      "symbol": "_FUN_009b2396",
+      "source": "src/matched/engine/w9_ehtail.cpp",
+      "kind": "asm_verified",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "FUN_00404770": "0x00404770",
+        "FUN_0040ef10": "0x0040ef10",
+        "FUN_0044c2d0": "0x0044c2d0",
+        "FUN_0047a8c0": "0x0047a8c0",
+        "FUN_0047bf30": "0x0047bf30",
+        "FUN_0054a310": "0x0054a310",
+        "FUN_00569b20": "0x00569b20",
+        "FUN_005b4620": "0x005b4620",
+        "FUN_005d0f90": "0x005d0f90",
+        "FUN_006eeae0": "0x006eeae0",
+        "FUN_006f0050": "0x006f0050",
+        "FUN_007229c0": "0x007229c0",
+        "FUN_00725d60": "0x00725d60",
+        "FUN_0073d8c0": "0x0073d8c0",
+        "FUN_00767020": "0x00767020",
+        "FUN_00774c00": "0x00774c00",
+        "FUN_0079d490": "0x0079d490",
+        "FUN_007b2fd0": "0x007b2fd0",
+        "FUN_008214a0": "0x008214a0",
+        "FUN_00836a40": "0x00836a40",
+        "FUN_008a5a70": "0x008a5a70",
+        "FUN_008f4ee0": "0x008f4ee0",
+        "FUN_00901250": "0x00901250"
+      }
+    },
+    {
       "address": "0x009b366c",
       "size": 11,
       "symbol": "_FUN_009b366c",
@@ -119543,6 +121776,125 @@
       }
     },
     {
+      "address": "0x009b3677",
+      "size": 11,
+      "symbol": "_FUN_009b3677",
+      "source": "src/matched/engine/w9_ehtail.cpp",
+      "kind": "asm_verified",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD"
+      ],
+      "relocations": {
+        "FUN_00404770": "0x00404770",
+        "FUN_0040ef10": "0x0040ef10",
+        "FUN_0044c2d0": "0x0044c2d0",
+        "FUN_0047a8c0": "0x0047a8c0",
+        "FUN_0047bf30": "0x0047bf30",
+        "FUN_0054a310": "0x0054a310",
+        "FUN_00569b20": "0x00569b20",
+        "FUN_005b4620": "0x005b4620",
+        "FUN_005d0f90": "0x005d0f90",
+        "FUN_006eeae0": "0x006eeae0",
+        "FUN_006f0050": "0x006f0050",
+        "FUN_007229c0": "0x007229c0",
+        "FUN_00725d60": "0x00725d60",
+        "FUN_0073d8c0": "0x0073d8c0",
+        "FUN_00767020": "0x00767020",
+        "FUN_00774c00": "0x00774c00",
+        "FUN_0079d490": "0x0079d490",
+        "FUN_007b2fd0": "0x007b2fd0",
+        "FUN_008214a0": "0x008214a0",
+        "FUN_00836a40": "0x00836a40",
+        "FUN_008a5a70": "0x008a5a70",
+        "FUN_008f4ee0": "0x008f4ee0",
+        "FUN_00901250": "0x00901250"
+      }
+    },
+    {
+      "address": "0x009b6520",
+      "size": 45,
+      "symbol": "_FUN_009b6520",
+      "source": "src/matched/engine/w8_misc.c",
+      "kind": "misc",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ],
+      "relocations": {
+        "DAT_00abb630": "0x00abb630",
+        "DAT_00adb7d8": "0x00adb7d8"
+      }
+    },
+    {
+      "address": "0x009ba260",
+      "size": 25,
+      "symbol": "_FUN_009ba260",
+      "source": "src/matched/engine/w8_misc.c",
+      "kind": "misc",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ],
+      "relocations": {
+        "DAT_00adf400": "0x00adf400",
+        "DAT_00adf401": "0x00adf401",
+        "DAT_00adf402": "0x00adf402",
+        "DAT_00adf403": "0x00adf403"
+      }
+    },
+    {
+      "address": "0x009ba8b0",
+      "size": 45,
+      "symbol": "_FUN_009ba8b0",
+      "source": "src/matched/engine/w8_misc.c",
+      "kind": "misc",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ],
+      "relocations": {
+        "DAT_00ac2498": "0x00ac2498",
+        "DAT_00adfc20": "0x00adfc20"
+      }
+    },
+    {
+      "address": "0x009bcc40",
+      "size": 45,
+      "symbol": "_FUN_009bcc40",
+      "source": "src/matched/engine/w8_misc.c",
+      "kind": "misc",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ],
+      "relocations": {
+        "DAT_00ac3830": "0x00ac3830",
+        "DAT_00ae2bd0": "0x00ae2bd0"
+      }
+    },
+    {
+      "address": "0x009bf1a0",
+      "size": 45,
+      "symbol": "_FUN_009bf1a0",
+      "source": "src/matched/engine/w8_misc.c",
+      "kind": "misc",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ],
+      "relocations": {
+        "DAT_00ac4890": "0x00ac4890",
+        "DAT_00ae5c40": "0x00ae5c40"
+      }
+    },
+    {
       "address": "0x009c1db0",
       "size": 11,
       "symbol": "_FUN_009c1db0",
@@ -119557,6 +121909,18 @@
         "_g_00ac988c": "0xac988c",
         "_g_00b042ec": "0xb042ec"
       }
+    },
+    {
+      "address": "0x009c2260",
+      "size": 11,
+      "symbol": "_FUN_009c2260",
+      "source": "src/matched/engine/w9_simple.c",
+      "kind": "accessor",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
     },
     {
       "address": "0x009c33d0",
@@ -119683,6 +122047,18 @@
       }
     },
     {
+      "address": "0x009c9520",
+      "size": 11,
+      "symbol": "_FUN_009c9520",
+      "source": "src/matched/engine/w9_simple.c",
+      "kind": "accessor",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
+    },
+    {
       "address": "0x009c9770",
       "size": 5,
       "symbol": "_FUN_009c9770",
@@ -119706,6 +122082,18 @@
         "_g_00b03d80": "0x00b03d80",
         "@h_00839780@4": "0x00839780"
       }
+    },
+    {
+      "address": "0x009cab10",
+      "size": 11,
+      "symbol": "_FUN_009cab10",
+      "source": "src/matched/engine/w9_simple.c",
+      "kind": "accessor",
+      "flags": [
+        "/O2",
+        "/TC",
+        "/MD"
+      ]
     },
     {
       "address": "0x009cac40",
