@@ -35,7 +35,7 @@ Data paths:
 | `../../config/matched.json` | Verified registry: address, size, symbol, source, kind, note |
 | `../../build/game/functions.jsonl` | All `.text` functions, names, banks, calls, strings |
 | `../../build/game/vtables.csv` | RTTI vtable/class/slot counts |
-| `../../build/game/names_applied.csv` | Vtable-derived labels |
+| `../../build/game/names_applied.csv` | Audit log of applied names and provenance |
 | `../../build/game/suggested_names.csv` | Pending name suggestions |
 | `../../config/project.json` | Image and toolchain metadata |
 | `work/inputs/exe/ShootManyRobots.exe` | Original image, read in-process for the body-byte family plan; never copied or served |

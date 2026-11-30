@@ -162,10 +162,9 @@ def main() -> int:
     with (build / "names_applied.csv").open("w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh)
         w.writerow(["address", "placeholder", "name", "source"])
-        for addr, new in wanted:
-            rec = by_addr.get(addr)
-            if rec and rec.get("name") == new:
-                w.writerow([addr, rec.get("placeholder", ""), new, args.source])
+        for rec in records:
+            if rec.get("placeholder") and rec.get("name_source"):
+                w.writerow([rec["addr"], rec["placeholder"], rec["name"], rec["name_source"]])
 
     print(f"updated {build}/functions.jsonl and symbols.csv")
     print("run `decompile.py units` to refresh the build recipe")

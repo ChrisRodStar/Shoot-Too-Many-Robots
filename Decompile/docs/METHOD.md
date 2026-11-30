@@ -70,6 +70,22 @@ This is a *labelling* pass, not proof: slot 4 of a class vtable is not
 necessarily the fourth virtual function in the original source, and a shared
 thunk can appear in several classes. Treat `Class::vfunc_N` as a locator.
 
+### Names from RPC registration
+
+The [Player RPC name map](../config/player_rpc_names.csv) records names from the
+retail image. Each descriptor initializer passes a literal `Player::Method`
+string to `0x007592a0`. The registration routine at `0x00511f20` passes the same
+descriptor and a concrete handler pointer to a registration helper. The map
+records both instruction locations and the address of the literal for review.
+It covers direct, unique bindings in `bank_0007`.
+
+To reapply these names after rebuilding the generated tree, run from the repo root:
+
+```sh
+python3 Decompile/tools/apply_names.py --map Decompile/config/player_rpc_names.csv --source rpc:registration
+python3 Decompile/tools/decompile.py units
+```
+
 ### Per-function record
 
 Every function has a JSON record (`build/game/functions.jsonl`):

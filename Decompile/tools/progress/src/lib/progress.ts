@@ -186,6 +186,7 @@ export type ProgressResult = ProgressData | ProgressMissing;
 interface FunctionRecord {
   addr: string;
   name: string;
+  name_source?: string;
   size: number;
   bank: string;
   region?: string;
@@ -830,7 +831,8 @@ function buildProgress(root: string): ProgressResult {
   const matchedBanks = banks.filter((bank) => bank.matched > 0).length;
 
   const vtableFacts = readVtableFacts(required.vtables);
-  const labels = countCsvRows(path.join(buildDir, 'names_applied.csv'));
+  const labels = functions.filter((fn) => fn.name_source === 'vtable:RTTI').length;
+  const appliedNames = functions.filter((fn) => fn.name_source).length;
   const suggestions = countCsvRows(path.join(buildDir, 'suggested_names.csv'));
 
   let sourceBytes = 0;
@@ -869,7 +871,7 @@ function buildProgress(root: string): ProgressResult {
     slots: vtableFacts.slots,
     labels,
     suggestions,
-    exportsNamed: Math.max(0, named - labels),
+    exportsNamed: Math.max(0, named - appliedNames),
   };
 
   const builtAt = Math.max(
