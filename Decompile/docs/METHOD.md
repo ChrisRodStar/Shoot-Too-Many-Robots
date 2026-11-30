@@ -77,7 +77,9 @@ retail image. Each descriptor initializer passes a literal `Player::Method`
 string to `0x007592a0`. The registration routine at `0x00511f20` passes the same
 descriptor and a concrete handler pointer to a registration helper. The map
 records both instruction locations and the address of the literal for review.
-It covers direct, unique bindings in `bank_0007`.
+It covers direct, unique Player bindings in `bank_0006` and `bank_0007`.
+`Player::ApplyDamageAcceleration` and `Robot::ApplyDamageAcceleration` both
+register `0x004fc280`, so that shared handler keeps its address-based name.
 
 To reapply these names after rebuilding the generated tree, run from the repo root:
 
