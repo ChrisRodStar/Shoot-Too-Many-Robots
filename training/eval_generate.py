@@ -89,16 +89,41 @@ def compile_and_score(source: str, rec: dict, workdir: Path) -> dict:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--model", required=True)
+    ap.add_argument("--model", default="")
     ap.add_argument("--adapter", default=None)
     ap.add_argument("--limit", type=int, default=20)
     ap.add_argument("--max-tokens", type=int, default=400)
     ap.add_argument("--out", default="training/data/eval_baseline.json")
+    ap.add_argument("--base-url", default=None,
+                    help="OpenAI-compatible endpoint, e.g. the Colab tunnel")
+    ap.add_argument("--api-key", default="")
+    ap.add_argument("--model-name", default="qwen3-coder-30b")
     args = ap.parse_args()
 
-    from mlx_lm import generate, load
-    print(f"loading {args.model} ...", flush=True)
-    model, tokenizer = load(args.model, adapter_path=args.adapter)
+    if args.base_url:
+        import requests
+
+        def generate_text(prompt: str, max_tokens: int) -> str:
+            r = requests.post(
+                args.base_url.rstrip("/") + "/chat/completions",
+                headers={"Authorization": f"Bearer {args.api_key}"},
+                json={"model": args.model_name,
+                      "messages": [{"role": "user", "content": prompt}],
+                      "max_tokens": max_tokens, "temperature": 0.0},
+                timeout=180)
+            r.raise_for_status()
+            return r.json()["choices"][0]["message"]["content"]
+    else:
+        from mlx_lm import generate, load
+        print(f"loading {args.model} ...", flush=True)
+        model, tokenizer = load(args.model, adapter_path=args.adapter)
+
+        def generate_text(prompt: str, max_tokens: int) -> str:
+            if hasattr(tokenizer, "apply_chat_template") and "<|im_start|>" in prompt:
+                return generate(model, tokenizer, prompt=prompt,
+                                max_tokens=max_tokens, verbose=False)
+            return generate(model, tokenizer, prompt=prompt,
+                            max_tokens=max_tokens, verbose=False)
 
     recs = [json.loads(l) for l in DATA.read_text().splitlines()][: args.limit]
     results = []
@@ -111,10 +136,12 @@ def main() -> int:
     if True:
         for i, r in enumerate(recs, 1):
             messages = r["messages"][:2]  # system + user
-            prompt = tokenizer.apply_chat_template(
-                messages, add_generation_prompt=True, tokenize=False)
-            text = generate(model, tokenizer, prompt=prompt,
-                            max_tokens=args.max_tokens, verbose=False)
+            if args.base_url:
+                prompt = messages[0]["content"] + "\n\n" + messages[1]["content"]
+            else:
+                prompt = tokenizer.apply_chat_template(
+                    messages, add_generation_prompt=True, tokenize=False)
+            text = generate_text(prompt, args.max_tokens)
             code = extract_code(text)
             res = compile_and_score(code, r, workdir)
             res.update(address=r["address"], source_file=r["source_file"])
