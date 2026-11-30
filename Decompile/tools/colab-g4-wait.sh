@@ -12,7 +12,7 @@
 #   SMR_G4_DELAY         (default 120) first delay in seconds, doubles
 
 set -u
-ACCEL="${1:-A100}"
+ACCEL="${1:-T4}"
 SESSION="${2:-smr-gpu}"
 MAX_ATTEMPTS="${SMR_G4_MAX_ATTEMPTS:-10}"
 DELAY="${SMR_G4_DELAY:-120}"
@@ -21,7 +21,7 @@ MAX_DELAY=1800
 say() { printf '%s %s\n' "$(date '+%H:%M:%S')" "$*"; }
 
 say "waiting for $ACCEL (session '$SESSION'), up to $MAX_ATTEMPTS attempts"
-say "if A100 is busy, try: Decompile/tools/colab-g4-wait.sh L4  (L4 -> 14B model)"
+say "cheap tier only: T4 (default) or L4. Do not request A100/G4."
 say "backoff starts at ${DELAY}s and doubles; nothing is billed while waiting."
 say "policy: no bypass of Colab limits, no parallel sessions, no multiple accounts."
 
