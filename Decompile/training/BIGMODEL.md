@@ -43,6 +43,22 @@ python3 Decompile/training/score_generated.py \
 Anything OpenAI-compatible can point at the tunnel: `base_url=http://127.0.0.1:8000/v1`,
 `api_key=EMPTY`, `model=smr-big`.
 
+## Browser chat
+
+```sh
+python3 Decompile/training/chat_ui.py        # then open http://127.0.0.1:8088
+```
+
+Stdlib only. It serves a single chat page and proxies `/api/chat` to the tunnel
+on the same origin, so there is no CORS setup and no extra package. It shows
+tokens/s, keeps a system-prompt box (prefilled with the MSVC reconstruction
+instruction), and holds conversation state in the page only — reloading starts
+a new chat. Requires the tunnel; if the page says "tunnel down", start
+`serve_bigmodel.sh tunnel`.
+
+For a full ChatGPT-style app (persistent chats, model switcher), Open WebUI is
+the heavier alternative; the built-in page is enough for one-off questions.
+
 ## Rebuild / restart
 
 ```sh
