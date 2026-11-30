@@ -5,6 +5,20 @@ The repo [leonxger/deepseek-colab](https://github.com/leonxger/deepseek-colab) r
 OpenAI-compatible endpoint at `http://127.0.0.1:18080/v1` through an SSH tunnel. It is
 **inference only** — there is no training here.
 
+## Hugging Face token
+
+The token lives in `work/dev/hf.token` (git-ignored, 0600) and is mirrored to
+`MyDrive/SMR/hf.token` for notebooks. Use it as an environment variable rather
+than pasting it into cells:
+
+```sh
+export HF_TOKEN="$(cat work/dev/hf.token)"
+```
+
+Notebooks read it from `MyDrive/SMR/hf.token` first, then from a Colab Secret
+named `HF_TOKEN`. Rotate the token at huggingface.co/settings/tokens if it ever
+leaks into a committed file or a transcript.
+
 ## Cost reality
 
 | Shape | Measured burn | What 619 CU buys |
