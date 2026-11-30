@@ -11,12 +11,12 @@ to play it, and nothing here is playable.
 
 > **Status: reference decompilation, not a matching build yet.**
 > All 46,458 functions in the game's `.text` block have been exported as C by
-> Ghidra 12.2; 4 of them fail the decompiler and are marked in place. 3,636
+> Ghidra 12.2; 4 of them fail the decompiler and are marked in place. 3,770
 > functions carry names: 513 read from the executable's 200 Seoul Engine
 > exports, 2,739 class/slot labels recovered from **608 RTTI vtables across 527
 > classes** (recorded as guesses), 252 from vtable store evidence (111 scalar
 > deleting destructors at slot 0 and 141 constructors/destructors separated by
-> RTTI store order), and 132 from RPC registration. The other 42,822 are
+> RTTI store order), and 132 from RPC registration. The other 42,688 are
 > `FUN_` placeholders. The 6 Steam-packer stubs in `.bind` are deliberately
 > excluded. **365 functions (34,245 bytes) have been rebuilt byte-identical** with
 > MSVC 2008, which now runs under Wine/Docker. They include 149 tail-call thunks,
@@ -161,7 +161,7 @@ much is actually unknown. See [docs/METHOD.md](docs/METHOD.md).
   111 scalar deleting destructors at slot 0, and 141 ctors/dtors separated by
   RTTI store order.
 - **UI/script keys** such as `lobby_quickmatch_searching` are indexed per
-  function and are the best lead for the remaining 42,822 placeholders.
+  function and are the best lead for the remaining 42,688 placeholders.
 - **RPC method strings** such as `SomervilleGameApp::ClientLevelStarted`
   describe the multiplayer protocol, but this pool is unreferenced in the
   image; mapping it to handlers needs the RPC dispatch table.
@@ -174,7 +174,7 @@ much is actually unknown. See [docs/METHOD.md](docs/METHOD.md).
 
 ### What is not known
 
-- Original function names for 92.2% of the code.
+- Original function names for 91.9% of the code.
 - Original struct layouts, enums, and class hierarchies beyond RTTI basics.
 - Original source file boundaries and compiler flags.
 - Whether most Ghidra bodies compile to the original bytes (211 tested, mostly

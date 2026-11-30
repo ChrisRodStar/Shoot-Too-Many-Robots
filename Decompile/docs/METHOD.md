@@ -173,6 +173,42 @@ The decompiled body is not used to decide; the direction comes from the RTTI
 hierarchy, so the method cannot label an assignment operator or a re-init
 function that happens to store one vtable.
 
+### Names from high-confidence string suggestions
+
+type descriptors 706 in 706 names
+locators         657
+vtables          608 across 527 classes
+virtual slots    7,715 (0 still unnamed)
+wrote            /Users/dev/Desktop/Shoot Too Many Robots/Decompile/build/game/vtables.csv, vtable_slots.csv, vtable_names.csv
+
+largest vtables
+   231  SteamSession
+   154  StationaryRobot
+   154  GroundRobot
+   154  AerialPatrolRobot
+   153  BrownTown
+   153  Robot
+   134  Player
+   105  HazardComponent
+   104  Character
+    88  FxFactory
+    70  D3D9VertexFormat
+    65  PCSession
+    64  SessionInterface
+    57  CCallback
+    56  RobotBehaviorCharger also indexes every string reference in each
+function body. The CSV  ranks suggestions by
+how specific the string is to that function (uses per function / total uses).
+Suggestions tagged  that are literal error messages, asset paths, source
+file paths from asserts, or UI callback names () are applied
+when the target is still a / placeholder.  records 134 of them and is applied with:
+
+nothing to rename (all targets are already named or absent)
+
+These are recorded with ; they are heuristic
+( confidence in the original index), so they are not treated as
+authoritative.
+
 ### Per-function record
 
 Every function has a JSON record (`build/game/functions.jsonl`):
@@ -196,7 +232,7 @@ Every function has a JSON record (`build/game/functions.jsonl`):
 
 ### What is not recovered
 
-- **No PDB.** The image retains the PDB *path* but no symbol table. 42,822 of
+- **No PDB.** The image retains the PDB *path* but no symbol table. 42,688 of
   46,458 functions still have no name after vtable naming, RPC registration,
   and store-order separation.
 - **200 exports.** The image exports the Seoul Engine API surface; those names

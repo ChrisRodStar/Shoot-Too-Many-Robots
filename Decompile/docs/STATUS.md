@@ -12,13 +12,14 @@ export.
 | Ghidra decompile failures | **4** (listed below) |
 | Code bytes (Ghidra bodies) | **5,601,322** |
 | Generated C | **34.2 MB** across 186 banks |
-| Named functions | **3,636 (7.8%)** |
+| Named functions | **3,770 (8.1%)** |
 | — from PE exports | 513 |
 | — from vtable-slot recovery (guess) | 2,739 |
 | — from vtable destructors (slot 0) | 111 |
 | — from vtable store order | 141 |
+| — from string suggestions | 134 |
 | — from RPC registration | 132 |
-| Unnamed (`FUN_`/`thunk_`) | **42,822 (92.2%)** |
+| Unnamed (`FUN_`/`thunk_`) | **42,688 (91.9%)** |
 | Functions with string references | **4,314** |
 | Call edges recorded | **81,390** |
 | Medium/high name suggestions | **4,026** |
