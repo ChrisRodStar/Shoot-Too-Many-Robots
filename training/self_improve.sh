@@ -82,6 +82,12 @@ say "val_loss $new_val"
 # ---- compile gate on the frozen golden set --------------------------------
 python3 training/golden.py >/dev/null 2>&1
 colab upload -s "$SESSION" training/golden/prompts.json /content/golden_prompts.json >/dev/null 2>&1
+colab exec -s "$SESSION" -f /dev/stdin --timeout 120 <<'PY' >/dev/null 2>&1
+import os
+if os.path.exists('/content/no_adapter'):
+    os.remove('/content/no_adapter')
+print('adapter mode')
+PY
 colab restart-kernel -s "$SESSION" >/dev/null 2>&1
 sleep 2
 if ! colab exec -s "$SESSION" -f training/colab/gen_golden.py --timeout 3600 >>"$LOG" 2>&1; then
