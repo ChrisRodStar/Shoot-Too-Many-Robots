@@ -28,6 +28,18 @@ mkdir -p training/logs "$ADAPTERS"
 
 say() { printf '%s %s\n' "$(date '+%H:%M:%S')" "$*" | tee -a "$LOG"; }
 
+# One training cycle at a time; a stale lock older than 3h is reclaimed.
+LOCKDIR="training/.loop.lock"
+if ! mkdir "$LOCKDIR" 2>/dev/null; then
+  if [ -n "$(find "$LOCKDIR" -maxdepth 0 -mmin +180 2>/dev/null)" ]; then
+    rmdir "$LOCKDIR" 2>/dev/null || true
+  else
+    say "another self-improve cycle is running; skipping"
+    exit 0
+  fi
+fi
+trap 'rmdir "$LOCKDIR" 2>/dev/null || true' EXIT
+
 say "== self-improve cycle =="
 python3 training/refresh_dataset.py 2>&1 | tee -a "$LOG"
 
@@ -70,7 +82,7 @@ st=json.load(open('$STATE'))
 print(st.get('best_eval_loss', 999))")
 say "eval_loss new=$new_val best=$best"
 
-better=$(python3 -c "print(1 if $best-$new_val >= $MIN_GAIN else 0)")
+better=$(python3 -c "print(1 if $best-$new_val >= $MIN_GAIN and ($best-$new_val)/max($best,1e-9) >= 0.005 else 0)")
 if [ "$better" != "1" ]; then
   say "no improvement (needs >= $MIN_GAIN); keeping previous adapter"
   python3 - <<PY

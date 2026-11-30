@@ -58,14 +58,18 @@ def main() -> int:
     for r in recs:
         by_file[r["source_file"]].append(r)
 
-    files = sorted(by_file)
-    random.Random(SEED).shuffle(files)
-    n_valid_files = max(1, int(len(files) * VALID_FRACTION))
-    valid_files = set(files[:n_valid_files])
+    # Stable holdout: hash the file path so the validation set is identical
+    # across rebuilds. Shuffling a growing list would silently re-partition it
+    # and make val loss incomparable between rounds.
+    import hashlib
+
+    def is_valid(path: str) -> bool:
+        h = hashlib.sha1(path.encode()).hexdigest()
+        return int(h[:8], 16) % 100 < int(VALID_FRACTION * 100)
 
     train, valid = [], []
     for f, rows in by_file.items():
-        target = valid if f in valid_files else train
+        target = valid if is_valid(f) else train
         for r in rows:
             target.append({
                 "messages": [
@@ -92,7 +96,7 @@ def main() -> int:
             fh.write(json.dumps(r, ensure_ascii=False) + "\n")
 
     print(f"train {len(train)} examples, valid {len(valid)} "
-          f"({len(valid_files)} held-out files) -> {OUT}")
+          f"({len({r['source_file'] for r in valid})} held-out files) -> {OUT}")
     return 0
 
 

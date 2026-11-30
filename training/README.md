@@ -47,6 +47,30 @@ Visible user/assistant text only, grouped by session. The raw database is
 ~121 MB, but ~60 MB is tool output and ~60 MB reasoning traces; the prose is
 about 1 MB. Use it for style/behavior, not for matching skill.
 
+## Self-improvement loop
+
+```sh
+python3 training/refresh_dataset.py   # rebuild pairs if matched.json changed
+bash training/self_improve.sh         # refresh -> train -> gate -> promote
+```
+
+`self_improve.sh` follows the usual continual-learning rules:
+
+* **Restart from the base model every round** and train on the *cumulative*
+  dataset, so drift cannot compound and old examples are never forgotten.
+* **Stable holdout.** The validation split is chosen by hashing `source_file`,
+  not by shuffling a growing list, so val loss is comparable across rounds.
+* **Promotion gate.** A new adapter replaces the best one only if held-out loss
+  improves by at least 0.005 relative; otherwise it is discarded.
+* **One cycle at a time.** A lock directory prevents overlapping runs; a stale
+  lock older than three hours is reclaimed.
+* **No GPU, no work.** Without a live Colab session the cycle records the new
+  dataset and exits; the next cycle picks it up.
+
+Limit: the gate optimises held-out loss, which measures imitation, not
+byte-exactness. A compile-based gate (generate N held-out bodies, rebuild them
+with MSVC, count exact matches) is the honest next step.
+
 ## Suggested split
 
 Hold out entire `source_file` values (or address ranges) rather than random
