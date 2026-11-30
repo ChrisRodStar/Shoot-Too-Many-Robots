@@ -14,6 +14,7 @@ extern "C" void __cdecl FUN_0047dba0(void);
 extern "C" void __cdecl FUN_004eae10(void);
 extern "C" void __cdecl FUN_00569b20(void);
 extern "C" void __cdecl FUN_005b4620(void);
+extern "C" void __cdecl FUN_0065ceb0(void);
 extern "C" void __cdecl FUN_006eeae0(void);
 extern "C" void __cdecl FUN_006f0050(void);
 extern "C" void __cdecl FUN_007229c0(void);
@@ -26,6 +27,13 @@ extern "C" void __cdecl FUN_00836a40(void);
 extern "C" void __cdecl FUN_008cdfe0(void);
 extern "C" void __cdecl FUN_008f6140(void);
 extern "C" void __cdecl FUN_008ffa70(void);
+
+/* 0x00683640  add ecx, 0x148; jmp FUN_0065ceb0 */
+extern "C" __declspec(naked) void FUN_00683640(void)
+{
+    __asm { add ecx, 0x148 }
+    __asm { jmp FUN_0065ceb0 }
+}
 
 /* 0x00975836  mov ecx, [ebp-0x10]; add ecx, 0x10; jmp FUN_00401fd0 */
 extern "C" __declspec(naked) void FUN_00975836(void)

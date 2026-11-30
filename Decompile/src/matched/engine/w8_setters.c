@@ -86,5 +86,5 @@ int __stdcall FUN_00496af0(unsigned char c, int unused)
 }
 int __stdcall FUN_0049eb70(unsigned __int64 v)
 {
-    return v > 0x10000;
+    return v <= 0x10000;
 }
