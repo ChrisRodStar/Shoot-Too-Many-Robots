@@ -115,12 +115,16 @@ print(1 if (ne > be) or (ne == be and na >= ba + mg) else 0)")
 if [ "$promote" != "1" ]; then
   say "no byte-match improvement; keeping previous adapter"
   python3 - <<PY
-import json
+import json, time
 st=json.load(open('$STATE'))
 st['last_eval_loss']=$new_val
 st['last_exact']=$new_exact
 st['last_avg_percent']=$new_avg
 st['last_trained_at']=st.get('built_at')
+st.setdefault('history',[]).append({
+  'at': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
+  'eval_loss': $new_val, 'exact': $new_exact, 'avg_percent': $new_avg,
+  'promoted': False})
 json.dump(st,open('$STATE','w'),indent=2)
 PY
   exit 0
@@ -130,13 +134,17 @@ say "improvement confirmed; downloading adapter"
 stamp=$(date +%Y%m%d-%H%M)
 colab download -s "$SESSION" /content/lora-smr-7b.zip "$ADAPTERS/lora-$stamp.zip" >/dev/null 2>&1
 python3 - <<PY
-import json
+import json, time
 st=json.load(open('$STATE'))
 st['best_eval_loss']=$new_val
 st['best_exact']=$new_exact
 st['best_avg_percent']=$new_avg
 st['last_trained_at']=st.get('built_at')
 st['adapter']='$ADAPTERS/lora-$stamp.zip'
+st.setdefault('history',[]).append({
+  'at': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
+  'eval_loss': $new_val, 'exact': $new_exact, 'avg_percent': $new_avg,
+  'promoted': True})
 json.dump(st,open('$STATE','w'),indent=2)
 PY
 say "kept new adapter ($ADAPTERS/lora-$stamp.zip)"
