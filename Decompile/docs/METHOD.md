@@ -113,6 +113,37 @@ To reapply these names after rebuilding the generated tree, run from the repo ro
 )
 ```
 
+### Names from scalar deleting destructors
+
+MSVC emits a scalar deleting destructor for every class with a virtual
+destructor and places it in vtable slot 0. It is recognisable without guessing:
+it stores the class vtable into `*this`, takes the `param_1` delete flag, and
+branches to `operator delete` (`FUN_00821090`) when `param_1 & 1` is set. When
+such a function is the slot 0 target of vtable `V`, it is `Class::~Class` for
+the class named by `V`'s RTTI locator.
+
+`config/vtable_dtor_names.csv` records 111 of them; each row names the
+address, the class and the evidence. Because `Class::vfunc_00` is a locator
+rather than a source name, the map is applied with `--replace-vfunc`, which
+lets it retitle that slot label and keeps the old label as the record's
+`placeholder`:
+
+```sh
+python3 Decompile/tools/apply_names.py --map Decompile/config/vtable_dtor_names.csv \
+    --source vtable:dtor --replace-vfunc
+```
+
+`apply_names.py` skips a placeholder that two addresses share, because the
+source rewrite is by whole token; a shared slot label cannot be retitled for
+one record only. Rows whose class would collide with an existing destructor
+name are also left out (`GAcquireInterface` has a separately named plain
+destructor, and duplicate classes such as `FxFactory` have no unique owner).
+
+A bare vtable store is **not** evidence of a constructor. Plain destructors
+store their class vtable at entry too, so a function that writes a vtable and
+then frees members cannot be told apart from a constructor from the body
+alone; constructor naming is therefore not attempted from vtable stores.
+
 ### Per-function record
 
 Every function has a JSON record (`build/game/functions.jsonl`):

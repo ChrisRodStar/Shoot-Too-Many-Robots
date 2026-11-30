@@ -5,6 +5,11 @@ Input is a CSV with at least `address,proposed_name` (the format written by
 analyze_vtables.py), or `address,new_name`. Only functions whose current name
 is still a placeholder are renamed, so a sourced name is never overwritten.
 
+`--replace-vfunc` additionally allows a map to replace a `Class::vfunc_N`
+slot label. That label is a locator, not a source name, so a map backed by
+direct evidence (for example a scalar deleting destructor at that slot) may
+retitle it; the old label is kept as the record's `placeholder`.
+
 Every rename is recorded in build/<module>/names_applied.csv with its source,
 and the per-bank metadata is updated too, so a later `export.sh` merge keeps
 the names.
@@ -52,6 +57,8 @@ def main() -> int:
     ap.add_argument("--map", default=None)
     ap.add_argument("--source", default="vtable:RTTI",
                     help="provenance recorded for every rename")
+    ap.add_argument("--replace-vfunc", action="store_true",
+                    help="also let the map replace a Class::vfunc_N slot label")
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
 
@@ -68,12 +75,23 @@ def main() -> int:
     by_addr = {r["addr"]: r for r in records}
     wanted = load_map(map_path)
 
+    # Renames are applied by whole-token substitution in the sources, so a
+    # placeholder shared by two addresses cannot be renamed for one only.
+    name_count = {}
+    for rec in records:
+        name_count[rec["name"]] = name_count.get(rec["name"], 0) + 1
+
     rename: dict[str, str] = {}
     for addr, new in wanted:
         rec = by_addr.get(addr)
         if rec is None:
             continue
         if not rec["name"].startswith(("FUN_", "thunk_")):
+            if not (args.replace_vfunc and re.search(r"::vfunc_\d+$", rec["name"])):
+                continue
+        if name_count[rec["name"]] > 1:
+            print(f"  skip {rec['name']}: placeholder shared by "
+                  f"{name_count[rec['name']]} addresses")
             continue
         if rec["name"] == new:
             continue
