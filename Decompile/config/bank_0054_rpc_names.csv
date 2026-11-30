@@ -1,0 +1,7 @@
+address,new_name,initializer,name_string,descriptor,registration_call
+0x0071a770,GameInfo::ClientReceiveBuildVersion,0x009c1a90,0x00a064e8,0x00b041a0,0x0076bd66
+0x0071a8b0,GameInfo::ClientReceivePreviousLevelNameAndMissionIndex,0x009c1ad0,0x00a0653c,0x00b04194,0x0076bd9c
+0x0071a930,GameInfo::ClientKicked,0x009c1b30,0x00a065c4,0x00b04190,0x0076bded
+0x0071a9c0,GameInfo::ClientReceiveLevelNameAndMissionIndex,0x009c1ab0,0x00a0650c,0x00b041a4,0x0076bd81
+0x0071acc0,GameInfo::ServerFinishedLoadingLevel,0x009c1b10,0x00a0659c,0x00b04198,0x0076bdd2
+0x0071ad90,GameInfo::ClientReceiveDifficultyLevel,0x009c1af0,0x00a06574,0x00b0419c,0x0076bdb7
