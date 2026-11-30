@@ -67,9 +67,14 @@ bash training/self_improve.sh         # refresh -> train -> gate -> promote
 * **No GPU, no work.** Without a live Colab session the cycle records the new
   dataset and exits; the next cycle picks it up.
 
-Limit: the gate optimises held-out loss, which measures imitation, not
-byte-exactness. A compile-based gate (generate N held-out bodies, rebuild them
-with MSVC, count exact matches) is the honest next step.
+The promotion gate is now **compile-based**: the loop generates answers for a
+frozen 40-function golden set, compiles each one with MSVC 2008, and keeps the
+adapter only if it rebuilds more functions byte-exactly (ties break on mean
+instruction match). Held-out loss is logged but no longer decides promotion.
+
+`training/golden.py` freezes the set; `training/colab/gen_golden.py` produces
+answers on the GPU; `training/score_generated.py` does the local compile and
+score.
 
 ## Suggested split
 
