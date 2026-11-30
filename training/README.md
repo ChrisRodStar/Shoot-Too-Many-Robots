@@ -64,6 +64,11 @@ bash training/self_improve.sh         # refresh -> train -> gate -> promote
   improves by at least 0.005 relative; otherwise it is discarded.
 * **One cycle at a time.** A lock directory prevents overlapping runs; a stale
   lock older than three hours is reclaimed.
+* **General decompilation mix.** Optional 50% of rows come from
+  LLM4Binary/decompile-bench (2M CC0 x86-64/GCC asm->source pairs) via
+  `build_decompilebench.py` + `mix_bench.py`. It teaches broad assembly->source
+  mapping; the registry pairs keep the MSVC 2008 signal, and the golden gate
+  still measures only our compiler. Override with `SMR_BENCH_RATIO`.
 * **Replay mix.** 12% of the training set is general instruction data
   (databricks-dolly-15k, CC BY-SA 3.0) mixed uniformly, so narrow SFT does not
   erode base behaviour. Override with `SMR_REPLAY_RATIO`.

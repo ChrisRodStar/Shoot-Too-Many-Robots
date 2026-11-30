@@ -62,6 +62,7 @@ fi
 
 say "uploading dataset to $SESSION"
 python3 training/augment_prompts.py >>"$LOG" 2>&1
+if [ -f training/data/decompilebench.jsonl ]; then python3 training/mix_bench.py --ratio "${SMR_BENCH_RATIO:-0.5}" >>"$LOG" 2>&1; fi
 python3 training/mix_replay.py --ratio "${SMR_REPLAY_RATIO:-0.12}" >>"$LOG" 2>&1
 colab upload -s "$SESSION" training/data/lora/train_mixed.jsonl /content/train.jsonl >/dev/null 2>&1
 colab upload -s "$SESSION" training/data/lora/valid.jsonl /content/valid.jsonl >/dev/null 2>&1

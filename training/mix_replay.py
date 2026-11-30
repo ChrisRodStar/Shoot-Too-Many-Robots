@@ -53,9 +53,11 @@ def main() -> int:
                     help="replay share of the final training set (0.10-0.20)")
     args = ap.parse_args()
 
-    src_train = LORA / "train_aug.jsonl"
-    if not src_train.exists():
-        src_train = LORA / "train.jsonl"
+    for name in ("train_bench.jsonl", "train_aug.jsonl", "train.jsonl"):
+        candidate = LORA / name
+        if candidate.exists():
+            src_train = candidate
+            break
     train = [json.loads(l) for l in src_train.read_text().splitlines()]
     src = ensure_source()
     pool = []
