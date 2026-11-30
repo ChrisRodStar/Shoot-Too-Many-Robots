@@ -74,22 +74,22 @@ def main() -> int:
         if u:
             assigned[a] = u
 
-    # Propagate through the call graph twice: callees first, then callers.
-    for _ in range(2):
-        for a in funcs:
-            if a in assigned:
-                continue
-            votes: Counter[str] = Counter()
-            for c in callees.get(a, []):
-                u = assigned.get(c)
-                if u:
-                    votes[u] += 3
-            for c in callers.get(a, []):
-                u = assigned.get(c)
-                if u:
-                    votes[u] += 1
-            if votes:
-                assigned[a] = votes.most_common(1)[0][0]
+    # Propagate one hop, callees only, and require a clear majority: caller-based
+    # propagation let hub classes (SomervilleGameApp, refcount helpers) swallow a
+    # fifth of the image, which is not a source unit.
+    for a in funcs:
+        if a in assigned:
+            continue
+        votes: Counter[str] = Counter()
+        for c in callees.get(a, []):
+            u = assigned.get(c)
+            if u:
+                votes[u] += 1
+        total = sum(votes.values())
+        if total >= 2:
+            unit, n = votes.most_common(1)[0]
+            if n / total >= 0.6:
+                assigned[a] = unit
 
     for a, r in funcs.items():
         assigned.setdefault(a, f"misc/{r['bank']}.cpp")

@@ -39,7 +39,7 @@ Exit test: every bank has a one-line subsystem guess, and the share of
 
 ## Phase 2 — types and compilable units
 
-- [ ] Promote the most-used inferred structs into `include/game/`
+- [ ] Promote the most-used inferred structs into `include/rebuild/`
 - [ ] Rebuild class layouts from RTTI and constructor/destructor call sites
 - [ ] Make one bank parse as C with a normal compiler (syntax only, not match)
 - [ ] Replace Ghidra vocabulary in that bank with real MSVC 2008 types

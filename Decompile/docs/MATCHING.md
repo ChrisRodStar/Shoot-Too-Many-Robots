@@ -181,7 +181,7 @@ matter how convincing the C looks.
    The 149-thunk unit is the first batch, not a bank.
 2. **Per-unit flags.** Determine the optimisation/SEH flags from function
    prologues and the linker map, not by guessing.
-3. **Type promotion.** Move inferred structs into `include/game/` as call sites
+3. **Type promotion.** Move inferred structs into `include/rebuild/` as call sites
    agree; each promotion must keep the bank matching.
 4. **Naming.** `// src: GUESS 0x... (confidence: ...)` markers, as FNV does,
    so guessed names can be audited and replaced.

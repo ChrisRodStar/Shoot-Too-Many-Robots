@@ -25,22 +25,26 @@ def main() -> int:
     ap.add_argument("--unit")
     ap.add_argument("--limit", type=int, default=20)
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--misc", action="store_true", help="include misc/<bank> units")
     args = ap.parse_args()
 
     units = json.loads(UNITS.read_text())["units"]
-    matched = {e["address"].lower() for e in json.loads(REG.read_text())["functions"]}
+    reg = {e["address"].lower(): e["size"] for e in json.loads(REG.read_text())["functions"]}
 
     rows = []
     for u in units:
-        mb = sum(1 for a in u["functions"] if a.lower() in matched)
+        mb = sum(1 for a in u["functions"] if a.lower() in reg)
+        mbytes = sum(reg[a.lower()] for a in u["functions"] if a.lower() in reg)
         rows.append({"unit": u["name"], "functions": len(u["functions"]),
                      "matched_functions": mb, "bytes": u["bytes"],
-                     "matched_bytes": u["matched_bytes"],
-                     "percent": round(100 * u["matched_bytes"] / max(1, u["bytes"]), 2)})
+                     "matched_bytes": mbytes,
+                     "percent": round(100 * mbytes / max(1, u["bytes"]), 2)})
 
     if args.unit:
         rows = [r for r in rows if r["unit"] == args.unit]
     else:
+        if not args.misc:
+            rows = [r for r in rows if not r["unit"].startswith("misc/")]
         rows.sort(key=lambda r: -(r["bytes"] - r["matched_bytes"]))
         rows = rows[: args.limit]
 
