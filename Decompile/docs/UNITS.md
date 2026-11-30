@@ -18,6 +18,26 @@ python3 Decompile/tools/match/coverage.py        # byte coverage + asm debt
 2. unnamed functions inherit the unit of their named callees/callers;
 3. the rest fall back to `misc/<bank>.cpp`.
 
+## Naming suggestions
+
+`name_suggest.py` asks the served model for names, but a model answer is only a
+suggestion until the disassembly corroborates it:
+
+```sh
+python3 Decompile/tools/rebuild/name_suggest.py --unit GMatrix2D.cpp
+python3 Decompile/tools/rebuild/name_suggest.py --unit GMatrix2D.cpp --offline
+```
+
+The mechanical layer records four kinds of evidence: a call to a known class
+method, this-relative accesses that match the class layout, a wrapper around a
+known method, and a vtable slot. For `GMatrix2D` the layout test is strict:
+float accesses only in `0x00..0x17`, no access outside that range, and no
+virtual call through `this`. A call to a known method is context, not proof,
+because other classes embed a matrix and call its methods. Only a strong
+discriminator can make a suggestion `accept`; everything else is `unknown`,
+whatever confidence the model claimed. Accepted names are still suggestions:
+the registry only changes when the function is verified with that symbol.
+
 ## Where this sits relative to f3/f4decomp
 
 The Fallout projects use a `build/units.json` recipe: per unit its source, flags
