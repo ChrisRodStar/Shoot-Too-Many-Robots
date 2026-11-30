@@ -58,7 +58,8 @@ def main() -> int:
 
     from collections import Counter
     reg_entries = json.loads((DEC / "config/matched.json").read_text())["functions"]
-    debt_kinds = ("asm_verified", "eh_funclet", "unwind_funclet")
+    debt_kinds = ("asm_verified", "eh_funclet", "unwind_funclet",
+                  "empty_slot", "import_thunk", "tail_thunk")
     debt = [e for e in reg_entries if e.get("kind") in debt_kinds]
     debt_bytes = sum(e["size"] for e in debt)
     by_kind = Counter(e.get("kind", "") for e in reg_entries)
