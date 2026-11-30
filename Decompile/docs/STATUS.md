@@ -97,7 +97,8 @@ OrbStack. Verified versions: **15.00.30729.01** (SP1) and **15.00.21022.08**
    and one-instruction register-allocation near misses.
 2. Grow the non-thunk matched set; the thunk unit is byte-verified but does not
    exercise argument or type reconstruction.
-3. Locate the RakNet RPC registration tables and turn the 142
-   `Class::Method` strings into sourced names.
+3. Continue from the 132 names sourced from
+   [RPC registration](METHOD.md#names-from-rpc-registration) to other named
+   handler tables.
 4. Use the 4,026 string suggestions to name the UI and gameplay functions,
    recording `GUESS` confidence.

@@ -72,29 +72,35 @@ thunk can appear in several classes. Treat `Class::vfunc_N` as a locator.
 
 ### Names from RPC registration
 
-The RPC name maps record handler names from the retail image:
-
-| Name map | Handlers |
-| --- | --- |
-| [`bank_0002`](../config/bank_0002_rpc_names.csv) | `SomervilleGameApp` and `TallyScreen` |
-| [`bank_0006` and `bank_0007`](../config/player_rpc_names.csv) | `Player` |
-| [`bank_0019`](../config/bank_0019_rpc_names.csv) | `Robot` |
+The [RPC name maps](../config) record handler names from the retail image.
+The [Player map](../config/player_rpc_names.csv) covers `bank_0006` and
+`bank_0007`. The other maps are named for their bank.
 
 Each descriptor initializer passes a literal `Class::Method`
-string to `0x007592a0`. The registration routine at `0x00511f20` passes the same
-descriptor and a concrete handler pointer to a registration helper. The maps
+string to `0x007592a0`. The registration routines at `0x00511f20` and
+`0x0076bd50` pass the same descriptor and a concrete handler pointer to a helper. The maps
 record both instruction locations and the address of the literal for each
-direct, unique binding.
-`Player::ApplyDamageAcceleration` and `Robot::ApplyDamageAcceleration` both
-register `0x004fc280`, so that shared handler keeps its address-based name.
+unique binding. Where the registered address is a jump thunk, the name
+labels the thunk at that address. The target of the jump retains its own name.
+
+Together they register 136 literal names. The maps apply 132 of them. Two
+addresses each serve two registrations and retain their address-based names.
+
+| Shared address | Registered names |
+| --- | --- |
+| `0x004fc280` | `Player::ApplyDamageAcceleration`, `Robot::ApplyDamageAcceleration` |
+| `0x00550440` | `Projectile::ClientReceiveHomingTaget`, `RoomBossBaseComponent::PlayPreRetractEffects` |
 
 To reapply these names after rebuilding the generated tree, run from the repo root:
 
 ```sh
-python3 Decompile/tools/apply_names.py --map Decompile/config/player_rpc_names.csv --source rpc:registration
-python3 Decompile/tools/apply_names.py --map Decompile/config/bank_0002_rpc_names.csv --source rpc:registration
-python3 Decompile/tools/apply_names.py --map Decompile/config/bank_0019_rpc_names.csv --source rpc:registration
-python3 Decompile/tools/decompile.py units
+(
+    set -e
+    for map in Decompile/config/*_rpc_names.csv; do
+        python3 Decompile/tools/apply_names.py --map "$map" --source rpc:registration
+    done
+    python3 Decompile/tools/decompile.py units
+)
 ```
 
 ### Per-function record

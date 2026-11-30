@@ -21,7 +21,7 @@ guesses, and they shape what can be named cheaply.
 | --- | --- | --- |
 | PE exports | 200 | Seoul Engine API: `GSystem`, `GMatrix2D/3D`, `GThread`, `GWaitable`, `GSysFile`, `GImage`, `GBufferedFile`, … |
 | RTTI type descriptors | 432 unique Seoul class names (527 vtable classes) | class names, template instantiations, callback types, vtable class identity |
-| `Class::Method` strings | 142 | the RPC surface and named callbacks (see caveat below) |
+| Literal RPC registration names | 136 | Direct bindings or shared handlers |
 | UI/script keys | thousands | `$lobby_mode_invite`, `lobby_quickmatch_searching`, `$helpbar_back`, … |
 | Assert source paths | 15 strings | only RakNet/PhysX headers; game source paths were stripped |
 | PDB | 0 | path only, no symbols |
@@ -54,12 +54,10 @@ The RTTI descriptors expose the engine/game architecture without symbols:
 
 ### Network RPC method names
 
-These strings describe the RPC surface, but in this image the pool is
-**unreferenced**: no pointer or immediate in `.text`/`.rdata`/`.data` targets
-them. They are almost certainly a debug/registration name pool whose entries
-are looked up by ID or hash at runtime. They are useful as a protocol map, but
-they cannot be tied to handlers by a simple xref. Recovering the mapping needs
-the RPC dispatch table itself:
+Descriptor initializers reference the literal RPC names directly. The
+registration routines pair those descriptors with handler addresses. The
+[method notes](METHOD.md#names-from-rpc-registration) document both routines
+and the shared handlers. Examples from the registration strings:
 
 ```text
 SomervilleGameApp::ClientLevelStarted
@@ -256,8 +254,8 @@ tie-break and do not re-spend a wave on it without a new compiler-level idea.
 
 - The 432 RTTI classes can be turned into a class map and used to name vtable
   slots and constructors without guessing.
-- The 142 `Class::Method` strings are strong `high`-confidence names once the
-  registration table is located (Phase 1 of the roadmap).
+- The two RPC registration routines give 132 uniquely named handler addresses
+  and four names bound to two shared addresses.
 - Strings are already indexed per function (`build/game/strings.tsv`), so a
   reviewer can search for a UI key or assert message and jump to the code that
   uses it.
