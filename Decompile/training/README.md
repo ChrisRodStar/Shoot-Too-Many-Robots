@@ -4,11 +4,11 @@ Datasets derived from this repository's decompilation work, built reproducibly
 from tracked state.
 
 ```
-python3 training/build_registry_dataset.py   # disasm -> matching source pairs
-python3 training/build_chat_dataset.py       # cleaned agent conversations
+python3 Decompile/training/build_registry_dataset.py   # disasm -> matching source pairs
+python3 Decompile/training/build_chat_dataset.py       # cleaned agent conversations
 ```
 
-Outputs land in `training/data/` (git-ignored; rebuild instead of committing).
+Outputs land in `Decompile/training/data/` (git-ignored; rebuild instead of committing).
 
 ## `registry_pairs.jsonl` — the useful one
 
@@ -50,8 +50,8 @@ about 1 MB. Use it for style/behavior, not for matching skill.
 ## Self-improvement loop
 
 ```sh
-python3 training/refresh_dataset.py   # rebuild pairs if matched.json changed
-bash training/self_improve.sh         # refresh -> train -> gate -> promote
+python3 Decompile/training/refresh_dataset.py   # rebuild pairs if matched.json changed
+bash Decompile/training/self_improve.sh         # refresh -> train -> gate -> promote
 ```
 
 `self_improve.sh` follows the usual continual-learning rules:

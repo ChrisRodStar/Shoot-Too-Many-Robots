@@ -1,11 +1,12 @@
 # Agent notes
 
-This repository has two halves:
+This repository has three top-level folders:
 
-- The static-recompilation port (`recomp/`: `src/`, `vendor/`, `tools/recomp/`, `scripts/`, `config/`) that
-  actually runs the game.
-- The readable decompilation in [`Decompile/`](Decompile/), which is the source
-  of truth for matching progress.
+- `recomp/` — the static-recompilation port (host runtime, emitter, scripts,
+  config, patches) that actually runs the game.
+- [`Decompile/`](Decompile/) — the readable decompilation and its matching
+  pipeline, training loop and dashboard; the source of truth for progress.
+- `work/` (git-ignored) — game inputs, toolchains, caches and generated data.
 
 ## Before doing decompilation or matching work
 
