@@ -25,7 +25,8 @@ This repository has two halves:
 - Progress is measured in bytes (`Decompile/tools/match/coverage.py`) and per
   unit (`Decompile/tools/rebuild/unit_status.py`), not in registry length.
   Rank targets with `rebuild_rank.py`; `link_report.py` shows what blocks a link.
-- Pick targets with `Decompile/tools/match/triage.py`, not by eye, and search
+- Pick targets with `Decompile/tools/rebuild/unit_status.py` for unit work and
+  `Decompile/tools/match/triage.py` for hit-rate work, never by eye; search
   source shapes in batches with `Decompile/tools/match/sweep.py` (6–10 shapes
   per step). Retire an address after 5 failed shapes instead of grinding it.
 - One bank per session. A long session that accumulates banks pays for its whole
