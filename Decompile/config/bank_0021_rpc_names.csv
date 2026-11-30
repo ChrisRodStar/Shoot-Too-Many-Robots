@@ -1,0 +1,5 @@
+address,new_name,initializer,name_string,descriptor,registration_call
+0x00579a00,CaravanGameMode::ClientCaravanCompleted,0x009b8e10,0x009e1294,0x00add118,0x00512ccb
+0x00579a20,CaravanGameMode::ClientCaravanFailed,0x009b8e30,0x009e12bc,0x00add114,0x00512ce6
+0x00580fa0,NutPickup::ClientSetTargetPlayer,0x009b8cf0,0x009e10fc,0x00add240,0x00512bd8
+0x00582a60,CampfireMoment::ClientActivate,0x009b7f10,0x009e01a0,0x00add140,0x00511f39
