@@ -61,7 +61,8 @@ if ! colab sessions 2>/dev/null | grep -q "$SESSION"; then
 fi
 
 say "uploading dataset to $SESSION"
-colab upload -s "$SESSION" training/data/lora/train.jsonl /content/train.jsonl >/dev/null 2>&1
+python3 training/mix_replay.py --ratio "${SMR_REPLAY_RATIO:-0.12}" >>"$LOG" 2>&1
+colab upload -s "$SESSION" training/data/lora/train_mixed.jsonl /content/train.jsonl >/dev/null 2>&1
 colab upload -s "$SESSION" training/data/lora/valid.jsonl /content/valid.jsonl >/dev/null 2>&1
 printf '%s\n' "$EPOCHS" > /tmp/smr_epochs.txt
 colab upload -s "$SESSION" /tmp/smr_epochs.txt /content/epochs.txt >/dev/null 2>&1

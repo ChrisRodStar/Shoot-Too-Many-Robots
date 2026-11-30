@@ -64,6 +64,9 @@ bash training/self_improve.sh         # refresh -> train -> gate -> promote
   improves by at least 0.005 relative; otherwise it is discarded.
 * **One cycle at a time.** A lock directory prevents overlapping runs; a stale
   lock older than three hours is reclaimed.
+* **Replay mix.** 12% of the training set is general instruction data
+  (databricks-dolly-15k, CC BY-SA 3.0) mixed uniformly, so narrow SFT does not
+  erode base behaviour. Override with `SMR_REPLAY_RATIO`.
 * **No GPU, no work.** Without a live Colab session the cycle records the new
   dataset and exits; the next cycle picks it up.
 
