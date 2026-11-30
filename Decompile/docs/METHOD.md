@@ -91,6 +91,16 @@ addresses each serve two registrations and retain their address-based names.
 | `0x004fc280` | `Player::ApplyDamageAcceleration`, `Robot::ApplyDamageAcceleration` |
 | `0x00550440` | `Projectile::ClientReceiveHomingTaget`, `RoomBossBaseComponent::PlayPreRetractEffects` |
 
+The pool is closed. All 136 descriptors are constructed once and bound once:
+the 100 helpers the two routines call have no callers outside them, and every
+`Class::Method` literal in the image is either one of the 136 names or one of
+five member-name labels (`RobotBehavior::State`,
+`RobotDamageBehavior::CurDeathEffectIndex`, `RobotDamageBehavior::DamageState`,
+`Replication::Tick`, `Replication::ReceiveFromServer`). The other
+name-plus-pointer tables in the image register class names for object
+factories or script commands, not C++ method names, so they are not a source
+of function names under this method.
+
 To reapply these names after rebuilding the generated tree, run from the repo root:
 
 ```sh
