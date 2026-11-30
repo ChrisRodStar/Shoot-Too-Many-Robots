@@ -107,8 +107,16 @@ Work only on addresses in your partition file (work/dev/partition/). Run triage 
 IMPORTANT: do not run git and do not edit Decompile/config/matched.json. submit.py writes your fragment; the orchestrator merges and commits. Do not touch Decompile/tools/progress. Stop and report at 6 commits or a real blocker.'
 
 fed=0
+maxfeed="${SMR_FEED_MAX:-1}"          # stagger: never wake the whole fleet at once
+cooldown="${SMR_FAIL_COOLDOWN:-300}"  # a 429/failed thread waits before retry
+
+# Rotate the order each cycle so a one-per-cycle feed is still fair.
+shuffled="$repo/work/dev/feed-workers.order"
+awk 'BEGIN{srand()} {print rand(), $0}' "$thread_file" | sort -n | cut -d' ' -f2- >"$shuffled"
+
 while IFS= read -r thread; do
   [ -z "$thread" ] && continue
+  [ "$fed" -ge "$maxfeed" ] && break
   status=$(t3 thread show "$thread" --json 2>/dev/null | python3 -c \
     'import json,sys; print(json.load(sys.stdin)["thread"]["status"])' 2>/dev/null)
   [ -z "$status" ] && { say "could not read $thread"; continue; }
@@ -119,6 +127,11 @@ while IFS= read -r thread; do
   now=$(date +%s)
   last=$(cat "$stamp" 2>/dev/null || echo 0)
   [ $((now - last)) -lt 90 ] && continue
+  case "$status" in
+    failed|cancelled|interrupted)
+      # Retrying a 429 immediately is what turns one rejection into a storm.
+      [ $((now - last)) -lt "$cooldown" ] && { say "backoff $thread ($status)"; continue; } ;;
+  esac
   if t3 thread send "$thread" "$message" --json >/dev/null 2>&1; then
     printf '%s' "$now" >"$stamp"
     say "fed $thread (was $status, budget $used/$cap)"
@@ -126,5 +139,5 @@ while IFS= read -r thread; do
   else
     say "send failed for $thread"
   fi
-done < "$thread_file"
+done < "$shuffled"
 say "cycle done: fed=$fed used=$used/$cap"
