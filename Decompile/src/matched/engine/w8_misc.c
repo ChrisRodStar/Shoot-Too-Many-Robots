@@ -32,11 +32,11 @@ void *__cdecl FUN_0093d3e0(void) { return DAT_00ad20e8(1, 0xc); }
 void *__cdecl FUN_009455d0(void) { return DAT_00ad20e8(1, 0x34); }
 
 /* --- operator delete[]: rewind cookie then free --- */
-extern void __cdecl FUN_009cc434(void *p);
+__declspec(dllimport) void __cdecl free(void *p);
 void __cdecl FUN_00820b60(void *p)
 {
     if (p)
-        FUN_009cc434((char *)p - ((int *)p)[-1]);
+        free((char *)p - ((int *)p)[-1]);
 }
 
 /* --- float accessors / buffer reads --- */
@@ -90,10 +90,10 @@ unsigned char __fastcall FUN_008c83c0(void *self, int unused)
 }
 
 /* --- push self+0x14 and 1 to an import --- */
-extern void (__cdecl *DAT_009cc1a4)(void *, int);
+extern long (__stdcall *DAT_009cc1a4)(long *, long);
 void __fastcall FUN_00690720(void *self, int unused)
 {
-    DAT_009cc1a4((char *)self + 0x14, 1);
+    DAT_009cc1a4((long *)self + 5, 1);
 }
 
 /* --- write one byte through 4th stdcall arg --- */
@@ -106,9 +106,9 @@ int __stdcall FUN_008fb5c0(int a, int b, int c, unsigned char *p)
 /* --- small inline/heap string buffer accessor --- */
 char __fastcall FUN_00476da0(void *self, int unused, unsigned i)
 {
-    if (*(unsigned *)((char *)self + 0x14) > 0x10)
-        return ((char *)*(void **)self)[i];
-    return ((char *)self)[i];
+    if (*(unsigned *)((char *)self + 0x14) <= 0x10)
+        return ((char *)self)[i];
+    return ((char *)*(void **)self)[i];
 }
 
 /* --- wrapper: call then return this --- */

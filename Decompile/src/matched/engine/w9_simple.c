@@ -98,7 +98,7 @@ int __fastcall FUN_007f8c70(void *self, int unused)
 int __fastcall FUN_007b4450(void *self, int unused)
 {
     (void)unused;
-    return *(unsigned int *)((char *)self + 0x110) != 0;
+    return *(unsigned int *)((char *)self + 0x110) > 0;
 }
 
 /* 0x00710480  cmp byte [ecx+0x45],0; sete al; mov [ecx+0x45],al; ret */
@@ -163,22 +163,6 @@ void __cdecl FUN_0090ffc0(int a, int b, int c, int *p)
     (void)b;
     (void)c;
     *p = 0;
-}
-
-/* ---- getters that write through an out pointer ---- */
-
-/* 0x005d1d40  mov ecx,[ecx+0x50]; mov eax,[esp+4]; mov [eax],ecx; ret 4 */
-void __fastcall FUN_005d1d40(void *self, int unused, int *out)
-{
-    (void)unused;
-    *out = *(int *)((char *)self + 0x50);
-}
-
-/* 0x00760ca0  mov ecx,[ecx+0x58]; mov eax,[esp+4]; mov [eax],ecx; ret 4 */
-void __fastcall FUN_00760ca0(void *self, int unused, int *out)
-{
-    (void)unused;
-    *out = *(int *)((char *)self + 0x58);
 }
 
 /* ---- global constant / pointer stores ---- */

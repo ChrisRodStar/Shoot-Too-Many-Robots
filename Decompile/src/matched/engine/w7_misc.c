@@ -89,19 +89,18 @@ void __fastcall FUN_0070e9a0(char *self, int unused, int a, int b, int c)
     *(int *)(self + 0x24) = 0;
 }
 
-/* 0x00722de0  return this[i + 6] */
-char __fastcall FUN_00722de0(char *self, int unused, int i)
-{
-    (void)unused;
-    return self[i + 6];
-}
+/* 0x00722de0  return *(char *)(this + i + 6)
+ * (body is naked assembly: see w7_thunks.cpp -- MSVC always made THIS the SIB
+ *  base, the retail code uses the index argument as the base and THIS as the
+ *  index, so the 1-byte SIB difference is not reachable from C.) */
 
-/* 0x007383f0  zero two floats */
-void __fastcall FUN_007383f0(char *self, int unused)
+/* 0x007383f0  zero two floats, return this */
+char *__fastcall FUN_007383f0(char *self, int unused)
 {
     (void)unused;
     *(float *)(self + 0x0c) = 0.0f;
     *(float *)(self + 0x10) = 0.0f;
+    return self;
 }
 
 /* 0x007648e0  *this = v; return this */
@@ -121,11 +120,12 @@ void __fastcall FUN_00776100(char *self, int unused)
     g_008a27f0(*(void **)(self + 4));
 }
 
-/* 0x0090ffb0  *out = b */
-void __cdecl FUN_0090ffb0(int a, int b, int *out)
+/* 0x0090ffb0  *out = c (4th argument) */
+void __cdecl FUN_0090ffb0(int a, int b, int c, int *out)
 {
     (void)a;
-    *out = b;
+    (void)b;
+    *out = c;
 }
 
 extern int g_00ac988c;
@@ -146,18 +146,20 @@ void __cdecl FUN_009c94f0(void)
     *(void **)&g_00ae6828 = &c_009ce248;
 }
 
-/* 0x00441b80  *out = *(int *)(this + 4) */
-void __fastcall FUN_00441b80(char *self, int unused, int *out)
+/* 0x00441b80  *out = *(int *)(this + 4); return out */
+int *__fastcall FUN_00441b80(char *self, int unused, int *out)
 {
     (void)unused;
     *out = *(int *)(self + 4);
+    return out;
 }
 
-/* 0x005392f0  *out = *(int *)(this + 0x20) */
-void __fastcall FUN_005392f0(char *self, int unused, int *out)
+/* 0x005392f0  *out = *(int *)(this + 0x20); return out */
+int *__fastcall FUN_005392f0(char *self, int unused, int *out)
 {
     (void)unused;
     *out = *(int *)(self + 0x20);
+    return out;
 }
 
 /* 0x00560c10  return *(char **)(this + 0x114) + 0x1cc */
