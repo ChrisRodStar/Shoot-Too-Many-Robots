@@ -306,11 +306,37 @@ export default function Page() {
 
       <main id="top">
         <section className="hero" aria-labelledby="page-title">
-          <h1 id="page-title">Decompilation progress</h1>
-          <p className="readout-value">{formatPercent(verifiedBytesPct, 3)}</p>
-          <p className="readout-copy">
-            {formatInt(verifiedBytes)} of {formatInt(totals.bytes)} bytes of .text{' '}
-            {verified ? 'rebuilt byte-for-byte' : 'registered as matches'}
+          <h1 id="page-title">Rebuilding the game, one byte at a time</h1>
+          <p className="lede">
+            Every function counted here was rewritten in C/C++, compiled with the original
+            MSVC 2008 compiler, and accepted only when its machine code is byte-identical
+            to the shipped game.
+          </p>
+          <div className="hero-stats">
+            <div className="hero-stat">
+              <span className="hero-stat-label">Functions</span>
+              <p className="hero-stat-value">
+                {formatInt(verifiedCount)}
+                <span> / {formatInt(totals.functions)}</span>
+              </p>
+              <p className="hero-stat-meta">
+                in scope · {formatPercent(verifiedPct, 2)} matched
+              </p>
+            </div>
+            <div className="hero-stat">
+              <span className="hero-stat-label">Bytes</span>
+              <p className="hero-stat-value">
+                {formatInt(verifiedBytes)}
+                <span> / {formatInt(totals.bytes)}</span>
+              </p>
+              <p className="hero-stat-meta">
+                in scope · {formatPercent(verifiedBytesPct, 3)} matched
+              </p>
+            </div>
+          </div>
+          <p className="hero-left">
+            {formatInt(totals.functions - verifiedCount)} functions ·{' '}
+            {formatInt(totals.bytes - verifiedBytes)} bytes left
           </p>
           <Meter
             value={verifiedBytes}
@@ -318,11 +344,6 @@ export default function Page() {
             label={verified ? 'Bytes matched byte-for-byte' : 'Bytes in the match registry'}
             size="hero"
           />
-          <p className="readout-copy">
-            {formatInt(verifiedCount)} of {formatInt(totals.functions)} functions
-            {' · '}
-            {formatPercent(verifiedPct, 2)} · MSVC 9 SP1
-          </p>
           <a className="registry-link" href="#registry">Browse match registry <span aria-hidden="true">↓</span></a>
         </section>
 

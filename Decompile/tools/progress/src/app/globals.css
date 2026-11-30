@@ -218,3 +218,11 @@ footer { border-top: 1px solid var(--line); padding: 16px 0 30px; }
 .unit-table th { text-align: left; font-family: var(--ui); text-transform: uppercase; letter-spacing: .08em; font-size: 10px; color: var(--muted); padding: 6px 10px; border-bottom: 1px solid var(--line); }
 .unit-table td { padding: 7px 10px; border-bottom: 1px solid var(--line); }
 .unit-table .unit-name { font-family: var(--mono); }
+
+.hero-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 3vw, 32px); margin: 18px 0 10px; max-width: 720px; }
+.hero-stat-label { font-family: var(--ui); text-transform: uppercase; letter-spacing: .12em; font-size: 11px; color: var(--muted); }
+.hero-stat-value { font-family: var(--mono); font-size: clamp(30px, 5vw, 54px); line-height: 1.05; margin: 4px 0 2px; font-weight: 700; }
+.hero-stat-value span { font-size: .42em; opacity: .6; }
+.hero-stat-meta { font-size: 12px; color: var(--muted); margin: 0; }
+.hero-left { font-family: var(--mono); font-size: 13px; color: var(--ink); margin: 6px 0 14px; }
+.lede { max-width: 640px; font-size: 15px; line-height: 1.5; margin: 8px 0 4px; }
