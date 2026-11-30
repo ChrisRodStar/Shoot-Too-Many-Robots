@@ -18,7 +18,9 @@ It never touches `config/matched.json`. The orchestrator merges fragments with
 from __future__ import annotations
 
 import argparse
+import fcntl
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -154,31 +156,44 @@ def main() -> int:
 
     fragment_path = ROOT / "work/dev/match" / f"{args.tag}.json"
     fragment_path.parent.mkdir(parents=True, exist_ok=True)
-    if fragment_path.is_file():
-        fragment = json.loads(fragment_path.read_text())
-    else:
-        fragment = {
-            "compiler": registry.get("compiler", "msvc9-sp1"),
-            "cl_version": registry.get("cl_version", "15.00.30729.01"),
-            "image": registry.get("image", "smr-msvc9"),
-            "flags": flags,
-            "functions": [],
-        }
-    entry = {
-        "address": addr,
-        "size": record["size"],
-        "symbol": symbol,
-        "source": source_rel,
-        "kind": args.kind,
-        "flags": flags,
-    }
-    if relocs:
-        entry["relocations"] = relocs
-    fragment["functions"] = [e for e in fragment["functions"]
-                             if e["address"].lower() != addr]
-    fragment["functions"].append(entry)
-    fragment["functions"].sort(key=lambda e: e["address"].lower())
-    fragment_path.write_text(json.dumps(fragment, indent=2) + "\n")
+    # A worker submits units in parallel batches (30-100 at once), so several
+    # copies of this script rewrite the same fragment. Serialise the
+    # read-modify-write and swap the file in atomically; otherwise the last
+    # writer wins and silently drops every entry the others appended, and a
+    # concurrent verify.py --config can read a half-written file.
+    lock_path = fragment_path.with_suffix(".lock")
+    with open(lock_path, "a+") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        try:
+            if fragment_path.is_file():
+                fragment = json.loads(fragment_path.read_text())
+            else:
+                fragment = {
+                    "compiler": registry.get("compiler", "msvc9-sp1"),
+                    "cl_version": registry.get("cl_version", "15.00.30729.01"),
+                    "image": registry.get("image", "smr-msvc9"),
+                    "flags": flags,
+                    "functions": [],
+                }
+            entry = {
+                "address": addr,
+                "size": record["size"],
+                "symbol": symbol,
+                "source": source_rel,
+                "kind": args.kind,
+                "flags": flags,
+            }
+            if relocs:
+                entry["relocations"] = relocs
+            fragment["functions"] = [e for e in fragment["functions"]
+                                     if e["address"].lower() != addr]
+            fragment["functions"].append(entry)
+            fragment["functions"].sort(key=lambda e: e["address"].lower())
+            tmp_path = fragment_path.with_name(fragment_path.name + ".tmp")
+            tmp_path.write_text(json.dumps(fragment, indent=2) + "\n")
+            os.replace(tmp_path, fragment_path)
+        finally:
+            fcntl.flock(lock, fcntl.LOCK_UN)
 
     check = subprocess.run([sys.executable, str(HERE / "verify.py"),
                             "--config", str(fragment_path)],
