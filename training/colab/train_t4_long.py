@@ -1,6 +1,11 @@
 import os, subprocess, sys, json, time, torch
 
-EPOCHS = int(os.environ.get('SMR_EPOCHS', '3'))
+def read_epochs():
+    try:
+        return int(open('/content/epochs.txt').read().strip())
+    except Exception:
+        return int(os.environ.get('SMR_EPOCHS', '3'))
+EPOCHS = read_epochs()
 OUT = '/content/lora-smr-7b'
 LOG = '/content/train.log'
 
@@ -64,3 +69,4 @@ with open('/content/metrics.json','w') as f: json.dump(metrics, f)
 subprocess.run(['python3','-c',
   "import shutil;shutil.make_archive('/content/lora-smr-7b','zip','/content','lora-smr-7b')"], check=True)
 log('saved adapter + metrics')
+print('METRICS ' + json.dumps(metrics), flush=True)
