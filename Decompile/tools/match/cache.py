@@ -18,6 +18,7 @@ Nothing here decides a match. It only avoids recompiling.
 """
 from __future__ import annotations
 
+import fcntl
 import hashlib
 import os
 import re
@@ -70,6 +71,13 @@ def object_path(repo_rel: str, obj_name: str | None = None) -> Path:
     return OBJ / f"{name}.obj"
 
 
+def _atomic_copy(src: Path, dst: Path) -> None:
+    """Copy via a temp file so a concurrent Coff.load never sees a partial obj."""
+    tmp = dst.with_name(dst.name + f".{os.getpid()}.tmp")
+    shutil.copy2(src, tmp)
+    os.replace(tmp, dst)
+
+
 def compile_repo(repo_rel: str, flags: list[str], *, force: bool = False,
                  quiet: bool = True, obj_name: str | None = None
                  ) -> tuple[Path, bool]:
@@ -83,22 +91,39 @@ def compile_repo(repo_rel: str, flags: list[str], *, force: bool = False,
 
     OBJ.mkdir(parents=True, exist_ok=True)
     if not force and cached.is_file():
-        shutil.copy2(cached, obj)
+        _atomic_copy(cached, obj)
         return obj, True
 
-    cmd = [str(ROOT / "Decompile/tools/msvc/cl.sh"), "/nologo", "/c", *flags,
-           f"/Fo{obj.relative_to(ROOT)}", repo_rel]
-    res = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
-    if not quiet and res.stdout:
-        print(res.stdout, end="")
-    if res.returncode != 0 or not obj.is_file():
-        lines = (res.stdout + res.stderr).strip().splitlines()
-        err = next((l for l in lines if "error" in l.lower()),
-                   lines[-1] if lines else "no compiler output")
-        raise SystemExit(f"compile failed: {repo_rel}: {err.strip()}")
+    # Stampede guard. A worker submits 30-100 units from one source file in
+    # parallel, so every copy misses the cache at the same instant and they all
+    # boot Docker + Wine for identical input (~20s each, 60 containers at once
+    # during a three-worker wave). One process compiles; the rest wait here and
+    # then hit the cache copy it published.
+    lock_path = CACHE / f"{key}.lock"
     CACHE.mkdir(parents=True, exist_ok=True)
-    shutil.copy2(obj, cached)
-    return obj, False
+    with open(lock_path, "a+") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        try:
+            if not force and cached.is_file():
+                _atomic_copy(cached, obj)
+                return obj, True
+            cmd = [str(ROOT / "Decompile/tools/msvc/cl.sh"), "/nologo", "/c", *flags,
+                   f"/Fo{obj.relative_to(ROOT)}", repo_rel]
+            res = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
+            if not quiet and res.stdout:
+                print(res.stdout, end="")
+            if res.returncode != 0 or not obj.is_file():
+                lines = (res.stdout + res.stderr).strip().splitlines()
+                err = next((l for l in lines if "error" in l.lower()),
+                           lines[-1] if lines else "no compiler output")
+                raise SystemExit(f"compile failed: {repo_rel}: {err.strip()}")
+            tmp = cached.with_suffix(".obj.tmp")
+            tmp = tmp.with_name(tmp.name + f".{os.getpid()}")
+            shutil.copy2(obj, tmp)
+            os.replace(tmp, cached)
+            return obj, False
+        finally:
+            fcntl.flock(lock, fcntl.LOCK_UN)
 
 
 def compile_source(source_rel: str, flags: list[str], *, force: bool = False,

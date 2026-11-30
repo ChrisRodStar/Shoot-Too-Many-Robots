@@ -31,6 +31,7 @@ DEC = ROOT / "Decompile"
 sys.path.insert(0, str(HERE))
 
 import score as scoremod  # noqa: E402
+from cache import compile_repo  # noqa: E402
 from coff import Coff, undecorate  # noqa: E402
 from compare import compare_one, norm_addr  # noqa: E402
 from pe import PE  # noqa: E402
@@ -74,6 +75,10 @@ def main() -> int:
     ap.add_argument("--allow-registered", action="store_true",
                     help="test only: allow an address already in the registry")
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--force-build", action="store_true",
+                    help="ignore the object cache")
+    ap.add_argument("--quiet", action="store_true",
+                    help="suppress the per-submit cache/compile note")
     args = ap.parse_args()
 
     addr = args.addr.lower()
@@ -105,14 +110,15 @@ def main() -> int:
     if cpp and "/TP" not in flags:
         raise SystemExit("a .cpp source needs /TP in --flags")
 
-    obj_rel = f"work/match/obj/{source.stem}.obj"
-    obj = ROOT / obj_rel
-    (ROOT / "work/match/obj").mkdir(parents=True, exist_ok=True)
-    cmd = [str(DEC / "tools/msvc/cl.sh"), "/nologo", "/c", *flags,
-           f"/Fo{obj_rel}", str(source.relative_to(ROOT))]
-    built = subprocess.run(cmd, cwd=ROOT)
-    if built.returncode != 0 or not obj.is_file():
-        raise SystemExit("compile failed")
+    # Compile through the content-addressed cache, exactly like verify.py and
+    # sweep.py. A bare cl.sh call pays a full Docker + Wine boot (~28s here,
+    # ~0.1s of real CPU); workers submit 30-100 units from the *same* source
+    # file, so without the cache every unit re-booted the toolchain and a
+    # three-worker wave put 60 containers on 10 cores.
+    obj, cached = compile_repo(f"Decompile/{source_rel}", flags,
+                               force=args.force_build, quiet=True)
+    if cached and not args.quiet:
+        print("  compile: cached")
 
     coff = Coff.load(obj)
     symbol = find_symbol(coff, record, args.symbol)
