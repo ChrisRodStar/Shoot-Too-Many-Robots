@@ -45,27 +45,12 @@ float __fastcall FUN_00831e10(void *self, int unused, int i)
     return ((float *)*(void **)((char *)self + 0x34))[i];
 }
 
-float __fastcall FUN_008e5ab0(void *self, int unused)
-{
-    void **pp = (void **)((char *)self + 4);
-    int v = *(int *)*pp;
-    *pp = (char *)*pp + 4;
-    return *(float *)&v;
-}
-
 /* --- double-const field init --- */
 extern double DAT_009ced28;
 void __fastcall FUN_007562c0(void *self, int unused)
 {
     *(double *)((char *)self + 0x38) = DAT_009ced28;
     *(int *)((char *)self + 0x2c) = 0;
-}
-
-/* --- flag re-pack + virtual call --- */
-void __fastcall FUN_0054f190(void *self, int unused)
-{
-    int x = *(int *)((char *)self + 0x1c);
-    ((void(__stdcall *)(int)) * (void **)((char *)*(void **)self + 0x44))((x & ~5) | 2);
 }
 
 /* --- call fn pointer with this = p->ctx --- */
@@ -83,12 +68,6 @@ unsigned char __fastcall FUN_0078b8a0(void *self, int unused)
     return 0;
 }
 
-/* --- double-inverted zero test --- */
-unsigned char __fastcall FUN_008c83c0(void *self, int unused)
-{
-    return !(*(int *)((char *)self + 0x40) == 0);
-}
-
 /* --- push self+0x14 and 1 to an import --- */
 extern long (__stdcall *DAT_009cc1a4)(long *, long);
 void __fastcall FUN_00690720(void *self, int unused)
@@ -101,14 +80,6 @@ int __stdcall FUN_008fb5c0(int a, int b, int c, unsigned char *p)
 {
     *p = 1;
     return 0;
-}
-
-/* --- small inline/heap string buffer accessor --- */
-char __fastcall FUN_00476da0(void *self, int unused, unsigned i)
-{
-    if (*(unsigned *)((char *)self + 0x14) <= 0x10)
-        return ((char *)self)[i];
-    return ((char *)*(void **)self)[i];
 }
 
 /* --- wrapper: call then return this --- */

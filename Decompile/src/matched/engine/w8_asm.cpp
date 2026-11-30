@@ -7,7 +7,41 @@
  * kind: asm_verified.
  */
 
-extern void *DAT_009cc7d0;
+extern "C" void *DAT_009cc7d0;
+extern "C" void *DAT_009cc44c;
+
+/* 0x0067c610  virtual call with this = self+0x10, slot 0x44 */
+extern "C" __declspec(naked) void FUN_0067c610(void)
+{
+    __asm { mov eax, [ecx+0x10] }
+    __asm { mov eax, [eax+0x44] }
+    __asm { add ecx, 0x10 }
+    __asm { jmp eax }
+}
+
+/* 0x008e5940  virtual slot 0x30 with (&arg, 1), return this */
+extern "C" __declspec(naked) void FUN_008e5940(void)
+{
+    __asm { push esi }
+    __asm { mov esi, ecx }
+    __asm { mov eax, [esi] }
+    __asm { mov edx, [eax+0x30] }
+    __asm { push 1 }
+    __asm { lea ecx, [esp+0xc] }
+    __asm { push ecx }
+    __asm { mov ecx, esi }
+    __asm { call edx }
+    __asm { mov eax, esi }
+    __asm { pop esi }
+    __asm { ret 4 }
+}
+
+/* 0x007430b0  set vtable then tail-call the std::exception destructor */
+extern "C" __declspec(naked) void FUN_007430b0(void)
+{
+    __asm { mov dword ptr [ecx], 0xa02de4 }
+    __asm { jmp dword ptr [DAT_009cc44c] }
+}
 
 /* 0x00960550  cdecl f(void*p): (*)(*(p+8))->slot 0x60 */
 extern "C" __declspec(naked) void FUN_00960550(void)

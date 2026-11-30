@@ -7,26 +7,6 @@
 
 extern int g_00ad9150;
 void __fastcall h_00724f60(void *p);
-extern int g_00ada148;
-void __fastcall h_00724f60(void *p);
-extern int g_00ada8a0;
-void __fastcall h_008214a0(void *p);
-extern int g_00adb348;
-void __fastcall h_008214a0(void *p);
-extern int g_00adb598;
-void __fastcall h_008214a0(void *p);
-extern int g_00adb928;
-void __fastcall h_008214a0(void *p);
-extern int g_00adbe80;
-void __fastcall h_008214a0(void *p);
-extern int g_00adf2a0;
-void __fastcall h_008214a0(void *p);
-extern int g_00ae1770;
-void __fastcall h_008214a0(void *p);
-extern int g_00af2af0;
-void __fastcall h_008214a0(void *p);
-extern int g_00b03d80;
-void __fastcall h_00839780(void *p);
 extern int g_00ad9188;
 void __fastcall h_00724f60(void *p);
 extern int g_00ad91a4;
@@ -145,71 +125,55 @@ extern int g_00ad97e0;
 void __fastcall h_00724f60(void *p);
 extern int g_00ad97fc;
 void __fastcall h_00724f60(void *p);
+extern int g_00ada148;
+void __fastcall h_00724f60(void *p);
+extern int g_00ada8a0;
+void __fastcall h_008214a0(void *p);
+extern int g_00adb348;
+void __fastcall h_008214a0(void *p);
+extern int g_00adb598;
+void __fastcall h_008214a0(void *p);
+extern int g_00adb928;
+void __fastcall h_008214a0(void *p);
+extern int g_00adbe80;
+void __fastcall h_008214a0(void *p);
+extern int g_00adbec8;
+void __fastcall h_008214a0(void *p);
+extern int g_00adbee0;
+void __fastcall h_008214a0(void *p);
+extern int g_00adbef8;
+void __fastcall h_008214a0(void *p);
+extern int g_00adf2a0;
+void __fastcall h_008214a0(void *p);
+extern int g_00adf2d0;
+void __fastcall h_008214a0(void *p);
+extern int g_00ae1770;
+void __fastcall h_008214a0(void *p);
+extern int g_00ae1728;
+void __fastcall h_008214a0(void *p);
+extern int g_00ae1740;
+void __fastcall h_008214a0(void *p);
+extern int g_00af2af0;
+void __fastcall h_008214a0(void *p);
+extern int g_00af2b20;
+void __fastcall h_008214a0(void *p);
+extern int g_00af2b38;
+void __fastcall h_008214a0(void *p);
+extern int g_00af2b50;
+void __fastcall h_008214a0(void *p);
+extern int g_00af2b68;
+void __fastcall h_008214a0(void *p);
+extern int g_00af2b80;
+void __fastcall h_008214a0(void *p);
+extern int g_00af2b98;
+void __fastcall h_008214a0(void *p);
+extern int g_00b03d80;
+void __fastcall h_00839780(void *p);
 
 /* 0x00979ed4  mov ecx, 0xad9150; jmp 0x724f60 */
 void FUN_00979ed4(void)
 {
     h_00724f60(&g_00ad9150);
-}
-
-/* 0x0097c507  mov ecx, 0xada148; jmp 0x724f60 */
-void FUN_0097c507(void)
-{
-    h_00724f60(&g_00ada148);
-}
-
-/* 0x00983111  mov ecx, 0xada8a0; jmp 0x8214a0 */
-void FUN_00983111(void)
-{
-    h_008214a0(&g_00ada8a0);
-}
-
-/* 0x00986dbc  mov ecx, 0xadb348; jmp 0x8214a0 */
-void FUN_00986dbc(void)
-{
-    h_008214a0(&g_00adb348);
-}
-
-/* 0x00988a8f  mov ecx, 0xadb598; jmp 0x8214a0 */
-void FUN_00988a8f(void)
-{
-    h_008214a0(&g_00adb598);
-}
-
-/* 0x0098c116  mov ecx, 0xadb928; jmp 0x8214a0 */
-void FUN_0098c116(void)
-{
-    h_008214a0(&g_00adb928);
-}
-
-/* 0x0098e832  mov ecx, 0xadbe80; jmp 0x8214a0 */
-void FUN_0098e832(void)
-{
-    h_008214a0(&g_00adbe80);
-}
-
-/* 0x00995579  mov ecx, 0xadf2a0; jmp 0x8214a0 */
-void FUN_00995579(void)
-{
-    h_008214a0(&g_00adf2a0);
-}
-
-/* 0x00999d15  mov ecx, 0xae1770; jmp 0x8214a0 */
-void FUN_00999d15(void)
-{
-    h_008214a0(&g_00ae1770);
-}
-
-/* 0x009a34e1  mov ecx, 0xaf2af0; jmp 0x8214a0 */
-void FUN_009a34e1(void)
-{
-    h_008214a0(&g_00af2af0);
-}
-
-/* 0x009ca610  mov ecx, 0xb03d80; jmp 0x839780 */
-void FUN_009ca610(void)
-{
-    h_00839780(&g_00b03d80);
 }
 
 /* 0x00979ee8  mov ecx, 0xad9188; jmp 0x724f60 */
@@ -564,4 +528,136 @@ void FUN_0097a148(void)
 void FUN_0097a152(void)
 {
     h_00724f60(&g_00ad97fc);
+}
+
+/* 0x0097c507  mov ecx, 0xada148; jmp 0x724f60 */
+void FUN_0097c507(void)
+{
+    h_00724f60(&g_00ada148);
+}
+
+/* 0x00983111  mov ecx, 0xada8a0; jmp 0x8214a0 */
+void FUN_00983111(void)
+{
+    h_008214a0(&g_00ada8a0);
+}
+
+/* 0x00986dbc  mov ecx, 0xadb348; jmp 0x8214a0 */
+void FUN_00986dbc(void)
+{
+    h_008214a0(&g_00adb348);
+}
+
+/* 0x00988a8f  mov ecx, 0xadb598; jmp 0x8214a0 */
+void FUN_00988a8f(void)
+{
+    h_008214a0(&g_00adb598);
+}
+
+/* 0x0098c116  mov ecx, 0xadb928; jmp 0x8214a0 */
+void FUN_0098c116(void)
+{
+    h_008214a0(&g_00adb928);
+}
+
+/* 0x0098e832  mov ecx, 0xadbe80; jmp 0x8214a0 */
+void FUN_0098e832(void)
+{
+    h_008214a0(&g_00adbe80);
+}
+
+/* 0x0098e850  mov ecx, 0xadbec8; jmp 0x8214a0 */
+void FUN_0098e850(void)
+{
+    h_008214a0(&g_00adbec8);
+}
+
+/* 0x0098e85a  mov ecx, 0xadbee0; jmp 0x8214a0 */
+void FUN_0098e85a(void)
+{
+    h_008214a0(&g_00adbee0);
+}
+
+/* 0x0098e864  mov ecx, 0xadbef8; jmp 0x8214a0 */
+void FUN_0098e864(void)
+{
+    h_008214a0(&g_00adbef8);
+}
+
+/* 0x00995579  mov ecx, 0xadf2a0; jmp 0x8214a0 */
+void FUN_00995579(void)
+{
+    h_008214a0(&g_00adf2a0);
+}
+
+/* 0x0099558d  mov ecx, 0xadf2d0; jmp 0x8214a0 */
+void FUN_0099558d(void)
+{
+    h_008214a0(&g_00adf2d0);
+}
+
+/* 0x00999d15  mov ecx, 0xae1770; jmp 0x8214a0 */
+void FUN_00999d15(void)
+{
+    h_008214a0(&g_00ae1770);
+}
+
+/* 0x00999d37  mov ecx, 0xae1728; jmp 0x8214a0 */
+void FUN_00999d37(void)
+{
+    h_008214a0(&g_00ae1728);
+}
+
+/* 0x00999d41  mov ecx, 0xae1740; jmp 0x8214a0 */
+void FUN_00999d41(void)
+{
+    h_008214a0(&g_00ae1740);
+}
+
+/* 0x009a34e1  mov ecx, 0xaf2af0; jmp 0x8214a0 */
+void FUN_009a34e1(void)
+{
+    h_008214a0(&g_00af2af0);
+}
+
+/* 0x009a34f5  mov ecx, 0xaf2b20; jmp 0x8214a0 */
+void FUN_009a34f5(void)
+{
+    h_008214a0(&g_00af2b20);
+}
+
+/* 0x009a34ff  mov ecx, 0xaf2b38; jmp 0x8214a0 */
+void FUN_009a34ff(void)
+{
+    h_008214a0(&g_00af2b38);
+}
+
+/* 0x009a3509  mov ecx, 0xaf2b50; jmp 0x8214a0 */
+void FUN_009a3509(void)
+{
+    h_008214a0(&g_00af2b50);
+}
+
+/* 0x009a3513  mov ecx, 0xaf2b68; jmp 0x8214a0 */
+void FUN_009a3513(void)
+{
+    h_008214a0(&g_00af2b68);
+}
+
+/* 0x009a351d  mov ecx, 0xaf2b80; jmp 0x8214a0 */
+void FUN_009a351d(void)
+{
+    h_008214a0(&g_00af2b80);
+}
+
+/* 0x009a3527  mov ecx, 0xaf2b98; jmp 0x8214a0 */
+void FUN_009a3527(void)
+{
+    h_008214a0(&g_00af2b98);
+}
+
+/* 0x009ca610  mov ecx, 0xb03d80; jmp 0x839780 */
+void FUN_009ca610(void)
+{
+    h_00839780(&g_00b03d80);
 }

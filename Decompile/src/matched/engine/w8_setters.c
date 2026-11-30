@@ -45,11 +45,8 @@ int __cdecl FUN_0086d570(void *p)
 }
 void __stdcall FUN_006dc4c0(void *p, int v) { *(int *)((char *)p + 4) = v; }
 int __cdecl FUN_0085df40(int *a, int *b) { return *a - *b; }
-void __fastcall FUN_00512d80(void *self, int unused, short *p) { *p = *(short *)self; }
-void __cdecl FUN_0041dd10(short *p, short v) { *p = v; }
 void __cdecl FUN_007d3ad0(void *p) { *(int *)((char *)p + 4) = 0; }
 unsigned short __cdecl FUN_007b85d0(void *p) { return *(unsigned short *)((char *)p + 0x248); }
-void __fastcall FUN_005bf4f0(void *self, int unused, int *p) { *p = *(int *)((char *)self + 0xf0); }
 int *__fastcall FUN_005aa550(void *self, int unused, int i)
 {
     return (int *)((char *)*(void **)((char *)self + 0x28) + i * 24);
@@ -58,13 +55,6 @@ int __cdecl FUN_00909340(int a, int b) { return (a + b - 1) / b; }
 int __cdecl FUN_00652860(void *p, int b)
 {
     return *(int *)((char *)p + 4) - b < 0;
-}
-void __fastcall FUN_00646250(void *self, int unused, char *out)
-{
-    char *o = out;
-    double d = *(double *)((char *)self + 0x30);
-    *(double *)(o + 4) = d;
-    *o = 3;
 }
 void *__fastcall FUN_006a2cf0(void *self, int unused)
 {

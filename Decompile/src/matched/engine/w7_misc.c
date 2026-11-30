@@ -168,3 +168,12 @@ char *__fastcall FUN_00560c10(char *self, int unused)
     (void)unused;
     return *(char **)(self + 0x114) + 0x1cc;
 }
+
+extern void __fastcall FUN_005f7ea0(char *p);
+
+/* 0x005e7fd0  tail call helper(this->f18) */
+void __fastcall FUN_005e7fd0(char *self, int unused)
+{
+    (void)unused;
+    FUN_005f7ea0(*(char **)(self + 0x18));
+}
