@@ -387,14 +387,14 @@ The rule:
 
 * Try source shapes first, and use `sweep.py` so a shape costs a table row.
 * After **5 failed shapes**, the remainder is register allocation or stack
-  ordering, not structure. A hand-written body that reproduces the retail
-  instructions is then legitimate: it still has to pass `verify.py` byte for
-  byte.
-* Label the entry `kind: asm_verified` and put the reason in the source header
-  so the next reader knows it is a forced match, not a clean one.
-* Never use it to skip understanding. Write the C first, keep it in the file
-  above the asm as documentation, and say in the commit message that the body is
-  assembly.
+  ordering, not structure. Under the current standards that is a **give-up**,
+  not an assembly body: `lint_source.py` refuses `__asm`/`naked` for anything
+  new (Q2). The two bodies above are legacy debt, not a pattern to copy.
+* Never write asm to skip understanding. If a C shape cannot be found, leave the
+  function unmatched and record what was tried; a clean gap is worth more than
+  an unreadable match.
+* See [`STANDARDS.md`](STANDARDS.md) for the full rule set and the current
+  clean/flagged/refused split.
 
 Without that boundary the two failure modes are both expensive: grinding source
 shapes for half an hour, or reaching for asm before the structure is understood.

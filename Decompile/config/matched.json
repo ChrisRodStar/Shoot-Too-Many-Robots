@@ -8966,18 +8966,6 @@
       ]
     },
     {
-      "address": "0x006f4b10",
-      "size": 7,
-      "symbol": "@FUN_006f4b10@8",
-      "source": "src/matched/engine/model_006f4b10.c",
-      "kind": "model",
-      "flags": [
-        "/O2",
-        "/TC",
-        "/MD"
-      ]
-    },
-    {
       "address": "0x006f4cd0",
       "size": 10,
       "symbol": "@FUN_0059cc40@12",
@@ -21404,18 +21392,6 @@
       "symbol": "_FUN_0083c720",
       "source": "src/matched/engine/w2_store2.c",
       "kind": "tiny_store",
-      "flags": [
-        "/O2",
-        "/TC",
-        "/MD"
-      ]
-    },
-    {
-      "address": "0x0083cf90",
-      "size": 7,
-      "symbol": "@FUN_0083cf90@8",
-      "source": "src/matched/engine/model_0083cf90.c",
-      "kind": "model",
       "flags": [
         "/O2",
         "/TC",
@@ -38967,18 +38943,6 @@
       ]
     },
     {
-      "address": "0x008fe6d0",
-      "size": 7,
-      "symbol": "@FUN_008fe6d0@8",
-      "source": "src/matched/engine/model_008fe6d0.c",
-      "kind": "model",
-      "flags": [
-        "/O2",
-        "/TC",
-        "/MD"
-      ]
-    },
-    {
       "address": "0x008fe730",
       "size": 10,
       "symbol": "@FUN_006ceef0@12",
@@ -40925,18 +40889,6 @@
       "symbol": "@FUN_00967d70@8",
       "source": "src/matched/engine/w1_consts5.c",
       "kind": "ret_desc_const",
-      "flags": [
-        "/O2",
-        "/TC",
-        "/MD"
-      ]
-    },
-    {
-      "address": "0x0096ba10",
-      "size": 6,
-      "symbol": "@FUN_0096ba10@8",
-      "source": "src/matched/engine/model_0096ba10.c",
-      "kind": "model",
       "flags": [
         "/O2",
         "/TC",

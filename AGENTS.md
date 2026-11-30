@@ -18,6 +18,11 @@ This repository has three top-level folders:
   [`Decompile/docs/MATCHING.md`](Decompile/docs/MATCHING.md).
 - A function is only "matched" if it is in `Decompile/config/matched.json` and
   passes `Decompile/tools/match/verify.py`. Never claim otherwise.
+- Matching is not enough. New code must also pass
+  [`Decompile/tools/match/lint_source.py`](Decompile/tools/match/lint_source.py):
+  no assembly, no codegen steering, no decompiler leftovers, no hard-coded image
+  addresses. Read [`Decompile/docs/STANDARDS.md`](Decompile/docs/STANDARDS.md)
+  before submitting anything; `submit.py` and `merge.py` enforce it.
 - The end goal is a **moddable, coherent codebase**: real translation units in
   `Decompile/src/rebuild/`, shared headers in `Decompile/include/rebuild/`, no
   inline assembly. Byte-exactness stays the test, the unit is the deliverable.
