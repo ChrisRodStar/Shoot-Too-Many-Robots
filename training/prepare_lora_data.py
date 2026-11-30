@@ -85,6 +85,18 @@ def main() -> int:
                 "source_file": f,
             })
 
+    # Verified variants (alternative sources for the same bytes) are real
+    # extra signal; fold them in when the generator has produced any.
+    variants = REPO / "training/data/variants.jsonl"
+    if variants.exists():
+        for line in variants.read_text().splitlines():
+            try:
+                r = json.loads(line)
+            except Exception:
+                continue
+            train.append({"messages": r["messages"], "source_file": "variant",
+                          "address": r.get("address", "")})
+
     OUT.mkdir(parents=True, exist_ok=True)
     for name, rows in (("train", train), ("valid", valid)):
         with (OUT / f"{name}.jsonl").open("w", encoding="utf-8") as fh:
