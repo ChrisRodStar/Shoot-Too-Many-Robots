@@ -72,10 +72,15 @@ thunk can appear in several classes. Treat `Class::vfunc_N` as a locator.
 
 ### Names from RPC registration
 
-The [Player RPC name map](../config/player_rpc_names.csv) covers `bank_0006`
-and `bank_0007`. The [bank_0002 RPC name map](../config/bank_0002_rpc_names.csv)
-covers `SomervilleGameApp` and `TallyScreen` handlers. Both recover names from
-the retail image. Each descriptor initializer passes a literal `Class::Method`
+The RPC name maps record handler names from the retail image:
+
+| Name map | Handlers |
+| --- | --- |
+| [`bank_0002`](../config/bank_0002_rpc_names.csv) | `SomervilleGameApp` and `TallyScreen` |
+| [`bank_0006` and `bank_0007`](../config/player_rpc_names.csv) | `Player` |
+| [`bank_0019`](../config/bank_0019_rpc_names.csv) | `Robot` |
+
+Each descriptor initializer passes a literal `Class::Method`
 string to `0x007592a0`. The registration routine at `0x00511f20` passes the same
 descriptor and a concrete handler pointer to a registration helper. The maps
 record both instruction locations and the address of the literal for each
@@ -88,6 +93,7 @@ To reapply these names after rebuilding the generated tree, run from the repo ro
 ```sh
 python3 Decompile/tools/apply_names.py --map Decompile/config/player_rpc_names.csv --source rpc:registration
 python3 Decompile/tools/apply_names.py --map Decompile/config/bank_0002_rpc_names.csv --source rpc:registration
+python3 Decompile/tools/apply_names.py --map Decompile/config/bank_0019_rpc_names.csv --source rpc:registration
 python3 Decompile/tools/decompile.py units
 ```
 
