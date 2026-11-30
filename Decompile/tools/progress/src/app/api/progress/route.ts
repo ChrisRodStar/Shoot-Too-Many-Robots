@@ -73,6 +73,17 @@ export async function GET() {
             error: data.quota.error,
           }
         : null,
+      link: data.link
+        ? {
+            objects: data.link.objects,
+            definedFunctions: data.link.definedFunctions,
+            unmatchedGameTargets: data.link.unmatchedGameTargets,
+            importSymbols: data.link.importSymbols,
+            dataSymbols: data.link.dataSymbols,
+            topMissingGame: data.link.topMissingGame,
+            generatedAt: data.link.generatedAt,
+          }
+        : null,
       kinds: data.kinds,
       goal: data.plan
         ? {

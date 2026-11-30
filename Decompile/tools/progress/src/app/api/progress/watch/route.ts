@@ -16,6 +16,7 @@ const WATCHED = new Set([
   'orchestration.json',
   'quota.json',
   'verify-summary.json',
+  'link-report.json',
 ]);
 
 export async function GET(request: Request) {

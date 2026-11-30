@@ -295,6 +295,7 @@ export default function Page() {
         </a>
         <nav className="dashboard-nav" aria-label="Dashboard sections">
           <a href="#activity">Activity</a>
+          <a href="#rebuild">Rebuild</a>
           <a href="#registry">Registry</a>
           <a href="#technical">Technical details</a>
         </nav>
@@ -306,18 +307,91 @@ export default function Page() {
       <main id="top">
         <section className="hero" aria-labelledby="page-title">
           <h1 id="page-title">Decompilation progress</h1>
-          <p className="readout-value">{formatPercent(verifiedPct, 2)}</p>
+          <p className="readout-value">{formatPercent(verifiedBytesPct, 3)}</p>
           <p className="readout-copy">
-            {formatInt(verifiedCount)} of {formatInt(totals.functions)} functions{' '}
-            {verified ? 'matched byte-for-byte' : 'registered as matches'}
+            {formatInt(verifiedBytes)} of {formatInt(totals.bytes)} bytes of .text{' '}
+            {verified ? 'rebuilt byte-for-byte' : 'registered as matches'}
           </p>
           <Meter
-            value={verifiedCount}
-            max={totals.functions}
-            label={verified ? 'Functions matched byte-for-byte' : 'Functions in the match registry'}
+            value={verifiedBytes}
+            max={totals.bytes}
+            label={verified ? 'Bytes matched byte-for-byte' : 'Bytes in the match registry'}
             size="hero"
           />
+          <p className="readout-copy">
+            {formatInt(verifiedCount)} of {formatInt(totals.functions)} functions
+            {' · '}
+            {formatPercent(verifiedPct, 2)} · MSVC 9 SP1
+          </p>
           <a className="registry-link" href="#registry">Browse match registry <span aria-hidden="true">↓</span></a>
+        </section>
+
+        <section className="section" id="rebuild" aria-labelledby="rebuild-title">
+          <div className="section-head">
+            <div>
+              <h2 id="rebuild-title" className="section-title">Distance to a rebuild</h2>
+            </div>
+          </div>
+          <section className="rails" aria-label="Rebuild coverage and link gaps">
+            <div className="rail">
+              <div className="rail-head">
+                <span className="mini-label">.text bytes rebuilt</span>
+                <span className="rail-pct">{formatPercent(verifiedBytesPct, 3)}</span>
+              </div>
+              <p className="rail-value">
+                {formatInt(verifiedBytes)}
+                <span> / {formatInt(totals.bytes)}</span>
+              </p>
+              <Meter value={verifiedBytes} max={totals.bytes} label="Bytes rebuilt" />
+              <p className="rail-note">
+                {formatInt(totals.bytes - verifiedBytes)} bytes still unmatched
+              </p>
+            </div>
+
+            <div className="rail">
+              <div className="rail-head">
+                <span className="mini-label">Functions rebuilt</span>
+                <span className="rail-pct">{formatPercent(verifiedPct, 2)}</span>
+              </div>
+              <p className="rail-value">
+                {formatInt(verifiedCount)}
+                <span> / {formatInt(totals.functions)}</span>
+              </p>
+              <Meter value={verifiedCount} max={totals.functions} label="Functions rebuilt" />
+              <p className="rail-note">
+                {formatInt(totals.functions - verifiedCount)} functions still unmatched
+              </p>
+            </div>
+
+            <div className="rail">
+              <div className="rail-head">
+                <span className="mini-label">Link gaps</span>
+              </div>
+              {data.link ? (
+                <>
+                  <p className="rail-value">
+                    {formatInt(data.link.unmatchedGameTargets)}
+                    <span> bodies · {formatInt(data.link.dataSymbols)} data symbols</span>
+                  </p>
+                  <p className="rail-note">
+                    {formatInt(data.link.objects)} objects ·{' '}
+                    {formatInt(data.link.definedFunctions)} functions defined ·{' '}
+                    {formatInt(data.link.importSymbols)} imports
+                  </p>
+                  {data.link.topMissingGame.length > 0 ? (
+                    <p className="rail-note">
+                      biggest gap {data.link.topMissingGame[0][0]} (called by{' '}
+                      {formatInt(data.link.topMissingGame[0][1])} objects)
+                    </p>
+                  ) : null}
+                </>
+              ) : (
+                <p className="rail-note">
+                  Run <code>python3 Decompile/tools/match/link_report.py --json</code> to measure it.
+                </p>
+              )}
+            </div>
+          </section>
         </section>
 
         <section className="activity section" id="activity" aria-labelledby="activity-title">

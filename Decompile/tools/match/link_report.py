@@ -83,10 +83,14 @@ def main() -> int:
         "compile_errors": len(errors),
     }
     if args.json:
-        print(json.dumps({"summary": out,
-                          "top_missing_game": gaps.most_common(args.top),
-                          "top_data": data.most_common(args.top),
-                          "errors": errors[:10]}, indent=2))
+        from datetime import datetime, timezone
+        print(json.dumps({
+            "generatedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "summary": out,
+            "top_missing_game": gaps.most_common(args.top),
+            "top_data": data.most_common(args.top),
+            "errors": errors[:10],
+        }, indent=2))
         return 0
 
     print(f"objects: {out['objects']:,} sources, {out['defined_functions']:,} functions")

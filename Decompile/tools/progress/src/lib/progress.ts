@@ -114,8 +114,20 @@ export interface ProgressData {
   namespaces: NamespaceCount[];
   agent: AgentStatus;
   quota: QuotaStatus | null;
+  link: LinkReport | null;
   verification: VerificationSummary | null;
   plan: FamilyPlan | null;
+}
+
+/** Distance to a linkable library, from tools/match/link_report.py --json. */
+export interface LinkReport {
+  objects: number;
+  definedFunctions: number;
+  unmatchedGameTargets: number;
+  importSymbols: number;
+  dataSymbols: number;
+  topMissingGame: Array<[string, number]>;
+  generatedAt: string;
 }
 
 /** OpenRouter's free-model allowance, cached by tools/orchestrator/quota.py. */
@@ -700,6 +712,39 @@ function readQuota(root: string): QuotaStatus | null {
   }
 }
 
+export function linkReportPath(root: string): string {
+  return path.join(path.dirname(root), 'work', 'dev', 'link-report.json');
+}
+
+/**
+ * link_report.py compiles every registry source through the object cache and
+ * reports undefined externals. The dashboard only displays the cached summary;
+ * a missing file means the report has not been generated yet.
+ */
+function readLinkReport(root: string): LinkReport | null {
+  const file = linkReportPath(root);
+  if (!existsSync(file)) return null;
+  try {
+    const raw = JSON.parse(readFileSync(file, 'utf8')) as Record<string, unknown>;
+    const summary = (raw.summary ?? {}) as Record<string, unknown>;
+    const num = (v: unknown): number => (typeof v === 'number' ? v : 0);
+    const top = Array.isArray(raw.top_missing_game)
+      ? (raw.top_missing_game as Array<[string, number]>)
+      : [];
+    return {
+      objects: num(summary.objects),
+      definedFunctions: num(summary.defined_functions),
+      unmatchedGameTargets: num(summary.unmatched_game_targets),
+      importSymbols: num(summary.import_symbols),
+      dataSymbols: num(summary.data_symbols),
+      topMissingGame: top,
+      generatedAt: typeof raw.generatedAt === 'string' ? raw.generatedAt : '',
+    };
+  } catch {
+    return null;
+  }
+}
+
 function buildProgress(root: string): ProgressResult {
   const buildDir = path.join(root, 'build', 'game');
   const configDir = path.join(root, 'config');
@@ -906,6 +951,7 @@ function buildProgress(root: string): ProgressResult {
       .slice(0, 8),
     agent: readAgentStatus(root),
     quota: readQuota(root),
+    link: readLinkReport(root),
     verification: readVerificationSummary(root),
     plan,
   };
@@ -941,6 +987,9 @@ export function loadProgress(): ProgressResult {
 
   const quotaFile = quotaPath(root);
   if (existsSync(quotaFile)) watched.push(quotaFile);
+
+  const linkFile = linkReportPath(root);
+  if (existsSync(linkFile)) watched.push(linkFile);
 
   const summaryFile = verificationSummaryPath(root);
   if (existsSync(summaryFile)) watched.push(summaryFile);
