@@ -12,10 +12,10 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-REPO = Path(__file__).resolve().parents[1]
-STATE = REPO / "training/state.json"
-LAST = REPO / "training/golden/last_score.json"
-BASE = REPO / "training/golden/baseline_score.json"
+REPO = Path(__file__).resolve().parents[2]
+STATE = REPO / "Decompile/training/state.json"
+LAST = REPO / "Decompile/training/golden/last_score.json"
+BASE = REPO / "Decompile/training/golden/baseline_score.json"
 
 
 def load(path: Path):

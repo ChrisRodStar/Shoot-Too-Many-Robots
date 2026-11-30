@@ -17,9 +17,9 @@ import json
 import random
 from pathlib import Path
 
-REPO = Path(__file__).resolve().parents[1]
-LORA = REPO / "training/data/lora"
-BENCH = REPO / "training/data/decompilebench.jsonl"
+REPO = Path(__file__).resolve().parents[2]
+LORA = REPO / "Decompile/training/data/lora"
+BENCH = REPO / "Decompile/training/data/decompilebench.jsonl"
 
 
 def main() -> int:

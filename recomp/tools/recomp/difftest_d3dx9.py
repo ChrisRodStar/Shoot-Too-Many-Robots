@@ -6,7 +6,7 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[2]
-WORK = ROOT / "work"
+WORK = ROOT.parent / "work"
 PROJECT = WORK / "ghidra" / "d3dx9"
 REPORTS = WORK / "reports"
 STACK_ARGS = 0x2fff8004

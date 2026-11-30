@@ -19,8 +19,8 @@ import re
 import sys
 from pathlib import Path
 
-REPO = Path(__file__).resolve().parents[1]
-DATA = REPO / "training/data/registry_pairs.jsonl"
+REPO = Path(__file__).resolve().parents[2]
+DATA = REPO / "Decompile/training/data/registry_pairs.jsonl"
 sys.path.insert(0, str(REPO / "Decompile/tools/match"))
 
 IMAGE = REPO / "work/inputs/exe/ShootManyRobots.exe"

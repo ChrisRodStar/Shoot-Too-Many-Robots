@@ -20,9 +20,9 @@ import sqlite3
 import re
 from pathlib import Path
 
-REPO = Path(__file__).resolve().parents[1]
+REPO = Path(__file__).resolve().parents[2]
 DB = Path(os.path.expanduser("~/.local/share/opencode/opencode.db"))
-OUT = REPO / "training/data/conversations.jsonl"
+OUT = REPO / "Decompile/training/data/conversations.jsonl"
 
 MIN_CHARS = 40
 NOISE = re.compile(

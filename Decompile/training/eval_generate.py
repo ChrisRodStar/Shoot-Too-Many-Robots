@@ -19,7 +19,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-REPO = Path(__file__).resolve().parents[1]
+REPO = Path(__file__).resolve().parents[2]
 DEC = REPO / "Decompile"
 sys.path.insert(0, str(DEC / "tools/match"))
 
@@ -27,7 +27,7 @@ import score as scoremod  # noqa: E402
 from coff import Coff  # noqa: E402
 from pe import PE  # noqa: E402
 
-DATA = REPO / "training/data/lora/valid_full.jsonl"
+DATA = REPO / "Decompile/training/data/lora/valid_full.jsonl"
 IMAGE = REPO / "work/inputs/exe/ShootManyRobots.exe"
 CL = DEC / "tools/msvc/cl.sh"
 
@@ -93,7 +93,7 @@ def main() -> int:
     ap.add_argument("--adapter", default=None)
     ap.add_argument("--limit", type=int, default=20)
     ap.add_argument("--max-tokens", type=int, default=400)
-    ap.add_argument("--out", default="training/data/eval_baseline.json")
+    ap.add_argument("--out", default="Decompile/training/data/eval_baseline.json")
     ap.add_argument("--base-url", default=None,
                     help="OpenAI-compatible endpoint, e.g. the Colab tunnel")
     ap.add_argument("--api-key", default="")

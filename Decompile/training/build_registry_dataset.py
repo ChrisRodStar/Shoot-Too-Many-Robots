@@ -35,11 +35,11 @@ import subprocess
 import sys
 from pathlib import Path
 
-REPO = Path(__file__).resolve().parents[1]
+REPO = Path(__file__).resolve().parents[2]
 DEC = REPO / "Decompile"
 IMAGE = REPO / "work/inputs/exe/ShootManyRobots.exe"
 REGISTRY = DEC / "config/matched.json"
-OUT = REPO / "training/data/registry_pairs.jsonl"
+OUT = REPO / "Decompile/training/data/registry_pairs.jsonl"
 
 OBJDUMP = "objdump"
 

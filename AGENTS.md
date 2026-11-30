@@ -2,7 +2,7 @@
 
 This repository has two halves:
 
-- The static-recompilation port (`src/`, `vendor/`, `tools/recomp/`) that
+- The static-recompilation port (`recomp/`: `src/`, `vendor/`, `tools/recomp/`, `scripts/`, `config/`) that
   actually runs the game.
 - The readable decompilation in [`Decompile/`](Decompile/), which is the source
   of truth for matching progress.

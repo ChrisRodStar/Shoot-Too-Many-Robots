@@ -20,11 +20,11 @@ import sys
 import time
 from pathlib import Path
 
-REPO = Path(__file__).resolve().parents[1]
+REPO = Path(__file__).resolve().parents[2]
 REG = REPO / "Decompile/config/matched.json"
-STATE = REPO / "training/state.json"
-PAIRS = REPO / "training/data/registry_pairs.jsonl"
-TRAIN = REPO / "training/data/lora/train.jsonl"
+STATE = REPO / "Decompile/training/state.json"
+PAIRS = REPO / "Decompile/training/data/registry_pairs.jsonl"
+TRAIN = REPO / "Decompile/training/data/lora/train.jsonl"
 
 
 def sha(path: Path) -> str:
@@ -43,8 +43,8 @@ def main() -> int:
         return 0
 
     t0 = time.time()
-    subprocess.run([sys.executable, str(REPO / "training/build_registry_dataset.py")], check=True)
-    subprocess.run([sys.executable, str(REPO / "training/prepare_lora_data.py")], check=True)
+    subprocess.run([sys.executable, str(REPO / "Decompile/training/build_registry_dataset.py")], check=True)
+    subprocess.run([sys.executable, str(REPO / "Decompile/training/prepare_lora_data.py")], check=True)
 
     n = sum(1 for _ in TRAIN.open())
     state.update({"registry_sha": reg_sha, "examples": n,

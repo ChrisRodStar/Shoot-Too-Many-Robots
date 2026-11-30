@@ -15,8 +15,8 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-REPO = Path(__file__).resolve().parents[1]
-LORA = REPO / "training/data/lora"
+REPO = Path(__file__).resolve().parents[2]
+LORA = REPO / "Decompile/training/data/lora"
 
 
 def prompt_plain(row: dict) -> str:

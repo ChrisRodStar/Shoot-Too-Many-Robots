@@ -21,9 +21,9 @@ import random
 import subprocess
 from pathlib import Path
 
-REPO = Path(__file__).resolve().parents[1]
-LORA = REPO / "training/data/lora"
-REPLAY = REPO / "training/replay"
+REPO = Path(__file__).resolve().parents[2]
+LORA = REPO / "Decompile/training/data/lora"
+REPLAY = REPO / "Decompile/training/replay"
 URL = "https://huggingface.co/datasets/databricks/databricks-dolly-15k/resolve/main/databricks-dolly-15k.jsonl"
 SEED = 17
 

@@ -18,8 +18,8 @@ import json
 import os
 from pathlib import Path
 
-REPO = Path(__file__).resolve().parents[1]
-OUT = REPO / "training/data/decompilebench.jsonl"
+REPO = Path(__file__).resolve().parents[2]
+OUT = REPO / "Decompile/training/data/decompilebench.jsonl"
 SYSTEM = (
     "You reconstruct C or C++ source from x86-64 assembly. Answer with one "
     "function definition and nothing else, no prose and no fences."

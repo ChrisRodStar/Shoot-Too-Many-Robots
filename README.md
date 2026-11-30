@@ -25,7 +25,7 @@ This project lifts the 32-bit x86 Windows executable through Ghidra P-code into 
 - [x] Eliminate all `game.exe` Unicorn fallbacks (`0` remaining in full build)
 - [x] Full deferred HDR lighting, 2D/3D texture loading, and sRGB color grading in Metal
 - [x] Fast native shims for hot `msvcr90.dll` memory/string routines
-- [x] Offline differential verifier (`./scripts/recomp verify`) and automated tutorial acceptance runner
+- [x] Offline differential verifier (`./recomp/scripts/recomp verify`) and automated tutorial acceptance runner
 - [ ] Interactive tutorial-to-combat playtesting (controls, combat physics, menus, saves)
 - [x] Audio playback via FMOD → DirectSound / CoreAudio (`DirectSoundEnumerateW` & `dsound.c`)
 - [ ] Reduce remaining `163` DLL fallback roots (`PhysXCore`, `msvcr90`, `msvcp90`, `d3dcompiler_43`) for 60 fps and faster loading
@@ -40,7 +40,7 @@ ShootManyRobots.exe (x86 PE)
          └─► P-code → C emitter (vendor/recompiler)
                └─► ARM64 Mach-O host (Clang + vendor/macos-runtime + src/host)
                      ├── D3D9 → Metal renderer (shaders via sm2msl, sRGB views, 3D LUT)
-                     ├── Win32 / CRT / Input shims (AppKit window, src/host/msvcr90.c)
+                     ├── Win32 / CRT / Input shims (AppKit window, recomp/src/host/msvcr90.c)
                      └── Unicorn x86 bridge for unshimmed third-party DLLs
 ```
 
@@ -50,17 +50,16 @@ Tracked source, config, and tools are strictly separated from large/generated lo
 
 | Path | Role |
 | --- | --- |
-| [`src/host/`](src/host/) | Project-specific macOS host code (`surface.m`, `offscreen.m`, `msvcr90.c`, `pe_modules.c`, `startup.sb`) compiled alongside the vendored runtime |
-| [`vendor/macos-runtime/`](vendor/macos-runtime/) | Pinned macOS Win32 + D3D9 → Metal host runtime with local fixes applied directly |
-| [`vendor/recompiler/`](vendor/recompiler/) | Pinned x86 P-code exporter and C emitter (`emit.py`) |
-| [`tools/recomp/`](tools/recomp/) | Python CLI backing `./scripts/recomp` (build, run, differential verify, explain, promote, doctor) |
-| [`tools/assets/`](tools/assets/) | SAR v3 extractor and local Next.js asset viewer |
-| [`tools/ghidra/scripts/`](tools/ghidra/scripts/) | Ghidra headless analysis and P-code export scripts (`DumpPcode.java`, `FixSplitEntry.java`, etc.) |
-| [`scripts/`](scripts/) | Entry points (`recomp`, `startup-probe`, `dev-setup`) and deterministic input scripts (`smr-title.script`, `smr-tutorial.script`) |
-| [`config/`](config/) | Curated small inputs (`guest-manifest.json`, `entry-set.json`, `smr-extra-entries.json`, `learned-entries.txt`) |
-| [`patches/`](patches/) | Reusable upstream reference deltas (`pe-image-base.patch`, `recompiler-mmx-sse.patch`) |
+| [`recomp/src/host/`](recomp/src/host/) | Project-specific macOS host code (`surface.m`, `offscreen.m`, `msvcr90.c`, `pe_modules.c`, `startup.sb`) compiled alongside the vendored runtime |
+| [`recomp/vendor/macos-runtime/`](recomp/vendor/macos-runtime/) | Pinned macOS Win32 + D3D9 → Metal host runtime with local fixes applied directly |
+| [`recomp/vendor/recompiler/`](recomp/vendor/recompiler/) | Pinned x86 P-code exporter and C emitter (`emit.py`) |
+| [`recomp/tools/recomp/`](recomp/tools/recomp/) | Python CLI backing `./recomp/scripts/recomp` (build, run, differential verify, explain, promote, doctor) |
+| [`recomp/tools/assets/`](recomp/tools/assets/) | SAR v3 extractor and local Next.js asset viewer |
+| [`tools/ghidra/scripts/`](recomp/tools/ghidra/scripts/) | Ghidra headless analysis and P-code export scripts (`DumpPcode.java`, `FixSplitEntry.java`, etc.) |
+| [`recomp/scripts/`](recomp/scripts/) | Entry points (`recomp`, `startup-probe`, `dev-setup`) and deterministic input scripts (`smr-title.script`, `smr-tutorial.script`) |
+| [`recomp/config/`](recomp/config/) | Curated small inputs (`guest-manifest.json`, `entry-set.json`, `smr-extra-entries.json`, `learned-entries.txt`) |
+| [`recomp/patches/`](recomp/patches/) | Reusable upstream reference deltas (`pe-image-base.patch`, `recompiler-mmx-sse.patch`) |
 | [`AGENTS.md`](AGENTS.md) | Agent handoff: status heartbeat, decompilation rules, dashboard contract |
-| [`docs/`](docs/) | Detailed engineering docs — see [`docs/RECOMP-WORKFLOW.md`](docs/RECOMP-WORKFLOW.md) for the dev loop design |
 | `work/` *(ignored)* | Local 7 GB workspace — guest inputs, P-code, Ghidra projects, generated C, builds, reports, runtime scratch, extracted assets, and packaged app. See [the work layout](#work-directory-layout) |
 | `logs/` *(ignored)* | Build and runtime logs (`window-full-startup.log`, `window-startup.log`, `native-startup.log`) |
 
@@ -108,7 +107,7 @@ npm ci --prefix tools/assets/viewer
 npm --prefix tools/assets/viewer run dev
 ```
 
-Open [the local asset viewer](http://127.0.0.1:3060). It reads the SHA-256 manifest in `work/assets/extracted/`, where originals retain their archive-relative paths. Categories follow the assets' role, with separate filters for file type and group. For example, choose **Environment → Image / texture** for environment textures or **Interface → HUD** for the HUD files. **Save original** returns the extracted file. The [standalone viewer](tools/assets/viewer.html) is also available for browsing an ad hoc folder from the browser.
+Open [the local asset viewer](http://127.0.0.1:3060). It reads the SHA-256 manifest in `work/assets/extracted/`, where originals retain their archive-relative paths. Categories follow the assets' role, with separate filters for file type and group. For example, choose **Environment → Image / texture** for environment textures or **Interface → HUD** for the HUD files. **Save original** returns the extracted file. The [standalone viewer](recomp/tools/assets/viewer.html) is also available for browsing an ad hoc folder from the browser.
 
 With Pillow installed, `python3 tools/assets/extract_sar.py --previews-only` refreshes the PNG previews and adds original dimensions and encoding to the manifest. The previews fit within 512 × 512 pixels. For image work, decode a full-resolution master from the original DDS or SIF.
 
@@ -165,21 +164,21 @@ Use `--ui-base` with an existing patched `PC_UI.sar` to carry its title-screen u
 First verify your local toolchain and game data under `work/`:
 
 ```sh
-./scripts/recomp doctor
-./scripts/recomp status
+./recomp/scripts/recomp doctor
+./recomp/scripts/recomp status
 ```
 
 ### Common Commands
 
 | Command | Purpose |
 | --- | --- |
-| `./scripts/recomp run --to tutorial --full` | Incremental build + hands-free boot to tutorial + FPS/draw/fallback deltas |
-| `./scripts/recomp build --full` | Rebuild the full native host only, reporting object cache hits |
-| `./scripts/recomp verify --changed` | Offline native-vs-x86 differential test (Unicorn oracle) on changed TUs |
-| `./scripts/recomp verify --full --sample 100` | Seeded random verification sample across all 50k functions |
-| `./scripts/recomp explain <addr>` | Inspect original x86 instructions, call targets, generated C, and last verdict |
-| `./scripts/recomp promote --dry-run` | Preview hot fallback promotion candidates (use `--full` for production speed) |
-| `./scripts/recomp clean` | Clear rebuildable testlib/index caches without touching game data or generated C |
+| `./recomp/scripts/recomp run --to tutorial --full` | Incremental build + hands-free boot to tutorial + FPS/draw/fallback deltas |
+| `./recomp/scripts/recomp build --full` | Rebuild the full native host only, reporting object cache hits |
+| `./recomp/scripts/recomp verify --changed` | Offline native-vs-x86 differential test (Unicorn oracle) on changed TUs |
+| `./recomp/scripts/recomp verify --full --sample 100` | Seeded random verification sample across all 50k functions |
+| `./recomp/scripts/recomp explain <addr>` | Inspect original x86 instructions, call targets, generated C, and last verdict |
+| `./recomp/scripts/recomp promote --dry-run` | Preview hot fallback promotion candidates (use `--full` for production speed) |
+| `./recomp/scripts/recomp clean` | Clear rebuildable testlib/index caches without touching game data or generated C |
 
 ### Direct Launch Modes (`scripts/startup-probe`)
 
@@ -200,7 +199,7 @@ Useful environment flags: `SMR_BUILD_ONLY=1` (compile without launching), `SMR_T
 git worktree add ../smr-task -b task/name
 cd ../smr-task
 SMR_DATA_ROOT="/path/to/main/checkout/work" ./scripts/dev-setup
-./scripts/recomp doctor
+./recomp/scripts/recomp doctor
 ```
 
 ---
@@ -215,7 +214,7 @@ SMR_DATA_ROOT="/path/to/main/checkout/work" ./scripts/dev-setup
 - **Deferred HDR lighting:** `copy_tokens` in `vendor/macos-runtime/upstream/recomp/host/d3d9.c` now skips `OP_COMMENT` (`0xFFFE`) blocks instead of terminating early on `0x0000FFFF` inside D3DX `PRES` preshader comments.
 - **2D & 3D LUT texture loading:** `Unk_QueryInterface` rejects D3D9Ex IIDs (`IID_IDirect3DDevice9Ex`, `IID_IDirect3D9Ex`, `IID_IDirect3DSwapChain9Ex`) and cross-type texture queries so `d3dx9_43.dll` permits `D3DPOOL_MANAGED` loads (all 343 2D textures + 32×32×32 LUT). Added `IDirect3DVolumeTexture9` and `IDirect3DVolume9` (`GetLevelDesc`, `GetVolumeLevel`, `LockBox`, `UnlockBox`) with Metal `MTLTextureType3D` upload.
 - **sRGB & exposure:** Implemented hardware `_sRGB` texture views (`D3DSAMP_SRGBTEXTURE`) and sRGB render-target attachment views (`D3DRS_SRGBWRITEENABLE`) in `d3d9_metal.m`, fixing double-gamma overexposure across albedo textures and the 3D color-grading LUT.
-- **Performance:** Added native fast shims in `src/host/msvcr90.c` (`memset`, `memcpy`, `memmove`, `memcmp`, `strcmp`, `strncmp`, `_stricmp`, `_strnicmp`) that bypass guest `msvcr90.dll`, reducing DLL fallback roots from `251` to `217`.
+- **Performance:** Added native fast shims in `recomp/src/host/msvcr90.c` (`memset`, `memcpy`, `memmove`, `memcmp`, `strcmp`, `strncmp`, `_stricmp`, `_strnicmp`) that bypass guest `msvcr90.dll`, reducing DLL fallback roots from `251` to `217`.
 
 </details>
 
@@ -264,7 +263,7 @@ Keep `--extra config/smr-extra-entries.json` so re-emission preserves the `3,739
 <details>
 <summary><strong>Middleware Probe (<code>PhysXLoader.dll</code>)</strong></summary>
 
-Early validation extracted 33 leaf functions from `PhysXLoader.dll` (`0x10000000` image base, requiring [`patches/pe-image-base.patch`](patches/pe-image-base.patch)) and verified them against Unicorn (`10` pass, `15` flags-only, `8` untestable, `0` real mismatches):
+Early validation extracted 33 leaf functions from `PhysXLoader.dll` (`0x10000000` image base, requiring [`recomp/patches/pe-image-base.patch`](recomp/patches/pe-image-base.patch)) and verified them against Unicorn (`10` pass, `15` flags-only, `8` untestable, `0` real mismatches):
 
 ```sh
 set -e

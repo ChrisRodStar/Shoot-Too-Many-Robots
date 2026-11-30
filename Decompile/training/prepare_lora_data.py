@@ -14,8 +14,8 @@ import random
 from collections import defaultdict
 from pathlib import Path
 
-REPO = Path(__file__).resolve().parents[1]
-DATA = REPO / "training/data"
+REPO = Path(__file__).resolve().parents[2]
+DATA = REPO / "Decompile/training/data"
 SRC = DATA / "registry_pairs.jsonl"
 OUT = DATA / "lora"
 VALID_FRACTION = 0.15
@@ -87,7 +87,7 @@ def main() -> int:
 
     # Verified variants (alternative sources for the same bytes) are real
     # extra signal; fold them in when the generator has produced any.
-    variants = REPO / "training/data/variants.jsonl"
+    variants = REPO / "Decompile/training/data/variants.jsonl"
     if variants.exists():
         for line in variants.read_text().splitlines():
             try:

@@ -18,14 +18,14 @@ import json
 import sys
 from pathlib import Path
 
-REPO = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(REPO / "training"))
+REPO = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO / "Decompile/training"))
 sys.path.insert(0, str(REPO / "Decompile/tools/match"))
 
 import eval_generate  # noqa: E402
 
-PAIRS = REPO / "training/data/registry_pairs.jsonl"
-OUT = REPO / "training/data/variants.jsonl"
+PAIRS = REPO / "Decompile/training/data/registry_pairs.jsonl"
+OUT = REPO / "Decompile/training/data/variants.jsonl"
 MODEL = "mlx-community/Qwen2.5-Coder-7B-Instruct-4bit"
 SYSTEM = (
     "You reconstruct Microsoft Visual C++ 2008 source from x86 disassembly. "

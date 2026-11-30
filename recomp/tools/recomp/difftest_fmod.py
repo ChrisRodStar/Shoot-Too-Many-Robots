@@ -13,7 +13,7 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[2]
-WORK = ROOT / "work"
+WORK = ROOT.parent / "work"
 REPORTS = WORK / "reports"
 STACK_ARGS = 0x2fff8004
 DST, SRC = 0x20001000, 0x20002000

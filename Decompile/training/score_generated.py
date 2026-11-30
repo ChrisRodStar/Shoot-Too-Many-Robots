@@ -14,8 +14,8 @@ import json
 import sys
 from pathlib import Path
 
-REPO = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(REPO / "training"))
+REPO = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO / "Decompile/training"))
 sys.path.insert(0, str(REPO / "Decompile/tools/match"))
 
 import eval_generate  # noqa: E402
@@ -24,8 +24,8 @@ import eval_generate  # noqa: E402
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--generated", required=True)
-    ap.add_argument("--set", default=str(REPO / "training/golden/set.json"))
-    ap.add_argument("--out", default=str(REPO / "training/golden/last_score.json"))
+    ap.add_argument("--set", default=str(REPO / "Decompile/training/golden/set.json"))
+    ap.add_argument("--out", default=str(REPO / "Decompile/training/golden/last_score.json"))
     args = ap.parse_args()
 
     gen = {r["address"]: r["text"] for r in json.loads(Path(args.generated).read_text())}

@@ -15,9 +15,9 @@ import hashlib
 import json
 from pathlib import Path
 
-REPO = Path(__file__).resolve().parents[1]
-VALID = REPO / "training/data/lora/valid_full.jsonl"
-OUT = REPO / "training/golden"
+REPO = Path(__file__).resolve().parents[2]
+VALID = REPO / "Decompile/training/data/lora/valid_full.jsonl"
+OUT = REPO / "Decompile/training/golden"
 N = 40
 
 

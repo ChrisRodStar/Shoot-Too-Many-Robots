@@ -18,7 +18,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-WORK = ROOT / "work"
+WORK = ROOT.parent / "work"
 DYLD = WORK / "build" / "window-host-full" / "libfnv-differential.dylib"
 REPORTS = WORK / "reports"
 DIFFTEST = ROOT / "tools" / "recomp" / "difftest_full.py"

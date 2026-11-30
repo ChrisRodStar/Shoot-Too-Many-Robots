@@ -17,7 +17,7 @@ from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-WORK = ROOT / "work"
+WORK = ROOT.parent / "work"
 VENDOR = ROOT / "vendor"
 RUNTIME = VENDOR / "macos-runtime"
 UPSTREAM = RUNTIME / "upstream" / "recomp"
