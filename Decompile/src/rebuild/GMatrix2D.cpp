@@ -1,17 +1,9 @@
-/* Rebuilt unit inferred as GMatrix2D.cpp.
- * Assembled from worker shards by tools/rebuild/unit_assembly.py;
- * every entry below still verifies byte-identically. */
+#include "rebuild/GMatrix2D.h"
 
-
-
-/* 0x005deaf0 4B @FUN_005deaf0@8 */
-float __fastcall FUN_005deaf0(unsigned char *self, int unused) {
-    (void)unused;
-    return *(float *)(self + 0x8);
+float GMatrix2D::GetX() {
+    return m[0][2];
 }
 
-/* 0x005deb00 4B @FUN_005deb00@8 */
-float __fastcall FUN_005deb00(unsigned char *self, int unused) {
-    (void)unused;
-    return *(float *)(self + 0x14);
+float GMatrix2D::GetY() {
+    return m[1][2];
 }

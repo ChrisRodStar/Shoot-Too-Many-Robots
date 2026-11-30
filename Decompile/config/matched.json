@@ -6554,26 +6554,30 @@
     {
       "address": "0x005deaf0",
       "size": 4,
-      "symbol": "@FUN_005deaf0@8",
+      "symbol": "?GetX@GMatrix2D@@QAEMXZ",
       "source": "src/rebuild/GMatrix2D.cpp",
-      "kind": "field_accessor",
+      "kind": "method",
       "flags": [
         "/O2",
-        "/TC",
-        "/MD"
-      ]
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "note": "GMatrix2D::GetX against include/rebuild/GMatrix2D.h (2x3 affine, row-major)"
     },
     {
       "address": "0x005deb00",
       "size": 4,
-      "symbol": "@FUN_005deb00@8",
+      "symbol": "?GetY@GMatrix2D@@QAEMXZ",
       "source": "src/rebuild/GMatrix2D.cpp",
-      "kind": "field_accessor",
+      "kind": "method",
       "flags": [
         "/O2",
-        "/TC",
-        "/MD"
-      ]
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "note": "GMatrix2D::GetY against include/rebuild/GMatrix2D.h (2x3 affine, row-major)"
     },
     {
       "address": "0x005df560",

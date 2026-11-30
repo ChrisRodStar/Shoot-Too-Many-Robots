@@ -47,7 +47,9 @@ python3 Decompile/tools/rebuild/unit_assembly.py --unit GMatrix2D.cpp
 It extracts each matched function's source from its worker shard, writes
 `src/rebuild/<Unit>.cpp`, repoints the registry entries and runs the full
 verifier; on any diff it restores the registry and deletes the file. The first
-unit assembled this way is `GMatrix2D.cpp` (two accessors).
+unit assembled this way is `GMatrix2D.cpp` (two accessors). Those two are now
+hand-written against `include/rebuild/GMatrix2D.h` instead: a real 2x3 affine
+class with named fields, verified byte-identically.
 
 ## Migration order
 
