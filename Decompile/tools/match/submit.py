@@ -33,6 +33,7 @@ sys.path.insert(0, str(HERE))
 import score as scoremod  # noqa: E402
 from cache import compile_repo  # noqa: E402
 from coff import Coff, undecorate  # noqa: E402
+from lint_source import lint as lint_source  # noqa: E402
 from compare import compare_one, norm_addr  # noqa: E402
 from pe import PE  # noqa: E402
 from symbols import Resolver  # noqa: E402
@@ -159,6 +160,13 @@ def main() -> int:
                 print(f"    original  [{first['orig_index']}] {first['orig'] or '<end>'}")
                 print(f"    candidate [{first['cand_index']}] {first['cand'] or '<end>'}")
         return 1
+
+    lint = lint_source(source.read_text(encoding="utf-8", errors="replace"), symbol, addr)
+    if not lint["ok"]:
+        print("REFUSED by lint: " + "; ".join(lint["errors"]))
+        return 1
+    if lint["warnings"]:
+        print("  lint note: " + "; ".join(lint["warnings"]))
 
     fragment_path = ROOT / "work/dev/match" / f"{args.tag}.json"
     fragment_path.parent.mkdir(parents=True, exist_ok=True)

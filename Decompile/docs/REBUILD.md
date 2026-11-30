@@ -63,6 +63,26 @@ large fraction of the tree at once. This is the list to work down for linkabilit
    compare the final binary. Some modules were `/GL`+LTCG and are documented as
    evidence-only, not per-unit reproducible.
 
+## Source standards (adopted from f3/f4decomp)
+
+These projects reconstruct the same way we do, and their standards catch the
+failure modes that silently rot a tree:
+
+* **One name, one address.** `config/symbols.json` binds every name; a new
+  submission that reuses a bound name for another address is refused by
+  `lint_source.py`, which `submit.py` runs before writing a fragment.
+* **No decompiler leftovers in new code** (`undefined4`, `CONCAT44`, `uVar1`,
+  `param_1`, `local_1c`, `in_EAX`). Warned and recorded, since older entries
+  predate the rule.
+* **No codegen steering pragmas** (`#pragma optimize/intrinsic/function`).
+  `_ReadWriteBarrier` remains allowed as a last resort but is debt.
+* **No model/tool names or internal paths in comments** — hard refusal.
+* **Assembly is debt, not a solution.** `coverage.py` reports it: currently
+  **9,423 functions / 89,074 bytes = 55% of matched bytes** are
+  `asm_verified`/funclet entries and need C rewrites.
+* **Matched in its real unit.** One source file is one unit; `verify.py`
+  recompiles each source with every function it defines.
+
 ## Rules that keep the rebuild honest
 
 * A function counts only when `Decompile/tools/match/verify.py` passes.

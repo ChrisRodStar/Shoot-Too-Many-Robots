@@ -56,6 +56,13 @@ def main() -> int:
                         ((t, m, n) for t, m, n in rows)),
                        reverse=True)
 
+    from collections import Counter
+    reg_entries = json.loads((DEC / "config/matched.json").read_text())["functions"]
+    debt_kinds = ("asm_verified", "eh_funclet", "unwind_funclet")
+    debt = [e for e in reg_entries if e.get("kind") in debt_kinds]
+    debt_bytes = sum(e["size"] for e in debt)
+    by_kind = Counter(e.get("kind", "") for e in reg_entries)
+
     out = {
         "functions": len(funcs),
         "matched_functions": len(matched),
@@ -63,6 +70,10 @@ def main() -> int:
         "matched_bytes": mb,
         "function_percent": round(100 * len(matched) / max(1, len(funcs)), 2),
         "byte_percent": round(100 * mb / max(1, total_b), 3),
+        "asm_debt_functions": len(debt),
+        "asm_debt_bytes": debt_bytes,
+        "asm_debt_percent_of_matched": round(100 * debt_bytes / max(1, mb), 1),
+        "kinds": dict(by_kind.most_common()),
         "banks": [{"bank": n, "total": t, "matched": m,
                    "percent": round(100 * m / max(1, t), 2)}
                   for t, m, n in sorted(rows, key=lambda r: r[2])],
@@ -73,6 +84,8 @@ def main() -> int:
 
     print(f"rebuild coverage: {mb:,} / {total_b:,} bytes = {out['byte_percent']}% of .text")
     print(f"                  {len(matched):,} / {len(funcs):,} functions = {out['function_percent']}%")
+    print(f"assembly debt: {len(debt):,} functions, {debt_bytes:,} bytes "
+          f"({out['asm_debt_percent_of_matched']}% of matched bytes)")
     print("\nlargest remaining banks (bytes left):")
     for left, name in remaining[: args.top]:
         t, m, _ = next(r for r in rows if r[2] == name)
