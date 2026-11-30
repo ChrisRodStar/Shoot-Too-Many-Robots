@@ -49,14 +49,19 @@ PAGE = r"""<!doctype html>
   button { padding: 0 20px; border-radius: 8px; border: 1px solid #2b3a55; background: #1b2333;
            color: inherit; font: inherit; cursor: pointer; }
   button:disabled { opacity: .45; cursor: default; }
-  input[type=text] { flex: 1; background: #14171e; color: inherit; border: 1px solid #242833;
+  input[type=text], select { background: #14171e; color: inherit; border: 1px solid #242833;
                      border-radius: 8px; padding: 7px 10px; font: inherit; font-size: 13px; }
+  input[type=text] { flex: 1; }
   #sysbar { padding: 10px 18px 0; display: flex; gap: 8px; align-items: center; }
   #sysbar label { font-size: 12px; color: #8b93a7; white-space: nowrap; }
 </style>
 <header><b>smr-big</b><span id="model"></span><span id="state">connecting…</span></header>
-<div id="sysbar"><label>system</label>
-  <input type="text" id="sys" value="You are a reverse engineer. Reconstruct Microsoft Visual C++ 2008 source from x86 disassembly. Answer with one function definition and nothing else.">
+<div id="sysbar"><label>mode</label>
+  <select id="mode">
+    <option value="chat" selected>chat</option>
+    <option value="re">reverse-engineer</option>
+  </select>
+  <input type="text" id="sys" value="" placeholder="optional system prompt">
 </div>
 <div id="log"></div>
 <footer>
@@ -66,8 +71,19 @@ PAGE = r"""<!doctype html>
 <script>
 const log = document.getElementById('log'), input = document.getElementById('in');
 const send = document.getElementById('send'), state = document.getElementById('state');
-const sys = document.getElementById('sys');
+const sys = document.getElementById('sys'), mode = document.getElementById('mode');
 let messages = [];
+
+const RE_PROMPT = 'You are a reverse engineer. Reconstruct Microsoft Visual C++ 2008 ' +
+  'source from x86 disassembly. Answer with one function definition and nothing else: ' +
+  'no prose, no fences. The definition must compile with MSVC 2008 (/O2, /MD) and ' +
+  'produce exactly the given bytes.';
+
+function applyMode() {
+  sys.value = mode.value === 're' ? RE_PROMPT : '';
+}
+mode.onchange = applyMode;
+applyMode();
 
 document.getElementById('model').textContent = '';
 fetch('api/health').then(r => r.json()).then(d => {
