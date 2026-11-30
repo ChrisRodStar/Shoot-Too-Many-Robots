@@ -142,7 +142,36 @@ destructor, and duplicate classes such as `FxFactory` have no unique owner).
 A bare vtable store is **not** evidence of a constructor. Plain destructors
 store their class vtable at entry too, so a function that writes a vtable and
 then frees members cannot be told apart from a constructor from the body
-alone; constructor naming is therefore not attempted from vtable stores.
+alone. What separates them is the *order* of the stores, once the RTTI
+hierarchy is known.
+
+### Names from vtable store order
+
+`analyze_vtables.py` also writes `build/<module>/base_classes.csv`: for every
+class, the base classes listed by its `ClassHierarchyDescriptor` (the full
+array, direct and indirect). With that hierarchy, a sequence of offset-0 vtable
+stores is read directionally:
+
+* base → derived is construction; the function is `Class::Class` for the
+  **last** vtable stored.
+* derived → base is destruction, with the vptr reverted for the base
+  destructor; the function is `Class::~Class` for the **first** vtable stored.
+
+A function is classified only when every class in its sequence is an RTTI base
+of the final (or first) class in that direction, and only if the opposite
+direction fails. One store is not enough — it stays unnamed. Rows are dropped
+when two functions would share the new name (overloads) or when the name
+already exists. `config/vtable_ctor_dtor_names.csv` records 141 of them and is
+applied with:
+
+```sh
+python3 Decompile/tools/apply_names.py \
+    --map Decompile/config/vtable_ctor_dtor_names.csv --source vtable:ctor-order
+```
+
+The decompiled body is not used to decide; the direction comes from the RTTI
+hierarchy, so the method cannot label an assignment operator or a re-init
+function that happens to store one vtable.
 
 ### Per-function record
 
@@ -167,8 +196,9 @@ Every function has a JSON record (`build/game/functions.jsonl`):
 
 ### What is not recovered
 
-- **No PDB.** The image retains the PDB *path* but no symbol table. 43,095 of
-  46,458 functions still have no name after vtable naming.
+- **No PDB.** The image retains the PDB *path* but no symbol table. 42,822 of
+  46,458 functions still have no name after vtable naming, RPC registration,
+  and store-order separation.
 - **200 exports.** The image exports the Seoul Engine API surface; those names
   are real and are already applied by Ghidra.
 - **RTTI/vtables.** Ghidra's MSVC RTTI analysis names classes, vtables and some

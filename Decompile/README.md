@@ -11,10 +11,12 @@ to play it, and nothing here is playable.
 
 > **Status: reference decompilation, not a matching build yet.**
 > All 46,458 functions in the game's `.text` block have been exported as C by
-> Ghidra 12.2; 4 of them fail the decompiler and are marked in place. 3,363
-> functions carry names: 513 from the executable's 200 Seoul Engine exports
-> plus Ghidra RTTI, and 2,850 recovered from **608 RTTI vtables across 527
-> classes** (class/slot labels, recorded as guesses). The other 43,095 are
+> Ghidra 12.2; 4 of them fail the decompiler and are marked in place. 3,636
+> functions carry names: 513 read from the executable's 200 Seoul Engine
+> exports, 2,739 class/slot labels recovered from **608 RTTI vtables across 527
+> classes** (recorded as guesses), 252 from vtable store evidence (111 scalar
+> deleting destructors at slot 0 and 141 constructors/destructors separated by
+> RTTI store order), and 132 from RPC registration. The other 42,822 are
 > `FUN_` placeholders. The 6 Steam-packer stubs in `.bind` are deliberately
 > excluded. **365 functions (34,245 bytes) have been rebuilt byte-identical** with
 > MSVC 2008, which now runs under Wine/Docker. They include 149 tail-call thunks,
@@ -152,12 +154,14 @@ much is actually unknown. See [docs/METHOD.md](docs/METHOD.md).
 
 - **200 exports** name the Seoul Engine API surface (`GSystem`, `GMatrix3D`,
   `GSysFile`, `GThread`, `GImage`, …). These are real names.
-- **RTTI and vtables** contribute constructors, destructors, class scopes and
-  **2,850 class/slot virtual-function labels** across 608 vtables
+- **RTTI and vtables** contribute class scopes and
+  **2,739 class/slot virtual-function labels** across 608 vtables
   (`GSysAlloc::vfunc_04`, `Player::vfunc_01`). These are labelled guesses,
-  not original names.
+  not original names. Separately, 252 names come from vtable store evidence:
+  111 scalar deleting destructors at slot 0, and 141 ctors/dtors separated by
+  RTTI store order.
 - **UI/script keys** such as `lobby_quickmatch_searching` are indexed per
-  function and are the best lead for the remaining 43,095 placeholders.
+  function and are the best lead for the remaining 42,822 placeholders.
 - **RPC method strings** such as `SomervilleGameApp::ClientLevelStarted`
   describe the multiplayer protocol, but this pool is unreferenced in the
   image; mapping it to handlers needs the RPC dispatch table.
@@ -170,7 +174,7 @@ much is actually unknown. See [docs/METHOD.md](docs/METHOD.md).
 
 ### What is not known
 
-- Original function names for 92.8% of the code.
+- Original function names for 92.2% of the code.
 - Original struct layouts, enums, and class hierarchies beyond RTTI basics.
 - Original source file boundaries and compiler flags.
 - Whether most Ghidra bodies compile to the original bytes (211 tested, mostly

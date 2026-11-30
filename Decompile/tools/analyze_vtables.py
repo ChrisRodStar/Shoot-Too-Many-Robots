@@ -5,6 +5,7 @@ Writes, under build/<module>/:
   vtables.csv       vtable VA, class, number of slots
   vtable_slots.csv  vtable VA, class, slot index, function VA, current name
   vtable_names.csv  function VA, proposed Class::vfunc_XX (unnamed functions only)
+  base_classes.csv  class, direct base class (from the RTTI hierarchy array)
 
 The scanner understands the x86 MSVC RTTI layout:
 
@@ -79,7 +80,7 @@ def main() -> int:
             descriptors[va - 8] = name
 
     # --- complete object locators ---
-    locators: dict[int, tuple[int, str]] = {}
+    locators: dict[int, tuple[int, str, int]] = {}
     for s in pe.sections:
         if not s.raw_size:
             continue
@@ -96,7 +97,40 @@ def main() -> int:
             # x86 locators may carry pSelf == 0; when it is present it must be exact.
             if self_va not in (0, col_va):
                 continue
-            locators[col_va] = (td, descriptors[val])
+            locators[col_va] = (td, descriptors[val], _cd2)
+
+    # --- class hierarchy (locator+16 -> ClassHierarchyDescriptor) ---
+    # CHD: +8 numBaseClasses, +12 pBaseClassArray; each entry is a
+    # BaseClassDescriptor with the TypeDescriptor VA at +0.  The array holds
+    # every base class, direct and indirect, not just the immediate one.
+    def va_u32(va: int) -> int | None:
+        try:
+            off = pe.rva_to_off(va - base)
+        except ValueError:
+            return None
+        if off < 0 or off + 4 > len(pe.data):
+            return None
+        return u32(pe.data, off)
+
+    hierarchy: dict[str, set[str]] = {}
+    for col_va, (_td, raw, chd_va) in locators.items():
+        cls = readable_class(raw)
+        if not chd_va:
+            continue
+        num = va_u32(chd_va + 8)
+        arr = va_u32(chd_va + 12)
+        if not num or not arr or num > 64:
+            continue
+        bases = hierarchy.setdefault(cls, set())
+        for i in range(num):
+            bcd = va_u32(arr + 4 * i)
+            if not bcd:
+                continue
+            td = va_u32(bcd)
+            if td in descriptors:
+                name = readable_class(descriptors[td])
+                if name != cls:
+                    bases.add(name)
 
     # --- vtables (pointer immediately after a locator pointer) ---
     vtables: dict[int, tuple[str, list[int]]] = {}
@@ -120,7 +154,7 @@ def main() -> int:
                 slots.append(fn)
             if not slots:
                 continue
-            td, raw = locators[val]
+            td, raw, _chd = locators[val]
             vtables[vt_va] = (readable_class(raw), slots)
 
     # --- current function names ---
@@ -159,6 +193,13 @@ def main() -> int:
         w.writerow(["address", "current_name", "proposed_name", "vtable_class"])
         for fn, prop in sorted(proposed.items()):
             w.writerow([f"0x{fn:08x}", names.get(fn, ""), prop, prop.split("::")[0]])
+
+    with (build / "base_classes.csv").open("w", newline="", encoding="utf-8") as fh:
+        w = csv.writer(fh)
+        w.writerow(["class", "base"])
+        for cls, bases in sorted(hierarchy.items()):
+            for b in sorted(bases):
+                w.writerow([cls, b])
 
     classes = {cls for cls, _ in vtables.values()}
     hits = sum(1 for r in slot_rows if r[3] in proposed)
