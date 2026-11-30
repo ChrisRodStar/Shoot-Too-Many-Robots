@@ -47,7 +47,7 @@ export function LiveRefresh() {
     <span className="refresh-control">
       <span className={`live-status${watching ? ' is-live' : ''}`}>
         <span className="status-dot" aria-hidden="true" />
-        {watching ? 'LIVE WATCH' : 'POLL 30S'}
+        {watching ? 'Live' : 'Polling'}
       </span>
       <button
         type="button"
@@ -56,7 +56,7 @@ export function LiveRefresh() {
         disabled={isPending}
         aria-label="Refresh decompilation progress now"
       >
-        {isPending ? 'SYNCING…' : 'REFRESH'}
+        {isPending ? 'Refreshing…' : 'Refresh'}
       </button>
     </span>
   );
