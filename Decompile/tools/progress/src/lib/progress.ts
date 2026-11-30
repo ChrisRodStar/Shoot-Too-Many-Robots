@@ -137,6 +137,7 @@ export interface ReconstructionReport {
   scope: { functions: number; bytes: number };
   matched: { functions: number; bytes: number; functionPercent: number; bytePercent: number };
   bands: Array<{ band: string; functions: number; bytes: number; matchedBytes: number }>;
+  attributed: { compilerGeneratedFunctions: number; compilerGeneratedBytes: number; cBytes: number };
   daily: Array<{ day: string; functions: number; bytes: number }>;
 }
 
@@ -777,6 +778,7 @@ function readReconstructionReport(root: string): ReconstructionReport | null {
       scope: { functions: number; bytes: number };
       matched: { functions: number; bytes: number; function_percent: number; byte_percent: number };
       bands: Array<{ band: string; functions: number; bytes: number; matched_bytes: number }>;
+      attributed: { compiler_generated_functions: number; compiler_generated_bytes: number; c_function_bytes: number };
       daily: Array<{ day: string; functions: number; bytes: number }>;
     };
     return {
@@ -786,6 +788,11 @@ function readReconstructionReport(root: string): ReconstructionReport | null {
         bytes: raw.matched.bytes,
         functionPercent: raw.matched.function_percent,
         bytePercent: raw.matched.byte_percent,
+      },
+      attributed: {
+        compilerGeneratedFunctions: raw.attributed?.compiler_generated_functions ?? 0,
+        compilerGeneratedBytes: raw.attributed?.compiler_generated_bytes ?? 0,
+        cBytes: raw.attributed?.c_function_bytes ?? 0,
       },
       bands: (raw.bands ?? []).map((b) => ({
         band: b.band, functions: b.functions, bytes: b.bytes, matchedBytes: b.matched_bytes,

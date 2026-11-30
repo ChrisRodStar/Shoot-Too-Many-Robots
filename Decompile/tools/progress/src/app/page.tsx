@@ -358,6 +358,12 @@ export default function Page() {
             <p className="hero-left">
               {formatInt(totals.functions - verifiedCount)} functions ·{' '}
               {formatInt(totals.bytes - verifiedBytes)} bytes left
+              {data.report ? (
+                <>
+                  {' '}· {formatInt(data.report.attributed.compilerGeneratedBytes)} B of the
+                  matched bytes are compiler-generated debt
+                </>
+              ) : null}
             </p>
             <a className="registry-link" href="#registry">Browse match registry <span aria-hidden="true">↓</span></a>
           </div>
