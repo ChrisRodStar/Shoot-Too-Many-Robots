@@ -1,0 +1,5 @@
+address,new_name,initializer,name_string,descriptor,registration_call
+0x005ab400,KillboxWaveEventComponent::StartWave,0x009b8d50,0x009e1190,0x00add078,0x00512c29
+0x005ab660,KillboxWaveEventComponent::EndWave,0x009b8d70,0x009e11b8,0x00add080,0x00512c44
+0x005ac270,EnableDisableCollisionEventComponent::ClientActivate,0x009b8d10,0x009e1120,0x00add0fc,0x00512bf3
+0x005ac280,EnableDisableCollisionEventComponent::ServerActivate,0x009b8d30,0x009e1158,0x00add100,0x00512c0e
