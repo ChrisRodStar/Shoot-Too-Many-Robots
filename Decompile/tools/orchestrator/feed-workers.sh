@@ -57,6 +57,13 @@ if [ "$used" -ge "$cap" ]; then
   exit 0
 fi
 
+# --- keep shards fed --------------------------------------------------------
+# A worker may only match addresses in its partition file, so an exhausted file
+# turns every feed into a wasted "blocked" reply. Top up before feeding; this is
+# a no-op when the file already has open addresses.
+python3 "$repo/Decompile/tools/orchestrator/refresh-partitions.py" --target 100 \
+  >>"$log" 2>&1
+
 # --- worker list -----------------------------------------------------------
 thread_file="$repo/work/dev/feed-workers.threads"
 python3 - "$state_file" >"$thread_file" 2>/dev/null <<'PY'
@@ -77,7 +84,7 @@ if [ ! -s "$thread_file" ]; then
 fi
 
 # --- stall brake: no commit across 8 feeds ---------------------------------
-head_now=$(git -C "$repo" rev-parse --short HEAD 2>/dev/null || echo none)
+head_now=$(shasum -a 256 "$repo/Decompile/config/matched.json" 2>/dev/null | cut -c1-12 || echo none)
 head_file="$repo/work/dev/feed-workers.head"
 stale_file="$repo/work/dev/feed-workers.stale"
 if [ "$head_now" = "$(cat "$head_file" 2>/dev/null || echo none)" ]; then
@@ -88,7 +95,7 @@ else
 fi
 printf '%s' "$n" >"$stale_file"
 if [ "$n" -ge 8 ]; then
-  say "paused: $n feeds since last commit (HEAD $head_now)"
+  say "paused: $n feeds since the registry last changed ($head_now)"
   exit 0
 fi
 

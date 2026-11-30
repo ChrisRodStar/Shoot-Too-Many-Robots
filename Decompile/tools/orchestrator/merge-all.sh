@@ -24,7 +24,17 @@ trap 'rmdir "$lock" 2>/dev/null || true' EXIT
 
 cd "$repo" || exit 0
 
-tags="${SMR_MERGE_TAGS:-w1 w2 w3}"
+if [ -n "${SMR_MERGE_TAGS:-}" ]; then
+  tags="$SMR_MERGE_TAGS"
+else
+  # Follow the active worker list, not a hardcoded tag set: after a rotation the
+  # live shards can be w4/w5/w6 and their fragments would be silently ignored.
+  tags=$(python3 -c "
+import json
+print(' '.join(w['tag'] for w in json.load(open('$repo/work/dev/orchestration.json'))['workers']))
+" 2>/dev/null)
+  [ -z "$tags" ] && tags="w1 w2 w3"
+fi
 # Drop duplicates against the registry first: a partition generated before the
 # last merge can leave an already-registered address in a fragment, and merge.py
 # refuses the whole batch over it.
