@@ -406,6 +406,42 @@ export default function Page() {
           </details>
         </section>
 
+        <section className="section" id="units" aria-labelledby="units-title">
+          <div className="section-head">
+            <div>
+              <h2 id="units-title" className="section-title">Units to rebuild</h2>
+            </div>
+          </div>
+          <div className="table-wrap">
+            <table className="unit-table">
+              <thead>
+                <tr>
+                  <th>Unit</th>
+                  <th>Functions</th>
+                  <th>Matched</th>
+                  <th>Bytes left</th>
+                  <th>Done</th>
+                </tr>
+              </thead>
+              <tbody>
+                {data.units.map((u) => (
+                  <tr key={u.name}>
+                    <td className="unit-name">{u.name}</td>
+                    <td>{formatInt(u.functions)}</td>
+                    <td>{formatInt(u.matched)}</td>
+                    <td>{formatInt(u.bytes - u.matchedBytes)}</td>
+                    <td>{formatPercent(u.percent, 1)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="rail-note">
+            Inferred from recovered names and the call graph. A unit is done when its functions
+            live in src/rebuild as one C++ file and still verify byte-exactly.
+          </p>
+        </section>
+
         <Explorer
           banks={banks}
           functions={matchedFunctions}

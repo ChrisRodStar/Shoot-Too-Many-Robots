@@ -213,3 +213,8 @@ footer { border-top: 1px solid var(--line); padding: 16px 0 30px; }
   .hero { margin-top: 16px; }
   .readout-value { font-size: clamp(57px, 22vw, 112px); }
 }
+
+.unit-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.unit-table th { text-align: left; font-family: var(--ui); text-transform: uppercase; letter-spacing: .08em; font-size: 10px; color: var(--muted); padding: 6px 10px; border-bottom: 1px solid var(--line); }
+.unit-table td { padding: 7px 10px; border-bottom: 1px solid var(--line); }
+.unit-table .unit-name { font-family: var(--mono); }

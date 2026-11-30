@@ -25,6 +25,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+from lint_source import lint as lint_source
+
 HERE = Path(__file__).resolve().parent          # Decompile/tools/match
 ROOT = HERE.parents[2]                          # repository root
 REG = ROOT / "Decompile/config/matched.json"
@@ -83,6 +85,15 @@ def main() -> int:
                     problems.append(f"{tag}: {addr} conflicts with registry "
                                     f"({existing[addr]['symbol']} vs {e['symbol']})")
                 continue
+            lint = lint_source(src.read_text(encoding="utf-8", errors="replace"),
+                               e["symbol"], e["address"])
+            if not lint["ok"]:
+                problems.append(f"{tag}: {addr} refused by source lint: "
+                                + "; ".join(lint["errors"]))
+                continue
+            if lint["warnings"]:
+                print(f"  ~ {addr} lint: " + "; ".join(lint["warnings"]), file=sys.stderr)
+
             previous = symbols.get(e["symbol"])
             if previous and (previous["source"] != e["source"]
                              or previous.get("flags") != e.get("flags")):

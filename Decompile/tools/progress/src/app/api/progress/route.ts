@@ -84,6 +84,7 @@ export async function GET() {
             generatedAt: data.link.generatedAt,
           }
         : null,
+      units: data.units,
       kinds: data.kinds,
       goal: data.plan
         ? {

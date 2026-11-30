@@ -115,6 +115,7 @@ export interface ProgressData {
   agent: AgentStatus;
   quota: QuotaStatus | null;
   link: LinkReport | null;
+  units: UnitProgress[];
   verification: VerificationSummary | null;
   plan: FamilyPlan | null;
 }
@@ -128,6 +129,16 @@ export interface LinkReport {
   dataSymbols: number;
   topMissingGame: Array<[string, number]>;
   generatedAt: string;
+}
+
+/** One inferred source unit from config/units.json, recomputed live. */
+export interface UnitProgress {
+  name: string;
+  functions: number;
+  matched: number;
+  bytes: number;
+  matchedBytes: number;
+  percent: number;
 }
 
 /** OpenRouter's free-model allowance, cached by tools/orchestrator/quota.py. */
@@ -745,6 +756,57 @@ function readLinkReport(root: string): LinkReport | null {
   }
 }
 
+export function unitsPath(root: string): string {
+  return path.join(root, 'config', 'units.json');
+}
+
+/** Top units by bytes left; the scoreboard for the moddable rebuild. */
+function readUnits(root: string): UnitProgress[] {
+  const file = unitsPath(root);
+  if (!existsSync(file)) return [];
+  try {
+    const raw = JSON.parse(readFileSync(file, 'utf8')) as {
+      units?: Array<{ name: string; functions?: string[]; bytes?: number }>;
+    };
+    const matched = new Set<string>();
+    const sizes = new Map<string, number>();
+    const reg = JSON.parse(readFileSync(path.join(root, 'config', 'matched.json'), 'utf8')) as {
+      functions?: Array<{ address: string; size: number }>;
+    };
+    for (const e of reg.functions ?? []) {
+      const a = e.address.toLowerCase();
+      matched.add(a);
+      sizes.set(a, e.size);
+    }
+    const rows: UnitProgress[] = (raw.units ?? []).map((u) => {
+      const fns = u.functions ?? [];
+      let mbytes = 0;
+      let mcount = 0;
+      for (const a of fns) {
+        if (matched.has(a.toLowerCase())) {
+          mcount += 1;
+          mbytes += sizes.get(a.toLowerCase()) ?? 0;
+        }
+      }
+      const bytes = u.bytes ?? 0;
+      return {
+        name: u.name,
+        functions: fns.length,
+        matched: mcount,
+        bytes,
+        matchedBytes: mbytes,
+        percent: bytes > 0 ? (mbytes / bytes) * 100 : 0,
+      };
+    });
+    return rows
+      .filter((u) => !u.name.startsWith('misc/'))
+      .sort((a, b) => b.bytes - b.matchedBytes - (a.bytes - a.matchedBytes))
+      .slice(0, 12);
+  } catch {
+    return [];
+  }
+}
+
 function buildProgress(root: string): ProgressResult {
   const buildDir = path.join(root, 'build', 'game');
   const configDir = path.join(root, 'config');
@@ -952,6 +1014,7 @@ function buildProgress(root: string): ProgressResult {
     agent: readAgentStatus(root),
     quota: readQuota(root),
     link: readLinkReport(root),
+    units: readUnits(root),
     verification: readVerificationSummary(root),
     plan,
   };
@@ -987,6 +1050,9 @@ export function loadProgress(): ProgressResult {
 
   const quotaFile = quotaPath(root);
   if (existsSync(quotaFile)) watched.push(quotaFile);
+
+  const unitsFile = unitsPath(root);
+  if (existsSync(unitsFile)) watched.push(unitsFile);
 
   const linkFile = linkReportPath(root);
   if (existsSync(linkFile)) watched.push(linkFile);

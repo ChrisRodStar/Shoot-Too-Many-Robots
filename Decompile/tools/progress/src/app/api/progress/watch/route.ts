@@ -7,6 +7,7 @@ export const runtime = 'nodejs';
 
 const WATCHED = new Set([
   'matched.json',
+  'units.json',
   'project.json',
   'functions.jsonl',
   'vtables.csv',
