@@ -1,7 +1,8 @@
 # Qwen3.8 Flash Next Coder — fixed Colab G4 run
 
 Paste each block into its own Colab cell, in order. Requires **G4** (96 GB).
-Patched from the original: 2x16K context, arch autodetect, `-j 32`, fixed key `smr-bench`, cloudflared tunnel.
+Patched: 2x16K context, arch autodetect, -j 32, key `smr-bench`, cloudflared tunnel,
+Hugging Face token (from Drive `SMR/hf.token` or Colab Secret `HF_TOKEN`) + hf_transfer.
 
 # Qwen3.8 Flash Next Coder — Colab G4
 Interactive inference with llama.cpp, 3 parallel requests, 32K tokens per request. Select **Runtime → Change runtime type → G4 GPU**, High-RAM if available. Run the cells in order. This is a prepared, statically validated notebook; GPU execution and throughput have not been tested. Colab compute units are consumed while the runtime is allocated. Use paid interactive compute, not a public hosted service. [Model card](https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF) · [Server docs](https://github.com/ggml-org/llama.cpp/tree/master/tools/server) · [Colab FAQ](https://research.google.com/colaboratory/faq.html).
@@ -50,6 +51,13 @@ if _tok:
     os.environ['HF_TOKEN'] = _tok
     os.environ['HUGGING_FACE_HUB_TOKEN'] = _tok
 print('HF token:', 'loaded' if _tok else 'not found (public downloads only)')
+
+# Faster parallel downloads (hf_transfer) when the token is present.
+if _tok:
+    os.environ['HF_HUB_ENABLE_HF_TRANSFER'] = '1'
+    import subprocess as _sp
+    _sp.run(['pip','install','-q','hf_transfer'])
+print('hf_transfer:', os.environ.get('HF_HUB_ENABLE_HF_TRANSFER', 'off'))
 ```
 
 ## 2. Build the CUDA inference server
@@ -81,7 +89,9 @@ Approximately 58.4 GB. Files live on the temporary runtime disk. Downloads can r
 ### Cell 7 — code
 ```python
 from huggingface_hub import snapshot_download
-snapshot_download(repo_id=REPO, local_dir=str(MODEL_DIR), allow_patterns=['IQ1_M/*.gguf'])
+snapshot_download(repo_id=REPO, local_dir=str(MODEL_DIR),
+                  allow_patterns=['IQ1_M/*.gguf'],
+                  token=os.environ.get('HF_TOKEN'))
 first = list(MODEL_DIR.glob('IQ1_M/*-00001-of-00002.gguf'))
 second = list(MODEL_DIR.glob('IQ1_M/*-00002-of-00002.gguf'))
 assert len(first)==len(second)==1, 'Both model shards must exist.'
