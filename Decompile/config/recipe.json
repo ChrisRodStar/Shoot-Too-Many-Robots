@@ -9835,12 +9835,6 @@
      "inferred_unit": "D3D9Device.cpp"
     },
     {
-     "address": "0x005deaf0",
-     "size": 4,
-     "name": "@FUN_005deaf0@8",
-     "inferred_unit": "GMatrix2D.cpp"
-    },
-    {
      "address": "0x005f9410",
      "size": 4,
      "name": "@FUN_005f9410@8",
@@ -9945,12 +9939,6 @@
      "size": 4,
      "name": "@FUN_005afd90@8",
      "inferred_unit": "WorldWeaponComponent.cpp"
-    },
-    {
-     "address": "0x005deb00",
-     "size": 4,
-     "name": "@FUN_005deb00@8",
-     "inferred_unit": "GMatrix2D.cpp"
     },
     {
      "address": "0x00637770",
@@ -95236,10 +95224,32 @@
      "inferred_unit": "misc/bank_0069.cpp"
     }
    ]
+  },
+  {
+   "source": "src/rebuild/GMatrix2D.cpp",
+   "flags": [
+    "/O2",
+    "/TC",
+    "/MD"
+   ],
+   "functions": [
+    {
+     "address": "0x005deaf0",
+     "size": 4,
+     "name": "@FUN_005deaf0@8",
+     "inferred_unit": "GMatrix2D.cpp"
+    },
+    {
+     "address": "0x005deb00",
+     "size": 4,
+     "name": "@FUN_005deb00@8",
+     "inferred_unit": "GMatrix2D.cpp"
+    }
+   ]
   }
  ],
  "totals": {
-  "units": 2289,
+  "units": 2290,
   "functions": 12056,
   "bytes": 160830
  }
