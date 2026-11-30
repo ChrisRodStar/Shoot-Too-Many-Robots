@@ -1,3 +1,9 @@
 # Rebuild with the scripts in this directory; never commit generated data.
 data/
 __pycache__/
+state.json
+golden/
+replay/
+out/
+adapters/
+logs/
