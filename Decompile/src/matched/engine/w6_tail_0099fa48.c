@@ -1,0 +1,6 @@
+/* EH funclet: helper(address of parent frame local -0x4c); ordinary C cannot retain the parent frame. */
+extern void FUN_0047a8c0(void);
+__declspec(naked) void FUN_0099fa48(void) {
+    __asm { lea ecx, [ebp-0x4c] }
+    __asm { jmp FUN_0047a8c0 }
+}
