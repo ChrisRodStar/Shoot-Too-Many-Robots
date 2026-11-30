@@ -10,14 +10,19 @@ one of its own turns — it is idle between turns.
 Decompile/tools/orchestrator/feed-worker.sh
 ```
 
-run from a short timer (the `Feed decompile worker` automation, every 2
-minutes). It:
+`feed-worker.sh` is the original single-worker feeder. The live loop is
+`feed-workers.sh`, run from a short timer (the `Feed single worker` automation,
+every 2 minutes). It:
 
-1. reads the target thread from `work/dev/orchestration.json` → `session.thread`;
-2. asks the local T3 server for that thread's status (`t3 thread show --json`);
-3. exits unless the thread is idle (one turn at a time, never a queue);
-4. refuses to feed if the working tree has produced no commit in 6 feeds;
-5. sends one fixed brief with `t3 thread send`.
+1. reads the worker list from `work/dev/orchestration.json` → `workers[]`
+   (each entry carries a tag and a thread id);
+2. refreshes the shards first (`tools/rebuild/refresh_unit_partitions.py`), so
+   partitions are grouped by inferred source unit;
+3. asks the local T3 server for each thread's status (`t3 thread show --json`);
+4. feeds at most one idle thread per cycle (randomized order), with a five
+   minute backoff for a thread that just failed (429 storms);
+5. refuses to feed when OpenRouter's remaining free requests are at the reserve;
+6. sends one fixed brief with `t3 thread send`.
 
 Nothing in that path needs a model, so a slow or unavailable model cannot stall
 the loop, and the loop cannot wander off-brief.
@@ -26,28 +31,30 @@ the loop, and the loop cannot wander off-brief.
 
 | Piece | Owner | Cadence |
 | --- | --- | --- |
-| Feed one wave | `feed-worker.sh` (shell) | every 2 min, idles out otherwise |
-| Verify, judge, rotate | orchestrator thread | every 20 min audit |
-| Pick targets | `triage.py` inside the worker | per wave |
+| Feed one wave | `feed-workers.sh` (shell) | every 2 min, idles out otherwise |
+| Merge fragments | `merge-all.sh` (shell) | every 4 min, the only registry writer |
+| Verify, judge, rotate | orchestrator thread | every audit |
+| Pick targets | `rebuild/refresh_unit_partitions.py` | before every feed |
 | Progress the user reads | the dashboard | live |
 
-Rotation is a decision, so it stays with the orchestrator: on rotation, write the
-new thread id into `work/dev/orchestration.json` → `session.thread` and the
-feeder follows it with no change.
+Rotation is a decision, so it stays with the orchestrator: launch the new
+thread, interrupt and settle the old one, then replace its entry in
+`work/dev/orchestration.json` → `workers[]`. The feeder follows it with no
+change.
 
 ## Files (all git-ignored except this script)
 
 | File | Meaning |
 | --- | --- |
 | `work/dev/orchestration.json` | which thread, which session, orchestrator row |
-| `work/dev/feed-worker.log` | one line per feed: thread, previous status, staleness |
-| `work/dev/feed-worker.stamp` | last feed time, for the 90-second floor |
-| `work/dev/feed-worker.stale` | consecutive feeds with no new commit |
-| `work/dev/feed-worker.head` | HEAD when the current stall count started |
+| `work/dev/feed-workers.log` | one line per feed: thread, previous status, budget |
+| `work/dev/feed-mcp_*.stamp` | last feed time per thread, for the 90-second floor |
+| `work/dev/feed-workers.head` | registry hash when the current stall count started |
+| `work/dev/feed-workers.stale` | consecutive feeds with no registry change |
 | `work/dev/agent-status.json` | worker heartbeat, written by the worker |
 
-The stall counter is the brake: at 6 feeds with no commit the script stops
-feeding and logs `paused`, so a broken worker cannot burn turns forever.
+The stall counter is the brake: at 8 feeds with no registry change the script
+stops feeding and logs `paused`, so a broken worker cannot burn turns forever.
 
 ## Parallel mode
 

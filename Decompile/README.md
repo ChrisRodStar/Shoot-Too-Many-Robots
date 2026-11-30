@@ -18,12 +18,11 @@ to play it, and nothing here is playable.
 > deleting destructors at slot 0 and 141 constructors/destructors separated by
 > RTTI store order), and 132 from RPC registration. The other 42,688 are
 > `FUN_` placeholders. The 6 Steam-packer stubs in `.bind` are deliberately
-> excluded. **365 functions (34,245 bytes) have been rebuilt byte-identical** with
-> MSVC 2008, which now runs under Wine/Docker. They include 149 tail-call thunks,
-> 19 field accessors, the 27-member NxuStream EH-holder family, PhysX
-> name/enum tables, C++ copy families, COLLADA writers and the string/stream
-> helpers around them.
-> `bank_0088` is at **203/250** functions and is the active target. See [docs/STATUS.md](docs/STATUS.md),
+> excluded. **12,056 functions (163,387 verified bytes, 2.9% of .text) have been
+> rebuilt byte-identical** with MSVC 2008, which runs under Wine/Docker. Of the
+> matched bytes, 91,258 are compiler-generated funclet and thunk debt; the rest
+> is hand-written C/C++. The first inferred unit has been assembled at
+> `src/rebuild/GMatrix2D.cpp`. See [docs/UNITS.md](docs/UNITS.md), [docs/STATUS.md](docs/STATUS.md),
 > [docs/FINDINGS.md](docs/FINDINGS.md) and [docs/MSVC2008.md](docs/MSVC2008.md).
 
 ---
@@ -43,7 +42,12 @@ to play it, and nothing here is playable.
 | `build/game/vtable_names.csv` | Remaining `Class::vfunc_N` proposals (empty once applied) |
 | `build/game/names_applied.csv` | Audit log of every applied name and its provenance |
 | `build/game/suggested_names.csv` | 4,026 string-derived name suggestions |
-| `src/matched/` | Hand-written functions verified byte-identical with MSVC 2008 |
+| `src/matched/` | Staging: hand-written functions verified byte-identical, one shard per worker |
+| `src/rebuild/` | Real translation units assembled from staging (first: `GMatrix2D.cpp`) |
+| `include/rebuild/` | Hand-written shared headers (`include/game/` is generated) |
+| `config/recipe.json` | Build recipe: unit source, flags and functions |
+| `config/units.json` | Inferred source-unit map (planning artifact) |
+| `tools/rebuild/` | `unit_map`, `unit_status`, `unit_assembly`, `recipe`, `report` |
 | `config/matched.json` | Registry: address, size, object symbol, source, flags |
 | `include/smr_ghidra_types.h` | Ghidra type vocabulary (`undefined4`, `float10`, …) |
 | `include/game/` | Exported/inferred type headers |
@@ -56,7 +60,7 @@ to play it, and nothing here is playable.
 | `tools/msvc/` | Dockerfile + Wine wrapper for Visual C++ 2008 |
 | `tools/progress/` | Next.js 16 dashboard: byte-exact coverage, 186-bank map, verified registry, naming stats |
 | `config/project.json` | Image fingerprint, PE facts, toolchain |
-| `docs/` | [Agent workflow](docs/AGENT-WORKFLOW.md), [method](docs/METHOD.md), [status](docs/STATUS.md), [findings](docs/FINDINGS.md), [matching](docs/MATCHING.md), [MSVC 2008](docs/MSVC2008.md), [roadmap](docs/ROADMAP.md) |
+| `docs/` | [Agent workflow](docs/AGENT-WORKFLOW.md), [method](docs/METHOD.md), [status](docs/STATUS.md), [findings](docs/FINDINGS.md), [matching](docs/MATCHING.md), [MSVC 2008](docs/MSVC2008.md), [units](docs/UNITS.md), [rebuild](docs/REBUILD.md), [roadmap](docs/ROADMAP.md) |
 
 Generated output is intentionally kept out of Git: `src/game/`, `build/`,
 `include/game/` and `share/` are ignored. `src/matched/` is tracked because it
@@ -196,33 +200,23 @@ compilers are installed; see [docs/MSVC2008.md](docs/MSVC2008.md).
 python3 Decompile/tools/match/verify.py
 ```
 
-Current registry: **365/365 functions matched, 34,245 verified bytes**, with
-relocations resolved through callee addresses, the import IAT, validated data
-pointers, and per-entry C++ method targets:
+Current registry: **12,056/12,056 functions, 163,387 verified bytes** (2.9% of
+`.text`), with relocations resolved through callee addresses, the import IAT,
+validated data pointers and per-entry C++ method targets.
 
-```text
-149  tail-call thunks              jmp target
- 27  NxuStream EH holders          ctor / guarded call / dtor, /EHs
- 19  field accessors               mov eax,[eax+off]
- 21  PhysX name <-> enum tables    _stricmp chains, switch printers
- 15  schema serialize              descriptor read/write, ret 8
- 13  copy + call                   field copy with method calls
- 11  C++ thiscall                  constructors / clear / copy
-  8  PhysX descriptor clears       setToDefault field stores
-  6  struct copies                 cross-layout, rep movsl
-  5  leaf checks                   return 0/1, identity, out-param
-  5  static switch maps            dense/sparse, jump table in symbol
-  4  setters, 4 float copies, 3 wrappers, ...
-  1  FUN_00401000 (rand * 2^-15), stream/COLLADA helpers, ...
-```
+The function count (26%) and the byte count (2.9%) diverge because the registry
+is dominated by small bodies: 1,846 of the C-attributed matches are under 16
+bytes. Use `tools/match/coverage.py` for bytes and assembly debt,
+`tools/rebuild/report.py` for the size-band breakdown, and
+`tools/rebuild/unit_status.py` for the moddable-rebuild scoreboard.
 
-The verifier's byte count is higher than the sum of `units.json` sizes because
-a `switch` jump table and a short final instruction can sit outside the unit
-but inside the COFF symbol; those extents are verified against the image and
-reported, never assumed (see [docs/MATCHING.md](docs/MATCHING.md)).
+Rebuild status:
 
-`bank_0088` is the first bank under active reconstruction: **203 of 250**
-functions are verified.
+- **524 inferred named units**, plus 186 `misc/<bank>` fallbacks (no PDB; names
+  and the call graph are the evidence).
+- First real unit assembled: `src/rebuild/GMatrix2D.cpp`.
+- Compiler-generated debt: 9,886 entries, 91,258 bytes (`asm_verified`,
+  funclet, thunk kinds).
 
 A useful warning from the same harness: clang encodes `xor eax,eax` as
 `31 c0`, the game's MSVC 2008 build as `33 c0`, so only the original compiler

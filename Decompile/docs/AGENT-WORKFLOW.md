@@ -460,7 +460,7 @@ git commit -m "feat(decompile): match N functions in bank_XXXX"
 ```
 
 The commit message must state the verified result, e.g.
-`Registry: 365/365 functions, 34,245 bytes verified with MSVC 2008 SP1
+`Registry: 12,056/12,056 functions, 163,387 bytes verified with MSVC 2008 SP1
 (/O2 /MD) and the original release. bank_0088 at 203/250.`
 
 Never commit `work/`, generated trees (`src/game/`, `build/`,

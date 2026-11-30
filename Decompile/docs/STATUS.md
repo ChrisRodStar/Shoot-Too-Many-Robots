@@ -23,7 +23,7 @@ export.
 | Functions with string references | **4,314** |
 | Call edges recorded | **81,390** |
 | Medium/high name suggestions | **4,026** |
-| Byte-verified functions | **365** (34,245 bytes) |
+| Byte-verified functions | **12,056** (163,387 bytes verified; 160,830 registry sizes) |
 | Compiler | MSVC 2008 SP1 + RTM, under Wine/Docker |
 | Steam `.bind` packer stubs excluded | 6 |
 
@@ -77,14 +77,13 @@ PhysX imports.
 - `Class::vfunc_N` is a **locator**, not a source method name. Secondary base
   vtables and shared thunks mean 98 names repeat across 405 records (C++
   overloads account for some of that too).
-- **365 functions (34,245 bytes)** have been shown to rebuild to the original
-  bytes with MSVC 2008: 149 pure tail-call thunks, 19 field accessors, one real
-  function with two resolved relocations (`rand() * 2^-15`), and 38
-  reconstructed C++/C functions in `bank_0088` (constructors, copy methods,
-  setters, wrappers, cross-layout copies, copy+call families, cleanup). Run
+- **12,056 functions (163,387 bytes)** have been shown to rebuild to the
+  original bytes with MSVC 2008. Of the matched bytes, 91,258 are
+  compiler-generated funclet/thunk debt and 69,572 are C-attributed. Run
   `python3 Decompile/tools/match/verify.py`.
-- `bank_0088` progress: **49 / 250 functions, 1,414 bytes**. It is the first
-  bank under active reconstruction; the other banks are still reference-only.
+- Reconstruction is now unit-oriented: `config/units.json` infers 524 named
+  source units, and `tools/rebuild/unit_assembly.py` moves a unit's matched
+  functions into `src/rebuild/`. The first assembled unit is `GMatrix2D.cpp`.
 
 ## Toolchain
 
