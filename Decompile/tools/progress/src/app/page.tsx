@@ -442,6 +442,58 @@ export default function Page() {
           </p>
         </section>
 
+        {data.report ? (
+          <section className="section" id="report" aria-labelledby="report-title">
+            <div className="section-head">
+              <div>
+                <h2 id="report-title" className="section-title">Reconstruction report</h2>
+              </div>
+            </div>
+            <p className="rail-note">
+              {formatInt(data.report.scope.functions)} functions in scope ·{' '}
+              {formatPercent(data.report.matched.functionPercent, 2)} of functions matched ·{' '}
+              {formatPercent(data.report.matched.bytePercent, 3)} of bytes
+            </p>
+            <div className="table-wrap">
+              <table className="unit-table">
+                <thead>
+                  <tr>
+                    <th>Size band</th>
+                    <th>Functions</th>
+                    <th>Bytes</th>
+                    <th>Matched bytes</th>
+                    <th>Share of what is left</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {data.report.bands.map((b) => {
+                    const left = b.bytes - b.matchedBytes;
+                    const totalLeft = data.report!.scope.bytes - data.report!.matched.bytes;
+                    return (
+                      <tr key={b.band}>
+                        <td className="unit-name">{b.band} B</td>
+                        <td>{formatInt(b.functions)}</td>
+                        <td>{formatInt(b.bytes)}</td>
+                        <td>{formatInt(b.matchedBytes)}</td>
+                        <td>{formatPercent((left / Math.max(1, totalLeft)) * 100, 1)}</td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+            {data.report.daily.length > 0 ? (
+              <p className="rail-note">
+                Recent days:{' '}
+                {data.report.daily
+                  .slice(-5)
+                  .map((d) => `${d.day} +${formatInt(d.functions)} fn / +${formatInt(d.bytes)} B`)
+                  .join(' · ')}
+              </p>
+            ) : null}
+          </section>
+        ) : null}
+
         <Explorer
           banks={banks}
           functions={matchedFunctions}

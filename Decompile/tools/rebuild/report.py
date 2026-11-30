@@ -1,0 +1,132 @@
+#!/usr/bin/env python3
+"""Reconstruction report in the format of the Fallout decompilation sites.
+
+    python3 Decompile/tools/rebuild/report.py
+    python3 Decompile/tools/rebuild/report.py --json
+
+Headline (functions / bytes matched), what is left by function size band, what
+has been matched by kind, and the daily trend taken from the registry's git
+history. Scope is the image's function table; the C runtime is not included,
+because it lives in Microsoft's DLL.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import subprocess
+from collections import defaultdict
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[3]
+DEC = REPO / "Decompile"
+BANDS = [(1, 16), (17, 32), (33, 64), (65, 128), (129, 256),
+         (257, 512), (513, 1024), (1025, 2048), (2049, 4096), (4097, 10**9)]
+
+
+def load_funcs() -> list[dict]:
+    units = json.loads((DEC / "build/game/units.json").read_text())["units"]
+    return [{"address": f["address"].lower(), "size": f["size"], "bank": u["name"]}
+            for u in units for f in u["functions"]]
+
+
+def band_label(lo: int, hi: int) -> str:
+    return f"{lo}-{hi}" if hi < 10**9 else f"{lo}+"
+
+
+def registry() -> list[dict]:
+    return json.loads((DEC / "config/matched.json").read_text())["functions"]
+
+
+def git_daily() -> list[dict]:
+    """Bytes and functions added per day, from the registry's commit history."""
+    log = subprocess.run(
+        ["git", "-C", str(REPO), "log", "--format=%H %ad", "--date=short",
+         "--", "Decompile/config/matched.json"],
+        capture_output=True, text=True).stdout.strip().splitlines()
+    per_day: dict[str, dict] = defaultdict(lambda: {"functions": 0, "bytes": 0})
+    prev_entries: dict[str, int] = {}
+    for line in reversed(log):
+        commit, day = line.split()
+        try:
+            blob = subprocess.run(
+                ["git", "-C", str(REPO), "show", f"{commit}:Decompile/config/matched.json"],
+                capture_output=True, text=True).stdout
+            entries = json.loads(blob)["functions"]
+        except Exception:
+            continue
+        cur = {e["address"]: e["size"] for e in entries}
+        added = set(cur) - set(prev_entries)
+        per_day[day]["functions"] += len(added)
+        per_day[day]["bytes"] += sum(cur[a] for a in added)
+        prev_entries = cur
+    return [{"day": d, **v} for d, v in sorted(per_day.items())]
+
+
+def build() -> dict:
+    funcs = load_funcs()
+    reg = registry()
+    matched = {e["address"].lower(): e for e in reg}
+    total_b = sum(f["size"] for f in funcs)
+    matched_b = sum(e["size"] for e in reg)
+
+    bands = []
+    for lo, hi in BANDS:
+        fs = [f for f in funcs if lo <= f["size"] <= hi]
+        mb = sum(f["size"] for f in fs if f["address"] in matched)
+        mf = sum(1 for f in fs if f["address"] in matched)
+        bands.append({"band": band_label(lo, hi), "functions": len(fs),
+                      "bytes": sum(f["size"] for f in fs),
+                      "matched_functions": mf, "matched_bytes": mb})
+
+    kinds: dict[str, dict] = defaultdict(lambda: {"functions": 0, "bytes": 0})
+    for e in reg:
+        k = e.get("kind", "unknown")
+        kinds[k]["functions"] += 1
+        kinds[k]["bytes"] += e["size"]
+    kind_rows = sorted(({"kind": k, **v} for k, v in kinds.items()),
+                       key=lambda r: -r["bytes"])
+
+    return {
+        "scope": {"functions": len(funcs), "bytes": total_b},
+        "matched": {"functions": len(reg), "bytes": matched_b,
+                    "function_percent": round(100 * len(reg) / len(funcs), 2),
+                    "byte_percent": round(100 * matched_b / total_b, 3)},
+        "bands": bands,
+        "kinds": kind_rows,
+        "daily": git_daily()[-10:],
+    }
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--json", action="store_true")
+    args = ap.parse_args()
+    data = build()
+    if args.json:
+        print(json.dumps(data, indent=2))
+        return 0
+
+    s, m = data["scope"], data["matched"]
+    print("RECONSTRUCTION REPORT")
+    print(f"scope:   {s['functions']:,} functions, {s['bytes']:,} bytes")
+    print(f"matched: {m['functions']:,} functions ({m['function_percent']}%), "
+          f"{m['bytes']:,} bytes ({m['byte_percent']}%)")
+    print("\nwhat is left, by function size")
+    print(f"{'band':>12s} {'functions':>10s} {'bytes':>12s} {'matched B':>10s} {'share left':>10s}")
+    left_total = s["bytes"] - m["bytes"]
+    for b in data["bands"]:
+        left = b["bytes"] - b["matched_bytes"]
+        share = 100 * left / max(1, left_total)
+        print(f"{b['band']:>12s} {b['functions']:10,d} {b['bytes']:12,d} "
+              f"{b['matched_bytes']:10,d} {share:9.1f}%")
+    print("\nmatched by kind")
+    for k in data["kinds"][:10]:
+        print(f"  {k['kind']:22s} {k['functions']:6,d} funcs  {k['bytes']:9,d} B")
+    print("\ndaily")
+    for d in data["daily"]:
+        print(f"  {d['day']}  +{d['functions']:5,d} funcs  +{d['bytes']:8,d} B")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

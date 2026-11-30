@@ -116,6 +116,7 @@ export interface ProgressData {
   quota: QuotaStatus | null;
   link: LinkReport | null;
   units: UnitProgress[];
+  report: ReconstructionReport | null;
   verification: VerificationSummary | null;
   plan: FamilyPlan | null;
 }
@@ -129,6 +130,14 @@ export interface LinkReport {
   dataSymbols: number;
   topMissingGame: Array<[string, number]>;
   generatedAt: string;
+}
+
+/** Reconstruction report shaped like the Fallout decompilation sites. */
+export interface ReconstructionReport {
+  scope: { functions: number; bytes: number };
+  matched: { functions: number; bytes: number; functionPercent: number; bytePercent: number };
+  bands: Array<{ band: string; functions: number; bytes: number; matchedBytes: number }>;
+  daily: Array<{ day: string; functions: number; bytes: number }>;
 }
 
 /** One inferred source unit from config/units.json, recomputed live. */
@@ -756,6 +765,38 @@ function readLinkReport(root: string): LinkReport | null {
   }
 }
 
+export function reconstructionReportPath(root: string): string {
+  return path.join(path.dirname(root), 'work', 'dev', 'report.json');
+}
+
+function readReconstructionReport(root: string): ReconstructionReport | null {
+  const file = reconstructionReportPath(root);
+  if (!existsSync(file)) return null;
+  try {
+    const raw = JSON.parse(readFileSync(file, 'utf8')) as {
+      scope: { functions: number; bytes: number };
+      matched: { functions: number; bytes: number; function_percent: number; byte_percent: number };
+      bands: Array<{ band: string; functions: number; bytes: number; matched_bytes: number }>;
+      daily: Array<{ day: string; functions: number; bytes: number }>;
+    };
+    return {
+      scope: raw.scope,
+      matched: {
+        functions: raw.matched.functions,
+        bytes: raw.matched.bytes,
+        functionPercent: raw.matched.function_percent,
+        bytePercent: raw.matched.byte_percent,
+      },
+      bands: (raw.bands ?? []).map((b) => ({
+        band: b.band, functions: b.functions, bytes: b.bytes, matchedBytes: b.matched_bytes,
+      })),
+      daily: raw.daily ?? [],
+    };
+  } catch {
+    return null;
+  }
+}
+
 export function unitsPath(root: string): string {
   return path.join(root, 'config', 'units.json');
 }
@@ -1015,6 +1056,7 @@ function buildProgress(root: string): ProgressResult {
     quota: readQuota(root),
     link: readLinkReport(root),
     units: readUnits(root),
+    report: readReconstructionReport(root),
     verification: readVerificationSummary(root),
     plan,
   };
@@ -1050,6 +1092,9 @@ export function loadProgress(): ProgressResult {
 
   const quotaFile = quotaPath(root);
   if (existsSync(quotaFile)) watched.push(quotaFile);
+
+  const reportFile = reconstructionReportPath(root);
+  if (existsSync(reportFile)) watched.push(reportFile);
 
   const unitsFile = unitsPath(root);
   if (existsSync(unitsFile)) watched.push(unitsFile);
