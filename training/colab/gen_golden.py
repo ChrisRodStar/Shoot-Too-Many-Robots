@@ -7,8 +7,14 @@ Plain transformers + PEFT: no Unsloth inference patches involved.
 import json, os, torch
 from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
 
-BASE = 'unsloth/Qwen2.5-Coder-7B-Instruct'
-ADAPTER = '/content/lora-smr-7b'
+def _read(path, default):
+    try:
+        return open(path).read().strip()
+    except Exception:
+        return default
+
+BASE = _read('/content/base_model.txt', 'unsloth/Qwen2.5-Coder-7B-Instruct')
+ADAPTER = _read('/content/adapter_path.txt', '/content/lora-smr-7b')
 prompts = json.load(open('/content/golden_prompts.json'))
 
 tok = AutoTokenizer.from_pretrained(BASE)
