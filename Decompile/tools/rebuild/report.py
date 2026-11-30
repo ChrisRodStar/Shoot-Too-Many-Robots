@@ -78,6 +78,11 @@ def build() -> dict:
                       "bytes": sum(f["size"] for f in fs),
                       "matched_functions": mf, "matched_bytes": mb})
 
+    debt_kinds = ("asm_verified", "eh_funclet", "unwind_funclet",
+                  "empty_slot", "import_thunk", "tail_thunk")
+    debt = [e for e in reg if e.get("kind") in debt_kinds]
+    c_bytes = sum(e["size"] for e in reg) - sum(e["size"] for e in debt)
+
     kinds: dict[str, dict] = defaultdict(lambda: {"functions": 0, "bytes": 0})
     for e in reg:
         k = e.get("kind", "unknown")
@@ -88,6 +93,9 @@ def build() -> dict:
 
     return {
         "scope": {"functions": len(funcs), "bytes": total_b},
+        "attributed": {"compiler_generated_functions": len(debt),
+                        "compiler_generated_bytes": sum(e["size"] for e in debt),
+                        "c_function_bytes": c_bytes},
         "matched": {"functions": len(reg), "bytes": matched_b,
                     "function_percent": round(100 * len(reg) / len(funcs), 2),
                     "byte_percent": round(100 * matched_b / total_b, 3)},
@@ -111,6 +119,11 @@ def main() -> int:
     print(f"scope:   {s['functions']:,} functions, {s['bytes']:,} bytes")
     print(f"matched: {m['functions']:,} functions ({m['function_percent']}%), "
           f"{m['bytes']:,} bytes ({m['byte_percent']}%)")
+    a = data["attributed"]
+    print(f"  of which compiler-generated (excluded from f3/f4-style scope): "
+          f"{a['compiler_generated_functions']:,} functions, "
+          f"{a['compiler_generated_bytes']:,} bytes")
+    print(f"  C-attributed matched bytes: {a['c_function_bytes']:,}")
     print("\nwhat is left, by function size")
     print(f"{'band':>12s} {'functions':>10s} {'bytes':>12s} {'matched B':>10s} {'share left':>10s}")
     left_total = s["bytes"] - m["bytes"]

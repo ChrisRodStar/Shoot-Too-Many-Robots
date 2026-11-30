@@ -18,6 +18,25 @@ python3 Decompile/tools/match/coverage.py        # byte coverage + asm debt
 2. unnamed functions inherit the unit of their named callees/callers;
 3. the rest fall back to `misc/<bank>.cpp`.
 
+## Where this sits relative to f3/f4decomp
+
+The Fallout projects use a `build/units.json` recipe: per unit its source, flags
+and the functions it reproduces, with `src/f3staging/` holding functions not yet
+moved to their original file. We have the same shape now:
+
+| theirs | ours |
+| --- | --- |
+| `build/units.json` | `config/recipe.json` (`rebuild/recipe.py`), plus `config/units.json` for the inferred file map |
+| `src/<real unit>.cpp` | `src/rebuild/<Unit>.cpp` (migration target) |
+| `src/f3staging/` | `src/matched/engine/w7_*.c` (current shards) |
+| shared `include/` | `include/rebuild/` |
+| PR `match` check (main vs change) | `merge.py` + full `verify.py` on every merge |
+| scope excludes compiler-generated code | we now report it separately: 9,423 functions / 91,258 bytes of asm/funclet/thunk debt |
+
+Their 92% headline counts only hand-written code; ours currently counts every
+byte. When comparing projects, use "C-attributed matched bytes", not the raw
+percentage.
+
 ## Migration order
 
 1. **Core headers**: the types the most units use (matrix, vector, string,
