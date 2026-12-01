@@ -10,7 +10,7 @@ import {
   formatTimestamp,
   kindMeta,
 } from '@/lib/format';
-import { loadProgress, type AgentStatus, type FamilyPlan, type ProgressMissing, type QuotaStatus } from '@/lib/progress';
+import { loadProgress, type AgentStatus, type ProgressMissing, type QuotaStatus } from '@/lib/progress';
 
 export const dynamic = 'force-dynamic';
 
@@ -150,63 +150,6 @@ function QuotaPanel({ quota }: { quota: QuotaStatus | null }) {
   );
 }
 
-/**
- * The queue the agents are actually working through. Derived from the same
- * shared-body scan as the goal, so it cannot drift from the registry: a family
- * leaves the list when its last member is verified.
- */
-function QueuePanel({ plan }: { plan: FamilyPlan | null }) {
-  if (!plan || plan.open.length === 0) {
-    return <p className="queue-empty">{plan ? 'All scanned shared-body families are matched.' : 'Shared-body targets are unavailable because the original image could not be read.'}</p>;
-  }
-  const rows = plan.open.slice(0, 6);
-  return (
-    <section className="queue" aria-labelledby="queue-title">
-      <div className="queue-head">
-        <p className="mini-label" id="queue-title">
-          Suggested shared-body targets
-        </p>
-        <span className="queue-meta">
-          {formatInt(plan.landed)} / {formatInt(plan.families)} families matched ·{' '}
-          {formatInt(plan.members - plan.matchedMembers)} functions remaining
-        </span>
-      </div>
-      <p className="queue-explanation">
-        Each family groups functions with identical original bytes. Largest open family first.
-        {' '}{formatInt(plan.matchedMembers)} of {formatInt(plan.members)} functions in these families matched.
-      </p>
-      <ol className="queue-list">
-        {rows.map((family, index) => (
-          <li
-            key={`${family.size}-${family.sample}`}
-            className={`queue-row${index === 0 ? ' is-current' : ''}`}
-          >
-            <span className="queue-index">{String(index + 1).padStart(2, '0')}</span>
-            <span className="queue-body">
-              <b>
-                {formatInt(family.open)} × {family.size} B
-              </b>
-              <em>
-                {family.sample} · {family.sampleName} · {family.bank}
-              </em>
-            </span>
-            <span className="queue-count">
-              {formatInt(family.matched)}/{formatInt(family.count)}
-            </span>
-            <Meter
-              value={family.matched}
-              max={family.count}
-              label={`${family.count} bodies of ${family.size} bytes, ${family.matched} matched`}
-              tone={index === 0 ? 'amber' : 'green'}
-              size="sm"
-            />
-          </li>
-        ))}
-      </ol>
-    </section>
-  );
-}
-
 interface MeterProps {
   value: number;
   max: number;
@@ -273,7 +216,7 @@ export default function Page() {
   const data = loadProgress();
   if (!data.ok) return <MissingState data={data} />;
 
-  const { totals, game, kinds, banks, matchedFunctions, namespaces } = data;
+  const { totals, game, kinds, units, matchedFunctions, namespaces } = data;
   const maxNamespace = Math.max(1, ...namespaces.map((item) => item.count));
 
   // The verifier's own totals when its last run covers the current registry;
@@ -285,7 +228,6 @@ export default function Page() {
   const verifiedPct = totals.functions > 0 ? (verifiedCount / totals.functions) * 100 : 0;
   const verifiedBytesPct = totals.bytes > 0 ? (verifiedBytes / totals.bytes) * 100 : 0;
 
-  const plan = data.plan;
 
   return (
     <div className="term">
@@ -443,10 +385,6 @@ export default function Page() {
             <AgentStrip agent={data.agent} />
             <QuotaPanel quota={data.quota} />
           </div>
-          <details className="technical-details target-details">
-            <summary>Suggested matching targets</summary>
-            <QueuePanel plan={plan} />
-          </details>
         </section>
 
         <section className="section" id="units" aria-labelledby="units-title">
@@ -464,16 +402,25 @@ export default function Page() {
                   <th>Matched</th>
                   <th>Bytes left</th>
                   <th>Done</th>
+                  <th>Header</th>
                 </tr>
               </thead>
               <tbody>
-                {data.units.map((u) => (
+                {units.filter((u) => !u.name.startsWith('misc/')).slice(0, 12).map((u) => (
                   <tr key={u.name}>
                     <td className="unit-name">{u.name}</td>
                     <td>{formatInt(u.functions)}</td>
                     <td>{formatInt(u.matched)}</td>
                     <td>{formatInt(u.bytes - u.matchedBytes)}</td>
-                    <td>{formatPercent(u.percent, 1)}</td>
+                    <td>
+                      <span className="unit-done">
+                        <span className="unit-done-bar" aria-hidden="true">
+                          <span style={{ width: `${Math.min(100, u.percent)}%` }} />
+                        </span>
+                        <span>{formatPercent(u.percent, 1)}</span>
+                      </span>
+                    </td>
+                    <td>{u.header ? 'yes' : '—'}</td>
                   </tr>
                 ))}
               </tbody>
@@ -545,7 +492,7 @@ export default function Page() {
         ) : null}
 
         <Explorer
-          banks={banks}
+          units={units}
           functions={matchedFunctions}
           kinds={kinds}
           integrity={
@@ -695,7 +642,7 @@ export default function Page() {
                   <p className="mini-label">Structure</p>
                   <p>
                     {formatInt(totals.calls)} call edges · {formatInt(totals.sourceFiles)} generated
-                    banks · {formatBytes(totals.sourceBytes)} of C
+                    files · {formatBytes(totals.sourceBytes)} of C
                   </p>
                   <p className="dim">
                     {formatInt(totals.failed)} functions rejected by the decompiler and kept in-tree.

@@ -5,19 +5,10 @@ export interface MatchedFunction {
   address: string;
   name: string;
   size: number;
-  bank: string;
+  unit: string;
   kind: string;
   source: string;
   note: string;
-}
-
-export interface BankProgress {
-  name: string;
-  index: number;
-  total: number;
-  matched: number;
-  bytes: number;
-  matchedBytes: number;
 }
 
 export interface KindProgress {
@@ -81,8 +72,8 @@ export interface ProgressTotals {
   decompiledPct: number;
   strings: number;
   calls: number;
-  banks: number;
-  matchedBanks: number;
+  units: number;
+  matchedUnits: number;
   sourceBytes: number;
   sourceFiles: number;
   vtables: number;
@@ -109,7 +100,6 @@ export interface ProgressData {
   sourceLabel: string;
   totals: ProgressTotals;
   kinds: KindProgress[];
-  banks: BankProgress[];
   matchedFunctions: MatchedFunction[];
   namespaces: NamespaceCount[];
   agent: AgentStatus;
@@ -118,7 +108,6 @@ export interface ProgressData {
   units: UnitProgress[];
   report: ReconstructionReport | null;
   verification: VerificationSummary | null;
-  plan: FamilyPlan | null;
 }
 
 /** Distance to a linkable library, from tools/match/link_report.py --json. */
@@ -150,6 +139,8 @@ export interface UnitProgress {
   bytes: number;
   matchedBytes: number;
   percent: number;
+  /** A shared header exists in include/rebuild, so members can be written. */
+  header: boolean;
 }
 
 /** OpenRouter's free-model allowance, cached by tools/orchestrator/quota.py. */
@@ -171,40 +162,6 @@ export interface VerificationSummary {
   bytes: number;
   generatedAt: string;
   clVersion: string;
-}
-
-/**
- * A body that appears byte-identically at more than one address. One verified
- * source covers every member, which is how matching waves are actually built.
- */
-export interface BodyFamily {
-  size: number;
-  count: number;
-  matched: number;
-  open: number;
-  bytes: number;
-  openBytes: number;
-  sample: string;
-  sampleName: string;
-  bank: string;
-  addresses: string[];
-}
-
-/**
- * The live plan, derived from the image on every load. Nothing here is set by
- * hand: the next wave is the largest family that still has unmatched members,
- * and it disappears from the list as soon as its last member is registered.
- */
-export interface FamilyPlan {
-  image: string;
-  maxSize: number;
-  families: number;
-  landed: number;
-  members: number;
-  matchedMembers: number;
-  membersBytes: number;
-  matchedMembersBytes: number;
-  open: BodyFamily[];
 }
 
 export interface ProgressMissing {
@@ -310,194 +267,11 @@ function readVtableFacts(file: string): { vtables: number; classes: number; slot
   return { vtables: lines.length, classes: classes.size, slots };
 }
 
-const FAMILY_MAX_SIZE = 64;
 const DEFAULT_IMAGE = 'work/inputs/exe/ShootManyRobots.exe';
-const INTERNAL_ADDRESS = /^[0-9a-fA-F]{8}$/;
-
-interface PeSection {
-  va: number;
-  vsize: number;
-  rawSize: number;
-  rawOff: number;
-}
-
-interface PeImage {
-  data: Buffer;
-  imageBase: number;
-  sections: PeSection[];
-}
 
 export function originalImagePath(root: string, label?: string): string {
   const value = label && label.trim() ? label.trim() : DEFAULT_IMAGE;
   return path.isAbsolute(value) ? value : path.resolve(root, '..', value);
-}
-
-/**
- * Minimal PE32 reader: header plus section table. The dashboard only needs
- * virtual address -> file offset so it can read the original body bytes; it
- * never copies them out of this process.
- */
-function loadPeImage(file: string): PeImage | null {
-  try {
-    const data = readFileSync(file);
-    if (data.length < 0x40 || data[0] !== 0x4d || data[1] !== 0x5a) return null;
-    const peOffset = data.readUInt32LE(0x3c);
-    if (peOffset + 24 > data.length) return null;
-    if (data.subarray(peOffset, peOffset + 4).toString('latin1') !== 'PE\u0000\u0000') return null;
-
-    const sectionCount = data.readUInt16LE(peOffset + 6);
-    const optionalSize = data.readUInt16LE(peOffset + 20);
-    const optional = peOffset + 24;
-    if (data.readUInt16LE(optional) !== 0x10b) return null;
-
-    const imageBase = data.readUInt32LE(optional + 28);
-    const sectionTable = optional + optionalSize;
-    const sections: PeSection[] = [];
-    for (let index = 0; index < sectionCount; index += 1) {
-      const offset = sectionTable + index * 40;
-      if (offset + 40 > data.length) return null;
-      sections.push({
-        vsize: data.readUInt32LE(offset + 8),
-        va: data.readUInt32LE(offset + 12),
-        rawSize: data.readUInt32LE(offset + 16),
-        rawOff: data.readUInt32LE(offset + 20),
-      });
-    }
-    return { data, imageBase, sections };
-  } catch {
-    return null;
-  }
-}
-
-function readPeBytes(image: PeImage, va: number, size: number): Buffer | null {
-  const rva = va - image.imageBase;
-  for (const section of image.sections) {
-    const span = Math.max(section.vsize, section.rawSize);
-    if (rva < section.va || rva >= section.va + span) continue;
-    const delta = rva - section.va;
-    if (delta + size > section.rawSize) return null;
-    const offset = section.rawOff + delta;
-    if (offset + size > image.data.length) return null;
-    return image.data.subarray(offset, offset + size);
-  }
-  return null;
-}
-
-/** `ret`, `int3`, `nop` and runs of them are padding, not a function body. */
-function isPaddingBody(body: Buffer): boolean {
-  if (body.length === 0) return true;
-  for (let index = 0; index < body.length; index += 1) {
-    const byte = body[index];
-    if (byte !== 0xc3 && byte !== 0xcc && byte !== 0x90) return false;
-  }
-  return true;
-}
-
-/**
- * An EH cleanup funclet: `lea ecx,[ebp-0xNN]` then `jmp dword ptr [__ehhandler]`.
- * It reads a parent frame through EBP and jumps into shared unwind code, so it
- * is not a standalone function. Same predicate as the archived legacy triage.
- */
-function isFrameFunclet(body: Buffer): boolean {
-  return (
-    body.length >= 8 &&
-    body.length <= 24 &&
-    body[body.length - 6] === 0xff &&
-    body[body.length - 5] === 0x25 &&
-    (body[1] === 0x4d || body[1] === 0x8d)
-  );
-}
-
-/**
- * Group every function by its exact original bytes, then treat a body that
- * appears more than once as one family. This is the same test the archived
- * legacy triage (`legacy/tools/match/triage.py --clusters`) uses: padding,
- * EBP-frame EH funclets and bodies that call another
- * internal function are skipped, so one symbol can cover every member of a
- * family. Matched functions stay in the scan, which is what lets a family report
- * that it has landed.
- */
-function buildFamilyPlan(
-  root: string,
-  imageLabel: string,
-  functions: FunctionRecord[],
-  matchedAddresses: Set<string>,
-): FamilyPlan | null {
-  const image = loadPeImage(originalImagePath(root, imageLabel));
-  if (!image) return null;
-
-  const groups = new Map<string, FunctionRecord[]>();
-  for (const fn of functions) {
-    if (fn.size < 2 || fn.size > FAMILY_MAX_SIZE) continue;
-    // Same eligibility as the archived legacy triage (`--clusters`): a body that calls another
-    // internal function needs its own target, so it is not a one-symbol family.
-    if ((fn.calls ?? []).some((callee) => INTERNAL_ADDRESS.test(callee))) continue;
-    const body = readPeBytes(image, Number.parseInt(fn.addr, 16), fn.size);
-    if (!body || isPaddingBody(body) || isFrameFunclet(body)) continue;
-    const key = body.toString('latin1');
-    const group = groups.get(key);
-    if (group) group.push(fn);
-    else groups.set(key, [fn]);
-  }
-
-  const open: BodyFamily[] = [];
-  let families = 0;
-  let landed = 0;
-  let members = 0;
-  let matchedMembers = 0;
-  let membersBytes = 0;
-  let matchedMembersBytes = 0;
-
-  for (const group of groups.values()) {
-    if (group.length < 2) continue;
-    families += 1;
-    members += group.length;
-
-    const size = group[0].size;
-    membersBytes += size * group.length;
-
-    const unmatched = group
-      .filter((fn) => !matchedAddresses.has(fn.addr))
-      .sort((a, b) => a.addr.localeCompare(b.addr));
-    const matched = group.length - unmatched.length;
-    matchedMembers += matched;
-    matchedMembersBytes += size * matched;
-
-    if (unmatched.length === 0) {
-      landed += 1;
-      continue;
-    }
-
-    open.push({
-      size,
-      count: group.length,
-      matched,
-      open: unmatched.length,
-      bytes: size * group.length,
-      openBytes: size * unmatched.length,
-      sample: `0x${unmatched[0].addr}`,
-      sampleName: unmatched[0].name,
-      bank: unmatched[0].bank,
-      addresses: unmatched.slice(0, 8).map((fn) => `0x${fn.addr}`),
-    });
-  }
-
-  open.sort(
-    (a, b) =>
-      b.open - a.open || b.openBytes - a.openBytes || a.sample.localeCompare(b.sample),
-  );
-
-  return {
-    image: imageLabel || DEFAULT_IMAGE,
-    maxSize: FAMILY_MAX_SIZE,
-    families,
-    landed,
-    members,
-    matchedMembers,
-    membersBytes,
-    matchedMembersBytes,
-    open: open.slice(0, 6),
-  };
 }
 
 function pct(part: number, whole: number): number {
@@ -818,53 +592,6 @@ export function unitsPath(root: string): string {
   return path.join(root, 'config', 'units.json');
 }
 
-/** Top units by bytes left; the scoreboard for the moddable rebuild. */
-function readUnits(root: string): UnitProgress[] {
-  const file = unitsPath(root);
-  if (!existsSync(file)) return [];
-  try {
-    const raw = JSON.parse(readFileSync(file, 'utf8')) as {
-      units?: Array<{ name: string; functions?: string[]; bytes?: number }>;
-    };
-    const matched = new Set<string>();
-    const sizes = new Map<string, number>();
-    const reg = JSON.parse(readFileSync(path.join(root, 'config', 'matched.json'), 'utf8')) as {
-      functions?: Array<{ address: string; size: number }>;
-    };
-    for (const e of reg.functions ?? []) {
-      const a = e.address.toLowerCase();
-      matched.add(a);
-      sizes.set(a, e.size);
-    }
-    const rows: UnitProgress[] = (raw.units ?? []).map((u) => {
-      const fns = u.functions ?? [];
-      let mbytes = 0;
-      let mcount = 0;
-      for (const a of fns) {
-        if (matched.has(a.toLowerCase())) {
-          mcount += 1;
-          mbytes += sizes.get(a.toLowerCase()) ?? 0;
-        }
-      }
-      const bytes = u.bytes ?? 0;
-      return {
-        name: u.name,
-        functions: fns.length,
-        matched: mcount,
-        bytes,
-        matchedBytes: mbytes,
-        percent: bytes > 0 ? (mbytes / bytes) * 100 : 0,
-      };
-    });
-    return rows
-      .filter((u) => !u.name.startsWith('misc/'))
-      .sort((a, b) => b.bytes - b.matchedBytes - (a.bytes - a.matchedBytes))
-      .slice(0, 12);
-  } catch {
-    return [];
-  }
-}
-
 function buildProgress(root: string): ProgressResult {
   const buildDir = path.join(root, 'build', 'game');
   const configDir = path.join(root, 'config');
@@ -873,6 +600,7 @@ function buildProgress(root: string): ProgressResult {
     matched: path.join(configDir, 'matched.json'),
     project: path.join(configDir, 'project.json'),
     vtables: path.join(buildDir, 'vtables.csv'),
+    units: path.join(configDir, 'units.json'),
   };
 
   const missing = Object.entries(required)
@@ -910,7 +638,26 @@ function buildProgress(root: string): ProgressResult {
   }>(required.project);
 
   const byAddress = new Map<string, FunctionRecord>();
-  const byBank = new Map<string, BankProgress>();
+  // Units are the work item: config/units.json assigns every address.
+  const unitsRaw = readJson<{
+    units?: Array<{ name: string; functions?: string[]; bytes?: number }>;
+  }>(required.units);
+  const unitOf = new Map<string, string>();
+  const unitStats = new Map<string, UnitProgress>();
+  for (const u of unitsRaw.units ?? []) {
+    unitStats.set(u.name, {
+      name: u.name,
+      functions: (u.functions ?? []).length,
+      matched: 0,
+      bytes: u.bytes ?? 0,
+      matchedBytes: 0,
+      percent: 0,
+      header: existsSync(
+        path.join(root, 'include', 'rebuild', `${path.basename(u.name).replace(/\.cpp$/, '')}.h`),
+      ),
+    });
+    for (const addr of u.functions ?? []) unitOf.set(normalizeAddress(addr), u.name);
+  }
   let totalBytes = 0;
   let named = 0;
   let decompiled = 0;
@@ -931,20 +678,6 @@ function buildProgress(root: string): ProgressResult {
     if (fn.decompiled) decompiled += 1;
     if ((fn.strings?.length ?? 0) > 0) strings += 1;
     calls += fn.calls?.length ?? 0;
-
-    const bank =
-      byBank.get(fn.bank) ??
-      ({
-        name: fn.bank,
-        index: Number(fn.bank.replace(/\D/g, '')) || 0,
-        total: 0,
-        matched: 0,
-        bytes: 0,
-        matchedBytes: 0,
-      } satisfies BankProgress);
-    bank.total += 1;
-    bank.bytes += fn.size;
-    byBank.set(fn.bank, bank);
   }
 
   const kinds = new Map<string, KindProgress>();
@@ -962,18 +695,18 @@ function buildProgress(root: string): ProgressResult {
     kindEntry.bytes += size;
     kinds.set(kind, kindEntry);
 
-    const bankName = fn?.bank ?? 'unknown';
-    const bank = byBank.get(bankName);
-    if (bank) {
-      bank.matched += 1;
-      bank.matchedBytes += size;
+    const unitName = unitOf.get(address) ?? 'unknown';
+    const unit = unitStats.get(unitName);
+    if (unit) {
+      unit.matched += 1;
+      unit.matchedBytes += size;
     }
 
     matchedFunctions.push({
       address: `0x${address}`,
       name: fn?.name ?? `FUN_${address}`,
       size,
-      bank: bankName,
+      unit: unitName,
       kind,
       source: record.source ?? '',
       note: record.note ?? '',
@@ -982,27 +715,29 @@ function buildProgress(root: string): ProgressResult {
 
   matchedFunctions.sort((a, b) => a.address.localeCompare(b.address));
 
-  // The active goal: the largest shared-body family that still has unmatched
-  // members. Recomputed from the image on every load, so it needs no upkeep.
-  const plan = buildFamilyPlan(
-    root,
-    project.original_image ?? DEFAULT_IMAGE,
-    functions,
-    matchedAddresses,
-  );
-
-  const banks = [...byBank.values()].sort((a, b) => a.index - b.index);
+  const units: UnitProgress[] = [...unitStats.values()]
+    .map((u) => ({ ...u, percent: pct(u.matchedBytes, u.bytes) }))
+    .sort(
+      (a, b) =>
+        Number(b.header) - Number(a.header) ||
+        b.bytes - b.matchedBytes - (a.bytes - a.matchedBytes),
+    );
   const matchedBytes = matchedFunctions.reduce((sum, fn) => sum + fn.size, 0);
-  const matchedBanks = banks.filter((bank) => bank.matched > 0).length;
+  const matchedUnits = units.filter((u) => u.matched > 0).length;
 
   const vtableFacts = readVtableFacts(required.vtables);
   const labels = functions.filter((fn) => fn.name_source === 'vtable:RTTI').length;
   const appliedNames = functions.filter((fn) => fn.name_source).length;
   const suggestions = countCsvRows(path.join(buildDir, 'suggested_names.csv'));
 
+  // Reference-tree stats: the generated C is still bank-shaped, which is fine
+  // because it is not the rebuild, only the readable starting point.
+  const bankIndex = readJson<{ units?: Array<{ name: string }> }>(
+    path.join(buildDir, 'units.json'),
+  );
   let sourceBytes = 0;
   let sourceFiles = 0;
-  for (const bank of banks) {
+  for (const bank of bankIndex.units ?? []) {
     try {
       sourceBytes += statSync(path.join(root, 'src', 'game', `${bank.name}.c`)).size;
       sourceFiles += 1;
@@ -1027,8 +762,8 @@ function buildProgress(root: string): ProgressResult {
     decompiledPct: pct(decompiled, functions.length),
     strings,
     calls,
-    banks: banks.length,
-    matchedBanks,
+    units: units.length,
+    matchedUnits,
     sourceBytes,
     sourceFiles,
     vtables: vtableFacts.vtables,
@@ -1063,7 +798,6 @@ function buildProgress(root: string): ProgressResult {
         : path.relative(process.cwd(), root) || '.',
     totals,
     kinds: [...kinds.values()].sort((a, b) => b.count - a.count),
-    banks,
     matchedFunctions,
     namespaces: [...namespaces.entries()]
       .map(([name, count]) => ({ name, count }))
@@ -1072,10 +806,9 @@ function buildProgress(root: string): ProgressResult {
     agent: readAgentStatus(root),
     quota: readQuota(root),
     link: readLinkReport(root),
-    units: readUnits(root),
+    units,
     report: readReconstructionReport(root),
     verification: readVerificationSummary(root),
-    plan,
   };
 }
 

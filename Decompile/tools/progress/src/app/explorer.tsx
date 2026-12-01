@@ -2,21 +2,21 @@
 
 import { useDeferredValue, useMemo, useState } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
-import type { BankProgress, KindProgress, MatchedFunction } from '@/lib/progress';
+import type { KindProgress, MatchedFunction, UnitProgress } from '@/lib/progress';
 import { formatInt, formatPercent, kindMeta } from '@/lib/format';
 
 interface ExplorerProps {
-  banks: BankProgress[];
+  units: UnitProgress[];
   functions: MatchedFunction[];
   kinds: KindProgress[];
   /** Registry-wide integrity note, shown inside this section so it scopes to the registry. */
   integrity?: ReactNode;
 }
 
-function bankLevel(matched: number): number {
-  if (matched >= 5) return 3;
-  if (matched >= 2) return 2;
-  if (matched === 1) return 1;
+function unitLevel(percent: number): number {
+  if (percent >= 100) return 3;
+  if (percent >= 15) return 2;
+  if (percent > 0) return 1;
   return 0;
 }
 
@@ -24,29 +24,34 @@ function shortSource(source: string): string {
   return source.split('/').pop() ?? source;
 }
 
-export function Explorer({ banks, functions, kinds, integrity }: ExplorerProps) {
-  const [selectedBank, setSelectedBank] = useState<string | null>(null);
+function shortUnit(name: string): string {
+  return name.replace(/^misc\//, '').replace(/\.cpp$/, '');
+}
+
+export function Explorer({ units, functions, kinds, integrity }: ExplorerProps) {
+  const [selectedUnit, setSelectedUnit] = useState<string | null>(null);
   const [selectedKind, setSelectedKind] = useState('all');
   const [page, setPage] = useState(0);
   const [query, setQuery] = useState('');
   const deferredQuery = useDeferredValue(query);
 
-  const bank = selectedBank ? banks.find((item) => item.name === selectedBank) : null;
+  const unit = selectedUnit ? units.find((item) => item.name === selectedUnit) : null;
 
   const filtered = useMemo(() => {
     const needle = deferredQuery.trim().toLowerCase();
     return functions.filter((fn) => {
-      if (selectedBank && fn.bank !== selectedBank) return false;
+      if (selectedUnit && fn.unit !== selectedUnit) return false;
       if (selectedKind !== 'all' && fn.kind !== selectedKind) return false;
       if (!needle) return true;
       return (
         fn.address.toLowerCase().includes(needle) ||
         fn.name.toLowerCase().includes(needle) ||
+        fn.unit.toLowerCase().includes(needle) ||
         fn.source.toLowerCase().includes(needle) ||
         fn.note.toLowerCase().includes(needle)
       );
     });
-  }, [deferredQuery, functions, selectedBank, selectedKind]);
+  }, [deferredQuery, functions, selectedUnit, selectedKind]);
 
   const pageSize = 25;
   const pageCount = Math.max(1, Math.ceil(filtered.length / pageSize));
@@ -54,9 +59,9 @@ export function Explorer({ banks, functions, kinds, integrity }: ExplorerProps) 
   const start = currentPage * pageSize;
   const visible = filtered.slice(start, start + pageSize);
 
-  const hasFilters = Boolean(selectedBank) || selectedKind !== 'all' || query.length > 0;
-  const matchedBanks = banks.filter((item) => item.matched > 0).length;
-  const maxBankMatched = Math.max(1, ...banks.map((item) => item.matched));
+  const hasFilters = Boolean(selectedUnit) || selectedKind !== 'all' || query.length > 0;
+  const matchedUnits = units.filter((item) => item.matched > 0).length;
+  const maxUnitMatched = Math.max(1, ...units.map((item) => item.matched));
 
   return (
     <section className="section" id="registry">
@@ -65,65 +70,65 @@ export function Explorer({ banks, functions, kinds, integrity }: ExplorerProps) 
           <h2 className="section-title">Match registry</h2>
         </div>
         <p className="section-aside">
-          {matchedBanks} of {banks.length} banks with matches
+          {matchedUnits} of {units.length} units touched
         </p>
       </div>
 
       {integrity}
 
-      <details className="technical-details bank-details">
-        <summary>{bank ? `Bank filter · ${bank.name}` : 'Browse by bank'}</summary>
-        <div className="bank-layout" onClick={() => setPage(0)}>
-          <div className="bank-panel">
-            <div className="bank-map" role="group" aria-label="Function bank map">
-              {banks.map((item) => (
+      <details className="technical-details unit-details">
+        <summary>{unit ? `Unit filter · ${unit.name}` : 'Browse by unit'}</summary>
+        <div className="unit-layout" onClick={() => setPage(0)}>
+          <div className="unit-panel">
+            <div className="unit-map" role="group" aria-label="Inferred source unit map">
+              {units.map((item) => (
                 <button
                   key={item.name}
                   type="button"
-                  className="bank-cell"
-                  data-level={bankLevel(item.matched)}
-                  aria-pressed={selectedBank === item.name}
-                  aria-label={`${item.name}: ${item.matched} of ${item.total} functions matched`}
-                  title={`${item.name} · ${item.matched}/${item.total} matched`}
-                  onClick={() => setSelectedBank((current) => (current === item.name ? null : item.name))}
+                  className="unit-cell"
+                  data-level={unitLevel(item.percent)}
+                  aria-pressed={selectedUnit === item.name}
+                  aria-label={`${item.name}: ${item.matched} of ${item.functions} functions matched`}
+                  title={`${item.name} · ${item.matched}/${item.functions} matched`}
+                  onClick={() => setSelectedUnit((current) => (current === item.name ? null : item.name))}
                 />
               ))}
             </div>
-            <div className="bank-legend" aria-hidden="true">
+            <div className="unit-legend" aria-hidden="true">
               <span className="legend-label">0</span>
               <span className="legend-swatch" data-level="0" />
               <span className="legend-swatch" data-level="1" />
               <span className="legend-swatch" data-level="2" />
               <span className="legend-swatch" data-level="3" />
-              <span className="legend-label">5+</span>
+              <span className="legend-label">100%</span>
             </div>
-            <div className="bank-detail" aria-live="polite">
-              {bank ? (
+            <div className="unit-detail" aria-live="polite">
+              {unit ? (
                 <>
-                  <span className="bank-detail-name">{bank.name}</span>
+                  <span className="unit-detail-name">{unit.name}</span>
                   <span>
-                    {formatInt(bank.matched)} / {formatInt(bank.total)} functions ·{' '}
-                    {formatPercent((bank.matched / bank.total) * 100)} of bank
+                    {formatInt(unit.matched)} / {formatInt(unit.functions)} functions ·{' '}
+                    {formatPercent(unit.percent, 1)} done
                   </span>
-                  <span>{formatInt(bank.matchedBytes)} B matched</span>
+                  <span>{formatInt(unit.matchedBytes)} B in src/rebuild</span>
                   <button
                     type="button"
                     className="text-button"
-                    onClick={() => setSelectedBank(null)}
+                    onClick={() => setSelectedUnit(null)}
                   >
-                    Clear bank
+                    Clear unit
                   </button>
                 </>
               ) : (
-                <span className="bank-detail-idle">Select a bank to filter the registry</span>
+                <span className="unit-detail-idle">Select a unit to filter the registry</span>
               )}
             </div>
           </div>
 
-          <aside className="bank-summary">
-            <p className="mini-label">Banks with the most matches</p>
-            <ol className="bank-ranking">
-              {[...banks]
+          <aside className="unit-summary">
+            <p className="mini-label">Units with the most verified functions</p>
+            <ol className="unit-ranking">
+              {[...units]
                 .filter((item) => item.matched > 0)
                 .sort((a, b) => b.matched - a.matched)
                 .slice(0, 6)
@@ -132,20 +137,21 @@ export function Explorer({ banks, functions, kinds, integrity }: ExplorerProps) 
                     <button
                       type="button"
                       className="ranking-row"
-                      onClick={() => setSelectedBank(item.name)}
-                      aria-pressed={selectedBank === item.name}
+                      onClick={() => setSelectedUnit(item.name)}
+                      aria-pressed={selectedUnit === item.name}
                     >
-                      <span className="ranking-name">{item.name}</span>
+                      <span className="ranking-name">{shortUnit(item.name)}</span>
                       <span className="ranking-bar" aria-hidden="true">
-                        <span style={{ width: `${(item.matched / maxBankMatched) * 100}%` }} />
+                        <span style={{ width: `${(item.matched / maxUnitMatched) * 100}%` }} />
                       </span>
                       <span className="ranking-value">{item.matched}</span>
                     </button>
                   </li>
                 ))}
             </ol>
-            <p className="bank-footnote">
-              Each cell represents a bank. Color shows how many functions in that bank are registered as matches.
+            <p className="unit-footnote">
+              Each cell is an inferred source unit. Color is the share of its functions verified
+              inside src/rebuild.
             </p>
           </aside>
         </div>
@@ -158,7 +164,7 @@ export function Explorer({ banks, functions, kinds, integrity }: ExplorerProps) 
             type="search"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Search address, name, or note…"
+            placeholder="Search address, name, unit, or note…"
             spellCheck={false}
           />
         </label>
@@ -176,7 +182,7 @@ export function Explorer({ banks, functions, kinds, integrity }: ExplorerProps) 
             type="button"
             className="text-button"
             onClick={() => {
-              setSelectedBank(null);
+              setSelectedUnit(null);
               setSelectedKind('all');
               setQuery('');
             }}
@@ -197,7 +203,7 @@ export function Explorer({ banks, functions, kinds, integrity }: ExplorerProps) 
       <div className="table-wrap">
         <table>
           <caption className="sr-only">
-            Registered matches, with address, kind, size, bank, and evidence
+            Registered matches, with address, kind, size, unit, and evidence
           </caption>
           <thead>
             <tr>
@@ -207,7 +213,7 @@ export function Explorer({ banks, functions, kinds, integrity }: ExplorerProps) 
               <th scope="col" className="num">
                 Size
               </th>
-              <th scope="col">Bank</th>
+              <th scope="col">Unit</th>
               <th scope="col">Source</th>
             </tr>
           </thead>
@@ -227,7 +233,7 @@ export function Explorer({ banks, functions, kinds, integrity }: ExplorerProps) 
                     </span>
                   </td>
                   <td className="num">{formatInt(fn.size)} B</td>
-                  <td className="bank-code">{fn.bank}</td>
+                  <td className="unit-code">{shortUnit(fn.unit)}</td>
                   <td className="source-cell" title={fn.source}>
                     {shortSource(fn.source)}
                   </td>

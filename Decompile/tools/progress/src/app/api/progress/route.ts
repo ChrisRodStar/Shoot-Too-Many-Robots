@@ -36,12 +36,12 @@ export async function GET() {
             100
           ).toFixed(4),
         ),
-        banks: data.totals.matchedBanks,
+        units: data.totals.matchedUnits,
       },
       total: {
         functions: data.totals.functions,
         bytes: data.totals.bytes,
-        banks: data.totals.banks,
+        units: data.totals.units,
       },
       named: {
         functions: data.totals.named,
@@ -87,20 +87,8 @@ export async function GET() {
       units: data.units,
       report: data.report,
       kinds: data.kinds,
-      goal: data.plan
-        ? {
-            next: data.plan.open[0] ?? null,
-            later: data.plan.open.slice(1),
-            families: data.plan.families,
-            landed: data.plan.landed,
-            members: data.plan.members,
-            matchedMembers: data.plan.matchedMembers,
-            membersBytes: data.plan.membersBytes,
-            matchedMembersBytes: data.plan.matchedMembersBytes,
-            maxSize: data.plan.maxSize,
-            image: data.plan.image,
-          }
-        : null,
+      nextUnit: data.units[0] ?? null,
+      unitQueue: data.units.filter((u) => !u.name.startsWith('misc/')).slice(0, 6),
       verification: data.verification
         ? {
             matched: data.verification.matched,

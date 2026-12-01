@@ -9,7 +9,7 @@ const mono = Geist_Mono({ subsets: ['latin'], variable: '--font-mono' });
 export const metadata: Metadata = {
   title: 'Decompilation Progress · Shoot Many Robots',
   description:
-    'Live byte-exact matching progress for the Shoot Many Robots decompilation: functions, bytes, banks, and naming coverage.',
+    'Live byte-exact matching progress for the Shoot Many Robots decompilation: functions, bytes, units, and naming coverage.',
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
