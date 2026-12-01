@@ -8,7 +8,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
         ca-certificates curl file binutils \
     && rm -rf /var/lib/apt/lists/*
 
-ENV WINEPREFIX=/msvc/wine \
+# The 32-bit prefix is initialized once at runtime by cl.sh, inside the
+# persistent compiler container (a shared or baked prefix breaks cl.exe).
+ENV WINEPREFIX=/wine \
     WINEARCH=win32 \
     WINEDEBUG=-all
 WORKDIR /msvc
