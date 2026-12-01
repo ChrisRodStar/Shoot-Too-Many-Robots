@@ -17,4 +17,6 @@ struct GMatrix2D {
     float GetX();
     float GetY();
     void SetIdentity();
+    bool DoesFlip();
+    float GetDeterminant();
 };

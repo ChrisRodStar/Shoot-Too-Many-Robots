@@ -16,3 +16,12 @@ void GMatrix2D::SetIdentity() {
     m[1][1] = 1.0f;
     m[1][2] = 0.0f;
 }
+
+bool GMatrix2D::DoesFlip() {
+    float det = m[0][0] * m[1][1] - m[0][1] * m[1][0];
+    return det < 0.0f;
+}
+
+float GMatrix2D::GetDeterminant() {
+    return m[0][0] * m[1][1] - m[0][1] * m[1][0];
+}
