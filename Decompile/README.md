@@ -216,7 +216,7 @@ Use `tools/match/coverage.py` for unit coverage and legacy debt,
 
 Rebuild status:
 
-- **524 inferred named units**, plus 186 `misc/<bank>` fallbacks (no PDB; names
+- **524 inferred named units**, plus 186 `misc/unassigned_*` fallbacks (no PDB; names
   and the call graph are the evidence).
 - Unit coverage: **1,295 bytes in 1 unit** (`src/rebuild/GMatrix2D.cpp`, 17 of
   21 functions). That is the number to grow.

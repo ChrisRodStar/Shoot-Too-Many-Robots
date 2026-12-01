@@ -240,7 +240,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--unit", help="work this inferred unit instead of ranking")
-    ap.add_argument("--all", action="store_true", help="include misc/<bank> units")
+    ap.add_argument("--all", action="store_true", help="include misc/unassigned_* units")
     ap.add_argument("--cold", action="store_true", help="allow units with no seed")
     ap.add_argument("--no-prefer-header", action="store_true",
                     help="rank by score only, not header-ready units first")

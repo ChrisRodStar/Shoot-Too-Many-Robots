@@ -25,7 +25,7 @@ def main() -> int:
     ap.add_argument("--unit")
     ap.add_argument("--limit", type=int, default=20)
     ap.add_argument("--json", action="store_true")
-    ap.add_argument("--misc", action="store_true", help="include misc/<bank> units")
+    ap.add_argument("--misc", action="store_true", help="include misc/unassigned_* units")
     args = ap.parse_args()
 
     units = json.loads(UNITS.read_text())["units"]

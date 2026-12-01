@@ -224,7 +224,7 @@ def audit(as_json: bool) -> int:
     print(f"  refused  {refused:>6}  {refused_bytes:>8,} bytes  (not acceptable code)")
     print(f"  out of unit {report['out_of_unit']['entries']:>6}  "
           f"{report['out_of_unit']['bytes']:>8,} bytes  "
-          f"(legacy shards; move into src/rebuild/<Unit>)")
+          f"(not in a unit file; move into src/rebuild/<Unit>)")
     print("  refused by kind: " + ", ".join(f"{k} {v}" for k, v in refused_kind.most_common(6)))
     print("  top rules:")
     for rule, n in per_rule.most_common(8):

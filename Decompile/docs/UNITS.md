@@ -38,7 +38,7 @@ python3 Decompile/tools/match/coverage.py        # byte coverage + asm debt
 
 1. `Class::method` -> `Class.cpp`;
 2. unnamed functions inherit the unit of their named callees/callers;
-3. the rest fall back to `misc/<bank>.cpp`.
+3. the rest fall back to `misc/unassigned_<n>.cpp`.
 
 ## Naming suggestions
 

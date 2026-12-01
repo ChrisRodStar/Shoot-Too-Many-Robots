@@ -7,7 +7,7 @@ We have no PDB, so units are inferred:
   2. an unnamed function joins a class unit only when it sits in the same
      address neighbourhood as that class's named functions (link order keeps a
      translation unit contiguous) *and* most of its named callees agree;
-  3. everything left goes to ``misc/<bank>.cpp``.
+  3. everything left goes to ``misc/unassigned_<n>.cpp``.
 
 The neighbourhood test matters: callee votes alone let hub classes swallow
 unrelated code, because half the image calls a matrix or a refcount helper.
@@ -137,7 +137,7 @@ def main() -> int:
                 assigned[a] = unit
 
     for a, r in funcs.items():
-        assigned.setdefault(a, f"misc/{r['bank']}.cpp")
+        assigned.setdefault(a, f"misc/unassigned_{r['bank'].rsplit('_', 1)[-1]}.cpp")
 
     units: dict[str, dict] = {}
     for a, u in assigned.items():

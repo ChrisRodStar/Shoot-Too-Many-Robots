@@ -396,7 +396,7 @@ function isPaddingBody(body: Buffer): boolean {
 /**
  * An EH cleanup funclet: `lea ecx,[ebp-0xNN]` then `jmp dword ptr [__ehhandler]`.
  * It reads a parent frame through EBP and jumps into shared unwind code, so it
- * is not a standalone function. Same predicate as `triage.py is_frame_funclet`.
+ * is not a standalone function. Same predicate as the archived legacy triage.
  */
 function isFrameFunclet(body: Buffer): boolean {
   return (
@@ -410,8 +410,9 @@ function isFrameFunclet(body: Buffer): boolean {
 
 /**
  * Group every function by its exact original bytes, then treat a body that
- * appears more than once as one family. This is the same test `triage.py
- * --clusters` uses: padding, EBP-frame EH funclets and bodies that call another
+ * appears more than once as one family. This is the same test the archived
+ * legacy triage (`legacy/tools/match/triage.py --clusters`) uses: padding,
+ * EBP-frame EH funclets and bodies that call another
  * internal function are skipped, so one symbol can cover every member of a
  * family. Matched functions stay in the scan, which is what lets a family report
  * that it has landed.
@@ -428,7 +429,7 @@ function buildFamilyPlan(
   const groups = new Map<string, FunctionRecord[]>();
   for (const fn of functions) {
     if (fn.size < 2 || fn.size > FAMILY_MAX_SIZE) continue;
-    // Same eligibility as `triage.py --clusters`: a body that calls another
+    // Same eligibility as the archived legacy triage (`--clusters`): a body that calls another
     // internal function needs its own target, so it is not a one-symbol family.
     if ((fn.calls ?? []).some((callee) => INTERNAL_ADDRESS.test(callee))) continue;
     const body = readPeBytes(image, Number.parseInt(fn.addr, 16), fn.size);

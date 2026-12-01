@@ -97,13 +97,12 @@ The full machine-readable report is `work/dev/standards-report.json`
 
 ## Debt policy
 
-* `kind: asm_verified` and the EH funclets are **legacy**. They stay in the
-  registry and keep `verify.py` green, but they count as refused debt and are
-  excluded from "C-attributed matched bytes".
-* New submissions may not use assembly. A function that needs it stays
-  unmatched until a C shape is found — that is the cost of the standard.
-* A unit is done when `unit_status.py` is at 100% **and** the unit has no
-  `asm_verified` entries and no refused rules (see `UNITS.md`).
+* `kind: asm_verified`, funclets and thunks are **legacy**. They are archived
+  in the git-ignored `legacy/` tree and are not in `config/matched.json`.
+* New work may not use assembly, steering or compiler-generated bodies. A
+  function that needs one stays unmatched until a C shape is found.
+* A unit is done when `unit_status.py` is at 100% and it has no refused rules
+  (see `UNITS.md`).
 
 ## The migration this implies
 
