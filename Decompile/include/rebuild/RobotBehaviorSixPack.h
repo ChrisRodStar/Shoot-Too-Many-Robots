@@ -42,6 +42,19 @@ struct SixPackGameFlow {
 
 extern SixPackGameFlow *g_gameFlow;
 
+/* The pooled-handle presence table: a 16-byte-stride array indexed by a short
+ * handle id, first word is a presence flag. Defined in another unit and bound
+ * by the registry entry's relocations (vfunc_49 checks it before clearing a
+ * handle). */
+struct SixPackSlot {
+    int m_present;
+    int m_pad[3];
+};
+
+extern "C" {
+    extern SixPackSlot g_sixPackSlotTable[];
+}
+
 /* The world's sub-state at world+0x192c; vfunc_11 asks whether it is active. */
 struct SixPackWorldState {
     bool IsActive();                     /* 0x0044c620 */

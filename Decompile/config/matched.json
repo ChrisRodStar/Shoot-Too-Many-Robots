@@ -1333,6 +1333,27 @@
       "unit": "RobotBehaviorSixPack.cpp"
     },
     {
+      "address": "0x00543120",
+      "size": 282,
+      "symbol": "?vfunc_11@RobotBehaviorSixPack@@UAEXXZ",
+      "source": "src/rebuild/RobotBehaviorSixPack.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "RobotBehaviorSixPack.cpp",
+      "relocations": {
+        "?sub_0055b410@RobotBehaviorSixPack@@QAEXXZ": "0x0055b410",
+        "?sub_005429a0@RobotBehaviorSixPack@@QAEXXZ": "0x005429a0",
+        "?Clear@SixPackHandleList@@QAEXH@Z": "0x00722840",
+        "?IsActive@SixPackWorldState@@QAE_NXZ": "0x0044c620",
+        "?sub_00540650@RobotBehaviorSixPack@@QAEXXZ": "0x00540650"
+      }
+    },
+    {
       "address": "0x00543420",
       "size": 39,
       "symbol": "?vfunc_31@RobotBehaviorSixPack@@UAEXE@Z",

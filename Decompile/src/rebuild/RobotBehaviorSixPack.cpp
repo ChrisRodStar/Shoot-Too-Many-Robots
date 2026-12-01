@@ -38,6 +38,34 @@ void RobotBehaviorSixPack::vfunc_07(float param) {
     sub_00543b80(param);
 }
 
+void RobotBehaviorSixPack::vfunc_11() {
+    sub_0055b410();
+    vfunc_17((m_state & ~5u) | 2u);
+    vfunc_17(m_state & ~0x38u);
+    vfunc_17(m_state & ~0x1c0u);
+    vfunc_49();
+    sub_005429a0();
+
+    typedef void (__thiscall *OwnerFn)(SixPackOwner *, int, int);
+    ((OwnerFn)m_owner->vtable[0x108 / 4])(m_owner, m_12a, 0);
+    m_list428.Clear(0);
+    ((OwnerFn)m_owner->vtable[0x108 / 4])(m_owner, m_128, 0);
+    sub_005429a0();
+
+    if (m_owner->field_04->field_d8 != 0) {
+        SixPackWorld *w = m_owner->world;
+        if (w->state_192c.IsActive()) {
+            typedef void (__thiscall *D8Fn)(void *, void *);
+            ((D8Fn)(*(void ***)m_owner->field_04->field_d8)[0x44 / 4])(
+                m_owner->field_04->field_d8, &m_owner->world->field_1948);
+        }
+    }
+    sub_00540650();
+    ((OwnerFn)m_owner->vtable[0x108 / 4])(m_owner, m_122, 0);
+    m_list3e8.Clear(0);
+    ((OwnerFn)m_owner->vtable[0x108 / 4])(m_owner, m_124, 0);
+}
+
 void RobotBehaviorSixPack::vfunc_31(unsigned char flags) {
     if (flags & 1)
         sub_00542a50(1);
