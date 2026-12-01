@@ -23,6 +23,34 @@
       "unit": "GMatrix2D.cpp"
     },
     {
+      "address": "0x00402a60",
+      "size": 73,
+      "symbol": "?Transform@GMatrix3D@@QBEXPAU?$GPoint@M@@ABU2@@Z",
+      "source": "src/rebuild/GMatrix3D.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "GMatrix3D.cpp"
+    },
+    {
+      "address": "0x004031b0",
+      "size": 118,
+      "symbol": "?Transform@GMatrix3D@@QBEXPAV?$GPoint3@M@@ABV2@@Z",
+      "source": "src/rebuild/GMatrix3D.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "GMatrix3D.cpp"
+    },
+    {
       "address": "0x004287d0",
       "size": 18,
       "symbol": "?ClientUpdateQoSConnections@SomervilleGameApp@@QAEXXZ",
@@ -1190,6 +1218,109 @@
       "unit": "Player.cpp"
     },
     {
+      "address": "0x004ef830",
+      "size": 40,
+      "symbol": "?vfunc_35@Character@@UAEXMMM@Z",
+      "source": "src/rebuild/Character.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "Character.cpp"
+    },
+    {
+      "address": "0x004ef860",
+      "size": 3,
+      "symbol": "?vfunc_36@Character@@UAEXH@Z",
+      "source": "src/rebuild/Character.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "Character.cpp"
+    },
+    {
+      "address": "0x004ef870",
+      "size": 3,
+      "symbol": "?vfunc_37@Character@@UAEXHH@Z",
+      "source": "src/rebuild/Character.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "Character.cpp"
+    },
+    {
+      "address": "0x004ef880",
+      "size": 3,
+      "symbol": "?vfunc_40@Character@@UAE_NXZ",
+      "source": "src/rebuild/Character.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "Character.cpp"
+    },
+    {
+      "address": "0x004ef890",
+      "size": 43,
+      "symbol": "?vfunc_47@Character@@UAEXPAUCharacterHelper58b@@H@Z",
+      "source": "src/rebuild/Character.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "Character.cpp",
+      "relocations": {
+        "?GetCount@CharacterHelper58b@@QAEHXZ": "0x0058b930",
+        "?GetValue@CharacterHelper58b@@QAEHXZ": "0x0058b920",
+        "?SetValue@CharacterHelper58b@@QAEXH@Z": "0x0058bc40"
+      }
+    },
+    {
+      "address": "0x004ef8c0",
+      "size": 3,
+      "symbol": "?vfunc_50@Character@@UAEXH@Z",
+      "source": "src/rebuild/Character.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "Character.cpp"
+    },
+    {
+      "address": "0x004ef8d0",
+      "size": 3,
+      "symbol": "?vfunc_52@Character@@UAEXH@Z",
+      "source": "src/rebuild/Character.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "Character.cpp"
+    },
+    {
       "address": "0x004efcd0",
       "size": 72,
       "symbol": "?vfunc_62@Player@@QAEXPAMM@Z",
@@ -1202,6 +1333,53 @@
         "/IDecompile/include"
       ],
       "unit": "Player.cpp"
+    },
+    {
+      "address": "0x004efd40",
+      "size": 6,
+      "symbol": "?vfunc_82@Character@@UAEIXZ",
+      "source": "src/rebuild/Character.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "Character.cpp"
+    },
+    {
+      "address": "0x004efd50",
+      "size": 89,
+      "symbol": "?vfunc_60@Character@@UAEXM@Z",
+      "source": "src/rebuild/Character.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "Character.cpp",
+      "relocations": {
+        "?g_characterGameFlow@@3PAUCharacterGameFlow@@A": "0x00af27a0",
+        "?IsIdle@CharacterGameFlow@@QAE_NXZ": "0x00717710",
+        "?Call72f980@CharacterObjD4@@QAEXMI@Z": "0x0072f980"
+      }
+    },
+    {
+      "address": "0x004efdb0",
+      "size": 3,
+      "symbol": "?vfunc_87@Character@@UAE_NXZ",
+      "source": "src/rebuild/Character.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "Character.cpp"
     },
     {
       "address": "0x004f0190",
@@ -1255,6 +1433,51 @@
       }
     },
     {
+      "address": "0x004f0280",
+      "size": 3,
+      "symbol": "?vfunc_13@Character@@UAEXHH@Z",
+      "source": "src/rebuild/Character.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "Character.cpp"
+    },
+    {
+      "address": "0x004f0290",
+      "size": 52,
+      "symbol": "?vfunc_94@Character@@UAEXHH@Z",
+      "source": "src/rebuild/Character.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "Character.cpp",
+      "relocations": {
+        "?Call@CharacterSubC8@@QAEXHPAUCharacterVec3@@H@Z": "0x00722a50"
+      }
+    },
+    {
+      "address": "0x004f02d0",
+      "size": 6,
+      "symbol": "?vfunc_93@Character@@UAEHXZ",
+      "source": "src/rebuild/Character.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "Character.cpp"
+    },
+    {
       "address": "0x004f0490",
       "size": 77,
       "symbol": "?vfunc_27@Player@@QAEXH@Z",
@@ -1275,6 +1498,20 @@
       }
     },
     {
+      "address": "0x004f04e0",
+      "size": 56,
+      "symbol": "?vfunc_30@Character@@UAEXM@Z",
+      "source": "src/rebuild/Character.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "Character.cpp"
+    },
+    {
       "address": "0x004f0520",
       "size": 71,
       "symbol": "?vfunc_31@Player@@QAEXM@Z",
@@ -1289,6 +1526,37 @@
       "unit": "Player.cpp"
     },
     {
+      "address": "0x004f23c0",
+      "size": 14,
+      "symbol": "?vfunc_04@Character@@UAEXXZ",
+      "source": "src/rebuild/Character.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "Character.cpp",
+      "relocations": {
+        "?Helper4f1a20@Character@@QAEXXZ": "0x004f1a20"
+      }
+    },
+    {
+      "address": "0x004f2ec0",
+      "size": 5,
+      "symbol": "?vfunc_54@Character@@UAEMH@Z",
+      "source": "src/rebuild/Character.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "Character.cpp"
+    },
+    {
       "address": "0x004f2ed0",
       "size": 3,
       "symbol": "?vfunc_77@Player@@QAEMXZ",
@@ -1301,6 +1569,48 @@
         "/IDecompile/include"
       ],
       "unit": "Player.cpp"
+    },
+    {
+      "address": "0x004f2ee0",
+      "size": 27,
+      "symbol": "?vfunc_72@Character@@UAEXPAHPAM1@Z",
+      "source": "src/rebuild/Character.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "Character.cpp"
+    },
+    {
+      "address": "0x004f2f00",
+      "size": 17,
+      "symbol": "?vfunc_73@Character@@UAEXPAM0@Z",
+      "source": "src/rebuild/Character.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "Character.cpp"
+    },
+    {
+      "address": "0x004f2f30",
+      "size": 3,
+      "symbol": "?vfunc_90@Character@@UAEMXZ",
+      "source": "src/rebuild/Character.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "Character.cpp"
     },
     {
       "address": "0x004f2f40",
@@ -3237,6 +3547,288 @@
       "unit": "RobotBehaviorBlimp.cpp"
     },
     {
+      "address": "0x005cd470",
+      "size": 43,
+      "symbol": "?vfunc_09@D3D9Device@@UAEXXZ",
+      "source": "src/rebuild/D3D9Device.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "D3D9Device.cpp"
+    },
+    {
+      "address": "0x005cd4a0",
+      "size": 26,
+      "symbol": "?vfunc_10@D3D9Device@@UAEXXZ",
+      "source": "src/rebuild/D3D9Device.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "D3D9Device.cpp"
+    },
+    {
+      "address": "0x005cd5b0",
+      "size": 12,
+      "symbol": "?vfunc_14@D3D9Device@@UAEXXZ",
+      "source": "src/rebuild/D3D9Device.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "D3D9Device.cpp",
+      "relocations": {
+        "?vfunc_14_target@D3D9DeviceSubD0@@QAEXXZ": "0x005d1d70"
+      }
+    },
+    {
+      "address": "0x005cd5c0",
+      "size": 4,
+      "symbol": "?vfunc_15@D3D9Device@@UAEPAUD3D9DeviceSize@@XZ",
+      "source": "src/rebuild/D3D9Device.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "D3D9Device.cpp"
+    },
+    {
+      "address": "0x005cd5d0",
+      "size": 4,
+      "symbol": "?vfunc_16@D3D9Device@@UAEPAUD3D9DeviceSize@@XZ",
+      "source": "src/rebuild/D3D9Device.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "D3D9Device.cpp"
+    },
+    {
+      "address": "0x005cd880",
+      "size": 25,
+      "symbol": "?vfunc_20@D3D9Device@@UAENXZ",
+      "source": "src/rebuild/D3D9Device.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "D3D9Device.cpp",
+      "relocations": {
+        "__real@41f0000000000000": "0x009d00b8"
+      }
+    },
+    {
+      "address": "0x005cdf90",
+      "size": 24,
+      "symbol": "?vfunc_39@D3D9Device@@UAEHPAUD3D9DeviceArg39@@@Z",
+      "source": "src/rebuild/D3D9Device.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "D3D9Device.cpp",
+      "relocations": {
+        "?MethodA@D3D9DeviceArg39@@QAEHXZ": "0x007414e0",
+        "?MethodB@D3D9DeviceArg39@@SAHXZ": "0x007415d0"
+      }
+    },
+    {
+      "address": "0x005cdfb0",
+      "size": 5,
+      "symbol": "?vfunc_40@D3D9Device@@UAEHH@Z",
+      "source": "src/rebuild/D3D9Device.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "D3D9Device.cpp"
+    },
+    {
+      "address": "0x005cdfc0",
+      "size": 3,
+      "symbol": "?vfunc_41@D3D9Device@@UAEHXZ",
+      "source": "src/rebuild/D3D9Device.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "D3D9Device.cpp"
+    },
+    {
+      "address": "0x005ce1a0",
+      "size": 15,
+      "symbol": "?vfunc_47@D3D9Device@@UAEXXZ",
+      "source": "src/rebuild/D3D9Device.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "D3D9Device.cpp"
+    },
+    {
+      "address": "0x005ce9c0",
+      "size": 46,
+      "symbol": "?vfunc_22@D3D9Device@@UAEXPAUD3D9DeviceArg22@@@Z",
+      "source": "src/rebuild/D3D9Device.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "D3D9Device.cpp"
+    },
+    {
+      "address": "0x005ce9f0",
+      "size": 46,
+      "symbol": "?vfunc_29@D3D9Device@@UAEXPAUD3D9DeviceArg29@@@Z",
+      "source": "src/rebuild/D3D9Device.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "D3D9Device.cpp"
+    },
+    {
+      "address": "0x005d1000",
+      "size": 5,
+      "symbol": "?vfunc_04@D3D9Device@@UAEXXZ",
+      "source": "src/rebuild/D3D9Device.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "D3D9Device.cpp"
+    },
+    {
+      "address": "0x005d1010",
+      "size": 9,
+      "symbol": "?vfunc_07@D3D9Device@@UAE_NXZ",
+      "source": "src/rebuild/D3D9Device.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "D3D9Device.cpp"
+    },
+    {
+      "address": "0x005d1020",
+      "size": 4,
+      "symbol": "?vfunc_45@D3D9Device@@UAE_NXZ",
+      "source": "src/rebuild/D3D9Device.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "D3D9Device.cpp"
+    },
+    {
+      "address": "0x005d1030",
+      "size": 7,
+      "symbol": "?vfunc_44@D3D9Device@@UAE_NXZ",
+      "source": "src/rebuild/D3D9Device.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "D3D9Device.cpp"
+    },
+    {
+      "address": "0x005d1040",
+      "size": 4,
+      "symbol": "?vfunc_48@D3D9Device@@UAE_NXZ",
+      "source": "src/rebuild/D3D9Device.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "D3D9Device.cpp"
+    },
+    {
+      "address": "0x005d1050",
+      "size": 45,
+      "symbol": "?vfunc_51@D3D9Device@@UAEMXZ",
+      "source": "src/rebuild/D3D9Device.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "D3D9Device.cpp",
+      "relocations": {
+        "__real@4f800000": "0x009d1104"
+      }
+    },
+    {
+      "address": "0x005d1080",
+      "size": 46,
+      "symbol": "?vfunc_52@D3D9Device@@UAEMXZ",
+      "source": "src/rebuild/D3D9Device.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "D3D9Device.cpp",
+      "relocations": {
+        "__real@4f800000": "0x009d1104"
+      }
+    },
+    {
       "address": "0x005d3fc0",
       "size": 10,
       "symbol": "?vfunc_15@SomervilleGameApp@@QAEXI@Z",
@@ -3506,6 +4098,324 @@
       }
     },
     {
+      "address": "0x005e56d0",
+      "size": 77,
+      "symbol": "??0GMatrix3D@@QAE@ABVGMatrix2D@@@Z",
+      "source": "src/rebuild/GMatrix3D.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "GMatrix3D.cpp"
+    },
+    {
+      "address": "0x005e5720",
+      "size": 501,
+      "symbol": "?IsValid@GMatrix3D@@QBE_NXZ",
+      "source": "src/rebuild/GMatrix3D.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "GMatrix3D.cpp"
+    },
+    {
+      "address": "0x005e5920",
+      "size": 31,
+      "symbol": "?SetIdentity@GMatrix3D@@QAEXXZ",
+      "source": "src/rebuild/GMatrix3D.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "GMatrix3D.cpp",
+      "relocations": {
+        "_memset": "0x0083de2c"
+      }
+    },
+    {
+      "address": "0x005e5940",
+      "size": 530,
+      "symbol": "?MultiplyMatrix@GMatrix3D@@QAEXABV1@0@Z",
+      "source": "src/rebuild/GMatrix3D.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "GMatrix3D.cpp"
+    },
+    {
+      "address": "0x005e5c50",
+      "size": 113,
+      "symbol": "?RotateX@GMatrix3D@@QAEXM@Z",
+      "source": "src/rebuild/GMatrix3D.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "GMatrix3D.cpp",
+      "relocations": {
+        "_memset": "0x0083de2c",
+        "__CIcos": "0x0083e2bc",
+        "__CIsin": "0x0083e33e"
+      }
+    },
+    {
+      "address": "0x005e5cd0",
+      "size": 113,
+      "symbol": "?RotateY@GMatrix3D@@QAEXM@Z",
+      "source": "src/rebuild/GMatrix3D.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "GMatrix3D.cpp",
+      "relocations": {
+        "_memset": "0x0083de2c",
+        "__CIcos": "0x0083e2bc",
+        "__CIsin": "0x0083e33e"
+      }
+    },
+    {
+      "address": "0x005e5d50",
+      "size": 113,
+      "symbol": "?RotateZ@GMatrix3D@@QAEXM@Z",
+      "source": "src/rebuild/GMatrix3D.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "GMatrix3D.cpp",
+      "relocations": {
+        "_memset": "0x0083de2c",
+        "__CIcos": "0x0083e2bc",
+        "__CIsin": "0x0083e33e"
+      }
+    },
+    {
+      "address": "0x005e5dd0",
+      "size": 42,
+      "symbol": "?GetTranslation@GMatrix3D@@QBEXPAM00@Z",
+      "source": "src/rebuild/GMatrix3D.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "GMatrix3D.cpp"
+    },
+    {
+      "address": "0x005e5e00",
+      "size": 41,
+      "symbol": "?GetScale@GMatrix3D@@QBEXPAM00@Z",
+      "source": "src/rebuild/GMatrix3D.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "GMatrix3D.cpp"
+    },
+    {
+      "address": "0x005e5e30",
+      "size": 152,
+      "symbol": "?PerspectiveRH@GMatrix3D@@QAEXMMMM@Z",
+      "source": "src/rebuild/GMatrix3D.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "GMatrix3D.cpp",
+      "relocations": {
+        "_memset": "0x0083de2c",
+        "__CIcos": "0x0083e2bc",
+        "__CIsin": "0x0083e33e"
+      }
+    },
+    {
+      "address": "0x005e5ed0",
+      "size": 150,
+      "symbol": "?PerspectiveLH@GMatrix3D@@QAEXMMMM@Z",
+      "source": "src/rebuild/GMatrix3D.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "GMatrix3D.cpp",
+      "relocations": {
+        "_memset": "0x0083de2c",
+        "__CIcos": "0x0083e2bc",
+        "__CIsin": "0x0083e33e"
+      }
+    },
+    {
+      "address": "0x005e5f70",
+      "size": 92,
+      "symbol": "?PerspectiveViewVolRH@GMatrix3D@@QAEXMMMM@Z",
+      "source": "src/rebuild/GMatrix3D.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "GMatrix3D.cpp",
+      "relocations": {
+        "_memset": "0x0083de2c"
+      }
+    },
+    {
+      "address": "0x005e5fd0",
+      "size": 82,
+      "symbol": "?PerspectiveViewVolLH@GMatrix3D@@QAEXMMMM@Z",
+      "source": "src/rebuild/GMatrix3D.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "GMatrix3D.cpp",
+      "relocations": {
+        "_memset": "0x0083de2c"
+      }
+    },
+    {
+      "address": "0x005e6030",
+      "size": 134,
+      "symbol": "?PerspectiveOffCenterRH@GMatrix3D@@QAEXMMMMMM@Z",
+      "source": "src/rebuild/GMatrix3D.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "GMatrix3D.cpp",
+      "relocations": {
+        "_memset": "0x0083de2c"
+      }
+    },
+    {
+      "address": "0x005e60c0",
+      "size": 142,
+      "symbol": "?PerspectiveOffCenterLH@GMatrix3D@@QAEXMMMMMM@Z",
+      "source": "src/rebuild/GMatrix3D.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "GMatrix3D.cpp",
+      "relocations": {
+        "_memset": "0x0083de2c"
+      }
+    },
+    {
+      "address": "0x005e6150",
+      "size": 82,
+      "symbol": "?OrthoRH@GMatrix3D@@QAEXMMMM@Z",
+      "source": "src/rebuild/GMatrix3D.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "GMatrix3D.cpp",
+      "relocations": {
+        "_memset": "0x0083de2c"
+      }
+    },
+    {
+      "address": "0x005e61b0",
+      "size": 90,
+      "symbol": "?OrthoLH@GMatrix3D@@QAEXMMMM@Z",
+      "source": "src/rebuild/GMatrix3D.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "GMatrix3D.cpp",
+      "relocations": {
+        "_memset": "0x0083de2c"
+      }
+    },
+    {
+      "address": "0x005e6210",
+      "size": 136,
+      "symbol": "?OrthoOffCenterRH@GMatrix3D@@QAEXMMMMMM@Z",
+      "source": "src/rebuild/GMatrix3D.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "GMatrix3D.cpp",
+      "relocations": {
+        "_memset": "0x0083de2c"
+      }
+    },
+    {
+      "address": "0x005e62a0",
+      "size": 136,
+      "symbol": "?OrthoOffCenterLH@GMatrix3D@@QAEXMMMMMM@Z",
+      "source": "src/rebuild/GMatrix3D.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "GMatrix3D.cpp",
+      "relocations": {
+        "_memset": "0x0083de2c"
+      }
+    },
+    {
       "address": "0x005f9410",
       "size": 4,
       "symbol": "?vfunc_08@SomervilleGameApp@@QAEEXZ",
@@ -3520,6 +4430,224 @@
       "unit": "SomervilleGameApp.cpp"
     },
     {
+      "address": "0x0063c7d0",
+      "size": 156,
+      "symbol": "?CopyFromStream@GBufferedFile@@UAEHPAVGFile@@H@Z",
+      "source": "src/rebuild/GBufferedFile.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "GBufferedFile.cpp",
+      "relocations": {
+        "__chkstk": "0x0083e390",
+        "___security_cookie": "0x00ace428",
+        "@__security_check_cookie@4": "0x0083dd5a"
+      }
+    },
+    {
+      "address": "0x0063c8c0",
+      "size": 97,
+      "symbol": "?FlushBuffer@GBufferedFile@@IAEXXZ",
+      "source": "src/rebuild/GBufferedFile.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "GBufferedFile.cpp"
+    },
+    {
+      "address": "0x0063c930",
+      "size": 54,
+      "symbol": "?LoadBuffer@GBufferedFile@@IAEXXZ",
+      "source": "src/rebuild/GBufferedFile.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "GBufferedFile.cpp"
+    },
+    {
+      "address": "0x0063c970",
+      "size": 46,
+      "symbol": "?Tell@GBufferedFile@@UAEHXZ",
+      "source": "src/rebuild/GBufferedFile.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "GBufferedFile.cpp"
+    },
+    {
+      "address": "0x0063c9a0",
+      "size": 68,
+      "symbol": "?LTell@GBufferedFile@@UAE_JXZ",
+      "source": "src/rebuild/GBufferedFile.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "GBufferedFile.cpp"
+    },
+    {
+      "address": "0x0063c9f0",
+      "size": 49,
+      "symbol": "?GetLength@GBufferedFile@@UAEHXZ",
+      "source": "src/rebuild/GBufferedFile.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "GBufferedFile.cpp"
+    },
+    {
+      "address": "0x0063ca30",
+      "size": 73,
+      "symbol": "?LGetLength@GBufferedFile@@UAE_JXZ",
+      "source": "src/rebuild/GBufferedFile.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "GBufferedFile.cpp"
+    },
+    {
+      "address": "0x0063ca80",
+      "size": 99,
+      "symbol": "?SkipBytes@GBufferedFile@@UAEHH@Z",
+      "source": "src/rebuild/GBufferedFile.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "GBufferedFile.cpp"
+    },
+    {
+      "address": "0x0063caf0",
+      "size": 45,
+      "symbol": "?BytesAvailable@GBufferedFile@@UAEHXZ",
+      "source": "src/rebuild/GBufferedFile.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "GBufferedFile.cpp"
+    },
+    {
+      "address": "0x0063cb20",
+      "size": 19,
+      "symbol": "?Flush@GBufferedFile@@UAE_NXZ",
+      "source": "src/rebuild/GBufferedFile.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "GBufferedFile.cpp"
+    },
+    {
+      "address": "0x0063cce0",
+      "size": 19,
+      "symbol": "?ChangeSize@GBufferedFile@@UAE_NH@Z",
+      "source": "src/rebuild/GBufferedFile.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "GBufferedFile.cpp"
+    },
+    {
+      "address": "0x0063cd00",
+      "size": 41,
+      "symbol": "?Close@GBufferedFile@@UAE_NXZ",
+      "source": "src/rebuild/GBufferedFile.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "GBufferedFile.cpp"
+    },
+    {
+      "address": "0x0063cd70",
+      "size": 84,
+      "symbol": "?SetBufferMode@GBufferedFile@@IAE_NW4BufferModeType@1@@Z",
+      "source": "src/rebuild/GBufferedFile.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "GBufferedFile.cpp"
+    },
+    {
+      "address": "0x0063cdd0",
+      "size": 180,
+      "symbol": "?Write@GBufferedFile@@UAEHPBEH@Z",
+      "source": "src/rebuild/GBufferedFile.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "GBufferedFile.cpp",
+      "relocations": {
+        "_memcpy": "0x0083e29e"
+      }
+    },
+    {
+      "address": "0x00699d50",
+      "size": 5,
+      "symbol": "?vfunc_53@Character@@UAEHHH@Z",
+      "source": "src/rebuild/Character.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "Character.cpp"
+    },
+    {
       "address": "0x006a37b0",
       "size": 3,
       "symbol": "?vfunc_61@Player@@QAEXHH@Z",
@@ -3532,6 +4660,75 @@
         "/IDecompile/include"
       ],
       "unit": "Player.cpp"
+    },
+    {
+      "address": "0x006c73f0",
+      "size": 220,
+      "symbol": "?SetHSI@GColor@@QAEXMMM@Z",
+      "source": "src/rebuild/GColor.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "GColor.cpp",
+      "relocations": {
+        "?ConvertHSIToRGB@GColor@@SGXNNNPAN00@Z": "0x006c6ed0"
+      }
+    },
+    {
+      "address": "0x006c75c0",
+      "size": 74,
+      "symbol": "?SetHSI@GColor@@QAEXHHH@Z",
+      "source": "src/rebuild/GColor.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "GColor.cpp",
+      "relocations": {
+        "?SetHSI@GColor@@QAEXMMM@Z": "0x006c73f0"
+      }
+    },
+    {
+      "address": "0x006c76d0",
+      "size": 89,
+      "symbol": "?GetHSI@GColor@@QBEXPAH00@Z",
+      "source": "src/rebuild/GColor.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "GColor.cpp",
+      "relocations": {
+        "?GetHSI@GColor@@QBEXPAM00@Z": "0x006c7610",
+        "__ftol2_sse": "0x0083e180"
+      }
+    },
+    {
+      "address": "0x006c77f0",
+      "size": 97,
+      "symbol": "?Format@GColor@@QBEXPAD@Z",
+      "source": "src/rebuild/GColor.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "GColor.cpp",
+      "relocations": {
+        "_GColorFormatImpl": "0x006c7730"
+      }
     },
     {
       "address": "0x006f4cf0",
