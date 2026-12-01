@@ -276,6 +276,44 @@
       "unit": "SomervilleGameApp.cpp"
     },
     {
+      "address": "0x004822f0",
+      "size": 64,
+      "symbol": "?vfunc_01@PlayerActor@@QAE_NXZ",
+      "source": "src/rebuild/Player.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "Player.cpp",
+      "relocations": {
+        "?FUN_00717710@PlayerCallees@@QAE_NXZ": "0x00717710",
+        "_g_obj_af27a0": "0x00af27a0",
+        "?GetKind@PlayerEquipped@@QAEHXZ": "0x00588af0",
+        "?Detach@PlayerEquipped@@QAEXH@Z": "0x00589360"
+      }
+    },
+    {
+      "address": "0x00482330",
+      "size": 34,
+      "symbol": "?vfunc_02@PlayerActor@@QAEXXZ",
+      "source": "src/rebuild/Player.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "Player.cpp",
+      "relocations": {
+        "?FUN_00717710@PlayerCallees@@QAE_NXZ": "0x00717710",
+        "_g_obj_af27a0": "0x00af27a0"
+      }
+    },
+    {
       "address": "0x00482390",
       "size": 33,
       "symbol": "?vfunc_05@PlayerActor@@QAEXPBM@Z",
@@ -530,6 +568,20 @@
       "address": "0x004834d0",
       "size": 6,
       "symbol": "?vfunc_84@Player@@QAEXXZ",
+      "source": "src/rebuild/Player.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "Player.cpp"
+    },
+    {
+      "address": "0x00483920",
+      "size": 53,
+      "symbol": "?vfunc_96@Player@@QAEHPAHD@Z",
       "source": "src/rebuild/Player.cpp",
       "kind": "function",
       "flags": [
@@ -1475,6 +1527,23 @@
       }
     },
     {
+      "address": "0x0055c180",
+      "size": 42,
+      "symbol": "?vfunc_38@BrownTown@@QAEXXZ",
+      "source": "src/rebuild/BrownTown.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "BrownTown.cpp",
+      "relocations": {
+        "?Robot_vfunc_38@BrownTown@@QAEXXZ": "0x005691e0"
+      }
+    },
+    {
       "address": "0x0055c1e0",
       "size": 17,
       "symbol": "?vfunc_32@BrownTown@@QAEXH@Z",
@@ -1646,6 +1715,20 @@
       "unit": "BrownTown.cpp"
     },
     {
+      "address": "0x00560910",
+      "size": 20,
+      "symbol": "@vfunc_08@4",
+      "source": "src/rebuild/BrownTown.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "BrownTown.cpp"
+    },
+    {
       "address": "0x00560930",
       "size": 36,
       "symbol": "?vfunc_09@BrownTown@@QAEXXZ",
@@ -1688,6 +1771,23 @@
       "unit": "BrownTown.cpp"
     },
     {
+      "address": "0x00560980",
+      "size": 16,
+      "symbol": "@vfunc_10@4",
+      "source": "src/rebuild/BrownTown.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "BrownTown.cpp",
+      "relocations": {
+        "?Release@BrownTownBody@@QAEXXZ": "0x00720900"
+      }
+    },
+    {
       "address": "0x00560c10",
       "size": 12,
       "symbol": "?vfunc_44@BrownTown@@QAEPAXXZ",
@@ -1700,6 +1800,23 @@
         "/IDecompile/include"
       ],
       "unit": "BrownTown.cpp"
+    },
+    {
+      "address": "0x00560c20",
+      "size": 29,
+      "symbol": "?vfunc_14@BrownTown@@QAEXPAX@Z",
+      "source": "src/rebuild/BrownTown.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "BrownTown.cpp",
+      "relocations": {
+        "?Select@BrownTownBody@@QAEXH@Z": "0x007208e0"
+      }
     },
     {
       "address": "0x005610a0",
@@ -1820,6 +1937,24 @@
       "unit": "BrownTown.cpp"
     },
     {
+      "address": "0x00561240",
+      "size": 107,
+      "symbol": "?vfunc_82@BrownTown@@QAEHXZ",
+      "source": "src/rebuild/BrownTown.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "BrownTown.cpp",
+      "relocations": {
+        "?Base_vfunc_82@BrownTown@@QAEHXZ": "0x004efd40",
+        "_g_brownTownApp": "0x00ad9b58"
+      }
+    },
+    {
       "address": "0x005612b0",
       "size": 13,
       "symbol": "?vfunc_132@BrownTown@@QAEMXZ",
@@ -1883,6 +2018,20 @@
       }
     },
     {
+      "address": "0x005615d0",
+      "size": 25,
+      "symbol": "?ClientBehaviorPlayEffect@Robot@@QAEXH@Z",
+      "source": "src/rebuild/Robot.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "Robot.cpp"
+    },
+    {
       "address": "0x00561a70",
       "size": 28,
       "symbol": "?vfunc_75@BrownTown@@QAE_NXZ",
@@ -1909,6 +2058,96 @@
         "/IDecompile/include"
       ],
       "unit": "BrownTown.cpp"
+    },
+    {
+      "address": "0x00562520",
+      "size": 132,
+      "symbol": "?ClientBehaviorReceiveAggroTarget@Robot@@QAEXF@Z",
+      "source": "src/rebuild/Robot.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "Robot.cpp",
+      "relocations": {
+        "?GetId@RobotNetId@@QAEFXZ": "0x0072f8c0",
+        "g_aggroPool": "0x00adaa84"
+      }
+    },
+    {
+      "address": "0x005666c0",
+      "size": 35,
+      "symbol": "?ClientDropNuts@Robot@@QAEXI@Z",
+      "source": "src/rebuild/Robot.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "Robot.cpp",
+      "relocations": {
+        "?SpawnNuts@Robot@@AAEXIIH@Z": "0x00564fc0"
+      }
+    },
+    {
+      "address": "0x005666f0",
+      "size": 53,
+      "symbol": "?ClientDiedDropNuts@Robot@@QAEXI@Z",
+      "source": "src/rebuild/Robot.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "Robot.cpp",
+      "relocations": {
+        "?SpawnNuts@Robot@@AAEXIIH@Z": "0x00564fc0"
+      }
+    },
+    {
+      "address": "0x005670a0",
+      "size": 77,
+      "symbol": "?ClientDropOilPool@Robot@@QAEXHHHHHH@Z",
+      "source": "src/rebuild/Robot.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "Robot.cpp",
+      "relocations": {
+        "?ReadSpawnHandle@Robot@@AAEXAAH0@Z": "0x00566520",
+        "_g_netTable": "0x00c0f190",
+        "?SetSource@RobotNetWeapon@@QAEXH@Z": "0x0072fd70",
+        "?Fire@RobotNetWeapon@@QAEXHHH@Z": "0x0072f7d0"
+      }
+    },
+    {
+      "address": "0x005691c0",
+      "size": 18,
+      "symbol": "?ClientDestroyOwnerNoDeathEffects@Robot@@QAEXXZ",
+      "source": "src/rebuild/Robot.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "Robot.cpp",
+      "relocations": {
+        "?DropOwnerAttachments@Robot@@AAEXXZ": "0x00568080",
+        "?DestroyNoDeathEffects@RobotOwner@@QAEXXZ": "0x00720900"
+      }
     },
     {
       "address": "0x0058b590",

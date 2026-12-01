@@ -77,11 +77,15 @@
  */
 class PlayerOwner;
 class PlayerOwnerComponent;
+class PlayerEquipped;
+class PlayerOwnerField;
 
 class PlayerActor {
  public:
     void *m_vptr;                  // +0x000
-    char m_pad004[0x814];
+    char m_pad004[0x684];
+    PlayerEquipped *m_equipped;    // +0x688 (Player+0x78c)
+    char m_pad68c[0x18c];
     float m_vec818[3];             // +0x818
     int m_field824;                // +0x824
     unsigned m_field828;           // +0x828
@@ -89,6 +93,8 @@ class PlayerActor {
 
     void vfunc_04(float *out);
     void vfunc_05(const float *in);
+    void vfunc_02();
+    bool vfunc_01();
     void vfunc_10();
     int vfunc_12();
     void vfunc_13(int value);

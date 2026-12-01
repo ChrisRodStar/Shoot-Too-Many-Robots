@@ -4,15 +4,23 @@
  * in this file is byte-verified against the retail image.
  *
  * Parked in this pass (not yet byte-exact):
- *   vfunc_109/110/112/114 -- packed tag copies; the retail body keeps the
- *     m_114 body pointer in ECX and the out pointer in EAX, and this compiler
- *     emits the swap (EAX/ECX) for every source shape tried (five shapes).
- *   vfunc_105 -- same EAX/EDX colouring on the vtable-slot load.
- *   vfunc_117 -- vec3 copy, same body-pointer colouring.
- *   vfunc_95  -- vector add; base/v live in the opposite registers.
+ *   vfunc_105 -- the null-gated forward to component slot 0x20; this compiler
+ *     tail-jumps the virtual call (jmp *reg) where the retail body uses
+ *     call + ret 8 (two shapes: guarded / early-return).
+ *   vfunc_117 -- vec3 copy out of m_114->m_1d8; the allocator keeps the body
+ *     pointer in EAX, the retail body overwrites ECX (four shapes).
+ *   vfunc_95  -- vector add of m_114->m_780 and a base vec3; the x87 operand
+ *     order is reversed (fld [eax] before fld [esi], three shapes).
+ *   vfunc_59  -- Robot/Player branch on bit 6 of the body's +0x14 word; this
+ *     compiler folds (x >> 6) & 1 into `test byte [mem], 0x40` where the
+ *     retail body loads, shifts and tests (two shapes).
  *   vfunc_65/66/68/69 -- gated Player delegation; this compiler tail-jumps the
- *     delegated call, the retail body uses call + ret 8.
- *   vfunc_96  -- field select; the out pointer is loaded too early.
+ *     delegated call, the retail body pushes the arguments and uses
+ *     call + ret 8 (four shapes, incl. a __stdcall callee).
+ *   vfunc_80  -- guarded static construction; the body is the compiler's own
+ *     local-static initialiser, not writable as source.
+ *   vfunc_18/71/118/130/35/85/13/16/121/119/120/129 -- jump tables, virtual
+ *     base `this` adjustments, varargs/log helpers; not yet shaped.
  */
 
 #include "rebuild/BrownTown.h"
@@ -254,4 +262,54 @@ void BrownTown::vfunc_04()
         m_2a4->Unlink(&m_campfire);
         m_2a4 = 0;
     }
+}
+
+/* -------------------------------------------------------------------------
+ * Secondary-vtable bodies (this arrives at the ICampfireActor subobject,
+ * +0x104). The compiler folds the this-adjustment into the field offset.
+ */
+
+extern "C" int __fastcall vfunc_08(void *secondary)
+{
+    BrownTown *owner = BrownTownPrimary(secondary);
+    return owner->m_4 ? owner->m_4->m_bc : 0;
+}
+
+extern "C" void __fastcall vfunc_10(void *secondary)
+{
+    BrownTown *owner = BrownTownPrimary(secondary);
+    if (owner->m_4)
+        owner->m_4->Release();
+}
+
+void BrownTown::vfunc_14(void *value)
+{
+    m_4 = (BrownTownBody *)value;
+    if (value)
+        m_4->Select(2);
+}
+
+void BrownTown::vfunc_38()
+{
+    Robot_vfunc_38();
+    BrownTownComponent *c = (BrownTownComponent *)m_4->m_d8;
+    if (c)
+        c->v17(&m_114->m_620);
+}
+
+int BrownTown::vfunc_82()
+{
+    int flags = Base_vfunc_82();
+    BrownTownHud *hud = g_brownTownApp->m_29c;
+    flags &= 0x9dfe487f;
+    if (!hud->m_58)
+        flags &= ~0x20;
+    if (!hud->m_59)
+        flags &= 0xfffff7bf;
+    if (m_b8)
+        flags &= 0xfffff79f;
+    flags &= 0xfbfdffff;
+    if (m_27c && (m_27c->m_14 & 1) && m_27c->v22())
+        flags &= ~0x20;
+    return flags;
 }

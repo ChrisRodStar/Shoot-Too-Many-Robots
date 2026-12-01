@@ -282,18 +282,18 @@ float Player::vfunc_98()
 
 int Player::vfunc_96(int *out, char which)
 {
-    if (which)
-        *out = m_body->m_field704;
-    else
-        *out = m_body->m_field708;
-    return 0;
+    PlayerBody *body = m_body;
+    int *field = which ? &body->m_field704 : &body->m_field708;
+    *out = *field;
+    return (int)out;
 }
 
 void Player::vfunc_100(float *out)
 {
-    out[0] = m_body->m_vec730[0];
-    out[1] = m_body->m_vec730[1];
-    out[2] = m_body->m_vec730[2];
+    float *src = &m_body->m_vec730[0];
+    out[0] = src[0];
+    out[1] = src[1];
+    out[2] = src[2];
 }
 
 int Player::vfunc_103()
@@ -342,10 +342,54 @@ void Player::ServerStartEquippingWeaponByIndex()
 
 void PlayerActor::vfunc_04(float *out)
 {
-    float *src = m_vec818;
-    out[0] = src[0];
-    out[1] = src[1];
-    out[2] = src[2];
+    out[0] = m_vec818[0];
+    out[1] = m_vec818[1];
+    out[2] = m_vec818[2];
+}
+
+void PlayerActor::vfunc_02()
+{
+    m_field828 &= ~1u;
+    if (((PlayerCallees *)g_obj_af27a0)->FUN_00717710())
+        m_field82c &= ~1u;
+}
+
+bool PlayerActor::vfunc_01()
+{
+    m_field828 |= 1u;
+    if (((PlayerCallees *)g_obj_af27a0)->FUN_00717710())
+        m_field82c |= 1u;
+    if (m_equipped->GetKind())
+        m_equipped->Detach(0);
+    return true;
+}
+
+void PlayerActor::vfunc_03()
+{
+    m_field828 |= 4u;
+    if (((PlayerCallees *)g_obj_af27a0)->FUN_00717710())
+        m_field82c |= 4u;
+    PlayerOwnerField *o = (PlayerOwnerField *)(*(PlayerOwner **)((char *)this - 0x100))->m_fieldd4;
+    bool b = true;
+    if (o && ((m_field828 >> 2) & 1u) && ((m_field828 >> 1) & 1u)) {
+        o->m_field60 = b;
+        o->m_field61 = b;
+        o->m_fieldf1 = false;
+    }
+}
+
+void PlayerActor::vfunc_07()
+{
+    m_field828 |= 2u;
+    if (((PlayerCallees *)g_obj_af27a0)->FUN_00717710())
+        m_field82c |= 2u;
+    PlayerOwnerField *o = (PlayerOwnerField *)(*(PlayerOwner **)((char *)this - 0x100))->m_fieldd4;
+    bool b = true;
+    if (o && ((m_field828 >> 2) & 1u) && ((m_field828 >> 1) & 1u)) {
+        o->m_field60 = b;
+        o->m_field61 = b;
+        o->m_fieldf1 = false;
+    }
 }
 
 PlayerOwnerComponent *PlayerActor::vfunc_08()
@@ -359,21 +403,6 @@ PlayerOwnerComponent *PlayerActor::vfunc_08()
 PlayerOwner *PlayerActor::vfunc_11()
 {
     return *(PlayerOwner **)((char *)this - 0x100);
-}
-
-void PlayerActor::vfunc_03()
-{
-    m_field828 |= 4u;
-    if (((PlayerCallees *)g_obj_af27a0)->FUN_00717710()) {
-        m_field82c |= 4u;
-        PlayerOwner *o = *(PlayerOwner **)((char *)this - 0x100);
-        PlayerOwnerField *f = (PlayerOwnerField *)o->m_fieldd4;
-        if (f && ((m_field828 >> 2) & 1u) && ((m_field828 >> 1) & 1u)) {
-            f->m_field60 = 1;
-            f->m_field61 = 1;
-            f->m_fieldf1 = 0;
-        }
-    }
 }
 
 void PlayerActor::vfunc_05(const float *in)
@@ -410,9 +439,8 @@ void Player::ClientDetachFromObject()
         return;
     m_equipped->Detach(0);
     PlayerOwnerField *o = (PlayerOwnerField *)m_owner->m_fieldd4;
-    if (!o)
-        return;
-    o->m_field60 = 0;
+    if (o)
+        o->m_field60 = 0;
 }
 
 void Player::ClientReceiveLevelStats(PlayerLevelStats stats)

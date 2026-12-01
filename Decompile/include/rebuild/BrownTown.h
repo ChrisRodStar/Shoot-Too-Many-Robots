@@ -18,6 +18,8 @@
  *   +0x04  void*           vfunc_81 (0x00564b10) reads it as a body pointer,
  *                          then its +0xcc; vfunc_74 (0x00562630) reads +0xbc.
  *   +0x3c  float           vfunc_84 (0x00561220) clears it to zero.
+ *   +0x8c  float           vfunc_39 (0x00561520) tests it.
+ *   +0xb8  unsigned char   vfunc_82 (0x00561240) tests it.
  *   +0x114 void*           vfunc_44 (0x00560c10) returns it advanced by 0x1cc;
  *                          vfunc_132 (0x005612b0) reads a float at +0x25c;
  *                          vfunc_95 (0x00561060) adds a vector at +0x780;
@@ -36,6 +38,17 @@
  *   +0x2a8 bool           vfunc_65/66/68/69 gate a delegated call on it.
  *   +0x2d0 float          vfunc_77 (0x0055d360) returns it.
  *   +0x334 int            vfunc_32 (0x0055c1e0) compares it with 3.
+ *
+ * BrownTownBody, witnessed this pass:
+ *   +0xbc  int             vfunc_08 (0x00560910) returns it.
+ *   +0xd8  void*           vfunc_38 (0x0055c180) checks it, then dispatches
+ *                          slot 0x44 on it with &body+0x620.
+ *   +0x620                 the argument vfunc_38 hands to that slot.
+ *
+ * Two vtables mean two `this` values. Entries of the second vtable (0x009e42b4,
+ * stored at +0x104) reach the primary object through a negative displacement;
+ * BrownTownPrimary below recovers it, and those bodies are free functions
+ * because their `this` is not a BrownTown*.
  *
  * The functions below are virtual overrides in the retail vtable. They are
  * declared non-virtual deliberately: this unit only reproduces bodies, and no
@@ -64,16 +77,27 @@ struct BrownTownBody {
     BrownTownTag m_60;                           /* +0x60 */
     unsigned char m_pad_064[0x68 - 0x64];
     BrownTownTag m_68;                           /* +0x68 */
-    unsigned char m_pad_06c[0x1cc - 0x6c];
+    unsigned char m_pad_06c[0xbc - 0x6c];
+    int m_bc;                                    /* +0xbc */
+    unsigned char m_pad_0c0[0xd8 - 0xc0];
+    void *m_d8;                                  /* +0xd8 */
+    unsigned char m_pad_0dc[0x1cc - 0xdc];
     unsigned char m_1cc;                         /* +0x1cc */
     unsigned char m_pad_1cd[0x1d8 - 0x1cd];
     float m_1d8[3];                              /* +0x1d8 */
     unsigned char m_pad_1e4[0x25c - 0x1e4];
     float m_25c;                                 /* +0x25c */
-    unsigned char m_pad_260[0x778 - 0x260];
+    unsigned char m_pad_260[0x620 - 0x260];
+    unsigned char m_620;                         /* +0x620 */
+    unsigned char m_pad_621[0x778 - 0x621];
     int m_778;                                   /* +0x778 */
     int m_77c;                                   /* +0x77c */
     float m_780[3];                              /* +0x780 */
+
+    /* Owned-object entry points, defined by other units and bound by the
+     * registry entry's relocations. */
+    void Release();                              /* 0x00720900 */
+    void Select(int index);                      /* 0x007208e0 */
 };
 
 /* A 16-byte-stride table looked up by the tag's short id (vfunc_111/113): the
@@ -111,12 +135,12 @@ struct BrownTownComponent {
     virtual void v14();
     virtual void v15();
     virtual void v16();
-    virtual void v17();
+    virtual void v17(void *arg);                 /* +0x44 */
     virtual void v18();
     virtual void v19();
     virtual void v20();
     virtual void v21(int value);                 /* +0x54 */
-    virtual void v22();
+    virtual bool v22();                          /* +0x58 */
     virtual void v23(int value);                 /* +0x5c */
     virtual void v24();
     virtual void v25();
@@ -160,7 +184,9 @@ class BrownTown {
     float m_3c;                                  /* +0x3c */
     unsigned char m_pad_040[0x8c - 0x040];       /* +0x40 */
     float m_8c;                                  /* +0x8c */
-    unsigned char m_pad_090[0x104 - 0x090];      /* +0x90 */
+    unsigned char m_pad_090[0xb8 - 0x90];
+    unsigned char m_b8;                          /* +0xb8 */
+    unsigned char m_pad_0b9[0x104 - 0xb9];       /* +0xb9 */      /* +0x90 */
     unsigned char m_campfire[0x114 - 0x104];     /* +0x104 secondary subobject */
 
     /* +0x114 */ BrownTownBody *m_114;
@@ -220,8 +246,38 @@ class BrownTown {
     int *vfunc_96(int *out, char flag);
     void vfunc_125(const char *arg);
     void vfunc_04();
+    int vfunc_82();
+
+    void vfunc_14(void *value);
+    void vfunc_38();
 
     /* Delegated base implementation (defined by Robot.cpp). */
     void Robot_vfunc_32(int value);
     void Base_vfunc_4f23c0();
+    void Robot_vfunc_38();
+    int Base_vfunc_82();
 };
+
+/* The application singleton behind the global pointer at 0x00ad9b58. */
+struct BrownTownHud {
+    unsigned char m_pad_000[0x58];
+    unsigned char m_58;                          /* +0x58 */
+    unsigned char m_59;                          /* +0x59 */
+};
+
+struct BrownTownApp {
+    unsigned char m_pad_000[0x29c];
+    BrownTownHud *m_29c;                         /* +0x29c */
+};
+
+extern "C" {
+    extern BrownTownApp *g_brownTownApp;
+}
+
+/* vtable-B entries receive `this` at the ICampfireActor subobject (+0x104).
+ * Recover the primary object; the compiler folds the adjustment into the
+ * field displacement. */
+static inline BrownTown *BrownTownPrimary(void *secondary)
+{
+    return (BrownTown *)((char *)secondary - 0x104);
+}
