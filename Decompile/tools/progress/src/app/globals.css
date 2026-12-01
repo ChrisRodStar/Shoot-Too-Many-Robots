@@ -252,3 +252,7 @@ footer { border-top: 1px solid var(--line); padding: 16px 0 30px; }
 .unit-done { display: inline-flex; align-items: center; gap: 8px; }
 .unit-done-bar { width: 64px; height: 4px; border-radius: 999px; background: var(--line); overflow: hidden; }
 .unit-done-bar > span { display: block; height: 100%; background: var(--accent); border-radius: inherit; transition: width .6s cubic-bezier(.22,1,.36,1); }
+
+.quota-accounts { margin-top: 8px; display: grid; gap: 4px; font-size: 12px; }
+.quota-accounts li { display: flex; justify-content: space-between; gap: 12px; }
+.quota-account-label { font-family: var(--mono); color: var(--muted); }

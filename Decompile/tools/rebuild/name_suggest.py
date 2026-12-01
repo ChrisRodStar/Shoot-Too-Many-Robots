@@ -44,11 +44,13 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[3]
 DEC = REPO / "Decompile"
+sys.path.insert(0, str(DEC / "tools" / "orchestrator"))
+
+from llm import chat as llm_chat  # noqa: E402
+
 UNITS = DEC / "config/units.json"
 FUNCS = DEC / "build/game/functions.jsonl"
 IMAGE = REPO / "work/inputs/exe/ShootManyRobots.exe"
-URL = os.environ.get("SMR_BIGMODEL_URL", "http://127.0.0.1:8000/v1")
-MODEL = os.environ.get("SMR_BIGMODEL_NAME", "smr-big")
 
 SYSTEM = (
     "You are reverse engineering Microsoft Visual C++ 2008 x86-32 code. "
@@ -332,16 +334,10 @@ def evidence_for(addr: str, row: dict, known: dict[str, str],
 
 
 def chat(text: str) -> str:
-    body = {"model": MODEL, "messages": [
+    return llm_chat([
         {"role": "system", "content": SYSTEM},
         {"role": "user", "content": text}],
-        "max_tokens": 450, "temperature": 0.0,
-        "chat_template_kwargs": {"enable_thinking": False}}
-    req = urllib.request.Request(URL.rstrip("/") + "/chat/completions",
-                                 data=json.dumps(body).encode(),
-                                 headers={"Content-Type": "application/json"})
-    with urllib.request.urlopen(req, timeout=180) as r:
-        return json.load(r)["choices"][0]["message"]["content"]
+        max_tokens=450, temperature=0.0)
 
 
 def parse(text: str) -> dict:

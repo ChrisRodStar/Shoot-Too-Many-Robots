@@ -125,10 +125,23 @@ function QuotaPanel({ quota }: { quota: QuotaStatus | null }) {
   }
   return (
     <section className="quota" aria-labelledby="quota-title">
-      <p className="mini-label" id="quota-title">OpenRouter free requests</p>
+      <p className="mini-label" id="quota-title">
+        OpenRouter free requests
+        {quota.accounts.length > 1 ? ` · ${quota.accounts.length} accounts` : ''}
+      </p>
       <p className="quota-value">
         {formatInt(quota.remaining)} <span>remaining</span>
       </p>
+      {quota.accounts.length > 1 ? (
+        <ul className="quota-accounts">
+          {quota.accounts.map((account) => (
+            <li key={account.label}>
+              <span className="quota-account-label">{account.label}</span>
+              <span>{account.ok ? `${formatInt(account.remaining)} left` : account.error}</span>
+            </li>
+          ))}
+        </ul>
+      ) : null}
       <p className="quota-reset">Resets daily at {quota.resetsAtLabel || '00:00 UTC'}</p>
       <details className="worker-details">
         <summary>Usage details</summary>

@@ -64,7 +64,7 @@ to play it, and nothing here is playable.
 | `tools/msvc/` | Dockerfile + Wine wrapper for Visual C++ 2008 |
 | `tools/progress/` | Next.js 16 dashboard: byte-exact coverage, 186-bank map, verified registry, naming stats |
 | `config/project.json` | Image fingerprint, PE facts, toolchain |
-| `docs/` | [Agent workflow](docs/AGENT-WORKFLOW.md), [status](docs/STATUS.md), [findings](docs/FINDINGS.md), [matching](docs/MATCHING.md), [MSVC 2008](docs/MSVC2008.md), [units](docs/UNITS.md), [standards](docs/STANDARDS.md), [rebuild](docs/REBUILD.md), [roadmap](docs/ROADMAP.md) |
+| `docs/` | [Agent workflow](docs/AGENT-WORKFLOW.md), [status](docs/STATUS.md), [findings](docs/FINDINGS.md), [matching](docs/MATCHING.md), [MSVC 2008](docs/MSVC2008.md), [units](docs/UNITS.md), [standards](docs/STANDARDS.md), [rebuild](docs/REBUILD.md), [roadmap](docs/ROADMAP.md), [OpenRouter](docs/OPENROUTER.md) |
 
 Generated output is intentionally kept out of Git: `src/game/`, `build/`,
 `include/game/`, `share/` and the root `legacy/` archive are ignored. The

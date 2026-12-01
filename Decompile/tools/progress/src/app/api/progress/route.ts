@@ -71,6 +71,7 @@ export async function GET() {
             resetsAtLabel: data.quota.resetsAtLabel,
             checkedAt: data.quota.checkedAt,
             error: data.quota.error,
+            accounts: data.quota.accounts,
           }
         : null,
       link: data.link

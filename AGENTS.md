@@ -33,6 +33,10 @@ is the test; `lint_source.py` is the standard.
   [`Decompile/docs/MATCHING.md`](Decompile/docs/MATCHING.md).
 - A function is only "matched" if it is in `Decompile/config/matched.json` and
   passes `Decompile/tools/match/verify.py`. Never claim otherwise.
+- Model access: free OpenRouter keys live in `work/dev/openrouter.keys`
+  (git-ignored, one `label=key` per line). Read
+  [`Decompile/docs/OPENROUTER.md`](Decompile/docs/OPENROUTER.md) and run
+  `python3 Decompile/tools/orchestrator/llm.py --check` before a wave.
 - `Decompile/config/matched.json` is the unit registry and the whole project.
   The old shard matches and sources were moved to `legacy/` at the repository
   root, which is git-ignored and never verified here. `verify.py` checks only

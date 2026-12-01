@@ -30,6 +30,10 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[3]
 DEC = REPO / "Decompile"
+sys.path.insert(0, str(DEC / "tools" / "orchestrator"))
+
+from llm import chat as llm_chat, openrouter_model, provider  # noqa: E402
+
 SCRATCH = DEC / "work/dev/scratch/modelgen"
 URL = os.environ.get("SMR_BIGMODEL_URL", "http://127.0.0.1:8000/v1")
 MODEL = os.environ.get("SMR_BIGMODEL_NAME", "smr-big")
@@ -53,20 +57,7 @@ CONVENTIONS = """Toolchain facts for this image:
 
 
 def chat(messages: list[dict], max_tokens: int = 400, temperature: float = 0.7) -> str:
-    body = {
-        "model": MODEL,
-        "messages": messages,
-        "max_tokens": max_tokens,
-        "temperature": temperature,
-        "chat_template_kwargs": {"enable_thinking": False},
-    }
-    req = urllib.request.Request(
-        URL.rstrip("/") + "/chat/completions",
-        data=json.dumps(body).encode(),
-        headers={"Content-Type": "application/json"},
-    )
-    with urllib.request.urlopen(req, timeout=300) as r:
-        return json.load(r)["choices"][0]["message"]["content"]
+    return llm_chat(messages, max_tokens=max_tokens, temperature=temperature)
 
 
 def extract_code(text: str) -> str:
@@ -142,7 +133,9 @@ def main() -> int:
         print("no addresses", file=sys.stderr)
         return 2
 
-    print(f"{len(addrs)} targets x {args.variants} variants -> {URL} ({MODEL})")
+    where = (f"{URL} ({MODEL})" if provider() == "local"
+             else f"OpenRouter ({openrouter_model()})")
+    print(f"{len(addrs)} targets x {args.variants} variants -> {where}")
     matched = []
     for addr in addrs:
         header, body = disasm(addr)

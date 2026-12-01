@@ -144,6 +144,17 @@ export interface UnitProgress {
 }
 
 /** OpenRouter's free-model allowance, cached by tools/orchestrator/quota.py. */
+export interface QuotaAccount {
+  label: string;
+  ok: boolean;
+  used: number;
+  limit: number;
+  remaining: number;
+  percent: number;
+  tier: string;
+  error: string;
+}
+
 export interface QuotaStatus {
   ok: boolean;
   used: number;
@@ -154,6 +165,7 @@ export interface QuotaStatus {
   resetsAtLabel: string;
   checkedAt: string;
   error: string;
+  accounts: QuotaAccount[];
 }
 
 export interface VerificationSummary {
@@ -502,6 +514,18 @@ function readQuota(root: string): QuotaStatus | null {
         typeof raw.resetsAtLocalShort === 'string' ? raw.resetsAtLocalShort : '',
       checkedAt: typeof raw.checkedAt === 'string' ? raw.checkedAt : '',
       error: typeof raw.error === 'string' ? raw.error : '',
+      accounts: Array.isArray(raw.accounts)
+        ? (raw.accounts as Array<Record<string, unknown>>).map((a) => ({
+            label: typeof a.label === 'string' ? a.label : 'account',
+            ok: a.ok === true,
+            used: num(a.used),
+            limit: num(a.limit),
+            remaining: num(a.remaining),
+            percent: num(a.percent),
+            tier: typeof a.tier === 'string' ? a.tier : '',
+            error: typeof a.error === 'string' ? a.error : '',
+          }))
+        : [],
     };
   } catch {
     return null;

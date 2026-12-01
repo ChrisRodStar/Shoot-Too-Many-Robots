@@ -1,25 +1,20 @@
 #!/usr/bin/env python3
-"""Read OpenRouter's free-model daily allowance and cache it for the loop.
+"""Read OpenRouter's free-model daily allowance for every configured account.
 
 OpenRouter publishes the counter at GET /api/v1/key:
 
     data.free_model_daily_requests = {used, limit, remaining}
 
-The day boundary is the **UTC** day, so the allowance resets at 00:00 UTC -
-19:00 US Eastern - regardless of where you are.
+Each account has its own cap and its own UTC reset (00:00 UTC, 19:00 Eastern).
+Keys come from `keys.py`: `work/dev/openrouter.keys`, one `label=key` per line.
 
     python3 Decompile/tools/orchestrator/quota.py            # fetch + cache
     python3 Decompile/tools/orchestrator/quota.py --show     # print cached
     python3 Decompile/tools/orchestrator/quota.py --offline  # do not call out
 
-The key is read from, in order:
-
-    $OPENROUTER_API_KEY
-    work/dev/openrouter.key        (one line, git-ignored, chmod 600)
-
-Output: work/dev/quota.json, which the feeder and the dashboard both read. A
-missing key or a failed call never invents numbers: the file records the error
-and `ok: false`.
+Output: work/dev/quota.json. The top-level fields are the aggregate the
+dashboard and the loop read; `accounts` keeps the per-account detail. A failed
+account records its error and never invents numbers.
 """
 from __future__ import annotations
 
@@ -35,18 +30,12 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
+sys.path.insert(0, str(HERE))
+
+from keys import load_keys  # noqa: E402
+
 OUT = REPO / "work/dev/quota.json"
-KEYFILE = REPO / "work/dev/openrouter.key"
 URL = "https://openrouter.ai/api/v1/key"
-
-
-def read_key() -> str:
-    key = os.environ.get("OPENROUTER_API_KEY", "").strip()
-    if key:
-        return key
-    if KEYFILE.is_file():
-        return KEYFILE.read_text().strip()
-    return ""
 
 
 def next_reset_utc(now: datetime.datetime) -> datetime.datetime:
@@ -89,6 +78,14 @@ def write(record: dict) -> None:
         tmp.unlink(missing_ok=True)
 
 
+def summary(rec: dict) -> str:
+    if not rec.get("ok"):
+        return f"OpenRouter: unavailable ({rec.get('error', 'unknown error')})"
+    return (f"OpenRouter free models: {rec.get('used')}/{rec.get('limit')} used "
+            f"({rec.get('percent')}%), {rec.get('remaining')} left, "
+            f"resets {rec.get('resetsAtLocalShort')}")
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -98,20 +95,22 @@ def main() -> int:
     ap.add_argument("--timeout", type=int, default=20)
     args = ap.parse_args()
 
-    if args.show and not args.offline:
-        pass
     if args.show or (args.offline and OUT.is_file()):
         rec = json.loads(OUT.read_text())
         if args.json:
             print(json.dumps(rec, indent=2))
         else:
-            print(f"OpenRouter free models: {rec.get('used')}/{rec.get('limit')} "
-                  f"used ({rec.get('percent')}%), {rec.get('remaining')} left, "
-                  f"resets {rec.get('resetsAtLocal')}")
+            print(summary(rec))
+            for account in rec.get("accounts", []):
+                if account.get("ok"):
+                    print(f"  {account['label']:<12s} {account['used']}/"
+                          f"{account['limit']} used, {account['remaining']} left "
+                          f"({account['tier']})")
+                else:
+                    print(f"  {account['label']:<12s} error: {account.get('error')}")
         return 0
 
     now = datetime.datetime.now(datetime.timezone.utc)
-    key = read_key()
     record: dict = {
         "ok": False,
         "source": "openrouter",
@@ -122,29 +121,51 @@ def main() -> int:
         "resetsAtLocalShort": next_reset_utc(now).astimezone().strftime("%H:%M %Z"),
     }
 
-    if not key:
-        record["error"] = ("no OpenRouter key: set OPENROUTER_API_KEY or write "
-                           f"one line to {KEYFILE.relative_to(REPO)}")
-    else:
+    keys = load_keys()
+    accounts: list[dict] = []
+    for entry in keys:
+        account: dict = {"label": entry["label"], "ok": False}
         try:
-            record.update(fetch(key, args.timeout))
-            record["ok"] = True
+            account.update(fetch(entry["key"], args.timeout))
+            account["ok"] = True
         except urllib.error.HTTPError as exc:
-            record["error"] = f"HTTP {exc.code} from {URL}"
+            account["error"] = f"HTTP {exc.code}"
         except Exception as exc:  # noqa: BLE001 - the file records, never raises
-            record["error"] = f"{type(exc).__name__}: {exc}"
+            account["error"] = f"{type(exc).__name__}: {exc}"
+        accounts.append(account)
+
+    good = [a for a in accounts if a["ok"]]
+    if not keys:
+        record["error"] = ("no OpenRouter keys: write work/dev/openrouter.keys "
+                           "(one `label=key` per line) or set OPENROUTER_API_KEYS")
+    elif not good:
+        record["error"] = "all OpenRouter accounts failed: " + "; ".join(
+            f"{a['label']} {a.get('error')}" for a in accounts)
+    else:
+        record.update({
+            "ok": True,
+            "used": sum(a["used"] for a in good),
+            "limit": sum(a["limit"] for a in good),
+            "remaining": sum(a["remaining"] for a in good),
+            "percent": round(
+                100 * sum(a["used"] for a in good) / max(1, sum(a["limit"] for a in good)), 1),
+            "tier": "credits" if any(a["limit"] > 50 for a in good) else "free",
+        })
+    record["accounts"] = accounts
 
     write(record)
     if args.json:
         print(json.dumps(record, indent=2))
-    elif record["ok"]:
-        print(f"OpenRouter free models: {record['used']}/{record['limit']} used "
-              f"({record['percent']}%), {record['remaining']} left, "
-              f"resets {record['resetsAtLocalShort']}")
     else:
-        print(f"quota unavailable: {record['error']}", file=sys.stderr)
-        return 1
-    return 0
+        print(summary(record))
+        for account in accounts:
+            if account["ok"]:
+                print(f"  {account['label']:<12s} {account['used']}/"
+                      f"{account['limit']} used, {account['remaining']} left "
+                      f"({account['tier']})")
+            else:
+                print(f"  {account['label']:<12s} error: {account.get('error')}")
+    return 0 if record["ok"] else 1
 
 
 if __name__ == "__main__":
