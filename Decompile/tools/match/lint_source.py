@@ -196,12 +196,16 @@ def audit(as_json: bool) -> int:
             clean_bytes += size
 
     total_bytes = clean_bytes + flagged_bytes + refused_bytes
+    out_of_unit = [e for e in entries
+                   if not e.get("source", "").startswith("src/rebuild/")]
     report = {
         "entries": len(entries),
         "total_bytes": total_bytes,
         "clean": {"entries": clean, "bytes": clean_bytes},
         "flagged": {"entries": flagged, "bytes": flagged_bytes},
         "refused": {"entries": refused, "bytes": refused_bytes},
+        "out_of_unit": {"entries": len(out_of_unit),
+                        "bytes": sum(e.get("size", 0) for e in out_of_unit)},
         "refused_by_kind": dict(refused_kind.most_common()),
         "rules": {k: {"entries": per_rule[k], "bytes": per_rule_bytes[k]}
                   for k in per_rule},
@@ -218,6 +222,9 @@ def audit(as_json: bool) -> int:
           f"{100*clean_bytes/max(1,total_bytes):5.1f}%")
     print(f"  flagged  {flagged:>6}  {flagged_bytes:>8,} bytes  (code, but debt)")
     print(f"  refused  {refused:>6}  {refused_bytes:>8,} bytes  (not acceptable code)")
+    print(f"  out of unit {report['out_of_unit']['entries']:>6}  "
+          f"{report['out_of_unit']['bytes']:>8,} bytes  "
+          f"(legacy shards; move into src/rebuild/<Unit>)")
     print("  refused by kind: " + ", ".join(f"{k} {v}" for k, v in refused_kind.most_common(6)))
     print("  top rules:")
     for rule, n in per_rule.most_common(8):

@@ -8,6 +8,21 @@ This repository has three top-level folders:
   pipeline, training loop and dashboard; the source of truth for progress.
 - `work/` (git-ignored) — game inputs, toolchains, caches and generated data.
 
+## If the user says "start decompilating"
+
+Run the unit-first entry point:
+
+```sh
+python3 Decompile/tools/rebuild/start.py
+```
+
+It ranks the inferred units by the bytes they still need, creates
+`Decompile/src/rebuild/<Unit>`, writes `work/dev/units/<slug>/plan.json` and
+prints the brief to follow. Work the unit file, not a per-function shard:
+`submit.py` and `merge.py` refuse a new match that is not written into its
+inferred unit, and refuse assembly. The unit is the deliverable; `verify.py`
+is the test; `lint_source.py` is the standard.
+
 ## Before doing decompilation or matching work
 
 - Read [`Decompile/docs/AGENT-WORKFLOW.md`](Decompile/docs/AGENT-WORKFLOW.md) —
@@ -28,14 +43,17 @@ This repository has three top-level folders:
   inline assembly. Byte-exactness stays the test, the unit is the deliverable.
   See [`Decompile/docs/UNITS.md`](Decompile/docs/UNITS.md) and
   [`Decompile/docs/REBUILD.md`](Decompile/docs/REBUILD.md).
-- Progress is measured in bytes (`Decompile/tools/match/coverage.py`) and per
-  unit (`Decompile/tools/rebuild/unit_status.py`), not in registry length.
-  Rank targets with `rebuild_rank.py`; `link_report.py` shows what blocks a link.
-- Pick targets with `Decompile/tools/rebuild/unit_status.py` for unit work and
-  `Decompile/tools/match/triage.py` for hit-rate work, never by eye; search
-  source shapes in batches with `Decompile/tools/match/sweep.py` (6–10 shapes
-  per step). Retire an address after 5 failed shapes instead of grinding it.
-- One bank per session. A long session that accumulates banks pays for its whole
+- Progress is measured as **unit coverage**: bytes verified inside
+  `Decompile/src/rebuild/<Unit>` (`Decompile/tools/match/coverage.py` and
+  `Decompile/tools/rebuild/report.py`), not registry length and not raw matched
+  bytes. `unit_status.py` shows per-unit progress; `link_report.py` shows what
+  blocks a link.
+- Pick the next unit with `Decompile/tools/rebuild/start.py`, never by eye;
+  search source shapes in batches with `Decompile/tools/match/sweep.py` (6–10
+  shapes per step). Retire an address after 5 failed shapes instead of grinding.
+- Start a session with `python3 Decompile/tools/rebuild/start.py`; its brief is
+  the queue. Do not choose addresses by eye and do not open a new shard.
+- One unit per session. A long session that accumulates units pays for its whole
   context on every step; the budget and session-shape rules are in
   [`Decompile/docs/MULTI-AGENT.md`](Decompile/docs/MULTI-AGENT.md).
 - Do not edit generated trees (`Decompile/build/`, `Decompile/src/game/`,
@@ -46,12 +64,12 @@ This repository has three top-level folders:
 **Any agent doing compilation or matching work must commit its tracked changes
 before handing back.** Do not leave verified work uncommitted.
 
-Several banks may be worked at once in separate worktrees. The registry is
+Several units may be worked at once in separate worktrees. The registry is
 mergeable by construction: `.gitattributes` routes `config/matched.json` through
 `Decompile/tools/match/registry_merge.py`, which unions entries by address and
 refuses only a genuine same-address disagreement. See
 [`Decompile/docs/MULTI-AGENT.md`](Decompile/docs/MULTI-AGENT.md) for the branch,
-worktree and landing rules. Two hard requirements: one bank per branch, and do
+worktree and landing rules. Two hard requirements: one unit per branch, and do
 not leave `config/matched.json` dirty across hours — it blocks every merge.
 
 1. Run the verifier first:
@@ -67,7 +85,8 @@ not leave `config/matched.json` dirty across hours — it blocks every merge.
 
    ```sh
    git add AGENTS.md Decompile/README.md Decompile/config/matched.json \
-       Decompile/docs Decompile/src/matched Decompile/tools/match
+       Decompile/config/units.json Decompile/docs Decompile/src/rebuild \
+       Decompile/include/rebuild Decompile/tools/match Decompile/tools/rebuild
    ```
 
    Never stage `work/`, generated trees (`Decompile/src/game/`,
@@ -80,10 +99,10 @@ not leave `config/matched.json` dirty across hours — it blocks every merge.
    example:
 
    ```text
-   feat(decompile): match 34 functions in bank_0088
+   feat(rebuild): match 14 functions in GMatrix2D.cpp
 
-   Registry: 196/196 functions, 1,547 bytes verified with
-   MSVC 2008 SP1 (/O2 /MD) and the original release.
+   Registry: 12,075/12,075 functions, 164,992 bytes verified with
+   MSVC 2008 SP1 (/O2 /MD) and the original release. GMatrix2D.cpp at 21/21.
    ```
 
 4. After committing, confirm `git status --short` shows no leftover matching

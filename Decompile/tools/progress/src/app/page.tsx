@@ -497,6 +497,13 @@ export default function Page() {
               {formatPercent(data.report.matched.functionPercent, 2)} of functions matched ·{' '}
               {formatPercent(data.report.matched.bytePercent, 3)} of bytes
             </p>
+            <p className="rail-note">
+              <strong>{formatInt(data.report.unitCoverage.bytes)} B</strong> in real units
+              {' '}({formatPercent(data.report.unitCoverage.percent, 3)} of .text,{' '}
+              {data.report.unitCoverage.units} unit
+              {data.report.unitCoverage.units === 1 ? '' : 's'}) ·{' '}
+              {formatInt(data.report.attributed.cBytes)} B C-attributed
+            </p>
             <div className="table-wrap">
               <table className="unit-table">
                 <thead>

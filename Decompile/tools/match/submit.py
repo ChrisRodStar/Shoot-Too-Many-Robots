@@ -29,10 +29,12 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 DEC = ROOT / "Decompile"
 sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(DEC / "tools/rebuild"))
 
+import unitfile  # noqa: E402
 import score as scoremod  # noqa: E402
 from cache import compile_repo  # noqa: E402
-from coff import Coff, undecorate  # noqa: E402
+from coff import Coff, cpp_scope_name, undecorate  # noqa: E402
 from lint_source import lint as lint_source  # noqa: E402
 from compare import compare_one, norm_addr  # noqa: E402
 from pe import PE  # noqa: E402
@@ -58,6 +60,9 @@ def find_symbol(coff: Coff, record: dict, wanted: str | None) -> str:
     for name in names:
         if undecorate(name) == record["name"]:
             return name
+    for name in names:
+        if cpp_scope_name(name) == record["name"]:
+            return name
     raise SystemExit(f"no symbol for {record['name']} in the object; have: {names}\n"
                      f"pass --symbol")
 
@@ -75,6 +80,9 @@ def main() -> int:
                     help="JSON object, or a path to a JSON file")
     ap.add_argument("--allow-registered", action="store_true",
                     help="test only: allow an address already in the registry")
+    ap.add_argument("--candidate", action="store_true",
+                    help="automated-loop mode: compile a scratch candidate; the loop "
+                         "must move the body into the unit file before merging")
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--force-build", action="store_true",
                     help="ignore the object cache")
@@ -103,11 +111,28 @@ def main() -> int:
     except ValueError:
         raise SystemExit(f"source must live under Decompile/: {source}")
 
+    unit = unitfile.unit_for_addr(addr)
+    if unit is None:
+        raise SystemExit(f"{addr} has no inferred unit in config/units.json")
+    expected = unitfile.unit_source(unit["name"])
+    if not args.candidate and source_rel != expected:
+        raise SystemExit(
+            f"{addr} belongs to unit {unit['name']}.\n"
+            f"  write it into Decompile/{expected}, not {source_rel}.\n"
+            f"  Per-function shards are legacy debt; --candidate is only for the\n"
+            f"  automated loop, which moves the body into the unit before merging.")
+    if args.kind in unitfile.DEBT_KINDS:
+        raise SystemExit(
+            f"kind {args.kind!r} is legacy debt (assembly or compiler-generated);\n"
+            f"  new work must be C source that the compiler produces.")
+
     cpp = source.suffix.lower() == ".cpp"
     if args.flags:
         flags = [f.strip() for f in args.flags.split(",") if f.strip()]
     else:
         flags = ["/O2", "/TP" if cpp else "/TC", "/MD"]
+        if cpp and source_rel.startswith("src/rebuild/"):
+            flags.append("/IDecompile/include")
     if cpp and "/TP" not in flags:
         raise SystemExit("a .cpp source needs /TP in --flags")
 
@@ -161,7 +186,8 @@ def main() -> int:
                 print(f"    candidate [{first['cand_index']}] {first['cand'] or '<end>'}")
         return 1
 
-    lint = lint_source(source.read_text(encoding="utf-8", errors="replace"), symbol, addr)
+    lint = lint_source(source.read_text(encoding="utf-8", errors="replace"),
+                       symbol, addr, args.kind)
     if not lint["ok"]:
         print("REFUSED by lint: " + "; ".join(lint["errors"]))
         return 1
@@ -196,7 +222,10 @@ def main() -> int:
                 "source": source_rel,
                 "kind": args.kind,
                 "flags": flags,
+                "unit": unit["name"],
             }
+            if args.candidate:
+                entry["candidate"] = True
             if relocs:
                 entry["relocations"] = relocs
             fragment["functions"] = [e for e in fragment["functions"]

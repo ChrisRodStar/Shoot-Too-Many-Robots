@@ -1,8 +1,9 @@
 # Rebuild units
 
 Real translation units, one per inferred original source file (see
-`config/units.json`). This is where matched functions move once a unit is
-converted from worker-shard form into coherent C++.
+`config/units.json`). This is the only place a new match may land: `submit.py`
+refuses a source that is not the address's inferred unit, and `merge.py` checks
+it again.
 
 Rules:
 
@@ -13,5 +14,12 @@ Rules:
 * A unit is done when `unit_status.py --unit <name>` shows 100% and every entry
   verifies byte-identically from this directory.
 
-Nothing is registered from here yet; the registry continues to point at
-`src/matched/engine/` until a unit is migrated and verified.
+Start with:
+
+```sh
+python3 Decompile/tools/rebuild/start.py
+```
+
+It creates the unit file, writes `work/dev/units/<slug>/plan.json` and prints
+the brief. `GMatrix2D.cpp` is the worked example: a shared header, real members,
+seven verified bodies.

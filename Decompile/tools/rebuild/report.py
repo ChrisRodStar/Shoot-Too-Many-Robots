@@ -24,9 +24,14 @@ BANDS = [(1, 16), (17, 32), (33, 64), (65, 128), (129, 256),
 
 
 def load_funcs() -> list[dict]:
-    units = json.loads((DEC / "build/game/units.json").read_text())["units"]
-    return [{"address": f["address"].lower(), "size": f["size"], "bank": u["name"]}
-            for u in units for f in u["functions"]]
+    """Every function, grouped by its *inferred* unit (config/units.json)."""
+    sizes: dict[str, int] = {}
+    for u in json.loads((DEC / "build/game/units.json").read_text())["units"]:
+        for f in u["functions"]:
+            sizes[f["address"].lower()] = f["size"]
+    units = json.loads((DEC / "config/units.json").read_text())["units"]
+    return [{"address": a.lower(), "size": sizes[a.lower()], "bank": u["name"]}
+            for u in units for a in u["functions"] if a.lower() in sizes]
 
 
 def band_label(lo: int, hi: int) -> str:
@@ -83,6 +88,39 @@ def build() -> dict:
     debt = [e for e in reg if e.get("kind") in debt_kinds]
     c_bytes = sum(e["size"] for e in reg) - sum(e["size"] for e in debt)
 
+    # Unit coverage: the deliverable is a real translation unit, so the
+    # headline is the bytes that already live in src/rebuild/<Unit>.
+    unit_entries = [e for e in reg
+                    if e.get("source", "").startswith("src/rebuild/")]
+    unit_files = {e["source"] for e in unit_entries}
+    unit_bytes = sum(e["size"] for e in unit_entries)
+    unit_c_bytes = sum(e["size"] for e in unit_entries
+                       if e.get("kind") not in debt_kinds)
+
+    per_unit: dict[str, dict] = defaultdict(
+        lambda: {"bytes": 0, "matched": 0, "functions": 0, "matched_functions": 0})
+    for f in funcs:
+        u = per_unit[f["bank"]]
+        u["bytes"] += f["size"]
+        u["functions"] += 1
+        if f["address"] in matched:
+            u["matched"] += matched[f["address"]]["size"]
+            u["matched_functions"] += 1
+    unit_rows = []
+    for name, u in per_unit.items():
+        unit_rows.append({
+            "unit": name,
+            "functions": u["functions"],
+            "bytes": u["bytes"],
+            "matched_functions": u["matched_functions"],
+            "matched_bytes": u["matched"],
+            "left_bytes": u["bytes"] - u["matched"],
+            "percent": round(100 * u["matched"] / max(1, u["bytes"]), 2),
+            "assembled": f"src/rebuild/{name}" in unit_files,
+        })
+    unit_rows.sort(key=lambda r: (r["unit"].startswith("misc/"),
+                                  -r["left_bytes"]))
+
     kinds: dict[str, dict] = defaultdict(lambda: {"functions": 0, "bytes": 0})
     for e in reg:
         k = e.get("kind", "unknown")
@@ -99,6 +137,10 @@ def build() -> dict:
         "matched": {"functions": len(reg), "bytes": matched_b,
                     "function_percent": round(100 * len(reg) / len(funcs), 2),
                     "byte_percent": round(100 * matched_b / total_b, 3)},
+        "unit_coverage": {"units": len(unit_files), "functions": len(unit_entries),
+                          "bytes": unit_bytes, "c_bytes": unit_c_bytes,
+                          "percent": round(100 * unit_bytes / max(1, total_b), 3)},
+        "units": unit_rows[:20],
         "bands": bands,
         "kinds": kind_rows,
         "daily": git_daily()[-10:],
@@ -115,15 +157,24 @@ def main() -> int:
         return 0
 
     s, m = data["scope"], data["matched"]
+    u = data["unit_coverage"]
     print("RECONSTRUCTION REPORT")
     print(f"scope:   {s['functions']:,} functions, {s['bytes']:,} bytes")
+    print(f"unit coverage: {u['bytes']:,} bytes ({u['percent']}%) in "
+          f"{u['units']} unit{'s' if u['units'] != 1 else ''}, "
+          f"{u['functions']:,} functions")
     print(f"matched: {m['functions']:,} functions ({m['function_percent']}%), "
-          f"{m['bytes']:,} bytes ({m['byte_percent']}%)")
+          f"{m['bytes']:,} bytes ({m['byte_percent']}%, includes debt)")
     a = data["attributed"]
     print(f"  of which compiler-generated (excluded from f3/f4-style scope): "
           f"{a['compiler_generated_functions']:,} functions, "
           f"{a['compiler_generated_bytes']:,} bytes")
     print(f"  C-attributed matched bytes: {a['c_function_bytes']:,}")
+    print("\nunits by bytes left")
+    print(f"{'unit':42s} {'left':>10s} {'done':>6s}  header")
+    for r in data["units"][:10]:
+        print(f"{r['unit']:42s} {r['left_bytes']:10,d} {r['percent']:5.1f}%  "
+              f"{'assembled' if r['assembled'] else '-'}")
     print("\nwhat is left, by function size")
     print(f"{'band':>12s} {'functions':>10s} {'bytes':>12s} {'matched B':>10s} {'share left':>10s}")
     left_total = s["bytes"] - m["bytes"]

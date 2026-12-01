@@ -29,6 +29,8 @@ a pile of magic addresses is **not** progress here.
 | Q4 | flag | `(unsigned char *)self + 0x8` | field offsets belong in a named type |
 | Q5 | refuse | a `struct`/`class`/`enum`/`typedef` name already defined in `include/rebuild/` | one definition of a type |
 | Q6 | refuse | a symbol already bound to a different address in `config/symbols.json` | name identity |
+| Q7 | refuse | a new match whose source is not its inferred unit file | matched in its real file |
+| Q8 | refuse | `asm_verified`/funclet/thunk kinds on new work | a unit is compiler output, not address windows |
 | Q9 | flag | `FUN_<addr>` function names | placeholder name, real name unknown |
 | Q10 | refuse | model/tool names or internal paths in comments | comments are code |
 | Q12 | refuse | any literal in the image VA range (0x00400000–0x00c00000) | no hard-coded absolute addresses; name the global or leave it unmatched |
@@ -54,13 +56,27 @@ Both gates call it automatically:
 * `merge.py` lints before writing `config/matched.json`, so refused code cannot
   enter through a fragment.
 
-## Current position (2026-11-30)
+## Placement gate (Q7 / Q8)
+
+A body is not accepted where it is convenient; it is accepted where it belongs:
+
+* `submit.py` resolves the address's unit from `config/units.json` and refuses a
+  source that is not `src/rebuild/<Unit>`. `--candidate` is the automated
+  loop's staging path and `merge.py` refuses an un-moved candidate.
+* `merge.py` refuses `asm_verified`, funclet and thunk kinds. Assembly is
+  legacy debt; new work is compiler output.
+* Unit coverage (`coverage.py`) is the headline. A verified body in a shard is
+  C, but it is not a codebase yet.
+
+## Current position (2026-12-01)
 
 ```
-entries 12,056   bytes 160,830
-clean     368    2,512   1.6%   code that passes every rule
-flagged 1,162   13,002          code, but debt (FUN_ names, raw offsets)
-refused 10,526  145,316  90.3%  not acceptable code
+entries    12,061   161,086 bytes
+in a unit       7       184   0.1%   the only coherent code
+clean         368     2,512   1.6%   passes every rule
+flagged     1,162    13,002          code, but debt
+refused    10,524   145,308  90.2%   not acceptable code
+out of unit 12,054  160,822          legacy shards; drain into src/rebuild/<Unit>
 ```
 
 Refused by rule, top of the list:

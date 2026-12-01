@@ -28,6 +28,7 @@ sys.path.insert(0, str(DEC / "tools/match"))
 sys.path.insert(0, str(DEC / "tools/rebuild"))
 
 import mech_sweep  # noqa: E402
+import unitfile  # noqa: E402
 from model_sweep import chat, disasm, extract_code, rename  # noqa: E402
 
 UNITS = DEC / "config/units.json"
@@ -81,17 +82,20 @@ def header_for(addr: str) -> tuple[str, str]:
     return "", ""
 
 
-def obj_symbol(obj: Path, addr: str) -> str | None:
-    out = subprocess.run(["objdump", "-t", str(obj)], capture_output=True, text=True).stdout
+def obj_symbol(obj: Path, addr: str, name: str | None = None) -> str | None:
+    from coff import Coff, cpp_scope_name, undecorate
     want = f"FUN_{addr[2:].lower()}"
-    for line in out.splitlines():
-        parts = line.split()
-        if parts and want in parts[-1]:
-            return parts[-1]
+    for sym, _size, _sec in Coff.load(obj).functions():
+        n = sym.name
+        if want in n:
+            return n
+        if name and (cpp_scope_name(n) == name or undecorate(n) == name):
+            return n
     return None
 
 
-def attempt(addr: str, source: str, tag: str, flags: str) -> tuple[str, str]:
+def attempt(addr: str, source: str, tag: str, flags: str,
+            name: str | None = None) -> tuple[str, str]:
     """Compile + gate one candidate. Returns (status, feedback)."""
     path = SCRATCH / f"{addr[2:]}_{tag}.c"
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -115,14 +119,14 @@ def attempt(addr: str, source: str, tag: str, flags: str) -> tuple[str, str]:
         errs = "\n".join((cc.stdout + cc.stderr).splitlines()[-8:])
         return "compile", errs
 
-    sym = obj_symbol(obj, addr)
+    sym = obj_symbol(obj, addr, name)
     if not sym:
         return "symbol", f"the object does not define {addr}; keep the name FUN_{addr[2:]}"
     res = subprocess.run(
         [sys.executable, str(DEC / "tools/match/submit.py"),
          "--addr", addr, "--source", str(path.relative_to(REPO)),
          "--symbol", sym, "--tag", tag, "--kind", "model",
-         "--flags", flags],
+         "--candidate", "--flags", flags],
         capture_output=True, text=True, cwd=REPO)
     out = (res.stdout + res.stderr).strip()
     lines = out.splitlines()
@@ -140,6 +144,8 @@ def main() -> int:
     ap.add_argument("--addr", action="append", default=[])
     ap.add_argument("--limit", type=int, default=8)
     ap.add_argument("--rounds", type=int, default=4)
+    ap.add_argument("--max-size", type=int, default=160,
+                    help="largest body the loop will attempt in one model round")
     ap.add_argument("--flags", default="/O2,/TP,/MD,/IDecompile/include")
     ap.add_argument("--tag", default="loop")
     ap.add_argument("--no-shape-sweep", action="store_true",
@@ -161,7 +167,7 @@ def main() -> int:
     targets = []
     for a in addrs:
         r = rows.get(a)
-        if not r or a in registered or not (4 <= r["size"] <= 160):
+        if not r or a in registered or not (4 <= r["size"] <= args.max_size):
             continue
         header, body = disasm(a)
         if len(body) < 2 or any(t in " ".join(body).lower() for t in BAD):
@@ -213,7 +219,7 @@ def main() -> int:
                     and "math.h" not in src:
                 src = "#include <math.h>\n" + src
             best_src = src
-            kind, feedback = attempt(addr, src, f"{args.tag}-{addr[2:]}-r{rnd}", args.flags)
+            kind, feedback = attempt(addr, src, f"{args.tag}-{addr[2:]}-r{rnd}", args.flags, r.get("name"))
             best = (kind, feedback)
             best_tag = f"{args.tag}-{addr[2:]}-r{rnd}"
             if kind == "match":
@@ -237,7 +243,7 @@ def main() -> int:
                     if win:
                         old = mech_sweep.inscribe(header_path, plan["decl"], plan["class"])
                         shape_tag = f"{args.tag}-{addr[2:]}-shape"
-                        kind, feedback = attempt(addr, win, shape_tag, args.flags)
+                        kind, feedback = attempt(addr, win, shape_tag, args.flags, r.get("name"))
                         if kind == "match":
                             best_src, best_tag = win, shape_tag
                             print("    mechanical member shape matched", flush=True)
@@ -245,15 +251,25 @@ def main() -> int:
                             mech_sweep.restore(header_path, old)
 
         if kind == "match":
-            final = SHARDS / f"auto_{addr[2:]}.c"
-            final.parent.mkdir(parents=True, exist_ok=True)
-            final.write_text(best_src + "\n")
+            unit = unitfile.unit_for_addr(addr)
+            if unit is None:
+                print(f"    {addr} has no inferred unit; not registering", flush=True)
+                continue
+            final = unitfile.ensure_unit(unit["name"])
             tag = best_tag
             frag_path = FRAGMENTS / f"{tag}.json"
+            symbol = f"_FUN_{addr[2:]}"
             if frag_path.is_file():
                 frag = load_json(frag_path)
-                frag["functions"][0]["source"] = str(final.relative_to(DEC))
+                entry = frag["functions"][0]
+                symbol = entry.get("symbol", symbol)
+                unitfile.append_function(final, addr, symbol, best_src)
+                entry["source"] = unitfile.unit_source(unit["name"])
+                entry["unit"] = unit["name"]
+                entry.pop("candidate", None)
                 frag_path.write_text(json.dumps(frag, indent=2) + "\n")
+            else:
+                unitfile.append_function(final, addr, symbol, best_src)
             matched.append(tag)
 
     print(f"\nmatched {len(matched)}/{len(targets)}")

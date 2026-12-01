@@ -136,6 +136,7 @@ export interface LinkReport {
 export interface ReconstructionReport {
   scope: { functions: number; bytes: number };
   matched: { functions: number; bytes: number; functionPercent: number; bytePercent: number };
+  unitCoverage: { units: number; functions: number; bytes: number; cBytes: number; percent: number };
   bands: Array<{ band: string; functions: number; bytes: number; matchedBytes: number }>;
   attributed: { compilerGeneratedFunctions: number; compilerGeneratedBytes: number; cBytes: number };
   daily: Array<{ day: string; functions: number; bytes: number }>;
@@ -777,6 +778,7 @@ function readReconstructionReport(root: string): ReconstructionReport | null {
     const raw = JSON.parse(readFileSync(file, 'utf8')) as {
       scope: { functions: number; bytes: number };
       matched: { functions: number; bytes: number; function_percent: number; byte_percent: number };
+      unit_coverage?: { units: number; functions: number; bytes: number; c_bytes: number; percent: number };
       bands: Array<{ band: string; functions: number; bytes: number; matched_bytes: number }>;
       attributed: { compiler_generated_functions: number; compiler_generated_bytes: number; c_function_bytes: number };
       daily: Array<{ day: string; functions: number; bytes: number }>;
@@ -788,6 +790,13 @@ function readReconstructionReport(root: string): ReconstructionReport | null {
         bytes: raw.matched.bytes,
         functionPercent: raw.matched.function_percent,
         bytePercent: raw.matched.byte_percent,
+      },
+      unitCoverage: {
+        units: raw.unit_coverage?.units ?? 0,
+        functions: raw.unit_coverage?.functions ?? 0,
+        bytes: raw.unit_coverage?.bytes ?? 0,
+        cBytes: raw.unit_coverage?.c_bytes ?? 0,
+        percent: raw.unit_coverage?.percent ?? 0,
       },
       attributed: {
         compilerGeneratedFunctions: raw.attributed?.compiler_generated_functions ?? 0,

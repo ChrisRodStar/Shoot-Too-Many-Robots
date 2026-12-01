@@ -1,0 +1,282 @@
+#!/usr/bin/env python3
+"""Start decompiling: choose the next unit and print its brief.
+
+This is the entry point for the unit-first rebuild (the f3/f4decomp shape):
+
+    python3 Decompile/tools/rebuild/start.py
+    python3 Decompile/tools/rebuild/start.py --unit Player.cpp
+    python3 Decompile/tools/rebuild/start.py --json
+    python3 Decompile/tools/rebuild/start.py --verify
+
+It ranks inferred units by the bytes they still need, prefers units that have
+a shared header and at least one verified seed, creates ``src/rebuild/<unit>``,
+and writes a machine plan plus a per-unit verify config under
+``work/dev/units/<slug>/``. The printed brief is the task: work the listed
+targets, in the unit file, until the unit is done.
+
+Nothing here matches code by itself. It decides *where* the next byte should be
+written, so an agent never has to pick addresses by eye.
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as _dt
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+REPO = HERE.parents[2]
+DEC = REPO / "Decompile"
+sys.path.insert(0, str(HERE))
+
+import unitfile  # noqa: E402
+
+FUNCS = DEC / "build/game/functions.jsonl"
+OUT = REPO / "work/dev/units"
+VERIFY = DEC / "tools/match/verify.py"
+
+
+def now() -> str:
+    return _dt.datetime.now(_dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def load_functions() -> dict[str, dict]:
+    rows = {}
+    for line in FUNCS.read_text().splitlines():
+        r = json.loads(line)
+        rows["0x" + r["addr"].lower()] = r
+    return rows
+
+
+def slug(unit_name: str) -> str:
+    return Path(unit_name).with_suffix("").as_posix().replace("/", "__")
+
+
+def unit_stats(unit: dict, reg_by_addr: dict, rows: dict) -> dict:
+    addrs = [a.lower() for a in unit["functions"]]
+    entries = [reg_by_addr[a] for a in addrs if a in reg_by_addr]
+    c_entries = [e for e in entries if e.get("kind") not in unitfile.DEBT_KINDS]
+    matched_bytes = sum(e["size"] for e in entries)
+    c_bytes = sum(e["size"] for e in c_entries)
+    targets = [a for a in addrs if a not in reg_by_addr]
+    return {
+        "name": unit["name"],
+        "functions": len(addrs),
+        "bytes": unit["bytes"],
+        "matched_functions": len(entries),
+        "matched_c_functions": len(c_entries),
+        "matched_bytes": matched_bytes,
+        "matched_c_bytes": c_bytes,
+        "left_bytes": unit["bytes"] - matched_bytes,
+        "percent": round(100 * matched_bytes / max(1, unit["bytes"]), 2),
+        "seeds": sorted(c_entries, key=lambda e: -e["size"]),
+        "targets": targets,
+        "header": unitfile.header_path(unit["name"]),
+        "header_exists": unitfile.has_header(unit["name"]),
+    }
+
+
+def score(stats: dict) -> float:
+    named = 0.0 if stats["name"].startswith("misc/") else 1.0
+    seed_weight = 1.0 + min(stats["matched_c_functions"], 12) / 12.0
+    header_weight = 1.35 if stats["header_exists"] else 1.0
+    bucket = 1.0 + 0.6 * named
+    return stats["left_bytes"] * seed_weight * header_weight * bucket
+
+
+def target_rows(stats: dict, rows: dict, reg_by_addr: dict, limit: int) -> list[dict]:
+    out = []
+    for addr in stats["targets"]:
+        r = rows.get(addr)
+        if not r:
+            continue
+        callees = [c for c in r.get("calls", []) if len(c) == 8]
+        matched = [c for c in callees if ("0x" + c.lower()) in reg_by_addr]
+        out.append({
+            "address": addr,
+            "size": r["size"],
+            "name": r["name"],
+            "signature": r.get("signature", ""),
+            "calls": r.get("calls", []),
+            "strings": r.get("strings", []),
+            "matched_callees": matched,
+            "unmatched_callees": len(callees) - len(matched),
+        })
+    out.sort(key=lambda r: (-r["size"], r["address"]))
+    return out[:limit]
+
+
+def write_unit_artifacts(stats: dict, targets: list[dict], reg: dict) -> dict:
+    d = OUT / slug(stats["name"])
+    d.mkdir(parents=True, exist_ok=True)
+    src = unitfile.unit_source(stats["name"])
+    config = {
+        "compiler": reg.get("compiler", "msvc9-sp1"),
+        "cl_version": reg.get("cl_version", "15.00.30729.01"),
+        "image": reg.get("image", "smr-msvc9"),
+        "flags": ["/O2", "/TP", "/MD", "/IDecompile/include"],
+        "functions": unitfile.unit_entries(stats["name"], reg),
+    }
+    (d / "matched.json").write_text(json.dumps(config, indent=2) + "\n", encoding="utf-8")
+
+    plan = {
+        "generatedAt": now(),
+        "unit": stats["name"],
+        "source": src,
+        "header": {"path": str(stats["header"].relative_to(REPO)),
+                   "exists": stats["header_exists"]},
+        "totals": {k: stats[k] for k in (
+            "functions", "bytes", "matched_functions", "matched_c_functions",
+            "matched_bytes", "matched_c_bytes", "left_bytes", "percent")},
+        "seeds": [{"address": e["address"], "size": e["size"],
+                   "symbol": e.get("symbol", ""), "kind": e.get("kind", "")}
+                  for e in stats["seeds"]],
+        "targets": targets,
+        "verify_config": str((d / "matched.json").relative_to(REPO)),
+    }
+    (d / "plan.json").write_text(json.dumps(plan, indent=2) + "\n", encoding="utf-8")
+    (OUT / "current.json").write_text(json.dumps({
+        "generatedAt": plan["generatedAt"],
+        "unit": stats["name"],
+        "source": src,
+        "plan": str((d / "plan.json").relative_to(REPO)),
+    }, indent=2) + "\n", encoding="utf-8")
+    return plan
+
+
+def brief(stats: dict, targets: list[dict], plan: dict) -> str:
+    src = plan["source"]
+    cfg = plan["verify_config"]
+    t = plan["totals"]
+    lines = [
+        f"UNIT BRIEF — {stats['name']}",
+        f"  bytes    {t['matched_bytes']:,} / {t['bytes']:,}  ({t['percent']}%)"
+        f"   C-attributed {t['matched_c_bytes']:,}",
+        f"  functions {t['matched_functions']} / {t['functions']}"
+        f"   seeds {t['matched_c_functions']}",
+        f"  source   Decompile/{src}",
+        f"  header   {plan['header']['path']} "
+        f"({'exists' if plan['header']['exists'] else 'MISSING'})",
+        f"  verify   python3 Decompile/tools/match/verify.py --config {cfg}",
+        "",
+        "THE RULE",
+        "  The unit is the work item. Write every body into the unit source above,",
+        "  never into a new per-function shard. The unit must compile and verify as",
+        "  one translation unit. No assembly, no magic image addresses, no pragmas.",
+        "",
+    ]
+    if not stats["header_exists"]:
+        lines += [
+            "TASK 0 — THE HEADER",
+            f"  include/rebuild/{Path(stats['name']).stem}.h does not exist. Build it",
+            "  first from RTTI, vtable and this-offset evidence; a member function",
+            "  cannot be written correctly without its layout. Record provenance in",
+            "  the header comment, one line per proving function.",
+            "",
+        ]
+    lines.append(f"NEXT TARGETS ({len(targets)}, largest first)")
+    for r in targets:
+        extra = []
+        if r["matched_callees"]:
+            extra.append(f"{len(r['matched_callees'])} callees matched")
+        if r["strings"]:
+            extra.append("strings: " + ", ".join(r["strings"][:2]))
+        tail = ("  [" + "; ".join(extra) + "]") if extra else ""
+        lines.append(f"  {r['address']}  {r['size']:>5}B  {r['name']}{tail}")
+        if r["signature"]:
+            lines.append(f"      {r['signature']}")
+    if not targets:
+        lines.append("  (none — this unit is complete)")
+    lines += [
+        "",
+        "COMMANDS",
+        f"  python3 Decompile/tools/rebuild/decode_loop.py --unit {stats['name']} --limit 8",
+        "  (the model loop handles bodies up to 160 B; larger targets are manual:",
+        "   disasm.py <addr>, a base file + sweep.py, then submit.py)",
+        f"  python3 Decompile/tools/match/submit.py --addr <addr> --source {src} "
+        f"--tag <tag>",
+        "  python3 Decompile/tools/match/merge.py --tag <tag>",
+        f"  python3 Decompile/tools/rebuild/start.py --unit {stats['name']} --verify",
+        "",
+        "Standards: Decompile/docs/STANDARDS.md. Workflow: Decompile/docs/AGENT-WORKFLOW.md.",
+    ]
+    return "\n".join(lines)
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--unit", help="work this inferred unit instead of ranking")
+    ap.add_argument("--all", action="store_true", help="include misc/<bank> units")
+    ap.add_argument("--cold", action="store_true", help="allow units with no seed")
+    ap.add_argument("--no-prefer-header", action="store_true",
+                    help="rank by score only, not header-ready units first")
+    ap.add_argument("--limit", type=int, default=12, help="targets in the brief")
+    ap.add_argument("--top", type=int, default=10, help="units to list when ranking")
+    ap.add_argument("--json", action="store_true")
+    ap.add_argument("--no-write", action="store_true", help="do not create the unit file")
+    ap.add_argument("--verify", action="store_true", help="run the unit verify after writing")
+    args = ap.parse_args()
+
+    reg = unitfile.registry()
+    reg_by_addr = {e["address"].lower(): e for e in reg["functions"]}
+    rows = load_functions()
+    units = unitfile.load_units()
+
+    ranked = []
+    for u in units:
+        s = unit_stats(u, reg_by_addr, rows)
+        if s["left_bytes"] <= 0:
+            continue
+        if not args.all and s["name"].startswith("misc/"):
+            continue
+        if not args.cold and s["matched_c_functions"] == 0:
+            continue
+        s["score"] = score(s)
+        ranked.append(s)
+    if args.no_prefer_header:
+        ranked.sort(key=lambda s: (-s["score"], s["name"]))
+    else:
+        # A unit with a shared header is the only place member functions can be
+        # written without inventing a private layout, so finish those first.
+        ranked.sort(key=lambda s: (-int(s["header_exists"]), -s["score"], s["name"]))
+
+    if args.unit:
+        chosen = next((s for s in ranked if s["name"] == args.unit), None)
+        if chosen is None:
+            all_stats = [unit_stats(u, reg_by_addr, rows) for u in units]
+            chosen = next((s for s in all_stats if s["name"] == args.unit), None)
+        if chosen is None:
+            raise SystemExit(f"unknown unit {args.unit!r}")
+    else:
+        if not ranked:
+            raise SystemExit("no unit has a seed; run with --cold to start a header")
+        chosen = ranked[0]
+
+    targets = target_rows(chosen, rows, reg_by_addr, args.limit)
+    if not args.no_write:
+        unitfile.ensure_unit(chosen["name"])
+    plan = write_unit_artifacts(chosen, targets, reg)
+
+    if args.json:
+        print(json.dumps(plan, indent=2))
+    else:
+        print(brief(chosen, targets, plan))
+        if not args.unit and len(ranked) > 1:
+            print("\nNEXT UNITS")
+            for s in ranked[1:args.top]:
+                print(f"  {s['name']:42s} {s['left_bytes']:>9,} B left  "
+                      f"{s['percent']:5.1f}%  seeds {s['matched_c_functions']}")
+
+    if args.verify:
+        cfg = REPO / plan["verify_config"]
+        print(f"\nverifying {plan['unit']} ...", flush=True)
+        res = subprocess.run([sys.executable, str(VERIFY), "--config", str(cfg)])
+        return res.returncode
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

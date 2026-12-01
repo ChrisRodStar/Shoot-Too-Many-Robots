@@ -11,6 +11,52 @@ for evidence about the image, and [STATUS.md](STATUS.md) for current coverage.
 
 ---
 
+## 0. Start here: the unit loop
+
+The default workflow is **unit-first**, the f3/f4decomp shape. A unit is an
+inferred original source file; it is the work item and the deliverable. Do not
+choose addresses by eye and do not open a new per-function shard.
+
+```sh
+# 1. pick the next unit and read its brief
+python3 Decompile/tools/rebuild/start.py
+
+# 2. work the unit file it names, e.g. Decompile/src/rebuild/GMatrix2D.cpp
+python3 Decompile/tools/rebuild/decode_loop.py --unit GMatrix2D.cpp --limit 8
+
+# 3. verify the unit as one translation unit
+python3 Decompile/tools/rebuild/start.py --unit GMatrix2D.cpp --verify
+
+# 4. commit when the registry is green
+python3 Decompile/tools/match/verify.py
+```
+
+`start.py` ranks units by remaining bytes, prefers units that already have a
+shared header and at least one verified seed, creates `src/rebuild/<Unit>`, and
+writes `work/dev/units/<slug>/plan.json`, a per-unit `matched.json` for
+`verify.py --config`, and the printed brief. The brief lists the next targets,
+the header status and the exact commands.
+
+The rules that make this a codebase rather than a registry:
+
+* **Write into the unit file.** `submit.py` refuses a source that is not the
+  address's inferred unit; `merge.py` refuses it again. `--candidate` exists
+  only for the automated loop, which moves the body into the unit before
+  merging.
+* **The unit compiles as one file.** Every function of the unit that is
+  registered lives in the same source with one flag set.
+* **Header first.** A member function cannot be written without its layout.
+  If `include/rebuild/<Class>.h` is missing, creating it from RTTI, vtable and
+  this-offset evidence is the first task, not an afterthought.
+* **No assembly, no compiler-generated entries as new work.** `asm_verified`,
+  funclets and thunks are legacy debt. New work is C/C++ the compiler produces.
+* **Progress is unit coverage.** `coverage.py` headlines the bytes in
+  `src/rebuild/`, not registry length. See `docs/UNITS.md`.
+
+The rest of this document is the legacy bank loop. It is still correct for
+draining `src/matched/` shards and for hit-rate sweeps, but new work should not
+start there.
+
 ## 1. The one rule
 
 A function is matched **only** if it is in `config/matched.json` and
@@ -38,6 +84,9 @@ so a green rerun takes seconds and a one-source edit compiles one source.
 `--force-build` ignores the cache, `--jobs N` sets parallel `cl.exe` runs.
 
 ## 3. The loop
+
+> New work: use **section 0**. The loop below is the legacy bank workflow, kept
+> for draining `src/matched/` and for hit-rate sweeps.
 
 Run everything from the repository root. The loop is **batch first**: one model
 round-trip should test many hypotheses, not one.
@@ -94,7 +143,8 @@ race another worker.
 
 | What | Where |
 | --- | --- |
-| Hand-written C/C++ | `Decompile/src/matched/engine/bank_0088_<tag>.c` or `.cpp` |
+| New hand-written C/C++ | `Decompile/src/rebuild/<Unit>.cpp` — the address's inferred unit |
+| Legacy worker shard (drain only) | `Decompile/src/matched/engine/bank_0088_<tag>.c` or `.cpp` |
 | Registry fragment (not committed) | `work/dev/match/<tag>.json` |
 | Scratch experiments (not committed) | `work/dev/scratch/<tag>/` |
 
@@ -413,45 +463,39 @@ shapes for half an hour, or reaching for asm before the structure is understood.
 
 ## 11. Worker prompt template
 
-Paste this when starting a new worker (fill the brackets):
+Paste this when starting a unit worker (fill in the unit):
 
 ```text
-You are worker <TAG> on a byte-exact decompilation of Shoot Many Robots
-(MSVC 2008, x86). You own a disjoint set of bank_<NNNN> functions.
+You are working on a byte-exact decompilation of Shoot Many Robots
+(MSVC 2008, x86). This session owns one inferred source unit.
 
-Read Decompile/docs/AGENT-WORKFLOW.md and Decompile/docs/MATCHING.md first.
+Read Decompile/docs/AGENT-WORKFLOW.md and Decompile/docs/UNITS.md first, then:
 
-Your source file: Decompile/src/matched/engine/bank_<NNNN>_<TAG>.c
-Your fragment:    work/dev/match/<TAG>.json
-Your scratch:     work/dev/scratch/<TAG>/
+  python3 Decompile/tools/rebuild/start.py --unit <Unit>
 
-Your functions, address(unit size, * = has EH/cookie):
-<list>
-
-Rules:
-- Only edit your source file, your fragment and your scratch dir. Never edit
-  config/matched.json, generated trees, docs, or another worker's files.
-- Never run git commands and never edit work/dev/agent-status.json.
-- Only run verify.py with --config work/dev/match/<TAG>.json.
-- Choose the order with tools/match/triage.py, not by eye. If --clusters shows a
-  family covering several of your addresses, do that family first.
-- Search with tools/match/sweep.py: one base file with {{PLACEHOLDER}} holes and
-  a matrix of shapes. Test 6-10 shapes per step, not one. Do not pipedump
-  objdump into the transcript; the sweep table is the signal.
-- Register a function only when submit.py/verify.py reports MATCH. Keep the
-  units.json size; the checker handles short units, switch tables and fill.
-- Budget: after 5 failed shapes on one address, stop that address. Either take
-  the assembly escape hatch (section 10) or report the exact first diff and move
-  on. Do not retry register colouring indefinitely.
-- Work easiest-first. Partial progress is valuable; a verified 60-byte function
-  beats a beautiful 300-byte near miss.
+The brief is your task. Rules:
+- Write every body into Decompile/src/rebuild/<Unit> (the unit file). Never
+  create a per-function shard; submit.py and merge.py refuse one.
+- If the header is missing, build include/rebuild/<Class>.h first from RTTI,
+  vtable and this-offset evidence. Do not invent a private layout.
+- Verify the unit with start.py --unit <Unit> --verify; the whole unit must
+  compile and match, not just the new function.
+- Search with tools/match/sweep.py: one base file with {{PLACEHOLDER}} holes
+  and a matrix of shapes, 6-10 per step. Retire an address after 5 failed
+  shapes and report the exact first diff.
+- No assembly, no pragmas, no volatile, no magic image addresses. Those are
+  refused, not debt.
+- Work the brief's targets largest-first; a finished unit beats a scattered
+  pile of accessors.
 
 Finish with:
-  python3 Decompile/tools/match/verify.py --config work/dev/match/<TAG>.json
 
-Report: matched count/bytes, one line per function on what it does, structural
-findings (callee identities, struct layouts, strings), the exact change that
-flipped the hard ones, addresses you abandoned and why, and files touched.
+  python3 Decompile/tools/rebuild/start.py --unit <Unit> --verify
+  python3 Decompile/tools/match/verify.py
+
+Report: unit bytes before/after, functions matched, the header you built,
+the exact change that flipped the hard ones, addresses abandoned and why,
+and files touched.
 ```
 
 ## 12. Reporting and commit checklist
@@ -467,13 +511,14 @@ Then commit only matching work:
 
 ```sh
 git add AGENTS.md Decompile/README.md Decompile/config/matched.json \
-    Decompile/docs Decompile/src/matched Decompile/tools/match
-git commit -m "feat(decompile): match N functions in bank_XXXX"
+    Decompile/config/units.json Decompile/docs Decompile/src/rebuild \
+    Decompile/include/rebuild Decompile/tools/match Decompile/tools/rebuild
+git commit -m "feat(rebuild): match N functions in <Unit>"
 ```
 
 The commit message must state the verified result, e.g.
-`Registry: 12,056/12,056 functions, 163,387 bytes verified with MSVC 2008 SP1
-(/O2 /MD) and the original release. bank_0088 at 203/250.`
+`Registry: 12,063/12,063 functions, 164,970 bytes verified with MSVC 2008 SP1
+(/O2 /MD) and the original release. GMatrix2D.cpp at 21/21.`
 
 Never commit `work/`, generated trees (`src/game/`, `build/`,
 `include/game/`), compiler artifacts (`*.obj`, `*.pdb`, `*.ilk`, `*.exp`), or

@@ -18,11 +18,14 @@ to play it, and nothing here is playable.
 > deleting destructors at slot 0 and 141 constructors/destructors separated by
 > RTTI store order), and 132 from RPC registration. The other 42,688 are
 > `FUN_` placeholders. The 6 Steam-packer stubs in `.bind` are deliberately
-> excluded. **12,056 functions (163,387 verified bytes, 2.9% of .text) have been
-> rebuilt byte-identical** with MSVC 2008, which runs under Wine/Docker. Of the
-> matched bytes, 91,258 are compiler-generated funclet and thunk debt; the rest
-> is hand-written C/C++. The first inferred unit has been assembled at
-> `src/rebuild/GMatrix2D.cpp`. See [docs/UNITS.md](docs/UNITS.md), [docs/STATUS.md](docs/STATUS.md),
+> excluded. **12,061 functions (161,086 verified bytes, 2.9% of `.text`) have
+> been rebuilt byte-identical** with MSVC 2008, which runs under Wine/Docker.
+> Of the matched bytes, 91,258 are compiler-generated funclet and thunk debt;
+> 69,828 are C-attributed. **New work is unit-first:** `start.py` picks an
+> inferred unit, `src/rebuild/<Unit>.cpp` is the only place a new match may
+> land, and the headline is unit coverage (184 bytes in 1 unit today), not
+> registry length. See [docs/UNITS.md](docs/UNITS.md),
+> [docs/AGENT-WORKFLOW.md](docs/AGENT-WORKFLOW.md), [docs/STATUS.md](docs/STATUS.md),
 > [docs/FINDINGS.md](docs/FINDINGS.md) and [docs/MSVC2008.md](docs/MSVC2008.md).
 
 ---
@@ -42,12 +45,12 @@ to play it, and nothing here is playable.
 | `build/game/vtable_names.csv` | Remaining `Class::vfunc_N` proposals (empty once applied) |
 | `build/game/names_applied.csv` | Audit log of every applied name and its provenance |
 | `build/game/suggested_names.csv` | 4,026 string-derived name suggestions |
-| `src/matched/` | Staging: hand-written functions verified byte-identical, one shard per worker |
-| `src/rebuild/` | Real translation units assembled from staging (first: `GMatrix2D.cpp`) |
+| `src/matched/` | Legacy staging: verified bodies in per-worker shards (drain into units) |
+| `src/rebuild/` | Real translation units; the only place a new match may land |
 | `include/rebuild/` | Hand-written shared headers (`include/game/` is generated) |
 | `config/recipe.json` | Build recipe: unit source, flags and functions |
 | `config/units.json` | Inferred source-unit map (planning artifact) |
-| `tools/rebuild/` | `unit_map`, `unit_status`, `unit_assembly`, `recipe`, `report` |
+| `tools/rebuild/` | `start` (entry point), `unitfile`, `unit_map`, `unit_status`, `unit_assembly`, `decode_loop`, `recipe`, `report` |
 | `config/matched.json` | Registry: address, size, object symbol, source, flags |
 | `include/smr_ghidra_types.h` | Ghidra type vocabulary (`undefined4`, `float10`, …) |
 | `include/game/` | Exported/inferred type headers |
@@ -94,10 +97,13 @@ python3 Decompile/tools/decompile.py strings weapon --limit 20
 python3 Decompile/tools/decompile.py suggest --limit 20
 python3 Decompile/tools/decompile.py search lobby --field strings
 
+# pick the next unit (the unit-first entry point)
+python3 Decompile/tools/rebuild/start.py
+
 # compile and verify the matched-function registry (needs Docker)
 python3 Decompile/tools/match/verify.py
 
-# pick the next target, then search shapes in a batch
+# legacy hit-rate sweep, still useful for draining shards
 python3 Decompile/tools/match/triage.py --limit 25
 python3 Decompile/tools/match/sweep.py --addr 0x008a8c20 \
     --source work/dev/scratch/x/base.cpp --matrix "A=v1,v2"
@@ -200,23 +206,24 @@ compilers are installed; see [docs/MSVC2008.md](docs/MSVC2008.md).
 python3 Decompile/tools/match/verify.py
 ```
 
-Current registry: **12,056/12,056 functions, 163,387 verified bytes** (2.9% of
+Current registry: **12,061/12,061 functions, 161,086 verified bytes** (2.9% of
 `.text`), with relocations resolved through callee addresses, the import IAT,
 validated data pointers and per-entry C++ method targets.
 
 The function count (26%) and the byte count (2.9%) diverge because the registry
 is dominated by small bodies: 1,846 of the C-attributed matches are under 16
-bytes. Use `tools/match/coverage.py` for bytes and assembly debt,
-`tools/rebuild/report.py` for the size-band breakdown, and
-`tools/rebuild/unit_status.py` for the moddable-rebuild scoreboard.
+bytes. Use `tools/match/coverage.py` for bytes, unit coverage and assembly
+debt, `tools/rebuild/report.py` for the size-band and per-unit breakdown, and
+`tools/rebuild/start.py` for the next unit.
 
 Rebuild status:
 
 - **524 inferred named units**, plus 186 `misc/<bank>` fallbacks (no PDB; names
   and the call graph are the evidence).
-- First real unit assembled: `src/rebuild/GMatrix2D.cpp`.
+- Unit coverage: **184 bytes in 1 unit** (`src/rebuild/GMatrix2D.cpp`, 7 of 21
+  functions). That is the number to grow.
 - Compiler-generated debt: 9,886 entries, 91,258 bytes (`asm_verified`,
-  funclet, thunk kinds).
+  funclet, thunk kinds); it is legacy, never accepted as new work.
 
 A useful warning from the same harness: clang encodes `xor eax,eax` as
 `31 c0`, the game's MSVC 2008 build as `33 c0`, so only the original compiler

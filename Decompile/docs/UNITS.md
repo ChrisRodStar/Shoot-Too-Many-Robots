@@ -4,6 +4,26 @@ The goal is a codebase that can be modded: real translation units, shared
 headers, C++ ABI, no inline assembly. Byte-exactness stays the test; the unit is
 the deliverable.
 
+## The gate (enforced)
+
+A new match is accepted only in its inferred unit file:
+
+* `submit.py` resolves the address's unit from `config/units.json` and refuses a
+  source that is not `src/rebuild/<Unit>`. `--candidate` is only for the
+  automated loop, which moves the body into the unit before merging.
+* `merge.py` checks it again and refuses `asm_verified`, funclet and thunk
+  kinds. Assembly is legacy debt, never new work.
+* `start.py` is the entry point: it ranks units, creates the file, writes a
+  per-unit verify config and prints the brief to follow.
+* `coverage.py` headlines **unit coverage** (bytes in `src/rebuild/`), not raw
+  registry length. `report.py` adds the per-unit table.
+
+```sh
+python3 Decompile/tools/rebuild/start.py
+python3 Decompile/tools/rebuild/start.py --unit Player.cpp --verify
+python3 Decompile/tools/match/coverage.py
+```
+
 ## Planning artifacts
 
 ```sh
@@ -47,7 +67,7 @@ moved to their original file. We have the same shape now:
 | theirs | ours |
 | --- | --- |
 | `build/units.json` | `config/recipe.json` (`rebuild/recipe.py`), plus `config/units.json` for the inferred file map |
-| `src/<real unit>.cpp` | `src/rebuild/<Unit>.cpp` (migration target) |
+| `src/<real unit>.cpp` | `src/rebuild/<Unit>.cpp` (the default for new work) |
 | `src/f3staging/` | `src/matched/engine/w7_*.c` (current shards) |
 | shared `include/` | `include/rebuild/` |
 | PR `match` check (main vs change) | `merge.py` + full `verify.py` on every merge |

@@ -36,6 +36,27 @@ def undecorate(name: str) -> str:
     return name
 
 
+def cpp_scope_name(name: str) -> str | None:
+    """`?Format@GMatrix2D@@QBEXPAD@Z` -> `GMatrix2D::Format`.
+
+    Only the scope prefix is decoded; the rest of the mangling (qualifiers,
+    return type, arguments) is irrelevant when matching a recovered name.
+    """
+    if not name.startswith("?"):
+        return None
+    head = name.lstrip("?").split("@@", 1)[0]
+    if not head:
+        return None
+    if head[0] in "01" and len(head) > 1:
+        cls = head[1:].split("@", 1)[0]
+        sep = "~" if head[0] == "1" else ""
+        return f"{cls}::{sep}{cls}"
+    parts = [p for p in head.split("@") if p]
+    if len(parts) >= 2 and all(p[0].isalpha() or p[0] == "_" for p in parts):
+        return "::".join(reversed(parts))
+    return None
+
+
 @dataclass
 class Section:
     name: str

@@ -4,9 +4,13 @@
 We have no PDB, so units are inferred:
 
   1. a function whose recovered name is ``Class::method`` belongs to ``Class.cpp``;
-  2. an unnamed function is assigned to the unit that most of its named callees
-     (or callers) belong to;
+  2. an unnamed function joins a class unit only when it sits in the same
+     address neighbourhood as that class's named functions (link order keeps a
+     translation unit contiguous) *and* most of its named callees agree;
   3. everything left goes to ``misc/<bank>.cpp``.
+
+The neighbourhood test matters: callee votes alone let hub classes swallow
+unrelated code, because half the image calls a matrix or a refcount helper.
 
 The map is a planning artifact: it tells us which real unit a function should
 eventually live in, and how much of that unit is already verified. It does not
@@ -16,6 +20,7 @@ change the registry.
 """
 from __future__ import annotations
 
+import bisect
 import csv
 import json
 import re
@@ -25,6 +30,13 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[3]
 DEC = REPO / "Decompile"
 OUT = DEC / "config/units.json"
+
+# A function may join a class unit only within this distance of one of that
+# unit's named functions, and the unit must have at least two named functions
+# nearby (a lone outlier, such as a template instantiation, is not a cluster).
+NEAR = 0x2000
+DENSITY = 0x4000
+MIN_NEARBY = 2
 
 
 def norm(a: str) -> str:
@@ -74,9 +86,38 @@ def main() -> int:
         if u:
             assigned[a] = u
 
-    # Propagate one hop, callees only, and require a clear majority: caller-based
-    # propagation let hub classes (SomervilleGameApp, refcount helpers) swallow a
-    # fifth of the image, which is not a source unit.
+    # A translation unit is contiguous in link order. Record where each unit's
+    # named functions sit, so propagation can require an address neighbourhood
+    # instead of trusting call votes alone.
+    by_unit: dict[str, list[int]] = defaultdict(list)
+    for a, u in assigned.items():
+        by_unit[u].append(int(a, 16))
+    for v in by_unit.values():
+        v.sort()
+    named_points = sorted((int(a, 16), u) for a, u in assigned.items())
+    named_va = [p for p, _ in named_points]
+
+    def neighbourhood(addr: str) -> tuple[str | None, int, int]:
+        va = int(addr, 16)
+        i = bisect.bisect_left(named_va, va)
+        best: tuple[str, int, int] | None = None
+        for j in (i - 1, i):
+            if 0 <= j < len(named_points):
+                p, u = named_points[j]
+                d = abs(p - va)
+                if best is None or d < best[1]:
+                    best = (u, d, p)
+        if best is None:
+            return None, 1 << 30, 0
+        u, d, p = best
+        pts = by_unit[u]
+        density = (bisect.bisect_right(pts, p + DENSITY)
+                   - bisect.bisect_left(pts, p - DENSITY))
+        return u, d, density
+
+    # Propagate one hop, callees only, with a clear majority and a contiguous
+    # neighbourhood. Caller-based propagation let hub classes (SomervilleGameApp,
+    # refcount helpers) swallow a fifth of the image, which is not a source unit.
     for a in funcs:
         if a in assigned:
             continue
@@ -90,7 +131,9 @@ def main() -> int:
         # unrelated call assigns huge bodies to the wrong class.
         if total >= 2:
             unit, n = votes.most_common(1)[0]
-            if n >= 2 and n / total >= 0.75:
+            near, dist, density = neighbourhood(a)
+            if (n >= 2 and n / total >= 0.75 and unit == near
+                    and dist <= NEAR and density >= MIN_NEARBY):
                 assigned[a] = unit
 
     for a, r in funcs.items():

@@ -26,6 +26,9 @@ REG = DEC / "config/matched.json"
 TARGET = DEC / "src/rebuild"
 VERIFY = DEC / "tools/match/verify.py"
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import unitfile  # noqa: E402
+
 
 def extract_function(text: str, base: str) -> str | None:
     pat = re.compile(r"(?m)^[^\n]*\b" + re.escape(base) + r"\b[^\n]*\{")
@@ -70,11 +73,16 @@ def main() -> int:
     reg = json.loads(REG.read_text())
     reg_by_addr = {e["address"].lower(): e for e in reg["functions"]}
     members = [reg_by_addr[a.lower()] for a in unit["functions"] if a.lower() in reg_by_addr]
+    debt = [e for e in members if e.get("kind") in unitfile.DEBT_KINDS]
+    if debt:
+        print(f"{args.unit}: skipping {len(debt)} legacy debt entries "
+              f"(asm/funclet/thunk) — a unit is C source only")
+        members = [e for e in members if e.get("kind") not in unitfile.DEBT_KINDS]
     if not members:
-        print(f"{args.unit}: no matched functions yet")
+        print(f"{args.unit}: no C functions to assemble yet")
         return 0
 
-    target_rel = f"src/rebuild/{Path(args.unit).stem}.cpp"
+    target_rel = unitfile.unit_source(args.unit)
     target = DEC / target_rel
     if any(e["source"] == target_rel for e in members):
         print(f"{args.unit}: already assembled at {target_rel}")

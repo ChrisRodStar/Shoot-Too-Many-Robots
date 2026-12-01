@@ -1,8 +1,8 @@
 # Several matching sessions at once
 
-The project is set up so that different banks can be worked in parallel, each in
+The project is set up so that different units can be worked in parallel, each in
 its own checkout, and still land on `main` without stepping on each other. The
-rule that makes it work: **one bank per branch and worktree, and the registry is
+rule that makes it work: **one unit per branch and worktree, and the registry is
 append-only by address with a union merge driver.**
 
 ## Why the registry used to fight us
@@ -46,37 +46,38 @@ progress.
 
 | Resource | Owner | Where |
 | --- | --- | --- |
-| one bank's functions | one branch / worktree | `decompile/bank-<n>-<topic>` |
-| hand-written source | that branch | `Decompile/src/matched/engine/bank_<n>_*.c|.cpp` |
+| one unit's functions | one branch / worktree | `decompile/unit-<name>` |
+| hand-written source | that branch | `Decompile/src/rebuild/<Unit>.cpp` |
 | worker fragments | that checkout only | `work/dev/match/<tag>.json` (ignored) |
 | registry entries | the branch, via `merge.py` or `submit.py` | `Decompile/config/matched.json` |
 | integration | `main` | nothing else commits to `main` directly |
 
 Disjoint function ownership is the only hard requirement: two branches must not
-match the same address. Different banks are disjoint by construction; within a
-bank, partition by address range.
+match the same address. Units are disjoint by construction; a unit is one
+branch, so nobody partitions inside it.
 
-## Working in a second bank
+## Working in a second unit
 
 ```sh
-git worktree add "../Shoot Too Many Robots bank-0089" -b decompile/bank-0089-validation main
-cd "../Shoot Too Many Robots bank-0089"
+git worktree add "../Shoot Too Many Robots-Player" -b decompile/unit-player main
+cd "../Shoot Too Many Robots-Player"
 
-# ... match, merge fragments, verify ...
+# ... work the unit, merge fragments, verify ...
+python3 Decompile/tools/rebuild/start.py --unit Player.cpp
 python3 Decompile/tools/match/verify.py
 
-git add Decompile/config/matched.json Decompile/src/matched
-git commit -m "feat(decompile): match N functions in bank_0089"
+git add Decompile/config/matched.json Decompile/src/rebuild Decompile/include/rebuild
+git commit -m "feat(rebuild): match N functions in Player.cpp"
 ```
 
 The worktree has its own registry file and its own `work/`, so it cannot disturb
-the bank being worked on `main`.
+the unit being worked on `main`.
 
 ## Landing on main
 
 ```sh
 # on main, with a clean tree
-git merge --no-ff decompile/bank-0089-validation
+git merge --no-ff decompile/unit-player
 python3 Decompile/tools/match/verify.py      # the merged registry must be green
 git commit                                     # the merge commit, if git did not
 ```
@@ -100,10 +101,10 @@ The registry is the shared resource, so it must not sit dirty for hours:
 Cost is driven by model round-trips, not by compiles: each step re-reads the
 whole context of the session. A session that has grown to 250k tokens pays
 ~0.25M tokens per attempted shape, so a single stubborn function can cost more
-than a whole bank.
+than a whole unit.
 
-- **One thread per bank.** Spawn a fresh worker per bank instead of letting one
-  long session accumulate banks. A fresh session starts around 30k.
+- **One thread per unit.** Spawn a fresh worker per unit instead of letting one
+  long session accumulate units. A fresh session starts around 30k.
 - **Do not resume with goal auto-continuation.** An injected "keep going" prompt
   has no stopping condition; one session spent 25 minutes and 20M tokens
   retrying register allocation for a 64-byte function.
@@ -113,20 +114,20 @@ than a whole bank.
   state that lets the next session start at 30k instead of re-reading a
   transcript.
 
-Measured: a worker bank of 40 accessors landed in ~4.5 minutes and ~6M tokens;
+Measured: a 40-accessor wave landed in ~4.5 minutes and ~6M tokens;
 the same session shape burned 20M tokens on one hand-matched callback.
 
 ## The dashboard
 
 The dashboard reads whatever checkout it is pointed at, so it shows `main`.
-Merging a bank into `main` updates it within a second; there is nothing to
+Merging a unit into `main` updates it within a second; there is nothing to
 restart.
 
 To watch a second checkout live, run a second instance with its own root and
 port:
 
 ```sh
-SMR_DECOMPILE_ROOT="../Shoot Too Many Robots bank-0089/Decompile" \
+SMR_DECOMPILE_ROOT="../Shoot Too Many Robots-Player/Decompile" \
 SMR_PROGRESS_PORT=3002 npm --prefix Decompile/tools/progress run start:lan
 ```
 
@@ -140,9 +141,9 @@ SMR_PROGRESS_PORT=3002 npm --prefix Decompile/tools/progress run start:lan
 
 ## Checklist for a parallel session
 
-1. `git worktree add … -b decompile/bank-<n>-<topic> main`
-2. Work only under that bank's sources and one tag's fragment.
+1. `git worktree add … -b decompile/unit-<name> main`
+2. Work only under that unit's source and header, and one tag's fragment.
 3. `submit.py` (or `merge.py --tag`) then `verify.py`.
 4. Commit the wave; do not leave the registry dirty.
 5. Merge back to `main`, run `verify.py` on the merged tree, commit the merge.
-6. Remove the worktree when the bank is done: `git worktree remove <dir>`.
+6. Remove the worktree when the unit is done: `git worktree remove <dir>`.

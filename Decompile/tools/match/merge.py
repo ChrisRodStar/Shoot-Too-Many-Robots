@@ -29,6 +29,10 @@ from lint_source import lint as lint_source
 
 HERE = Path(__file__).resolve().parent          # Decompile/tools/match
 ROOT = HERE.parents[2]                          # repository root
+sys.path.insert(0, str(ROOT / "Decompile/tools/rebuild"))
+
+import unitfile  # noqa: E402
+
 REG = ROOT / "Decompile/config/matched.json"
 FRAGMENTS = ROOT / "work/dev/match"
 VERIFY = HERE / "verify.py"
@@ -76,6 +80,25 @@ def main() -> int:
                 continue
             e = dict(e)
             e.setdefault("flags", frag_flags)
+            unit = unitfile.unit_for_addr(addr)
+            if unit is None:
+                problems.append(f"{tag}: {addr} has no inferred unit")
+                continue
+            expected = unitfile.unit_source(unit["name"])
+            if e.get("candidate"):
+                problems.append(f"{tag}: {addr} is a candidate; move the body into "
+                                f"{expected} before merging")
+                continue
+            if e["source"] != expected:
+                problems.append(
+                    f"{tag}: {addr} belongs to unit {unit['name']}; expected "
+                    f"{expected}, got {e['source']}")
+                continue
+            if e.get("kind") in unitfile.DEBT_KINDS:
+                problems.append(f"{tag}: {addr} kind {e.get('kind')!r} is legacy debt; "
+                                f"new work must be C source")
+                continue
+            e["unit"] = unit["name"]
             if src.suffix.lower() == ".cpp" and "/TP" not in e["flags"]:
                 problems.append(f"{tag}: {addr} is C++ but flags lack /TP: {e['flags']}")
                 continue
@@ -86,7 +109,7 @@ def main() -> int:
                                     f"({existing[addr]['symbol']} vs {e['symbol']})")
                 continue
             lint = lint_source(src.read_text(encoding="utf-8", errors="replace"),
-                               e["symbol"], e["address"])
+                               e["symbol"], e["address"], e.get("kind"))
             if not lint["ok"]:
                 problems.append(f"{tag}: {addr} refused by source lint: "
                                 + "; ".join(lint["errors"]))

@@ -33,6 +33,7 @@ sys.path.insert(0, str(DEC / "tools/match"))
 sys.path.insert(0, str(DEC / "tools/rebuild"))
 
 from model_sweep import chat, disasm, extract_code, prompt_for, rename  # noqa: E402
+import unitfile  # noqa: E402
 
 UNITS = DEC / "config/units.json"
 REG = DEC / "config/matched.json"
@@ -104,21 +105,30 @@ def main() -> int:
             res = subprocess.run(
                 [sys.executable, str(DEC / "tools/match/submit.py"),
                  "--addr", addr, "--source", str(tmp.relative_to(REPO)),
-                 "--tag", f"{args.tag}-{addr[2:]}-{i}", "--kind", "model"],
+                 "--tag", f"{args.tag}-{addr[2:]}-{i}", "--kind", "model",
+                 "--candidate"],
                 capture_output=True, text=True, cwd=REPO)
             if any(l.startswith("MATCH") for l in (res.stdout + res.stderr).splitlines()):
                 hits.append((i, src))
         if hits:
             i, src = hits[0]
-            final = SHARDS / f"auto_{addr[2:]}.c"
-            final.parent.mkdir(parents=True, exist_ok=True)
-            final.write_text(src + "\n")
+            unit = unitfile.unit_for_addr(addr)
+            if unit is None:
+                print(f"  {addr} has no inferred unit; not registering")
+                continue
+            final = unitfile.ensure_unit(unit["name"])
             tag = f"{args.tag}-{addr[2:]}-0"
             frag_path = FRAGMENTS / f"{tag}.json"
             if frag_path.is_file():
                 frag = load_json(frag_path)
-                frag["functions"][0]["source"] = str(final.relative_to(DEC))
+                entry = frag["functions"][0]
+                unitfile.append_function(final, addr, entry.get("symbol", f"_FUN_{addr[2:]}"), src)
+                entry["source"] = unitfile.unit_source(unit["name"])
+                entry["unit"] = unit["name"]
+                entry.pop("candidate", None)
                 frag_path.write_text(json.dumps(frag, indent=2) + "\n")
+            else:
+                unitfile.append_function(final, addr, f"_FUN_{addr[2:]}", src)
             matched.append((addr, tag))
             print(f"  MATCH {addr} {size:>4}B  -> {final.relative_to(REPO)}")
             continue
