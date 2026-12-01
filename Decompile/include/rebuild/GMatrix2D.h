@@ -42,6 +42,10 @@ class GMatrix2D {
     bool DoesFlip();
     float GetDeterminant();
     void Transform(float *out, const float *in);
+    inline GPoint<float> Transform(const GPoint<float> &p) const {
+        return GPoint<float>(m[0][0] * p.x + m[0][1] * p.y + m[0][2],
+                             m[1][0] * p.x + m[1][1] * p.y + m[1][2]);
+    }
     void TransformVector(float *out, const float *in);
     GMatrix2D &Prepend(const GMatrix2D &other);
     GMatrix2D &Append(const GMatrix2D &other);
@@ -67,9 +71,9 @@ class GMatrix2D {
      * from the first corner and extends it to the min/max of the rest. */
     void EncloseTransform(GRect<float> *out, const GRect<float> &in) const;
 
-    /* 0x005dedf0 has no retail symbol name (Ghidra FUN_005dedf0). It builds
-     * this matrix from the three-point frame in `from`, inverts it and appends
-     * the frame built from `to`; the placeholder name stays until a call site
-     * names it. */
-    GMatrix2D &FUN_005dedf0(const float *from, const float *to);
+    /* 0x005dedf0 (no retail export; Scaleform GMatrix2D::SetParlToParl) maps
+     * the three-point parallelogram in `from` to the three-point parallelogram
+     * in `to` by building the `from` frame, inverting it, and appending the
+     * `to` frame. */
+    GMatrix2D &SetParlToParl(const float *from, const float *to);
 };

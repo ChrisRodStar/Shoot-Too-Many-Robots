@@ -12,4 +12,7 @@ template <class T>
 struct GPoint {
     T x;
     T y;
+
+    GPoint() {}
+    GPoint(T px, T py) : x(px), y(py) {}
 };

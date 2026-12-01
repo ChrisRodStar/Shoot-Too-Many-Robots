@@ -4082,6 +4082,38 @@
       }
     },
     {
+      "address": "0x005dedf0",
+      "size": 210,
+      "symbol": "?SetParlToParl@GMatrix2D@@QAEAAV1@PBM0@Z",
+      "source": "src/rebuild/GMatrix2D.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "GMatrix2D.cpp",
+      "relocations": {
+        "?SetInverse@GMatrix2D@@QAEXABV1@@Z": "0x005de9f0",
+        "?Append@GMatrix2D@@QAEAAV1@ABV1@@Z": "0x005dec20"
+      }
+    },
+    {
+      "address": "0x005def80",
+      "size": 740,
+      "symbol": "?EncloseTransform@GMatrix2D@@QBEXPAU?$GRect@M@@ABU2@@Z",
+      "source": "src/rebuild/GMatrix2D.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "GMatrix2D.cpp"
+    },
+    {
       "address": "0x005df430",
       "size": 94,
       "symbol": "?Format@GMatrix2D@@QBEXPAD@Z",

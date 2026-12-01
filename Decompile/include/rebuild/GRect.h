@@ -1,5 +1,7 @@
 #pragma once
 
+#include "GPoint.h"
+
 /* GRect<T>: an axis-aligned rectangle stored as two corner points.
  *
  * Provenance (all from GMatrix2D::EncloseTransform, 0x005def80):
@@ -17,4 +19,9 @@ struct GRect {
     T top;     // min y
     T right;   // max x
     T bottom;  // max y
+
+    GPoint<T> TopLeft() const { return GPoint<T>(left, top); }
+    GPoint<T> TopRight() const { return GPoint<T>(right, top); }
+    GPoint<T> BottomRight() const { return GPoint<T>(right, bottom); }
+    GPoint<T> BottomLeft() const { return GPoint<T>(left, bottom); }
 };
