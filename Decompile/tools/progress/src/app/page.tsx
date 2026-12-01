@@ -481,7 +481,7 @@ export default function Page() {
                     const totalLeft = data.report!.scope.bytes - data.report!.matched.bytes;
                     return (
                       <tr key={b.band}>
-                        <td className="unit-name">{b.band} B</td>
+                        <td className="unit-name">{b.band.replace(/-/g, '–')} B</td>
                         <td>{formatInt(b.functions)}</td>
                         <td>{formatInt(b.bytes)}</td>
                         <td>{formatInt(b.matchedBytes)}</td>

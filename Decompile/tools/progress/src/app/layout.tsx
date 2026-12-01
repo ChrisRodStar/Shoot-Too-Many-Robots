@@ -10,6 +10,7 @@ export const metadata: Metadata = {
   title: 'Decompilation Progress · Shoot Many Robots',
   description:
     'Live byte-exact matching progress for the Shoot Many Robots decompilation: functions, bytes, units, and naming coverage.',
+  other: { 'format-detection': 'telephone=no' },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
