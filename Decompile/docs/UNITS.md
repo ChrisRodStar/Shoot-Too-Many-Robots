@@ -79,19 +79,17 @@ Their 92% headline counts only hand-written code; ours currently counts every
 byte. When comparing projects, use "C-attributed matched bytes", not the raw
 percentage.
 
-## Assembling a unit
+## Adding to a unit
 
 ```sh
-python3 Decompile/tools/rebuild/unit_assembly.py --unit GMatrix2D.cpp --dry-run
-python3 Decompile/tools/rebuild/unit_assembly.py --unit GMatrix2D.cpp
+python3 Decompile/tools/rebuild/start.py          # picks the next unit
+python3 Decompile/tools/rebuild/start.py --unit Player.cpp --verify
 ```
 
-It extracts each matched function's source from its worker shard, writes
-`src/rebuild/<Unit>.cpp`, repoints the registry entries and runs the full
-verifier; on any diff it restores the registry and deletes the file. The first
-unit assembled this way is `GMatrix2D.cpp` (two accessors). Those two are now
-hand-written against `include/rebuild/GMatrix2D.h` instead: a real 2x3 affine
-class with named fields, verified byte-identically.
+Bodies land directly in `src/rebuild/<Unit>.cpp`; there is no assembly step.
+`GMatrix2D.cpp` is the worked example: a real 2x3 affine class with named
+fields, a shared header and 17 verified member functions. The old shard
+assembly tool is archived at `legacy/tools/rebuild/unit_assembly.py`.
 
 ## Migration order
 

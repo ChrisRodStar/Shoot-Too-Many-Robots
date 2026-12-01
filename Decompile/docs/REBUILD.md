@@ -16,14 +16,12 @@ count is 26%. The difference is thunks and EH funclets: cheap to match, tiny in
 bytes. Any plan that optimises the function counter is optimising the wrong
 number.
 
-Rank targets for the rebuild with the call graph weighted by size:
+Pick the next unit with the unit-first entry point; it ranks by bytes left and
+prints the targets:
 
 ```sh
-python3 Decompile/tools/match/rebuild_rank.py --min-size 32 --max-size 3000 --limit 40
+python3 Decompile/tools/rebuild/start.py
 ```
-
-`triage.py` is still the right tool for growing the count; `rebuild_rank.py` is
-the right tool for closing bytes and unblocking callers.
 
 ## What still stands between us and a link
 
@@ -47,8 +45,8 @@ large fraction of the tree at once. This is the list to work down for linkabilit
 
 ## Phases
 
-1. **Coverage.** Close `.text` bytes. Easy and medium bodies by `rebuild_rank`,
-   `asm_verified` where MSVC refuses the shape. Keep `verify.py` green.
+1. **Coverage.** Close `.text` bytes one unit at a time (`start.py`). Assembly
+   is refused, not a fallback. Keep `verify.py` green.
 2. **Linkability.** Drive `link_report.py`'s unmatched-target and data counts
    down. Bind shared helpers (0x008214a0 / 0x0040ef10) once and reuse them.
 3. **Link harness.** Build the matched objects into the image and diff sections
@@ -56,11 +54,10 @@ large fraction of the tree at once. This is the list to work down for linkabilit
    `.text` still equal the original".
 4. **Data.** Reconstruct `.rdata`/`.data`: strings, RTTI, vtables, jump tables,
    globals.
-5. **Units and types.** Assign every function to an inferred source unit
-   (`tools/rebuild/unit_map.py`), assemble them into `src/rebuild/` with
-   `tools/rebuild/unit_assembly.py` and shared headers (`docs/UNITS.md`). Replace per-function hacks with shared headers
-   (`include/rebuild/<subsystem>.h`) so the tree compiles as one program. This is a
-   refactor on top of matching, not part of it; do it subsystem by subsystem.
+5. **Units and types.** Every function already belongs to an inferred unit
+   (`tools/rebuild/unit_map.py`); new work is written into `src/rebuild/`
+   against shared headers (`docs/UNITS.md`). Replace per-function hacks with
+   headers in `include/rebuild/` so the tree compiles as one program.
 6. **Final link.** Match per-module flags, CRT, import libs and link order;
    compare the final binary. Some modules were `/GL`+LTCG and are documented as
    evidence-only, not per-unit reproducible.

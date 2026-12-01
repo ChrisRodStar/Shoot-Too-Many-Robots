@@ -46,7 +46,7 @@ the strip renders the single row below, exactly as before.
 
 The **MATCH QUEUE** panel is derived, not written: it lists the largest
 shared-body families that still have unmatched members, recomputed from the
-image on every request, so it always agrees with `triage.py --clusters`.
+image on every request; the bank triage tool is archived at `legacy/tools/match/triage.py`.
 
 - `state` is `working`, `idle`, or `blocked`.
 - A `working` entry is shown as active for 10 minutes after `updatedAt`, then
@@ -69,7 +69,7 @@ bytes, and treats a body that appears at more than one address as one family.
   panel also lists the two after it.
 - Landing the family's last member removes it from the list automatically, so
   the goal follows the work instead of going stale.
-- The eligibility test is the same one `triage.py --clusters` uses (padding and
+- The eligibility test is the same one the archived `legacy/tools/match/triage.py` uses (padding and
   bodies that call an internal function are skipped), so the dashboard and the
   matcher agree on what is next.
 - `GET /api/progress` exposes the same goal as JSON under `goal`.

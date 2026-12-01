@@ -95,9 +95,8 @@ Run everything from the repository root. The loop is **batch first**: one model
 round-trip should test many hypotheses, not one.
 
 ```sh
-# 1. choose the target from the queue, not by vibes
-python3 Decompile/tools/match/triage.py --limit 25
-python3 Decompile/tools/match/triage.py --clusters     # whole families at once
+# 1. unit-first queue (the bank tools are archived in legacy/tools/match/)
+python3 Decompile/tools/rebuild/start.py
 
 # 2. what is this function? metadata, Ghidra C, callers, real instructions
 python3 Decompile/tools/decompile.py explain 0x008a2530
@@ -319,15 +318,10 @@ Never work around these by changing `size` or by editing generated files.
 
 ## 8. Triage: choose functions that will match
 
-Do not pick a target by eye. `triage.py` ranks every unmatched function on
-evidence — size bucket, call-free, identical-body cluster, matched callers,
-unmatched callees — and excludes linker padding:
-
-```sh
-python3 Decompile/tools/match/triage.py --limit 25
-python3 Decompile/tools/match/triage.py --bank bank_0010 --limit 40
-python3 Decompile/tools/match/triage.py --clusters        # whole families
-```
+For unit-first work, do not pick a target by eye: `start.py` ranks units and
+prints the targets. The old bank triage tools (`triage.py`, `rebuild_rank.py`,
+`frontier.py`) are archived in `legacy/tools/match/` and are kept only as a
+record of the bank loop.
 
 The manual ordering, highest hit rate first, is still the right instinct when
 the queue looks wrong:
@@ -353,17 +347,14 @@ Useful context:
 ```sh
 python3 Decompile/tools/decompile.py unit 88      # a bank's functions
 python3 Decompile/tools/decompile.py stats
-python3 Decompile/tools/match/frontier.py         # by call-graph value instead
 ```
 
 ### 8b. Work in units, not scattered addresses
 
-Byte coverage is the test, the unit is the deliverable. Pick targets with
-`rebuild/unit_status.py` and give workers partitions from
-`rebuild/refresh_unit_partitions.py`, which groups addresses by inferred source
-unit. A migrated unit lives in `src/rebuild/<Unit>.cpp`, uses `include/rebuild/`
-headers, has no `asm_verified` entries and still passes `verify.py`. See
-[`UNITS.md`](UNITS.md).
+Byte coverage is the test, the unit is the deliverable. `start.py` assigns one
+unit per session and the brief is the queue; there are no address partitions.
+A unit lives in `src/rebuild/<Unit>.cpp`, uses `include/rebuild/` headers, has
+no `asm_verified` entries and still passes `verify.py`. See [`UNITS.md`](UNITS.md).
 
 ## 9. Parallel orchestration
 

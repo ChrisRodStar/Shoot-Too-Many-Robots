@@ -1,9 +1,0 @@
-address,new_name,initializer,name_string,descriptor,registration_call
-0x005615d0,Robot::ClientBehaviorPlayEffect,0x009b87f0,0x009e0a24,0x00add164,0x0051277a
-0x00561700,Robot::LeaveCampfirePrematurely,0x009b86f0,0x009e092c,0x00add170,0x00512686
-0x005623c0,Robot::ClientConnectSpawnComp,0x009b87d0,0x009e0a04,0x00add14c,0x0051275c
-0x00562520,Robot::ClientBehaviorReceiveAggroTarget,0x009b8890,0x009e0ac4,0x00add15c,0x00512815
-0x005642c0,Robot::AddHazardTookDamageNumber,0x009b88f0,0x009e0b38,0x00add268,0x00512871
-0x00564400,Robot::ClientTakeDamage_Damager,0x009b8770,0x009e099c,0x00add25c,0x00512701
-0x00564660,Robot::ClientTakeAreaOfEffectDamage,0x009b87b0,0x009e09e0,0x00add158,0x0051273d
-0x005662f0,Robot::ClientTakeDamage_NonDamager,0x009b8790,0x009e09bc,0x00add168,0x0051271f

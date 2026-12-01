@@ -1,5 +1,10 @@
 # Method
 
+> Naming-pipeline note: `apply_names.py` and the `*_names.csv` maps are archived
+> in the git-ignored `legacy/` directory. The names they produced are already in
+> `build/game/`; new header work uses `tools/rebuild/name_suggest.py` and the
+> unit brief from `start.py`.
+
 This document records how the tree is produced, so the output can be audited
 and regenerated rather than trusted.
 

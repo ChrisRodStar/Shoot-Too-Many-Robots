@@ -1,7 +1,0 @@
-address,new_name,initializer,name_string,descriptor,registration_call
-0x004f99b0,KillboxWaveEventComponent::ClientReceiveCurrentWave,0x009b8d90,0x009e11dc,0x00add07c,0x00512c5f
-0x004f99c0,Projectile::ClientDestroy,0x009b8050,0x009e02ec,0x00add120,0x0051204a
-0x004f99d0,Projectile::ClientDestroyWithImpactEffect,0x009b8070,0x009e0308,0x00add124,0x00512065
-0x004f9a10,RoomBossBaseComponent::ClientTurnOnScriptedAnimParam,0x009b8e90,0x009e1338,0x00add1a8,0x00512d37
-0x004fc240,NetworkAnimSyncComponent::ClientReceiveTimeUpdate,0x009b8e70,0x009e1304,0x00add190,0x00512d1c
-0x004fc250,Robot::Explode,0x009b8690,0x009e08fc,0x00add16c,0x00512629

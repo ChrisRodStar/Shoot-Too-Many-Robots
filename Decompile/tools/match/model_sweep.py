@@ -8,9 +8,6 @@ reach a fragment (via ``submit.py``, which is the only writer).
     # a handful of addresses
     python3 Decompile/tools/match/model_sweep.py --addr 0x006f4b10 --variants 4
 
-    # the top of the triage queue
-    python3 Decompile/tools/match/model_sweep.py --from-triage 20 --variants 3
-
     # see what the model writes without touching fragments
     python3 Decompile/tools/match/model_sweep.py --addr ... --dry-run
 
@@ -110,14 +107,6 @@ def prompt_for(addr: str, header: str, body: list[str]) -> list[dict]:
     return [{"role": "system", "content": SYSTEM}, {"role": "user", "content": user}]
 
 
-def triage_addresses(n: int) -> list[str]:
-    out = subprocess.run(
-        [sys.executable, str(DEC / "tools/match/triage.py"), "--json", "--limit", str(n)],
-        capture_output=True, text=True, cwd=REPO,
-    ).stdout
-    return [r["address"] for r in json.loads(out)]
-
-
 def try_candidate(addr: str, source: str, tag: str, dry_run: bool) -> tuple[bool, str]:
     name = f"FUN_{addr[2:].lower()}"
     src = rename(extract_code(source), name)
@@ -129,7 +118,7 @@ def try_candidate(addr: str, source: str, tag: str, dry_run: bool) -> tuple[bool
     res = subprocess.run(
         [sys.executable, str(DEC / "tools/match/submit.py"),
          "--addr", addr, "--source", str(path.relative_to(REPO)),
-         "--tag", tag, "--kind", "model"],
+         "--tag", tag, "--kind", "model", "--candidate"],
         capture_output=True, text=True, cwd=REPO,
     )
     out = (res.stdout + res.stderr).strip()
@@ -142,13 +131,12 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--addr", action="append", default=[])
-    ap.add_argument("--from-triage", type=int, default=0)
     ap.add_argument("--variants", type=int, default=3)
     ap.add_argument("--tag", default="model")
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
 
-    addrs = list(args.addr) or triage_addresses(args.from_triage)
+    addrs = list(args.addr)
     if not addrs:
         print("no addresses", file=sys.stderr)
         return 2

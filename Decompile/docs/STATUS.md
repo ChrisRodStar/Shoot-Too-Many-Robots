@@ -79,13 +79,11 @@ PhysX imports.
 - `Class::vfunc_N` is a **locator**, not a source method name. Secondary base
   vtables and shared thunks mean 98 names repeat across 405 records (C++
   overloads account for some of that too).
-- **12,056 functions (163,387 bytes)** have been shown to rebuild to the
-  original bytes with MSVC 2008. Of the matched bytes, 91,258 are
-  compiler-generated funclet/thunk debt and 69,572 are C-attributed. Run
-  `python3 Decompile/tools/match/verify.py`.
-- Reconstruction is now unit-oriented: `config/units.json` infers 524 named
-  source units, and `tools/rebuild/unit_assembly.py` moves a unit's matched
-  functions into `src/rebuild/`. The first assembled unit is `GMatrix2D.cpp`.
+- **17 functions (1,295 bytes)** are verified in `src/rebuild/GMatrix2D.cpp`
+  (17/21); `python3 Decompile/tools/match/verify.py` checks exactly that
+  registry. The old 12,054 shard entries are archived in git-ignored `legacy/`.
+- Reconstruction is unit-oriented: `config/units.json` infers 524 named source
+  units, and `start.py` hands the next one to an agent.
 
 ## Toolchain
 

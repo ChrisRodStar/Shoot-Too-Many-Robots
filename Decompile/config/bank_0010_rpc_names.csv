@@ -1,7 +1,0 @@
-address,new_name,initializer,name_string,descriptor,registration_call
-0x004dedf0,PlayerInteractionComponent::ClientActivate,0x009b8df0,0x009e1268,0x00add134,0x00512cb0
-0x004df000,PlayerInteractionComponent::SetEnabled,0x009b8dd0,0x009e1240,0x00add138,0x00512c95
-0x004dfae0,PlayerInteractionComponent::PlayInteractEffects,0x009b8db0,0x009e1210,0x00add24c,0x00512c7a
-0x004ecfb0,ComboInfo::DecrementComboLevel,0x009b8650,0x009e08c0,0x00add08c,0x005125ef
-0x004ed090,ComboInfo::IncrementComboLevel,0x009b8630,0x009e08a0,0x00add090,0x005125d4
-0x004ed9d0,ComboInfo::AddComboPoints,0x009b8670,0x009e08e0,0x00add088,0x0051260a

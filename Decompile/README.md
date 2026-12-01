@@ -52,14 +52,13 @@ to play it, and nothing here is playable.
 | `include/rebuild/` | Hand-written shared headers (`include/game/` is generated) |
 | `config/recipe.json` | Build recipe: unit source, flags and functions |
 | `config/units.json` | Inferred source-unit map (planning artifact) |
-| `tools/rebuild/` | `start` (entry point), `unitfile`, `unit_map`, `unit_status`, `unit_assembly`, `decode_loop`, `recipe`, `report` |
+| `tools/rebuild/` | `start` (entry point), `unitfile`, `unit_map`, `unit_status`, `decode_loop`, `recipe`, `report` |
 | `config/matched.json` | Registry: address, size, object symbol, source, flags |
 | `include/smr_ghidra_types.h` | Ghidra type vocabulary (`undefined4`, `float10`, …) |
 | `include/game/` | Exported/inferred type headers |
 | `tools/export.sh` | Headless Ghidra driver (parallel, resumable) |
 | `tools/decompile.py` | Search / explain / callers / stats / suggest front-end |
 | `tools/analyze_vtables.py` | MSVC RTTI + vtable scanner |
-| `tools/apply_names.py` | Apply a rename map to the tree, with provenance |
 | `tools/ghidra/` | Export scripts |
 | `tools/match/` | PE + COFF readers, comparison harness, `verify.py`, fragment `merge.py` |
 | `tools/msvc/` | Dockerfile + Wine wrapper for Visual C++ 2008 |
@@ -88,7 +87,6 @@ brew install ghidra openjdk@25
 
 # recover RTTI vtables and label unnamed virtual functions
 python3 Decompile/tools/analyze_vtables.py
-python3 Decompile/tools/apply_names.py
 python3 Decompile/tools/decompile.py units
 
 python3 Decompile/tools/decompile.py status
@@ -105,8 +103,6 @@ python3 Decompile/tools/rebuild/start.py
 # compile and verify the matched-function registry (needs Docker)
 python3 Decompile/tools/match/verify.py
 
-# legacy hit-rate sweep, still useful for draining shards
-python3 Decompile/tools/match/triage.py --limit 25
 python3 Decompile/tools/match/sweep.py --addr 0x008a8c20 \
     --source work/dev/scratch/x/base.cpp --matrix "A=v1,v2"
 
