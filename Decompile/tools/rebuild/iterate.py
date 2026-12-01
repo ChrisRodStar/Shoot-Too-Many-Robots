@@ -38,7 +38,7 @@ import unitfile  # noqa: E402
 UNITS = DEC / "config/units.json"
 REG = DEC / "config/matched.json"
 FUNCS = DEC / "build/game/functions.jsonl"
-SCRATCH = DEC / "work/dev/scratch/iterate"
+SCRATCH = REPO / "work/dev/scratch/iterate"
 FRAGMENTS = REPO / "work/dev/match"
 
 BAD = ("int3", "baddata", "lret", "outl", "outb", "arpl", "pushal", "popal",

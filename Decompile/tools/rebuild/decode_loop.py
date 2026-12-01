@@ -34,7 +34,7 @@ from model_sweep import chat, disasm, extract_code, rename  # noqa: E402
 UNITS = DEC / "config/units.json"
 REG = DEC / "config/matched.json"
 FUNCS = DEC / "build/game/functions.jsonl"
-SCRATCH = DEC / "work/dev/scratch/decode"
+SCRATCH = REPO / "work/dev/scratch/decode"
 OBJ = REPO / "work/match/obj"
 FRAGMENTS = REPO / "work/dev/match"
 CL = DEC / "tools/msvc/cl.sh"
@@ -44,10 +44,11 @@ BAD = ("int3", "baddata", "lret", "outl", "outb", "arpl", "pushal", "popal",
 
 SYSTEM = (
     "You decompile x86-32 assembly into Microsoft Visual C++ 2008 source. "
-    "Answer with one C function definition and nothing else."
+    "Put the complete function in one ```c fenced block and nothing else; no prose outside it."
 )
 
 RULES = """Rules:
+- Put the complete function in one ```c fenced block. Nothing outside the fence.
 - /O2, /TC, /MD, x86-32, MSVC 2008 SP1.
 - ECX carries `this`, EDX the second argument. A body whose only argument is
   `this` can be written `void __fastcall FUN_xxxx(void *self, int unused)`.

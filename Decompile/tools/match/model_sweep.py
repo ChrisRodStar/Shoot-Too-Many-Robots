@@ -34,13 +34,13 @@ sys.path.insert(0, str(DEC / "tools" / "orchestrator"))
 
 from llm import chat as llm_chat, openrouter_model, provider  # noqa: E402
 
-SCRATCH = DEC / "work/dev/scratch/modelgen"
+SCRATCH = REPO / "work/dev/scratch/modelgen"
 URL = os.environ.get("SMR_BIGMODEL_URL", "http://127.0.0.1:8000/v1")
 MODEL = os.environ.get("SMR_BIGMODEL_NAME", "smr-big")
 
 SYSTEM = (
     "You reconstruct Microsoft Visual C++ 2008 source from x86 disassembly. "
-    "Answer with one C function definition and nothing else: no prose, no fences. "
+    "Put the complete function in one ```c fenced block and nothing else; no prose outside it. "
     "It must compile with MSVC 2008 (/O2 /TC /MD) and produce exactly the given bytes."
 )
 
