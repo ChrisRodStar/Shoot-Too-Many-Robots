@@ -9,7 +9,7 @@ This is the *readable source* half of the project. The parent repo contains a
 separate static-recompilation port that runs the game; nothing here is needed
 to play it, and nothing here is playable.
 
-> **Status: reference decompilation, not a matching build yet.**
+> **Status: unit-first decompilation. One inferred unit is at 17/21; the verifier covers 17/17 registered functions.**
 > All 46,458 functions in the game's `.text` block have been exported as C by
 > Ghidra 12.2; 4 of them fail the decompiler and are marked in place. 3,770
 > functions carry names: 513 read from the executable's 200 Seoul Engine
@@ -41,7 +41,7 @@ to play it, and nothing here is playable.
 | `build/game/symbols.csv` | Flat symbol table |
 | `build/game/prototypes.h` | Signatures recovered by the decompiler |
 | `build/game/strings.tsv` | String references per function (the best naming lead) |
-| `build/game/units.json` | Build recipe: bank → functions, for the matching harness |
+| `build/game/units.json` | Reference chunk map: 250-function chunk → functions, for sizes and addresses |
 | `build/game/vtables.csv` | 608 RTTI vtables, class names and slot counts |
 | `build/game/vtable_slots.csv` | Every virtual slot and its target function |
 | `build/game/vtable_names.csv` | Remaining `Class::vfunc_N` proposals (empty once applied) |
@@ -60,9 +60,9 @@ to play it, and nothing here is playable.
 | `tools/decompile.py` | Search / explain / callers / stats / suggest front-end |
 | `tools/analyze_vtables.py` | MSVC RTTI + vtable scanner |
 | `tools/ghidra/` | Export scripts |
-| `tools/match/` | PE + COFF readers, comparison harness, `verify.py`, fragment `merge.py` |
+| `tools/match/` | PE + COFF readers, comparison tools, `verify.py`, fragment `merge.py` |
 | `tools/msvc/` | Dockerfile + Wine wrapper for Visual C++ 2008 |
-| `tools/progress/` | Next.js 16 dashboard: byte-exact coverage, 186-bank map, verified registry, naming stats |
+| `tools/progress/` | Next.js 16 dashboard: unit coverage, unit map, verified registry, naming stats |
 | `config/project.json` | Image fingerprint, PE facts, toolchain |
 | `docs/` | [Agent workflow](docs/AGENT-WORKFLOW.md), [status](docs/STATUS.md), [findings](docs/FINDINGS.md), [matching](docs/MATCHING.md), [MSVC 2008](docs/MSVC2008.md), [units](docs/UNITS.md), [standards](docs/STANDARDS.md), [rebuild](docs/REBUILD.md), [roadmap](docs/ROADMAP.md), [OpenRouter](docs/OPENROUTER.md) |
 
@@ -124,7 +124,7 @@ npm --prefix Decompile/tools/progress run dev
 Open [http://localhost:3000](http://localhost:3000) (the launcher falls back to
 **3001** if 3000 is already in use). It shows overall
 function and byte coverage, named/decompiled/verified rails, the verified
-manifest by kind, a selectable 186-bank map, and the full registry with kind,
+manifest by kind, a unit map, and the full registry with unit and kind,
 size, source, and evidence filters. It watches the registry and indexes and
 updates within a second of a write, with a 30-second poll as fallback.
 `GET /api/progress` serves the same totals as JSON.
@@ -225,7 +225,7 @@ Rebuild status:
   `asm_verified`/funclet/thunk; archived in external `~/Documents/Shoot Many Robots Legacy/`, never accepted
   as new work.
 
-A useful warning from the same harness: clang encodes `xor eax,eax` as
+A useful warning from the same verifier: clang encodes `xor eax,eax` as
 `31 c0`, the game's MSVC 2008 build as `33 c0`, so only the original compiler
 can be the authority. See [docs/MATCHING.md](docs/MATCHING.md).
 
