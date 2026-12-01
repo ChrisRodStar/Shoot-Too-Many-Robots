@@ -52,6 +52,30 @@ extern float g_fatboyAimOffset[3];
  * destructor (0x00821090). */
 void DeleteImageMemory(void *ptr);
 
+struct RobotBehaviorFatboyVec3 {
+    float x, y, z;
+};
+
+struct RobotBehaviorFatboyMgr2a4 {
+    void SetActive(bool active);         /* 0x004a8d90 */
+    void SetRatio(float r);              /* 0x004a8eb0 */
+};
+
+struct RobotBehaviorFatboyGlobalMgr {
+    char pad[0x2a4];
+    RobotBehaviorFatboyMgr2a4 *field_2a4;
+};
+
+extern RobotBehaviorFatboyGlobalMgr *g_fatboyGlobalMgr; /* 0x00ad9b58 */
+
+struct RobotBehaviorFatboyDynBase {
+    virtual ~RobotBehaviorFatboyDynBase();
+};
+
+struct RobotBehaviorFatboyDynDerived : RobotBehaviorFatboyDynBase {
+    void Call(void *p, int one, RobotBehaviorFatboyVec3 *v); /* 0x0089b040 */
+};
+
 /* A pooled-handle holder. vfunc_14 tests the handle at +0x20 through the
  * presence table, vfunc_07 writes the two ramps at +0xfc and +0x100, and
  * vfunc_18 passes the whole object to its reset helper. */
@@ -60,7 +84,9 @@ struct FatboyRamp {
     int field_04;                        /* 0x00533040: set to 1 */
     char pad_0008[0x20 - 0x08];
     int field_20;                        /* handle id, -1 when unset */
-    char pad_0024[0xfc - 0x24];
+    char pad_0024[0x78 - 0x24];
+    RobotBehaviorFatboyVec3 vec_78;      /* 0x00538980: vec3 at +0x78 (+0x328 / +0x4ac) */
+    char pad_0084[0xfc - 0x84];
     float field_fc;                      /* 0x00537ee0: ramp current value */
     float field_100;                     /* 0x00537ee0: ramp target value */
 
@@ -69,6 +95,14 @@ struct FatboyRamp {
     int GetOwner();                      /* 0x00533920 */
     void Release();                      /* 0x00533040 */
     void Step(float param);              /* 0x00538cd0 */
+    void Update(float a, float b);       /* 0x00537ee0 */
+
+    void ClampAndUpdate(float param) {
+        float t = field_fc - param;
+        float v = (t > 0.0f) ? t : 0.0f;
+        field_fc = v;
+        Update(field_100, v);
+    }
 };
 
 /* A slot of the pooled-handle presence table behind the global pointer at
@@ -148,7 +182,7 @@ struct FatboyParams {
     char pad_0000[0xcc];
     FatboyPayload *field_cc;             /* 0x005376c0 */
     char pad_00d0[0xd8 - 0xd0];
-    void *field_d8;                      /* 0x00538980 */
+    RobotBehaviorFatboyDynBase *field_d8; /* 0x00538980 */
 };
 
 /* A short event id in writable .data, read by vfunc_50 (0x00b032cc). */
@@ -220,12 +254,18 @@ class RobotBehaviorFatboy {
     virtual void vfunc_53(short param);
 
     /* Non-virtual helpers reached by direct call from the bodies above. */
+    bool sub_00531180();
     void sub_00531420(float param);
     void sub_00533f90();
-    void sub_005357f0(float param, FatboyRamp *ramp);
+    void sub_00535040();
+    void sub_005357f0(FatboyRamp *ramp, float param);
+    void sub_00535c30(float param);
     void sub_00536240(FatboyRamp *ramp);
     void sub_00536450();
+    void sub_00536ec0();
     void sub_00537ee0(float current, float target);
+    void sub_00537fd0();
+    void sub_005387c0(float param);
     void sub_00538cd0(float param);
     void sub_0055ab70(FatboyEvent *event);
     void sub_0055b410();

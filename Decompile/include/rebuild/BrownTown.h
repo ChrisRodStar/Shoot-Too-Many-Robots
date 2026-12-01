@@ -70,6 +70,67 @@ struct BrownTownTag {
 /* The pointer behind m_114: a large sub-structure with a float at +0x25c and
  * a block at +0x1cc that vfunc_44 hands out. Only the fields this unit touches
  * are named; the rest is opaque. */
+struct BrownTownVec3 {
+    float x, y, z;
+    BrownTownVec3(const BrownTownVec3 &o) : x(o.x), y(o.y), z(o.z) {}
+};
+
+struct BrownTownVec4 {
+    int a, b, c, d;
+};
+
+struct BrownTownDynBase {
+    virtual ~BrownTownDynBase() {}
+};
+
+struct BrownTownDynDerived : public BrownTownDynBase {
+    unsigned char m_pad_004[0x34 - 4];
+    unsigned int m_34;                           /* +0x34 */
+    unsigned int m_38;                           /* +0x38 */
+    unsigned int m_3c;                           /* +0x3c */
+    unsigned int m_40;                           /* +0x40 */
+    float m_44;                                  /* +0x44 */
+};
+
+struct BrownTownVec4F {
+    float x, y, z, w;
+};
+
+struct BrownTownCompSub04 {
+    BrownTownVec4F *Call_720660(BrownTownVec4F *tmp); /* 0x00720660 */
+};
+
+struct BrownTownBodySubCC {
+    unsigned char m_pad_000[0x120];
+    bool m_120;                                  /* +0x120 */
+};
+
+struct BrownTownBodySubD0 {
+    unsigned char m_pad_000[0x64];
+    unsigned short m_64;                         /* +0x64 */
+};
+
+struct BrownTownBodySubDC {
+    bool Call_73dc90();                          /* 0x0073dc90 */
+    unsigned short Call_73dc00();                /* 0x0073dc00 */
+    void Call_73dcb0(bool val);                  /* 0x0073dcb0 */
+};
+
+struct BrownTownBodySubD4 {
+    void *Call_72f7b0(int mode, BrownTownVec3 *pos, BrownTownVec4 v); /* 0x0072f7b0 */
+};
+
+struct BrownTownBodySub {
+    bool Check_44c620();                         /* 0x0044c620 */
+};
+
+struct BrownTownTag620 {
+    unsigned char a;
+    unsigned char b;
+    unsigned short c1;
+    unsigned short c2;
+};
+
 struct BrownTownBody {
     unsigned char m_pad_000[0x58];
     BrownTownTag m_58;                           /* +0x58 */
@@ -79,26 +140,34 @@ struct BrownTownBody {
     BrownTownTag m_68;                           /* +0x68 */
     unsigned char m_pad_06c[0xbc - 0x6c];
     int m_bc;                                    /* +0xbc */
-    unsigned char m_pad_0c0[0xd8 - 0xc0];
+    unsigned char m_pad_0c0[0xcc - 0xc0];
+    BrownTownBodySubCC *m_cc;                    /* +0xcc */
+    BrownTownBodySubD0 *m_d0;                    /* +0xd0 */
+    BrownTownBodySubD4 *m_d4;                    /* +0xd4 */
     void *m_d8;                                  /* +0xd8 */
-    unsigned char m_pad_0dc[0x1cc - 0xdc];
+    BrownTownBodySubDC *m_dc;                    /* +0xdc */
+    unsigned char m_pad_0e0[0x1cc - 0xe0];
     unsigned char m_1cc;                         /* +0x1cc */
     unsigned char m_pad_1cd[0x1d8 - 0x1cd];
     float m_1d8[3];                              /* +0x1d8 */
     unsigned char m_pad_1e4[0x25c - 0x1e4];
     float m_25c;                                 /* +0x25c */
-    unsigned char m_pad_260[0x620 - 0x260];
-    unsigned char m_620;                         /* +0x620 */
-    unsigned char m_pad_621[0x778 - 0x621];
+    unsigned char m_pad_260[0x604 - 0x260];
+    unsigned char m_604[0x620 - 0x604];          /* +0x604 */
+    BrownTownTag620 m_620;                       /* +0x620 */
+    unsigned char m_pad_626[0x778 - 0x626];
     int m_778;                                   /* +0x778 */
     int m_77c;                                   /* +0x77c */
     float m_780[3];                              /* +0x780 */
+    unsigned char m_pad_78c[0x28e0 - 0x78c];
+    BrownTownBodySub m_28e0;                     /* +0x28e0 */
 
     /* Owned-object entry points, defined by other units and bound by the
      * registry entry's relocations. */
     void Release();                              /* 0x00720900 */
     void Select(int index);                      /* 0x007208e0 */
     void ReadPos(float *out);                    /* 0x007206e0 */
+    BrownTownDynBase *Call_720fa0(int k);        /* 0x00720fa0 */
 };
 
 /* A 16-byte-stride table looked up by the tag's short id (vfunc_111/113): the
@@ -116,9 +185,21 @@ extern "C" {
  * call fixed vtable slots on it (0x20, 0x54, 0x5c, 0xa4), so the slots below
  * are numbered to land on those offsets: slot index i sits at +4*i. Slots not
  * named here are opaque and are never called from this unit. */
+struct BrownTownVec3POD {
+    float x, y, z;
+};
+
+struct BrownTownCompSub120 {
+    unsigned char m_pad_000[0x320];
+    unsigned char m_320;                         /* +0x320 */
+};
+
 struct BrownTownComponent {
-    int m_pad_04[4];                             /* +0x04..+0x13 */
+    BrownTownCompSub04 *m_4;                     /* +0x04 */
+    int m_pad_08[3];                             /* +0x08..+0x13 */
     int m_14;                                    /* +0x14 */
+    unsigned char m_pad_18[0x120 - 0x18];        /* +0x18..+0x11f */
+    BrownTownCompSub120 *m_120;                  /* +0x120 */
     virtual void v00();
     virtual void v01(void *self);
     virtual void v02();
@@ -128,7 +209,7 @@ struct BrownTownComponent {
     virtual void v06();
     virtual void v07();
     virtual void v08(int a, int b);              /* +0x20 */
-    virtual void v09();
+    virtual void v09(BrownTownVec3POD *out, float a); /* +0x24 */
     virtual void v10();
     virtual void v11();
     virtual void v12();
@@ -165,10 +246,12 @@ struct BrownTownComponent {
     virtual void v43();
     virtual void v44();
     virtual void v45();
-    virtual void v46();
+    virtual void v46(void *d);                   /* +0xb8 */
     virtual void v47();
     void Unlink(void *sub);
     void SetPos(float *out);                     /* 0x0055abd0 */
+    void Comp_5b8bd0();                          /* 0x005b8bd0 */
+    void Comp_5b8b00();                          /* 0x005b8b00 */
 };
 
 extern "C" {
@@ -184,7 +267,9 @@ class BrownTown {
     BrownTownBody *m_4;                          /* +0x04 */
     unsigned char m_pad_008[0x3c - 0x008];       /* +0x08 */
     float m_3c;                                  /* +0x3c */
-    unsigned char m_pad_040[0x8c - 0x040];       /* +0x40 */
+    unsigned char m_pad_040[0x7c - 0x040];       /* +0x40 */
+    float m_7c;                                  /* +0x7c */
+    unsigned char m_pad_080[0x8c - 0x080];       /* +0x80 */
     float m_8c;                                  /* +0x8c */
     unsigned char m_pad_090[0xb8 - 0x90];
     unsigned char m_b8;                          /* +0xb8 */
@@ -251,14 +336,37 @@ class BrownTown {
     int vfunc_82();
 
     void vfunc_14(void *value);
+    void vfunc_35(BrownTownVec3 pos);
     void vfunc_38();
     int vfunc_71();
+    void vfunc_85(BrownTownVec3POD *out, float a);
+    void vfunc_94(int a, int b);
+    void vfunc_118();
+    void vfunc_122(void *arg);
+    void vfunc_133();
 
-    /* Delegated base implementation (defined by Robot.cpp). */
+    /* Delegated base implementation (defined by Robot.cpp / Character.cpp). */
     void Robot_vfunc_32(int value);
+    void Character_4ef910(float a);              /* 0x004ef910 */
+    void Character_vfunc_35(BrownTownVec3 pos);   /* 0x004ef830 */
     void Base_vfunc_4f23c0();
     void Robot_vfunc_38();
     int Base_vfunc_82();
+    void Character_vfunc_85(BrownTownVec3POD *out, float a); /* 0x004eff20 */
+    void Character_vfunc_94(int a, int b);       /* 0x004f0290 */
+    void Robot_vfunc_118();                      /* 0x00562e90 */
+    void Helper_564fc0(void *arg, void *ptr, int flag); /* 0x00564fc0 */
+};
+
+struct BrownTownParam4 {
+    int v;
+    BrownTownParam4(int x) : v(x) {}
+    BrownTownParam4(const BrownTownParam4 &o) : v(o.v) {}
+};
+
+struct BrownTownGameFlow {
+    bool IsIdle();                               /* 0x00717710 */
+    void Call_496e90(void *g, void *r);          /* 0x00496e90 */
 };
 
 /* The application singleton behind the global pointer at 0x00ad9b58. */
@@ -271,11 +379,38 @@ struct BrownTownHud {
 struct BrownTownApp {
     unsigned char m_pad_000[0x29c];
     BrownTownHud *m_29c;                         /* +0x29c */
+
+    void App_42adf0(void *sub, void *body, BrownTownParam4 p);       /* 0x0042adf0 */
+    void App_42aee0(void *sub, int a, void *g, BrownTownParam4 p);   /* 0x0042aee0 */
+};
+
+struct BrownTownObj85 {
+    virtual void v00();
+    virtual void v01();
+    virtual void v02();
+    virtual BrownTownVec3POD *v03(BrownTownVec3POD *tmp); /* +0x0c */
+};
+
+struct BrownTownGlobal80 {
+    BrownTownObj85 *Call_7329c0();               /* 0x007329c0 */
+};
+
+struct BrownTownGlobalAF2418 {
+    unsigned char m_pad_000[0x80];
+    BrownTownGlobal80 *m_80;                     /* +0x80 */
 };
 
 extern "C" {
     extern BrownTownApp *g_brownTownApp;
     extern const float g_brownTownZeroVec[3];    /* 0x00c0f124 */
+    extern BrownTownGameFlow *g_brownTownGameFlow; /* 0x00af27a0 */
+    extern unsigned char *g_brownTownGlobal_adfb48; /* 0x00adfb48 */
+    extern unsigned char g_brownTownGlobal_ace03c[]; /* 0x00ace03c */
+    extern BrownTownVec4 g_brownTownVec4_adfc20; /* 0x00adfc20 */
+    extern char g_brownTownGlobal_add17c[];      /* 0x00add17c */
+    extern BrownTownGlobalAF2418 *g_brownTownGlobal_af2418; /* 0x00af2418 */
+    extern BrownTownVec4F g_brownTownVec4F_ace03c; /* 0x00ace03c */
+    extern float g_brownTownCall_830d00(BrownTownVec4F *v); /* 0x00830d00 */
 }
 
 
@@ -404,7 +539,7 @@ struct BrownTownBase {
     virtual void b117();
     virtual void b118();
     virtual void b119();
-    virtual void b120();
+    virtual void b120(int a, int b);             /* +0x1e0 */
     virtual void b121();
     virtual void b122();
     virtual void b123();
@@ -424,7 +559,13 @@ struct BrownTownBase {
  * +0x104. Its entries are members of this type: `this` is the subobject, and
  * every field of the primary object is reached through BrownTownPrimary. */
 struct BrownTownActor {
+    unsigned char m_pad_000[0x1a0];
+    BrownTownComponent *m_1a0;                   /* +0x1a0 (BrownTown::m_2a4) */
     float *vfunc_04(float *out);
+    bool vfunc_14(int mode);
+    void vfunc_15(int mode, bool val);
+    float vfunc_16(int mode);
+    void vfunc_17(int mode, float val);
 };
 
 /* vtable-B entries receive `this` at the ICampfireActor subobject (+0x104).

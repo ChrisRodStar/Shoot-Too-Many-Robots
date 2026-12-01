@@ -84,11 +84,24 @@ void Robot::vfunc_60(float param) {
         return;
     RobotVec3 position;
     RobotAimPoint *location = m_owner->GetLocation(&position);
-    if (!(location->m_z < m_field278 + 50.0) || GetAimPoint(&position)->m_z >= 0.0f) {
-        if (!m_proximity.IsNear(FLT_EPSILON))
-            return;
-        if (m_fieldb9 != 0)
-            return;
+    if (location->m_z < m_field278 + 50.0 && GetAimPoint(&position)->m_z < 0.0f) {
+        FireCampfireStep();
+        return;
     }
+    if (!m_proximity.IsNear(FLT_EPSILON))
+        return;
+    if (m_fieldb9 != 0)
+        return;
     FireCampfireStep();
+}
+
+void *Robot::vfunc_00(unsigned int flags) {
+    Cleanup();
+    if (flags & 1)
+        DeleteImageMemory(this);
+    return this;
+}
+
+void Robot::ClientTakeDamage_NonDamager(int a, int b) {
+    ClientTakeDamage_Damager(GetOwner()->GetPos(), a, b);
 }

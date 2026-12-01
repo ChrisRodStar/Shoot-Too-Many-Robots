@@ -356,3 +356,164 @@ float *BrownTownActor::vfunc_04(float *out)
     out[2] = g_brownTownZeroVec[2];
     return out;
 }
+
+void BrownTown::vfunc_122(void *arg)
+{
+    Helper_564fc0(arg, g_brownTownGlobal_adfb48 + 0x175, 1);
+}
+
+void BrownTown::vfunc_94(int a, int b)
+{
+    Character_vfunc_94(a, b);
+    if (m_114->m_28e0.Check_44c620()) {
+        g_brownTownApp->App_42aee0(&m_114->m_28e0, a, g_brownTownGlobal_ace03c, BrownTownParam4(4));
+    }
+}
+
+void BrownTown::vfunc_35(BrownTownVec3 pos)
+{
+    Character_vfunc_35(pos);
+    if (g_brownTownGameFlow->IsIdle()) {
+        BrownTownBodySubD4 *d4 = m_4->m_d4;
+        void *res = d4->Call_72f7b0(2, &pos, g_brownTownVec4_adfc20);
+        g_brownTownGameFlow->Call_496e90(g_brownTownGlobal_add17c, res);
+    }
+}
+
+void BrownTown::vfunc_85(BrownTownVec3POD *out, float a)
+{
+    if (m_b8 != 0 && m_280 != 0 && m_280->m_120->m_320 != 0) {
+        BrownTownVec3POD tmp;
+        BrownTownVec3POD *p = g_brownTownGlobal_af2418->m_80->Call_7329c0()->v03(&tmp);
+        out->x = p->x;
+        out->y = p->y;
+        out->z = p->z;
+        return;
+    }
+    if (m_27c) {
+        m_27c->v09(out, a);
+    }
+    Character_vfunc_85(out, a);
+}
+
+float BrownTownActor::vfunc_16(int mode)
+{
+    BrownTown *owner = BrownTownPrimary(this);
+    switch (mode) {
+    case 0:
+        return (float)(owner->m_7c * 57.29577951308232);
+    case 1:
+        if (owner->m_4) {
+            BrownTownDynDerived *d = dynamic_cast<BrownTownDynDerived *>(owner->m_4->Call_720fa0(10));
+            if (d) {
+                return (float)d->m_3c;
+            }
+        }
+        break;
+    case 2:
+        if (owner->m_4) {
+            BrownTownDynDerived *d = dynamic_cast<BrownTownDynDerived *>(owner->m_4->Call_720fa0(10));
+            if (d) {
+                return (float)d->m_40;
+            }
+        }
+        break;
+    }
+    return 0.0f;
+}
+
+void BrownTownActor::vfunc_15(int mode, bool val)
+{
+    BrownTown *owner = BrownTownPrimary(this);
+    switch (mode) {
+    case 0:
+        if (owner->m_4 && owner->m_4->m_cc) {
+            owner->m_4->m_cc->m_120 = val;
+        }
+        break;
+    case 1:
+        if (owner->m_4 && owner->m_4->m_dc) {
+            owner->m_4->m_dc->Call_73dcb0(val);
+        }
+        break;
+    case 2:
+        if (owner->m_4) {
+            if (owner->m_4->m_cc) {
+                owner->m_4->m_cc->m_120 = val;
+            }
+            if (owner->m_4->m_dc) {
+                owner->m_4->m_dc->Call_73dcb0(val);
+            }
+        }
+        break;
+    case 3:
+        if (owner->m_27c) {
+            if (val) {
+                owner->m_27c->v23(owner->m_27c->m_14 & ~0x10);
+            } else {
+                owner->m_27c->v23(owner->m_27c->m_14 | 0x10);
+            }
+        }
+        break;
+    }
+}
+
+void BrownTownActor::vfunc_17(int mode, float val)
+{
+    BrownTownActor *self = this;
+    switch (mode) {
+    case 0:
+        {
+            BrownTownVec4F tmp;
+            BrownTownVec4F *p;
+            if (self->m_1a0) {
+                BrownTownCompSub04 *sub = self->m_1a0->m_4;
+                p = sub->Call_720660(&tmp);
+            } else {
+                p = &g_brownTownVec4F_ace03c;
+            }
+            BrownTownVec4F copy;
+            copy.x = p->x;
+            copy.y = p->y;
+            copy.z = p->z;
+            copy.w = p->w;
+            BrownTownPrimary(self)->Character_4ef910(
+                g_brownTownCall_830d00(&copy) + (float)(val * 0.017453292519943295));
+        }
+        break;
+    case 1:
+        {
+            BrownTown *owner = BrownTownPrimary(self);
+            if (owner->m_4) {
+                BrownTownDynDerived *d = dynamic_cast<BrownTownDynDerived *>(owner->m_4->Call_720fa0(10));
+                if (d) {
+                    unsigned int prev = d->m_3c;
+                    unsigned int iv = (unsigned int)val;
+                    d->m_3c = iv;
+                    if (prev != d->m_34) {
+                        d->m_34 = iv;
+                        d->m_44 = 0.0f;
+                    }
+                }
+            }
+        }
+        break;
+    case 2:
+        {
+            BrownTown *owner = BrownTownPrimary(self);
+            if (owner->m_4) {
+                BrownTownDynDerived *d = dynamic_cast<BrownTownDynDerived *>(owner->m_4->Call_720fa0(10));
+                if (d) {
+                    unsigned int prev = d->m_40;
+                    unsigned int iv = (unsigned int)val;
+                    d->m_40 = iv;
+                    if (prev != d->m_38) {
+                        d->m_38 = iv;
+                        d->m_44 = 0.0f;
+                    }
+                }
+            }
+        }
+        break;
+    }
+}

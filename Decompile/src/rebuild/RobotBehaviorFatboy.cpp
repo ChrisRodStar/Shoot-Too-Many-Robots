@@ -74,3 +74,48 @@ void RobotBehaviorFatboy::vfunc_09(float *out, int) {
     out[1] = out[1] + p[1];
     out[2] = out[2] + p[2];
 }
+
+void RobotBehaviorFatboy::vfunc_07(float param) {
+    if (!m_flag610)
+        sub_00537fd0();
+    sub_0055b4b0(param);
+    if (g_fatboyGameFlow->IsIdle())
+        sub_005387c0(param);
+    sub_00536ec0();
+    sub_00535c30(param);
+    sub_00531420(param);
+    sub_005357f0(&m_ramp2b0, param);
+    sub_005357f0(&m_ramp434, param);
+
+    m_ramp434.ClampAndUpdate(param);
+    m_ramp2b0.ClampAndUpdate(param);
+
+    sub_00535040();
+
+    typedef double (__thiscall *RatioFn)(FatboyRobot *);
+    double first = ((RatioFn)m_robot->vtable[0x70 / 4])(m_robot);
+    double second = ((RatioFn)m_robot->vtable[0x74 / 4])(m_robot);
+    g_fatboyGlobalMgr->field_2a4->SetRatio((float)(first / second));
+    if (sub_00531180())
+        g_fatboyGlobalMgr->field_2a4->SetActive(true);
+    else
+        g_fatboyGlobalMgr->field_2a4->SetActive(false);
+
+    if (m_state == 7 || m_state == 6) {
+        RobotBehaviorFatboyVec3 vec;
+        if (m_state == 7) {
+            vec.x = m_ramp434.vec_78.x;
+            vec.y = m_ramp434.vec_78.y;
+            vec.z = m_ramp434.vec_78.z;
+        } else {
+            vec.x = m_ramp2b0.vec_78.x;
+            vec.y = m_ramp2b0.vec_78.y;
+            vec.z = m_ramp2b0.vec_78.z;
+        }
+        RobotBehaviorFatboyDynBase *base = m_robot->params->field_d8;
+        RobotBehaviorFatboyDynDerived *d = dynamic_cast<RobotBehaviorFatboyDynDerived *>(base);
+        if (d) {
+            d->Call((char *)m_robot->world + 0x1270, 1, &vec);
+        }
+    }
+}

@@ -5,6 +5,7 @@
  */
 
 #include "rebuild/RobotBehaviorCharger.h"
+#include <math.h>
 
 /* The application singleton behind the global pointer at 0x00ad9b58; only the
  * byte this unit tests is named, the rest stays as padding. */
@@ -17,8 +18,7 @@ extern "C" ChargerApp *g_brownTownApp;
 
 /* The two range floats vfunc_35 copies out; both live in uninitialised .data,
  * so they are named rather than written as literals. */
-extern "C" float g_chargerFieldC8;
-extern "C" float g_chargerFieldCC;
+extern "C" RobotBehaviorChargerVec2 g_chargerVec2;
 
 RobotBehaviorCharger::~RobotBehaviorCharger() {
     sub_0055b650();
@@ -72,6 +72,36 @@ void RobotBehaviorCharger::vfunc_13() {
         vfunc_17(1);
 }
 
+void RobotBehaviorCharger::vfunc_15(int param1, int *param2) {
+    if (!g_chargerFlow->IsIdle())
+        return;
+    RobotBehaviorChargerPair pair;
+    if (param1 != *m_owner->sub_005283e0((int *)&pair))
+        return;
+    void *obj = (void *)*param2;
+    if (obj != 0) {
+        RobotBehaviorChargerTarget *target = (RobotBehaviorChargerTarget *)__RTDynamicCast(
+            obj, 0, &g_rtti_ab998c, &g_rtti_abb284, 0);
+        if (target != 0) {
+            typedef bool (__thiscall *VFn)(RobotBehaviorChargerTarget *);
+            if (!((VFn)target->m_vtable[0xa0 / 4])(target)) {
+                if (m_fieldac == 0) {
+                    m_fieldac = 1;
+                    RobotBehaviorChargerOwnerD4 *d4 = (RobotBehaviorChargerOwnerD4 *)m_owner->field_04->field_d4;
+                    RobotBehaviorChargerVec4 vec4;
+                    g_chargerFlow->sub_00717c90(
+                        (int)&g_unk_add268,
+                        d4->sub_0072f7b0(
+                            2,
+                            *((RobotBehaviorChargerVec4Out *)target->sub_00482630(&pair, &vec4))->sub_00716a90()));
+                }
+                return;
+            }
+        }
+    }
+    m_owner->sub_005642c0();
+}
+
 void RobotBehaviorCharger::vfunc_17(int value) {
     if (!g_chargerFlow->IsIdle())
         return;
@@ -111,12 +141,8 @@ float RobotBehaviorCharger::vfunc_26() {
     return sub_0055add0();
 }
 
-/* Shape only: the same instructions as the retail body in a different order
- * (retail loads the destination before the two range floats). Not
- * registered. */
-void RobotBehaviorCharger::vfunc_35(float *out) {
-    out[0] = g_chargerFieldC8;
-    out[1] = g_chargerFieldCC;
+RobotBehaviorChargerVec2 RobotBehaviorCharger::vfunc_35() {
+    return g_chargerVec2;
 }
 
 void RobotBehaviorCharger::vfunc_40(int value) {

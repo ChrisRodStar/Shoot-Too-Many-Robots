@@ -2,6 +2,7 @@
 
 /* The operator-delete entry reached from the scalar deleting destructor. */
 extern "C" void FreePlayer(void *);
+extern "C" void FreePlayerMoveNode(void *);
 
 /* Thiscall callees reached through a Player receiver; bound by relocation. */
 class PlayerCallees {
@@ -18,16 +19,31 @@ class PlayerCallees {
     void FUN_00751ae0(int a);
     void FUN_0073dc30(int a);
     void FUN_00582950(int a);
+    void FUN_0073dcb0(int v);
+    void FUN_00720900();
+    void FUN_00582a10(void *a);
+    void FUN_004abc00(void *a);
+    void FUN_00720860(PlayerVec3 *a);
+    PlayerVec3 *FUN_0042ac60(PlayerVec3 *out, int b);
+    void FUN_0051acf0(PlayerVec3 *v);
+    int FUN_0072f7b0(int a, Player16B b);
+    void FUN_00717c90(const char *s, int x);
 };
 
-/* Global object pointer at 0x00ad9b58 and the record reached through it. */
+/* Global pointers and data bound by relocation. */
 extern "C" void *g_global_ptr;
 extern "C" void *g_obj_af27a0;
+extern "C" PlayerHandleEntry *g_player_handle_table;
+extern "C" Player16B g_player_16b_adaaa0;
+extern "C" char g_player_str_add1c8[];
+extern "C" char g_player_str_add214[];
 
 class GlobalHolder {
  public:
     char m_pad00[0x2a4];
     void *m_field2a4;              // +0x2a4
+    char m_pad2a8[0x60];
+    void *m_field308;              // +0x308
 };
 
 /* Rebuilt unit: Player.cpp
@@ -551,4 +567,141 @@ void Player::ClientAttachToObject()
     if (!o)
         return;
     o->m_field60 = 1;
+}
+
+void Player::vfunc_16(PlayerOwner *a, int b, int c, int d, int e, int f, int g)
+{
+    if (a == m_owner)
+        return;
+    if (!m_equipped->GetObj())
+        return;
+    m_equipped->GetObj()->vfunc_00(a, b, c, d, e, f, g);
+}
+
+static unsigned CountPlayerMoves(PlayerMoveNode *head)
+{
+    unsigned n = 0;
+    for (PlayerMoveNode *p = head->next; p != head; p = p->next)
+        ++n;
+    return n;
+}
+
+void Player::ClientAcknowledgeMove(unsigned short seq)
+{
+    while (CountPlayerMoves(&m_moveList) > 0) {
+        PlayerMoveNode *front = m_moveList.next;
+        if (front->seq > seq)
+            break;
+        front->prev->next = front->next;
+        front->next->prev = front->prev;
+        FreePlayerMoveNode(front);
+    }
+}
+
+void PlayerActor::vfunc_15(int mode, int val)
+{
+    switch (mode) {
+    case 0:
+        if (GetOwner() && GetOwner()->m_fieldcc)
+            GetOwner()->m_fieldcc->m_field120 = (unsigned char)val;
+        break;
+    case 1:
+        if (GetOwner() && GetOwner()->m_fielddc)
+            ((PlayerCallees *)GetOwner()->m_fielddc)->FUN_0073dcb0(val);
+        break;
+    case 2:
+        if (GetOwner()) {
+            if (GetOwner()->m_fieldcc)
+                GetOwner()->m_fieldcc->m_field120 = (unsigned char)val;
+            if (GetOwner()->m_fielddc)
+                ((PlayerCallees *)GetOwner()->m_fielddc)->FUN_0073dcb0(val);
+        }
+        break;
+    }
+}
+
+static bool IsPlayerHandleValid(unsigned h)
+{
+    if (h == (unsigned)-1)
+        return false;
+    unsigned idx = (unsigned short)h;
+    if (idx >= 0xffffu)
+        return false;
+    if (!g_player_handle_table[idx].ptr)
+        return false;
+    return ((h >> 16) & 0x7fff) == g_player_handle_table[idx].gen;
+}
+
+void Player::vfunc_04()
+{
+    ((PlayerCharacter *)this)->vfunc_04();
+    if (IsPlayerHandleValid(m_field710)) {
+        ((PlayerCallees *)g_player_handle_table[m_field710 & 0xffff].ptr)->FUN_00720900();
+        m_field710 = (unsigned)-1;
+    }
+    if (m_field928) {
+        ((PlayerCallees *)m_field928)->FUN_00582a10(m_pad104);
+        m_field928 = 0;
+    }
+}
+
+static inline float PlayerMaxFloat(float a, float b)
+{
+    return (a > b) ? a : b;
+}
+
+void Player::vfunc_37(PlayerMoveMessage *msg, PlayerMoveInfo *info)
+{
+    if (!((PlayerCallees *)g_obj_af27a0)->FUN_00717710())
+        return;
+    if (!msg || msg->m_header->m_type != 2)
+        return;
+    m_levelStats.m_field2c += info->m_field14;
+    m_levelStats.m_field30 = PlayerMaxFloat(m_levelStats.m_field30, info->m_field14);
+}
+
+void Player::vfunc_52(int)
+{
+    ((void (__thiscall *)(Player *, int, int))vptr[0x45])(this, m_field77e, m_field772);
+    ((void (__thiscall *)(Player *, int, int))vptr[0x45])(this, m_field780, m_field772);
+    ((PlayerCallees *)((GlobalHolder *)g_global_ptr)->m_field2a4)->FUN_004abc00(m_field16c);
+    if (((bool (__thiscall *)(Player *))vptr[0x28])(this) && m_field7ac <= 0.0f)
+        m_field7ac = m_body->m_field764;
+}
+
+void Player::ClientSetTeleportPosition(PlayerVec3 pos, char flag)
+{
+    if (!((bool (__thiscall *)(Player *))vptr[0x28])(this))
+        return;
+    ((PlayerCallees *)m_owner)->FUN_00720860(&pos);
+    if (!flag)
+        return;
+    PlayerVec3 v;
+    void *obj = ((GlobalHolder *)g_global_ptr)->m_field308;
+    ((PlayerCallees *)obj)->FUN_0051acf0(((PlayerCallees *)g_global_ptr)->FUN_0042ac60(&v, 0));
+}
+
+void Player::ClearRPGItems()
+{
+    for (unsigned i = 0; i < 6; ++i)
+        m_stats.FUN_005928b0(i);
+    FUN_0048ffd0();
+    if (((bool (__thiscall *)(Player *))vptr[0x28])(this)) {
+        void *d4 = m_owner->m_fieldd4;
+        ((PlayerCallees *)g_obj_af27a0)->FUN_00717c90(
+            g_player_str_add1c8,
+            ((PlayerCallees *)d4)->FUN_0072f7b0(2, g_player_16b_adaaa0));
+    }
+}
+
+void Player::CompletedPunchManyBullets()
+{
+    if (((PlayerCallees *)g_obj_af27a0)->FUN_00717710() || ((bool (__thiscall *)(Player *))vptr[0x28])(this))
+        m_levelStats.m_field3c = true;
+    if (((PlayerCallees *)g_obj_af27a0)->FUN_00717710()) {
+        void *d4 = m_owner->m_fieldd4;
+        ((PlayerCallees *)g_obj_af27a0)->FUN_00717c90(
+            g_player_str_add214,
+            ((PlayerCallees *)d4)->FUN_0072f7b0(2, g_player_16b_adaaa0));
+    }
 }

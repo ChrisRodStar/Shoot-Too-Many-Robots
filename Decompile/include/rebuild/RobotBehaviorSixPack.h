@@ -30,6 +30,13 @@
  * by this unit's bodies stay as named padding so that no offset is guessed.
  */
 
+struct RobotBehaviorSixPackMsgTag {
+    int a, b, c, d;
+};
+
+extern RobotBehaviorSixPackMsgTag g_sixPackMsgTag; /* 0x00ade708 */
+extern int g_sixPackMsgId;                         /* 0x00add14c */
+
 /* Global owner of the front-end state word; every body in this unit that
  * gates on "is the robot allowed to think" calls its state test through the
  * pointer at 0x00af27a0 (vfunc_17, vfunc_19 and the update bodies).
@@ -38,6 +45,8 @@ struct SixPackGameFlow {
     char pad_0000[0x1c];
     int field_1c;                        /* 0x00717710: 0 or 1 means idle */
     bool IsIdle();
+    void sub_00497c60(void *a, void *b, unsigned int *c,
+                      RobotBehaviorSixPackMsgTag d); /* 0x00497c60, vfunc_45 */
 };
 
 extern SixPackGameFlow *g_gameFlow;
@@ -60,14 +69,19 @@ struct SixPackWorldState {
     bool IsActive();                     /* 0x0044c620 */
 };
 
+struct SixPackVec2 {
+    float x;
+    float y;
+    SixPackVec2(const SixPackVec2 &o) : x(o.x), y(o.y) {}
+};
+
 struct SixPackWorld {
     char pad_0000[0x192c];
     SixPackWorldState state_192c;        /* +0x192c, vfunc_11 */
     char pad_192d[0x1948 - 0x192d];
     char field_1948;                     /* vfunc_11, passed to a slot */
     char pad_1949[0x1cf8 - 0x1949];
-    float field_1cf8;                    /* vfunc_35 */
-    float field_1cfc;
+    SixPackVec2 field_1cf8;              /* vfunc_35 */
 };
 
 /* A pooled handle list: vfunc_49 releases each of this unit's fifteen lists,
@@ -80,9 +94,18 @@ struct SixPackHandleList {
     void ClearHandle(short handle);      /* 0x007228c0 */
 };
 
+struct RobotBehaviorSixPackD4Slot {
+    unsigned long long GetId();          /* 0x00722ce0, vfunc_45 */
+};
+
+struct RobotBehaviorSixPackD4 {
+    void *GetAt(int idx);                /* 0x0072f7b0, vfunc_45 */
+};
+
 struct SixPackOwnerComponent {
     void **vtable;                       /* +0x00 */
-    char pad_0004[0xd8 - 0x04];
+    char pad_0004[0xd4 - 0x04];
+    RobotBehaviorSixPackD4 *field_d4;    /* +0xd4, vfunc_45 */
     void *field_d8;                      /* +0xd8, vfunc_11 */
     float *Convert(float *out);          /* 0x007206e0, vfunc_05 */
 };
@@ -147,7 +170,7 @@ class RobotBehaviorSixPack {
     virtual void vfunc_32();
     virtual void vfunc_33();
     virtual void vfunc_34(const float *value);
-    virtual float *vfunc_35(float *out);
+    virtual SixPackVec2 vfunc_35();
     virtual void vfunc_36();
     virtual void vfunc_37();
     virtual void vfunc_38();
@@ -157,7 +180,7 @@ class RobotBehaviorSixPack {
     virtual void vfunc_42();
     virtual void vfunc_43();
     virtual void vfunc_44();
-    virtual void vfunc_45();
+    virtual void vfunc_45(unsigned long long id);
     virtual void vfunc_46();
     virtual void vfunc_47();
     virtual void vfunc_48();
@@ -191,6 +214,7 @@ class RobotBehaviorSixPack {
     void sub_0055b410();                 /* base behaviour's vfunc_11 */
     void sub_005429a0();                 /* vfunc_11 */
     void sub_00540650();                 /* vfunc_11 */
+    int sub_00540e30();                  /* vfunc_45 */
 
     /* +0x04..+0x1b are exercised only outside this unit's bodies. */
     char pad_0004[0x1c - 0x04];

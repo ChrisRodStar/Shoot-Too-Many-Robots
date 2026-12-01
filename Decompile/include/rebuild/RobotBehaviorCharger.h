@@ -56,7 +56,47 @@ struct ChargerGameFlow {
     char pad_0000[0x1c];
     int field_1c;
     bool IsIdle();                        /* 0x00717710 */
+    int sub_00717c90(int a, int b);       /* vfunc_15 */
 };
+
+struct RobotBehaviorChargerVec2 {
+    float x;
+    float y;
+    RobotBehaviorChargerVec2(const RobotBehaviorChargerVec2 &o) : x(o.x), y(o.y) {}
+};
+
+struct RobotBehaviorChargerVec4 {
+    int a, b, c, d;
+};
+
+struct RobotBehaviorChargerPair {
+    int a, b;
+};
+
+struct RobotBehaviorChargerTarget {
+    void **m_vtable;
+    void *sub_00482630(void *a, void *b);
+};
+
+struct RobotBehaviorChargerVec4Out {
+    RobotBehaviorChargerVec4 *sub_00716a90();
+};
+
+struct RobotBehaviorChargerOwnerD4 {
+    int sub_0072f7b0(int mode, RobotBehaviorChargerVec4 v);
+};
+
+struct RobotBehaviorChargerSub595a60 {
+    void *sub_00595a60();
+};
+
+extern "C" void *__cdecl __RTDynamicCast(void *inptr, long vfDelta, void *srcType, void *targetType, int isReference);
+extern "C" char g_rtti_abb284;
+extern "C" char g_rtti_ab998c;
+extern "C" char g_rtti_ab99d4;
+extern "C" char g_rtti_ab9838;
+extern "C" double g_float_9d3d48;
+extern "C" char g_unk_add268;
 
 extern "C" ChargerGameFlow *g_chargerFlow;
 
@@ -76,11 +116,17 @@ struct ChargerRobot {
     unsigned char field_b8;               /* vfunc_17 */
 };
 
+struct ChargerOwnerField04 {
+    char pad_0000[0xd4];
+    void *field_d4;                       /* vfunc_15 */
+};
+
 /* The owner object stored at this+0x6c. Only the fields and calls a body in
  * this unit proves are named; the offsets of everything else stay as padding. */
 struct ChargerOwner {
     void **m_vtable;                      /* +0x00, slot 0x134 in vfunc_26 */
-    char pad_0004[0x5d - 0x04];
+    ChargerOwnerField04 *field_04;        /* +0x04, vfunc_15 */
+    char pad_0008[0x5d - 0x08];
     unsigned char field_5d;               /* vfunc_06: "can think" flag */
     char pad_005e[0x74 - 0x5e];
     int field_74;                         /* vfunc_05 */
@@ -93,6 +139,7 @@ struct ChargerOwner {
     ChargerWorld *world;                  /* +0x114 */
 
     float *GetPosition(float *out);       /* 0x00560120, returns out */
+    int *sub_005283e0(int *out);          /* vfunc_15 */
     int sub_0055e910();                   /* vfunc_06, vfunc_05 */
     int sub_0055e930();                   /* vfunc_18 */
     int sub_0055e960();                   /* vfunc_18 */
@@ -107,6 +154,7 @@ struct ChargerOwner {
     int sub_00560e80();                   /* vfunc_18 */
     int sub_00560eb0();                   /* vfunc_18 */
     int sub_00564250();                   /* vfunc_13, vfunc_05 */
+    void sub_005642c0();                  /* vfunc_15 */
     int sub_00563820(void *item);         /* vfunc_05 */
 };
 
@@ -133,7 +181,7 @@ class RobotBehaviorCharger {
     virtual void vfunc_03();
     virtual void vfunc_04();
     virtual void vfunc_05(ChargerAttacker *p1, int p2, int p3, int p4,
-                          float p5, int p6, int p7);
+                          float *p5, int p6, int p7);
     virtual void vfunc_06();
     virtual void vfunc_07(float dt);
     virtual void vfunc_08();
@@ -163,7 +211,7 @@ class RobotBehaviorCharger {
     virtual void vfunc_32();
     virtual void vfunc_33();
     virtual void vfunc_34();
-    virtual void vfunc_35(float *out);
+    virtual RobotBehaviorChargerVec2 vfunc_35();
     virtual void vfunc_36();
     virtual void vfunc_37();
     virtual void vfunc_38();

@@ -401,6 +401,45 @@
       "unit": "Player.cpp"
     },
     {
+      "address": "0x004824b0",
+      "size": 140,
+      "symbol": "?vfunc_15@PlayerActor@@QAEXHH@Z",
+      "source": "src/rebuild/Player.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "Player.cpp",
+      "relocations": {
+        "?FUN_0073dcb0@PlayerCallees@@QAEXH@Z": "0x0073dcb0"
+      }
+    },
+    {
+      "address": "0x00482660",
+      "size": 131,
+      "symbol": "?CompletedPunchManyBullets@Player@@QAEXXZ",
+      "source": "src/rebuild/Player.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "Player.cpp",
+      "relocations": {
+        "_g_obj_af27a0": "0x00af27a0",
+        "_g_player_16b_adaaa0": "0x00adaaa0",
+        "_g_player_str_add214": "0x00add214",
+        "?FUN_00717710@PlayerCallees@@QAE_NXZ": "0x00717710",
+        "?FUN_0072f7b0@PlayerCallees@@QAEHHUPlayer16B@@@Z": "0x0072f7b0",
+        "?FUN_00717c90@PlayerCallees@@QAEXPBDH@Z": "0x00717c90"
+      }
+    },
+    {
       "address": "0x00482730",
       "size": 33,
       "symbol": "?ClientReceiveLevelStats@Player@@QAEXVPlayerLevelStats@@@Z",
@@ -520,6 +559,26 @@
       }
     },
     {
+      "address": "0x004831d0",
+      "size": 79,
+      "symbol": "?ClientSetTeleportPosition@Player@@QAEXUPlayerVec3@@D@Z",
+      "source": "src/rebuild/Player.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "Player.cpp",
+      "relocations": {
+        "_g_global_ptr": "0x00ad9b58",
+        "?FUN_00720860@PlayerCallees@@QAEXPAUPlayerVec3@@@Z": "0x00720860",
+        "?FUN_0042ac60@PlayerCallees@@QAEPAUPlayerVec3@@PAU2@H@Z": "0x0042ac60",
+        "?FUN_0051acf0@PlayerCallees@@QAEXPAUPlayerVec3@@@Z": "0x0051acf0"
+      }
+    },
+    {
       "address": "0x004833c0",
       "size": 11,
       "symbol": "?vfunc_114@Player@@QAEXXZ",
@@ -611,6 +670,23 @@
       "relocations": {
         "?GetKind@PlayerEquipped@@QAEHXZ": "0x00588af0",
         "?FUN_004ef9f0@PlayerCallees@@QAEXHM@Z": "0x004ef9f0"
+      }
+    },
+    {
+      "address": "0x00483610",
+      "size": 83,
+      "symbol": "?vfunc_16@Player@@QAEXPAVPlayerOwner@@HHHHHH@Z",
+      "source": "src/rebuild/Player.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "Player.cpp",
+      "relocations": {
+        "?GetObj@PlayerEquipped@@QAEPAVPlayerEquippedObj@@XZ": "0x00589350"
       }
     },
     {
@@ -721,6 +797,24 @@
       }
     },
     {
+      "address": "0x004840b0",
+      "size": 136,
+      "symbol": "?vfunc_52@Player@@QAEXH@Z",
+      "source": "src/rebuild/Player.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "Player.cpp",
+      "relocations": {
+        "_g_global_ptr": "0x00ad9b58",
+        "?FUN_004abc00@PlayerCallees@@QAEXPAX@Z": "0x004abc00"
+      }
+    },
+    {
       "address": "0x00484140",
       "size": 16,
       "symbol": "?vfunc_49@Player@@QAEXH@Z",
@@ -810,6 +904,24 @@
       }
     },
     {
+      "address": "0x00486bc0",
+      "size": 128,
+      "symbol": "?vfunc_37@Player@@QAEXPAVPlayerMoveMessage@@PAVPlayerMoveInfo@@@Z",
+      "source": "src/rebuild/Player.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "Player.cpp",
+      "relocations": {
+        "_g_obj_af27a0": "0x00af27a0",
+        "?FUN_00717710@PlayerCallees@@QAE_NXZ": "0x00717710"
+      }
+    },
+    {
       "address": "0x00487500",
       "size": 48,
       "symbol": "?vfunc_14@Player@@QAEXPAVPlayerOwner@@@Z",
@@ -825,6 +937,43 @@
       "relocations": {
         "?SetEnabled@PlayerOwner@@QAEXH@Z": "0x007208e0",
         "?GetHandle@PlayerOwner@@QAEXPAH@Z": "0x00441b80"
+      }
+    },
+    {
+      "address": "0x0048a060",
+      "size": 90,
+      "symbol": "?ClientAcknowledgeMove@Player@@QAEXG@Z",
+      "source": "src/rebuild/Player.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "Player.cpp",
+      "relocations": {
+        "_FreePlayerMoveNode": "0x00821090"
+      }
+    },
+    {
+      "address": "0x0048b280",
+      "size": 124,
+      "symbol": "?vfunc_04@Player@@QAEXXZ",
+      "source": "src/rebuild/Player.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "Player.cpp",
+      "relocations": {
+        "_g_player_handle_table": "0x00c0f190",
+        "?vfunc_04@PlayerCharacter@@QAEXXZ": "0x004f23c0",
+        "?FUN_00720900@PlayerCallees@@QAEXXZ": "0x00720900",
+        "?FUN_00582a10@PlayerCallees@@QAEXPAX@Z": "0x00582a10"
       }
     },
     {
@@ -882,6 +1031,29 @@
         "?vfunc_42@PlayerCharacter@@UAEXXZ": "0x004f0650",
         "?PlayBuffRunningOut@Player@@QAEXI@Z": "0x0048f550",
         "?ServerStartEquippingWeapon@Player@@QAEXXZ": "0x0048fa30"
+      }
+    },
+    {
+      "address": "0x00491b40",
+      "size": 130,
+      "symbol": "?ClearRPGItems@Player@@QAEXXZ",
+      "source": "src/rebuild/Player.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "Player.cpp",
+      "relocations": {
+        "_g_obj_af27a0": "0x00af27a0",
+        "_g_player_16b_adaaa0": "0x00adaaa0",
+        "_g_player_str_add1c8": "0x00add1c8",
+        "?FUN_005928b0@PlayerStats@@QAEXH@Z": "0x005928b0",
+        "?FUN_0048ffd0@Player@@QAEXXZ": "0x0048ffd0",
+        "?FUN_0072f7b0@PlayerCallees@@QAEHHUPlayer16B@@@Z": "0x0072f7b0",
+        "?FUN_00717c90@PlayerCallees@@QAEXPBDH@Z": "0x00717c90"
       }
     },
     {
@@ -1566,6 +1738,51 @@
       }
     },
     {
+      "address": "0x00527c00",
+      "size": 242,
+      "symbol": "?vfunc_15@RobotBehaviorCharger@@UAEXHPAH@Z",
+      "source": "src/rebuild/RobotBehaviorCharger.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "RobotBehaviorCharger.cpp",
+      "relocations": {
+        "_g_chargerFlow": "0x00af27a0",
+        "?IsIdle@ChargerGameFlow@@QAE_NXZ": "0x00717710",
+        "?sub_005283e0@ChargerOwner@@QAEPAHPAH@Z": "0x005283e0",
+        "___RTDynamicCast": "0x0083dd6a",
+        "_g_rtti_abb284": "0x00abb284",
+        "_g_rtti_ab998c": "0x00ab998c",
+        "?sub_00482630@RobotBehaviorChargerTarget@@QAEPAXPAX0@Z": "0x00482630",
+        "?sub_00716a90@RobotBehaviorChargerVec4Out@@QAEPAURobotBehaviorChargerVec4@@XZ": "0x00716a90",
+        "?sub_0072f7b0@RobotBehaviorChargerOwnerD4@@QAEHHURobotBehaviorChargerVec4@@@Z": "0x0072f7b0",
+        "_g_unk_add268": "0x00add268",
+        "?sub_00717c90@ChargerGameFlow@@QAEHHH@Z": "0x00717c90",
+        "?sub_005642c0@ChargerOwner@@QAEXXZ": "0x005642c0"
+      }
+    },
+    {
+      "address": "0x00528360",
+      "size": 24,
+      "symbol": "?vfunc_35@RobotBehaviorCharger@@UAE?AURobotBehaviorChargerVec2@@XZ",
+      "source": "src/rebuild/RobotBehaviorCharger.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "RobotBehaviorCharger.cpp",
+      "relocations": {
+        "_g_chargerVec2": "0x00c0f1c8"
+      }
+    },
+    {
       "address": "0x00528380",
       "size": 13,
       "symbol": "?vfunc_40@RobotBehaviorCharger@@UAEXH@Z",
@@ -1747,6 +1964,41 @@
       "unit": "RobotBehaviorFatboy.cpp"
     },
     {
+      "address": "0x00538980",
+      "size": 571,
+      "symbol": "?vfunc_07@RobotBehaviorFatboy@@UAEXM@Z",
+      "source": "src/rebuild/RobotBehaviorFatboy.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "RobotBehaviorFatboy.cpp",
+      "relocations": {
+        "?sub_00537fd0@RobotBehaviorFatboy@@QAEXXZ": "0x00537fd0",
+        "?sub_0055b4b0@RobotBehaviorFatboy@@QAEXM@Z": "0x0055b4b0",
+        "?g_fatboyGameFlow@@3PAUFatboyGameFlow@@A": "0x00af27a0",
+        "?IsIdle@FatboyGameFlow@@QAE_NXZ": "0x00717710",
+        "?sub_005387c0@RobotBehaviorFatboy@@QAEXM@Z": "0x005387c0",
+        "?sub_00536ec0@RobotBehaviorFatboy@@QAEXXZ": "0x00536ec0",
+        "?sub_00535c30@RobotBehaviorFatboy@@QAEXM@Z": "0x00535c30",
+        "?sub_00531420@RobotBehaviorFatboy@@QAEXM@Z": "0x00531420",
+        "?sub_005357f0@RobotBehaviorFatboy@@QAEXPAUFatboyRamp@@M@Z": "0x005357f0",
+        "?Update@FatboyRamp@@QAEXMM@Z": "0x00537ee0",
+        "?sub_00535040@RobotBehaviorFatboy@@QAEXXZ": "0x00535040",
+        "?g_fatboyGlobalMgr@@3PAURobotBehaviorFatboyGlobalMgr@@A": "0x00ad9b58",
+        "?SetRatio@RobotBehaviorFatboyMgr2a4@@QAEXM@Z": "0x004a8eb0",
+        "?sub_00531180@RobotBehaviorFatboy@@QAE_NXZ": "0x00531180",
+        "?SetActive@RobotBehaviorFatboyMgr2a4@@QAEX_N@Z": "0x004a8d90",
+        "??_R0?AURobotBehaviorFatboyDynDerived@@@8": "0x00ab991c",
+        "??_R0?AURobotBehaviorFatboyDynBase@@@8": "0x00ab98f4",
+        "___RTDynamicCast": "0x0083dd6a",
+        "?Call@RobotBehaviorFatboyDynDerived@@QAEXPAXHPAURobotBehaviorFatboyVec3@@@Z": "0x0089b040"
+      }
+    },
+    {
       "address": "0x00538c50",
       "size": 118,
       "symbol": "?vfunc_47@RobotBehaviorFatboy@@UAEXXZ",
@@ -1910,6 +2162,20 @@
       "unit": "RobotBehaviorSixPack.cpp"
     },
     {
+      "address": "0x00540e00",
+      "size": 36,
+      "symbol": "?vfunc_35@RobotBehaviorSixPack@@UAE?AUSixPackVec2@@XZ",
+      "source": "src/rebuild/RobotBehaviorSixPack.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "RobotBehaviorSixPack.cpp"
+    },
+    {
       "address": "0x00543120",
       "size": 282,
       "symbol": "?vfunc_11@RobotBehaviorSixPack@@UAEXXZ",
@@ -1945,6 +2211,29 @@
       "unit": "RobotBehaviorSixPack.cpp",
       "relocations": {
         "?sub_00542a50@RobotBehaviorSixPack@@QAEXH@Z": "0x00542a50"
+      }
+    },
+    {
+      "address": "0x00544a60",
+      "size": 138,
+      "symbol": "?vfunc_45@RobotBehaviorSixPack@@UAEX_K@Z",
+      "source": "src/rebuild/RobotBehaviorSixPack.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "RobotBehaviorSixPack.cpp",
+      "relocations": {
+        "?sub_00540e30@RobotBehaviorSixPack@@QAEHXZ": "0x00540e30",
+        "?GetAt@RobotBehaviorSixPackD4@@QAEPAXH@Z": "0x0072f7b0",
+        "?GetId@RobotBehaviorSixPackD4Slot@@QAE_KXZ": "0x00722ce0",
+        "?g_sixPackMsgTag@@3URobotBehaviorSixPackMsgTag@@A": "0x00ade708",
+        "?g_gameFlow@@3PAUSixPackGameFlow@@A": "0x00af27a0",
+        "?g_sixPackMsgId@@3HA": "0x00add14c",
+        "?sub_00497c60@SixPackGameFlow@@QAEXPAX0PAIURobotBehaviorSixPackMsgTag@@@Z": "0x00497c60"
       }
     },
     {
@@ -2332,6 +2621,23 @@
       }
     },
     {
+      "address": "0x00560ab0",
+      "size": 209,
+      "symbol": "?vfunc_15@BrownTownActor@@QAEXH_N@Z",
+      "source": "src/rebuild/BrownTown.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "BrownTown.cpp",
+      "relocations": {
+        "?Call_73dcb0@BrownTownBodySubDC@@QAEX_N@Z": "0x0073dcb0"
+      }
+    },
+    {
       "address": "0x00560c10",
       "size": 12,
       "symbol": "?vfunc_44@BrownTown@@QAEPAXXZ",
@@ -2527,6 +2833,29 @@
       "unit": "BrownTown.cpp"
     },
     {
+      "address": "0x00561480",
+      "size": 149,
+      "symbol": "?vfunc_60@Robot@@UAEXM@Z",
+      "source": "src/rebuild/Robot.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "Robot.cpp",
+      "relocations": {
+        "?StepRobot@Robot@@AAEXM@Z": "0x004efd50",
+        "_g_gameFlow": "0x00af27a0",
+        "?IsIdle@RobotGameFlow@@QAE_NXZ": "0x00717710",
+        "?GetLocation@RobotOwner@@QAEPAVRobotAimPoint@@PAVRobotVec3@@@Z": "0x007206e0",
+        "?GetAimPoint@Robot@@AAEPAVRobotAimPoint@@PAVRobotVec3@@@Z": "0x004ef760",
+        "?IsNear@RobotProximityTest@@QAE_NM@Z": "0x00427d90",
+        "?FireCampfireStep@Robot@@AAEXXZ": "0x005613d0"
+      }
+    },
+    {
       "address": "0x00561520",
       "size": 33,
       "symbol": "?vfunc_39@BrownTown@@QAEHXZ",
@@ -2613,6 +2942,27 @@
       }
     },
     {
+      "address": "0x00561820",
+      "size": 84,
+      "symbol": "?vfunc_94@BrownTown@@QAEXHH@Z",
+      "source": "src/rebuild/BrownTown.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "BrownTown.cpp",
+      "relocations": {
+        "?Character_vfunc_94@BrownTown@@QAEXHH@Z": "0x004f0290",
+        "?Check_44c620@BrownTownBodySub@@QAE_NXZ": "0x0044c620",
+        "?App_42aee0@BrownTownApp@@QAEXPAXH0UBrownTownParam4@@@Z": "0x0042aee0",
+        "_g_brownTownApp": "0x00ad9b58",
+        "_g_brownTownGlobal_ace03c": "0x00ace03c"
+      }
+    },
+    {
       "address": "0x00561a70",
       "size": 28,
       "symbol": "?vfunc_75@BrownTown@@QAE_NXZ",
@@ -2625,6 +2975,71 @@
         "/IDecompile/include"
       ],
       "unit": "BrownTown.cpp"
+    },
+    {
+      "address": "0x00561d20",
+      "size": 184,
+      "symbol": "?vfunc_16@BrownTownActor@@QAEMH@Z",
+      "source": "src/rebuild/BrownTown.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "BrownTown.cpp",
+      "relocations": {
+        "?Call_720fa0@BrownTownBody@@QAEPAUBrownTownDynBase@@H@Z": "0x00720fa0",
+        "___RTDynamicCast": "0x0083dd6a",
+        "??_R0?AUBrownTownDynBase@@@8": "0x00ab963c",
+        "??_R0?AUBrownTownDynDerived@@@8": "0x00abb224",
+        "__real@404ca5dc1a63c1f8": "0x009db3f8"
+      }
+    },
+    {
+      "address": "0x00561de0",
+      "size": 391,
+      "symbol": "?vfunc_17@BrownTownActor@@QAEXHM@Z",
+      "source": "src/rebuild/BrownTown.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "BrownTown.cpp",
+      "relocations": {
+        "?Call_720660@BrownTownCompSub04@@QAEPAUBrownTownVec4F@@PAU2@@Z": "0x00720660",
+        "?Call_720fa0@BrownTownBody@@QAEPAUBrownTownDynBase@@H@Z": "0x00720fa0",
+        "?Character_4ef910@BrownTown@@QAEXM@Z": "0x004ef910",
+        "_g_brownTownVec4F_ace03c": "0x00ace03c",
+        "_g_brownTownCall_830d00": "0x00830d00",
+        "___RTDynamicCast": "0x0083dd6a",
+        "??_R0?AUBrownTownDynBase@@@8": "0x00ab963c",
+        "??_R0?AUBrownTownDynDerived@@@8": "0x00abb224",
+        "__real@3f91df46a2529d39": "0x009d3d48"
+      }
+    },
+    {
+      "address": "0x00562190",
+      "size": 158,
+      "symbol": "?vfunc_85@BrownTown@@QAEXPAUBrownTownVec3POD@@M@Z",
+      "source": "src/rebuild/BrownTown.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "BrownTown.cpp",
+      "relocations": {
+        "?Call_7329c0@BrownTownGlobal80@@QAEPAUBrownTownObj85@@XZ": "0x007329c0",
+        "?Character_vfunc_85@BrownTown@@QAEXPAUBrownTownVec3POD@@M@Z": "0x004eff20",
+        "_g_brownTownGlobal_af2418": "0x00af2418"
+      }
     },
     {
       "address": "0x00562230",
@@ -2656,6 +3071,65 @@
       "relocations": {
         "?GetId@RobotNetId@@QAEFXZ": "0x0072f8c0",
         "g_aggroPool": "0x00adaa84"
+      }
+    },
+    {
+      "address": "0x00564370",
+      "size": 130,
+      "symbol": "?vfunc_35@BrownTown@@QAEXUBrownTownVec3@@@Z",
+      "source": "src/rebuild/BrownTown.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "BrownTown.cpp",
+      "relocations": {
+        "?Character_vfunc_35@BrownTown@@QAEXUBrownTownVec3@@@Z": "0x004ef830",
+        "?IsIdle@BrownTownGameFlow@@QAE_NXZ": "0x00717710",
+        "?Call_72f7b0@BrownTownBodySubD4@@QAEPAXHPAUBrownTownVec3@@UBrownTownVec4@@@Z": "0x0072f7b0",
+        "?Call_496e90@BrownTownGameFlow@@QAEXPAX0@Z": "0x00496e90",
+        "_g_brownTownGameFlow": "0x00af27a0",
+        "_g_brownTownVec4_adfc20": "0x00adfc20",
+        "_g_brownTownGlobal_add17c": "0x00add17c"
+      }
+    },
+    {
+      "address": "0x005650f0",
+      "size": 26,
+      "symbol": "?vfunc_122@BrownTown@@QAEXPAX@Z",
+      "source": "src/rebuild/BrownTown.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "BrownTown.cpp",
+      "relocations": {
+        "?Helper_564fc0@BrownTown@@QAEXPAX0H@Z": "0x00564fc0",
+        "_g_brownTownGlobal_adfb48": "0x00adfb48"
+      }
+    },
+    {
+      "address": "0x005662f0",
+      "size": 36,
+      "symbol": "?ClientTakeDamage_NonDamager@Robot@@QAEXHH@Z",
+      "source": "src/rebuild/Robot.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "Robot.cpp",
+      "relocations": {
+        "?GetPos@RobotOwner@@QAE?AVRobotVec3@@XZ": "0x007206e0",
+        "?ClientTakeDamage_Damager@Robot@@QAEXVRobotVec3@@HH@Z": "0x00564400"
       }
     },
     {
@@ -2728,6 +3202,24 @@
       "relocations": {
         "?DropOwnerAttachments@Robot@@AAEXXZ": "0x00568080",
         "?DestroyNoDeathEffects@RobotOwner@@QAEXXZ": "0x00720900"
+      }
+    },
+    {
+      "address": "0x0056a530",
+      "size": 30,
+      "symbol": "?vfunc_00@Robot@@UAEPAXI@Z",
+      "source": "src/rebuild/Robot.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "Robot.cpp",
+      "relocations": {
+        "?Cleanup@Robot@@AAEXXZ": "0x005679a0",
+        "?DeleteImageMemory@@YAXPAX@Z": "0x00821090"
       }
     },
     {

@@ -122,6 +122,8 @@ class RobotSpawnCompHolder {
 class RobotVec3 {
  public:
     float x, y, z;
+    RobotVec3() {}
+    RobotVec3(const RobotVec3 &);
 };
 
 /* What 0x004ef760 hands back: a position whose third float vfunc_60 tests. */
@@ -135,6 +137,7 @@ class RobotAimPoint {
 class RobotOwner {
  public:
     void DestroyNoDeathEffects();       // 0x00720900
+    RobotVec3 GetPos();                         // 0x007206e0, by-value alias
     RobotAimPoint *GetLocation(RobotVec3 *out);   // 0x007206e0, three floats
     unsigned GetCount();                // 0x00720de0
     RobotSpawnComp *GetItem(unsigned index);   // 0x00720df0
@@ -241,11 +244,14 @@ class RobotGameFlow {
 };
 extern "C" RobotGameFlow *g_gameFlow;
 
+/* Global heap free helper (0x00821090). */
+void DeleteImageMemory(void *ptr);
+
 class Robot {
  public:
     /* Primary vtable slots (0x009e4de4, 134 entries). They are positional, so
      * nothing may be inserted; unproven slots keep their index as a name. */
-    virtual void vfunc_00();
+    virtual void *vfunc_00(unsigned int flags);
     virtual void vfunc_01();
     virtual void vfunc_02();
     virtual void vfunc_03();
@@ -392,6 +398,8 @@ class Robot {
     char m_pad026d[0x278 - 0x26d];
     float m_field278;                   // +0x0278
     RobotBehaviorComp *m_behavior;      // +0x027c
+    char m_pad0280[0x2c4 - 0x280];
+    unsigned m_fuelTankHandle;          // +0x02c4
 
     /* The eight-byte entries at 0x004fc250..d0 (`mov eax,[ecx]; jmp
      * [eax+slot]`) are MSVC vcall thunks the compiler emits for a virtual
@@ -404,8 +412,13 @@ class Robot {
     void LeaveCampfirePrematurely();
     void ClientDropNuts(unsigned handle);
     void ClientDiedDropNuts(unsigned handle);
+    void ClientTakeDamage_NonDamager(int a, int b);
+    void ClientTakeDamage_Damager(RobotVec3 pos, int a, int b);
+    RobotOwner *GetOwner() const { return m_owner; }
 
  private:
+    /* Destructor cleanup helper (0x005679a0). */
+    void Cleanup();
     /* Spawns one nut pickup of the given type; reached through this (0x00564fc0). */
     void SpawnNuts(unsigned index, unsigned type, int mode);
     /* Drops whatever the owner keeps for the death path (0x00568080). */

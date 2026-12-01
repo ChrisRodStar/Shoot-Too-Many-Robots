@@ -78,7 +78,31 @@
 class PlayerOwner;
 class PlayerOwnerComponent;
 class PlayerEquipped;
+class PlayerEquippedObj;
 class PlayerOwnerField;
+class PlayerOwnerField120;
+class PlayerMoveInfo;
+
+struct PlayerVec3 {
+    float x, y, z;
+};
+
+struct Player16B {
+    int a, b, c, d;
+};
+
+struct PlayerHandleEntry {
+    void *ptr;
+    unsigned short gen;
+    unsigned short pad;
+};
+
+struct PlayerMoveNode {
+    unsigned short seq;
+    char m_pad02[0x36];
+    PlayerMoveNode *prev;
+    PlayerMoveNode *next;
+};
 
 class PlayerActor {
  public:
@@ -91,6 +115,7 @@ class PlayerActor {
     unsigned m_field828;           // +0x828
     unsigned m_field82c;           // +0x82c
 
+    PlayerOwner *GetOwner() { return *(PlayerOwner **)((char *)this - 0x100); }
     void vfunc_04(float *out);
     void vfunc_05(const float *in);
     void vfunc_02();
@@ -99,6 +124,7 @@ class PlayerActor {
     void vfunc_10();
     int vfunc_12();
     void vfunc_13(int value);
+    void vfunc_15(int mode, int val);
     PlayerOwnerComponent *vfunc_08();
     PlayerOwner *vfunc_11();
     void vfunc_03();
@@ -124,6 +150,8 @@ class PlayerBody {
     char m_pad71c[0x08];
     int m_field724;                // +0x724 vfunc_45/vfunc_105
     float m_vec730[3];             // +0x730 vfunc_100
+    char m_pad73c[0x30];
+    float m_field764;              // +0x764 vfunc_52
 };
 
 /* The server-side/progression block copied wholesale by
@@ -134,14 +162,25 @@ class PlayerLevelStats {
     char m_pad00[0x10];
     int m_field10;                 // +0x7d8
     char m_field14;                // +0x7dc
-    char m_pad15[0x2f];
+    char m_pad15[0x17];
+    float m_field2c;               // +0x7f4 vfunc_37
+    float m_field30;               // +0x7f8 vfunc_37
+    char m_pad34[0x8];
+    bool m_field3c;                // +0x804 CompletedPunchManyBullets
+    char m_pad3d[0x7];
 };
 
 /* Equipped-weapon object: 0x00588af0 loads the dword at +0x04. */
+class PlayerEquippedObj {
+ public:
+    virtual void vfunc_00(PlayerOwner *a, int b, int c, int d, int e, int f, int g);
+};
+
 class PlayerEquipped {
  public:
     int GetKind();
     void Detach(int mode);
+    PlayerEquippedObj *GetObj();
     char m_pad00[4];
     int m_kind;                    // +0x04
 };
@@ -161,10 +200,17 @@ class PlayerMoveMessage {
     PlayerMoveHeader *m_header;    // +0x04
 };
 
+class PlayerMoveInfo {
+ public:
+    char m_pad00[0x14];
+    float m_field14;               // +0x14 vfunc_37
+};
+
 class PlayerStats {
  public:
     float Get(int index);
     void FUN_005922c0(int a, int b);
+    void FUN_005928b0(int idx);
     char m_pad00[0x40];
 };
 
@@ -175,6 +221,7 @@ class PlayerCharacter {
  public:
     void Destroy();
     unsigned GetObjectFlags();
+    void vfunc_04();
     void vfunc_42();
     void DetachFromRobot(int *a, int *d);
     float *vfunc_95(float *out);
@@ -201,6 +248,12 @@ class PlayerOwnerField {
     char m_fieldf1;                // +0xf1
 };
 
+class PlayerOwnerField120 {
+ public:
+    char m_pad00[0x120];
+    unsigned char m_field120;      // +0x120 PlayerActor::vfunc_15
+};
+
 /* The owner object stored at Player+0x004. */
 class PlayerOwner {
  public:
@@ -208,7 +261,8 @@ class PlayerOwner {
     void GetHandle(int *handle);
     char m_pad000[0xbc];
     PlayerOwnerComponent *m_fieldbc;  // +0x0bc
-    char m_pad0c0[0x10];
+    char m_pad0c0[0xc];
+    PlayerOwnerField120 *m_fieldcc;   // +0x0cc PlayerActor::vfunc_15
     void *m_fieldd0;                  // +0x0d0 vfunc_27
     void *m_fieldd4;                  // +0x0d4
     char m_pad0d8[0x4];
@@ -263,22 +317,33 @@ class Player {
     char m_pad324[0x3c];
     float m_field360;              // +0x360 vfunc_50
     float m_field364;              // +0x364 vfunc_50
-    char m_pad368[0x3bc];
+    char m_pad368[0x3a8];
+    unsigned m_field710;           // +0x710 vfunc_04
+    char m_pad714[0x10];
     float m_field724;              // +0x724 vfunc_105
     char m_pad728[0x34];
     unsigned short m_field75c;     // +0x75c vfunc_105
     char m_pad75e[0x8];
     unsigned short m_field766;     // +0x766 vfunc_50
-    char m_pad768[0x12];
+    char m_pad768[0xa];
+    unsigned short m_field772;     // +0x772 vfunc_52
+    char m_pad774[0x6];
     unsigned short m_field77a;     // +0x77a vfunc_50
     unsigned short m_field77c;     // +0x77c vfunc_50
-    char m_pad77e[0xe];
+    unsigned short m_field77e;     // +0x77e vfunc_52
+    unsigned short m_field780;     // +0x780 vfunc_52
+    char m_pad782[0xa];
     PlayerEquipped *m_equipped;    // +0x78c
-    char m_pad790[0x38];
+    char m_pad790[0x1c];
+    float m_field7ac;              // +0x7ac vfunc_52
+    char m_pad7b0[0x18];
     PlayerLevelStats m_levelStats; // +0x7c8
-    char m_pad80c[0x103];
+    char m_pad80c[0xbc];
+    PlayerMoveNode m_moveList;     // +0x8c8 ClientAcknowledgeMove
+    char m_pad908[0x7];
     bool m_field90f;               // +0x90f vfunc_103
-    char m_pad910[0x1c];
+    char m_pad910[0x18];
+    void *m_field928;              // +0x928 vfunc_04
     unsigned m_flags92c;           // +0x92c vfunc_64
     char m_pad930[0xb4];
     PlayerStats m_stats;           // +0x9e4
@@ -289,8 +354,9 @@ class Player {
 
     void vfunc_01();
     void *vfunc_00(char flags);
+    void vfunc_04();
     void vfunc_14(PlayerOwner *owner);
-    void vfunc_16(void);
+    void vfunc_16(PlayerOwner *a, int b, int c, int d, int e, int f, int g);
     bool vfunc_65(int a, float v);
     bool vfunc_66(int a, int b);
     float vfunc_67(int index);
@@ -298,6 +364,7 @@ class Player {
     bool vfunc_69(int a, int b);
     void vfunc_31(float v);
     void vfunc_36(PlayerMoveMessage *msg);
+    void vfunc_37(PlayerMoveMessage *msg, PlayerMoveInfo *info);
     int vfunc_03();
     void vfunc_08();
     int *vfunc_10();
@@ -312,6 +379,7 @@ class Player {
     void vfunc_49(int arg);
     void vfunc_47(void *a, int b);
     void vfunc_50(int arg);
+    void vfunc_52(int unused);
     void vfunc_48(int arg);
     void vfunc_27(int arg);
     void vfunc_105();
@@ -348,4 +416,9 @@ class Player {
     void ServerStartEquippingWeaponByIndex();
     void PlayBuffRunningOut(unsigned index);
     void ServerStartEquippingWeapon();
+    void ClientAcknowledgeMove(unsigned short seq);
+    void ClientSetTeleportPosition(PlayerVec3 pos, char flag);
+    void FUN_0048ffd0();
+    void ClearRPGItems();
+    void CompletedPunchManyBullets();
 };

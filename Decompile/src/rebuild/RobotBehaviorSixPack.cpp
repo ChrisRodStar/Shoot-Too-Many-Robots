@@ -102,6 +102,10 @@ void RobotBehaviorSixPack::vfunc_34(const float *value) {
     m_targetPosition[2] = value[2];
 }
 
+SixPackVec2 RobotBehaviorSixPack::vfunc_35() {
+    return m_owner->world->field_1cf8;
+}
+
 extern "C" void sub_00821090(void *block);
 
 void *RobotBehaviorSixPack::vfunc_00(unsigned int flags) {
@@ -111,4 +115,17 @@ void *RobotBehaviorSixPack::vfunc_00(unsigned int flags) {
         return this;
     }
     return this;
+}
+
+void RobotBehaviorSixPack::vfunc_45(unsigned long long id) {
+    RobotBehaviorSixPackD4 *d4 = m_owner->field_04->field_d4;
+    int ready = sub_00540e30();
+    if (d4 != 0 && ready != 0) {
+        RobotBehaviorSixPackD4Slot *slot = (RobotBehaviorSixPackD4Slot *)d4->GetAt(0x10);
+        if (slot->GetId() == id) {
+            unsigned int *p = (unsigned int *)&id;
+            *p = (unsigned short)id;
+            g_gameFlow->sub_00497c60(&g_sixPackMsgId, d4->GetAt(2), p, g_sixPackMsgTag);
+        }
+    }
 }
