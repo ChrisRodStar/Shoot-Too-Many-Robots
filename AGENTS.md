@@ -61,6 +61,9 @@ is the test; `lint_source.py` is the standard.
   shapes per step). Retire an address after 5 failed shapes instead of grinding.
 - Start a session with `python3 Decompile/tools/rebuild/start.py`; its brief is
   the queue. Do not choose addresses by eye and do not open a new shard.
+- Orchestration: read [`Decompile/docs/ORCHESTRATOR.md`](Decompile/docs/ORCHESTRATOR.md).
+  The `Orchestrator SMR` chat owns six slots, assigns one unit per slot, merges
+  and commits; workers never merge.
 - Parallel sessions: `python3 Decompile/tools/rebuild/orchestrate.py --workers 6`
   assigns one unclaimed unit and one OpenRouter account per worker. Claims live
   in `work/dev/claims`, expire after `SMR_CLAIM_TTL_HOURS` (6), and are
