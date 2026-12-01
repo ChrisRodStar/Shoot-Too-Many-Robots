@@ -227,7 +227,7 @@ class SomervilleGameApp : public GameApp {
     unsigned int vfunc_26();
     int vfunc_27();
     void vfunc_28(char, char);
-    void vfunc_29(unsigned int);
+    int vfunc_29(unsigned int);
     void vfunc_30();
     void vfunc_31();
 

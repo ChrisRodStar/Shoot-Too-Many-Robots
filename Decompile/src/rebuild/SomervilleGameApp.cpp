@@ -96,3 +96,8 @@ void SomervilleGameApp::vfunc_11() {
 void SomervilleGameApp::vfunc_05(float value) {
     ((VisibilityList *)((RendererGlobal *)DAT_00af2418)->m_visibility)->SetDistance(value);
 }
+
+int SomervilleGameApp::vfunc_29(unsigned int index) {
+    GridSlot *slot = &((GridSlot *)m_2ec)[index];
+    return slot->cell->GetY();
+}

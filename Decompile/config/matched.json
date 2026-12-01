@@ -198,6 +198,23 @@
       }
     },
     {
+      "address": "0x0042b5f0",
+      "size": 23,
+      "symbol": "?vfunc_29@SomervilleGameApp@@QAEHI@Z",
+      "source": "src/rebuild/SomervilleGameApp.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "SomervilleGameApp.cpp",
+      "relocations": {
+        "?GetY@GridCell@@QAEHXZ": "0x0049f0a0"
+      }
+    },
+    {
       "address": "0x0042b610",
       "size": 58,
       "symbol": "?vfunc_23@SomervilleGameApp@@QAEHH@Z",
