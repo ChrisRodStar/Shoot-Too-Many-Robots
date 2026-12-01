@@ -38,8 +38,8 @@ is the test; `lint_source.py` is the standard.
   [`Decompile/docs/OPENROUTER.md`](Decompile/docs/OPENROUTER.md) and run
   `python3 Decompile/tools/orchestrator/llm.py --check` before a wave.
 - `Decompile/config/matched.json` is the unit registry and the whole project.
-  The old shard matches and sources were moved to `legacy/` at the repository
-  root, which is git-ignored and never verified here. `verify.py` checks only
+  The old shard matches and sources were moved to `~/Documents/Shoot Many Robots Legacy/`, outside the
+  repository and never verified here. `verify.py` checks only
   the unit registry; never submit assembly into it.
 - Matching is not enough. New code must also pass
   [`Decompile/tools/match/lint_source.py`](Decompile/tools/match/lint_source.py):

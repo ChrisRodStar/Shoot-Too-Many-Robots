@@ -3,7 +3,7 @@
 This is the operational playbook for the unit-first rebuild, written so a fresh
 session can pick it up without re-deriving it. Section 0 is the default loop;
 the bank workflow after it is a historical appendix (its tools and shards are
-archived in `legacy/`).
+archived in `~/Documents/Shoot Many Robots Legacy/`).
 
 Read [MATCHING.md](MATCHING.md) for what counts as a match,
 [FINDINGS.md](FINDINGS.md) for evidence about the image,
@@ -56,7 +56,7 @@ The rules that make this a codebase rather than a registry:
   `src/rebuild/`, not registry length. See `docs/UNITS.md`.
 
 The rest of this document describes the old bank loop. The shards it produced
-now live in the git-ignored `legacy/` archive at the repository root; the loop
+now live in the external `~/Documents/Shoot Many Robots Legacy/` archive outside the repository; the loop
 is kept for reference and for hit-rate sweeps, but new work should not start
 there.
 
@@ -89,13 +89,13 @@ so a green rerun takes seconds and a one-source edit compiles one source.
 ## 3. The loop
 
 > New work: use **section 0**. The loop below is the old bank workflow, kept
-> for reference and for hit-rate sweeps; its shard tree is archived at `legacy/`.
+> for reference and for hit-rate sweeps; its shard tree is archived at `~/Documents/Shoot Many Robots Legacy/`.
 
 Run everything from the repository root. The loop is **batch first**: one model
 round-trip should test many hypotheses, not one.
 
 ```sh
-# 1. unit-first queue (the bank tools are archived in legacy/tools/match/)
+# 1. unit-first queue (the bank tools are archived in ~/Documents/Shoot Many Robots Legacy/tools/match/)
 python3 Decompile/tools/rebuild/start.py
 
 # 2. what is this function? metadata, Ghidra C, callers, real instructions
@@ -146,7 +146,7 @@ race another worker.
 | What | Where |
 | --- | --- |
 | New hand-written C/C++ | `Decompile/src/rebuild/<Unit>.cpp` — the address's inferred unit |
-| Legacy worker shard (archived) | `legacy/src/matched/engine/...` (git-ignored, not in this tree) |
+| Legacy worker shard (archived) | `~/Documents/Shoot Many Robots Legacy/src/matched/engine/...` (outside the repo, not in this tree) |
 | Registry fragment (not committed) | `work/dev/match/<tag>.json` |
 | Scratch experiments (not committed) | `work/dev/scratch/<tag>/` |
 
@@ -320,7 +320,7 @@ Never work around these by changing `size` or by editing generated files.
 
 For unit-first work, do not pick a target by eye: `start.py` ranks units and
 prints the targets. The old bank triage tools (`triage.py`, `rebuild_rank.py`,
-`frontier.py`) are archived in `legacy/tools/match/` and are kept only as a
+`frontier.py`) are archived in `~/Documents/Shoot Many Robots Legacy/tools/match/` and are kept only as a
 record of the bank loop.
 
 The manual ordering, highest hit rate first, is still the right instinct when
@@ -524,7 +524,7 @@ registry entry references — near misses belong in `work/dev/scratch/`.
 | File | Role |
 | --- | --- |
 | `config/matched.json` | the unit registry: the only authority on what is matched |
-| `legacy/` (repo root) | archived shard matches and sources; git-ignored |
+| `~/Documents/Shoot Many Robots Legacy/` | archived shard matches and sources; outside the repo |
 | `build/game/units.json` | function range + unit size per bank |
 | `build/game/functions.jsonl` | names, calls, strings per function |
 | `config/project.json` | image fingerprint and toolchain |

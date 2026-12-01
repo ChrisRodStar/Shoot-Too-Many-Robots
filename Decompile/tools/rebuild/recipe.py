@@ -10,7 +10,7 @@ bridge between our worker shards and their `build/units.json`.
 
 Note: f3/f4 units are the *original source files*. Ours are inferred units
 from config/units.json; the `inferred_unit` field carries that name. The old
-worker shards are archived in the git-ignored `legacy/` directory.
+worker shards are archived in the external `~/Documents/Shoot Many Robots Legacy/` directory.
 """
 from __future__ import annotations
 

@@ -71,7 +71,7 @@ A body is not accepted where it is convenient; it is accepted where it belongs:
 ## Current position (2026-12-01)
 
 `config/matched.json` is the unit-first project. The old shard tree is archived
-in the git-ignored `legacy/` directory at the repository root and is not
+in the external `~/Documents/Shoot Many Robots Legacy/` directory outside the repository and is not
 verified here.
 
 ```
@@ -98,7 +98,7 @@ The full machine-readable report is `work/dev/standards-report.json`
 ## Debt policy
 
 * `kind: asm_verified`, funclets and thunks are **legacy**. They are archived
-  in the git-ignored `legacy/` tree and are not in `config/matched.json`.
+  in the external `~/Documents/Shoot Many Robots Legacy/` tree and are not in `config/matched.json`.
 * New work may not use assembly, steering or compiler-generated bodies. A
   function that needs one stays unmatched until a C shape is found.
 * A unit is done when `unit_status.py` is at 100% and it has no refused rules

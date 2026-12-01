@@ -24,7 +24,7 @@ export.
 | Call edges recorded | **81,390** |
 | Medium/high name suggestions | **4,026** |
 | Unit registry (`config/matched.json`) | **17** (1,295 bytes, all member functions) |
-| Legacy archive (`../legacy`, git-ignored) | **12,054** (160,822 bytes, not verified here) |
+| Legacy archive (`~/Documents/Shoot Many Robots Legacy/`) | **12,054** (160,822 bytes, not verified here) |
 | Unit coverage (the headline) | **1,295 / 5,601,322 bytes (0.023%)** |
 | Compiler | MSVC 2008 SP1 + RTM, under Wine/Docker |
 | Steam `.bind` packer stubs excluded | 6 |
@@ -81,7 +81,7 @@ PhysX imports.
   overloads account for some of that too).
 - **17 functions (1,295 bytes)** are verified in `src/rebuild/GMatrix2D.cpp`
   (17/21); `python3 Decompile/tools/match/verify.py` checks exactly that
-  registry. The old 12,054 shard entries are archived in git-ignored `legacy/`.
+  registry. The old 12,054 shard entries are archived in external `~/Documents/Shoot Many Robots Legacy/`.
 - Reconstruction is unit-oriented: `config/units.json` infers 524 named source
   units, and `start.py` hands the next one to an agent.
 

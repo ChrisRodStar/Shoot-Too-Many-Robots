@@ -77,7 +77,7 @@ failure modes that silently rot a tree:
   A body that needs steering is not accepted.
 * **No model/tool names or internal paths in comments** — hard refusal.
 * **Assembly is refused.** `asm_verified`/funclet/thunk bodies are archived in
-  `legacy/`; new work must be compiler output. A shape that only matches with
+  `~/Documents/Shoot Many Robots Legacy/`; new work must be compiler output. A shape that only matches with
   asm stays unmatched.
 * **Matched in its real unit.** One source file is one unit; `verify.py`
   recompiles each source with every function it defines.

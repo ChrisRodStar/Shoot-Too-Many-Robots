@@ -64,8 +64,8 @@ def main() -> int:
     by_kind = Counter(e.get("kind", "") for e in reg_entries)
 
     # The rebuild deliverable is a unit. matched.json is the unit registry; the
-    # old shard registry and sources are archived at the repository root, in
-    # legacy/, and are not part of this project.
+    # old shard registry and sources are archived outside the repository, in
+    # ~/Documents/Shoot Many Robots Legacy/, and are not part of this project.
     unit_entries = [e for e in reg_entries
                     if e.get("source", "").startswith("src/rebuild/")]
     unit_files = {e["source"] for e in unit_entries}
@@ -106,7 +106,7 @@ def main() -> int:
           f"{len(unit_entries):,} functions")
     print(f"assembly debt:  {len(debt):,} functions, {debt_bytes:,} bytes "
           f"({out['asm_debt_percent_of_matched']}% of the registry)")
-    print(f"legacy archive:  ../legacy (old shards; not part of this project)")
+    print(f"legacy archive:  ~/Documents/Shoot Many Robots Legacy/ (old shards; not part of this project)")
     print("\nlargest remaining units (bytes left):")
     for t, m, name in rows[: args.top]:
         print(f"  {name:42s} {t-m:>8,} B left  ({100*m/max(1,t):5.1f}% done)")

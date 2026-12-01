@@ -25,7 +25,7 @@ but fails 4 is not progress.
 - A near miss, even at 99.9% instruction overlap.
 - A body that matches alone but breaks its unit; `merge.py` re-verifies the unit.
 - Assembly (`asm_verified`), funclets and thunks: they live only in the archived
-  `legacy/` tree and are never new work.
+  `~/Documents/Shoot Many Robots Legacy/` tree and are never new work.
 - A function in a per-function shard: new work must be written into its unit.
 
 ## Scope

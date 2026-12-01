@@ -22,8 +22,8 @@ to play it, and nothing here is playable.
 > units** — `src/rebuild/GMatrix2D.cpp`, 17/21 functions — and pass every
 > standard, rebuilt byte-identical with MSVC 2008 under Wine/Docker. The older
 > per-function shards (12,054 functions, 160,822 bytes, 91,258 of them
-> asm/funclet/thunk) were moved to the git-ignored `legacy/` directory at the
-> repo root: `verify.py` checks only the unit registry. **New work is
+> asm/funclet/thunk) were moved to the external `~/Documents/Shoot Many Robots Legacy/` archive:
+> `verify.py` checks only the unit registry. **New work is
 > unit-first:** `start.py` picks an inferred unit, `src/rebuild/<Unit>.cpp` is
 > the only place a new match may land, and the headline is unit coverage. See
 > [docs/UNITS.md](docs/UNITS.md), [docs/AGENT-WORKFLOW.md](docs/AGENT-WORKFLOW.md),
@@ -48,7 +48,7 @@ to play it, and nothing here is playable.
 | `build/game/names_applied.csv` | Audit log of every applied name and its provenance |
 | `build/game/suggested_names.csv` | 4,026 string-derived name suggestions |
 | `src/rebuild/` | Real translation units; the only place a new match may land |
-| `../legacy/` | Archived shard matches and sources from the old approach (git-ignored) |
+| `~/Documents/Shoot Many Robots Legacy/` | Archived shard matches and sources from the old approach (outside the repo) |
 | `include/rebuild/` | Hand-written shared headers (`include/game/` is generated) |
 | `config/recipe.json` | Build recipe: unit source, flags and functions |
 | `config/units.json` | Inferred source-unit map (planning artifact) |
@@ -67,7 +67,8 @@ to play it, and nothing here is playable.
 | `docs/` | [Agent workflow](docs/AGENT-WORKFLOW.md), [status](docs/STATUS.md), [findings](docs/FINDINGS.md), [matching](docs/MATCHING.md), [MSVC 2008](docs/MSVC2008.md), [units](docs/UNITS.md), [standards](docs/STANDARDS.md), [rebuild](docs/REBUILD.md), [roadmap](docs/ROADMAP.md), [OpenRouter](docs/OPENROUTER.md) |
 
 Generated output is intentionally kept out of Git: `src/game/`, `build/`,
-`include/game/`, `share/` and the root `legacy/` archive are ignored. The
+`include/game/` and `share/` are ignored; the old archive lives in
+`~/Documents/Shoot Many Robots Legacy/`, outside the repo. The
 tracked part is the unit pipeline, the small config, the real units and the
 docs; anyone with the game can regenerate the reference tree.
 
@@ -207,8 +208,8 @@ python3 Decompile/tools/match/verify.py
 Current registry (`config/matched.json`): **17/17 functions, 1,295 verified
 bytes**, every one of them a member function inside its real unit and clean
 under the standards. `verify.py` also checks the frozen
-`legacy/` at the repo root (12,054 functions, 160,822 bytes), which is
-git-ignored and not verified here.
+`~/Documents/Shoot Many Robots Legacy/` (12,054 functions, 160,822 bytes), outside the repository and
+not verified here.
 
 Use `tools/match/coverage.py` for unit coverage and legacy debt,
 `tools/rebuild/report.py` for the size-band and per-unit breakdown, and
@@ -221,7 +222,7 @@ Rebuild status:
 - Unit coverage: **1,295 bytes in 1 unit** (`src/rebuild/GMatrix2D.cpp`, 17 of
   21 functions). That is the number to grow.
 - Legacy debt: 12,054 shard entries, 160,822 bytes, 91,258 of them
-  `asm_verified`/funclet/thunk; archived in git-ignored `legacy/`, never accepted
+  `asm_verified`/funclet/thunk; archived in external `~/Documents/Shoot Many Robots Legacy/`, never accepted
   as new work.
 
 A useful warning from the same harness: clang encodes `xor eax,eax` as

@@ -170,7 +170,7 @@ def main() -> int:
           f"{a['compiler_generated_functions']:,} functions, "
           f"{a['compiler_generated_bytes']:,} bytes")
     print(f"  C-attributed matched bytes: {a['c_function_bytes']:,}")
-    print("  legacy archive: ../legacy (old shards; not part of this project)")
+    print("  legacy archive: ~/Documents/Shoot Many Robots Legacy/ (old shards; not part of this project)")
     print("\nunits by bytes left")
     print(f"{'unit':42s} {'left':>10s} {'done':>6s}  header")
     for r in data["units"][:10]:

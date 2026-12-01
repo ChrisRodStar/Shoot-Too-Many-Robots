@@ -23,7 +23,7 @@ the original image named by `config/project.json` (`original_image`), groups
 every function by its exact original bytes, and treats a body that appears more
 than once as one family. The next wave is the largest family that still has
 unmatched members; when its last member is registered the family drops out and
-the next one moves up. The test matches the archived `legacy/tools/match/triage.py` (padding and
+the next one moves up. The test matches the archived `~/Documents/Shoot Many Robots Legacy/tools/match/triage.py` (padding and
 bodies that call an internal function are skipped), so the dashboard and the
 matching tool agree on what is next. If the image is absent the plan is `null`
 and the panel says so instead of inventing a target.

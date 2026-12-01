@@ -5,7 +5,7 @@ The rebuild deliverable is a unit, not a function. Every address in
 ``config/units.json`` belongs to exactly one inferred unit, and every unit has
 exactly one source file under ``src/rebuild/``. New matches are written there;
 the old per-function shard tree lives outside this project, in the
-git-ignored ``legacy/`` archive at the repository root.
+external ``~/Documents/Shoot Many Robots Legacy/`` archive outside the repository.
 
 This module is the single place that maps an address to its unit, its source
 path and its header, so the tools cannot disagree about where code belongs.

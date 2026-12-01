@@ -26,7 +26,7 @@ verified by a match and applied upstream; this tool never writes the registry.
     python3 Decompile/tools/rebuild/name_suggest.py --unit GMatrix2D.cpp --offline
 
 Endpoint defaults to the tunnelled server; the training loop is archived in
-the git-ignored legacy/training/.
+the external `~/Documents/Shoot Many Robots Legacy/training/`.
 """
 from __future__ import annotations
 

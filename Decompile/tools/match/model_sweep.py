@@ -13,7 +13,7 @@ reach a fragment (via ``submit.py``, which is the only writer).
 
 Endpoint defaults to http://127.0.0.1:8000/v1 model smr-big; override with
 SMR_BIGMODEL_URL / SMR_BIGMODEL_NAME. The endpoint is external; the training
-loop is archived in the git-ignored legacy/training/.
+loop is archived in the external `~/Documents/Shoot Many Robots Legacy/training/`.
 """
 from __future__ import annotations
 
