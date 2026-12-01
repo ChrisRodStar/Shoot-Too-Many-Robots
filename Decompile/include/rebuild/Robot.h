@@ -20,6 +20,11 @@
  *                                                component, slot 0x7c
  *   0x00562520 ClientBehaviorReceiveAggroTarget  this+0x27c, slot 0xac
  *   0x005670a0 ClientDropOilPool                 global net table, weapon+0xd4
+ *   0x00561480 vfunc_60                          this+0x38 proximity test,
+ *                                               +0xb9/+0x26c flags, +0x278 float
+ *   0x00561700 LeaveCampfirePrematurely          this+0x104 campfire subobject
+ *                                               (slot 0x30) and this+0x004
+ *                                               owner+0xd4 emitter
  *   0x005666c0 ClientDropNuts                    this+0x0 as the receiver of
  *                                                the nut spawner at 0x00564fc0
  *
@@ -89,6 +94,15 @@ class RobotBehaviorComp {
     virtual void vfunc_52();
 };
 
+/* The sixteen-byte block the campfire-leave path copies from the global at
+ * 0x00adfc20 and passes by value to the effect emitter (0x0072f7b0). */
+class RobotVec4 {
+ public:
+    float x, y, z, w;
+};
+extern "C" RobotVec4 g_campfireEffectParams;    // 0x00adfc20
+extern "C" char g_campfireEventSink[];          // 0x00add170
+
 /* A spawn component in the owner's component list; ClientConnectSpawnComp
  * matches it on the id at +0x08. */
 class RobotSpawnComp {
@@ -101,13 +115,27 @@ class RobotSpawnComp {
 class RobotSpawnCompHolder {
  public:
     void AddComponent(void *comp, __int64 id);   // 0x0072f7d0
+    int Emit(int kind, RobotVec4 params);        // 0x0072f7b0
+};
+
+/* A three-float position handed to and from the owner's location query. */
+class RobotVec3 {
+ public:
+    float x, y, z;
+};
+
+/* What 0x004ef760 hands back: a position whose third float vfunc_60 tests. */
+class RobotAimPoint {
+ public:
+    char m_pad0000[0x08];
+    float m_z;                              // +0x008
 };
 
 /* The owner object stored at Robot+0x004. */
 class RobotOwner {
  public:
     void DestroyNoDeathEffects();       // 0x00720900
-    void GetLocation(float *out);       // 0x007206e0, three floats
+    RobotAimPoint *GetLocation(RobotVec3 *out);   // 0x007206e0, three floats
     unsigned GetCount();                // 0x00720de0
     RobotSpawnComp *GetItem(unsigned index);   // 0x00720df0
     char m_pad0000[0xd4];
@@ -168,6 +196,50 @@ class RobotNetObject {
     char m_pad0000[0xd4];
     RobotNetWeapon *m_weapon;       // +0x0d4
 };
+
+/* The ICampfireActor subobject at Robot+0x104 (secondary vtable 0x009e4d94,
+ * 19 slots). Only slot 0x30 is called, and it returns a pointer that the
+ * campfire-leave path hands to 0x005829a0 together with the subobject. */
+class RobotCampfireActor {
+ public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void *vfunc_12();               // slot 0x30
+};
+
+/* The object at Robot+0x038; 0x00427d90 asks whether something is inside the
+ * given radius (vfunc_60 passes FLT_EPSILON). */
+class RobotProximityTest {
+ public:
+    bool IsNear(float radius);              // 0x00427d90
+};
+
+/* Whatever vfunc_12 returns; 0x005829a0 is called on it with the subobject. */
+class RobotCampfireDriver {
+ public:
+    void Stop(void *actor);
+};
+
+/* The front-end state object at 0x00af27a0; the six-pack unit models the same
+ * object as SixPackGameFlow (0x00717710 is its idle test). */
+class RobotGameFlow {
+ public:
+    char m_pad0000[0x1c];
+    int m_field1c;
+    bool IsIdle();                              // 0x00717710
+    void Log(char *channel, int value);         // 0x00717c90
+};
+extern "C" RobotGameFlow *g_gameFlow;
 
 class Robot {
  public:
@@ -309,7 +381,16 @@ class Robot {
     virtual void vfunc_133();
 
     RobotOwner *m_owner;                // +0x004
-    char m_pad0008[0x274];              // up to the behaviour pointer
+    char m_pad0008[0x30];               // up to the proximity test
+    RobotProximityTest m_proximity;     // +0x0038
+    char m_pad0039[0xb9 - 0x39];
+    char m_fieldb9;                     // +0x00b9
+    char m_pad00ba[0x104 - 0xba];
+    RobotCampfireActor m_actor;         // +0x0104
+    char m_pad0108[0x26c - 0x108];
+    char m_field26c;                    // +0x026c
+    char m_pad026d[0x278 - 0x26d];
+    float m_field278;                   // +0x0278
     RobotBehaviorComp *m_behavior;      // +0x027c
 
     /* The eight-byte entries at 0x004fc250..d0 (`mov eax,[ecx]; jmp
@@ -320,6 +401,7 @@ class Robot {
     void ClientBehaviorReceiveAggroTarget(short id);
     void ClientDestroyOwnerNoDeathEffects();
     void ClientDropOilPool(int a0, int a1, int a2, int a3, int a4, int a5);
+    void LeaveCampfirePrematurely();
     void ClientDropNuts(unsigned handle);
     void ClientDiedDropNuts(unsigned handle);
 
@@ -330,4 +412,10 @@ class Robot {
     void DropOwnerAttachments();
     /* Pulls the spawn handle out of a networked spawn message (0x00566520). */
     void ReadSpawnHandle(int &handle, int &message);
+    /* The base character step vfunc_60 runs first (0x004efd50). */
+    void StepRobot(float dt);
+    /* The aim point vfunc_60 compares against (0x004ef760). */
+    RobotAimPoint *GetAimPoint(RobotVec3 *from);
+    /* The campfire path vfunc_60 ends with (0x005613d0). */
+    void FireCampfireStep();
 };

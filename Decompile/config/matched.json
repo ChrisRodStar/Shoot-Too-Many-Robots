@@ -1396,6 +1396,407 @@
       }
     },
     {
+      "address": "0x00526910",
+      "size": 63,
+      "symbol": "?vfunc_06@RobotBehaviorCharger@@UAEXXZ",
+      "source": "src/rebuild/RobotBehaviorCharger.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "RobotBehaviorCharger.cpp",
+      "relocations": {
+        "_g_chargerFlow": "0xaf27a0",
+        "_g_brownTownApp": "0xad9b58",
+        "_g_chargerFieldC8": "0xc0f1c8",
+        "_g_chargerFieldCC": "0xc0f1cc",
+        "?IsIdle@ChargerGameFlow@@QAE_NXZ": "0x717710"
+      }
+    },
+    {
+      "address": "0x00526980",
+      "size": 75,
+      "symbol": "?vfunc_09@RobotBehaviorCharger@@UAEXPAMM@Z",
+      "source": "src/rebuild/RobotBehaviorCharger.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "RobotBehaviorCharger.cpp",
+      "relocations": {
+        "?GetPosition@ChargerOwner@@QAEPAMPAM@Z": "0x560120",
+        "?vfunc_55@RobotBehaviorCharger@@UAEXPAMM@Z": "0x5273c0"
+      }
+    },
+    {
+      "address": "0x005269d0",
+      "size": 48,
+      "symbol": "?vfunc_26@RobotBehaviorCharger@@UAEMXZ",
+      "source": "src/rebuild/RobotBehaviorCharger.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "RobotBehaviorCharger.cpp",
+      "relocations": {
+        "_g_chargerFlow": "0xaf27a0",
+        "_g_brownTownApp": "0xad9b58",
+        "_g_chargerFieldC8": "0xc0f1c8",
+        "_g_chargerFieldCC": "0xc0f1cc",
+        "?IsIdle@ChargerGameFlow@@QAE_NXZ": "0x717710"
+      }
+    },
+    {
+      "address": "0x00526a00",
+      "size": 113,
+      "symbol": "?vfunc_19@RobotBehaviorCharger@@UAEXM@Z",
+      "source": "src/rebuild/RobotBehaviorCharger.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "RobotBehaviorCharger.cpp",
+      "relocations": {
+        "_g_chargerFlow": "0xaf27a0",
+        "_g_brownTownApp": "0xad9b58",
+        "_g_chargerFieldC8": "0xc0f1c8",
+        "_g_chargerFieldCC": "0xc0f1cc",
+        "?IsIdle@ChargerGameFlow@@QAE_NXZ": "0x717710"
+      }
+    },
+    {
+      "address": "0x00526d30",
+      "size": 146,
+      "symbol": "?vfunc_17@RobotBehaviorCharger@@UAEXH@Z",
+      "source": "src/rebuild/RobotBehaviorCharger.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "RobotBehaviorCharger.cpp",
+      "relocations": {
+        "_g_chargerFlow": "0xaf27a0",
+        "_g_brownTownApp": "0xad9b58",
+        "_g_chargerFieldC8": "0xc0f1c8",
+        "_g_chargerFieldCC": "0xc0f1cc",
+        "?IsIdle@ChargerGameFlow@@QAE_NXZ": "0x717710",
+        "?GetPosition@ChargerOwner@@QAEPAMPAM@Z": "0x560120"
+      }
+    },
+    {
+      "address": "0x00526ee0",
+      "size": 21,
+      "symbol": "?vfunc_11@RobotBehaviorCharger@@UAEXXZ",
+      "source": "src/rebuild/RobotBehaviorCharger.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "RobotBehaviorCharger.cpp"
+    },
+    {
+      "address": "0x00526f00",
+      "size": 10,
+      "symbol": "?vfunc_12@RobotBehaviorCharger@@UAEXXZ",
+      "source": "src/rebuild/RobotBehaviorCharger.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "RobotBehaviorCharger.cpp"
+    },
+    {
+      "address": "0x00526f10",
+      "size": 53,
+      "symbol": "?vfunc_13@RobotBehaviorCharger@@UAEXXZ",
+      "source": "src/rebuild/RobotBehaviorCharger.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "RobotBehaviorCharger.cpp",
+      "relocations": {
+        "_g_chargerFlow": "0xaf27a0",
+        "_g_brownTownApp": "0xad9b58",
+        "_g_chargerFieldC8": "0xc0f1c8",
+        "_g_chargerFieldCC": "0xc0f1cc",
+        "?IsIdle@ChargerGameFlow@@QAE_NXZ": "0x717710"
+      }
+    },
+    {
+      "address": "0x00527b90",
+      "size": 106,
+      "symbol": "?vfunc_07@RobotBehaviorCharger@@UAEXM@Z",
+      "source": "src/rebuild/RobotBehaviorCharger.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "RobotBehaviorCharger.cpp",
+      "relocations": {
+        "_g_chargerFlow": "0xaf27a0",
+        "?IsIdle@ChargerGameFlow@@QAE_NXZ": "0x717710"
+      }
+    },
+    {
+      "address": "0x00528380",
+      "size": 13,
+      "symbol": "?vfunc_40@RobotBehaviorCharger@@UAEXH@Z",
+      "source": "src/rebuild/RobotBehaviorCharger.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "RobotBehaviorCharger.cpp"
+    },
+    {
+      "address": "0x005283b0",
+      "size": 36,
+      "symbol": "??_GRobotBehaviorCharger@@UAEPAXI@Z",
+      "source": "src/rebuild/RobotBehaviorCharger.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "RobotBehaviorCharger.cpp",
+      "relocations": {
+        "??_7RobotBehaviorCharger@@6B@": "0x9e1d2c",
+        "??3@YAXPAX@Z": "0x821090",
+        "?sub_0055b650@RobotBehaviorCharger@@QAEXXZ": "0x55b650"
+      }
+    },
+    {
+      "address": "0x00530040",
+      "size": 3,
+      "symbol": "?vfunc_05@RobotBehaviorFatboy@@UAEXHHHHHHH@Z",
+      "source": "src/rebuild/RobotBehaviorFatboy.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "RobotBehaviorFatboy.cpp"
+    },
+    {
+      "address": "0x00530050",
+      "size": 34,
+      "symbol": "?vfunc_24@RobotBehaviorFatboy@@UAEXPAUFatboyEvent@@@Z",
+      "source": "src/rebuild/RobotBehaviorFatboy.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "RobotBehaviorFatboy.cpp"
+    },
+    {
+      "address": "0x005303c0",
+      "size": 3,
+      "symbol": "?vfunc_26@RobotBehaviorFatboy@@UAEMXZ",
+      "source": "src/rebuild/RobotBehaviorFatboy.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "RobotBehaviorFatboy.cpp"
+    },
+    {
+      "address": "0x00530500",
+      "size": 1,
+      "symbol": "?vfunc_12@RobotBehaviorFatboy@@UAEXXZ",
+      "source": "src/rebuild/RobotBehaviorFatboy.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "RobotBehaviorFatboy.cpp"
+    },
+    {
+      "address": "0x00530510",
+      "size": 1,
+      "symbol": "?vfunc_13@RobotBehaviorFatboy@@UAEXXZ",
+      "source": "src/rebuild/RobotBehaviorFatboy.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "RobotBehaviorFatboy.cpp"
+    },
+    {
+      "address": "0x00530520",
+      "size": 14,
+      "symbol": "?vfunc_19@RobotBehaviorFatboy@@UAE_NH@Z",
+      "source": "src/rebuild/RobotBehaviorFatboy.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "RobotBehaviorFatboy.cpp",
+      "relocations": {
+        "?IsIdle@FatboyGameFlow@@QAE_NXZ": "0x00717710",
+        "?g_fatboyGameFlow@@3PAUFatboyGameFlow@@A": "0x00af27a0"
+      }
+    },
+    {
+      "address": "0x005305a0",
+      "size": 3,
+      "symbol": "?vfunc_17@RobotBehaviorFatboy@@UAEXH@Z",
+      "source": "src/rebuild/RobotBehaviorFatboy.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "RobotBehaviorFatboy.cpp"
+    },
+    {
+      "address": "0x00531220",
+      "size": 81,
+      "symbol": "?vfunc_09@RobotBehaviorFatboy@@UAEXPAMH@Z",
+      "source": "src/rebuild/RobotBehaviorFatboy.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "RobotBehaviorFatboy.cpp",
+      "relocations": {
+        "?g_fatboyAimOffset@@3PAMA": "0x00c0f124",
+        "?GetAimPoint@FatboyRobot@@QAEPAMPAM@Z": "0x0055d930"
+      }
+    },
+    {
+      "address": "0x00532dd0",
+      "size": 16,
+      "symbol": "?vfunc_08@RobotBehaviorFatboy@@UAEXM@Z",
+      "source": "src/rebuild/RobotBehaviorFatboy.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "RobotBehaviorFatboy.cpp"
+    },
+    {
+      "address": "0x00536b90",
+      "size": 38,
+      "symbol": "?vfunc_18@RobotBehaviorFatboy@@UAEXXZ",
+      "source": "src/rebuild/RobotBehaviorFatboy.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "RobotBehaviorFatboy.cpp"
+    },
+    {
+      "address": "0x00538c50",
+      "size": 118,
+      "symbol": "?vfunc_47@RobotBehaviorFatboy@@UAEXXZ",
+      "source": "src/rebuild/RobotBehaviorFatboy.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "RobotBehaviorFatboy.cpp",
+      "relocations": {
+        "?SetRate@FatboyRamp@@QAEXM@Z": "0x00537d40",
+        "?sub_0055b880@RobotBehaviorFatboy@@QAEXXZ": "0x0055b880"
+      }
+    },
+    {
+      "address": "0x005395b0",
+      "size": 7,
+      "symbol": "?vfunc_48@RobotBehaviorFatboy@@UAEHXZ",
+      "source": "src/rebuild/RobotBehaviorFatboy.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "RobotBehaviorFatboy.cpp"
+    },
+    {
+      "address": "0x00539660",
+      "size": 30,
+      "symbol": "?vfunc_00@RobotBehaviorFatboy@@UAEPAXI@Z",
+      "source": "src/rebuild/RobotBehaviorFatboy.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "RobotBehaviorFatboy.cpp",
+      "relocations": {
+        "?sub_00533f90@RobotBehaviorFatboy@@QAEXXZ": "0x00533f90",
+        "?DeleteImageMemory@@YAXPAX@Z": "0x00821090"
+      }
+    },
+    {
       "address": "0x0053fb90",
       "size": 139,
       "symbol": "?vfunc_05@RobotBehaviorSixPack@@UAEXPAUSixPackTargetInfo@@HHHPAUSixPackRangeCheck@@HH@Z",
@@ -2187,6 +2588,29 @@
         "/IDecompile/include"
       ],
       "unit": "Robot.cpp"
+    },
+    {
+      "address": "0x00561700",
+      "size": 135,
+      "symbol": "?LeaveCampfirePrematurely@Robot@@QAEXXZ",
+      "source": "src/rebuild/Robot.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "Robot.cpp",
+      "relocations": {
+        "?Stop@RobotCampfireDriver@@QAEXPAX@Z": "0x005829a0",
+        "?IsIdle@RobotGameFlow@@QAE_NXZ": "0x00717710",
+        "?Log@RobotGameFlow@@QAEXPADH@Z": "0x00717c90",
+        "?Emit@RobotSpawnCompHolder@@QAEHHVRobotVec4@@@Z": "0x0072f7b0",
+        "_g_gameFlow": "0x00af27a0",
+        "_g_campfireEffectParams": "0x00adfc20",
+        "_g_campfireEventSink": "0x00add170"
+      }
     },
     {
       "address": "0x00561a70",

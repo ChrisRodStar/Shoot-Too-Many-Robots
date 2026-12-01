@@ -4,6 +4,8 @@
  * in this file is byte-verified against the retail image.
  */
 
+#include <float.h>
+
 #include "rebuild/Robot.h"
 
 void Robot::ClientBehaviorPlayEffect(int param) {
@@ -61,3 +63,32 @@ void Robot::ClientDropOilPool(int a0, int a1, int a2, int a3, int a4, int a5) {
 }
 
 
+
+
+void Robot::LeaveCampfirePrematurely() {
+    if (!m_actor.vfunc_12())
+        return;
+    ((RobotCampfireDriver *)m_actor.vfunc_12())->Stop(&m_actor);
+    if (!g_gameFlow->IsIdle())
+        return;
+    RobotSpawnCompHolder *holder = m_owner->m_fieldd4;
+    int emitted = holder->Emit(2, g_campfireEffectParams);
+    g_gameFlow->Log(g_campfireEventSink, emitted);
+}
+
+void Robot::vfunc_60(float param) {
+    StepRobot(param);
+    if (!g_gameFlow->IsIdle())
+        return;
+    if (!m_field26c)
+        return;
+    RobotVec3 position;
+    RobotAimPoint *location = m_owner->GetLocation(&position);
+    if (!(location->m_z < m_field278 + 50.0) || GetAimPoint(&position)->m_z >= 0.0f) {
+        if (!m_proximity.IsNear(FLT_EPSILON))
+            return;
+        if (m_fieldb9 != 0)
+            return;
+    }
+    FireCampfireStep();
+}
