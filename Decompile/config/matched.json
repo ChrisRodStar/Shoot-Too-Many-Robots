@@ -6552,6 +6552,19 @@
       }
     },
     {
+      "address": "0x005de800",
+      "size": 181,
+      "symbol": "?IsValid@GMatrix2D@@QBE_NXZ",
+      "source": "src/rebuild/GMatrix2D.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ]
+    },
+    {
       "address": "0x005de8c0",
       "size": 22,
       "symbol": "?SetIdentity@GMatrix2D@@QAEXXZ",
@@ -6564,6 +6577,19 @@
         "/IDecompile/include"
       ],
       "note": "GMatrix2D::SetIdentity against include/rebuild/GMatrix2D.h"
+    },
+    {
+      "address": "0x005de8e0",
+      "size": 176,
+      "symbol": "?SetLerp@GMatrix2D@@QAEXABV1@0M@Z",
+      "source": "src/rebuild/GMatrix2D.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ]
     },
     {
       "address": "0x005de990",
@@ -6582,6 +6608,19 @@
       "address": "0x005de9c0",
       "size": 41,
       "symbol": "?TransformVector@GMatrix2D@@QAEXPAMPBM@Z",
+      "source": "src/rebuild/GMatrix2D.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ]
+    },
+    {
+      "address": "0x005de9f0",
+      "size": 168,
+      "symbol": "?SetInverse@GMatrix2D@@QAEXABV1@@Z",
       "source": "src/rebuild/GMatrix2D.cpp",
       "kind": "method",
       "flags": [
@@ -6646,6 +6685,112 @@
         "/IDecompile/include"
       ],
       "note": "GMatrix2D::GetY against include/rebuild/GMatrix2D.h (2x3 affine, row-major)"
+    },
+    {
+      "address": "0x005deb10",
+      "size": 18,
+      "symbol": "?GetXScale@GMatrix2D@@QBENXZ",
+      "source": "src/rebuild/GMatrix2D.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "relocations": {
+        "__CIsqrt": "0x83e298"
+      }
+    },
+    {
+      "address": "0x005deb30",
+      "size": 19,
+      "symbol": "?GetYScale@GMatrix2D@@QBENXZ",
+      "source": "src/rebuild/GMatrix2D.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "relocations": {
+        "__CIsqrt": "0x83e298"
+      }
+    },
+    {
+      "address": "0x005deb50",
+      "size": 10,
+      "symbol": "?GetRotation@GMatrix2D@@QBENXZ",
+      "source": "src/rebuild/GMatrix2D.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "relocations": {
+        "__CIatan2": "0x83e2b6"
+      }
+    },
+    {
+      "address": "0x005deb60",
+      "size": 181,
+      "symbol": "?Prepend@GMatrix2D@@QAEAAV1@ABV1@@Z",
+      "source": "src/rebuild/GMatrix2D.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ]
+    },
+    {
+      "address": "0x005dec20",
+      "size": 182,
+      "symbol": "?Append@GMatrix2D@@QAEAAV1@ABV1@@Z",
+      "source": "src/rebuild/GMatrix2D.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ]
+    },
+    {
+      "address": "0x005ded90",
+      "size": 82,
+      "symbol": "?GetMaxScale@GMatrix2D@@QBEMXZ",
+      "source": "src/rebuild/GMatrix2D.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "relocations": {
+        "__CIsqrt": "0x83e298"
+      }
+    },
+    {
+      "address": "0x005df430",
+      "size": 94,
+      "symbol": "?Format@GMatrix2D@@QBEXPAD@Z",
+      "source": "src/rebuild/GMatrix2D.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "relocations": {
+        "_FormatValues": "0x5df340"
+      }
     },
     {
       "address": "0x005df560",
