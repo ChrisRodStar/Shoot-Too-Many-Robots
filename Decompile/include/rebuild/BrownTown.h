@@ -95,7 +95,7 @@ struct BrownTownComponent {
     int m_pad_04[4];                             /* +0x04..+0x13 */
     int m_14;                                    /* +0x14 */
     virtual void v00();
-    virtual void v01();
+    virtual void v01(void *self);
     virtual void v02();
     virtual void v03();
     virtual void v04();
@@ -142,7 +142,14 @@ struct BrownTownComponent {
     virtual void v45();
     virtual void v46();
     virtual void v47();
+    void Unlink(void *sub);
 };
+
+extern "C" {
+    extern char g_brownTownNameA[];
+    extern char g_brownTownNameB[];
+    extern bool g_brownTownNameIs(const char *arg, const char *name);
+}
 
 class BrownTown {
  public:
@@ -153,7 +160,8 @@ class BrownTown {
     float m_3c;                                  /* +0x3c */
     unsigned char m_pad_040[0x8c - 0x040];       /* +0x40 */
     float m_8c;                                  /* +0x8c */
-    unsigned char m_pad_090[0x114 - 0x090];      /* +0x90 */
+    unsigned char m_pad_090[0x104 - 0x090];      /* +0x90 */
+    unsigned char m_campfire[0x114 - 0x104];     /* +0x104 secondary subobject */
 
     /* +0x114 */ BrownTownBody *m_114;
     /* +0x118 */ unsigned char m_118;
@@ -168,9 +176,13 @@ class BrownTown {
     /* +0x26d */ unsigned char m_pad_26d[0x27c - 0x26d];
     /* +0x27c */ BrownTownComponent *m_27c;
     /* +0x280 */ BrownTownComponent *m_280;
-    /* +0x284 */ unsigned char m_pad_284[0x2a8 - 0x284];
+    /* +0x284 */ BrownTownComponent *m_284;
+    /* +0x288 */ unsigned char m_pad_288[0x2a4 - 0x288];
+    /* +0x2a4 */ BrownTownComponent *m_2a4;
     /* +0x2a8 */ bool m_2a8;
-    /* +0x2a9 */ unsigned char m_pad_2a9[0x2d0 - 0x2a9];
+    /* +0x2a9 */ unsigned char m_pad_2a9[0x2ac - 0x2a9];
+    /* +0x2ac */ int m_2ac;
+    /* +0x2b0 */ unsigned char m_pad_2b0[0x2d0 - 0x2b0];
     /* +0x2d0 */ float m_2d0;
     /* +0x2d4 */ unsigned char m_pad_2d4[0x334 - 0x2d4];
     /* +0x334 */ int m_334;
@@ -186,6 +198,11 @@ class BrownTown {
     void vfunc_32(int value);
     void vfunc_131(float amount);
 
+    BrownTownTag *vfunc_109(BrownTownTag *out);
+    BrownTownTag *vfunc_110(BrownTownTag *out);
+    BrownTownTag *vfunc_112(BrownTownTag *out);
+    BrownTownTag *vfunc_114(BrownTownTag *out);
+
     bool vfunc_01();
     void vfunc_02();
     bool vfunc_03();
@@ -200,7 +217,11 @@ class BrownTown {
     int vfunc_111();
     int vfunc_113();
     float vfunc_132();
+    int *vfunc_96(int *out, char flag);
+    void vfunc_125(const char *arg);
+    void vfunc_04();
 
     /* Delegated base implementation (defined by Robot.cpp). */
     void Robot_vfunc_32(int value);
+    void Base_vfunc_4f23c0();
 };

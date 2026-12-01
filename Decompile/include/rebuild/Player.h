@@ -94,13 +94,17 @@ class PlayerActor {
     void vfunc_13(int value);
     PlayerOwnerComponent *vfunc_08();
     PlayerOwner *vfunc_11();
+    void vfunc_03();
+    void vfunc_07();
 };
 
 /* The character body reached through Player+0x320. It is a large object; only
  * the offsets the Player bodies touch are named. */
 class PlayerBody {
  public:
-    char m_pad000[0x220];
+    char m_pad000[0x204];
+    float m_field204;              // +0x204 vfunc_63
+    char m_pad208[0x18];
     float m_field220;              // +0x220 vfunc_90
     float m_field224;              // +0x224 vfunc_89
     char m_pad228[0x118];
@@ -108,7 +112,7 @@ class PlayerBody {
     char m_pad344[0x3c0];
     int m_field704;                // +0x704 vfunc_96
     int m_field708;                // +0x708 vfunc_96
-    char m_pad70c[0x0c];
+    float m_field70c[3];           // +0x70c vfunc_95
     int m_field718;                // +0x718 vfunc_44
     char m_pad71c[0x08];
     int m_field724;                // +0x724 vfunc_45/vfunc_105
@@ -119,6 +123,7 @@ class PlayerBody {
  * ClientReceiveLevelStats and bumped by vfunc_36. */
 class PlayerLevelStats {
  public:
+    ~PlayerLevelStats();
     char m_pad00[0x10];
     int m_field10;                 // +0x7d8
     char m_field14;                // +0x7dc
@@ -129,6 +134,7 @@ class PlayerLevelStats {
 class PlayerEquipped {
  public:
     int GetKind();
+    void Detach(int mode);
     char m_pad00[4];
     int m_kind;                    // +0x04
 };
@@ -176,6 +182,16 @@ class PlayerOwnerComponent {
     bool Set65(int a, float v);
 };
 
+/* Small record reached through PlayerOwner+0xd4 (ClientDetachFromObject). */
+class PlayerOwnerField {
+ public:
+    char m_pad00[0x60];
+    char m_field60;                // +0x60
+    char m_field61;                // +0x61
+    char m_pad62[0x8f];
+    char m_fieldf1;                // +0xf1
+};
+
 /* The owner object stored at Player+0x004. */
 class PlayerOwner {
  public:
@@ -183,6 +199,8 @@ class PlayerOwner {
     void GetHandle(int *handle);
     char m_pad000[0xbc];
     PlayerOwnerComponent *m_fieldbc;  // +0x0bc
+    char m_pad0c0[0x14];
+    void *m_fieldd4;                  // +0x0d4
 };
 
 /* Small component subobject at Player+0x164. */
@@ -207,7 +225,10 @@ class Player {
     float m_field3c;               // +0x03c vfunc_84
     char m_pad040[0x1d];
     bool m_field5d;                // +0x05d vfunc_90
-    char m_pad05e[0x26];
+    char m_pad05e[0x12];
+    float m_field70;               // +0x070 vfunc_63
+    int m_field74;                 // +0x074 vfunc_63
+    char m_pad078[0xc];
     float m_field84;               // +0x084 vfunc_28
     char m_pad088[0x4];
     float m_field8c;               // +0x08c vfunc_39
@@ -219,7 +240,9 @@ class Player {
     int m_field128;                // +0x128 vfunc_114
     char m_pad12c[0x38];
     PlayerComponent164 m_component164; // +0x164
-    char m_pad168[0xc];
+    char m_pad168[0x4];
+    void *m_field16c;              // +0x16c vfunc_51
+    char m_pad170[0x4];
     float m_field174;              // +0x174 vfunc_56
     char m_pad178[0x1a8];
     PlayerBody *m_body;            // +0x320
@@ -280,7 +303,12 @@ class Player {
     void vfunc_100(float *out);
     int vfunc_103();
     void vfunc_114();
+    void vfunc_63(int a, float b);
+    void vfunc_51();
     void ClientDetachFromRobot(int a, int b, int c, int d, int e, int f);
+    void ClientDetachFromObject();
+    void ClientAttachToObject();
+    void ClientReceiveLevelStats(PlayerLevelStats stats);
     void ClientPlayBuffRunningOutEffect(unsigned index);
     void ServerStartEquippingWeaponByIndex();
     void PlayBuffRunningOut(unsigned index);

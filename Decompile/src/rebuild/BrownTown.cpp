@@ -127,6 +127,42 @@ void BrownTown::vfunc_09()
     m_1a4 = true;
 }
 
+BrownTownTag *BrownTown::vfunc_109(BrownTownTag *out)
+{
+    BrownTownTag *tag = &m_114->m_58;
+    out->a = tag->a;
+    out->b = tag->b;
+    out->c = tag->c;
+    return out;
+}
+
+BrownTownTag *BrownTown::vfunc_110(BrownTownTag *out)
+{
+    BrownTownTag *tag = &m_114->m_5c;
+    out->a = tag->a;
+    out->b = tag->b;
+    out->c = tag->c;
+    return out;
+}
+
+BrownTownTag *BrownTown::vfunc_112(BrownTownTag *out)
+{
+    BrownTownTag *tag = &m_114->m_60;
+    out->a = tag->a;
+    out->b = tag->b;
+    out->c = tag->c;
+    return out;
+}
+
+BrownTownTag *BrownTown::vfunc_114(BrownTownTag *out)
+{
+    BrownTownTag *tag = &m_114->m_68;
+    out->a = tag->a;
+    out->b = tag->b;
+    out->c = tag->c;
+    return out;
+}
+
 int BrownTown::vfunc_39()
 {
     return m_8c > 0.0f || m_26c;
@@ -181,4 +217,41 @@ int BrownTown::vfunc_113()
 float BrownTown::vfunc_132()
 {
     return m_114->m_25c;
+}
+
+int *BrownTown::vfunc_96(int *out, char flag)
+{
+    BrownTownBody *b = m_114;
+    int *src;
+    if (flag) {
+        src = &b->m_778;
+    } else {
+        src = &b->m_77c;
+    }
+    *out = *src;
+    return out;
+}
+
+void BrownTown::vfunc_125(const char *arg)
+{
+    if (g_brownTownNameIs(arg, g_brownTownNameA)) {
+        m_334 = 0;
+        return;
+    }
+    if (g_brownTownNameIs(arg, g_brownTownNameB)) {
+        m_334 = 2;
+    }
+}
+
+void BrownTown::vfunc_04()
+{
+    Base_vfunc_4f23c0();
+    if (m_284) {
+        m_284->v01(this);
+        m_284 = 0;
+    }
+    if (m_2a4) {
+        m_2a4->Unlink(&m_campfire);
+        m_2a4 = 0;
+    }
 }

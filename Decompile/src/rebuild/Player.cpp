@@ -3,6 +3,26 @@
 /* The operator-delete entry reached from the scalar deleting destructor. */
 extern "C" void FreePlayer(void *);
 
+/* Thiscall callees reached through a Player receiver; bound by relocation. */
+class PlayerCallees {
+ public:
+    void FUN_004ef9f0(int a, float b);
+    void *FUN_004f1f90();
+    void *FUN_0058b920();
+    void FUN_004ab410(void *a, void *b);
+    bool FUN_00717710();
+};
+
+/* Global object pointer at 0x00ad9b58 and the record reached through it. */
+extern "C" void *g_global_ptr;
+extern "C" void *g_obj_af27a0;
+
+class GlobalHolder {
+ public:
+    char m_pad00[0x2a4];
+    void *m_field2a4;              // +0x2a4
+};
+
 /* Rebuilt unit: Player.cpp
  *
  * One translation unit per inferred original source file. Every function
@@ -288,6 +308,27 @@ void Player::vfunc_114()
     m_field128 = 0;
 }
 
+void Player::vfunc_63(int a, float b)
+{
+    if (m_equipped->GetKind() == 0xb)
+        return;
+    if (a == m_field74)
+        return;
+    m_field70 = m_body->m_field204;
+    ((PlayerCallees *)this)->FUN_004ef9f0(a, b);
+}
+
+void Player::vfunc_51()
+{
+    PlayerCallees *c = (PlayerCallees *)this;
+    if (!c->FUN_004f1f90())
+        return;
+    void *a2 = c->FUN_004f1f90();
+    void *u = ((PlayerCallees *)a2)->FUN_0058b920();
+    GlobalHolder *g = (GlobalHolder *)g_global_ptr;
+    ((PlayerCallees *)g->m_field2a4)->FUN_004ab410(m_field16c, u);
+}
+
 void Player::ClientPlayBuffRunningOutEffect(unsigned index)
 {
     if (index < 4)
@@ -320,6 +361,21 @@ PlayerOwner *PlayerActor::vfunc_11()
     return *(PlayerOwner **)((char *)this - 0x100);
 }
 
+void PlayerActor::vfunc_03()
+{
+    m_field828 |= 4u;
+    if (((PlayerCallees *)g_obj_af27a0)->FUN_00717710()) {
+        m_field82c |= 4u;
+        PlayerOwner *o = *(PlayerOwner **)((char *)this - 0x100);
+        PlayerOwnerField *f = (PlayerOwnerField *)o->m_fieldd4;
+        if (f && ((m_field828 >> 2) & 1u) && ((m_field828 >> 1) & 1u)) {
+            f->m_field60 = 1;
+            f->m_field61 = 1;
+            f->m_fieldf1 = 0;
+        }
+    }
+}
+
 void PlayerActor::vfunc_05(const float *in)
 {
     m_vec818[0] = in[0];
@@ -344,4 +400,35 @@ void PlayerActor::vfunc_13(int value)
 void Player::ClientDetachFromRobot(int a, int b, int c, int d, int e, int f)
 {
     ((PlayerCharacter *)this)->DetachFromRobot(&a, &d);
+}
+
+void Player::ClientDetachFromObject()
+{
+    if (!((bool (__fastcall *)(Player *))vptr[40])(this))
+        return;
+    if (!m_equipped->GetKind())
+        return;
+    m_equipped->Detach(0);
+    PlayerOwnerField *o = (PlayerOwnerField *)m_owner->m_fieldd4;
+    if (!o)
+        return;
+    o->m_field60 = 0;
+}
+
+void Player::ClientReceiveLevelStats(PlayerLevelStats stats)
+{
+    m_levelStats = stats;
+}
+
+void Player::ClientAttachToObject()
+{
+    if (!((bool (__fastcall *)(Player *))vptr[40])(this))
+        return;
+    if (m_equipped->GetKind() == 0xf)
+        return;
+    m_equipped->Detach(0xf);
+    PlayerOwnerField *o = (PlayerOwnerField *)m_owner->m_fieldd4;
+    if (!o)
+        return;
+    o->m_field60 = 1;
 }
