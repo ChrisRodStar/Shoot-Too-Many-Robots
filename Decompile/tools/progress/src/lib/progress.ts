@@ -179,7 +179,6 @@ interface FunctionRecord {
   name: string;
   name_source?: string;
   size: number;
-  bank: string;
   region?: string;
   decompiled: boolean;
   signature?: string;
@@ -730,16 +729,16 @@ function buildProgress(root: string): ProgressResult {
   const appliedNames = functions.filter((fn) => fn.name_source).length;
   const suggestions = countCsvRows(path.join(buildDir, 'suggested_names.csv'));
 
-  // Reference-tree stats: the generated C is still bank-shaped, which is fine
-  // because it is not the rebuild, only the readable starting point.
-  const bankIndex = readJson<{ units?: Array<{ name: string }> }>(
+  // Reference-tree stats: the generated C is chunked into 250-function files.
+  // That is the readable starting point, not the rebuild.
+  const sourceIndex = readJson<{ units?: Array<{ name: string }> }>(
     path.join(buildDir, 'units.json'),
   );
   let sourceBytes = 0;
   let sourceFiles = 0;
-  for (const bank of bankIndex.units ?? []) {
+  for (const file of sourceIndex.units ?? []) {
     try {
-      sourceBytes += statSync(path.join(root, 'src', 'game', `${bank.name}.c`)).size;
+      sourceBytes += statSync(path.join(root, 'src', 'game', `${file.name}.c`)).size;
       sourceFiles += 1;
     } catch {
       // Generated source is optional; indexes alone are enough for the dashboard.
