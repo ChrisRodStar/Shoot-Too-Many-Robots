@@ -106,7 +106,7 @@ def main() -> int:
                  "--addr", addr, "--source", str(tmp.relative_to(REPO)),
                  "--tag", f"{args.tag}-{addr[2:]}-{i}", "--kind", "model"],
                 capture_output=True, text=True, cwd=REPO)
-            if (res.stdout + res.stderr).lstrip().startswith("MATCH"):
+            if any(l.startswith("MATCH") for l in (res.stdout + res.stderr).splitlines()):
                 hits.append((i, src))
         if hits:
             i, src = hits[0]

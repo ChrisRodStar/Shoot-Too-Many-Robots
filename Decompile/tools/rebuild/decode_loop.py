@@ -120,10 +120,16 @@ def attempt(addr: str, source: str, tag: str, flags: str) -> tuple[str, str]:
     res = subprocess.run(
         [sys.executable, str(DEC / "tools/match/submit.py"),
          "--addr", addr, "--source", str(path.relative_to(REPO)),
-         "--symbol", sym, "--tag", tag, "--kind", "model"],
+         "--symbol", sym, "--tag", tag, "--kind", "model",
+         "--flags", flags],
         capture_output=True, text=True, cwd=REPO)
     out = (res.stdout + res.stderr).strip()
-    return ("match" if out.startswith("MATCH") else "mismatch"), out
+    lines = out.splitlines()
+    if any(l.startswith("MATCH") for l in lines):
+        return "match", out
+    if any(l.startswith("compile failed") for l in lines):
+        return "compile", out
+    return "mismatch", out
 
 
 def main() -> int:
@@ -192,6 +198,16 @@ def main() -> int:
                 src = f'#include "rebuild/{stem}.h"\n\n' + src
             # `this` is a keyword in C++; the model keeps using it as a variable.
             src = re.sub(r"\bthis\b", "self_obj", src)
+            # CRT internals are not source: the retail tail-jumps to _CIsqrt etc.
+            src = src.replace("_CIsqrt", "sqrt").replace("_CIatan2", "atan2")
+            # __thiscall is only valid on a real member; the free-function form
+            # with the same ABI is __fastcall(self, dummy EDX).
+            src = re.sub(r"__thiscall\s+(\w+)\s*\(([^()]*)\)",
+                         lambda m: f"__fastcall {m.group(1)}({m.group(2)}, int unused)",
+                         src)
+            if re.search(r"\b(sqrt|atan2|sin|cos|tan|fabs|pow|floor|ceil)\s*\(", src) \
+                    and "math.h" not in src:
+                src = "#include <math.h>\n" + src
             best_src = src
             kind, feedback = attempt(addr, src, f"{args.tag}-{addr[2:]}-r{rnd}", args.flags)
             best = (kind, feedback)

@@ -6552,6 +6552,20 @@
       }
     },
     {
+      "address": "0x005de8c0",
+      "size": 22,
+      "symbol": "?SetIdentity@GMatrix2D@@QAEXXZ",
+      "source": "src/rebuild/GMatrix2D.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "note": "GMatrix2D::SetIdentity against include/rebuild/GMatrix2D.h"
+    },
+    {
       "address": "0x005deaf0",
       "size": 4,
       "symbol": "?GetX@GMatrix2D@@QAEMXZ",
