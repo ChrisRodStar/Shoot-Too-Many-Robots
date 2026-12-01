@@ -83,7 +83,7 @@ struct BlimpAttacker {
 
 class RobotBehaviorBlimp {
  public:
-    virtual void vfunc_00();
+    virtual void *vfunc_00(unsigned int flags);
     virtual void vfunc_01();
     virtual void vfunc_02(short id);
     virtual void vfunc_03();

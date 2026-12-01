@@ -7,6 +7,14 @@
 #include "rebuild/RobotBehaviorBlimp.h"
 
 extern "C" BlimpBehaviorManager *g_behaviorManager;
+extern "C" void opDelete(void *p);
+
+void *RobotBehaviorBlimp::vfunc_00(unsigned int flags) {
+    sub_00522d50();
+    if (flags & 1)
+        opDelete(this);
+    return this;
+}
 
 void RobotBehaviorBlimp::vfunc_06() {
 }
