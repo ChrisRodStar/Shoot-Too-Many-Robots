@@ -20,6 +20,7 @@ It never removes existing entries.
 from __future__ import annotations
 
 import argparse
+import fcntl
 import json
 import subprocess
 import sys
@@ -58,6 +59,14 @@ def main() -> int:
         tags = sorted(p.stem for p in FRAGMENTS.glob("*.json"))
     if not tags:
         ap.error("give --tag TAG or --all")
+
+    # Several workers may finish at once; a shared lock serialises the
+    # read-modify-write and the full verify so one merge never sees a
+    # half-written registry.
+    lock_path = FRAGMENTS / "merge.lock"
+    lock_path.parent.mkdir(parents=True, exist_ok=True)
+    _lock = open(lock_path, "a+")
+    fcntl.flock(_lock, fcntl.LOCK_EX)
 
     reg = load(REG)
     existing = {e["address"].lower(): e for e in reg["functions"]}
