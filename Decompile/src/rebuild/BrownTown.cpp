@@ -8,19 +8,38 @@
  *     tail-jumps the virtual call (jmp *reg) where the retail body uses
  *     call + ret 8 (two shapes: guarded / early-return).
  *   vfunc_117 -- vec3 copy out of m_114->m_1d8; the allocator keeps the body
- *     pointer in EAX, the retail body overwrites ECX (four shapes).
+ *     pointer in EAX, the retail body overwrites ECX (five shapes).
  *   vfunc_95  -- vector add of m_114->m_780 and a base vec3; the x87 operand
  *     order is reversed (fld [eax] before fld [esi], three shapes).
  *   vfunc_59  -- Robot/Player branch on bit 6 of the body's +0x14 word; this
  *     compiler folds (x >> 6) & 1 into `test byte [mem], 0x40` where the
  *     retail body loads, shifts and tests (two shapes).
+ *   vfunc_50  -- loop over m_258/m_25c calling slot 0x114 per entry; the
+ *     bound is recomputed each pass and the two loads come out swapped
+ *     (three shapes).
  *   vfunc_65/66/68/69 -- gated Player delegation; this compiler tail-jumps the
  *     delegated call, the retail body pushes the arguments and uses
  *     call + ret 8 (four shapes, incl. a __stdcall callee).
+ *   vfunc_15 / vfunc_14 -- switch over the tag kind; the compiler emits the
+ *     dispatch table out of line, so the case layout no longer matches
+ *     (one shape on vfunc_15, 224 B against 209 B).
+ *   vfunc_13  -- four tag-id comparisons delegating to SelectSlot; this
+ *     compiler hoists the second argument into EDI (push edi in the
+ *     prologue), the retail body loads it from the stack in each block
+ *     (four shapes: early return, else-if, one- and two-argument delegate).
  *   vfunc_80  -- guarded static construction; the body is the compiler's own
  *     local-static initialiser, not writable as source.
- *   vfunc_18/71/118/130/35/85/13/16/121/119/120/129 -- jump tables, virtual
- *     base `this` adjustments, varargs/log helpers; not yet shaped.
+ *   vfunc_18/118/130/35/85/13/16/94/126/121/119/120/129 -- virtual-base
+ *     `this` adjustments, varargs/log helpers and smart-pointer temporaries
+ *     (the `push ecx / mov esp,eax / movl $k,(%eax)` idiom); not yet shaped.
+ *
+ * Two structural findings this pass:
+ *   - the primary vtable is modelled as BrownTownBase (134 slots), so a
+ *     self-dispatch reads `((BrownTownBase *)this)->bNN(...)` and compiles to
+ *     the retail `mov edx,[eax+slot]; call *edx` (see vfunc_71);
+ *   - second-vtable bodies are members of BrownTownActor, whose `this` is the
+ *     +0x104 subobject, so their stack arguments come out right without a
+ *     faked calling convention (see vfunc_04).
  */
 
 #include "rebuild/BrownTown.h"
@@ -312,4 +331,28 @@ int BrownTown::vfunc_82()
     if (m_27c && (m_27c->m_14 & 1) && m_27c->v22())
         flags &= ~0x20;
     return flags;
+}
+
+int BrownTown::vfunc_71()
+{
+    if (!((BrownTownBase *)this)->b116() && m_b8 == 0)
+        return 1;
+    return 0;
+}
+
+float *BrownTownActor::vfunc_04(float *out)
+{
+    BrownTown *owner = BrownTownPrimary(this);
+    if (owner->m_27c) {
+        owner->m_27c->SetPos(out);
+        return out;
+    }
+    if (owner->m_4) {
+        owner->m_4->ReadPos(out);
+        return out;
+    }
+    out[0] = g_brownTownZeroVec[0];
+    out[1] = g_brownTownZeroVec[1];
+    out[2] = g_brownTownZeroVec[2];
+    return out;
 }

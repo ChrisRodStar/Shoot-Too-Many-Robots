@@ -66,6 +66,29 @@ void RobotBehaviorSixPack::vfunc_11() {
     ((OwnerFn)m_owner->vtable[0x108 / 4])(m_owner, m_124, 0);
 }
 
+void RobotBehaviorSixPack::vfunc_05(SixPackTargetInfo *target, int, int, int,
+                                    SixPackRangeCheck *range, int, int) {
+    if (!g_gameFlow->IsIdle())
+        return;
+    if (!target)
+        return;
+    int st = target->field_10;
+    if (st == 1 || st == 5 || st == 2)
+        return;
+    SixPackOwner *o = m_owner;
+    float v[3];
+    v[0] = o->field_60[0];
+    v[1] = o->field_60[1];
+    v[2] = o->field_60[2];
+    if (!range->Contains(v, 0.1f) && o->field_5d != 0) {
+        SixPackOwnerComponent *c = o->field_04;
+        void **vt = *(void ***)this;
+        float *p = c->Convert(v);
+        typedef void (__thiscall *Slot88)(RobotBehaviorSixPack *, float *);
+        ((Slot88)vt[0x88 / 4])(this, p);
+    }
+}
+
 void RobotBehaviorSixPack::vfunc_31(unsigned char flags) {
     if (flags & 1)
         sub_00542a50(1);

@@ -98,6 +98,7 @@ struct BrownTownBody {
      * registry entry's relocations. */
     void Release();                              /* 0x00720900 */
     void Select(int index);                      /* 0x007208e0 */
+    void ReadPos(float *out);                    /* 0x007206e0 */
 };
 
 /* A 16-byte-stride table looked up by the tag's short id (vfunc_111/113): the
@@ -167,6 +168,7 @@ struct BrownTownComponent {
     virtual void v46();
     virtual void v47();
     void Unlink(void *sub);
+    void SetPos(float *out);                     /* 0x0055abd0 */
 };
 
 extern "C" {
@@ -250,6 +252,7 @@ class BrownTown {
 
     void vfunc_14(void *value);
     void vfunc_38();
+    int vfunc_71();
 
     /* Delegated base implementation (defined by Robot.cpp). */
     void Robot_vfunc_32(int value);
@@ -272,7 +275,157 @@ struct BrownTownApp {
 
 extern "C" {
     extern BrownTownApp *g_brownTownApp;
+    extern const float g_brownTownZeroVec[3];    /* 0x00c0f124 */
 }
+
+
+/* The primary vtable (0x009e4304, 134 slots). BrownTown's overrides dispatch
+ * through it on `this`, so the slots are declared here in order: bNN sits at
+ * vtable offset 4*NN + 4. Only the signatures the unit actually calls are
+ * widened from the default. */
+struct BrownTownBase {
+    virtual void b00();
+    virtual void b01();
+    virtual void b02();
+    virtual void b03();
+    virtual void b04();
+    virtual void b05();
+    virtual void b06();
+    virtual void b07();
+    virtual void b08();
+    virtual void b09();
+    virtual void b10();
+    virtual void b11();
+    virtual void b12();
+    virtual void b13();
+    virtual void b14();
+    virtual void b15();
+    virtual void b16();
+    virtual void b17();
+    virtual void b18();
+    virtual void b19();
+    virtual void b20();
+    virtual void b21();
+    virtual void b22();
+    virtual void b23();
+    virtual void b24();
+    virtual void b25();
+    virtual void b26();
+    virtual void b27();
+    virtual void b28();
+    virtual void b29();
+    virtual void b30();
+    virtual void b31();
+    virtual void b32();
+    virtual void b33();
+    virtual void b34();
+    virtual void b35();
+    virtual void b36();
+    virtual void b37();
+    virtual void b38();
+    virtual void b39();
+    virtual void b40();
+    virtual void b41();
+    virtual void b42();
+    virtual void b43();
+    virtual void b44();
+    virtual void b45();
+    virtual void b46();
+    virtual void b47();
+    virtual void b48();
+    virtual void b49();
+    virtual void b50();
+    virtual void b51();
+    virtual void b52();
+    virtual void b53();
+    virtual void b54();
+    virtual void b55();
+    virtual void b56();
+    virtual void b57();
+    virtual void b58();
+    virtual void b59();
+    virtual void b60();
+    virtual void b61();
+    virtual void b62();
+    virtual void b63();
+    virtual void b64();
+    virtual void b65();
+    virtual void b66();
+    virtual void b67();
+    virtual void b68();
+    virtual void b69();
+    virtual void b70();
+    virtual void b71();
+    virtual void b72();
+    virtual void b73();
+    virtual void b74();
+    virtual void b75();
+    virtual void b76();
+    virtual void b77();
+    virtual void b78();
+    virtual void b79();
+    virtual void b80();
+    virtual void b81();
+    virtual void b82();
+    virtual void b83();
+    virtual void b84();
+    virtual void b85();
+    virtual void b86();
+    virtual void b87();
+    virtual void b88();
+    virtual void b89();
+    virtual void b90();
+    virtual void b91();
+    virtual void b92();
+    virtual void b93();
+    virtual void b94();
+    virtual void b95();
+    virtual void b96();
+    virtual void b97();
+    virtual void b98();
+    virtual void b99();
+    virtual void b100();
+    virtual void b101();
+    virtual void b102();
+    virtual void b103();
+    virtual void b104();
+    virtual void b105();
+    virtual void b106();
+    virtual void b107();
+    virtual void b108();
+    virtual void b109();
+    virtual void b110();
+    virtual void b111();
+    virtual void b112();
+    virtual void b113();
+    virtual void b114();
+    virtual void b115();
+    virtual bool b116();                       /* +0x1d0 */
+    virtual void b117();
+    virtual void b118();
+    virtual void b119();
+    virtual void b120();
+    virtual void b121();
+    virtual void b122();
+    virtual void b123();
+    virtual void b124();
+    virtual void b125();
+    virtual void b126();
+    virtual void b127();
+    virtual void b128();
+    virtual void b129();
+    virtual void b130();
+    virtual void b131();
+    virtual void b132();
+    virtual void b133();
+};
+
+/* The second vtable (0x009e42b4, 19 slots) is an interface subobject stored at
+ * +0x104. Its entries are members of this type: `this` is the subobject, and
+ * every field of the primary object is reached through BrownTownPrimary. */
+struct BrownTownActor {
+    float *vfunc_04(float *out);
+};
 
 /* vtable-B entries receive `this` at the ICampfireActor subobject (+0x104).
  * Recover the primary object; the compiler folds the adjustment into the

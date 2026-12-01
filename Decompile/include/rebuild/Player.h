@@ -95,6 +95,7 @@ class PlayerActor {
     void vfunc_05(const float *in);
     void vfunc_02();
     bool vfunc_01();
+    void vfunc_18(int arg);
     void vfunc_10();
     int vfunc_12();
     void vfunc_13(int value);
@@ -163,6 +164,7 @@ class PlayerMoveMessage {
 class PlayerStats {
  public:
     float Get(int index);
+    void FUN_005922c0(int a, int b);
     char m_pad00[0x40];
 };
 
@@ -175,6 +177,7 @@ class PlayerCharacter {
     unsigned GetObjectFlags();
     void vfunc_42();
     void DetachFromRobot(int *a, int *d);
+    float *vfunc_95(float *out);
 };
 
 /* Component reached through PlayerOwner+0xbc (vfunc_08/67..69). Its exact
@@ -205,8 +208,11 @@ class PlayerOwner {
     void GetHandle(int *handle);
     char m_pad000[0xbc];
     PlayerOwnerComponent *m_fieldbc;  // +0x0bc
-    char m_pad0c0[0x14];
+    char m_pad0c0[0x10];
+    void *m_fieldd0;                  // +0x0d0 vfunc_27
     void *m_fieldd4;                  // +0x0d4
+    char m_pad0d8[0x4];
+    void *m_fielddc;                  // +0x0dc vfunc_27
 };
 
 /* Small component subobject at Player+0x164. */
@@ -238,7 +244,9 @@ class Player {
     float m_field84;               // +0x084 vfunc_28
     char m_pad088[0x4];
     float m_field8c;               // +0x08c vfunc_39
-    char m_pad090[0x70];
+    char m_pad090[0x60];
+    int m_fieldf0;                 // +0x0f0 vfunc_27
+    char m_pad0f4[0xc];
     float m_field100;              // +0x100 vfunc_29
     char m_pad104[0x1c];
     int m_field120;                // +0x120 vfunc_49
@@ -252,7 +260,19 @@ class Player {
     float m_field174;              // +0x174 vfunc_56
     char m_pad178[0x1a8];
     PlayerBody *m_body;            // +0x320
-    char m_pad324[0x468];
+    char m_pad324[0x3c];
+    float m_field360;              // +0x360 vfunc_50
+    float m_field364;              // +0x364 vfunc_50
+    char m_pad368[0x3bc];
+    float m_field724;              // +0x724 vfunc_105
+    char m_pad728[0x34];
+    unsigned short m_field75c;     // +0x75c vfunc_105
+    char m_pad75e[0x8];
+    unsigned short m_field766;     // +0x766 vfunc_50
+    char m_pad768[0x12];
+    unsigned short m_field77a;     // +0x77a vfunc_50
+    unsigned short m_field77c;     // +0x77c vfunc_50
+    char m_pad77e[0xe];
     PlayerEquipped *m_equipped;    // +0x78c
     char m_pad790[0x38];
     PlayerLevelStats m_levelStats; // +0x7c8
@@ -264,6 +284,8 @@ class Player {
     PlayerStats m_stats;           // +0x9e4
     char m_pada24[0x178];
     int m_fieldb9c;                // +0xb9c vfunc_14
+    char m_padba0[0x4];
+    bool m_fieldba4;               // +0xba4 vfunc_48
 
     void vfunc_01();
     void *vfunc_00(char flags);
@@ -288,6 +310,11 @@ class Player {
     int vfunc_45();
     void vfunc_42();
     void vfunc_49(int arg);
+    void vfunc_47(void *a, int b);
+    void vfunc_50(int arg);
+    void vfunc_48(int arg);
+    void vfunc_27(int arg);
+    void vfunc_105();
     int vfunc_53(char a, int b);
     float vfunc_54(int index);
     float vfunc_55();
@@ -295,6 +322,7 @@ class Player {
     float vfunc_57();
     float vfunc_58();
     void vfunc_61(int, int);
+    void vfunc_62(float *p, float v);
     unsigned vfunc_64();
     void vfunc_72(int *ints, float *a, float *b);
     void vfunc_73(float *a, float *b);
@@ -305,6 +333,7 @@ class Player {
     float vfunc_90();
     unsigned vfunc_93();
     int vfunc_96(int *out, char which);
+    void vfunc_95(float *out);
     float vfunc_98();
     void vfunc_100(float *out);
     int vfunc_103();

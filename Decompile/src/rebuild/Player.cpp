@@ -11,6 +11,13 @@ class PlayerCallees {
     void *FUN_0058b920();
     void FUN_004ab410(void *a, void *b);
     bool FUN_00717710();
+    void FUN_004ef890(void *a, int b);
+    void FUN_00482830();
+    void FUN_007209f0(int a);
+    void FUN_004f1fa0(int a);
+    void FUN_00751ae0(int a);
+    void FUN_0073dc30(int a);
+    void FUN_00582950(int a);
 };
 
 /* Global object pointer at 0x00ad9b58 and the record reached through it. */
@@ -89,10 +96,8 @@ bool Player::vfunc_66(int a, int b)
 
 float Player::vfunc_67(int index)
 {
-    if (m_owner->m_fieldbc) {
-        float value = m_owner->m_fieldbc->Get67(index);
-        return value;
-    }
+    if (m_owner->m_fieldbc)
+        return m_owner->m_fieldbc->Get67(index);
     return 3.402823466e+38f;
 }
 
@@ -107,10 +112,8 @@ bool Player::vfunc_68(int a, int b)
 
 bool Player::vfunc_69(int a, int b)
 {
-    if (m_owner->m_fieldbc) {
-        bool result = m_owner->m_fieldbc->Get69(a, b);
-        return result;
-    }
+    if (m_owner->m_fieldbc)
+        return m_owner->m_fieldbc->Get69(a, b);
     return false;
 }
 
@@ -225,6 +228,14 @@ void Player::vfunc_61(int, int)
 {
 }
 
+void Player::vfunc_62(float *p, float v)
+{
+    if (*p > 0.0f)
+        ((void (__thiscall *)(Player *, int, float))vptr[0x3f])(this, 1, v);
+    else if (*p < 0.0f)
+        ((void (__thiscall *)(Player *, int, float))vptr[0x3f])(this, 0, v);
+}
+
 unsigned Player::vfunc_64()
 {
     return m_flags92c & 1;
@@ -235,6 +246,16 @@ void Player::vfunc_72(int *ints, float *a, float *b)
     *ints = (int)(m_stats.Get(0x18) + 0.5);
     *a = m_stats.Get(0x19);
     *b = m_stats.Get(0x1a);
+}
+
+void Player::vfunc_95(float *out)
+{
+    float *src = m_body->m_field70c;
+    float tmp[3];
+    float *r = ((PlayerCharacter *)this)->vfunc_95(tmp);
+    out[0] = r[0] + src[0];
+    out[1] = r[1] + src[1];
+    out[2] = r[2] + src[2];
 }
 
 void Player::vfunc_73(float *a, float *b)
@@ -312,10 +333,67 @@ void Player::vfunc_63(int a, float b)
 {
     if (m_equipped->GetKind() == 0xb)
         return;
-    if (a == m_field74)
-        return;
-    m_field70 = m_body->m_field204;
+    if (a != m_field74)
+        m_field70 = m_body->m_field204;
     ((PlayerCallees *)this)->FUN_004ef9f0(a, b);
+}
+
+void Player::vfunc_50(int)
+{
+    m_field360 = 0.0f;
+    m_field364 = 0.0f;
+    ((void (__thiscall *)(Player *, int, int))vptr[0x45])(this, m_field77a, m_field766);
+    ((void (__thiscall *)(Player *, int, int))vptr[0x45])(this, m_field77c, m_field766);
+    ((void (__thiscall *)(Player *))vptr[0x33])(this);
+}
+
+void Player::vfunc_105()
+{
+    float f = m_body->m_field340;
+    unsigned short a = m_field75c;
+    m_field724 = f;
+    ((void (__thiscall *)(Player *, int, float))vptr[0x41])(this, a, f);
+}
+
+void Player::vfunc_47(void *a, int b)
+{
+    if (!a)
+        return;
+    PlayerCallees *other = (PlayerCallees *)a;
+    PlayerCallees *self = (PlayerCallees *)this;
+    void *before = other->FUN_0058b920();
+    self->FUN_004ef890(a, b);
+    if (a != self->FUN_004f1f90())
+        return;
+    if (other->FUN_0058b920() == before)
+        return;
+    self->FUN_00482830();
+}
+
+void Player::vfunc_27(int arg)
+{
+    if (!((PlayerCallees *)g_obj_af27a0)->FUN_00717710())
+        return;
+    m_fieldf0 = arg;
+    if (m_owner->m_fieldd0)
+        return ((PlayerCallees *)m_owner->m_fieldd0)->FUN_00751ae0(arg);
+    if (m_owner->m_fielddc)
+        return ((PlayerCallees *)m_owner->m_fielddc)->FUN_0073dc30(arg);
+}
+
+void Player::vfunc_48(int arg)
+{
+    if (!m_fieldba4)
+        return;
+    PlayerCallees *self = (PlayerCallees *)this;
+    if (self->FUN_004f1f90()) {
+        void *p = self->FUN_004f1f90();
+        ((PlayerCallees *)(*(void **)((char *)p + 4)))->FUN_007209f0(0);
+    }
+    m_stats.FUN_005922c0(5, 1);
+    m_fieldba4 = 0;
+    int value = arg;
+    ((PlayerCallees *)this)->FUN_004f1fa0(value);
 }
 
 void Player::vfunc_51()
@@ -352,6 +430,21 @@ void PlayerActor::vfunc_02()
     m_field828 &= ~1u;
     if (((PlayerCallees *)g_obj_af27a0)->FUN_00717710())
         m_field82c &= ~1u;
+}
+
+void PlayerActor::vfunc_18(int arg)
+{
+    switch (arg) {
+    case 0:
+    case 1:
+        break;
+    default:
+        return;
+    }
+    void *p = (void *)m_field824;
+    if (!p)
+        return;
+    ((PlayerCallees *)p)->FUN_00582950((int)this);
 }
 
 bool PlayerActor::vfunc_01()
@@ -438,8 +531,7 @@ void Player::ClientDetachFromObject()
     if (!m_equipped->GetKind())
         return;
     m_equipped->Detach(0);
-    PlayerOwnerField *o = (PlayerOwnerField *)m_owner->m_fieldd4;
-    if (o)
+    if (PlayerOwnerField *o = (PlayerOwnerField *)m_owner->m_fieldd4)
         o->m_field60 = 0;
 }
 

@@ -84,12 +84,28 @@ struct SixPackOwnerComponent {
     void **vtable;                       /* +0x00 */
     char pad_0004[0xd8 - 0x04];
     void *field_d8;                      /* +0xd8, vfunc_11 */
+    float *Convert(float *out);          /* 0x007206e0, vfunc_05 */
+};
+
+/* The candidate the proximity test receives; vfunc_05 reads its state word. */
+struct SixPackTargetInfo {
+    char pad_0000[0x10];
+    int field_10;                        /* +0x10, vfunc_05 */
+};
+
+/* A proximity/radius test reached through the candidate at arg 5. */
+struct SixPackRangeCheck {
+    char Contains(float *value, float radius);   /* 0x00427ce0, vfunc_05 */
 };
 
 struct SixPackOwner {
     void **vtable;                       /* +0x00 */
     SixPackOwnerComponent *field_04;     /* +0x04, vfunc_11 */
-    char pad_0008[0x114 - 0x08];
+    char pad_0008[0x5d - 0x08];
+    unsigned char field_5d;              /* +0x5d, vfunc_05 */
+    char pad_005e[0x60 - 0x5e];
+    float field_60[3];                   /* +0x60, vfunc_05 */
+    char pad_006c[0x114 - 0x6c];
     SixPackWorld *world;                 /* +0x114, vfunc_35 */
 };
 
@@ -100,7 +116,8 @@ class RobotBehaviorSixPack {
     virtual void vfunc_02();
     virtual void vfunc_03();
     virtual void vfunc_04();
-    virtual void vfunc_05();
+    virtual void vfunc_05(SixPackTargetInfo *target, int a2, int a3, int a4,
+                          SixPackRangeCheck *range, int a6, int a7);
     virtual void vfunc_06();
     virtual void vfunc_07(float param);
     virtual void vfunc_08();
