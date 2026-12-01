@@ -27,6 +27,7 @@ DEC = REPO / "Decompile"
 sys.path.insert(0, str(DEC / "tools/match"))
 sys.path.insert(0, str(DEC / "tools/rebuild"))
 
+import mech_sweep  # noqa: E402
 from model_sweep import chat, disasm, extract_code, rename  # noqa: E402
 
 UNITS = DEC / "config/units.json"
@@ -141,6 +142,8 @@ def main() -> int:
     ap.add_argument("--rounds", type=int, default=4)
     ap.add_argument("--flags", default="/O2,/TP,/MD,/IDecompile/include")
     ap.add_argument("--tag", default="loop")
+    ap.add_argument("--no-shape-sweep", action="store_true",
+                    help="do not try the mechanical member shape after model rounds")
     args = ap.parse_args()
 
     rows = {("0x" + r["addr"].lower()): r
@@ -180,6 +183,7 @@ def main() -> int:
         ctx += "\n" + RULES
 
         best = None
+        best_tag = None
         for rnd in range(args.rounds):
             if rnd == 0:
                 prompt = ctx + "\nWrite the source for this function."
@@ -211,14 +215,40 @@ def main() -> int:
             best_src = src
             kind, feedback = attempt(addr, src, f"{args.tag}-{addr[2:]}-r{rnd}", args.flags)
             best = (kind, feedback)
+            best_tag = f"{args.tag}-{addr[2:]}-r{rnd}"
             if kind == "match":
                 break
         print(f"  {addr} {r['size']:>4}B  round {rnd + 1}: {kind}", flush=True)
+
+        # A near miss is often the right body in the wrong call shape: the
+        # model fakes __thiscall with a __fastcall dummy EDX argument and keeps
+        # an extra pointer to `this`, which changes the x87 evaluation order.
+        # Try the real member shape mechanically; no model round is spent.
+        if kind != "match" and not args.no_shape_sweep and stem:
+            near = mech_sweep.near_miss(feedback)
+            header_path = DEC / "include/rebuild" / f"{stem}.h"
+            if near and header_path.is_file():
+                plan = mech_sweep.plan_member(
+                    best_src, addr, header_path.read_text(), stem)
+                if plan:
+                    print(f"    near miss {near[0]:.1f}% ({near[1]}); "
+                          f"trying {plan['label']}", flush=True)
+                    win = mech_sweep.sweep(addr, plan, args.flags)
+                    if win:
+                        old = mech_sweep.inscribe(header_path, plan["decl"], plan["class"])
+                        shape_tag = f"{args.tag}-{addr[2:]}-shape"
+                        kind, feedback = attempt(addr, win, shape_tag, args.flags)
+                        if kind == "match":
+                            best_src, best_tag = win, shape_tag
+                            print("    mechanical member shape matched", flush=True)
+                        else:
+                            mech_sweep.restore(header_path, old)
+
         if kind == "match":
             final = SHARDS / f"auto_{addr[2:]}.c"
             final.parent.mkdir(parents=True, exist_ok=True)
             final.write_text(best_src + "\n")
-            tag = f"{args.tag}-{addr[2:]}-r{rnd}"
+            tag = best_tag
             frag_path = FRAGMENTS / f"{tag}.json"
             if frag_path.is_file():
                 frag = load_json(frag_path)

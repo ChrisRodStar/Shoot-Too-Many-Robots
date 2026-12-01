@@ -176,6 +176,18 @@ These each turned a stubborn function into a match during the `bank_0088` wave.
 * **`thiscall` in C.** `int __fastcall f(T *self, int unused, Args...)` with
   `(void)unused;`. The dummy EDX keeps the stack argument count right so the
   emitted `ret n` matches. In C++ write a real member function.
+* **A redundant `this` copy changes x87 row order.** In a member, access the
+  array directly (`m[0][0] * in[0] + ...`). Writing
+  `GMatrix2D *m = (GMatrix2D *)this; m->m[0][0] * ...` keeps a second object
+  pointer live and flips the second row's `fld`/`fmul` roles. This was the only
+  difference in `GMatrix2D::Transform` (0x005de990) and `TransformVector`
+  (0x005de9c0); both matched once written as real members with direct access.
+* **Swapping commutative operands is a no-op.** MSVC canonicalises `a*b` and
+  `a+b` trees before x87 selection: all factor/term permutations of the
+  transform rows compiled to identical bytes. Do not spend a sweep on source
+  order; change the call shape or the object-pointer aliasing instead.
+  `decode_loop.py` now applies the member-shape sweep automatically when a
+  model round misses at >=70% with a `regalloc`/`reorder` first difference.
 * **`/EHs` is not `/EHsc`.** For a C++ object with a destructor and an
   `extern "C"` callee, `/EHsc` emits no EH frame at all, `/EHa` schedules the
   state store too early, and only `/EHs` puts the state store immediately

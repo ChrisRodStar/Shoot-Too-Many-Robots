@@ -6566,6 +6566,32 @@
       "note": "GMatrix2D::SetIdentity against include/rebuild/GMatrix2D.h"
     },
     {
+      "address": "0x005de990",
+      "size": 47,
+      "symbol": "?Transform@GMatrix2D@@QAEXPAMPBM@Z",
+      "source": "src/rebuild/GMatrix2D.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ]
+    },
+    {
+      "address": "0x005de9c0",
+      "size": 41,
+      "symbol": "?TransformVector@GMatrix2D@@QAEXPAMPBM@Z",
+      "source": "src/rebuild/GMatrix2D.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ]
+    },
+    {
       "address": "0x005deaa0",
       "size": 44,
       "symbol": "?DoesFlip@GMatrix2D@@QAE_NXZ",

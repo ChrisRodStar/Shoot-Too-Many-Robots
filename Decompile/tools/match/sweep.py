@@ -80,6 +80,12 @@ def find_symbol(coff: Coff, wanted: str | None, name: str) -> str:
         for n in names:
             if undecorate(n) == undecorate(wanted):
                 return n
+        # A generated member keeps FUN_<addr> as its method name, so a short
+        # `FUN_005de990` request must still find `?FUN_005de990@GMatrix2D@@...`.
+        if re.fullmatch(r"FUN_[0-9a-fA-F]+", wanted):
+            for n in names:
+                if wanted in n:
+                    return n
         raise SystemExit(f"symbol {wanted!r} not in the object; have: {names}")
     for n in names:
         if undecorate(n) == name or n == name:
@@ -148,6 +154,8 @@ def main() -> int:
     ap.add_argument("--variants", help="JSON manifest of find/replace patches")
     ap.add_argument("--symbol", help="COFF symbol; default: the units.json name")
     ap.add_argument("--flags", help="comma separated; default /O2 + /TC|/TP + /MD")
+    ap.add_argument("--include", action="append", default=[],
+                    help="/I dir prepended to the flags (repeatable; earlier wins)")
     ap.add_argument("--relocations", default="{}", help="JSON object or path")
     ap.add_argument("--jobs", type=int, default=6)
     ap.add_argument("--keep", action="store_true",
@@ -190,6 +198,9 @@ def main() -> int:
              if args.flags else ["/O2", "/TP" if cpp else "/TC", "/MD"])
     if cpp and "/TP" not in flags:
         raise SystemExit("a .cpp source needs /TP in --flags")
+    # Shadow a rebuild header for this sweep only (a member declaration the
+    # unit header does not carry yet); include order is significant.
+    flags = [f"/I{p}" for p in args.include] + flags
 
     relocs = args.relocations
     relocs = (json.loads(Path(relocs).read_text()) if Path(relocs).is_file()
@@ -202,9 +213,12 @@ def main() -> int:
     work = ROOT / "work/dev/sweep" / slug(base.stem)
     work.mkdir(parents=True, exist_ok=True)
 
-    def run(item: tuple[str, str]) -> dict:
-        label, variant_text = item
-        vdir = work / slug(label)
+    def run(item: tuple[int, tuple[str, str]]) -> dict:
+        index, (label, variant_text) = item
+        # ``slug`` truncates, so long matrix labels collide on the same
+        # directory/object and parallel variants overwrite each other. The
+        # ordinal keeps every variant's source and object distinct.
+        vdir = work / f"{index:02d}_{slug(label)}"
         vdir.mkdir(parents=True, exist_ok=True)
         vpath = vdir / base.name
         vpath.write_text(variant_text)
@@ -212,7 +226,7 @@ def main() -> int:
         row = {"label": label, "source": vrel}
         try:
             obj, cached = compile_repo(vrel, flags, quiet=True,
-                                       obj_name=f"sw_{slug(base.stem)}_{slug(label)}")
+                                       obj_name=f"sw_{slug(base.stem)}_{index:02d}")
         except SystemExit as exc:
             row.update(status="COMPILE FAIL", size="-", score="-",
                        diff=short(str(exc), 70))
@@ -252,7 +266,7 @@ def main() -> int:
         return row
 
     with ThreadPoolExecutor(max_workers=max(1, args.jobs)) as pool:
-        rows = list(pool.map(run, variants))
+        rows = list(pool.map(run, enumerate(variants)))
 
     matches = [r for r in rows if r["status"] == "MATCH"]
     if args.json:
