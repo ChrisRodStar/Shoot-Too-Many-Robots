@@ -23,6 +23,16 @@ void RobotBehaviorSixPack::vfunc_17(unsigned int state) {
     vfunc_18();
 }
 
+void RobotBehaviorSixPack::vfunc_18() {
+    unsigned int previous = m_previousState;
+    unsigned int current = m_state;
+    m_previousState = current;
+    sub_00541710(current & 7, previous & 7);
+    sub_00543240((current >> 3) & 7, (previous >> 3) & 7);
+    sub_00541870((current >> 6) & 7, (previous >> 6) & 7);
+    sub_00541940((current >> 10) & 0xf, (previous >> 10) & 0xf);
+}
+
 void RobotBehaviorSixPack::vfunc_31(unsigned char flags) {
     if (flags & 1)
         sub_00542a50(1);

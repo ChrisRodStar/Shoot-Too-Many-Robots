@@ -75,6 +75,9 @@
  *   0x004823f0 vfunc_13   m_field824 = argument
  *   0x00482400 vfunc_10   empty
  */
+class PlayerOwner;
+class PlayerOwnerComponent;
+
 class PlayerActor {
  public:
     void *m_vptr;                  // +0x000
@@ -89,6 +92,8 @@ class PlayerActor {
     void vfunc_10();
     int vfunc_12();
     void vfunc_13(int value);
+    PlayerOwnerComponent *vfunc_08();
+    PlayerOwner *vfunc_11();
 };
 
 /* The character body reached through Player+0x320. It is a large object; only

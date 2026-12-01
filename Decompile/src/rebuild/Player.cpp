@@ -307,6 +307,19 @@ void PlayerActor::vfunc_04(float *out)
     out[2] = src[2];
 }
 
+PlayerOwnerComponent *PlayerActor::vfunc_08()
+{
+    PlayerOwner *owner = *(PlayerOwner **)((char *)this - 0x100);
+    if (owner)
+        return owner->m_fieldbc;
+    return 0;
+}
+
+PlayerOwner *PlayerActor::vfunc_11()
+{
+    return *(PlayerOwner **)((char *)this - 0x100);
+}
+
 void PlayerActor::vfunc_05(const float *in)
 {
     m_vec818[0] = in[0];

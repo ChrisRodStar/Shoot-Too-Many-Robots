@@ -113,6 +113,13 @@ class RobotBehaviorSixPack {
     /* 0x00542a50 reads this unit's leg lists, so it is a member helper. */
     void sub_00542a50(int enable);
 
+    /* State-word refreshers driven by vfunc_18; each switches on the new
+     * value and tears down the old one. */
+    void sub_00541710(unsigned int current, unsigned int previous);
+    void sub_00543240(unsigned int current, unsigned int previous);
+    void sub_00541870(unsigned int current, unsigned int previous);
+    void sub_00541940(unsigned int current, unsigned int previous);
+
     /* +0x04..+0x1b are exercised only outside this unit's bodies. */
     char pad_0004[0x1c - 0x04];
     unsigned int m_state;                /* +0x1c, vfunc_17/18/19 */

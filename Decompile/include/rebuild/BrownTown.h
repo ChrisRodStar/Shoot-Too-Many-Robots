@@ -15,7 +15,10 @@
  * +0x114.
  *
  * Provenance, one line per proving body:
- *   +0x114 void*          vfunc_44 (0x00560c10) returns it advanced by 0x1cc;
+ *   +0x04  void*           vfunc_81 (0x00564b10) reads it as a body pointer,
+ *                          then its +0xcc; vfunc_74 (0x00562630) reads +0xbc.
+ *   +0x3c  float           vfunc_84 (0x00561220) clears it to zero.
+ *   +0x114 void*           vfunc_44 (0x00560c10) returns it advanced by 0x1cc;
  *                          vfunc_132 (0x005612b0) reads a float at +0x25c;
  *                          vfunc_95 (0x00561060) adds a vector at +0x780;
  *                          vfunc_117 (0x00560c90) copies a vector at +0x1d8.
@@ -42,14 +45,120 @@
  * thiscall; they are defined by other units and bound to their retail
  * addresses by the registry entry's relocations.
  */
+
+/* A packed four-byte descriptor (two chars, one short) copied out of the body
+ * by the vfunc_109/110/112/114 accessors. */
+struct BrownTownTag {
+    unsigned char a;
+    unsigned char b;
+    unsigned short c;
+};
+
+/* The pointer behind m_114: a large sub-structure with a float at +0x25c and
+ * a block at +0x1cc that vfunc_44 hands out. Only the fields this unit touches
+ * are named; the rest is opaque. */
+struct BrownTownBody {
+    unsigned char m_pad_000[0x58];
+    BrownTownTag m_58;                           /* +0x58 */
+    BrownTownTag m_5c;                           /* +0x5c */
+    BrownTownTag m_60;                           /* +0x60 */
+    unsigned char m_pad_064[0x68 - 0x64];
+    BrownTownTag m_68;                           /* +0x68 */
+    unsigned char m_pad_06c[0x1cc - 0x6c];
+    unsigned char m_1cc;                         /* +0x1cc */
+    unsigned char m_pad_1cd[0x1d8 - 0x1cd];
+    float m_1d8[3];                              /* +0x1d8 */
+    unsigned char m_pad_1e4[0x25c - 0x1e4];
+    float m_25c;                                 /* +0x25c */
+    unsigned char m_pad_260[0x778 - 0x260];
+    int m_778;                                   /* +0x778 */
+    int m_77c;                                   /* +0x77c */
+    float m_780[3];                              /* +0x780 */
+};
+
+/* A 16-byte-stride table looked up by the tag's short id (vfunc_111/113): the
+ * first word is a presence flag. Defined in another unit, bound by relocation. */
+struct BrownTownSlot {
+    int m_present;
+    int m_pad[3];
+};
+
+extern "C" {
+    extern BrownTownSlot g_brownTownSlotTable[];
+}
+
+/* The component interface behind m_178 / m_27c / m_280. Bodies in this unit
+ * call fixed vtable slots on it (0x20, 0x54, 0x5c, 0xa4), so the slots below
+ * are numbered to land on those offsets: slot index i sits at +4*i. Slots not
+ * named here are opaque and are never called from this unit. */
+struct BrownTownComponent {
+    int m_pad_04[4];                             /* +0x04..+0x13 */
+    int m_14;                                    /* +0x14 */
+    virtual void v00();
+    virtual void v01();
+    virtual void v02();
+    virtual void v03();
+    virtual void v04();
+    virtual void v05();
+    virtual void v06();
+    virtual void v07();
+    virtual void v08(int a, int b);              /* +0x20 */
+    virtual void v09();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+    virtual void v15();
+    virtual void v16();
+    virtual void v17();
+    virtual void v18();
+    virtual void v19();
+    virtual void v20();
+    virtual void v21(int value);                 /* +0x54 */
+    virtual void v22();
+    virtual void v23(int value);                 /* +0x5c */
+    virtual void v24();
+    virtual void v25();
+    virtual void v26();
+    virtual void v27();
+    virtual void v28();
+    virtual void v29();
+    virtual void v30();
+    virtual void v31();
+    virtual void v32();
+    virtual void v33();
+    virtual void v34();
+    virtual void v35();
+    virtual void v36();
+    virtual void v37();
+    virtual void v38();
+    virtual void v39();
+    virtual void v40();
+    virtual bool v41();                          /* +0xa4 */
+    virtual void v42();
+    virtual void v43();
+    virtual void v44();
+    virtual void v45();
+    virtual void v46();
+    virtual void v47();
+};
+
 class BrownTown {
  public:
-    unsigned char m_robot[0x114];
+    /* Robot base subobject, opaque except the fields the unit touches. */
+    unsigned char m_robot_vptr[0x4];             /* +0x00 */
+    BrownTownBody *m_4;                          /* +0x04 */
+    unsigned char m_pad_008[0x3c - 0x008];       /* +0x08 */
+    float m_3c;                                  /* +0x3c */
+    unsigned char m_pad_040[0x8c - 0x040];       /* +0x40 */
+    float m_8c;                                  /* +0x8c */
+    unsigned char m_pad_090[0x114 - 0x090];      /* +0x90 */
 
-    /* +0x114 */ void *m_114;
+    /* +0x114 */ BrownTownBody *m_114;
     /* +0x118 */ unsigned char m_118;
     /* +0x119 */ unsigned char m_pad_119[0x178 - 0x119];
-    /* +0x178 */ void *m_178;
+    /* +0x178 */ BrownTownComponent *m_178;
     /* +0x17c */ unsigned char m_pad_17c[0x1a0 - 0x17c];
     /* +0x1a0 */ int m_1a0;
     /* +0x1a4 */ bool m_1a4;
@@ -57,8 +166,8 @@ class BrownTown {
     /* +0x268 */ float m_268;
     /* +0x26c */ bool m_26c;
     /* +0x26d */ unsigned char m_pad_26d[0x27c - 0x26d];
-    /* +0x27c */ void *m_27c;
-    /* +0x280 */ void *m_280;
+    /* +0x27c */ BrownTownComponent *m_27c;
+    /* +0x280 */ BrownTownComponent *m_280;
     /* +0x284 */ unsigned char m_pad_284[0x2a8 - 0x284];
     /* +0x2a8 */ bool m_2a8;
     /* +0x2a9 */ unsigned char m_pad_2a9[0x2d0 - 0x2a9];
@@ -77,11 +186,21 @@ class BrownTown {
     void vfunc_32(int value);
     void vfunc_131(float amount);
 
-    /* vfunc_65/66/68/69 delegate to Player and are not reconstructed yet:
-       MSVC 2008 turns the direct return into a tail jump, while the retail
-       bodies use call + ret 8. See work/dev/scratch/worker-4/.
-    */
+    bool vfunc_01();
+    void vfunc_02();
+    bool vfunc_03();
+    void vfunc_05(int value);
+    void vfunc_06();
+    bool vfunc_07();
+    void vfunc_09();
+    int vfunc_39();
+    void *vfunc_44();
+    bool vfunc_75();
+    void vfunc_84();
+    int vfunc_111();
+    int vfunc_113();
+    float vfunc_132();
 
-    /* Delegated base implementations (defined by Robot.cpp / Player.cpp). */
+    /* Delegated base implementation (defined by Robot.cpp). */
     void Robot_vfunc_32(int value);
 };

@@ -41,12 +41,24 @@ struct BlimpWorldObject {
 
 struct BlimpRobot {
     void **vtable;                       /* +0x00 */
-    char pad_0004[0xb8 - 0x04];
+    void *field_4;                       /* vfunc_50, vfunc_16 */
+    char pad_0008[0xb8 - 0x08];
     unsigned char field_b8;              /* vfunc_05 */
     char pad_00b9[0x114 - 0xb9];
     BlimpWorldObject *world;             /* +0x114 */
 
     void LeaveCampfirePrematurely();     /* vfunc_24 */
+};
+
+struct BlimpCargo {
+    char pad_00cc[0xcc];
+    void *field_cc;                      /* vfunc_50 -> BlimpDest */
+    float *GetPosition(float *out);      /* vfunc_37 (0x007206e0) */
+};
+
+struct BlimpDest {
+    char pad_00f0[0xf0];
+    float f[4];                          /* +0xf0..+0xfc */
 };
 
 struct BlimpOwner {
@@ -64,6 +76,11 @@ struct BlimpBehaviorManager {
     bool IsDisabled();                  /* 0x00717710 */
 };
 
+struct BlimpAttacker {
+    char pad_0010[0x10];
+    int field_10;                        /* vfunc_05: state 1 / 5 */
+};
+
 class RobotBehaviorBlimp {
  public:
     virtual void vfunc_00();
@@ -71,9 +88,9 @@ class RobotBehaviorBlimp {
     virtual void vfunc_02(short id);
     virtual void vfunc_03();
     virtual void vfunc_04();
-    virtual void vfunc_05(int param);
+    virtual void vfunc_05(BlimpAttacker *p1, int p2, int p3, int p4, int p5, int p6, int p7);
     virtual void vfunc_06();
-    virtual void vfunc_07(int param);
+    virtual void vfunc_07(float param);
     virtual void vfunc_08();
     virtual void vfunc_09(int param, int value);
     virtual bool vfunc_10(int unused);
@@ -123,6 +140,10 @@ class RobotBehaviorBlimp {
     /* Non-virtual helpers reached by direct call from the bodies above. */
     void sub_00520fc0(void);
     void sub_00522d50(void);
+    void sub_0055b4b0(float param);      /* base RobotBehavior::vfunc_07 */
+    void sub_00523c40(float param);
+    void sub_005254c0(float param);
+    void sub_005238c0(float param);
     void sub_00521700(unsigned int param, int value);
     void sub_005217b0(unsigned int current, unsigned int previous);
     void sub_00523260(unsigned int current, unsigned int previous);

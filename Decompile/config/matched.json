@@ -228,6 +228,20 @@
       "unit": "Player.cpp"
     },
     {
+      "address": "0x004823c0",
+      "size": 20,
+      "symbol": "?vfunc_08@PlayerActor@@QAEPAVPlayerOwnerComponent@@XZ",
+      "source": "src/rebuild/Player.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "Player.cpp"
+    },
+    {
       "address": "0x004823e0",
       "size": 7,
       "symbol": "?vfunc_12@PlayerActor@@QAEHXZ",
@@ -877,6 +891,24 @@
       "unit": "Player.cpp"
     },
     {
+      "address": "0x00520090",
+      "size": 72,
+      "symbol": "?vfunc_05@RobotBehaviorBlimp@@UAEXPAUBlimpAttacker@@HHHHHH@Z",
+      "source": "src/rebuild/RobotBehaviorBlimp.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "RobotBehaviorBlimp.cpp",
+      "relocations": {
+        "?IsDisabled@BlimpBehaviorManager@@QAE_NXZ": "0x00717710",
+        "g_behaviorManager": "0x00af27a0"
+      }
+    },
+    {
       "address": "0x005200e0",
       "size": 1,
       "symbol": "?vfunc_06@RobotBehaviorBlimp@@UAEXXZ",
@@ -955,6 +987,20 @@
       }
     },
     {
+      "address": "0x005202b0",
+      "size": 40,
+      "symbol": "?vfunc_26@RobotBehaviorBlimp@@UAEMXZ",
+      "source": "src/rebuild/RobotBehaviorBlimp.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "RobotBehaviorBlimp.cpp"
+    },
+    {
       "address": "0x00520310",
       "size": 30,
       "symbol": "?vfunc_34@RobotBehaviorBlimp@@UAEXPBM@Z",
@@ -986,9 +1032,45 @@
       }
     },
     {
+      "address": "0x00525bd0",
+      "size": 97,
+      "symbol": "?vfunc_07@RobotBehaviorBlimp@@UAEXM@Z",
+      "source": "src/rebuild/RobotBehaviorBlimp.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "RobotBehaviorBlimp.cpp",
+      "relocations": {
+        "?IsDisabled@BlimpBehaviorManager@@QAE_NXZ": "0x00717710",
+        "g_behaviorManager": "0x00af27a0",
+        "?sub_0055b4b0@RobotBehaviorBlimp@@QAEXM@Z": "0x0055b4b0",
+        "?sub_00523c40@RobotBehaviorBlimp@@QAEXM@Z": "0x00523c40",
+        "?sub_005254c0@RobotBehaviorBlimp@@QAEXM@Z": "0x005254c0",
+        "?sub_005238c0@RobotBehaviorBlimp@@QAEXM@Z": "0x005238c0"
+      }
+    },
+    {
       "address": "0x00526150",
       "size": 24,
       "symbol": "?vfunc_21@RobotBehaviorBlimp@@UAEXPBM@Z",
+      "source": "src/rebuild/RobotBehaviorBlimp.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "RobotBehaviorBlimp.cpp"
+    },
+    {
+      "address": "0x00526170",
+      "size": 19,
+      "symbol": "?vfunc_22@RobotBehaviorBlimp@@UAEIXZ",
       "source": "src/rebuild/RobotBehaviorBlimp.cpp",
       "kind": "function",
       "flags": [
@@ -1164,6 +1246,20 @@
       "unit": "RobotBehaviorBlimp.cpp"
     },
     {
+      "address": "0x0055acb0",
+      "size": 117,
+      "symbol": "?vfunc_50@RobotBehaviorBlimp@@UAEXPAHMM@Z",
+      "source": "src/rebuild/RobotBehaviorBlimp.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "RobotBehaviorBlimp.cpp"
+    },
+    {
       "address": "0x0055c1e0",
       "size": 17,
       "symbol": "?vfunc_32@BrownTown@@QAEXH@Z",
@@ -1179,6 +1275,20 @@
       "relocations": {
         "?Robot_vfunc_32@BrownTown@@QAEXH@Z": "0x00568120"
       }
+    },
+    {
+      "address": "0x0055d2f0",
+      "size": 7,
+      "symbol": "?vfunc_11@PlayerActor@@QAEPAVPlayerOwner@@XZ",
+      "source": "src/rebuild/Player.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "Player.cpp"
     },
     {
       "address": "0x0055d300",
@@ -1237,6 +1347,104 @@
       "unit": "BrownTown.cpp"
     },
     {
+      "address": "0x005607d0",
+      "size": 30,
+      "symbol": "?vfunc_01@BrownTown@@QAE_NXZ",
+      "source": "src/rebuild/BrownTown.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "BrownTown.cpp"
+    },
+    {
+      "address": "0x005607f0",
+      "size": 25,
+      "symbol": "?vfunc_02@BrownTown@@QAEXXZ",
+      "source": "src/rebuild/BrownTown.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "BrownTown.cpp"
+    },
+    {
+      "address": "0x00560810",
+      "size": 35,
+      "symbol": "?vfunc_03@BrownTown@@QAE_NXZ",
+      "source": "src/rebuild/BrownTown.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "BrownTown.cpp"
+    },
+    {
+      "address": "0x005608a0",
+      "size": 25,
+      "symbol": "?vfunc_05@BrownTown@@QAEXH@Z",
+      "source": "src/rebuild/BrownTown.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "BrownTown.cpp"
+    },
+    {
+      "address": "0x005608c0",
+      "size": 30,
+      "symbol": "?vfunc_06@BrownTown@@QAEXXZ",
+      "source": "src/rebuild/BrownTown.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "BrownTown.cpp"
+    },
+    {
+      "address": "0x005608e0",
+      "size": 34,
+      "symbol": "?vfunc_07@BrownTown@@QAE_NXZ",
+      "source": "src/rebuild/BrownTown.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "BrownTown.cpp"
+    },
+    {
+      "address": "0x00560930",
+      "size": 36,
+      "symbol": "?vfunc_09@BrownTown@@QAEXXZ",
+      "source": "src/rebuild/BrownTown.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "BrownTown.cpp"
+    },
+    {
       "address": "0x00560960",
       "size": 7,
       "symbol": "?vfunc_12@BrownTown@@QAEHXZ",
@@ -1265,9 +1473,116 @@
       "unit": "BrownTown.cpp"
     },
     {
+      "address": "0x00560c10",
+      "size": 12,
+      "symbol": "?vfunc_44@BrownTown@@QAEPAXXZ",
+      "source": "src/rebuild/BrownTown.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "BrownTown.cpp"
+    },
+    {
+      "address": "0x00561190",
+      "size": 39,
+      "symbol": "?vfunc_111@BrownTown@@QAEHXZ",
+      "source": "src/rebuild/BrownTown.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "BrownTown.cpp",
+      "relocations": {
+        "_g_brownTownSlotTable": "0xb0eab4"
+      }
+    },
+    {
+      "address": "0x005611f0",
+      "size": 39,
+      "symbol": "?vfunc_113@BrownTown@@QAEHXZ",
+      "source": "src/rebuild/BrownTown.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "BrownTown.cpp",
+      "relocations": {
+        "_g_brownTownSlotTable": "0xb0eab4"
+      }
+    },
+    {
+      "address": "0x00561220",
+      "size": 31,
+      "symbol": "?vfunc_84@BrownTown@@QAEXXZ",
+      "source": "src/rebuild/BrownTown.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "BrownTown.cpp"
+    },
+    {
+      "address": "0x005612b0",
+      "size": 13,
+      "symbol": "?vfunc_132@BrownTown@@QAEMXZ",
+      "source": "src/rebuild/BrownTown.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "BrownTown.cpp"
+    },
+    {
+      "address": "0x00561520",
+      "size": 33,
+      "symbol": "?vfunc_39@BrownTown@@QAEHXZ",
+      "source": "src/rebuild/BrownTown.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "BrownTown.cpp",
+      "relocations": {
+        "_g_brownTownSlotTable": "0xb0eab4"
+      }
+    },
+    {
       "address": "0x00561550",
       "size": 3,
       "symbol": "?vfunc_115@BrownTown@@QAEXH@Z",
+      "source": "src/rebuild/BrownTown.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "BrownTown.cpp"
+    },
+    {
+      "address": "0x00561a70",
+      "size": 28,
+      "symbol": "?vfunc_75@BrownTown@@QAE_NXZ",
       "source": "src/rebuild/BrownTown.cpp",
       "kind": "method",
       "flags": [
@@ -1528,6 +1843,20 @@
         "/MD",
         "/IDecompile/include"
       ]
+    },
+    {
+      "address": "0x005dece0",
+      "size": 161,
+      "symbol": "?TransformByInverse@GMatrix2D@@QBEXPAU?$GPoint@M@@ABU2@@Z",
+      "source": "src/rebuild/GMatrix2D.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "GMatrix2D.cpp"
     },
     {
       "address": "0x005ded90",
