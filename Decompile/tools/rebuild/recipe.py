@@ -8,10 +8,9 @@ bridge between our worker shards and their `build/units.json`.
     python3 Decompile/tools/rebuild/recipe.py
     # -> Decompile/config/recipe.json
 
-Note: f3/f4 units are the *original source files*. Ours are worker shards
-(`src/matched/engine/w7_*.c`) because the original file map is lost; the
-`inferred_unit` field carries the recovered unit name from config/units.json so
-a later migration can move functions into their real file.
+Note: f3/f4 units are the *original source files*. Ours are inferred units
+from config/units.json; the `inferred_unit` field carries that name. The old
+worker shards are archived in the git-ignored `legacy/` directory.
 """
 from __future__ import annotations
 

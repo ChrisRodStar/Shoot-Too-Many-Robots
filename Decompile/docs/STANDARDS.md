@@ -70,13 +70,14 @@ A body is not accepted where it is convenient; it is accepted where it belongs:
 
 ## Current position (2026-12-01)
 
+`config/matched.json` is the unit-first project. The old shard tree is archived
+in the git-ignored `legacy/` directory at the repository root and is not
+verified here.
+
 ```
-entries    12,061   161,086 bytes
-in a unit       7       184   0.1%   the only coherent code
-clean         368     2,512   1.6%   passes every rule
-flagged     1,162    13,002          code, but debt
-refused    10,524   145,308  90.2%   not acceptable code
-out of unit 12,054  160,822          legacy shards; drain into src/rebuild/<Unit>
+matched.json — the project
+entries      17     1,295 bytes
+clean        17     1,295  100%    every entry is a unit member function
 ```
 
 Refused by rule, top of the list:

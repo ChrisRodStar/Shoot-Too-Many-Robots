@@ -9,7 +9,7 @@ still goes through `submit.py` (bytes) and `lint_source.py` (standards).
     python3 Decompile/tools/rebuild/decode_loop.py --unit GMatrix2D.cpp --limit 8
     python3 Decompile/tools/rebuild/decode_loop.py --addr 0x005de8c0 --rounds 5
 
-Accepted bodies are copied to `src/matched/engine/auto_<addr>.c` and merged.
+Accepted bodies are appended to the address's unit file in src/rebuild/ and merged.
 Naming stays separate (`name_suggest.py`); a match is registered under its
 `FUN_<addr>` symbol until a name is proven.
 """
@@ -34,7 +34,6 @@ from model_sweep import chat, disasm, extract_code, rename  # noqa: E402
 UNITS = DEC / "config/units.json"
 REG = DEC / "config/matched.json"
 FUNCS = DEC / "build/game/functions.jsonl"
-SHARDS = DEC / "src/matched/engine"
 SCRATCH = DEC / "work/dev/scratch/decode"
 OBJ = REPO / "work/match/obj"
 FRAGMENTS = REPO / "work/dev/match"

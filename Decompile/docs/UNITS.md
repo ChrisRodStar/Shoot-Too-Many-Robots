@@ -13,6 +13,8 @@ A new match is accepted only in its inferred unit file:
   automated loop, which moves the body into the unit before merging.
 * `merge.py` checks it again and refuses `asm_verified`, funclet and thunk
   kinds. Assembly is legacy debt, never new work.
+* The pre-unit shard matches and sources are archived in the git-ignored
+  `legacy/` directory at the repository root; nothing there is verified here.
 * `start.py` is the entry point: it ranks units, creates the file, writes a
   per-unit verify config and prints the brief to follow.
 * `coverage.py` headlines **unit coverage** (bytes in `src/rebuild/`), not raw
@@ -68,7 +70,7 @@ moved to their original file. We have the same shape now:
 | --- | --- |
 | `build/units.json` | `config/recipe.json` (`rebuild/recipe.py`), plus `config/units.json` for the inferred file map |
 | `src/<real unit>.cpp` | `src/rebuild/<Unit>.cpp` (the default for new work) |
-| `src/f3staging/` | `src/matched/engine/w7_*.c` (current shards) |
+| `src/f3staging/` | `legacy/src/matched/engine/` (archived, git-ignored) |
 | shared `include/` | `include/rebuild/` |
 | PR `match` check (main vs change) | `merge.py` + full `verify.py` on every merge |
 | scope excludes compiler-generated code | we now report it separately: 9,423 functions / 91,258 bytes of asm/funclet/thunk debt |

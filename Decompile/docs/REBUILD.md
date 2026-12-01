@@ -91,7 +91,7 @@ failure modes that silently rot a tree:
 * Track `coverage.py` bytes, not registry length.
 * Never edit a source file already referenced by `config/matched.json` — a
   rewrite silently breaks committed entries. Add a new file instead.
-* `src/matched/` contains only sources the registry references; scratch shapes
+* `src/rebuild/` contains only sources the registry references; scratch shapes
   stay in `work/dev/scratch/`.
 * Inline asm is allowed where the C shape cannot be produced, labelled
   `kind: asm_verified`, and should be revisited once the tree links.

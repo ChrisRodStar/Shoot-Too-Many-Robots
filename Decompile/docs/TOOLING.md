@@ -94,7 +94,7 @@ stays `verify.py`.
 ```sh
 python3 Decompile/tools/match/submit.py \
     --addr 0x008a8c20 \
-    --source Decompile/src/matched/engine/bank_0088_stream_puts.cpp \
+    --source Decompile/src/rebuild/GMatrix2D.cpp \
     --tag luna --kind stream_puts \
     --relocations '{"?write@Stream@@QAEIPBDHH@Z": "0x008a8960"}'
 ```

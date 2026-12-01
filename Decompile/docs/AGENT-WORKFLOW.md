@@ -55,9 +55,10 @@ The rules that make this a codebase rather than a registry:
 * **Progress is unit coverage.** `coverage.py` headlines the bytes in
   `src/rebuild/`, not registry length. See `docs/UNITS.md`.
 
-The rest of this document is the legacy bank loop. It is still correct for
-draining `src/matched/` shards and for hit-rate sweeps, but new work should not
-start there.
+The rest of this document describes the old bank loop. The shards it produced
+now live in the git-ignored `legacy/` archive at the repository root; the loop
+is kept for reference and for hit-rate sweeps, but new work should not start
+there.
 
 ## 1. The one rule
 
@@ -87,8 +88,8 @@ so a green rerun takes seconds and a one-source edit compiles one source.
 
 ## 3. The loop
 
-> New work: use **section 0**. The loop below is the legacy bank workflow, kept
-> for draining `src/matched/` and for hit-rate sweeps.
+> New work: use **section 0**. The loop below is the old bank workflow, kept
+> for reference and for hit-rate sweeps; its shard tree is archived at `legacy/`.
 
 Run everything from the repository root. The loop is **batch first**: one model
 round-trip should test many hypotheses, not one.
@@ -146,7 +147,7 @@ race another worker.
 | What | Where |
 | --- | --- |
 | New hand-written C/C++ | `Decompile/src/rebuild/<Unit>.cpp` — the address's inferred unit |
-| Legacy worker shard (drain only) | `Decompile/src/matched/engine/bank_0088_<tag>.c` or `.cpp` |
+| Legacy worker shard (archived) | `legacy/src/matched/engine/...` (git-ignored, not in this tree) |
 | Registry fragment (not committed) | `work/dev/match/<tag>.json` |
 | Scratch experiments (not committed) | `work/dev/scratch/<tag>/` |
 
@@ -169,7 +170,7 @@ Same shape as `config/matched.json`:
       "address": "0x008a2530",
       "size": 60,
       "symbol": "_FUN_008a2530",
-      "source": "src/matched/engine/bank_0088_vec.c",
+      "source": "src/rebuild/GMatrix2D.cpp",
       "kind": "vec_eq",
       "note": "thiscall vec3 equality; __fastcall with a dummy EDX argument"
     }
@@ -524,14 +525,15 @@ The commit message must state the verified result, e.g.
 
 Never commit `work/`, generated trees (`src/game/`, `build/`,
 `include/game/`), compiler artifacts (`*.obj`, `*.pdb`, `*.ilk`, `*.exp`), or
-another agent's untracked work. `src/matched/` must only contain sources that a
+another agent's untracked work. `src/rebuild/` must only contain sources that a
 registry entry references — near misses belong in `work/dev/scratch/`.
 
 ## 13. Where state lives
 
 | File | Role |
 | --- | --- |
-| `config/matched.json` | the only authority on what is matched |
+| `config/matched.json` | the unit registry: the only authority on what is matched |
+| `legacy/` (repo root) | archived shard matches and sources; git-ignored |
 | `build/game/units.json` | function range + unit size per bank |
 | `build/game/functions.jsonl` | names, calls, strings per function |
 | `config/project.json` | image fingerprint and toolchain |

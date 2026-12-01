@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
 """Assemble a completed inferred unit into one real translation unit.
 
-This is the f3/f4decomp migration step in miniature: functions that were
-matched in worker shards are moved, source text and all, into
-``src/rebuild/<Unit>.cpp``; the registry entries are repointed at that file and
-the full verifier decides whether the move is byte-safe. On failure everything
-is rolled back.
+Every function now lands directly in ``src/rebuild/<Unit>.cpp``; the old
+worker-shard tree was archived to the git-ignored ``legacy/`` directory. This
+tool remains for repointing any registry entry that still names a non-unit
+source, and it never moves asm/funclet/thunk debt into a unit.
 
     python3 Decompile/tools/rebuild/unit_assembly.py --unit GMatrix2D.cpp
     python3 Decompile/tools/rebuild/unit_assembly.py --unit GMatrix2D.cpp --dry-run

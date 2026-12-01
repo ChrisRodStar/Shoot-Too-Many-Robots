@@ -23,10 +23,9 @@ export.
 | Functions with string references | **4,314** |
 | Call edges recorded | **81,390** |
 | Medium/high name suggestions | **4,026** |
-| Byte-verified functions | **12,061** (161,086 bytes) |
-| In a real unit (`src/rebuild/`) | **7** (184 bytes, `GMatrix2D.cpp`) |
-| C-attributed verified bytes | **69,828** |
-| Unit coverage (the headline) | **184 / 5,601,322 bytes (0.003%)** |
+| Unit registry (`config/matched.json`) | **17** (1,295 bytes, all member functions) |
+| Legacy archive (`../legacy`, git-ignored) | **12,054** (160,822 bytes, not verified here) |
+| Unit coverage (the headline) | **1,295 / 5,601,322 bytes (0.023%)** |
 | Compiler | MSVC 2008 SP1 + RTM, under Wine/Docker |
 | Steam `.bind` packer stubs excluded | 6 |
 

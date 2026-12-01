@@ -33,6 +33,10 @@ is the test; `lint_source.py` is the standard.
   [`Decompile/docs/MATCHING.md`](Decompile/docs/MATCHING.md).
 - A function is only "matched" if it is in `Decompile/config/matched.json` and
   passes `Decompile/tools/match/verify.py`. Never claim otherwise.
+- `Decompile/config/matched.json` is the unit registry and the whole project.
+  The old shard matches and sources were moved to `legacy/` at the repository
+  root, which is git-ignored and never verified here. `verify.py` checks only
+  the unit registry; never submit assembly into it.
 - Matching is not enough. New code must also pass
   [`Decompile/tools/match/lint_source.py`](Decompile/tools/match/lint_source.py):
   no assembly, no codegen steering, no decompiler leftovers, no hard-coded image

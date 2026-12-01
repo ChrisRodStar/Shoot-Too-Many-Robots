@@ -4,8 +4,8 @@
 This is the working loop, not a benchmark. For each target it asks the served
 model for a few source shapes, refuses anything the standards lint rejects,
 compiles each survivor with MSVC 2008, and lets `submit.py` decide. A body that
-matches is copied into `src/matched/engine/auto_<addr>.c` and its fragment is
-merged, so the registry only ever gains verified code.
+matches is appended to the address's unit file in `src/rebuild/` and its
+fragment is merged, so the registry only ever gains verified code.
 
     python3 Decompile/tools/rebuild/iterate.py --unit GMatrix2D.cpp --limit 10
 
@@ -38,7 +38,6 @@ import unitfile  # noqa: E402
 UNITS = DEC / "config/units.json"
 REG = DEC / "config/matched.json"
 FUNCS = DEC / "build/game/functions.jsonl"
-SHARDS = DEC / "src/matched/engine"
 SCRATCH = DEC / "work/dev/scratch/iterate"
 FRAGMENTS = REPO / "work/dev/match"
 

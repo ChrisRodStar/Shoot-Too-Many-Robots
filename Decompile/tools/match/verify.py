@@ -33,6 +33,8 @@ from compare import compare_one, norm_addr  # noqa: E402
 from pe import PE  # noqa: E402
 from symbols import Resolver  # noqa: E402
 
+DEFAULT_CONFIG = ROOT / "config/matched.json"
+
 
 def object_name(source: str) -> str:
     return "work/match/obj/" + source.rsplit("/", 1)[-1].rsplit(".", 1)[0] + ".obj"
@@ -41,7 +43,7 @@ def object_name(source: str) -> str:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--config", default=str(ROOT / "config/matched.json"))
+    ap.add_argument("--config", default=str(DEFAULT_CONFIG))
     ap.add_argument("--image", default=str(REPO / "work/inputs/exe/ShootManyRobots.exe"))
     ap.add_argument("--no-build", action="store_true")
     ap.add_argument("--units", default=str(ROOT / "build/game/units.json"))

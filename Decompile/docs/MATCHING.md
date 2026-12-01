@@ -118,7 +118,7 @@ the per-function address list; the comparator uses addresses, not file order.
 # 1. pick a bank and find its boundaries
 python3 Decompile/tools/decompile.py unit 0
 
-# 2. rewrite one function in src/matched/... (the generated banks are never
+# 2. rewrite one function in src/rebuild/... (the generated banks are never
 #    edited in place), then register it in config/matched.json
 
 # 3. compile every registered function and compare it byte for byte

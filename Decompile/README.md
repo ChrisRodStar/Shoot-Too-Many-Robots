@@ -18,15 +18,17 @@ to play it, and nothing here is playable.
 > deleting destructors at slot 0 and 141 constructors/destructors separated by
 > RTTI store order), and 132 from RPC registration. The other 42,688 are
 > `FUN_` placeholders. The 6 Steam-packer stubs in `.bind` are deliberately
-> excluded. **12,061 functions (161,086 verified bytes, 2.9% of `.text`) have
-> been rebuilt byte-identical** with MSVC 2008, which runs under Wine/Docker.
-> Of the matched bytes, 91,258 are compiler-generated funclet and thunk debt;
-> 69,828 are C-attributed. **New work is unit-first:** `start.py` picks an
-> inferred unit, `src/rebuild/<Unit>.cpp` is the only place a new match may
-> land, and the headline is unit coverage (184 bytes in 1 unit today), not
-> registry length. See [docs/UNITS.md](docs/UNITS.md),
-> [docs/AGENT-WORKFLOW.md](docs/AGENT-WORKFLOW.md), [docs/STATUS.md](docs/STATUS.md),
-> [docs/FINDINGS.md](docs/FINDINGS.md) and [docs/MSVC2008.md](docs/MSVC2008.md).
+> excluded. **17 functions (1,295 verified bytes) now live in real translation
+> units** — `src/rebuild/GMatrix2D.cpp`, 17/21 functions — and pass every
+> standard, rebuilt byte-identical with MSVC 2008 under Wine/Docker. The older
+> per-function shards (12,054 functions, 160,822 bytes, 91,258 of them
+> asm/funclet/thunk) were moved to the git-ignored `legacy/` directory at the
+> repo root: `verify.py` checks only the unit registry. **New work is
+> unit-first:** `start.py` picks an inferred unit, `src/rebuild/<Unit>.cpp` is
+> the only place a new match may land, and the headline is unit coverage. See
+> [docs/UNITS.md](docs/UNITS.md), [docs/AGENT-WORKFLOW.md](docs/AGENT-WORKFLOW.md),
+> [docs/STATUS.md](docs/STATUS.md), [docs/FINDINGS.md](docs/FINDINGS.md) and
+> [docs/MSVC2008.md](docs/MSVC2008.md).
 
 ---
 
@@ -45,8 +47,8 @@ to play it, and nothing here is playable.
 | `build/game/vtable_names.csv` | Remaining `Class::vfunc_N` proposals (empty once applied) |
 | `build/game/names_applied.csv` | Audit log of every applied name and its provenance |
 | `build/game/suggested_names.csv` | 4,026 string-derived name suggestions |
-| `src/matched/` | Legacy staging: verified bodies in per-worker shards (drain into units) |
 | `src/rebuild/` | Real translation units; the only place a new match may land |
+| `../legacy/` | Archived shard matches and sources from the old approach (git-ignored) |
 | `include/rebuild/` | Hand-written shared headers (`include/game/` is generated) |
 | `config/recipe.json` | Build recipe: unit source, flags and functions |
 | `config/units.json` | Inferred source-unit map (planning artifact) |
@@ -66,9 +68,9 @@ to play it, and nothing here is playable.
 | `docs/` | [Agent workflow](docs/AGENT-WORKFLOW.md), [method](docs/METHOD.md), [status](docs/STATUS.md), [findings](docs/FINDINGS.md), [matching](docs/MATCHING.md), [MSVC 2008](docs/MSVC2008.md), [units](docs/UNITS.md), [rebuild](docs/REBUILD.md), [roadmap](docs/ROADMAP.md) |
 
 Generated output is intentionally kept out of Git: `src/game/`, `build/`,
-`include/game/` and `share/` are ignored. `src/matched/` is tracked because it
-is hand-written and byte-verified. The tracked part is the pipeline, the small
-config and the docs; anyone with the game can regenerate the reference tree.
+`include/game/`, `share/` and the root `legacy/` archive are ignored. The
+tracked part is the unit pipeline, the small config, the real units and the
+docs; anyone with the game can regenerate the reference tree.
 
 ---
 
@@ -206,24 +208,25 @@ compilers are installed; see [docs/MSVC2008.md](docs/MSVC2008.md).
 python3 Decompile/tools/match/verify.py
 ```
 
-Current registry: **12,061/12,061 functions, 161,086 verified bytes** (2.9% of
-`.text`), with relocations resolved through callee addresses, the import IAT,
-validated data pointers and per-entry C++ method targets.
+Current registry (`config/matched.json`): **17/17 functions, 1,295 verified
+bytes**, every one of them a member function inside its real unit and clean
+under the standards. `verify.py` also checks the frozen
+`legacy/` at the repo root (12,054 functions, 160,822 bytes), which is
+git-ignored and not verified here.
 
-The function count (26%) and the byte count (2.9%) diverge because the registry
-is dominated by small bodies: 1,846 of the C-attributed matches are under 16
-bytes. Use `tools/match/coverage.py` for bytes, unit coverage and assembly
-debt, `tools/rebuild/report.py` for the size-band and per-unit breakdown, and
+Use `tools/match/coverage.py` for unit coverage and legacy debt,
+`tools/rebuild/report.py` for the size-band and per-unit breakdown, and
 `tools/rebuild/start.py` for the next unit.
 
 Rebuild status:
 
 - **524 inferred named units**, plus 186 `misc/<bank>` fallbacks (no PDB; names
   and the call graph are the evidence).
-- Unit coverage: **184 bytes in 1 unit** (`src/rebuild/GMatrix2D.cpp`, 7 of 21
-  functions). That is the number to grow.
-- Compiler-generated debt: 9,886 entries, 91,258 bytes (`asm_verified`,
-  funclet, thunk kinds); it is legacy, never accepted as new work.
+- Unit coverage: **1,295 bytes in 1 unit** (`src/rebuild/GMatrix2D.cpp`, 17 of
+  21 functions). That is the number to grow.
+- Legacy debt: 12,054 shard entries, 160,822 bytes, 91,258 of them
+  `asm_verified`/funclet/thunk; archived in git-ignored `legacy/`, never accepted
+  as new work.
 
 A useful warning from the same harness: clang encodes `xor eax,eax` as
 `31 c0`, the game's MSVC 2008 build as `33 c0`, so only the original compiler
