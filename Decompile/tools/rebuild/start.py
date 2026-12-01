@@ -20,6 +20,7 @@ written, so an agent never has to pick addresses by eye.
 from __future__ import annotations
 
 import argparse
+import csv
 import datetime as _dt
 import json
 import subprocess
@@ -34,6 +35,7 @@ sys.path.insert(0, str(HERE))
 import unitfile  # noqa: E402
 
 FUNCS = DEC / "build/game/functions.jsonl"
+VTABLES = DEC / "build/game/vtables.csv"
 OUT = REPO / "work/dev/units"
 VERIFY = DEC / "tools/match/verify.py"
 
@@ -52,6 +54,17 @@ def load_functions() -> dict[str, dict]:
 
 def slug(unit_name: str) -> str:
     return Path(unit_name).with_suffix("").as_posix().replace("/", "__")
+
+
+def load_vtables() -> dict[str, list[dict]]:
+    """Class -> its RTTI vtables; the layout evidence a missing header needs."""
+    out: dict[str, list[dict]] = {}
+    if not VTABLES.is_file():
+        return out
+    for row in csv.DictReader(VTABLES.open()):
+        out.setdefault(row["class"], []).append(
+            {"vtable": row["vtable"], "slots": int(row["slots"])})
+    return out
 
 
 def unit_stats(unit: dict, reg_by_addr: dict, rows: dict) -> dict:
@@ -127,6 +140,7 @@ def write_unit_artifacts(stats: dict, targets: list[dict], reg: dict) -> dict:
         "source": src,
         "header": {"path": str(stats["header"].relative_to(REPO)),
                    "exists": stats["header_exists"]},
+        "header_evidence": {"vtables": stats.get("vtables", [])},
         "totals": {k: stats[k] for k in (
             "functions", "bytes", "matched_functions", "matched_c_functions",
             "matched_bytes", "matched_c_bytes", "left_bytes", "percent")},
@@ -168,12 +182,17 @@ def brief(stats: dict, targets: list[dict], plan: dict) -> str:
         "",
     ]
     if not stats["header_exists"]:
+        vt = plan["header_evidence"]["vtables"]
+        evidence = ("  RTTI evidence: " + ", ".join(
+            f"{v['vtable']} ({v['slots']} slots)" for v in vt)) if vt else \
+            "  No RTTI vtable for this class; use this-offset and callee evidence."
         lines += [
             "TASK 0 — THE HEADER",
             f"  include/rebuild/{Path(stats['name']).stem}.h does not exist. Build it",
             "  first from RTTI, vtable and this-offset evidence; a member function",
             "  cannot be written correctly without its layout. Record provenance in",
             "  the header comment, one line per proving function.",
+            evidence,
             "",
         ]
     lines.append(f"NEXT TARGETS ({len(targets)}, largest first)")
@@ -205,6 +224,18 @@ def brief(stats: dict, targets: list[dict], plan: dict) -> str:
     return "\n".join(lines)
 
 
+def git_dirty(paths: list[str]) -> list[str]:
+    """Uncommitted lines for these paths; another session may own the unit."""
+    res = subprocess.run(["git", "-C", str(REPO), "status", "--porcelain", "--", *paths],
+                         capture_output=True, text=True)
+    return [line for line in res.stdout.splitlines() if line.strip()]
+
+
+def unit_paths(stats: dict) -> list[str]:
+    return [f"Decompile/{unitfile.unit_source(stats['name'])}",
+            str(stats["header"].relative_to(REPO))]
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -217,6 +248,8 @@ def main() -> int:
     ap.add_argument("--top", type=int, default=10, help="units to list when ranking")
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--no-write", action="store_true", help="do not create the unit file")
+    ap.add_argument("--allow-dirty", action="store_true",
+                    help="allow a unit whose source/header has uncommitted changes")
     ap.add_argument("--verify", action="store_true", help="run the unit verify after writing")
     args = ap.parse_args()
 
@@ -233,6 +266,8 @@ def main() -> int:
         if not args.all and s["name"].startswith("misc/"):
             continue
         if not args.cold and s["matched_c_functions"] == 0:
+            continue
+        if not args.allow_dirty and git_dirty(unit_paths(s)):
             continue
         s["score"] = score(s)
         ranked.append(s)
@@ -252,10 +287,13 @@ def main() -> int:
             raise SystemExit(f"unknown unit {args.unit!r}")
     else:
         if not ranked:
-            raise SystemExit("no unit has a seed; run with --cold to start a header")
+            raise SystemExit(
+                "no clean unit has a seed; units with uncommitted changes are "
+                "skipped (--allow-dirty), and --cold starts a header-only unit")
         chosen = ranked[0]
 
     targets = target_rows(chosen, rows, reg_by_addr, args.limit)
+    chosen["vtables"] = load_vtables().get(Path(chosen["name"]).stem, [])
     if not args.no_write:
         unitfile.ensure_unit(chosen["name"])
     plan = write_unit_artifacts(chosen, targets, reg)
@@ -263,6 +301,13 @@ def main() -> int:
     if args.json:
         print(json.dumps(plan, indent=2))
     else:
+        dirty_lines = git_dirty(unit_paths(chosen))
+        if dirty_lines:
+            print("WARNING: this unit has uncommitted changes; another session "
+                  "may own it.\n")
+            for line in dirty_lines[:4]:
+                print("  " + line)
+            print("  pass --allow-dirty to claim it, or pick another unit.\n")
         print(brief(chosen, targets, plan))
         if not args.unit and len(ranked) > 1:
             print("\nNEXT UNITS")

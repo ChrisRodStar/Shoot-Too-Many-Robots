@@ -35,7 +35,9 @@ python3 Decompile/tools/match/verify.py
 shared header and at least one verified seed, creates `src/rebuild/<Unit>`, and
 writes `work/dev/units/<slug>/plan.json`, a per-unit `matched.json` for
 `verify.py --config`, and the printed brief. The brief lists the next targets,
-the header status and the exact commands.
+the header status, the RTTI vtables for a missing header, and the exact
+commands. Units whose source or header has uncommitted changes are skipped, so
+two sessions do not collide; `--allow-dirty` overrides that.
 
 The rules that make this a codebase rather than a registry:
 
