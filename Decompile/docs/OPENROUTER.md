@@ -63,10 +63,11 @@ It picks six unclaimed units, records them under `work/dev/claims/`, alternates
 `SMR_AGENT_ID`, `SMR_OPENROUTER_KEY_LABEL` and `SMR_OPENROUTER_MODEL`.
 
 When the workers are T3 Code threads, set each thread's model at creation to
-`openrouter` / `particle-ai/particle-1:free`. A thread created without a target
-inherits the orchestrator's model, which may be a paid one; setting
-`SMR_OPENROUTER_MODEL` only covers the tool calls inside the thread, not the
-agent turns themselves.
+provider `opencode` and model `openrouter/particle-ai/particle-1:free`. OpenCode
+holds both accounts, so the agent turns rotate there. A thread created without
+a target inherits the orchestrator's model; setting `SMR_OPENROUTER_MODEL` only
+covers the tool calls inside the thread, not the agent turns. Run
+`slots.py --rebalance` before a wave so tool calls use an account with quota.
 `--dry-run` prints the plan without claiming. Release a unit when it is
 committed:
 

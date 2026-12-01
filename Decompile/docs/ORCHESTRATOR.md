@@ -9,11 +9,13 @@ scoped and moving, and to merge what they produce.
 | Role | T3 model |
 | --- | --- |
 | Orchestrator SMR | `opencode` / `openrouter/deepseek/deepseek-v4.1-flash-1017` |
-| Worker | `openrouter` / `particle-ai/particle-1:free` |
+| Worker | `opencode` / `openrouter/particle-ai/particle-1:free` |
 
-The worker model must be set on the **thread target at creation**. Setting
-`SMR_OPENROUTER_MODEL` only changes the tool calls inside the thread, not the
-agent turns.
+The worker model must be set on the **thread target at creation** as provider
+`opencode`, model `openrouter/particle-ai/particle-1:free`. OpenCode holds both
+OpenRouter accounts, so agent turns do not depend on the single T3 `openrouter`
+provider token. `SMR_OPENROUTER_MODEL` only changes the tool calls inside the
+thread, not the agent turns.
 
 ## Slots
 
@@ -23,6 +25,7 @@ generation; the next chat for that slot is `worker-N · <Unit>.cpp · r<generati
 
 ```sh
 python3 Decompile/tools/rebuild/slots.py --init 6
+python3 Decompile/tools/rebuild/slots.py --rebalance   # accounts with quota left
 python3 Decompile/tools/rebuild/slots.py --status
 python3 Decompile/tools/rebuild/slots.py --assign 3 Player.cpp --thread <t3-thread-id>
 python3 Decompile/tools/rebuild/slots.py --settle 3

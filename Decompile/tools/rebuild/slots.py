@@ -77,6 +77,30 @@ def slot(data: dict, number: int) -> dict:
     raise SystemExit(f"no slot {number}")
 
 
+def available_labels() -> list[str]:
+    """Accounts that still have free requests, from the cached quota."""
+    quota = REPO / "work/dev/quota.json"
+    if quota.is_file():
+        try:
+            data = json.loads(quota.read_text())
+        except Exception:
+            data = {}
+        labels = [a["label"] for a in data.get("accounts", [])
+                  if a.get("ok") and int(a.get("remaining") or 0) > 0]
+        if labels:
+            return labels
+    return ["acct1", "acct2"]
+
+
+def rebalance() -> dict:
+    data = load()
+    labels = available_labels()
+    for index, record in enumerate(data["slots"]):
+        record["account"] = labels[index % len(labels)]
+    save(data)
+    return data
+
+
 def allowed_paths(unit: str) -> list[str]:
     stem = Path(unit).stem
     return [f"Decompile/src/rebuild/{unit}",
@@ -143,11 +167,15 @@ def main() -> int:
     ap.add_argument("--thread", default="", help="T3 thread id for --assign")
     ap.add_argument("--settle", type=int, metavar="SLOT")
     ap.add_argument("--audit", action="store_true")
+    ap.add_argument("--rebalance", action="store_true",
+                    help="point idle slots at accounts that still have quota")
     ap.add_argument("--status", action="store_true")
     ap.add_argument("--json", action="store_true")
     args = ap.parse_args()
 
-    if args.init:
+    if args.rebalance:
+        data = rebalance()
+    elif args.init:
         data = init(args.init)
     elif args.assign:
         number, unit = int(args.assign[0]), args.assign[1]
