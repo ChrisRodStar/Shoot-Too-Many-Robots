@@ -42,15 +42,41 @@ struct SixPackGameFlow {
 
 extern SixPackGameFlow *g_gameFlow;
 
+/* The world's sub-state at world+0x192c; vfunc_11 asks whether it is active. */
+struct SixPackWorldState {
+    bool IsActive();                     /* 0x0044c620 */
+};
+
 struct SixPackWorld {
-    char pad_0000[0x1cf8];
+    char pad_0000[0x192c];
+    SixPackWorldState state_192c;        /* +0x192c, vfunc_11 */
+    char pad_192d[0x1948 - 0x192d];
+    char field_1948;                     /* vfunc_11, passed to a slot */
+    char pad_1949[0x1cf8 - 0x1949];
     float field_1cf8;                    /* vfunc_35 */
     float field_1cfc;
 };
 
+/* A pooled handle list: vfunc_49 releases each of this unit's fifteen lists,
+ * and a list is 0x20 bytes with its owning pointer at +0x10. */
+struct SixPackHandleList {
+    char pad_0000[0x10];
+    void *field_10;
+    char pad_0014[0x20 - 0x14];
+    void Clear(int mode);                /* 0x00722840 */
+    void ClearHandle(short handle);      /* 0x007228c0 */
+};
+
+struct SixPackOwnerComponent {
+    void **vtable;                       /* +0x00 */
+    char pad_0004[0xd8 - 0x04];
+    void *field_d8;                      /* +0xd8, vfunc_11 */
+};
+
 struct SixPackOwner {
     void **vtable;                       /* +0x00 */
-    char pad_0004[0x114 - 0x04];
+    SixPackOwnerComponent *field_04;     /* +0x04, vfunc_11 */
+    char pad_0008[0x114 - 0x08];
     SixPackWorld *world;                 /* +0x114, vfunc_35 */
 };
 
@@ -63,7 +89,7 @@ class RobotBehaviorSixPack {
     virtual void vfunc_04();
     virtual void vfunc_05();
     virtual void vfunc_06();
-    virtual void vfunc_07();
+    virtual void vfunc_07(float param);
     virtual void vfunc_08();
     virtual void vfunc_09();
     virtual void vfunc_10();
@@ -75,7 +101,7 @@ class RobotBehaviorSixPack {
     virtual void vfunc_16();
     virtual void vfunc_17(unsigned int state);
     virtual void vfunc_18();
-    virtual void vfunc_19();
+    virtual void vfunc_19(int unused);
     virtual void vfunc_20();
     virtual void vfunc_21();
     virtual void vfunc_22();
@@ -113,12 +139,28 @@ class RobotBehaviorSixPack {
     /* 0x00542a50 reads this unit's leg lists, so it is a member helper. */
     void sub_00542a50(int enable);
 
+    /* The out-of-line destructor body at 0x005439c0; slot 0 of the vtable is
+     * the scalar deleting destructor, 0x00546740. */
+    void sub_005439c0();
+    void *vfunc_00(unsigned int flags);
+
     /* State-word refreshers driven by vfunc_18; each switches on the new
      * value and tears down the old one. */
     void sub_00541710(unsigned int current, unsigned int previous);
     void sub_00543240(unsigned int current, unsigned int previous);
     void sub_00541870(unsigned int current, unsigned int previous);
     void sub_00541940(unsigned int current, unsigned int previous);
+
+    /* Per-frame update chain of vfunc_07; the base behaviour runs first, then
+     * the idle branch or this unit's state refresh, then two follow-ups. */
+    void sub_0055b4b0(float param);
+    void sub_00543ee0(float param);
+    void sub_00545b90(float param);
+    void sub_00543b80(float param);
+    void sub_0055b3d0();                 /* base behaviour's vfunc_49 */
+    void sub_0055b410();                 /* base behaviour's vfunc_11 */
+    void sub_005429a0();                 /* vfunc_11 */
+    void sub_00540650();                 /* vfunc_11 */
 
     /* +0x04..+0x1b are exercised only outside this unit's bodies. */
     char pad_0004[0x1c - 0x04];
@@ -127,4 +169,28 @@ class RobotBehaviorSixPack {
     char pad_0024[0x6c - 0x24];
     SixPackOwner *m_owner;               /* +0x6c, vfunc_35 */
     float m_targetPosition[3];           /* +0x70, vfunc_34 */
+    char pad_007c[0x122 - 0x7c];
+    unsigned short m_122;                /* +0x122, vfunc_11 */
+    unsigned short m_124;                /* +0x124, vfunc_11 */
+    char pad_0126[0x128 - 0x126];
+    unsigned short m_128;                /* +0x128, vfunc_11 */
+    unsigned short m_12a;                /* +0x12a, vfunc_11 */
+    char pad_012c[0x384 - 0x12c];
+    SixPackHandleList m_list384;         /* +0x384, vfunc_49 */
+    SixPackHandleList m_list3a4;         /* +0x3a4, vfunc_49 */
+    unsigned short m_handle3c4;          /* +0x3c4, vfunc_49 */
+    char pad_03c6[0x3c8 - 0x3c6];
+    SixPackHandleList m_list3c8;         /* +0x3c8, vfunc_49 */
+    SixPackHandleList m_list3e8;         /* +0x3e8, vfunc_49 */
+    SixPackHandleList m_list408;         /* +0x408, vfunc_49 */
+    SixPackHandleList m_list428;         /* +0x428, vfunc_49 */
+    SixPackHandleList m_list448;         /* +0x448, vfunc_49 */
+    SixPackHandleList m_list468;         /* +0x468, vfunc_49 */
+    SixPackHandleList m_list488;         /* +0x488, vfunc_49 */
+    SixPackHandleList m_list4a8;         /* +0x4a8, vfunc_49 */
+    SixPackHandleList m_list4c8;         /* +0x4c8, vfunc_49 */
+    SixPackHandleList m_list4e8;         /* +0x4e8, vfunc_49 */
+    SixPackHandleList m_list508;         /* +0x508, vfunc_49 */
+    SixPackHandleList m_list528;         /* +0x528, vfunc_49 */
+    SixPackHandleList m_list548;         /* +0x548, vfunc_49 */
 };

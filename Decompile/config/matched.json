@@ -23,6 +23,23 @@
       "unit": "GMatrix2D.cpp"
     },
     {
+      "address": "0x004287d0",
+      "size": 18,
+      "symbol": "?ClientUpdateQoSConnections@SomervilleGameApp@@QAEXXZ",
+      "source": "src/rebuild/SomervilleGameApp.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "SomervilleGameApp.cpp",
+      "relocations": {
+        "?DAT_00ada020@@3PAXA": "0x00ada020"
+      }
+    },
+    {
       "address": "0x00428850",
       "size": 5,
       "symbol": "?vfunc_30@SomervilleGameApp@@QAEXXZ",
@@ -198,6 +215,51 @@
         "?GetY@GridCell@@QAEHXZ": "0x0049f0a0",
         "?DAT_00adad00@@3PAXA": "0x00adad00"
       }
+    },
+    {
+      "address": "0x0042c4c0",
+      "size": 17,
+      "symbol": "?vfunc_09@SomervilleGameApp@@QAEXXZ",
+      "source": "src/rebuild/SomervilleGameApp.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "SomervilleGameApp.cpp"
+    },
+    {
+      "address": "0x0042dcf0",
+      "size": 42,
+      "symbol": "?vfunc_11@SomervilleGameApp@@QAEXXZ",
+      "source": "src/rebuild/SomervilleGameApp.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "SomervilleGameApp.cpp",
+      "relocations": {
+        "?IsPresent@InputDevice@@QAE_NXZ": "0x00714e50"
+      }
+    },
+    {
+      "address": "0x0043fbd0",
+      "size": 15,
+      "symbol": "?ClientLevelCompleted@SomervilleGameApp@@QAEXD@Z",
+      "source": "src/rebuild/SomervilleGameApp.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "SomervilleGameApp.cpp"
     },
     {
       "address": "0x00447fe0",
@@ -1166,6 +1228,24 @@
       "unit": "RobotBehaviorSixPack.cpp"
     },
     {
+      "address": "0x0053fd00",
+      "size": 39,
+      "symbol": "?vfunc_19@RobotBehaviorSixPack@@UAEXH@Z",
+      "source": "src/rebuild/RobotBehaviorSixPack.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "RobotBehaviorSixPack.cpp",
+      "relocations": {
+        "?IsIdle@SixPackGameFlow@@QAE_NXZ": "0x00717710",
+        "?g_gameFlow@@3PAUSixPackGameFlow@@A": "0x00af27a0"
+      }
+    },
+    {
       "address": "0x0053fd30",
       "size": 44,
       "symbol": "?vfunc_17@RobotBehaviorSixPack@@UAEXI@Z",
@@ -1212,6 +1292,46 @@
       "unit": "RobotBehaviorSixPack.cpp",
       "relocations": {
         "?sub_00542a50@RobotBehaviorSixPack@@QAEXH@Z": "0x00542a50"
+      }
+    },
+    {
+      "address": "0x00546020",
+      "size": 89,
+      "symbol": "?vfunc_07@RobotBehaviorSixPack@@UAEXM@Z",
+      "source": "src/rebuild/RobotBehaviorSixPack.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "RobotBehaviorSixPack.cpp",
+      "relocations": {
+        "?IsIdle@SixPackGameFlow@@QAE_NXZ": "0x00717710",
+        "?g_gameFlow@@3PAUSixPackGameFlow@@A": "0x00af27a0",
+        "?sub_0055b4b0@RobotBehaviorSixPack@@QAEXM@Z": "0x0055b4b0",
+        "?sub_00543ee0@RobotBehaviorSixPack@@QAEXM@Z": "0x00543ee0",
+        "?sub_00545b90@RobotBehaviorSixPack@@QAEXM@Z": "0x00545b90",
+        "?sub_00543b80@RobotBehaviorSixPack@@QAEXM@Z": "0x00543b80"
+      }
+    },
+    {
+      "address": "0x00546740",
+      "size": 30,
+      "symbol": "?vfunc_00@RobotBehaviorSixPack@@QAEPAXI@Z",
+      "source": "src/rebuild/RobotBehaviorSixPack.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "RobotBehaviorSixPack.cpp",
+      "relocations": {
+        "?sub_005439c0@RobotBehaviorSixPack@@QAEXXZ": "0x005439c0",
+        "sub_00821090": "0x00821090"
       }
     },
     {

@@ -156,6 +156,47 @@ class RendererGlobal {
     VisibilityList *m_visibility;   /* +0x98 */
 };
 
+/* The 4-byte value that sub_00429f00 and sub_0042c1e0 take by value. Retail
+ * builds it in the argument slot and leaves its destruction to the callee, so
+ * it is a small class rather than a plain int; sub_0042c1e0 compares the field
+ * with 3, which fits a player slot. */
+class PlayerSlot {
+ public:
+    PlayerSlot(unsigned int index) : m_index(index) {}
+    PlayerSlot(const PlayerSlot &other) : m_index(other.m_index) {}
+    ~PlayerSlot() {}
+    unsigned int m_index;
+};
+
+/* Type of the 4-byte object vfunc_11 keeps alive across the call: zero
+ * initialized, and FUN_00714e50 is asked about it with this in ECX. */
+class InputDevice {
+ public:
+    bool IsPresent();      /* 0x00714e50 */
+    unsigned int m_index;
+};
+
+/* Type of the global at 0x00ada020. ClientUpdateQoSConnections forwards to the
+ * object's +0x34 vtable slot when the pointer is non-null. The class name and
+ * the slots before 13 are not recovered; the layout only fixes that slot. */
+class QoSConnectionManager {
+ public:
+    virtual void slot_00();
+    virtual void slot_01();
+    virtual void slot_02();
+    virtual void slot_03();
+    virtual void slot_04();
+    virtual void slot_05();
+    virtual void slot_06();
+    virtual void slot_07();
+    virtual void slot_08();
+    virtual void slot_09();
+    virtual void slot_10();
+    virtual void slot_11();
+    virtual void slot_12();
+    virtual void UpdateConnections();
+};
+
 class SomervilleGameApp : public GameApp {
  public:
     /* vtable slots 1..31 (slot 0 is the destructor). */
@@ -189,6 +230,13 @@ class SomervilleGameApp : public GameApp {
     void vfunc_29(unsigned int);
     void vfunc_30();
     void vfunc_31();
+
+    /* Retail members reached from vfunc_09 and vfunc_11; bound by relocation.
+     * sub_00429f00 writes the +0x09 flag through this, sub_0042c1e0 walks the
+     * lobby state and takes the player slot by value. */
+    void sub_00429f00(PlayerSlot slot, char flag);
+    unsigned int sub_0042c1e0(PlayerSlot slot, char flag);
+    void sub_0043f670(int level);
 
     void ClientExitToLobby();
     void ClientWaitInProgress();

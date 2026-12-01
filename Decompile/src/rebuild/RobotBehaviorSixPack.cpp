@@ -23,14 +23,19 @@ void RobotBehaviorSixPack::vfunc_17(unsigned int state) {
     vfunc_18();
 }
 
-void RobotBehaviorSixPack::vfunc_18() {
-    unsigned int previous = m_previousState;
-    unsigned int current = m_state;
-    m_previousState = current;
-    sub_00541710(current & 7, previous & 7);
-    sub_00543240((current >> 3) & 7, (previous >> 3) & 7);
-    sub_00541870((current >> 6) & 7, (previous >> 6) & 7);
-    sub_00541940((current >> 10) & 0xf, (previous >> 10) & 0xf);
+void RobotBehaviorSixPack::vfunc_19(int) {
+    if (!g_gameFlow->IsIdle() && m_state != m_previousState)
+        vfunc_18();
+}
+
+void RobotBehaviorSixPack::vfunc_07(float param) {
+    sub_0055b4b0(param);
+    if (g_gameFlow->IsIdle())
+        sub_00543ee0(param);
+    else
+        ((void (__thiscall *)(RobotBehaviorSixPack *, float))(*(void ***)this)[0x4c / 4])(this, param);
+    sub_00545b90(param);
+    sub_00543b80(param);
 }
 
 void RobotBehaviorSixPack::vfunc_31(unsigned char flags) {
@@ -44,4 +49,15 @@ void RobotBehaviorSixPack::vfunc_34(const float *value) {
     m_targetPosition[0] = value[0];
     m_targetPosition[1] = value[1];
     m_targetPosition[2] = value[2];
+}
+
+extern "C" void sub_00821090(void *block);
+
+void *RobotBehaviorSixPack::vfunc_00(unsigned int flags) {
+    sub_005439c0();
+    if (flags & 1) {
+        sub_00821090(this);
+        return this;
+    }
+    return this;
 }
