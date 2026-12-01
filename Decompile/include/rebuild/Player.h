@@ -1,0 +1,283 @@
+#pragma once
+
+/* Player: the local player character.
+ *
+ * The image has no PDB, so this layout is proven from the retail bodies and
+ * the RTTI vtables, one line per proving function. `m_fieldXX` means the
+ * offset is proven but the meaning is not yet; rename when a body shows it.
+ *
+ * RTTI evidence
+ *   0x009db57c  115-slot Player primary vtable; the constructor in
+ *               FUN_0048aeb0 stores it at Player+0x000
+ *   0x009db52c   19-slot ICampfireActor-in-Player vtable; the same constructor
+ *               stores it at Player+0x104, and slot 0 (0x00496b00) is the
+ *               adjustor thunk `sub ecx,0x104; jmp Player::vfunc_00`
+ *   0x009dfa74  Character vtable (104 slots); Player overrides slots 1,3,5..10
+ *
+ * Primary-vtable members proven by (address, slot)
+ *   0x00497650 vfunc_00     scalar deleting destructor: Destroy, then free
+ *   0x00763410 vfunc_01     tail-calls primary slot 15 (vptr[15])
+ *   0x00496a90 vfunc_03     returns 0x96
+ *   0x00496aa0 vfunc_08     m_field25 = true
+ *   0x00752be0 vfunc_10     returns &this[0x0c]
+ *   0x00487500 vfunc_14     m_owner = arg, then m_fieldb9c from the owner
+ *   0x004f2f40 vfunc_23     returns -1.0f
+ *   0x004ef810 vfunc_28     returns m_field84
+ *   0x004ef820 vfunc_29     returns m_field100
+ *   0x004f0520 vfunc_31     m_field100 = v, m_field84 = min(m_field84, v)
+ *   0x00483960 vfunc_36     m_levelStats.m_field10++ / m_field14 = 1
+ *   0x00496ab0 vfunc_39     m_field8c > 0.0f
+ *   0x00484850 vfunc_40     m_component164.Toggle()
+ *   0x00482820 vfunc_42     tail-calls Character::vfunc_42
+ *   0x00483ad0 vfunc_44     returns &m_body->m_field718
+ *   0x00483ae0 vfunc_45     returns &m_body->m_field724
+ *   0x00484140 vfunc_49     ++m_field120 when the argument is zero
+ *   0x00496af0 vfunc_53     returns (a != 0) + 7
+ *   0x004828f0 vfunc_54     switch 0..4 over m_stats.Get(10/12/0x15/0xf/9)
+ *   0x00482980 vfunc_55     m_stats.Get(0x1c)
+ *   0x004829a0 vfunc_56     m_field174 > FLT_EPSILON
+ *   0x00482990 vfunc_57     m_stats.Get(0x1b)
+ *   0x004829c0 vfunc_58     m_stats.Get(0x1d)
+ *   0x006a37b0 vfunc_61     empty, two 4-byte arguments
+ *   0x00496ad0 vfunc_64     returns m_flags92c & 1
+ *   0x004f0220 vfunc_65     owner->m_fieldbc->Set65(int, float)
+ *   0x004f0190 vfunc_66     owner->m_fieldbc->Set66(int, int)
+ *   0x004f01c0 vfunc_68     owner->m_fieldbc->Set68(int, int)
+ *   0x00483f30 vfunc_73     *a = m_stats.Get(0x22), *b = m_stats.Get(0x23)
+ *   0x004f2ed0 vfunc_77     returns 1.0f
+ *   0x004834d0 vfunc_84     m_field3c = 0.0f
+ *   0x004833d0 vfunc_87     m_equipped->GetKind() != 2
+ *   0x004833f0 vfunc_89     returns m_body->m_field224
+ *   0x00483400 vfunc_90     m_field5d ? 0 : m_body->m_field220
+ *   0x00484900 vfunc_93     Character object flags | 0x8800000
+ *   0x00496ae0 vfunc_98     returns 0.5f
+ *   0x00485460 vfunc_103    m_equipped->GetKind() == 0xb && m_field90f
+ *   0x004833c0 vfunc_114    m_field128 = 0
+ *
+ * ICampfireActor subobject (relative to Player+0x104)
+ *   0x00482390 vfunc_05     m_vec818 = in[0..2]
+ *   0x004823e0 vfunc_12     returns m_field824
+ *   0x004823f0 vfunc_13     m_field824 = argument
+ *   0x00482400 vfunc_10     empty
+ *
+ * Non-virtual members
+ *   0x0048f0f0 ClientDetachFromRobot        passes two argument addresses on
+ *   0x0048f640 ClientPlayBuffRunningOutEffect  index < 4
+ *   0x004919f0 ServerStartEquippingWeaponByIndex tail-calls the server path
+ */
+
+/* The ICampfireActor base subobject at Player+0x104 (its own 19-slot vtable
+ * 0x009db52c is stored there by the constructor). Offsets below are relative
+ * to that subobject:
+ *   0x00482360 vfunc_04   copies m_vec818 to the out pointer
+ *   0x00482390 vfunc_05   copies the in pointer to m_vec818
+ *   0x004823e0 vfunc_12   returns m_field824
+ *   0x004823f0 vfunc_13   m_field824 = argument
+ *   0x00482400 vfunc_10   empty
+ */
+class PlayerActor {
+ public:
+    void *m_vptr;                  // +0x000
+    char m_pad004[0x814];
+    float m_vec818[3];             // +0x818
+    int m_field824;                // +0x824
+    unsigned m_field828;           // +0x828
+    unsigned m_field82c;           // +0x82c
+
+    void vfunc_04(float *out);
+    void vfunc_05(const float *in);
+    void vfunc_10();
+    int vfunc_12();
+    void vfunc_13(int value);
+};
+
+/* The character body reached through Player+0x320. It is a large object; only
+ * the offsets the Player bodies touch are named. */
+class PlayerBody {
+ public:
+    char m_pad000[0x220];
+    float m_field220;              // +0x220 vfunc_90
+    float m_field224;              // +0x224 vfunc_89
+    char m_pad228[0x118];
+    float m_field340;              // +0x340 vfunc_105
+    char m_pad344[0x3c0];
+    int m_field704;                // +0x704 vfunc_96
+    int m_field708;                // +0x708 vfunc_96
+    char m_pad70c[0x0c];
+    int m_field718;                // +0x718 vfunc_44
+    char m_pad71c[0x08];
+    int m_field724;                // +0x724 vfunc_45/vfunc_105
+    float m_vec730[3];             // +0x730 vfunc_100
+};
+
+/* The server-side/progression block copied wholesale by
+ * ClientReceiveLevelStats and bumped by vfunc_36. */
+class PlayerLevelStats {
+ public:
+    char m_pad00[0x10];
+    int m_field10;                 // +0x7d8
+    char m_field14;                // +0x7dc
+    char m_pad15[0x2f];
+};
+
+/* Equipped-weapon object: 0x00588af0 loads the dword at +0x04. */
+class PlayerEquipped {
+ public:
+    int GetKind();
+    char m_pad00[4];
+    int m_kind;                    // +0x04
+};
+
+/* Attribute block at Player+0x9e4; 0x005921b0 takes the index in the
+ * argument and returns a float. */
+/* Move-authority messages (vfunc_36 reads the move type at header+0x10). */
+class PlayerMoveHeader {
+ public:
+    char m_pad00[0x10];
+    int m_type;                    // +0x10
+};
+
+class PlayerMoveMessage {
+ public:
+    char m_pad00[4];
+    PlayerMoveHeader *m_header;    // +0x04
+};
+
+class PlayerStats {
+ public:
+    float Get(int index);
+    char m_pad00[0x40];
+};
+
+/* Primary base (the Character subobject at Player+0; see the 0x009dfa74
+ * RTTI vtable). Only the entry points the Player bodies call directly are
+ * declared here; the shared Character layout lives elsewhere. */
+class PlayerCharacter {
+ public:
+    void Destroy();
+    unsigned GetObjectFlags();
+    void vfunc_42();
+    void DetachFromRobot(int *a, int *d);
+};
+
+/* Component reached through PlayerOwner+0xbc (vfunc_08/67..69). Its exact
+ * type is unproven; only the call shapes below are known. */
+class PlayerOwnerComponent {
+ public:
+    float Get67(int index);
+    bool Set66(int a, int b);
+    bool Set68(int a, int b);
+    bool Get69(int a, int b);
+    bool Set65(int a, float v);
+};
+
+/* The owner object stored at Player+0x004. */
+class PlayerOwner {
+ public:
+    void SetEnabled(int enabled);
+    void GetHandle(int *handle);
+    char m_pad000[0xbc];
+    PlayerOwnerComponent *m_fieldbc;  // +0x0bc
+};
+
+/* Small component subobject at Player+0x164. */
+class PlayerComponent164 {
+ public:
+    void Toggle();
+ private:
+    void *m_vptr;
+};
+
+class Player {
+ public:
+    void **vptr;                   // +0x000 primary vtable 0x009db57c
+    PlayerOwner *m_owner;          // +0x004 vfunc_14
+    char m_pad008[0x4];
+    int m_field0c;                 // +0x00c vfunc_10
+    char m_pad010[0x15];
+    bool m_field25;                // +0x025
+    char m_pad026[0x0e];
+    float m_field34;               // +0x034
+    float m_field38;               // +0x038
+    float m_field3c;               // +0x03c vfunc_84
+    char m_pad040[0x1d];
+    bool m_field5d;                // +0x05d vfunc_90
+    char m_pad05e[0x26];
+    float m_field84;               // +0x084 vfunc_28
+    char m_pad088[0x4];
+    float m_field8c;               // +0x08c vfunc_39
+    char m_pad090[0x70];
+    float m_field100;              // +0x100 vfunc_29
+    char m_pad104[0x1c];
+    int m_field120;                // +0x120 vfunc_49
+    char m_pad124[0x4];
+    int m_field128;                // +0x128 vfunc_114
+    char m_pad12c[0x38];
+    PlayerComponent164 m_component164; // +0x164
+    char m_pad168[0xc];
+    float m_field174;              // +0x174 vfunc_56
+    char m_pad178[0x1a8];
+    PlayerBody *m_body;            // +0x320
+    char m_pad324[0x468];
+    PlayerEquipped *m_equipped;    // +0x78c
+    char m_pad790[0x38];
+    PlayerLevelStats m_levelStats; // +0x7c8
+    char m_pad80c[0x103];
+    bool m_field90f;               // +0x90f vfunc_103
+    char m_pad910[0x1c];
+    unsigned m_flags92c;           // +0x92c vfunc_64
+    char m_pad930[0xb4];
+    PlayerStats m_stats;           // +0x9e4
+    char m_pada24[0x178];
+    int m_fieldb9c;                // +0xb9c vfunc_14
+
+    void vfunc_01();
+    void *vfunc_00(char flags);
+    void vfunc_14(PlayerOwner *owner);
+    void vfunc_16(void);
+    bool vfunc_65(int a, float v);
+    bool vfunc_66(int a, int b);
+    float vfunc_67(int index);
+    bool vfunc_68(int a, int b);
+    bool vfunc_69(int a, int b);
+    void vfunc_31(float v);
+    void vfunc_36(PlayerMoveMessage *msg);
+    int vfunc_03();
+    void vfunc_08();
+    int *vfunc_10();
+    float vfunc_23();
+    float vfunc_28();
+    float vfunc_29();
+    int vfunc_39();
+    void vfunc_40();
+    int vfunc_44();
+    int vfunc_45();
+    void vfunc_42();
+    void vfunc_49(int arg);
+    int vfunc_53(char a, int b);
+    float vfunc_54(int index);
+    float vfunc_55();
+    int vfunc_56();
+    float vfunc_57();
+    float vfunc_58();
+    void vfunc_61(int, int);
+    unsigned vfunc_64();
+    void vfunc_72(int *ints, float *a, float *b);
+    void vfunc_73(float *a, float *b);
+    float vfunc_77();
+    void vfunc_84();
+    bool vfunc_87();
+    float vfunc_89();
+    float vfunc_90();
+    unsigned vfunc_93();
+    int vfunc_96(int *out, char which);
+    float vfunc_98();
+    void vfunc_100(float *out);
+    int vfunc_103();
+    void vfunc_114();
+    void ClientDetachFromRobot(int a, int b, int c, int d, int e, int f);
+    void ClientPlayBuffRunningOutEffect(unsigned index);
+    void ServerStartEquippingWeaponByIndex();
+    void PlayBuffRunningOut(unsigned index);
+    void ServerStartEquippingWeapon();
+};

@@ -168,3 +168,16 @@ GMatrix2D &GMatrix2D::Append(const GMatrix2D &p) {
     m[1][2] = a[5] * p.m[1][1] + p.m[1][0] * a[2] + p.m[1][2];
     return *this;
 }
+
+/* Swap: exchange all six elements. Each pair gets its own scoped temporary;
+ * MSVC's stack allocator gives the first one the frame slot and reuses the
+ * dead argument home for the other five. */
+void GMatrix2D::Swap(GMatrix2D *other) {
+    { float t = m[0][0]; m[0][0] = other->m[0][0]; other->m[0][0] = t; }
+    { float t = m[0][1]; m[0][1] = other->m[0][1]; other->m[0][1] = t; }
+    { float t = m[0][2]; m[0][2] = other->m[0][2]; other->m[0][2] = t; }
+    { float t = m[1][0]; m[1][0] = other->m[1][0]; other->m[1][0] = t; }
+    { float t = m[1][1]; m[1][1] = other->m[1][1]; other->m[1][1] = t; }
+    { float t = m[1][2]; m[1][2] = other->m[1][2]; other->m[1][2] = t; }
+}
+

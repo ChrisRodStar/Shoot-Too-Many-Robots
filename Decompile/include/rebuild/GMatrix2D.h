@@ -1,5 +1,8 @@
 #pragma once
 
+#include "GPoint.h"
+#include "GRect.h"
+
 /* GMatrix2D: a 2x3 affine matrix, row-major.
  *
  * Provenance (all from the retail bodies, no guessing):
@@ -47,4 +50,26 @@ class GMatrix2D {
     double GetYScale() const;
     float GetMaxScale() const;
     void Format(char *out) const;
+
+    /* 0x00402340 ?Swap@GMatrix2D@@QAEXPAV1@@Z exchanges all six elements
+     * with the argument row by row (m00, m01, m02, m10, m11, m12). The
+     * mangled name takes a pointer, not a reference. */
+    void Swap(GMatrix2D *other);
+
+    /* 0x005dece0 ?TransformByInverse@GMatrix2D@@QBEXPAV?$GPoint@M@@ABV2@@Z
+     * maps a point through the inverse of this matrix: it copies this into a
+     * local, inverts a copy of that local into a second one, then applies the
+     * two coordinate rows with the translation column. */
+    void TransformByInverse(GPoint<float> *out, const GPoint<float> &in) const;
+
+    /* 0x005def80 ?EncloseTransform@GMatrix2D@@QBEXPAV?$GRect@M@@ABV2@@Z
+     * transforms the four corners of the input rectangle, seeds the output
+     * from the first corner and extends it to the min/max of the rest. */
+    void EncloseTransform(GRect<float> *out, const GRect<float> &in) const;
+
+    /* 0x005dedf0 has no retail symbol name (Ghidra FUN_005dedf0). It builds
+     * this matrix from the three-point frame in `from`, inverts it and appends
+     * the frame built from `to`; the placeholder name stays until a call site
+     * names it. */
+    GMatrix2D &FUN_005dedf0(const float *from, const float *to);
 };

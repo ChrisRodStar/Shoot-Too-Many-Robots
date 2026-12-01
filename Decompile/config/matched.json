@@ -9,6 +9,1318 @@
   ],
   "functions": [
     {
+      "address": "0x00402340",
+      "size": 123,
+      "symbol": "?Swap@GMatrix2D@@QAEXPAV1@@Z",
+      "source": "src/rebuild/GMatrix2D.cpp",
+      "kind": "swap",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "GMatrix2D.cpp"
+    },
+    {
+      "address": "0x00428850",
+      "size": 5,
+      "symbol": "?vfunc_30@SomervilleGameApp@@QAEXXZ",
+      "source": "src/rebuild/SomervilleGameApp.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "SomervilleGameApp.cpp"
+    },
+    {
+      "address": "0x00428990",
+      "size": 33,
+      "symbol": "?vfunc_16@SomervilleGameApp@@QAEXMI@Z",
+      "source": "src/rebuild/SomervilleGameApp.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "SomervilleGameApp.cpp",
+      "relocations": {
+        "?SetAim@AimTarget@@QAEXDMI@Z": "0x004b2f10"
+      }
+    },
+    {
+      "address": "0x004289c0",
+      "size": 33,
+      "symbol": "?vfunc_17@SomervilleGameApp@@QAEXMI@Z",
+      "source": "src/rebuild/SomervilleGameApp.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "SomervilleGameApp.cpp",
+      "relocations": {
+        "?SetAim@AimTarget@@QAEXDMI@Z": "0x004b2f10"
+      }
+    },
+    {
+      "address": "0x00428a40",
+      "size": 9,
+      "symbol": "?vfunc_20@SomervilleGameApp@@QAEXXZ",
+      "source": "src/rebuild/SomervilleGameApp.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "SomervilleGameApp.cpp"
+    },
+    {
+      "address": "0x00428a50",
+      "size": 6,
+      "symbol": "?vfunc_21@SomervilleGameApp@@QAEXXZ",
+      "source": "src/rebuild/SomervilleGameApp.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "SomervilleGameApp.cpp"
+    },
+    {
+      "address": "0x00428eb0",
+      "size": 6,
+      "symbol": "?ClientWaitInProgress@SomervilleGameApp@@QAEXXZ",
+      "source": "src/rebuild/SomervilleGameApp.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "SomervilleGameApp.cpp"
+    },
+    {
+      "address": "0x00428fb0",
+      "size": 39,
+      "symbol": "?ClientReceivePlayerCountForGameplayInitialization@SomervilleGameApp@@QAEXI@Z",
+      "source": "src/rebuild/SomervilleGameApp.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "SomervilleGameApp.cpp",
+      "relocations": {
+        "?NotifyPlayerCount@SessionEventSource@@QAEXH@Z": "0x0071d9f0",
+        "?DAT_00af298c@@3PAXA": "0x00af298c"
+      }
+    },
+    {
+      "address": "0x0042a190",
+      "size": 27,
+      "symbol": "?vfunc_05@SomervilleGameApp@@QAEXM@Z",
+      "source": "src/rebuild/SomervilleGameApp.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "SomervilleGameApp.cpp",
+      "relocations": {
+        "?SetDistance@VisibilityList@@QAEXM@Z": "0x00736aa0",
+        "?DAT_00af2418@@3PAXA": "0x00af2418"
+      }
+    },
+    {
+      "address": "0x0042ac50",
+      "size": 5,
+      "symbol": "?ClientExitToLobby@SomervilleGameApp@@QAEXXZ",
+      "source": "src/rebuild/SomervilleGameApp.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "SomervilleGameApp.cpp"
+    },
+    {
+      "address": "0x0042b400",
+      "size": 43,
+      "symbol": "?vfunc_24@SomervilleGameApp@@QAEXH@Z",
+      "source": "src/rebuild/SomervilleGameApp.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "SomervilleGameApp.cpp",
+      "relocations": {
+        "?IsActive@GlobalState@@QAE_NXZ": "0x00717710",
+        "?DAT_00af27a0@@3PAXA": "0x00af27a0"
+      }
+    },
+    {
+      "address": "0x0042b610",
+      "size": 58,
+      "symbol": "?vfunc_23@SomervilleGameApp@@QAEHH@Z",
+      "source": "src/rebuild/SomervilleGameApp.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "SomervilleGameApp.cpp",
+      "relocations": {
+        "?GetX@GridCell@@QAEHXZ": "0x0049f140",
+        "?GetY@GridCell@@QAEHXZ": "0x0049f0a0",
+        "?DAT_00adad00@@3PAXA": "0x00adad00"
+      }
+    },
+    {
+      "address": "0x00447fe0",
+      "size": 7,
+      "symbol": "?vfunc_14@SomervilleGameApp@@QAEMXZ",
+      "source": "src/rebuild/SomervilleGameApp.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "SomervilleGameApp.cpp"
+    },
+    {
+      "address": "0x00482390",
+      "size": 33,
+      "symbol": "?vfunc_05@PlayerActor@@QAEXPBM@Z",
+      "source": "src/rebuild/Player.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "Player.cpp"
+    },
+    {
+      "address": "0x004823e0",
+      "size": 7,
+      "symbol": "?vfunc_12@PlayerActor@@QAEHXZ",
+      "source": "src/rebuild/Player.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "Player.cpp"
+    },
+    {
+      "address": "0x004823f0",
+      "size": 13,
+      "symbol": "?vfunc_13@PlayerActor@@QAEXH@Z",
+      "source": "src/rebuild/Player.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "Player.cpp"
+    },
+    {
+      "address": "0x00482400",
+      "size": 1,
+      "symbol": "?vfunc_10@PlayerActor@@QAEXXZ",
+      "source": "src/rebuild/Player.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "Player.cpp"
+    },
+    {
+      "address": "0x00482820",
+      "size": 5,
+      "symbol": "?vfunc_42@Player@@QAEXXZ",
+      "source": "src/rebuild/Player.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "Player.cpp",
+      "relocations": {
+        "?vfunc_42@PlayerCharacter@@QAEXXZ": "0x004f0650"
+      }
+    },
+    {
+      "address": "0x004828f0",
+      "size": 116,
+      "symbol": "?vfunc_54@Player@@QAEMH@Z",
+      "source": "src/rebuild/Player.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "Player.cpp",
+      "relocations": {
+        "?Get@PlayerStats@@QAEMH@Z": "0x005921b0"
+      }
+    },
+    {
+      "address": "0x00482980",
+      "size": 14,
+      "symbol": "?vfunc_55@Player@@QAEMXZ",
+      "source": "src/rebuild/Player.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "Player.cpp",
+      "relocations": {
+        "?Get@PlayerStats@@QAEMH@Z": "0x005921b0"
+      }
+    },
+    {
+      "address": "0x00482990",
+      "size": 14,
+      "symbol": "?vfunc_57@Player@@QAEMXZ",
+      "source": "src/rebuild/Player.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "Player.cpp",
+      "relocations": {
+        "?Get@PlayerStats@@QAEMH@Z": "0x005921b0"
+      }
+    },
+    {
+      "address": "0x004829a0",
+      "size": 28,
+      "symbol": "?vfunc_56@Player@@QAEHXZ",
+      "source": "src/rebuild/Player.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "Player.cpp",
+      "relocations": {
+        "?GetKind@PlayerEquipped@@QAEHXZ": "0x00588af0"
+      }
+    },
+    {
+      "address": "0x004829c0",
+      "size": 14,
+      "symbol": "?vfunc_58@Player@@QAEMXZ",
+      "source": "src/rebuild/Player.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "Player.cpp",
+      "relocations": {
+        "?Get@PlayerStats@@QAEMH@Z": "0x005921b0"
+      }
+    },
+    {
+      "address": "0x004833c0",
+      "size": 11,
+      "symbol": "?vfunc_114@Player@@QAEXXZ",
+      "source": "src/rebuild/Player.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "Player.cpp"
+    },
+    {
+      "address": "0x004833d0",
+      "size": 22,
+      "symbol": "?vfunc_87@Player@@QAE_NXZ",
+      "source": "src/rebuild/Player.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "Player.cpp",
+      "relocations": {
+        "?GetKind@PlayerEquipped@@QAEHXZ": "0x00588af0"
+      }
+    },
+    {
+      "address": "0x004833f0",
+      "size": 13,
+      "symbol": "?vfunc_89@Player@@QAEMXZ",
+      "source": "src/rebuild/Player.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "Player.cpp"
+    },
+    {
+      "address": "0x00483400",
+      "size": 22,
+      "symbol": "?vfunc_90@Player@@QAEMXZ",
+      "source": "src/rebuild/Player.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "Player.cpp",
+      "relocations": {
+        "?GetKind@PlayerEquipped@@QAEHXZ": "0x00588af0"
+      }
+    },
+    {
+      "address": "0x004834d0",
+      "size": 6,
+      "symbol": "?vfunc_84@Player@@QAEXXZ",
+      "source": "src/rebuild/Player.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "Player.cpp"
+    },
+    {
+      "address": "0x00483960",
+      "size": 33,
+      "symbol": "?vfunc_36@Player@@QAEXPAVPlayerMoveMessage@@@Z",
+      "source": "src/rebuild/Player.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "Player.cpp"
+    },
+    {
+      "address": "0x00483ad0",
+      "size": 12,
+      "symbol": "?vfunc_44@Player@@QAEHXZ",
+      "source": "src/rebuild/Player.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "Player.cpp"
+    },
+    {
+      "address": "0x00483ae0",
+      "size": 12,
+      "symbol": "?vfunc_45@Player@@QAEHXZ",
+      "source": "src/rebuild/Player.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "Player.cpp"
+    },
+    {
+      "address": "0x00483f30",
+      "size": 41,
+      "symbol": "?vfunc_73@Player@@QAEXPAM0@Z",
+      "source": "src/rebuild/Player.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "Player.cpp",
+      "relocations": {
+        "?Get@PlayerStats@@QAEMH@Z": "0x005921b0"
+      }
+    },
+    {
+      "address": "0x00484140",
+      "size": 16,
+      "symbol": "?vfunc_49@Player@@QAEXH@Z",
+      "source": "src/rebuild/Player.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "Player.cpp"
+    },
+    {
+      "address": "0x00484850",
+      "size": 12,
+      "symbol": "?vfunc_40@Player@@QAEXXZ",
+      "source": "src/rebuild/Player.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "Player.cpp",
+      "relocations": {
+        "?Toggle@PlayerComponent164@@QAEXXZ": "0x00716c20",
+        "?vfunc_42@PlayerCharacter@@UAEXXZ": "0x004f0650",
+        "?PlayBuffRunningOut@Player@@QAEXI@Z": "0x0048f550",
+        "?ServerStartEquippingWeapon@Player@@QAEXXZ": "0x0048fa30"
+      }
+    },
+    {
+      "address": "0x00484900",
+      "size": 11,
+      "symbol": "?vfunc_93@Player@@QAEIXZ",
+      "source": "src/rebuild/Player.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "Player.cpp",
+      "relocations": {
+        "?GetKind@PlayerEquipped@@QAEHXZ": "0x00588af0",
+        "?GetObjectFlags@PlayerCharacter@@QAEIXZ": "0x004f02d0"
+      }
+    },
+    {
+      "address": "0x00485460",
+      "size": 39,
+      "symbol": "?vfunc_103@Player@@QAEHXZ",
+      "source": "src/rebuild/Player.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "Player.cpp",
+      "relocations": {
+        "?GetKind@PlayerEquipped@@QAEHXZ": "0x00588af0"
+      }
+    },
+    {
+      "address": "0x00487500",
+      "size": 48,
+      "symbol": "?vfunc_14@Player@@QAEXPAVPlayerOwner@@@Z",
+      "source": "src/rebuild/Player.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "Player.cpp",
+      "relocations": {
+        "?SetEnabled@PlayerOwner@@QAEXH@Z": "0x007208e0",
+        "?GetHandle@PlayerOwner@@QAEXPAH@Z": "0x00441b80"
+      }
+    },
+    {
+      "address": "0x0048f0f0",
+      "size": 18,
+      "symbol": "?ClientDetachFromRobot@Player@@QAEXHHHHHH@Z",
+      "source": "src/rebuild/Player.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "Player.cpp",
+      "relocations": {
+        "?DetachFromRobot@PlayerCharacter@@QAEXPAH0@Z": "0x0048cf20"
+      }
+    },
+    {
+      "address": "0x0048f640",
+      "size": 21,
+      "symbol": "?ClientPlayBuffRunningOutEffect@Player@@QAEXI@Z",
+      "source": "src/rebuild/Player.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "Player.cpp",
+      "relocations": {
+        "?Toggle@PlayerComponent164@@QAEXXZ": "0x00716c20",
+        "?vfunc_42@PlayerCharacter@@UAEXXZ": "0x004f0650",
+        "?PlayBuffRunningOut@Player@@QAEXI@Z": "0x0048f550",
+        "?ServerStartEquippingWeapon@Player@@QAEXXZ": "0x0048fa30"
+      }
+    },
+    {
+      "address": "0x004919f0",
+      "size": 6,
+      "symbol": "?ServerStartEquippingWeaponByIndex@Player@@QAEXXZ",
+      "source": "src/rebuild/Player.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "Player.cpp",
+      "relocations": {
+        "?Toggle@PlayerComponent164@@QAEXXZ": "0x00716c20",
+        "?vfunc_42@PlayerCharacter@@UAEXXZ": "0x004f0650",
+        "?PlayBuffRunningOut@Player@@QAEXI@Z": "0x0048f550",
+        "?ServerStartEquippingWeapon@Player@@QAEXXZ": "0x0048fa30"
+      }
+    },
+    {
+      "address": "0x00496a90",
+      "size": 6,
+      "symbol": "?vfunc_03@Player@@QAEHXZ",
+      "source": "src/rebuild/Player.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "Player.cpp"
+    },
+    {
+      "address": "0x00496aa0",
+      "size": 5,
+      "symbol": "?vfunc_08@Player@@QAEXXZ",
+      "source": "src/rebuild/Player.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "Player.cpp"
+    },
+    {
+      "address": "0x00496ab0",
+      "size": 24,
+      "symbol": "?vfunc_39@Player@@QAEHXZ",
+      "source": "src/rebuild/Player.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "Player.cpp",
+      "relocations": {
+        "?GetKind@PlayerEquipped@@QAEHXZ": "0x00588af0"
+      }
+    },
+    {
+      "address": "0x00496ad0",
+      "size": 10,
+      "symbol": "?vfunc_64@Player@@QAEIXZ",
+      "source": "src/rebuild/Player.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "Player.cpp"
+    },
+    {
+      "address": "0x00496ae0",
+      "size": 7,
+      "symbol": "?vfunc_98@Player@@QAEMXZ",
+      "source": "src/rebuild/Player.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "Player.cpp"
+    },
+    {
+      "address": "0x00496af0",
+      "size": 15,
+      "symbol": "?vfunc_53@Player@@QAEHDH@Z",
+      "source": "src/rebuild/Player.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "Player.cpp"
+    },
+    {
+      "address": "0x00497650",
+      "size": 30,
+      "symbol": "?vfunc_00@Player@@QAEPAXD@Z",
+      "source": "src/rebuild/Player.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "Player.cpp",
+      "relocations": {
+        "?Destroy@PlayerCharacter@@QAEXXZ": "0x0048aeb0",
+        "FreePlayer": "0x00821090"
+      }
+    },
+    {
+      "address": "0x004ef810",
+      "size": 7,
+      "symbol": "?vfunc_28@Player@@QAEMXZ",
+      "source": "src/rebuild/Player.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "Player.cpp"
+    },
+    {
+      "address": "0x004ef820",
+      "size": 7,
+      "symbol": "?vfunc_29@Player@@QAEMXZ",
+      "source": "src/rebuild/Player.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "Player.cpp"
+    },
+    {
+      "address": "0x004f0190",
+      "size": 38,
+      "symbol": "?vfunc_66@Player@@QAE_NHH@Z",
+      "source": "src/rebuild/Player.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "Player.cpp",
+      "relocations": {
+        "?Set66@PlayerOwnerComponent@@QAE_NHH@Z": "0x0074e050"
+      }
+    },
+    {
+      "address": "0x004f01c0",
+      "size": 38,
+      "symbol": "?vfunc_68@Player@@QAE_NHH@Z",
+      "source": "src/rebuild/Player.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "Player.cpp",
+      "relocations": {
+        "?Set68@PlayerOwnerComponent@@QAE_NHH@Z": "0x0074dfc0"
+      }
+    },
+    {
+      "address": "0x004f0220",
+      "size": 41,
+      "symbol": "?vfunc_65@Player@@QAE_NHM@Z",
+      "source": "src/rebuild/Player.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "Player.cpp",
+      "relocations": {
+        "?Set65@PlayerOwnerComponent@@QAE_NHM@Z": "0x0074e0c0"
+      }
+    },
+    {
+      "address": "0x004f0520",
+      "size": 71,
+      "symbol": "?vfunc_31@Player@@QAEXM@Z",
+      "source": "src/rebuild/Player.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "Player.cpp"
+    },
+    {
+      "address": "0x004f2ed0",
+      "size": 3,
+      "symbol": "?vfunc_77@Player@@QAEMXZ",
+      "source": "src/rebuild/Player.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "Player.cpp"
+    },
+    {
+      "address": "0x004f2f40",
+      "size": 7,
+      "symbol": "?vfunc_23@Player@@QAEMXZ",
+      "source": "src/rebuild/Player.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "Player.cpp"
+    },
+    {
+      "address": "0x005200e0",
+      "size": 1,
+      "symbol": "?vfunc_06@RobotBehaviorBlimp@@UAEXXZ",
+      "source": "src/rebuild/RobotBehaviorBlimp.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "RobotBehaviorBlimp.cpp"
+    },
+    {
+      "address": "0x00520170",
+      "size": 1,
+      "symbol": "?vfunc_12@RobotBehaviorBlimp@@UAEXXZ",
+      "source": "src/rebuild/RobotBehaviorBlimp.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "RobotBehaviorBlimp.cpp"
+    },
+    {
+      "address": "0x00520180",
+      "size": 1,
+      "symbol": "?vfunc_13@RobotBehaviorBlimp@@UAEXXZ",
+      "source": "src/rebuild/RobotBehaviorBlimp.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "RobotBehaviorBlimp.cpp"
+    },
+    {
+      "address": "0x00520190",
+      "size": 39,
+      "symbol": "?vfunc_19@RobotBehaviorBlimp@@UAEXH@Z",
+      "source": "src/rebuild/RobotBehaviorBlimp.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "RobotBehaviorBlimp.cpp",
+      "relocations": {
+        "?IsDisabled@BlimpBehaviorManager@@QAE_NXZ": "0x00717710",
+        "g_behaviorManager": "0x00af27a0"
+      }
+    },
+    {
+      "address": "0x005201c0",
+      "size": 44,
+      "symbol": "?vfunc_17@RobotBehaviorBlimp@@UAEXH@Z",
+      "source": "src/rebuild/RobotBehaviorBlimp.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "RobotBehaviorBlimp.cpp",
+      "relocations": {
+        "?IsDisabled@BlimpBehaviorManager@@QAE_NXZ": "0x00717710",
+        "g_behaviorManager": "0x00af27a0"
+      }
+    },
+    {
+      "address": "0x00520310",
+      "size": 30,
+      "symbol": "?vfunc_34@RobotBehaviorBlimp@@UAEXPBM@Z",
+      "source": "src/rebuild/RobotBehaviorBlimp.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "RobotBehaviorBlimp.cpp"
+    },
+    {
+      "address": "0x005226b0",
+      "size": 15,
+      "symbol": "?vfunc_31@RobotBehaviorBlimp@@UAEXI@Z",
+      "source": "src/rebuild/RobotBehaviorBlimp.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "RobotBehaviorBlimp.cpp",
+      "relocations": {
+        "?sub_00520fc0@RobotBehaviorBlimp@@QAEXXZ": "0x00520fc0"
+      }
+    },
+    {
+      "address": "0x00526150",
+      "size": 24,
+      "symbol": "?vfunc_21@RobotBehaviorBlimp@@UAEXPBM@Z",
+      "source": "src/rebuild/RobotBehaviorBlimp.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "RobotBehaviorBlimp.cpp"
+    },
+    {
+      "address": "0x00526190",
+      "size": 30,
+      "symbol": "?vfunc_36@RobotBehaviorBlimp@@UAEXPBM@Z",
+      "source": "src/rebuild/RobotBehaviorBlimp.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "RobotBehaviorBlimp.cpp"
+    },
+    {
+      "address": "0x005261b0",
+      "size": 10,
+      "symbol": "?vfunc_38@RobotBehaviorBlimp@@UAEXH@Z",
+      "source": "src/rebuild/RobotBehaviorBlimp.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "RobotBehaviorBlimp.cpp"
+    },
+    {
+      "address": "0x005261c0",
+      "size": 24,
+      "symbol": "?vfunc_33@RobotBehaviorBlimp@@UAEXPBM@Z",
+      "source": "src/rebuild/RobotBehaviorBlimp.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "RobotBehaviorBlimp.cpp"
+    },
+    {
+      "address": "0x0053fc20",
+      "size": 1,
+      "symbol": "?vfunc_06@RobotBehaviorSixPack@@UAEXXZ",
+      "source": "src/rebuild/RobotBehaviorSixPack.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "RobotBehaviorSixPack.cpp"
+    },
+    {
+      "address": "0x0053fce0",
+      "size": 1,
+      "symbol": "?vfunc_12@RobotBehaviorSixPack@@UAEXXZ",
+      "source": "src/rebuild/RobotBehaviorSixPack.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "RobotBehaviorSixPack.cpp"
+    },
+    {
+      "address": "0x0053fcf0",
+      "size": 1,
+      "symbol": "?vfunc_13@RobotBehaviorSixPack@@UAEXXZ",
+      "source": "src/rebuild/RobotBehaviorSixPack.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "RobotBehaviorSixPack.cpp"
+    },
+    {
+      "address": "0x0053fd30",
+      "size": 44,
+      "symbol": "?vfunc_17@RobotBehaviorSixPack@@UAEXI@Z",
+      "source": "src/rebuild/RobotBehaviorSixPack.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "RobotBehaviorSixPack.cpp",
+      "relocations": {
+        "?IsIdle@SixPackGameFlow@@QAE_NXZ": "0x00717710",
+        "?g_gameFlow@@3PAUSixPackGameFlow@@A": "0x00af27a0"
+      }
+    },
+    {
+      "address": "0x0053fee0",
+      "size": 24,
+      "symbol": "?vfunc_34@RobotBehaviorSixPack@@UAEXPBM@Z",
+      "source": "src/rebuild/RobotBehaviorSixPack.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "RobotBehaviorSixPack.cpp"
+    },
+    {
+      "address": "0x00543420",
+      "size": 39,
+      "symbol": "?vfunc_31@RobotBehaviorSixPack@@UAEXE@Z",
+      "source": "src/rebuild/RobotBehaviorSixPack.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "RobotBehaviorSixPack.cpp",
+      "relocations": {
+        "?sub_00542a50@RobotBehaviorSixPack@@QAEXH@Z": "0x00542a50"
+      }
+    },
+    {
+      "address": "0x0055abb0",
+      "size": 27,
+      "symbol": "?vfunc_02@RobotBehaviorBlimp@@UAEXF@Z",
+      "source": "src/rebuild/RobotBehaviorBlimp.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "RobotBehaviorBlimp.cpp",
+      "relocations": {
+        "g_blimpId": "0x00adcd0c"
+      }
+    },
+    {
+      "address": "0x0055aca0",
+      "size": 4,
+      "symbol": "?vfunc_48@RobotBehaviorBlimp@@UAEHXZ",
+      "source": "src/rebuild/RobotBehaviorBlimp.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "RobotBehaviorBlimp.cpp"
+    },
+    {
+      "address": "0x0055c1e0",
+      "size": 17,
+      "symbol": "?vfunc_32@BrownTown@@QAEXH@Z",
+      "source": "src/rebuild/BrownTown.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "BrownTown.cpp",
+      "relocations": {
+        "?Robot_vfunc_32@BrownTown@@QAEXH@Z": "0x00568120"
+      }
+    },
+    {
+      "address": "0x0055d300",
+      "size": 7,
+      "symbol": "?vfunc_104@BrownTown@@QAEEXZ",
+      "source": "src/rebuild/BrownTown.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "BrownTown.cpp"
+    },
+    {
+      "address": "0x0055d310",
+      "size": 24,
+      "symbol": "?vfunc_116@BrownTown@@QAEHXZ",
+      "source": "src/rebuild/BrownTown.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "BrownTown.cpp"
+    },
+    {
+      "address": "0x0055d330",
+      "size": 30,
+      "symbol": "?vfunc_53@BrownTown@@QAEHDD@Z",
+      "source": "src/rebuild/BrownTown.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "BrownTown.cpp"
+    },
+    {
+      "address": "0x0055d360",
+      "size": 7,
+      "symbol": "?vfunc_77@BrownTown@@QAEMXZ",
+      "source": "src/rebuild/BrownTown.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "BrownTown.cpp"
+    },
+    {
+      "address": "0x00560960",
+      "size": 7,
+      "symbol": "?vfunc_12@BrownTown@@QAEHXZ",
+      "source": "src/rebuild/BrownTown.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "BrownTown.cpp"
+    },
+    {
+      "address": "0x00560970",
+      "size": 13,
+      "symbol": "?vfunc_13@BrownTown@@QAEXH@Z",
+      "source": "src/rebuild/BrownTown.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "BrownTown.cpp"
+    },
+    {
+      "address": "0x00561550",
+      "size": 3,
+      "symbol": "?vfunc_115@BrownTown@@QAEXH@Z",
+      "source": "src/rebuild/BrownTown.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "BrownTown.cpp"
+    },
+    {
+      "address": "0x00562230",
+      "size": 67,
+      "symbol": "?vfunc_131@BrownTown@@QAEXM@Z",
+      "source": "src/rebuild/BrownTown.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "BrownTown.cpp"
+    },
+    {
+      "address": "0x0058b590",
+      "size": 5,
+      "symbol": "?vfunc_10@RobotBehaviorBlimp@@UAE_NH@Z",
+      "source": "src/rebuild/RobotBehaviorBlimp.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "RobotBehaviorBlimp.cpp"
+    },
+    {
+      "address": "0x005d3fc0",
+      "size": 10,
+      "symbol": "?vfunc_15@SomervilleGameApp@@QAEXI@Z",
+      "source": "src/rebuild/SomervilleGameApp.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "SomervilleGameApp.cpp"
+    },
+    {
       "address": "0x005de800",
       "size": 181,
       "symbol": "?IsValid@GMatrix2D@@QBE_NXZ",
@@ -247,6 +1559,93 @@
       ],
       "relocations": {
         "_FormatValues": "0x5df340"
+      }
+    },
+    {
+      "address": "0x005f9410",
+      "size": 4,
+      "symbol": "?vfunc_08@SomervilleGameApp@@QAEEXZ",
+      "source": "src/rebuild/SomervilleGameApp.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "SomervilleGameApp.cpp"
+    },
+    {
+      "address": "0x006a37b0",
+      "size": 3,
+      "symbol": "?vfunc_61@Player@@QAEXHH@Z",
+      "source": "src/rebuild/Player.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "Player.cpp"
+    },
+    {
+      "address": "0x006f4cf0",
+      "size": 3,
+      "symbol": "?vfunc_127@BrownTown@@QAEXHHHHHH@Z",
+      "source": "src/rebuild/BrownTown.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "BrownTown.cpp"
+    },
+    {
+      "address": "0x007153e0",
+      "size": 5,
+      "symbol": "?vfunc_07@SomervilleGameApp@@QAEXXZ",
+      "source": "src/rebuild/SomervilleGameApp.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "SomervilleGameApp.cpp"
+    },
+    {
+      "address": "0x00752be0",
+      "size": 4,
+      "symbol": "?vfunc_10@Player@@QAEPAHXZ",
+      "source": "src/rebuild/Player.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "Player.cpp"
+    },
+    {
+      "address": "0x00763410",
+      "size": 7,
+      "symbol": "?vfunc_01@Player@@QAEXXZ",
+      "source": "src/rebuild/Player.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "Player.cpp",
+      "relocations": {
+        "?GetKind@PlayerEquipped@@QAEHXZ": "0x00588af0"
       }
     }
   ]
