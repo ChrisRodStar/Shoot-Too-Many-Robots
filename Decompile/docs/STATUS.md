@@ -94,14 +94,13 @@ OrbStack. Verified versions: **15.00.30729.01** (SP1) and **15.00.21022.08**
 
 ## Immediate next work
 
-1. Finish the first bank: `bank_0088` is at 203/250. The next session should
-   read [AGENT-WORKFLOW.md](AGENT-WORKFLOW.md) first; the remaining functions
-   are six large bodies (7,429 bytes), a documented whole-program-ABI cluster,
-   and one-instruction register-allocation near misses.
-2. Grow the non-thunk matched set; the thunk unit is byte-verified but does not
-   exercise argument or type reconstruction.
+1. Finish the first unit: `GMatrix2D.cpp` is at 17/21 (1,295 bytes). The next
+   session runs `start.py` and works `EncloseTransform`, `TransformByInverse`,
+   `Swap` and `FUN_005dedf0`.
+2. Build the first header for the next unit (`Player.h`, from its two RTTI
+   vtables) so member functions can be written without a private layout.
 3. Continue from the 132 names sourced from
-   [RPC registration](METHOD.md#names-from-rpc-registration) to other named
+   RPC registration to other named
    handler tables.
 4. Use the 4,026 string suggestions to name the UI and gameplay functions,
    recording `GUESS` confidence.

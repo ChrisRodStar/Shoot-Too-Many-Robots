@@ -56,7 +56,7 @@ The RTTI descriptors expose the engine/game architecture without symbols:
 
 Descriptor initializers reference the literal RPC names directly. The
 registration routines pair those descriptors with handler addresses. The
-[method notes](METHOD.md#names-from-rpc-registration) document both routines
+the archived naming notes document both routines
 and the shared handlers. Examples from the registration strings:
 
 ```text
@@ -102,9 +102,9 @@ resends. That is consistent with the game's co-op focus.
   cloud, overlay, Push-to-Talk.
 - **boost** (`bind_t`, `fusion`, `error_info_injector`): RPC argument binding.
 
-## Matching limits found in bank_0088
+## Matching limits found in the first wave
 
-`bank_0088` is the first bank under reconstruction, and it exposed limits that
+The first reconstruction wave exposed limits that
 apply to the whole image.
 
 ### A unit is not always the function's true extent

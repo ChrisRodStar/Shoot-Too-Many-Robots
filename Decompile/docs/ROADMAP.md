@@ -1,74 +1,42 @@
 # Roadmap
 
-Ordered by what unlocks the most understanding per hour. Phases are not
-calendar promises; each has a concrete exit test.
+Ordered by what unlocks the most bytes per hour. Each phase has an exit test.
 
-## Phase 0 — a complete, honest tree (done)
+## Phase 1 — finish the first unit (in progress)
 
-- [x] Read-only Ghidra export of all 46,458 `.text` functions
-- [x] 250-function banks, resumable, parallel-safe
-- [x] Per-function metadata: address, size, name, calls, string references
-- [x] Symbol, prototype, string, and unit indexes
-- [x] Query CLI (`status`, `stats`, `search`, `explain`, `callers`, `strings`, `suggest`)
+- [x] Unit-first pipeline: `start.py`, per-unit verify config, unit-file gate
+- [x] `GMatrix2D.cpp`: 17/21 functions, 1,295 bytes, standards-clean
+- [ ] `GMatrix2D::EncloseTransform`, `TransformByInverse`, `Swap`, `FUN_005dedf0`
+- [ ] `GPoint`/`GRect` promoted from the unit-local headers into `include/rebuild/`
 
-Exit test: `decompile.py status` reports every function, and `explain` works
-for any address without Ghidra.
+Exit test: `start.py --unit GMatrix2D.cpp --verify` reports 21/21 and
+`unit_status.py --unit GMatrix2D.cpp` shows 100%.
 
-## Phase 1 — names for the unnamed
+## Phase 2 — headers that unlock many units
 
-- [x] Seoul Engine exports (200)
-- [x] RTTI / vtable-derived class names and lifetimes
-- [x] Vtable scan (608 vtables, 527 classes) and 2,850 slot labels
-- [ ] Imported-API clustering: group functions by called Win32/D3D/FMOD APIs
-      and name the groups (`d3d9_device_*`, `fmod_event_*`)
-- [ ] String-driven names: turn the best string reference into a
-      `// strings:` note and a review queue; add `GUESS` confidence markers
-- [x] Virtual-call recovery: identify vtable slots and label the functions
-      stored in them (`Class::vfunc_N`, guess provenance recorded)
-- [ ] Replace `vfunc_N` labels with real method names from RPC tables, strings,
-      and overriding relationships
-- [ ] Script/console tables: find string→function-handler tables and name the
-      handlers from their script names
-- [ ] Static-library fingerprinting: match known Seoul Engine / RakNet /
-      PhysX 2.8.4 / zlib code against public matching builds where licences
-      allow names only
+- [ ] `GMatrix3D`, `GVec2/3/4`, `GString`, refcount (`GRefCountImpl`), allocator
+- [ ] `Player.h` from its two RTTI vtables (19 and 115 slots)
+- [ ] one shared header per class, with provenance lines in the header comment
 
-Exit test: every bank has a one-line subsystem guess, and the share of
-`FUN_` names is below 90% with each new name marked by source and confidence.
-(Current: 92.8% unnamed, 7.2% named, all names carry provenance.)
+Exit test: the next three units can write member functions without a private
+layout (zero Q5 flags).
 
-## Phase 2 — types and compilable units
+## Phase 3 — breadth, one unit per session
 
-- [ ] Promote the most-used inferred structs into `include/rebuild/`
-- [ ] Rebuild class layouts from RTTI and constructor/destructor call sites
-- [ ] Make one bank parse as C with a normal compiler (syntax only, not match)
-- [ ] Replace Ghidra vocabulary in that bank with real MSVC 2008 types
-- [ ] Add `// src:` provenance markers for every non-guessed name
+- [ ] `start.py` hands a clean unit to each session; no shards, no assembly
+- [ ] `link_report.py` unmatched targets trending down
+- [ ] rollout to `Player`, `SomervilleGameApp`, the robot family
 
-Exit test: one bank compiles cleanly against reconstructed headers with no
-Ghidra `undefined*` types, and still decompiles consistently.
+Exit test: ten assembled units at 100% each, registry green.
 
-## Phase 3 — the matching loop
+## Phase 4 — link
 
-- [x] MSVC 2008 SP1 + RTM running under Wine/Docker (`tools/msvc/`)
-- [x] `tools/match/verify.py`: compile and compare the matched registry
-- [x] Byte-exact harness: 12,056 functions, 163,387 verified bytes (2.9% of .text)
-- [ ] Relocation-aware comparison through the unit symbol map
-- [ ] Per-unit flags inferred from the binary
-- [ ] Exception-handling and `fold_alias` accounting
-- [ ] First fully matched bank (bank_0088 is at 203/250)
-- [ ] CI-style check that compares changed banks only
+- [ ] per-unit flags in `config/recipe.json`
+- [ ] link harness: rebuild `.text` from the units and diff against the PE
+- [ ] data: strings, RTTI, vtables, globals
 
-Exit test: a bank reports `N/N functions match`, reproduced from a clean
-checkout plus the user's own image.
-
-## Phase 4 — breadth
-
-- [ ] Match subsystem by subsystem, tracking bytes not function counts
-- [ ] Recover original translation-unit boundaries where evidence supports it
-- [ ] Names/comments review pass (machine-proposed, human-accepted)
-- [ ] Optional: repeat the pipeline for the shipped middleware DLLs
-      (`PhysXCore`, `fmodex`, `fmod_event`, `d3dx9_43`)
+Exit test: the rebuilt `.text` equals the retail PE, not just function by
+function.
 
 ## Non-goals
 

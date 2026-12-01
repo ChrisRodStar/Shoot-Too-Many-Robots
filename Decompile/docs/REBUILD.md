@@ -5,16 +5,15 @@ The target is a source tree that compiles back into the game — byte-identical
 original files, headers or translation-unit boundaries; those are gone with the
 PDB. We can reproduce the machine code from our own source layout.
 
-## Progress is measured in bytes, not functions
+## Progress is unit coverage
 
 ```sh
 python3 Decompile/tools/match/coverage.py
 ```
 
-At the time of writing: **160,910 / 5,601,322 bytes = 2.87%**, while the function
-count is 26%. The difference is thunks and EH funclets: cheap to match, tiny in
-bytes. Any plan that optimises the function counter is optimising the wrong
-number.
+At the time of writing: **1,295 / 5,601,322 bytes = 0.023%**, 17 member functions
+in one assembled unit. Registry length and thunk counts are not progress; the
+only number that grows the codebase is bytes verified inside `src/rebuild/`.
 
 Pick the next unit with the unit-first entry point; it ranks by bytes left and
 prints the targets:
@@ -38,7 +37,7 @@ undefined externals each object expects:
 | data symbols | globals, strings, vtables, RTTI the sources reference by name |
 | imports | DLL imports (usually resolved by the real linker) |
 
-Current snapshot: 2,289 objects, 11,927 defined functions, **354 unmatched game
+Current snapshot: 2,290 objects, 11,934 defined functions, **354 unmatched game
 targets**, 1,318 distinct data symbols. The heaviest single gap is
 `0x008214a0` (referenced by 1,151 objects) — matching that one helper upgrades a
 large fraction of the tree at once. This is the list to work down for linkability.
@@ -73,12 +72,13 @@ failure modes that silently rot a tree:
 * **No decompiler leftovers in new code** (`undefined4`, `CONCAT44`, `uVar1`,
   `param_1`, `local_1c`, `in_EAX`). Warned and recorded, since older entries
   predate the rule.
-* **No codegen steering pragmas** (`#pragma optimize/intrinsic/function`).
-  `_ReadWriteBarrier` remains allowed as a last resort but is debt.
+* **No codegen steering** (`#pragma optimize/intrinsic/function`,
+  `_ReadWriteBarrier`, `volatile` locals, `__forceinline`, invented `noinline`).
+  A body that needs steering is not accepted.
 * **No model/tool names or internal paths in comments** — hard refusal.
-* **Assembly is debt, not a solution.** `coverage.py` reports it: currently
-  **9,423 functions / 89,074 bytes = 55% of matched bytes** are
-  `asm_verified`/funclet entries and need C rewrites.
+* **Assembly is refused.** `asm_verified`/funclet/thunk bodies are archived in
+  `legacy/`; new work must be compiler output. A shape that only matches with
+  asm stays unmatched.
 * **Matched in its real unit.** One source file is one unit; `verify.py`
   recompiles each source with every function it defines.
 
@@ -90,5 +90,4 @@ failure modes that silently rot a tree:
   rewrite silently breaks committed entries. Add a new file instead.
 * `src/rebuild/` contains only sources the registry references; scratch shapes
   stay in `work/dev/scratch/`.
-* Inline asm is allowed where the C shape cannot be produced, labelled
-  `kind: asm_verified`, and should be revisited once the tree links.
+* A unit with an `asm_verified` entry is not done; the C shape or nothing.

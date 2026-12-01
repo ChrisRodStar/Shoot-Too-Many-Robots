@@ -1,13 +1,13 @@
-# Agent workflow: matching a bank
+# Agent workflow: rebuilding a unit
 
-This is the operational playbook for doing byte-exact matching work in this
-repository, written so a fresh session (human or agent) can pick it up without
-re-deriving it. It describes what "matched" means, the exact loop, the
-conventions that keep parallel workers from colliding, the codegen findings that
-decided most functions, and the failure modes that waste time.
+This is the operational playbook for the unit-first rebuild, written so a fresh
+session can pick it up without re-deriving it. Section 0 is the default loop;
+the bank workflow after it is a historical appendix (its tools and shards are
+archived in `legacy/`).
 
-Read [MATCHING.md](MATCHING.md) for the definition, [FINDINGS.md](FINDINGS.md)
-for evidence about the image, and [STATUS.md](STATUS.md) for current coverage.
+Read [MATCHING.md](MATCHING.md) for what counts as a match,
+[FINDINGS.md](FINDINGS.md) for evidence about the image,
+[UNITS.md](UNITS.md) for the unit gate, and [STATUS.md](STATUS.md) for coverage.
 
 ---
 

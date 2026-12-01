@@ -12,7 +12,8 @@ reach a fragment (via ``submit.py``, which is the only writer).
     python3 Decompile/tools/match/model_sweep.py --addr ... --dry-run
 
 Endpoint defaults to http://127.0.0.1:8000/v1 model smr-big; override with
-SMR_BIGMODEL_URL / SMR_BIGMODEL_NAME. See Decompile/training/BIGMODEL.md.
+SMR_BIGMODEL_URL / SMR_BIGMODEL_NAME. The endpoint is external; the training
+loop is archived in the git-ignored legacy/training/.
 """
 from __future__ import annotations
 

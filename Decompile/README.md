@@ -64,7 +64,7 @@ to play it, and nothing here is playable.
 | `tools/msvc/` | Dockerfile + Wine wrapper for Visual C++ 2008 |
 | `tools/progress/` | Next.js 16 dashboard: byte-exact coverage, 186-bank map, verified registry, naming stats |
 | `config/project.json` | Image fingerprint, PE facts, toolchain |
-| `docs/` | [Agent workflow](docs/AGENT-WORKFLOW.md), [method](docs/METHOD.md), [status](docs/STATUS.md), [findings](docs/FINDINGS.md), [matching](docs/MATCHING.md), [MSVC 2008](docs/MSVC2008.md), [units](docs/UNITS.md), [rebuild](docs/REBUILD.md), [roadmap](docs/ROADMAP.md) |
+| `docs/` | [Agent workflow](docs/AGENT-WORKFLOW.md), [status](docs/STATUS.md), [findings](docs/FINDINGS.md), [matching](docs/MATCHING.md), [MSVC 2008](docs/MSVC2008.md), [units](docs/UNITS.md), [standards](docs/STANDARDS.md), [rebuild](docs/REBUILD.md), [roadmap](docs/ROADMAP.md) |
 
 Generated output is intentionally kept out of Git: `src/game/`, `build/`,
 `include/game/`, `share/` and the root `legacy/` archive are ignored. The
@@ -156,7 +156,7 @@ name      GWaitable::Wait
 
 Banks are mechanical on purpose. The retail image has no PDB and almost no
 game source paths, so inventing source files or module names would hide how
-much is actually unknown. See [docs/METHOD.md](docs/METHOD.md).
+much is actually unknown. See [docs/FINDINGS.md](docs/FINDINGS.md).
 
 ### What is known
 
@@ -185,8 +185,8 @@ much is actually unknown. See [docs/METHOD.md](docs/METHOD.md).
 - Original function names for 91.9% of the code.
 - Original struct layouts, enums, and class hierarchies beyond RTTI basics.
 - Original source file boundaries and compiler flags.
-- Whether most Ghidra bodies compile to the original bytes (211 tested, mostly
-  thunks/accessors plus 49 in bank_0088; a full bank is next).
+- Whether most Ghidra bodies compile to the original bytes (one unit,
+  `GMatrix2D.cpp`, is 17/21; the rest of the image is untested).
 
 ---
 

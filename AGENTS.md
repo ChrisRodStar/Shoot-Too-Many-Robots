@@ -4,8 +4,8 @@ This repository has three top-level folders:
 
 - `recomp/` — the static-recompilation port (host runtime, emitter, scripts,
   config, patches) that actually runs the game.
-- [`Decompile/`](Decompile/) — the readable decompilation and its matching
-  pipeline, training loop and dashboard; the source of truth for progress.
+- [`Decompile/`](Decompile/) — the readable decompilation, its unit pipeline
+  and dashboard; the source of truth for progress.
 - `work/` (git-ignored) — game inputs, toolchains, caches and generated data.
 
 ## If the user says "start decompilating"
