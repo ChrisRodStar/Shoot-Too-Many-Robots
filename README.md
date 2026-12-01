@@ -58,9 +58,10 @@ python3 Decompile/tools/match/verify.py       # byte-exact check
 Details: [RECOMP.md](RECOMP.md) and
 [Decompile/docs/AGENT-WORKFLOW.md](Decompile/docs/AGENT-WORKFLOW.md).
 
-## Contributing
+## Working on it
 
-Pull requests are welcome on both tracks.
+This is a personal project. Outside contributions are not accepted; the notes
+here are a record of the build.
 
 - **Recompilation:** keep `./recomp/scripts/recomp verify --changed` green.
 - **Decompilation:** work one inferred unit at a time in
@@ -87,11 +88,11 @@ copy of *Shoot Many Robots* for PC. This is not a way around buying it: the
 recompilation needs the original files to build and run, and the decompilation
 needs them to verify.
 
-**Licence.** The contributors' own decompilation work — tools, documentation,
+**Licence.** The author's own decompilation work — tools, documentation,
 names, comments and reconstructed source under `Decompile/` — is dedicated to
 the public domain under CC0 1.0; see [Decompile/LICENSE](Decompile/LICENSE).
-That covers only what the contributors wrote, never the game, its middleware or
-any trademark. The recompilation code and the vendored runtime keep the notices
+That covers only what the author wrote, never the game, its middleware or any
+trademark. The recompilation code and the vendored runtime keep the notices
 that came with them.
 
 **Trademarks.** *Shoot Many Robots*, Demiurge Studios and Ubisoft are
@@ -99,4 +100,4 @@ trademarks or registered trademarks of their respective holders. All other
 trademarks belong to their owners.
 
 **Takedown.** If you hold rights in this material and want something changed or
-removed, open an issue; we will respond promptly and comply.
+removed, contact the repository owner; it will be handled promptly.
