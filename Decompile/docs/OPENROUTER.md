@@ -61,6 +61,12 @@ python3 Decompile/tools/rebuild/orchestrate.py --workers 6
 It picks six unclaimed units, records them under `work/dev/claims/`, alternates
 `acct1` / `acct2`, and prints one ready-to-paste command per worker with
 `SMR_AGENT_ID`, `SMR_OPENROUTER_KEY_LABEL` and `SMR_OPENROUTER_MODEL`.
+
+When the workers are T3 Code threads, set each thread's model at creation to
+`openrouter` / `particle-ai/particle-1:free`. A thread created without a target
+inherits the orchestrator's model, which may be a paid one; setting
+`SMR_OPENROUTER_MODEL` only covers the tool calls inside the thread, not the
+agent turns themselves.
 `--dry-run` prints the plan without claiming. Release a unit when it is
 committed:
 
