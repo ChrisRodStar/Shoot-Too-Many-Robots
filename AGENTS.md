@@ -61,6 +61,10 @@ is the test; `lint_source.py` is the standard.
   shapes per step). Retire an address after 5 failed shapes instead of grinding.
 - Start a session with `python3 Decompile/tools/rebuild/start.py`; its brief is
   the queue. Do not choose addresses by eye and do not open a new shard.
+- Parallel sessions: `python3 Decompile/tools/rebuild/orchestrate.py --workers 6`
+  assigns one unclaimed unit and one OpenRouter account per worker. Claims live
+  in `work/dev/claims`, expire after `SMR_CLAIM_TTL_HOURS` (6), and are
+  released with `claims.py --release <unit>`.
 - One unit per session. A long session that accumulates units pays for its whole
   context on every step; the budget and session-shape rules are in
   [`Decompile/docs/MULTI-AGENT.md`](Decompile/docs/MULTI-AGENT.md).

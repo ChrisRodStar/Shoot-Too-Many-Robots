@@ -52,6 +52,22 @@ Override per process with `SMR_OPENROUTER_MODEL`. The old local server still
 works: set `SMR_LLM_PROVIDER=local` (or `SMR_BIGMODEL_URL`) and the loop uses
 `SMR_BIGMODEL_NAME` instead.
 
+## Assigning workers
+
+```sh
+python3 Decompile/tools/rebuild/orchestrate.py --workers 6
+```
+
+It picks six unclaimed units, records them under `work/dev/claims/`, alternates
+`acct1` / `acct2`, and prints one ready-to-paste command per worker with
+`SMR_AGENT_ID`, `SMR_OPENROUTER_KEY_LABEL` and `SMR_OPENROUTER_MODEL`.
+`--dry-run` prints the plan without claiming. Release a unit when it is
+committed:
+
+```sh
+python3 Decompile/tools/rebuild/claims.py --release Player.cpp
+```
+
 ## Rotation and workers
 
 `llm.py` rotates to the next account on 401/402/403/429/5xx. When several

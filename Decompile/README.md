@@ -52,7 +52,7 @@ to play it, and nothing here is playable.
 | `include/rebuild/` | Hand-written shared headers (`include/game/` is generated) |
 | `config/recipe.json` | Build recipe: unit source, flags and functions |
 | `config/units.json` | Inferred source-unit map (planning artifact) |
-| `tools/rebuild/` | `start` (entry point), `unitfile`, `unit_map`, `unit_status`, `decode_loop`, `recipe`, `report` |
+| `tools/rebuild/` | `start` (entry point), `orchestrate`, `claims`, `unitfile`, `unit_map`, `unit_status`, `decode_loop`, `recipe`, `report` |
 | `config/matched.json` | Registry: address, size, object symbol, source, flags |
 | `include/smr_ghidra_types.h` | Ghidra type vocabulary (`undefined4`, `float10`, …) |
 | `include/game/` | Exported/inferred type headers |

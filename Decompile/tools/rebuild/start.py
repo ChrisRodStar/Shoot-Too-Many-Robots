@@ -23,6 +23,7 @@ import argparse
 import csv
 import datetime as _dt
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -32,6 +33,7 @@ REPO = HERE.parents[2]
 DEC = REPO / "Decompile"
 sys.path.insert(0, str(HERE))
 
+import claims  # noqa: E402
 import unitfile  # noqa: E402
 
 FUNCS = DEC / "build/game/functions.jsonl"
@@ -250,6 +252,12 @@ def main() -> int:
     ap.add_argument("--no-write", action="store_true", help="do not create the unit file")
     ap.add_argument("--allow-dirty", action="store_true",
                     help="allow a unit whose source/header has uncommitted changes")
+    ap.add_argument("--claim", metavar="OWNER",
+                    help="claim the chosen unit for this session")
+    ap.add_argument("--allow-claimed", action="store_true",
+                    help="work a unit that another session has claimed")
+    ap.add_argument("--release", action="store_true",
+                    help="release the chosen unit's claim and exit")
     ap.add_argument("--verify", action="store_true", help="run the unit verify after writing")
     args = ap.parse_args()
 
@@ -259,6 +267,7 @@ def main() -> int:
     units = unitfile.load_units()
 
     ranked = []
+    held = claims.claimed_names()
     for u in units:
         s = unit_stats(u, reg_by_addr, rows)
         if s["left_bytes"] <= 0:
@@ -268,6 +277,8 @@ def main() -> int:
         if not args.cold and s["matched_c_functions"] == 0:
             continue
         if not args.allow_dirty and git_dirty(unit_paths(s)):
+            continue
+        if not args.allow_claimed and s["name"] in held:
             continue
         s["score"] = score(s)
         ranked.append(s)
@@ -285,6 +296,16 @@ def main() -> int:
             chosen = next((s for s in all_stats if s["name"] == args.unit), None)
         if chosen is None:
             raise SystemExit(f"unknown unit {args.unit!r}")
+        held = claims.load(chosen["name"])
+        owner = args.claim or os.environ.get("SMR_AGENT_ID", "")
+        if held and not args.allow_claimed and held.get("owner") != owner:
+            raise SystemExit(
+                f"{chosen['name']} is claimed by {held.get('owner')} since "
+                f"{held.get('startedAt')}; pass --allow-claimed or pick another unit")
+        if args.release:
+            claims.release(chosen["name"])
+            print(f"released {chosen['name']}")
+            return 0
     else:
         if not ranked:
             raise SystemExit(
@@ -292,6 +313,17 @@ def main() -> int:
                 "skipped (--allow-dirty), and --cold starts a header-only unit")
         chosen = ranked[0]
 
+    owner = args.claim or os.environ.get("SMR_AGENT_ID", "")
+    held = claims.load(chosen["name"])
+    if owner and (args.claim or held is None):
+        record = claims.claim(
+            chosen["name"], owner,
+            os.environ.get("SMR_OPENROUTER_KEY_LABEL", "")
+            or (held or {}).get("keyLabel", ""),
+            os.environ.get("SMR_OPENROUTER_MODEL", "")
+            or (held or {}).get("model", ""))
+        print(f"claimed {chosen['name']} for {owner} "
+              f"({record['keyLabel'] or 'no key label'})")
     targets = target_rows(chosen, rows, reg_by_addr, args.limit)
     chosen["vtables"] = load_vtables().get(Path(chosen["name"]).stem, [])
     if not args.no_write:
