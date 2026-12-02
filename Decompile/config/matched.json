@@ -6709,6 +6709,24 @@
       }
     },
     {
+      "address": "0x00738ed0",
+      "size": 30,
+      "symbol": "?vfunc_00@LeaderboardManager@@QAEPAV1@D@Z",
+      "source": "src/rebuild/online/LeaderboardManager.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "online/LeaderboardManager.cpp",
+      "relocations": {
+        "??1LeaderboardManager@@QAE@XZ": "0x00738c80",
+        "??3@YAXPAX@Z": "0x00821090"
+      }
+    },
+    {
       "address": "0x00752000",
       "size": 33,
       "symbol": "?vfunc_100@Character@@UAE?AUCharacterVec3@@XZ",
