@@ -159,3 +159,22 @@ bool SteamProfiles::vfunc_41(AppString *a) {
     }
     return false;
 }
+
+ProfileString SteamProfiles::vfunc_39(ProfilePeerRef peer) {
+    if (this->vfunc_36() && ((ProfileSingleton *)g_af2418)->vfunc_18()) {
+        ProfileString name;
+        const ProfilePeerId *id = peer.GetId();
+        if (id->m_id0 == m_id0 && id->m_id1 == m_id1) {
+            ProfileName *p = &m_48;
+            return FormatProfileName(
+                *p,
+                MakeProfileString(p->m_name.m_cap >= 8 ? p->m_name.m_ptr : p->m_name.m_buf));
+        }
+        if (((ProfileNameMap *)&m_pad30)->Find(peer.GetId(), &name)) {
+            return name;
+        }
+    }
+    ProfilePeerRecord rec;
+    peer.CopyRecord(&rec);
+    return rec.GetName();
+}

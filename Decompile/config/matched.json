@@ -7169,6 +7169,36 @@
       }
     },
     {
+      "address": "0x007ac1e0",
+      "size": 385,
+      "symbol": "?vfunc_39@SteamProfiles@@UAE?AVProfileString@@UProfilePeerRef@@@Z",
+      "source": "src/rebuild/online/SteamProfiles.cpp",
+      "kind": "profile_name",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/EHs",
+        "/IDecompile/include"
+      ],
+      "unit": "online/SteamProfiles.cpp",
+      "relocations": {
+        "__ehhandler$?vfunc_39@SteamProfiles@@UAE?AVProfileString@@UProfilePeerRef@@@Z": "0x009ab9ec",
+        "___security_cookie": "0x00ace428",
+        "@__security_check_cookie@4": "0x0083dd5a",
+        "_g_af2418": "0x00af2418",
+        "??0ProfileString@@QAE@XZ": "0x00821480",
+        "??0ProfileString@@QAE@ABV0@@Z": "0x008228a0",
+        "??1ProfileString@@QAE@XZ": "0x008214a0",
+        "?GetId@ProfilePeerRef@@QAEPBUProfilePeerId@@XZ": "0x00716b40",
+        "?CopyRecord@ProfilePeerRef@@QAE_NPAUProfilePeerRecord@@@Z": "0x007167e0",
+        "?GetName@ProfilePeerRecord@@QAE?AVProfileString@@XZ": "0x00716740",
+        "?Find@ProfileNameMap@@QAE_NPBUProfilePeerId@@PAVProfileString@@@Z": "0x007aad80",
+        "?MakeProfileString@@YA?AVProfileString@@PB_W@Z": "0x00834d00",
+        "?FormatProfileName@@YA?AVProfileString@@ABUProfileName@@ABV1@@Z": "0x007abd20"
+      }
+    },
+    {
       "address": "0x007ac370",
       "size": 219,
       "symbol": "?vfunc_41@SteamProfiles@@UAE_NPAVAppString@@@Z",

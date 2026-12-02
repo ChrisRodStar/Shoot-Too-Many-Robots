@@ -123,6 +123,53 @@ struct ProfileSub {
     void FUN_00822550(int unused);
 };
 
+/* 24-byte SSO string with its real named-union char[16] buffer (same retail
+ * methods as AppString: default ctor 0x00821480, copy ctor 0x008228a0, dtor
+ * 0x008214a0). Giving it the named union makes MSVC 2008 /GS place string
+ * locals above the hidden return-value flag in functions with a GS frame
+ * (vfunc_39), without changing AppString for non-GS units. */
+class ProfileString {
+ public:
+    ProfileString();                                /* 0x00821480 */
+    ProfileString(const ProfileString &other);      /* 0x008228a0 */
+    ~ProfileString();                               /* 0x008214a0 */
+    union Bx {
+        char m_buf[16];
+        char *m_ptr;
+    } m_bx;
+    unsigned int m_size;                            /* +0x10 */
+    unsigned int m_cap;                             /* +0x14 */
+};
+
+/* 8-byte peer id returned by ProfilePeerRef::GetId (0x00716b40). */
+struct ProfilePeerId {
+    int m_id0;
+    int m_id1;
+};
+
+/* 232-byte peer record copied by ProfilePeerRef::CopyRecord (0x007167e0) and
+ * formatted by GetName (0x00716740). */
+struct ProfilePeerRecord {
+    char m_bytes[232];
+    ProfileString GetName();                        /* 0x00716740 */
+};
+
+/* 8-byte peer handle passed by value to SteamProfiles::vfunc_39. */
+struct ProfilePeerRef {
+    unsigned int m_index;
+    ProfilePeerRecord *m_ptr;
+    const ProfilePeerId *GetId();                   /* 0x00716b40 */
+    bool CopyRecord(ProfilePeerRecord *out);        /* 0x007167e0 */
+};
+
+/* Peer-id -> ProfileString lookup table at SteamProfiles +0x30 (0x007aad80). */
+struct ProfileNameMap {
+    bool Find(const ProfilePeerId *id, ProfileString *out); /* 0x007aad80 */
+};
+
+ProfileString MakeProfileString(const wchar_t *str);                        /* 0x00834d00 */
+ProfileString FormatProfileName(const ProfileName &a, const ProfileString &b); /* 0x007abd20 */
+
 class SteamProfiles {
  public:
     /* Primary vtable 0x00a1942c, slots 0..46. */
@@ -165,7 +212,7 @@ class SteamProfiles {
     virtual bool vfunc_36();                        /* slot 36 */
     virtual void slot_37();                         /* slot 37 (RPGItem) */
     virtual void vfunc_38();                        /* slot 38 */
-    virtual void vfunc_39(void *a);                 /* slot 39 */
+    virtual ProfileString vfunc_39(ProfilePeerRef peer); /* slot 39 */
     virtual bool vfunc_40(int *a, int unused);      /* slot 40 */
     virtual bool vfunc_41(AppString *a);            /* slot 41 */
     virtual bool vfunc_42(void *a);                 /* slot 42 */
