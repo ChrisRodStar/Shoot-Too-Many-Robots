@@ -33,6 +33,7 @@ export function Explorer({ units, functions, kinds, integrity }: ExplorerProps) 
   const [selectedKind, setSelectedKind] = useState('all');
   const [page, setPage] = useState(0);
   const [query, setQuery] = useState('');
+  const [mapOpen, setMapOpen] = useState(true);
   const deferredQuery = useDeferredValue(query);
 
   const unit = selectedUnit ? units.find((item) => item.name === selectedUnit) : null;
@@ -63,131 +64,196 @@ export function Explorer({ units, functions, kinds, integrity }: ExplorerProps) 
   const matchedUnits = units.filter((item) => item.matched > 0).length;
   const maxUnitMatched = Math.max(1, ...units.map((item) => item.matched));
 
+  const toggleUnit = (name: string) => {
+    setPage(0);
+    setSelectedUnit((current) => (current === name ? null : name));
+  };
+
   return (
-    <section className="section" id="registry">
+    <section className="section" id="registry" aria-labelledby="registry-title">
       <div className="section-head">
         <div>
-          <h2 className="section-title">Match registry</h2>
+          <h2 id="registry-title" className="section-title">
+            Match registry
+          </h2>
+          <p className="section-subtitle">
+            Explore every verified function across all inferred translation units.
+          </p>
         </div>
         <p className="section-aside">
-          {matchedUnits} of {units.length} units touched
+          {formatInt(matchedUnits)} of {formatInt(units.length)} units touched
         </p>
       </div>
 
       {integrity}
 
-      <details className="technical-details unit-details">
-        <summary>{unit ? `Unit filter · ${unit.name}` : 'Browse by unit'}</summary>
-        <div className="unit-layout" onClick={() => setPage(0)}>
-          <div className="unit-panel">
-            <div className="unit-map" role="group" aria-label="Inferred source unit map">
-              {units.map((item) => (
-                <button
-                  key={item.name}
-                  type="button"
-                  className="unit-cell"
-                  data-level={unitLevel(item.percent)}
-                  aria-pressed={selectedUnit === item.name}
-                  aria-label={`${item.name}: ${item.matched} of ${item.functions} functions matched`}
-                  title={`${item.name} · ${item.matched}/${item.functions} matched`}
-                  onClick={() => setSelectedUnit((current) => (current === item.name ? null : item.name))}
-                />
-              ))}
-            </div>
-            <div className="unit-legend" aria-hidden="true">
-              <span className="legend-label">0</span>
-              <span className="legend-swatch" data-level="0" />
-              <span className="legend-swatch" data-level="1" />
-              <span className="legend-swatch" data-level="2" />
-              <span className="legend-swatch" data-level="3" />
-              <span className="legend-label">100%</span>
-            </div>
-            <div className="unit-detail" aria-live="polite">
-              {unit ? (
-                <>
-                  <span className="unit-detail-name">{unit.name}</span>
-                  <span>
-                    {formatInt(unit.matched)} / {formatInt(unit.functions)} functions ·{' '}
-                    {formatPercent(unit.percent, 1)} done
-                  </span>
-                  <span>{formatInt(unit.matchedBytes)} B in src/rebuild</span>
-                  <button
-                    type="button"
-                    className="text-button"
-                    onClick={() => setSelectedUnit(null)}
-                  >
-                    Clear unit
-                  </button>
-                </>
-              ) : (
-                <span className="unit-detail-idle">Select a unit to filter the registry</span>
-              )}
-            </div>
-          </div>
+      <div className="unit-map-panel">
+        <div className="unit-map-bar">
+          <button
+            type="button"
+            className="unit-map-toggle"
+            aria-expanded={mapOpen}
+            onClick={() => setMapOpen((open) => !open)}
+          >
+            <span>{mapOpen ? '▾' : '▸'}</span>
+            <span>
+              {unit ? `Unit map · filtering by ${unit.name}` : 'Unit coverage map'}
+            </span>
+          </button>
+          <span className="section-aside">
+            {mapOpen ? 'Click any cell to filter' : `${formatInt(units.length)} units`}
+          </span>
+        </div>
 
-          <aside className="unit-summary">
-            <p className="mini-label">Units with the most verified functions</p>
-            <ol className="unit-ranking">
-              {[...units]
-                .filter((item) => item.matched > 0)
-                .sort((a, b) => b.matched - a.matched)
-                .slice(0, 6)
-                .map((item) => (
-                  <li key={item.name}>
+        {mapOpen ? (
+          <div className="unit-layout">
+            <div>
+              <div className="unit-map" role="group" aria-label="Inferred source unit map">
+                {units.map((item) => (
+                  <button
+                    key={item.name}
+                    type="button"
+                    className="unit-cell"
+                    data-level={unitLevel(item.percent)}
+                    aria-pressed={selectedUnit === item.name}
+                    aria-label={`${item.name}: ${item.matched} of ${item.functions} functions matched`}
+                    title={`${item.name} · ${item.matched}/${item.functions} matched (${formatPercent(item.percent, 1)})`}
+                    onClick={() => toggleUnit(item.name)}
+                  />
+                ))}
+              </div>
+
+              <div className="unit-legend" aria-hidden="true">
+                <span>0%</span>
+                <span className="legend-swatch" data-level="0" />
+                <span className="legend-swatch" data-level="1" />
+                <span className="legend-swatch" data-level="2" />
+                <span className="legend-swatch" data-level="3" />
+                <span>100%</span>
+              </div>
+
+              <div className="unit-detail" aria-live="polite">
+                {unit ? (
+                  <>
+                    <span className="unit-detail-name">{unit.name}</span>
+                    <span>
+                      {formatInt(unit.matched)} / {formatInt(unit.functions)} functions ·{' '}
+                      {formatPercent(unit.percent, 1)} done
+                    </span>
+                    <span>{formatInt(unit.matchedBytes)} B in src/rebuild</span>
                     <button
                       type="button"
-                      className="ranking-row"
-                      onClick={() => setSelectedUnit(item.name)}
-                      aria-pressed={selectedUnit === item.name}
+                      className="text-button"
+                      onClick={() => {
+                        setPage(0);
+                        setSelectedUnit(null);
+                      }}
                     >
-                      <span className="ranking-name">{shortUnit(item.name)}</span>
-                      <span className="ranking-bar" aria-hidden="true">
-                        <span style={{ width: `${(item.matched / maxUnitMatched) * 100}%` }} />
-                      </span>
-                      <span className="ranking-value">{item.matched}</span>
+                      Clear filter
                     </button>
-                  </li>
-                ))}
-            </ol>
-            <p className="unit-footnote">
-              Each cell is an inferred source unit. Color is the share of its functions verified
-              inside src/rebuild.
-            </p>
-          </aside>
-        </div>
-      </details>
+                  </>
+                ) : (
+                  <span className="unit-detail-idle">
+                    Select any unit cell or ranked row to filter the registry below.
+                  </span>
+                )}
+              </div>
+            </div>
 
-      <div className="filter-bar" onChange={() => setPage(0)} onClick={() => setPage(0)}>
+            <aside className="unit-summary">
+              <p className="mini-label">Most verified functions</p>
+              <ol className="unit-ranking">
+                {[...units]
+                  .filter((item) => item.matched > 0)
+                  .sort((a, b) => b.matched - a.matched)
+                  .slice(0, 7)
+                  .map((item) => (
+                    <li key={item.name}>
+                      <button
+                        type="button"
+                        className="ranking-row"
+                        onClick={() => toggleUnit(item.name)}
+                        aria-pressed={selectedUnit === item.name}
+                      >
+                        <span className="ranking-name">{shortUnit(item.name)}</span>
+                        <span className="ranking-bar" aria-hidden="true">
+                          <span style={{ width: `${(item.matched / maxUnitMatched) * 100}%` }} />
+                        </span>
+                        <span className="ranking-value">{item.matched}</span>
+                      </button>
+                    </li>
+                  ))}
+              </ol>
+              <p className="unit-footnote">
+                Each cell represents an inferred source unit. Intensity reflects the share of its
+                functions verified inside <code>src/rebuild</code>.
+              </p>
+            </aside>
+          </div>
+        ) : null}
+      </div>
+
+      <div className="filter-bar">
         <label className="search-field">
           <span className="sr-only">Search registered matches</span>
           <input
             type="search"
             value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            placeholder="Search address, name, unit, or note…"
+            onChange={(event) => {
+              setPage(0);
+              setQuery(event.target.value);
+            }}
+            placeholder="Search address (0x...), symbol name, unit, or note…"
             spellCheck={false}
           />
         </label>
+
         <label>
           <span className="sr-only">Match kind</span>
-          <select className="chip" value={selectedKind} onChange={(event) => setSelectedKind(event.target.value)}>
+          <select
+            className="chip"
+            value={selectedKind}
+            onChange={(event) => {
+              setPage(0);
+              setSelectedKind(event.target.value);
+            }}
+          >
             <option value="all">All match kinds</option>
             {kinds.map((item) => (
-              <option key={item.kind} value={item.kind}>{kindMeta(item.kind).label} ({formatInt(item.count)})</option>
+              <option key={item.kind} value={item.kind}>
+                {kindMeta(item.kind).label} ({formatInt(item.count)})
+              </option>
             ))}
           </select>
         </label>
+
+        {unit ? (
+          <button
+            type="button"
+            className="active-filter-chip"
+            onClick={() => {
+              setPage(0);
+              setSelectedUnit(null);
+            }}
+            title="Clear unit filter"
+          >
+            <span>{shortUnit(unit.name)}</span>
+            <span aria-hidden="true">×</span>
+          </button>
+        ) : null}
+
         {hasFilters ? (
           <button
             type="button"
             className="text-button"
             onClick={() => {
+              setPage(0);
               setSelectedUnit(null);
               setSelectedKind('all');
               setQuery('');
             }}
           >
-            Reset
+            Reset all
           </button>
         ) : null}
       </div>
@@ -196,12 +262,12 @@ export function Explorer({ units, functions, kinds, integrity }: ExplorerProps) 
         <span>
           {formatInt(filtered.length)} result{filtered.length === 1 ? '' : 's'}
         </span>
-        <span className="status-sep">/</span>
+        <span>/</span>
         <span>{formatInt(functions.length)} registered</span>
       </div>
 
-      <div className="table-wrap">
-        <table>
+      <div className="table-wrap is-tall">
+        <table className="registry-table">
           <caption className="sr-only">
             Registered matches, with address, kind, size, unit, and evidence
           </caption>
@@ -223,7 +289,7 @@ export function Explorer({ units, functions, kinds, integrity }: ExplorerProps) 
               return (
                 <tr key={fn.address}>
                   <td className="addr">{fn.address}</td>
-                  <td className="fn-cell">
+                  <td>
                     <span className="fn-name">{fn.name}</span>
                     {fn.note ? <span className="fn-note">{fn.note}</span> : null}
                   </td>
@@ -246,11 +312,29 @@ export function Explorer({ units, functions, kinds, integrity }: ExplorerProps) 
           <p className="table-empty">No registered matches meet these filters.</p>
         ) : null}
       </div>
+
       {pageCount > 1 ? (
         <nav className="registry-pagination" aria-label="Registry pagination">
-          <button className="chip" type="button" disabled={currentPage === 0} onClick={() => setPage(currentPage - 1)}>Previous</button>
-          <span>{formatInt(start + 1)}–{formatInt(start + visible.length)} of {formatInt(filtered.length)}</span>
-          <button className="chip" type="button" disabled={currentPage + 1 === pageCount} onClick={() => setPage(currentPage + 1)}>Next</button>
+          <button
+            className="chip"
+            type="button"
+            disabled={currentPage === 0}
+            onClick={() => setPage(currentPage - 1)}
+          >
+            Previous
+          </button>
+          <span>
+            {formatInt(start + 1)}–{formatInt(start + visible.length)} of{' '}
+            {formatInt(filtered.length)}
+          </span>
+          <button
+            className="chip"
+            type="button"
+            disabled={currentPage + 1 === pageCount}
+            onClick={() => setPage(currentPage + 1)}
+          >
+            Next
+          </button>
         </nav>
       ) : null}
     </section>

@@ -2,57 +2,57 @@ export const KIND_META: Record<string, { label: string; short: string; color: st
   tail_thunk: {
     label: 'Tail-call thunk',
     short: 'THUNK',
-    color: '#4f7325',
+    color: '#34d399',
   },
   accessor: {
     label: 'Field accessor',
     short: 'ACCESSOR',
-    color: '#a8740f',
+    color: '#fbbf24',
   },
   reloc: {
     label: 'Relocated function',
     short: 'RELOC',
-    color: '#2b6f7d',
+    color: '#38bdf8',
   },
   thiscall: {
     label: 'This-call thunk',
     short: 'THISCALL',
-    color: '#5b6f2c',
+    color: '#6ee7b7',
   },
   setter: {
     label: 'Field setter',
     short: 'SETTER',
-    color: '#8d5b1c',
+    color: '#f59e0b',
   },
   float_copy: {
     label: 'Float copy',
     short: 'FLOAT',
-    color: '#2f6570',
+    color: '#22d3ee',
   },
   wrapper: {
     label: 'Wrapper',
     short: 'WRAPPER',
-    color: '#7a3d2c',
+    color: '#fb7185',
   },
   call_copy: {
     label: 'Call copy',
     short: 'CALL COPY',
-    color: '#5b6f2c',
+    color: '#a3e635',
   },
   dtor_wrapper: {
     label: 'Destructor wrapper',
     short: 'DTOR',
-    color: '#8a5a1f',
+    color: '#f97316',
   },
   leaf: {
     label: 'Leaf sanity check',
     short: 'LEAF',
-    color: '#8c3b2a',
+    color: '#c084fc',
   },
   unknown: {
     label: 'Unclassified',
     short: 'UNKNOWN',
-    color: '#6b5e49',
+    color: '#94a3b8',
   },
 };
 

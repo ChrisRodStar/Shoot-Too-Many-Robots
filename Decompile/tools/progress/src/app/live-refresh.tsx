@@ -47,7 +47,7 @@ export function LiveRefresh() {
     <span className="refresh-control">
       <span className={`live-status${watching ? ' is-live' : ''}`}>
         <span className="status-dot" aria-hidden="true" />
-        {watching ? 'Live' : 'Polling'}
+        {watching ? 'LIVE WATCH' : 'POLL 30S'}
       </span>
       <button
         type="button"

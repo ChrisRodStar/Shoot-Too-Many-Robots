@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react';
 import { Explorer } from './explorer';
-import { LiveRefresh } from './live-refresh';
+import { IslandNav } from './island-nav';
+import { UnitsBoard } from './units-board';
 import {
   formatAge,
   formatBytes,
@@ -10,7 +11,12 @@ import {
   formatTimestamp,
   kindMeta,
 } from '@/lib/format';
-import { loadProgress, type AgentStatus, type ProgressMissing, type QuotaStatus } from '@/lib/progress';
+import {
+  loadProgress,
+  type AgentStatus,
+  type ProgressMissing,
+  type QuotaStatus,
+} from '@/lib/progress';
 
 export const dynamic = 'force-dynamic';
 
@@ -40,7 +46,7 @@ function rowState(state: AgentStatus['state'], updatedAt: string | null) {
         ? 'Idle'
         : fresh
           ? state.toUpperCase()
-          : 'Stale';
+          : 'Last seen';
   return { fresh, working, blocked, label };
 }
 
@@ -57,50 +63,74 @@ function AgentStrip({ agent = UNKNOWN_AGENT }: { agent?: AgentStatus }) {
             updatedAt: agent.updatedAt,
           },
         ];
+  const primary = rows[0];
+  const extraWorkers = rows.slice(1);
   const session = agent.session;
-
-  function renderRow(row: (typeof rows)[number], index: number) {
-    const view = rowState(row.state, row.updatedAt);
-    const task =
-      [row.task, row.detail].filter(Boolean).join(' — ') ||
-      (agent.attached ? '' : 'No agent has reported activity.');
-    return (
-      <div
-        key={`${row.label}-${index}`}
-        className={`agent-strip${view.working ? ' is-working' : ''}${
-          view.blocked ? ' is-blocked' : ''
-        }${index > 0 ? ' is-sub' : ''}`}
-      >
-        <span className="agent-pulse" aria-hidden="true" />
-        <span className="agent-label" title={agent.agent || undefined}>
-          {row.label}
-        </span>
-        <span className="agent-state" role="status">
-          {agent.attached && row.updatedAt ? view.label : 'No status'}
-        </span>
-        <span className="agent-task" title={task}>
-          {task}
-        </span>
-        <span className="agent-updated">
-          {row.updatedAt ? `Updated ${formatAge(row.updatedAt)}` : 'No heartbeat'}
-        </span>
-      </div>
-    );
-  }
+  const view = rowState(primary.state, primary.updatedAt);
+  const taskLine =
+    [primary.task, primary.detail].filter(Boolean).join(' · ') ||
+    (agent.attached ? 'Waiting for next task.' : 'No agent has reported activity.');
 
   return (
-    <div className="agent-stack">
-      {rows.slice(0, 1).map(renderRow)}
-      {rows.length > 1 || session ? (
-        <details className="worker-details">
-          <summary>Workers and session</summary>
-          {rows.slice(1).map((row, index) => renderRow(row, index + 1))}
+    <div
+      className={`ops-ribbon${view.working ? ' is-working' : ''}${
+        view.blocked ? ' is-blocked' : ''
+      }`}
+    >
+      <div className="ops-ribbon-main">
+        <span
+          className="agent-pulse"
+          role="status"
+          aria-label={agent.attached && primary.updatedAt ? view.label : 'No status'}
+          title={agent.attached && primary.updatedAt ? view.label : 'No status'}
+        />
+
+        <p className="ops-task" title={taskLine}>
+          {taskLine}
+        </p>
+
+        <div className="ops-meta">
+          <span className="agent-updated">
+            {primary.updatedAt ? `Updated ${formatAge(primary.updatedAt)}` : 'No heartbeat'}
+          </span>
           {session ? (
-            <p className="agent-session">
-              {session.startedAt ? formatDuration(session.startedAt) : '—'} ·{' '}
-              {formatInt(session.waves)} waves · {formatInt(session.functions)} matches reported
-            </p>
+            <span className="ops-session-pill">
+              {session.startedAt ? `${formatDuration(session.startedAt)} · ` : ''}
+              {formatInt(session.waves)} waves · {formatInt(session.functions)} matches
+            </span>
           ) : null}
+        </div>
+      </div>
+
+      {extraWorkers.length > 0 ? (
+        <details className="ops-workers">
+          <summary>
+            Active workers ({extraWorkers.length})
+          </summary>
+          <div className="ops-worker-list">
+            {extraWorkers.map((row, index) => {
+              const wView = rowState(row.state, row.updatedAt);
+              const wTask = [row.task, row.detail].filter(Boolean).join(' · ') || 'Idle';
+              return (
+                <div
+                  key={`${row.label}-${index}`}
+                  className={`ops-worker-row${wView.working ? ' is-working' : ''}${
+                    wView.blocked ? ' is-blocked' : ''
+                  }`}
+                >
+                  <span className="agent-pulse" aria-hidden="true" />
+                  <span className="agent-label">{row.label}</span>
+                  <span className="agent-badge">{wView.label}</span>
+                  <span className="ops-worker-task" title={wTask}>
+                    {wTask}
+                  </span>
+                  <span className="agent-updated">
+                    {row.updatedAt ? formatAge(row.updatedAt) : '—'}
+                  </span>
+                </div>
+              );
+            })}
+          </div>
         </details>
       ) : null}
     </div>
@@ -109,57 +139,88 @@ function AgentStrip({ agent = UNKNOWN_AGENT }: { agent?: AgentStatus }) {
 
 /**
  * OpenRouter's free-model allowance, as published by GET /api/v1/key and cached
- * by tools/orchestrator/quota.py. The orchestrator reads the same file before it
- * feeds another wave.
+ * by tools/orchestrator/quota.py.
  */
 function QuotaPanel({ quota }: { quota: QuotaStatus | null }) {
   if (!quota?.ok) {
     return (
-      <section className="quota is-empty" aria-labelledby="quota-title">
-        <p className="mini-label" id="quota-title">
-          OpenRouter · Free-model quota
-        </p>
-        <p className="quota-error">{quota?.error || 'Waiting for quota data'}</p>
-      </section>
+      <div className="ops-quota is-empty" aria-labelledby="quota-title">
+        <div className="ops-quota-summary">
+          <p className="mini-label" id="quota-title">
+            OpenRouter · Free-model pool
+          </p>
+          <p className="quota-error">{quota?.error || 'Waiting for quota data'}</p>
+        </div>
+      </div>
     );
   }
+
+  const remainingPct = quota.limit > 0 ? (quota.remaining / quota.limit) * 100 : 0;
+
   return (
-    <section className="quota" aria-labelledby="quota-title">
-      <p className="mini-label" id="quota-title">
-        OpenRouter free requests
-        {quota.accounts.length > 1 ? ` · ${quota.accounts.length} accounts` : ''}
-      </p>
-      <p className="quota-value">
-        {formatInt(quota.remaining)} <span>remaining</span>
-      </p>
-      {quota.accounts.length > 1 ? (
-        <ul className="quota-accounts">
-          {quota.accounts.map((account) => (
-            <li key={account.label}>
-              <span className="quota-account-label">{account.label}</span>
-              <span>{account.ok ? `${formatInt(account.remaining)} left` : account.error}</span>
-            </li>
-          ))}
-        </ul>
-      ) : null}
-      <p className="quota-reset">Resets daily at {quota.resetsAtLabel || '00:00 UTC'}</p>
-      <details className="worker-details">
-        <summary>Usage details</summary>
-        <div className="quota-body">
-          <p>{formatInt(quota.used)} of {formatInt(quota.limit)} used today ({quota.percent.toFixed(1)}%)</p>
-          <Meter
-            value={quota.used}
-            max={quota.limit}
-            label="Free model requests used today"
-            tone="amber"
-            size="md"
-          />
-          {quota.checkedAt ? (
-            <p className="side-copy dim">Checked {formatTimestamp(quota.checkedAt)} UTC</p>
-          ) : null}
+    <div className="ops-quota" aria-labelledby="quota-title">
+      <div className="ops-quota-summary">
+        <div className="ops-quota-top">
+          <p className="mini-label" id="quota-title">
+            OpenRouter · Free-model pool
+          </p>
+          <span className="ops-quota-reset">
+            Resets {quota.resetsAtLabel || '00:00 UTC'}
+          </span>
         </div>
-      </details>
-    </section>
+
+        <div className="ops-quota-headline">
+          <strong>{formatInt(quota.remaining)}</strong>
+          <span>/ {formatInt(quota.limit)} requests left</span>
+        </div>
+
+        <Meter
+          value={quota.remaining}
+          max={quota.limit}
+          label="Free model requests remaining today"
+          tone={remainingPct < 20 ? 'amber' : 'green'}
+          size="md"
+        />
+      </div>
+
+      {quota.accounts.length > 0 ? (
+        <div className="ops-accounts" aria-label="OpenRouter account breakdown">
+          {quota.accounts.map((account) => {
+            const pct = account.limit > 0 ? (account.remaining / account.limit) * 100 : 0;
+            return (
+              <div
+                key={account.label}
+                className={`ops-account-card${!account.ok ? ' is-error' : ''}`}
+              >
+                <div className="ops-account-head">
+                  <span className="ops-account-name">{account.label}</span>
+                  <span className="ops-account-pct">
+                    {account.ok ? `${pct.toFixed(0)}%` : 'ERR'}
+                  </span>
+                </div>
+                {account.ok ? (
+                  <>
+                    <p className="ops-account-val">
+                      {formatInt(account.remaining)}{' '}
+                      <span>/ {formatInt(account.limit)}</span>
+                    </p>
+                    <Meter
+                      value={account.remaining}
+                      max={account.limit}
+                      label={`${account.label} remaining requests`}
+                      tone={pct < 20 ? 'amber' : 'green'}
+                      size="sm"
+                    />
+                  </>
+                ) : (
+                  <p className="ops-account-err">{account.error || 'Unavailable'}</p>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      ) : null}
+    </div>
   );
 }
 
@@ -187,7 +248,7 @@ function Meter({ value, max, label, tone = 'green', size = 'sm' }: MeterProps) {
         style={
           {
             width: `${width}%`,
-            minWidth: width > 0 ? (size === 'hero' ? '7px' : '2px') : 0,
+            minWidth: width > 0 ? (size === 'hero' ? '8px' : '3px') : 0,
           } as CSSProperties
         }
       />
@@ -197,14 +258,14 @@ function Meter({ value, max, label, tone = 'green', size = 'sm' }: MeterProps) {
 
 function MissingState({ data }: { data: ProgressMissing }) {
   return (
-    <div className="term">
+    <div className="shell">
       <main className="missing">
         <div className="missing-panel">
-          <p className="eyebrow">Index error · {data.reason}</p>
+          <p className="mini-label">Index error · {data.reason}</p>
           <h1>Progress data unavailable</h1>
-          <p className="missing-copy">{data.detail}</p>
+          <p className="lede">{data.detail}</p>
           {data.root ? (
-            <p className="missing-root">
+            <p className="table-note">
               ROOT <code>{data.root}</code>
             </p>
           ) : null}
@@ -216,7 +277,7 @@ function MissingState({ data }: { data: ProgressMissing }) {
           <p className="mini-label">Regenerate the indexes</p>
           <pre className="missing-command">{`./Decompile/tools/export.sh game 4
 python3 Decompile/tools/match/verify.py`}</pre>
-          <p className="missing-foot">
+          <p className="table-note">
             Or point the dashboard at another tree with <code>SMR_DECOMPILE_ROOT</code>.
           </p>
         </div>
@@ -232,460 +293,463 @@ export default function Page() {
   const { totals, game, kinds, units, matchedFunctions, namespaces } = data;
   const maxNamespace = Math.max(1, ...namespaces.map((item) => item.count));
 
-  // The verifier's own totals when its last run covers the current registry;
-  // otherwise fall back to the registry's declared sizes. The two differ only
-  // where the compiler also emits a switch table inside the function symbol.
   const verified = data.verification;
   const verifiedCount = verified?.matched ?? totals.matched;
   const verifiedBytes = verified?.bytes ?? totals.matchedBytes;
   const verifiedPct = totals.functions > 0 ? (verifiedCount / totals.functions) * 100 : 0;
   const verifiedBytesPct = totals.bytes > 0 ? (verifiedBytes / totals.bytes) * 100 : 0;
 
+  const today = new Date().toISOString().slice(0, 10);
+  const todayRow = data.report?.daily?.find((d) => d.day === today);
+  const recentDaily = data.report?.daily ? data.report.daily.slice(-7).reverse() : [];
+  const maxDailyBytes = Math.max(1, ...recentDaily.map((d) => d.bytes));
 
   return (
-    <div className="term">
-      <header className="topbar">
-        <a className="brand" href="#top" aria-label="Back to the top of the decompilation dashboard">
-          <span className="brand-copy"><b>{game.title}</b></span>
-        </a>
-        <nav className="dashboard-nav" aria-label="Dashboard sections">
-          <a href="#activity">Activity</a>
-          <a href="#rebuild">Rebuild</a>
-          <a href="#registry">Registry</a>
-          <a href="#technical">Technical details</a>
-        </nav>
-        <div className="topbar-meta">
-          <LiveRefresh />
-        </div>
-      </header>
+    <>
+      <a className="skip-link" href="#main-content">
+        Skip to content
+      </a>
 
-      <main id="top">
+      <IslandNav title={game.title} hasReport={Boolean(data.report)} />
+
+      <main id="main-content">
         <section className="hero" aria-labelledby="page-title">
-          <div className="hero-inner">
-            <h1 id="page-title">Rebuilding the game, one byte at a time</h1>
-            <p className="lede">
-              Every function counted here was rewritten in C/C++, compiled with the original
-              MSVC 2008 compiler, and accepted only when its machine code is byte-identical
-              to the shipped game.
-            </p>
-            <div className="stat-grid">
-              <div className="stat-card">
-                <span className="stat-label">Functions matched</span>
-                <p className="stat-value">{formatInt(verifiedCount)}</p>
-                <p className="stat-meta">of {formatInt(totals.functions)} in scope · {formatPercent(verifiedPct, 1)}</p>
+          <div className="hero-bg" aria-hidden="true">
+            <div className="hero-ambient" />
+            <div className="hero-grid-bg" />
+            <div className="hero-scrim" />
+          </div>
+
+          <div className="hero-inner shell">
+            <div className="hero-stage">
+              <p className="hero-eyebrow">
+                <span className="little-line" aria-hidden="true" />
+                <span>{game.title} · Byte-Exact C++ Rebuild</span>
+              </p>
+
+              <h1 id="page-title">
+                Rebuilding the game.
+                <br />
+                <span className="hero-accent-line">
+                  One <em>byte</em> at a time.
+                </span>
+              </h1>
+
+              <p className="hero-description">
+                Every function counted here is rewritten in C/C++, compiled with the original
+                MSVC 2008 SP1 toolchain, and accepted only when its machine code matches the
+                shipped binary byte-for-byte.
+              </p>
+
+              <div className="hero-actions">
+                <a className="button primary" href="#registry">
+                  Browse match registry
+                </a>
+                <a className="button secondary" href="#units">
+                  Inspect priority units
+                </a>
               </div>
-              <div className="stat-card">
-                <span className="stat-label">Bytes matched</span>
-                <p className="stat-value">{formatInt(verifiedBytes)}</p>
-                <p className="stat-meta">of {formatInt(totals.bytes)} in scope · {formatPercent(verifiedBytesPct, 2)}</p>
-              </div>
-              <div className="stat-card">
-                <span className="stat-label">Still to do</span>
-                <p className="stat-value">{formatInt(totals.functions - verifiedCount)}</p>
-                <p className="stat-meta">functions · {formatInt(totals.bytes - verifiedBytes)} bytes left</p>
-              </div>
-              {(() => {
-                const today = new Date().toISOString().slice(0, 10);
-                const row = data.report?.daily?.find((d) => d.day === today);
-                return (
-                  <div className="stat-card">
-                    <span className="stat-label">Matched today</span>
-                    <p className="stat-value">{row ? `+${formatInt(row.functions)}` : '+0'}</p>
-                    <p className="stat-meta">
-                      {row ? `functions · +${formatInt(row.bytes)} bytes` : 'functions · no cycle yet today'}
-                    </p>
+
+              <div className="hero-telemetry" aria-label="Headline coverage metrics">
+                <div className="hero-stat-strip">
+                  <div className="hero-stat is-accent">
+                    <span className="hero-stat-label">Functions matched</span>
+                    <strong className="hero-stat-val">{formatInt(verifiedCount)}</strong>
+                    <span className="hero-stat-sub">
+                      of {formatInt(totals.functions)} · {formatPercent(verifiedPct, 2)}
+                    </span>
                   </div>
-                );
-              })()}
-            </div>
-            <div className="meter-rows">
-              <div className="meter-row">
-                <span className="meter-name">Bytes</span>
-                <Meter value={verifiedBytes} max={totals.bytes} label="Bytes matched byte-for-byte" />
-                <span className="meter-pct">{formatPercent(verifiedBytesPct, 1)}</span>
-              </div>
-              <div className="meter-row">
-                <span className="meter-name">Functions</span>
-                <Meter value={verifiedCount} max={totals.functions} label="Functions matched byte-for-byte" />
-                <span className="meter-pct">{formatPercent(verifiedPct, 1)}</span>
-              </div>
-            </div>
-            <p className="hero-left">
-              {formatInt(totals.functions - verifiedCount)} functions ·{' '}
-              {formatInt(totals.bytes - verifiedBytes)} bytes left
-              {data.report ? (
-                <>
-                  {' '}· {formatInt(data.report.attributed.compilerGeneratedBytes)} B of the
-                  matched bytes are compiler-generated debt
-                </>
-              ) : null}
-            </p>
-            <a className="registry-link" href="#registry">Browse match registry <span aria-hidden="true">↓</span></a>
-          </div>
-        </section>
 
-        <section className="section" id="rebuild" aria-labelledby="rebuild-title">
-          <div className="section-head">
-            <div>
-              <h2 id="rebuild-title" className="section-title">Distance to a rebuild</h2>
-            </div>
-          </div>
-          <section className="rails" aria-label="Rebuild coverage and link gaps">
-            <div className="rail">
-              <div className="rail-head">
-                <span className="mini-label">.text bytes rebuilt</span>
-                <span className="rail-pct">{formatPercent(verifiedBytesPct, 3)}</span>
-              </div>
-              <p className="rail-value">
-                {formatInt(verifiedBytes)}
-                <span> / {formatInt(totals.bytes)}</span>
-              </p>
-              <Meter value={verifiedBytes} max={totals.bytes} label="Bytes rebuilt" />
-              <p className="rail-note">
-                {formatInt(totals.bytes - verifiedBytes)} bytes still unmatched
-              </p>
-            </div>
+                  <div className="hero-stat">
+                    <span className="hero-stat-label">Bytes matched</span>
+                    <strong className="hero-stat-val">{formatInt(verifiedBytes)}</strong>
+                    <span className="hero-stat-sub">
+                      of {formatBytes(totals.bytes)} · {formatPercent(verifiedBytesPct, 2)}
+                    </span>
+                  </div>
 
-            <div className="rail">
-              <div className="rail-head">
-                <span className="mini-label">Functions rebuilt</span>
-                <span className="rail-pct">{formatPercent(verifiedPct, 2)}</span>
-              </div>
-              <p className="rail-value">
-                {formatInt(verifiedCount)}
-                <span> / {formatInt(totals.functions)}</span>
-              </p>
-              <Meter value={verifiedCount} max={totals.functions} label="Functions rebuilt" />
-              <p className="rail-note">
-                {formatInt(totals.functions - verifiedCount)} functions still unmatched
-              </p>
-            </div>
+                  <div className="hero-stat">
+                    <span className="hero-stat-label">Matched today</span>
+                    <strong className="hero-stat-val">
+                      {todayRow ? `+${formatInt(todayRow.functions)}` : '+0'}
+                    </strong>
+                    <span className="hero-stat-sub">
+                      {todayRow
+                        ? `+${formatInt(todayRow.bytes)} B verified`
+                        : 'No cycle yet today'}
+                    </span>
+                  </div>
 
-            <div className="rail">
-              <div className="rail-head">
-                <span className="mini-label">Link gaps</span>
-              </div>
-              {data.link ? (
-                <>
-                  <p className="rail-value">
-                    {formatInt(data.link.unmatchedGameTargets)}
-                    <span> bodies · {formatInt(data.link.dataSymbols)} data symbols</span>
-                  </p>
-                  <p className="rail-note">
-                    {formatInt(data.link.objects)} objects ·{' '}
-                    {formatInt(data.link.definedFunctions)} functions defined ·{' '}
-                    {formatInt(data.link.importSymbols)} imports
-                  </p>
-                  {data.link.topMissingGame.length > 0 ? (
-                    <p className="rail-note">
-                      biggest gap {data.link.topMissingGame[0][0]} (called by{' '}
-                      {formatInt(data.link.topMissingGame[0][1])} objects)
-                    </p>
-                  ) : null}
-                </>
-              ) : (
-                <p className="rail-note">
-                  Run <code>python3 Decompile/tools/match/link_report.py --json</code> to measure it.
-                </p>
-              )}
-            </div>
-          </section>
-        </section>
+                  <div className="hero-stat">
+                    <span className="hero-stat-label">Active units</span>
+                    <strong className="hero-stat-val">{formatInt(totals.matchedUnits)}</strong>
+                    <span className="hero-stat-sub">of {formatInt(totals.units)} inferred</span>
+                  </div>
+                </div>
 
-        <section className="activity section" id="activity" aria-labelledby="activity-title">
-          <h2 id="activity-title" className="section-title">Activity</h2>
-          <div className="activity-layout">
-            <AgentStrip agent={data.agent} />
-            <QuotaPanel quota={data.quota} />
-          </div>
-        </section>
-
-        <section className="section" id="units" aria-labelledby="units-title">
-          <div className="section-head">
-            <div>
-              <h2 id="units-title" className="section-title">Units to rebuild</h2>
-            </div>
-          </div>
-          <div className="table-wrap">
-            <table className="unit-table">
-              <thead>
-                <tr>
-                  <th>Unit</th>
-                  <th>Functions</th>
-                  <th>Matched</th>
-                  <th>Bytes left</th>
-                  <th>Done</th>
-                  <th>Header</th>
-                </tr>
-              </thead>
-              <tbody>
-                {units.filter((u) => !u.name.startsWith('misc/')).slice(0, 12).map((u) => (
-                  <tr key={u.name}>
-                    <td className="unit-name">{u.name}</td>
-                    <td>{formatInt(u.functions)}</td>
-                    <td>{formatInt(u.matched)}</td>
-                    <td>{formatInt(u.bytes - u.matchedBytes)}</td>
-                    <td>
-                      <span className="unit-done">
-                        <span className="unit-done-bar" aria-hidden="true">
-                          <span style={{ width: `${Math.min(100, u.percent)}%` }} />
-                        </span>
-                        <span>{formatPercent(u.percent, 1)}</span>
-                      </span>
-                    </td>
-                    <td>{u.header ? 'yes' : '—'}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <p className="rail-note">
-            Inferred from recovered names and the call graph. A unit is done when its functions
-            live in src/rebuild as one C++ file and still verify byte-exactly.
-          </p>
-        </section>
-
-        {data.report ? (
-          <section className="section" id="report" aria-labelledby="report-title">
-            <div className="section-head">
-              <div>
-                <h2 id="report-title" className="section-title">Reconstruction report</h2>
+                <div className="hero-meters">
+                  <div className="meter-row">
+                    <span className="meter-name">.text bytes</span>
+                    <Meter
+                      value={verifiedBytes}
+                      max={totals.bytes}
+                      label="Bytes matched byte-for-byte"
+                      size="hero"
+                    />
+                    <span className="meter-pct">{formatPercent(verifiedBytesPct, 2)}</span>
+                  </div>
+                  <div className="meter-row">
+                    <span className="meter-name">Functions</span>
+                    <Meter
+                      value={verifiedCount}
+                      max={totals.functions}
+                      label="Functions matched byte-for-byte"
+                      size="hero"
+                    />
+                    <span className="meter-pct">{formatPercent(verifiedPct, 2)}</span>
+                  </div>
+                </div>
               </div>
             </div>
-            <p className="rail-note">
-              {formatInt(data.report.scope.functions)} functions in scope ·{' '}
-              {formatPercent(data.report.matched.functionPercent, 2)} of functions matched ·{' '}
-              {formatPercent(data.report.matched.bytePercent, 3)} of bytes
-            </p>
-            <p className="rail-note">
-              <strong>{formatInt(data.report.unitCoverage.bytes)} B</strong> in real units
-              {' '}({formatPercent(data.report.unitCoverage.percent, 3)} of .text,{' '}
-              {data.report.unitCoverage.units} unit
-              {data.report.unitCoverage.units === 1 ? '' : 's'}) ·{' '}
-              {formatInt(data.report.attributed.cBytes)} B C-attributed
-            </p>
-            <div className="table-wrap">
-              <table className="unit-table">
-                <thead>
-                  <tr>
-                    <th>Size band</th>
-                    <th>Functions</th>
-                    <th>Bytes</th>
-                    <th>Matched bytes</th>
-                    <th>Share of what is left</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {data.report.bands.map((b) => {
-                    const left = b.bytes - b.matchedBytes;
-                    const totalLeft = data.report!.scope.bytes - data.report!.matched.bytes;
-                    return (
-                      <tr key={b.band}>
-                        <td className="unit-name">{b.band.replace(/-/g, '–')} B</td>
-                        <td>{formatInt(b.functions)}</td>
-                        <td>{formatInt(b.bytes)}</td>
-                        <td>{formatInt(b.matchedBytes)}</td>
-                        <td>{formatPercent((left / Math.max(1, totalLeft)) * 100, 1)}</td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-            </div>
-            {data.report.daily.length > 0 ? (
-              <p className="rail-note">
-                Recent days:{' '}
-                {data.report.daily
-                  .slice(-5)
-                  .map((d) => `${d.day} +${formatInt(d.functions)} fn / +${formatInt(d.bytes)} B`)
-                  .join(' · ')}
-              </p>
-            ) : null}
-          </section>
-        ) : null}
 
-        <Explorer
-          units={units}
-          functions={matchedFunctions}
-          kinds={kinds}
-          integrity={
-            <section className="registry-integrity" aria-label="Registry integrity">
-              <strong>Registry verification</strong>
+            <div className="hero-bottom">
               <span>
-                {verified
-                  ? `${formatInt(verified.matched)} of ${formatInt(verified.functions)} entries passed · ${formatTimestamp(verified.generatedAt)} UTC`
-                  : 'Verification report unavailable for the current registry.'}
+                {game.image} · cl {game.clVersion}
               </span>
-            </section>
-          }
-        />
-
-        <details className="technical-details" id="technical">
-          <summary>Technical details</summary>
-          <p className="verification-meta">
-            {formatInt(verifiedBytes)} B matched · {formatPercent(verifiedBytesPct, 3)} of indexed code · MSVC 9 SP1 · {game.image}
-          </p>
-          <section className="rails" aria-label="Pipeline coverage">
-            <div className="rail">
-              <div className="rail-head">
-                <span className="mini-label">Functions exported as C</span>
-                <span className="rail-pct">{formatPercent(totals.decompiledPct, 2)}</span>
-              </div>
-              <p className="rail-value">
-                {formatInt(totals.decompiled)}
-                <span> / {formatInt(totals.functions)}</span>
-              </p>
-              <Meter
-                value={totals.decompiled}
-                max={totals.functions}
-                label="Functions with generated C"
-              />
-              <p className="rail-note">
-                {formatInt(totals.failed)} functions rejected and kept in-tree
-              </p>
+              <a href="#activity">
+                SCROLL TO EXPLORE <span aria-hidden="true">↓</span>
+              </a>
+              <span>
+                {formatInt(totals.functions - verifiedCount)} functions ·{' '}
+                {formatBytes(totals.bytes - verifiedBytes)} remaining
+              </span>
             </div>
+          </div>
+        </section>
 
-          </section>
+        <div className="shell dashboard-body">
 
-          <section className="manifest" aria-labelledby="manifest-title">
-            <div className="manifest-head">
-              <p className="mini-label" id="manifest-title">
-                Matches by kind
-              </p>
-              <p className="manifest-total">
-                {formatInt(totals.matched)} FUNCTIONS · {formatInt(totals.matchedBytes)} BYTES
-              </p>
-            </div>
-            <div className="manifest-grid">
-              {kinds.map((item) => {
-                const meta = kindMeta(item.kind);
-                return (
-                  <article
-                    key={item.kind}
-                    className="manifest-tile"
-                    style={{ '--kind': meta.color } as CSSProperties}
-                  >
-                    <span className="manifest-kind">{meta.label}</span>
-                    <strong>{formatInt(item.count)}</strong>
-                    <span className="manifest-meta">
-                      {formatPercent((item.count / Math.max(1, totals.matched)) * 100, 1)} of
-                      matches · {formatInt(item.bytes)} B
-                    </span>
-                    <span className="manifest-bar" aria-hidden="true">
-                      <span
-                        style={{
-                          width: `${(item.count / Math.max(1, totals.matched)) * 100}%`,
-                        }}
-                      />
-                    </span>
-                  </article>
-                );
-              })}
-            </div>
-          </section>
-
-          <section className="section naming">
+          <section className="section" id="activity" aria-labelledby="activity-title">
             <div className="section-head">
               <div>
-                <h2 className="section-title">Recovered symbols</h2>
+                <h2 id="activity-title" className="section-title">
+                  Live operations
+                </h2>
+                <p className="section-subtitle">
+                  Active decompilation heartbeat and shared OpenRouter request pool.
+                </p>
               </div>
             </div>
+            <div className="panel ops-deck">
+              <AgentStrip agent={data.agent} />
+              <QuotaPanel quota={data.quota} />
+            </div>
+          </section>
 
-            <div className="naming-layout">
-              <div className="naming-main">
-                <div className="naming-big">
-                  <span className="naming-value">{formatPercent(totals.namedPct)}</span>
-                  <div>
-                    <p>{formatInt(totals.named)} functions carry a name</p>
-                    <p className="dim">
-                      {formatInt(totals.unnamed)} are still bare FUN_ placeholders
-                    </p>
-                  </div>
+          <UnitsBoard units={units} />
+
+          {data.report ? (
+            <section className="section" id="report" aria-labelledby="report-title">
+              <div className="section-head">
+                <div>
+                  <h2 id="report-title" className="section-title">
+                    Reconstruction report
+                  </h2>
+                  <p className="section-subtitle">
+                    Unit coverage, remaining bytes by function size band, and recent daily output.
+                  </p>
+                </div>
+              </div>
+
+              <div className="report-summary">
+                <div className="report-stat">
+                  <p className="mini-label">In scope</p>
+                  <strong>{formatInt(data.report.scope.functions)}</strong>
+                  <span>{formatBytes(data.report.scope.bytes)} indexed .text</span>
+                </div>
+                <div className="report-stat">
+                  <p className="mini-label">Real unit coverage</p>
+                  <strong>{formatInt(data.report.unitCoverage.bytes)} B</strong>
+                  <span>
+                    {formatPercent(data.report.unitCoverage.percent, 3)} across{' '}
+                    {data.report.unitCoverage.units} unit
+                    {data.report.unitCoverage.units === 1 ? '' : 's'}
+                  </span>
+                </div>
+                <div className="report-stat">
+                  <p className="mini-label">C-attributed</p>
+                  <strong>{formatInt(data.report.attributed.cBytes)} B</strong>
+                  <span>Handwritten C/C++ bytes</span>
+                </div>
+                <div className="report-stat">
+                  <p className="mini-label">Compiler debt</p>
+                  <strong>{formatInt(data.report.attributed.compilerGeneratedBytes)} B</strong>
+                  <span>
+                    {formatInt(data.report.attributed.compilerGeneratedFunctions)} compiler-emitted
+                    bodies
+                  </span>
+                </div>
+              </div>
+
+              <div className="report-grid">
+                <div className="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th scope="col">Size band</th>
+                        <th scope="col" className="num">
+                          Functions
+                        </th>
+                        <th scope="col" className="num">
+                          Total bytes
+                        </th>
+                        <th scope="col" className="num">
+                          Matched
+                        </th>
+                        <th scope="col" className="num">
+                          Share left
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {data.report.bands.map((b) => {
+                        const left = b.bytes - b.matchedBytes;
+                        const totalLeft = data.report!.scope.bytes - data.report!.matched.bytes;
+                        const sharePct = (left / Math.max(1, totalLeft)) * 100;
+                        return (
+                          <tr key={b.band}>
+                            <td className="unit-name">{b.band.replace(/-/g, '–')} B</td>
+                            <td className="num">{formatInt(b.functions)}</td>
+                            <td className="num">{formatInt(b.bytes)}</td>
+                            <td className="num">{formatInt(b.matchedBytes)}</td>
+                            <td className="num">
+                              <span className="share-cell">
+                                <span className="share-bar" aria-hidden="true">
+                                  <span style={{ width: `${Math.min(100, sharePct)}%` }} />
+                                </span>
+                                <span>{formatPercent(sharePct, 1)}</span>
+                              </span>
+                            </td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+
+                <aside className="panel daily-card" aria-label="Recent daily progress">
+                  <p className="mini-label">Recent daily velocity</p>
+                  {recentDaily.length > 0 ? (
+                    <ol className="daily-list">
+                      {recentDaily.map((d) => (
+                        <li key={d.day} className="daily-item">
+                          <div className="daily-row-head">
+                            <span className="daily-day">{d.day}</span>
+                            <span className="daily-nums">
+                              +{formatInt(d.functions)} fn · +{formatInt(d.bytes)} B
+                            </span>
+                          </div>
+                          <span className="daily-track" aria-hidden="true">
+                            <span
+                              className="daily-fill"
+                              style={{ width: `${Math.max(4, (d.bytes / maxDailyBytes) * 100)}%` }}
+                            />
+                          </span>
+                        </li>
+                      ))}
+                    </ol>
+                  ) : (
+                    <p className="table-note">No daily history recorded yet.</p>
+                  )}
+                </aside>
+              </div>
+            </section>
+          ) : null}
+
+          <Explorer
+            units={units}
+            functions={matchedFunctions}
+            kinds={kinds}
+            integrity={
+              <div className="registry-integrity" aria-label="Registry integrity">
+                <strong>Verified registry</strong>
+                <span>
+                  {verified
+                    ? `${formatInt(verified.matched)} of ${formatInt(verified.functions)} entries passed · ${formatTimestamp(verified.generatedAt)} UTC`
+                    : 'Verification report unavailable for the current registry.'}
+                </span>
+              </div>
+            }
+          />
+
+          <details className="technical-details" id="technical">
+            <summary>Technical details · Export pipeline, match kinds, and recovered symbols</summary>
+            <div className="technical-body">
+              <p className="verification-meta">
+                {formatInt(verifiedBytes)} B matched · {formatPercent(verifiedBytesPct, 3)} of
+                indexed code · {game.compiler} · {game.image}
+                {data.link
+                  ? ` · ${formatInt(data.link.objects)} objs / ${formatInt(data.link.unmatchedGameTargets)} unresolved targets`
+                  : ''}
+              </p>
+
+              <div>
+                <div className="manifest-head">
+                  <p className="mini-label">Functions exported as C</p>
+                  <p className="manifest-total">
+                    {formatInt(totals.decompiled)} / {formatInt(totals.functions)} (
+                    {formatPercent(totals.decompiledPct, 2)}) · {formatInt(totals.failed)} rejected
+                  </p>
                 </div>
                 <Meter
-                  value={totals.named}
+                  value={totals.decompiled}
                   max={totals.functions}
-                  label="Functions with recovered names"
+                  label="Functions with generated C"
                   size="md"
                 />
-                <div className="naming-stats">
-                  <div>
-                    <b>{formatInt(totals.exportsNamed)}</b>
-                    <span>EXPORT / RTTI NAMES</span>
-                  </div>
-                  <div>
-                    <b>{formatInt(totals.labels)}</b>
-                    <span>VTABLE LABELS · GUESS</span>
-                  </div>
-                  <div>
-                    <b>{formatInt(totals.vtables)}</b>
-                    <span>
-                      VTABLES · {formatInt(totals.classes)} CLASSES
-                    </span>
-                  </div>
-                  <div>
-                    <b>{formatInt(totals.slots)}</b>
-                    <span>VIRTUAL SLOTS</span>
-                  </div>
-                  <div>
-                    <b>{formatInt(totals.suggestions)}</b>
-                    <span>NAME SUGGESTIONS</span>
-                  </div>
-                  <div>
-                    <b>{formatInt(totals.strings)}</b>
-                    <span>FUNCS WITH STRINGS</span>
-                  </div>
-                </div>
               </div>
 
-              <aside className="naming-side">
-                <p className="mini-label">Top recovered scopes</p>
-                <ol className="namespace-list">
-                  {namespaces.map((item) => (
-                    <li key={item.name}>
-                      <span className="ns-name">{item.name}</span>
-                      <span className="ns-bar" aria-hidden="true">
-                        <span style={{ width: `${(item.count / maxNamespace) * 100}%` }} />
-                      </span>
-                      <span className="ns-count">{item.count}</span>
-                    </li>
-                  ))}
-                </ol>
-                <div className="structure-note">
-                  <p className="mini-label">Structure</p>
-                  <p>
-                    {formatInt(totals.calls)} call edges · {formatInt(totals.sourceFiles)} generated
-                    files · {formatBytes(totals.sourceBytes)} of C
+              <section aria-labelledby="manifest-title">
+                <div className="manifest-head">
+                  <p className="mini-label" id="manifest-title">
+                    Matches by kind
                   </p>
-                  <p className="dim">
-                    {formatInt(totals.failed)} functions rejected by the decompiler and kept in-tree.
+                  <p className="manifest-total">
+                    {formatInt(totals.matched)} FUNCTIONS · {formatInt(totals.matchedBytes)} BYTES
                   </p>
                 </div>
-              </aside>
+                <div className="manifest-grid">
+                  {kinds.map((item) => {
+                    const meta = kindMeta(item.kind);
+                    return (
+                      <article
+                        key={item.kind}
+                        className="manifest-tile"
+                        style={{ '--kind': meta.color } as CSSProperties}
+                      >
+                        <span className="manifest-kind">{meta.label}</span>
+                        <strong>{formatInt(item.count)}</strong>
+                        <span className="manifest-meta">
+                          {formatPercent((item.count / Math.max(1, totals.matched)) * 100, 1)} ·{' '}
+                          {formatInt(item.bytes)} B
+                        </span>
+                        <span className="manifest-bar" aria-hidden="true">
+                          <span
+                            style={{
+                              width: `${(item.count / Math.max(1, totals.matched)) * 100}%`,
+                            }}
+                          />
+                        </span>
+                      </article>
+                    );
+                  })}
+                </div>
+              </section>
+
+              <section aria-labelledby="naming-title">
+                <div className="manifest-head">
+                  <p className="mini-label" id="naming-title">
+                    Recovered symbols &amp; RTTI
+                  </p>
+                </div>
+                <div className="naming-layout">
+                  <div>
+                    <div className="naming-big">
+                      <span className="naming-value">{formatPercent(totals.namedPct)}</span>
+                      <div>
+                        <p>{formatInt(totals.named)} functions carry a name</p>
+                        <p className="dim">
+                          {formatInt(totals.unnamed)} are still bare FUN_ placeholders
+                        </p>
+                      </div>
+                    </div>
+                    <Meter
+                      value={totals.named}
+                      max={totals.functions}
+                      label="Functions with recovered names"
+                      size="md"
+                    />
+                    <div className="naming-stats">
+                      <div>
+                        <b>{formatInt(totals.exportsNamed)}</b>
+                        <span>EXPORT / RTTI NAMES</span>
+                      </div>
+                      <div>
+                        <b>{formatInt(totals.labels)}</b>
+                        <span>VTABLE LABELS · GUESS</span>
+                      </div>
+                      <div>
+                        <b>{formatInt(totals.vtables)}</b>
+                        <span>VTABLES · {formatInt(totals.classes)} CLASSES</span>
+                      </div>
+                      <div>
+                        <b>{formatInt(totals.slots)}</b>
+                        <span>VIRTUAL SLOTS</span>
+                      </div>
+                      <div>
+                        <b>{formatInt(totals.suggestions)}</b>
+                        <span>NAME SUGGESTIONS</span>
+                      </div>
+                      <div>
+                        <b>{formatInt(totals.strings)}</b>
+                        <span>FUNCS WITH STRINGS</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <aside>
+                    <p className="mini-label">Top recovered scopes</p>
+                    <ol className="namespace-list">
+                      {namespaces.map((item) => (
+                        <li key={item.name}>
+                          <span className="ns-name">{item.name}</span>
+                          <span className="ns-bar" aria-hidden="true">
+                            <span style={{ width: `${(item.count / maxNamespace) * 100}%` }} />
+                          </span>
+                          <span className="ns-count">{item.count}</span>
+                        </li>
+                      ))}
+                    </ol>
+                    <div className="structure-note">
+                      <p className="mini-label">Structure</p>
+                      <p>
+                        {formatInt(totals.calls)} call edges · {formatInt(totals.sourceFiles)}{' '}
+                        generated files · {formatBytes(totals.sourceBytes)} of C
+                      </p>
+                      <p className="dim">
+                        {formatInt(totals.failed)} functions rejected by the decompiler and kept
+                        in-tree.
+                      </p>
+                    </div>
+                  </aside>
+                </div>
+              </section>
             </div>
-          </section>
-        </details>
+          </details>
+        </div>
       </main>
 
-      <footer>
-        <div className="footer-meta">
-          <div>
-            <span className="mini-label">Verify</span>
-            <code>python3 Decompile/tools/match/verify.py</code>
+      <div className="shell">
+        <footer>
+          <div className="footer-meta">
+            <div>
+              <span className="mini-label">Verify</span>
+              <code>python3 Decompile/tools/match/verify.py</code>
+            </div>
+            <div>
+              <span className="mini-label">Source</span>
+              <code>{data.sourceLabel}/config/matched.json</code>
+            </div>
+            <div>
+              <span className="mini-label">Data built</span>
+              <code>{formatTimestamp(data.dataBuiltAt)} UTC</code>
+            </div>
           </div>
-          <div>
-            <span className="mini-label">Source</span>
-            <code>{data.sourceLabel}/config/matched.json</code>
-          </div>
-          <div>
-            <span className="mini-label">Data built</span>
-            <code>{formatTimestamp(data.dataBuiltAt)} UTC</code>
-          </div>
-        </div>
-        <p className="legal">
-          Local metadata only · no game bytes are stored or served · generated C is not playable.
-        </p>
-      </footer>
-    </div>
+          <p className="legal">
+            Local metadata only · no game bytes are stored or served · generated C is not playable.
+          </p>
+        </footer>
+      </div>
+    </>
   );
 }
