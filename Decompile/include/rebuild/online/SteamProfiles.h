@@ -1,0 +1,171 @@
+#pragma once
+
+/* SteamProfiles: the Steam profile/session facade (Seoul Engine GProfile).
+ *
+ * The image has no PDB, so this layout is proven from the retail bodies and
+ * the RTTI primary vtable, one line per proving function. `m_fieldXX` means
+ * the offset is proven but the meaning is not yet; rename when a body shows it.
+ *
+ * RTTI evidence
+ *   0x00a1942c  47-slot SteamProfiles primary vtable (slots 0..46); slots 3,
+ *               21, 22, 30, 35 and 37 hold other classes' methods (secondary
+ *               base / shared thunks), so they are declared as `slot_NN`.
+ *
+ * Primary-vtable members proven by (address, slot)
+ *   0x008faa00 vfunc_01   empty (ret)
+ *   0x008faa10 vfunc_02   empty (ret)
+ *   0x008faa50 vfunc_05   empty, one stack argument (ret 4)
+ *   0x007ab7a0 vfunc_06   returns 2 + (bool)FUN_00714e20(&arg)
+ *   0x007ad5b0 vfunc_07   this->vfunc_06(arg) == 3
+ *   0x007ad5d0 vfunc_08   this->vfunc_06(arg) != 3 ? 2 : 1
+ *   0x008fe8d0 vfunc_09   min over 4 calls of vfunc_13(arg), floor 2
+ *   0x008fe940 vfunc_10   min over 4 calls of vfunc_14(arg), floor 2
+ *   0x008fe9b0 vfunc_11   min over 4 calls of vfunc_15(arg), floor 2
+ *   0x008fea10 vfunc_12   min over 4 calls of vfunc_16(arg), floor 2
+ *   0x008faa70 vfunc_13   FUN_00714f30(&arg) mapped to 2 (==3) or 0
+ *   0x008faa90 vfunc_14   FUN_00714f30(&arg) mapped to 2 (==3) or 0
+ *   0x008faab0 vfunc_15   FUN_00714f30(&arg) mapped to 2 (==3) or 0
+ *   0x008faad0 vfunc_16   FUN_00714f30(&arg) mapped to 2 (==3) or 0
+ *   0x007ad5f0 vfunc_17   this->vfunc_18(arg1, arg2)
+ *   0x007ab7c0 vfunc_18   EH; this->vfunc_19(&id, ...) then vfunc_31
+ *   0x007ab9b0 vfunc_19   copies the 8-byte id at g_af2418+0x1194 to out
+ *   0x008faa20 vfunc_20   FUN_0071eb00(g_af2990, 2)
+ *   0x007ad650 vfunc_23   *out = 4
+ *   0x008fab00 vfunc_24   return false
+ *   0x008fab10 vfunc_25   return false
+ *   0x008fab20 vfunc_26   m_field10 = true; m_field14 = arg
+ *   0x008faaf0 vfunc_27   *out = 1; return true
+ *   0x008fab30 vfunc_28   return m_field0c
+ *   0x007ad620 vfunc_29   if (arg2) arg2(arg1)
+ *   0x007ab970 vfunc_31   this->vfunc_22(FUN_00714e20(&arg), 0xa1940c)
+ *   0x008fab50 vfunc_32   return false
+ *   0x007ab900 vfunc_33   this->vfunc_16(...) with the id at +0x80
+ *   0x007ab8a0 vfunc_34   renderer vfunc_05 -> vfunc_26
+ *   0x007abad0 vfunc_36   tail-calls vfunc_19 (slot 0x4c)
+ *   0x008fad60 vfunc_38   delete m_field08
+ *   0x007ac1e0 vfunc_39   EH; this->vfunc_22(m_name, ...) with the id at +0x80
+ *   0x007abb10 vfunc_40   this->vfunc_36(arg) over the +0x24 vector
+ *   0x007ac370 vfunc_41   this->vfunc_22(m_name, ...) when m_size != 0
+ *   0x007ab870 vfunc_42   if (m_fielde0) FUN_00822550(&m_fieldd0, arg)
+ *   0x007abe60 vfunc_43   this->vfunc_36(arg) over the +0x24 vector
+ *   0x007ace40 vfunc_44   EH; rebuilds the +0x18 vector from the +0x24 vector
+ *   0x007ac5d0 vfunc_45   for each element of the +0x18/+0x24 vectors ...
+ *   0x007ab860 vfunc_46   tail-calls PCProfiles::vfunc_46
+ *
+ * Non-virtual members
+ *   0x007ad680 vfunc_00   scalar deleting destructor: FUN_007ac4e0, then delete
+ */
+
+/* Inline small-string (capacity at +0x14, buffer/pointer at +0x00), the same
+ * shape the retail bodies test at this+0x60 against 0x10. */
+struct SteamProfilesStr {
+    union {
+        char m_buf[0x10];
+        const char *m_ptr;
+    };
+    unsigned m_size;                /* +0x10 */
+    unsigned m_cap;                 /* +0x14 */
+    const char *c_str() const { return m_cap <= 0x10 ? m_buf : m_ptr; }
+};
+
+/* One 0x30-byte element of the +0x18 and +0x24 vectors. Only the bytes the
+ * bodies touch are named: an 8-byte id at +0, a flag at +0x0a and a value at
+ * +0x0c. */
+struct SteamProfilesVec {
+    int m_id0;                      /* +0x00 */
+    int m_id1;                      /* +0x04 */
+    char m_pad08[2];                /* +0x08 */
+    bool m_flag0a;                  /* +0x0a */
+    char m_pad0b;                   /* +0x0b */
+    int m_field0c;                  /* +0x0c */
+    char m_pad10[0x20];             /* +0x10 .. +0x2f */
+};
+
+/* The polymorphic member deleted by vfunc_38 (scalar deleting destructor at
+ * vtable slot 0). Only its virtual destructor is needed to reproduce the
+ * `delete m_field08` shape. */
+struct ProfileMember {
+    virtual ~ProfileMember();
+};
+
+/* The subobject at this+0xd0 passed to vfunc_42's helper. */
+struct ProfileSub {
+    void FUN_00822550(int unused);
+};
+
+class SteamProfiles {
+ public:
+    /* Primary vtable 0x00a1942c, slots 0..46. */
+    virtual void vfunc_00(char flags);              /* slot 0  scalar deleting dtor */
+    virtual void vfunc_01();                        /* slot 1 */
+    virtual void vfunc_02();                        /* slot 2 */
+    virtual void slot_03();                         /* slot 3  (GThread::OnExit) */
+    virtual void vfunc_04();                        /* slot 4 */
+    virtual void vfunc_05(int unused);              /* slot 5 */
+    virtual int vfunc_06(int arg);                  /* slot 6 */
+    virtual bool vfunc_07(int a, int b);            /* slot 7 */
+    virtual int vfunc_08(int a, int b);             /* slot 8 */
+    virtual int vfunc_09(int arg);                  /* slot 9 */
+    virtual int vfunc_10(int arg);                  /* slot 10 */
+    virtual int vfunc_11(int arg);                  /* slot 11 */
+    virtual int vfunc_12(int arg);                  /* slot 12 */
+    virtual int vfunc_13(int arg);                  /* slot 13 */
+    virtual int vfunc_14(int arg);                  /* slot 14 */
+    virtual int vfunc_15(int arg);                  /* slot 15 */
+    virtual int vfunc_16(int arg);                  /* slot 16 */
+    virtual void vfunc_17(int a, int b);            /* slot 17 */
+    virtual bool vfunc_18(int a, int b);            /* slot 18 */
+    virtual bool vfunc_19(int *out, int unused);    /* slot 19 */
+    virtual void vfunc_20();                        /* slot 20 */
+    virtual void slot_21();                         /* slot 21 (DirectInputDevice) */
+    virtual void slot_22();                         /* slot 22 (SomervilleTitleManager) */
+    virtual void vfunc_23(int *out, int unused);    /* slot 23 */
+    virtual bool vfunc_24();                        /* slot 24 */
+    virtual bool vfunc_25();                        /* slot 25 */
+    virtual void vfunc_26(int value, int unused1, int unused2); /* slot 26 */
+    virtual bool vfunc_27(int unused, int *out);    /* slot 27 */
+    virtual int vfunc_28();                         /* slot 28 */
+    virtual void vfunc_29(int a, void (*fn)(int));  /* slot 29 */
+    virtual void slot_30();                         /* slot 30 (GSysAlloc) */
+    virtual bool vfunc_31(int *out, int unused);    /* slot 31 */
+    virtual bool vfunc_32(int unused);              /* slot 32 */
+    virtual unsigned vfunc_33(int a, int *out);     /* slot 33 */
+    virtual bool vfunc_34();                        /* slot 34 */
+    virtual void slot_35();                         /* slot 35 (SomervillePC) */
+    virtual void vfunc_36();                        /* slot 36 */
+    virtual void slot_37();                         /* slot 37 (RPGItem) */
+    virtual void vfunc_38();                        /* slot 38 */
+    virtual void vfunc_39(void *a);                 /* slot 39 */
+    virtual bool vfunc_40(int *a, int unused);      /* slot 40 */
+    virtual bool vfunc_41();                        /* slot 41 */
+    virtual bool vfunc_42(void *a);                 /* slot 42 */
+    virtual int *vfunc_43(int a, int b);            /* slot 43 */
+    virtual void vfunc_44(int *a);                  /* slot 44 */
+    virtual void vfunc_45(int a, char b);           /* slot 45 */
+    virtual void vfunc_46();                        /* slot 46 */
+
+    /* Members (offsets relative to this; the vptr occupies +0x00). */
+    char m_pad04[4];                /* +0x04 */
+    ProfileMember *m_field08;       /* +0x08 vfunc_38 / vfunc_04 */
+    int m_field0c;                  /* +0x0c vfunc_28 */
+    bool m_field10;                 /* +0x10 vfunc_26 */
+    char m_pad11[3];                /* +0x11 */
+    int m_field14;                  /* +0x14 vfunc_26 */
+    void *m_vec18_begin;            /* +0x18 vector of SteamProfilesVec */
+    void *m_vec18_end;              /* +0x1c */
+    void *m_vec18_cap;              /* +0x20 */
+    void *m_vec24_begin;            /* +0x24 vector of SteamProfilesVec */
+    void *m_vec24_end;              /* +0x28 */
+    void *m_vec24_cap;              /* +0x2c */
+    char m_pad30[0x1c];             /* +0x30 .. +0x4b (0x30 subobject) */
+    SteamProfilesStr m_name;        /* +0x4c .. +0x63 */
+    char m_pad64[0x1c];             /* +0x64 .. +0x7f */
+    int m_id0;                      /* +0x80 8-byte id */
+    int m_id1;                      /* +0x84 */
+    char m_pad88[0x48];             /* +0x88 .. +0xcf */
+    void *m_fieldd0;                /* +0xd0 vfunc_42 */
+    char m_padd4[0xc];              /* +0xd4 .. +0xdf */
+    void *m_fielde0;                /* +0xe0 vfunc_42 gate */
+    char m_pade4[4];                /* +0xe4 */
+    float m_fielde8;                /* +0xe8 vfunc_04 */
+};

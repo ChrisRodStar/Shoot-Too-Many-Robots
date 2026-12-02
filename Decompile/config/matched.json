@@ -6480,6 +6480,343 @@
       "relocations": {
         "?GetKind@PlayerEquipped@@QAEHXZ": "0x00588af0"
       }
+    },
+    {
+      "address": "0x007ab7a0",
+      "size": 24,
+      "symbol": "?vfunc_06@SteamProfiles@@UAEHH@Z",
+      "source": "src/rebuild/online/SteamProfiles.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "online/SteamProfiles.cpp",
+      "relocations": {
+        "?FUN_00714e20@GColorFmt@@QAE_NXZ": "0x00714e20",
+        "?FUN_00714f30@GColorFmt@@QAEHXZ": "0x00714f30",
+        "?FUN_0071eb00@GProfileMgr@@QAEXH@Z": "0x0071eb00",
+        "_g_af2418": "0x00af2418",
+        "_g_af2990": "0x00af2990"
+      }
+    },
+    {
+      "address": "0x007ab870",
+      "size": 35,
+      "symbol": "?vfunc_42@SteamProfiles@@UAE_NPAX@Z",
+      "source": "src/rebuild/online/SteamProfiles.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "online/SteamProfiles.cpp",
+      "relocations": {
+        "?FUN_00714e20@GColorFmt@@QAE_NXZ": "0x00714e20",
+        "?FUN_00714f30@GColorFmt@@QAEHXZ": "0x00714f30",
+        "?FUN_0071eb00@GProfileMgr@@QAEXH@Z": "0x0071eb00",
+        "?FUN_00822550@ProfileSub@@QAEXH@Z": "0x00822550",
+        "_g_af2418": "0x00af2418",
+        "_g_af2990": "0x00af2990"
+      }
+    },
+    {
+      "address": "0x007ab9b0",
+      "size": 31,
+      "symbol": "?vfunc_19@SteamProfiles@@UAE_NPAHH@Z",
+      "source": "src/rebuild/online/SteamProfiles.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "online/SteamProfiles.cpp",
+      "relocations": {
+        "@FUN_00714e20@8": "0x00714e20",
+        "@FUN_00714f30@8": "0x00714f30",
+        "@FUN_0071eb00@12": "0x0071eb00",
+        "_g_af2418": "0x00af2418",
+        "_g_af2990": "0x00af2990"
+      }
+    },
+    {
+      "address": "0x007ad650",
+      "size": 13,
+      "symbol": "?vfunc_23@SteamProfiles@@UAEXPAHH@Z",
+      "source": "src/rebuild/online/SteamProfiles.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "online/SteamProfiles.cpp"
+    },
+    {
+      "address": "0x008faa00",
+      "size": 1,
+      "symbol": "?vfunc_01@SteamProfiles@@UAEXXZ",
+      "source": "src/rebuild/online/SteamProfiles.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "online/SteamProfiles.cpp",
+      "relocations": {
+        "@FUN_00714e20@8": "0x00714e20",
+        "@FUN_00714f30@8": "0x00714f30",
+        "@FUN_0071eb00@12": "0x0071eb00",
+        "_g_af2418": "0x00af2418",
+        "_g_af2990": "0x00af2990"
+      }
+    },
+    {
+      "address": "0x008faa10",
+      "size": 1,
+      "symbol": "?vfunc_02@SteamProfiles@@UAEXXZ",
+      "source": "src/rebuild/online/SteamProfiles.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "online/SteamProfiles.cpp",
+      "relocations": {
+        "@FUN_00714e20@8": "0x00714e20",
+        "@FUN_00714f30@8": "0x00714f30",
+        "@FUN_0071eb00@12": "0x0071eb00",
+        "_g_af2418": "0x00af2418",
+        "_g_af2990": "0x00af2990"
+      }
+    },
+    {
+      "address": "0x008faa20",
+      "size": 14,
+      "symbol": "?vfunc_20@SteamProfiles@@UAEXXZ",
+      "source": "src/rebuild/online/SteamProfiles.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "online/SteamProfiles.cpp",
+      "relocations": {
+        "?FUN_00714e20@GColorFmt@@QAE_NXZ": "0x00714e20",
+        "?FUN_00714f30@GColorFmt@@QAEHXZ": "0x00714f30",
+        "?FUN_0071eb00@GProfileMgr@@QAEXH@Z": "0x0071eb00",
+        "_g_af2418": "0x00af2418",
+        "_g_af2990": "0x00af2990"
+      }
+    },
+    {
+      "address": "0x008faa50",
+      "size": 3,
+      "symbol": "?vfunc_05@SteamProfiles@@UAEXH@Z",
+      "source": "src/rebuild/online/SteamProfiles.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "online/SteamProfiles.cpp",
+      "relocations": {
+        "@FUN_00714e20@8": "0x00714e20",
+        "@FUN_00714f30@8": "0x00714f30",
+        "@FUN_0071eb00@12": "0x0071eb00",
+        "_g_af2418": "0x00af2418",
+        "_g_af2990": "0x00af2990"
+      }
+    },
+    {
+      "address": "0x008faa70",
+      "size": 25,
+      "symbol": "?vfunc_13@SteamProfiles@@UAEHH@Z",
+      "source": "src/rebuild/online/SteamProfiles.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "online/SteamProfiles.cpp",
+      "relocations": {
+        "?FUN_00714e20@GColorFmt@@QAE_NXZ": "0x00714e20",
+        "?FUN_00714f30@GColorFmt@@QAEHXZ": "0x00714f30",
+        "?FUN_0071eb00@GProfileMgr@@QAEXH@Z": "0x0071eb00",
+        "_g_af2418": "0x00af2418",
+        "_g_af2990": "0x00af2990"
+      }
+    },
+    {
+      "address": "0x008faa90",
+      "size": 25,
+      "symbol": "?vfunc_14@SteamProfiles@@UAEHH@Z",
+      "source": "src/rebuild/online/SteamProfiles.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "online/SteamProfiles.cpp",
+      "relocations": {
+        "?FUN_00714e20@GColorFmt@@QAE_NXZ": "0x00714e20",
+        "?FUN_00714f30@GColorFmt@@QAEHXZ": "0x00714f30",
+        "?FUN_0071eb00@GProfileMgr@@QAEXH@Z": "0x0071eb00",
+        "_g_af2418": "0x00af2418",
+        "_g_af2990": "0x00af2990"
+      }
+    },
+    {
+      "address": "0x008faab0",
+      "size": 25,
+      "symbol": "?vfunc_15@SteamProfiles@@UAEHH@Z",
+      "source": "src/rebuild/online/SteamProfiles.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "online/SteamProfiles.cpp",
+      "relocations": {
+        "?FUN_00714e20@GColorFmt@@QAE_NXZ": "0x00714e20",
+        "?FUN_00714f30@GColorFmt@@QAEHXZ": "0x00714f30",
+        "?FUN_0071eb00@GProfileMgr@@QAEXH@Z": "0x0071eb00",
+        "_g_af2418": "0x00af2418",
+        "_g_af2990": "0x00af2990"
+      }
+    },
+    {
+      "address": "0x008faad0",
+      "size": 25,
+      "symbol": "?vfunc_16@SteamProfiles@@UAEHH@Z",
+      "source": "src/rebuild/online/SteamProfiles.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "online/SteamProfiles.cpp",
+      "relocations": {
+        "?FUN_00714e20@GColorFmt@@QAE_NXZ": "0x00714e20",
+        "?FUN_00714f30@GColorFmt@@QAEHXZ": "0x00714f30",
+        "?FUN_0071eb00@GProfileMgr@@QAEXH@Z": "0x0071eb00",
+        "_g_af2418": "0x00af2418",
+        "_g_af2990": "0x00af2990"
+      }
+    },
+    {
+      "address": "0x008faaf0",
+      "size": 15,
+      "symbol": "?vfunc_27@SteamProfiles@@UAE_NHPAH@Z",
+      "source": "src/rebuild/online/SteamProfiles.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "online/SteamProfiles.cpp"
+    },
+    {
+      "address": "0x008fab00",
+      "size": 3,
+      "symbol": "?vfunc_24@SteamProfiles@@UAE_NXZ",
+      "source": "src/rebuild/online/SteamProfiles.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "online/SteamProfiles.cpp",
+      "relocations": {
+        "@FUN_00714e20@8": "0x00714e20",
+        "@FUN_00714f30@8": "0x00714f30",
+        "@FUN_0071eb00@12": "0x0071eb00",
+        "_g_af2418": "0x00af2418",
+        "_g_af2990": "0x00af2990"
+      }
+    },
+    {
+      "address": "0x008fab10",
+      "size": 3,
+      "symbol": "?vfunc_25@SteamProfiles@@UAE_NXZ",
+      "source": "src/rebuild/online/SteamProfiles.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "online/SteamProfiles.cpp",
+      "relocations": {
+        "@FUN_00714e20@8": "0x00714e20",
+        "@FUN_00714f30@8": "0x00714f30",
+        "@FUN_0071eb00@12": "0x0071eb00",
+        "_g_af2418": "0x00af2418",
+        "_g_af2990": "0x00af2990"
+      }
+    },
+    {
+      "address": "0x008fab30",
+      "size": 4,
+      "symbol": "?vfunc_28@SteamProfiles@@UAEHXZ",
+      "source": "src/rebuild/online/SteamProfiles.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "online/SteamProfiles.cpp"
+    },
+    {
+      "address": "0x008fab50",
+      "size": 5,
+      "symbol": "?vfunc_32@SteamProfiles@@UAE_NH@Z",
+      "source": "src/rebuild/online/SteamProfiles.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "online/SteamProfiles.cpp",
+      "relocations": {
+        "@FUN_00714e20@8": "0x00714e20",
+        "@FUN_00714f30@8": "0x00714f30",
+        "@FUN_0071eb00@12": "0x0071eb00",
+        "_g_af2418": "0x00af2418",
+        "_g_af2990": "0x00af2990"
+      }
     }
   ]
 }
