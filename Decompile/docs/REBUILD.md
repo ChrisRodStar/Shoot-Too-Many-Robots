@@ -11,9 +11,9 @@ PDB. We can reproduce the machine code from our own source layout.
 python3 Decompile/tools/match/coverage.py
 ```
 
-At the time of writing: **1,295 / 5,601,322 bytes = 0.023%**, 17 member functions
-in one assembled unit. Registry length and thunk counts are not progress; the
-only number that grows the codebase is bytes verified inside `src/rebuild/`.
+At the time of writing: **31,333 / 5,601,322 bytes = 0.559%**, 446 functions
+across 26 assembled units. Registry length and thunk counts are not progress;
+the only number that grows the codebase is bytes verified inside `src/rebuild/`.
 
 Pick the next unit with the unit-first entry point; it ranks by bytes left and
 prints the targets:

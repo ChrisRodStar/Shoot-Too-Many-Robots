@@ -89,7 +89,7 @@ python3 Decompile/tools/rebuild/start.py --unit Player.cpp --verify
 
 Bodies land directly in `src/rebuild/<Unit>.cpp`; there is no assembly step.
 `GMatrix2D.cpp` is the worked example: a real 2x3 affine class with named
-fields, a shared header and 17 verified member functions. The old shard
+fields, a shared header and 21 verified member functions (100%). The old shard
 assembly tool is archived at `~/Documents/Shoot Many Robots Legacy/tools/rebuild/unit_assembly.py`.
 
 ## Migration order

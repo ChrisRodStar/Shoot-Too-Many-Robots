@@ -76,11 +76,14 @@ verified here.
 
 ```
 matched.json — the project
-entries      17     1,295 bytes
-clean        17     1,295  100%    every entry is a unit member function
+entries      446     31,333 bytes
+clean        290     24,440  78.0%   flagged 156 (6,893 B, Q9/Q4 debt)
+refused        0          0  100%    every entry is a unit member function
 ```
 
-Refused by rule, top of the list:
+The current registry has **0 refused entries**. The legacy archive
+(`~/Documents/Shoot Many Robots Legacy/`, 12,054 shard entries) is where the
+refusals below live; it is outside this repository and not verified here:
 
 | rule | entries | bytes |
 | --- | --- | --- |

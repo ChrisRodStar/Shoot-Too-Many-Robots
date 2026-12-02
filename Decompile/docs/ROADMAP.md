@@ -2,15 +2,15 @@
 
 Ordered by what unlocks the most bytes per hour. Each phase has an exit test.
 
-## Phase 1 — finish the first unit (in progress)
+## Phase 1 — finish the first unit (done)
 
 - [x] Unit-first pipeline: `start.py`, per-unit verify config, unit-file gate
-- [x] `GMatrix2D.cpp`: 17/21 functions, 1,295 bytes, standards-clean
-- [ ] `GMatrix2D::EncloseTransform`, `TransformByInverse`, `Swap`, `FUN_005dedf0`
+- [x] `GMatrix2D.cpp`: 21/21 functions, 2,529 bytes, standards-clean
+- [x] `GMatrix2D::EncloseTransform`, `TransformByInverse`, `Swap`, `FUN_005dedf0`
 - [ ] `GPoint`/`GRect` promoted from the unit-local headers into `include/rebuild/`
 
 Exit test: `start.py --unit GMatrix2D.cpp --verify` reports 21/21 and
-`unit_status.py --unit GMatrix2D.cpp` shows 100%.
+`unit_status.py --unit GMatrix2D.cpp` shows 100% — met.
 
 ## Phase 2 — headers that unlock many units
 
