@@ -6991,6 +6991,20 @@
       "unit": "online/SteamProfiles.cpp"
     },
     {
+      "address": "0x007b3170",
+      "size": 6,
+      "symbol": "?vfunc_02@CCallResult@@QAEHXZ",
+      "source": "src/rebuild/online/CCallResult.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "online/CCallResult.cpp"
+    },
+    {
       "address": "0x008fa330",
       "size": 34,
       "symbol": "?vfunc_08@SteamSession@@QAEHHPAH@Z",
