@@ -104,8 +104,10 @@ class GameApp {
  * Constructed from const char* (0x00822800) and destroyed by 0x008214a0. */
 class AppString {
  public:
-    AppString(const char *str);
-    ~AppString();
+    AppString();                        /* 0x00821480 */
+    AppString(const char *str);         /* 0x00822800 */
+    AppString(const AppString &other);  /* 0x008228a0 */
+    ~AppString();                       /* 0x008214a0 */
     void Assign(const AppString &o);   /* 0x008225d0 */
     const char *c_str() const {
         return m_data[5] > 0x10 ? *(const char * const *)m_data : (const char *)m_data;

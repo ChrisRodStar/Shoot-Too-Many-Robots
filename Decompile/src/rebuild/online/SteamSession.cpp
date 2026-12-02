@@ -10,6 +10,7 @@
 #include <new>
 
 /* Global pointers and helpers bound by relocation. */
+extern "C" void *g_af2418;      /* the renderer/app singleton */
 extern "C" void *g_af2618;      /* the session manager singleton */
 extern "C" void *g_af27a0;      /* the game/app singleton */
 
@@ -211,15 +212,15 @@ int SteamSession::vfunc_12(int *fn) {
     return m_field28;
 }
 
-/* Steamworks CSteamID passed by value to ISteamMatchmaking::SetLobbyData.
- * Its user-defined copy constructor (with trivial destructor) makes MSVC 2008
- * construct the argument in place on the stack (`sub esp, 8`) rather than
- * pushing two 32-bit halves. */
+/* Steamworks CSteamID (no user-defined copy constructor, matching the real
+ * SDK header). Implicit conversion from unsigned long long constructs the
+ * argument in place on the stack (`sub esp, 8`), while passing an existing
+ * CSteamID returned by GetSteamID() copies trivially via two pushes. */
 class CSteamID {
  public:
     unsigned long long m_id;
     CSteamID(unsigned long long id) : m_id(id) {}
-    CSteamID(const CSteamID &other) : m_id(other.m_id) {}
+    bool IsValid();
 };
 
 /* Lobby manager at SteamSession::m_f90; vtable slot 28 (+0x70) returns the
@@ -239,6 +240,16 @@ class LobbyMgr {
     virtual unsigned long long GetLobbyId();            /* slot 28 (+0x70) */
 };
 
+/* Steamworks ISteamGameServer interface returned by SteamGameServer(). */
+class ISteamGameServer {
+ public:
+    virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
+    virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7();
+    virtual bool BLoggedOn();                           /* slot 8 (+0x20) */
+    virtual void s9();
+    virtual CSteamID GetSteamID();                      /* slot 10 (+0x28) */
+};
+
 /* Steamworks ISteamMatchmaking interface returned by SteamMatchmaking(). */
 class ISteamMatchmaking {
  public:
@@ -251,12 +262,96 @@ class ISteamMatchmaking {
     virtual void s18(); virtual void s19();
     virtual void SetLobbyData(CSteamID id, const char *key,
                               const char *value);       /* slot 20 (+0x50) */
+    virtual void s21(); virtual void s22(); virtual void s23();
+    virtual void s24(); virtual void s25(); virtual void s26();
+    virtual void s27(); virtual void s28();
+    virtual void SetLobbyGameServer(CSteamID lobbyId, unsigned int ip,
+                                    unsigned short port,
+                                    CSteamID serverId); /* slot 29 (+0x74) */
+    virtual void s30(); virtual void s31(); virtual void s32();
+    virtual void SetLobbyType(CSteamID lobbyId,
+                              int lobbyType);           /* slot 33 (+0x84) */
 };
 
+struct SessionOverlay {
+    void Update();
+};
+
+struct SessionAppView {
+    virtual void s0();  virtual void s1();  virtual void s2();  virtual void s3();
+    virtual void s4();  virtual void s5();  virtual void s6();  virtual void s7();
+    virtual void s8();  virtual void s9();  virtual void s10(); virtual void s11();
+    virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15();
+    virtual void s16(); virtual void s17(); virtual void s18(); virtual void s19();
+    virtual void s20(); virtual void s21(); virtual void s22(); virtual void s23();
+    virtual void s24(); virtual void s25(); virtual void s26(); virtual void s27();
+    virtual void s28(); virtual void s29(); virtual void s30(); virtual void s31();
+    virtual void s32(); virtual void s33(); virtual void s34(); virtual void s35();
+    virtual void s36();
+    virtual SessionOverlay *GetOverlay();               /* slot 37 (+0x94) */
+};
+
+struct SessionRenderer {
+    virtual void s0(); virtual void s1(); virtual void s2();
+    virtual SessionAppView *GetAppView();               /* slot 3 (+0x0c) */
+};
+
+struct SessionManager {
+    virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
+    virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7();
+    virtual void s8(); virtual void s9(); virtual void s10(); virtual void s11();
+    virtual void OnSessionString(AppString str);        /* slot 12 (+0x30) */
+};
+
+struct PCSessionBase {
+    void Update();
+};
+
+struct SessionSubFD4 {
+    void Update();
+};
+
+extern "C" __declspec(dllimport) void SteamGameServer_RunCallbacks();
+extern "C" __declspec(dllimport) ISteamGameServer *SteamGameServer();
 extern "C" __declspec(dllimport) ISteamMatchmaking *SteamMatchmaking();
-extern "C" const char *g_lobbyModeKey;  /* 0x00ac9e90 -> "lobby_mode" */
+extern "C" const char *g_lobbyModeKey;
+extern "C" const char *g_joinableKey;
 
 AppString FormatString(const char *fmt, ...);
+
+void SteamSession::vfunc_05() {
+    ((PCSessionBase *)this)->Update();
+    SteamGameServer_RunCallbacks();
+    SessionOverlay *overlay = ((SessionRenderer *)g_af2418)->GetAppView()->GetOverlay();
+    if (overlay)
+        overlay->Update();
+    if (m_fbc.m_data[4] != 0 && m_f24) {
+        ((SessionManager *)g_af2618)->OnSessionString(m_fbc);
+        m_fbc.Assign(AppString());
+        m_fa8 = false;
+        if (m_f28 == 1)
+            m_f28 = 2;
+    }
+    unsigned long long lobbyId = ((LobbyMgr *)m_f90)->GetLobbyId();
+    if (m_f99 && lobbyId != 0 &&
+        SteamGameServer() != 0 &&
+        SteamGameServer()->GetSteamID().IsValid() &&
+        SteamGameServer()->BLoggedOn()) {
+        SteamMatchmaking()->SetLobbyGameServer(
+            lobbyId, 0, 0, SteamGameServer()->GetSteamID());
+        m_f99 = false;
+    }
+    if (m_f9a && lobbyId != 0) {
+        SteamMatchmaking()->SetLobbyType(lobbyId, m_f9c);
+        if (m_f9c == 0 || m_f9c == 3)
+            SteamMatchmaking()->SetLobbyData(lobbyId, g_joinableKey, "");
+        else
+            SteamMatchmaking()->SetLobbyData(lobbyId, g_joinableKey, "true");
+        m_f9a = false;
+    }
+    ((SessionSubFD4 *)m_fd4)->Update();
+    m_fe4 = false;
+}
 
 int SteamSession::vfunc_13(int unused1, int unused2, int mode,
                            void (*cb)(int, int)) {
@@ -286,7 +381,7 @@ int SteamSession::vfunc_13(int unused1, int unused2, int mode,
         }
         if (lobbyId != 0) {
             ISteamMatchmaking *mm = SteamMatchmaking();
-            mm->SetLobbyData(CSteamID(lobbyId), g_lobbyModeKey,
+            mm->SetLobbyData(lobbyId, g_lobbyModeKey,
                              FormatString("%d", mode).c_str());
         }
     }

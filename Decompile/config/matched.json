@@ -6977,6 +6977,39 @@
       }
     },
     {
+      "address": "0x00793100",
+      "size": 531,
+      "symbol": "?vfunc_05@SteamSession@@QAEXXZ",
+      "source": "src/rebuild/online/SteamSession.cpp",
+      "kind": "session_tick",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/EHs",
+        "/IDecompile/include"
+      ],
+      "unit": "online/SteamSession.cpp",
+      "relocations": {
+        "__ehhandler$?vfunc_05@SteamSession@@QAEXXZ": "0x009a9ac2",
+        "___security_cookie": "0x00ace428",
+        "?Update@PCSessionBase@@QAEXXZ": "0x008fa590",
+        "__imp__SteamGameServer_RunCallbacks": "0x009cc7c0",
+        "__imp__SteamGameServer": "0x009cc7b4",
+        "__imp__SteamMatchmaking": "0x009cc7f0",
+        "_g_af2418": "0x00af2418",
+        "_g_af2618": "0x00af2618",
+        "_g_joinableKey": "0x00ac9e8c",
+        "?Update@SessionOverlay@@QAEXXZ": "0x00900ad0",
+        "??0AppString@@QAE@ABV0@@Z": "0x008228a0",
+        "??0AppString@@QAE@XZ": "0x00821480",
+        "?Assign@AppString@@QAEXABV1@@Z": "0x008225d0",
+        "??1AppString@@QAE@XZ": "0x008214a0",
+        "?IsValid@CSteamID@@QAE_NXZ": "0x00792ed0",
+        "?Update@SessionSubFD4@@QAEXXZ": "0x007a8d50"
+      }
+    },
+    {
       "address": "0x00793350",
       "size": 293,
       "symbol": "?vfunc_13@SteamSession@@QAEHHHHP6AXHH@Z@Z",

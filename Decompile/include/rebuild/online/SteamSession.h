@@ -1,5 +1,7 @@
 #pragma once
 
+#include "rebuild/game/SomervilleGameApp.h"  /* AppString */
+
 /* SteamSession: the Steam multiplayer session (Seoul Engine GSession).
  *
  * The image has no PDB, so this layout is proven from the retail bodies and
@@ -42,24 +44,35 @@ class SteamSession {
     int m_field28;              /* +0x28 vfunc_08/10/11/12 */
     char m_pad2c[0x44];         /* +0x2c .. +0x6f */
     void *m_field70;            /* +0x70 vfunc_63 */
-    char m_pad74[0xebc];        /* +0x74 .. +0xf2f */
+    char m_pad74[0xeb0];        /* +0x74 .. +0xf23 */
+    bool m_f24;                 /* +0xf24 vfunc_05 gate */
+    char m_padf25[3];           /* +0xf25 .. +0xf27 */
+    int m_f28;                  /* +0xf28 vfunc_05 state */
+    char m_padf2c[4];           /* +0xf2c .. +0xf2f */
     int m_f30;                  /* +0xf30 vfunc_22 */
     int m_f34;                  /* +0xf34 vfunc_22 */
     char m_pad38[4];            /* +0xf38 .. +0xf3b */
     int m_fieldf3c;             /* +0xf3c vfunc_25 */
     char m_padf40[0x50];        /* +0xf40 .. +0xf8f */
-    void *m_f90;                /* +0xf90 vfunc_13: lobby manager (vtable slot 28 -> lobby id) */
+    void *m_f90;                /* +0xf90 vfunc_05/13: lobby manager (vtable slot 28 -> lobby id) */
     char m_padf94[4];           /* +0xf94 .. +0xf97 */
     bool m_f98;                 /* +0xf98 vfunc_13 gate */
-    char m_padf99;              /* +0xf99 */
-    bool m_f9a;                 /* +0xf9a vfunc_13 state byte */
+    bool m_f99;                 /* +0xf99 vfunc_05 game-server publish flag */
+    bool m_f9a;                 /* +0xf9a vfunc_05/13 lobby mode dirty flag */
     char m_padf9b;              /* +0xf9b */
-    int m_f9c;                  /* +0xf9c vfunc_13 mode result */
-    char m_padfa0[9];           /* +0xfa0 .. +0xfa8 */
+    int m_f9c;                  /* +0xf9c vfunc_05/13 lobby type/mode */
+    char m_padfa0[8];           /* +0xfa0 .. +0xfa7 */
+    bool m_fa8;                 /* +0xfa8 vfunc_05 cleared on session string flush */
     bool m_fa9;                 /* +0xfa9 vfunc_13 gate */
+    char m_padfaa[0x12];        /* +0xfaa .. +0xfbb */
+    AppString m_fbc;            /* +0xfbc .. +0xfd3 vfunc_05 pending session string (+0xfcc len) */
+    void *m_fd4;                /* +0xfd4 vfunc_05 subobject updated each tick */
+    char m_padfd8[0xc];         /* +0xfd8 .. +0xfe3 */
+    bool m_fe4;                 /* +0xfe4 vfunc_05 cleared each tick */
 
     void vfunc_01();
     void vfunc_03();
+    void vfunc_05();
     int vfunc_07(int *arg1, int *arg2);
     int vfunc_08(int unused, int *fn);
     int vfunc_09(int unused, int *fn);
