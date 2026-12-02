@@ -6859,6 +6859,62 @@
       }
     },
     {
+      "address": "0x007a8950",
+      "size": 5,
+      "symbol": "?vfunc_07@SteamCommerceManager@@QAE_NHH@Z",
+      "source": "src/rebuild/online/SteamCommerceManager.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "online/SteamCommerceManager.cpp"
+    },
+    {
+      "address": "0x007a8960",
+      "size": 5,
+      "symbol": "?vfunc_08@SteamCommerceManager@@QAE_NHHHHHHHHH@Z",
+      "source": "src/rebuild/online/SteamCommerceManager.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "online/SteamCommerceManager.cpp"
+    },
+    {
+      "address": "0x007a8970",
+      "size": 5,
+      "symbol": "?vfunc_13@SteamCommerceManager@@QAE_NHHHHHHHHH@Z",
+      "source": "src/rebuild/online/SteamCommerceManager.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "online/SteamCommerceManager.cpp"
+    },
+    {
+      "address": "0x007a8980",
+      "size": 5,
+      "symbol": "?vfunc_14@SteamCommerceManager@@QAE_NHHHHHHHHH@Z",
+      "source": "src/rebuild/online/SteamCommerceManager.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "online/SteamCommerceManager.cpp"
+    },
+    {
       "address": "0x007ab7a0",
       "size": 24,
       "symbol": "?vfunc_06@SteamProfiles@@UAEHH@Z",
