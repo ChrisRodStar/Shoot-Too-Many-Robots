@@ -6534,6 +6534,23 @@
       "unit": "online/CommerceManager.cpp"
     },
     {
+      "address": "0x00722ee0",
+      "size": 30,
+      "symbol": "?vfunc_12@CommerceManager@@QAE_NHHHHHH@Z",
+      "source": "src/rebuild/online/CommerceManager.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "online/CommerceManager.cpp",
+      "relocations": {
+        "?method@CMSub@@QAEHPAH@Z": "0x00723320"
+      }
+    },
+    {
       "address": "0x007237a0",
       "size": 5,
       "symbol": "?vfunc_09@CommerceManager@@QAE_NHHHHHHHH@Z",

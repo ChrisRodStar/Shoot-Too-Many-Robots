@@ -23,3 +23,9 @@ int CommerceManager::vfunc_17() {
 char CommerceManager::vfunc_18() {
     return m_34;
 }
+
+bool CommerceManager::vfunc_12(int a1, int a2, int a3, int a4, int a5, int a6) {
+    (void)a2; (void)a3; (void)a4; (void)a5; (void)a6;
+    CMSub *sub = &m_sub;
+    return sub->method(&a1) != sub->m_field04;
+}
