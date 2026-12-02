@@ -7058,6 +7058,31 @@
       }
     },
     {
+      "address": "0x00794420",
+      "size": 545,
+      "symbol": "?vfunc_30@SteamSession@@QAEXPAUFriendEntryVec@@@Z",
+      "source": "src/rebuild/online/SteamSession.cpp",
+      "kind": "friend_lobbies",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/EHs",
+        "/IDecompile/include"
+      ],
+      "unit": "online/SteamSession.cpp",
+      "relocations": {
+        "__ehhandler$?vfunc_30@SteamSession@@QAEXPAUFriendEntryVec@@@Z": "0x009a9c96",
+        "___security_cookie": "0x00ace428",
+        "__imp__SteamFriends": "0x009cc7c4",
+        "__imp__SteamMatchmaking": "0x009cc7f0",
+        "_g_af2418": "0x00af2418",
+        "?IsValid@CSteamID@@QAE_NXZ": "0x00792ed0",
+        "?InsertGrow@SteamIDVec@@QAEXPAVCSteamID@@ABV2@@Z": "0x0079d570",
+        "_SteamMemFree": "0x00820e60"
+      }
+    },
+    {
       "address": "0x007a2930",
       "size": 4,
       "symbol": "?vfunc_01@SessionInterface@@QAEDXZ",

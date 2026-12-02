@@ -37,6 +37,87 @@ struct Session70 {
     char m_pad[0x68];                               /* the 0x68-byte object */
 };
 
+/* Allocator hooks used by SteamIDVec (0x00820e20 / 0x00820e60). */
+extern "C" void *SteamMemAlloc(unsigned int sz);
+extern "C" void SteamMemFree(void *p);
+
+/* Steamworks CSteamID (no user-defined copy constructor, matching the real
+ * SDK header). Implicit conversion from unsigned long long constructs the
+ * argument in place on the stack (`sub esp, 8`), while passing an existing
+ * CSteamID copies trivially via two pushes. */
+class CSteamID {
+ public:
+    union SteamID_t {
+        struct SteamIDComponent_t {
+            unsigned int m_unAccountID : 32;
+            unsigned int m_unAccountInstance : 20;
+            unsigned int m_EAccountType : 4;
+            int m_EUniverse : 8;
+        } m_comp;
+        unsigned long long m_unAll64Bits;
+    } m_steamid;
+
+    CSteamID() {
+        m_steamid.m_comp.m_unAccountID = 0;
+        m_steamid.m_comp.m_EAccountType = 0;
+        m_steamid.m_comp.m_EUniverse = 0;
+        m_steamid.m_comp.m_unAccountInstance = 0;
+    }
+    CSteamID(unsigned long long id) { m_steamid.m_unAll64Bits = id; }
+    bool IsValid();                                 /* 0x00792ed0 */
+    bool operator==(const CSteamID &o) const {
+        return m_steamid.m_unAll64Bits == o.m_steamid.m_unAll64Bits;
+    }
+};
+
+/* 0x30-byte friend list entry passed to SteamSession::vfunc_30. */
+struct FriendEntry {
+    unsigned long long m_id;
+    char m_pad[0x28];
+};
+
+struct FriendEntryVec {
+    FriendEntry *m_begin;
+    FriendEntry *m_end;
+    FriendEntry *m_cap;
+    unsigned int size() const { return (unsigned int)(m_end - m_begin); }
+    FriendEntry &operator[](unsigned int i) { return m_begin[i]; }
+};
+
+/* 12-byte vector of CSteamID (Seoul/EASTL layout at SteamSession +0xfd8). */
+struct SteamIDVec {
+    CSteamID *m_begin;
+    CSteamID *m_end;
+    CSteamID *m_cap;
+    SteamIDVec() : m_begin(0), m_end(0), m_cap(0) {}
+    ~SteamIDVec() {
+        if (m_begin)
+            SteamMemFree(m_begin);
+    }
+    unsigned int size() const { return (unsigned int)(m_end - m_begin); }
+    CSteamID *begin() { return m_begin; }
+    CSteamID *end() { return m_end; }
+    CSteamID &operator[](unsigned int i) { return m_begin[i]; }
+    void InsertGrow(CSteamID *pos, const CSteamID &val); /* 0x0079d570 */
+    void PushBack(const CSteamID &val) {
+        if (m_end < m_cap) {
+            CSteamID *slot = m_end;
+            m_end = slot + 1;
+            if (slot)
+                *slot = val;
+        } else {
+            InsertGrow(m_end, val);
+        }
+    }
+    void EraseAt(unsigned int idx) {
+        CSteamID *pos = &m_begin[idx];
+        CSteamID *end = m_end;
+        for (CSteamID *src = pos + 1; src != end; ++src)
+            *(src - 1) = *src;
+        --m_end;
+    }
+};
+
 class SteamSession {
  public:
     void *vptr;                 /* +0x00 primary vtable 0x00a18534 */
@@ -67,7 +148,7 @@ class SteamSession {
     char m_padfaa[0x12];        /* +0xfaa .. +0xfbb */
     AppString m_fbc;            /* +0xfbc .. +0xfd3 vfunc_05 pending session string (+0xfcc len) */
     void *m_fd4;                /* +0xfd4 vfunc_05 subobject updated each tick */
-    char m_padfd8[0xc];         /* +0xfd8 .. +0xfe3 */
+    SteamIDVec m_fd8;           /* +0xfd8 .. +0xfe3 vfunc_30 tracked lobbies */
     bool m_fe4;                 /* +0xfe4 vfunc_05 cleared each tick */
 
     void vfunc_01();
@@ -87,6 +168,7 @@ class SteamSession {
     int vfunc_24();
     int vfunc_25();
     int vfunc_26();
+    void vfunc_30(FriendEntryVec *entries);
     void vfunc_33(int, int, int, int);
     void vfunc_35();
     void vfunc_45();

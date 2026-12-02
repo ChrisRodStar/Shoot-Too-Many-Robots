@@ -212,16 +212,6 @@ int SteamSession::vfunc_12(int *fn) {
     return m_field28;
 }
 
-/* Steamworks CSteamID (no user-defined copy constructor, matching the real
- * SDK header). Implicit conversion from unsigned long long constructs the
- * argument in place on the stack (`sub esp, 8`), while passing an existing
- * CSteamID returned by GetSteamID() copies trivially via two pushes. */
-class CSteamID {
- public:
-    unsigned long long m_id;
-    CSteamID(unsigned long long id) : m_id(id) {}
-    bool IsValid();
-};
 
 /* Lobby manager at SteamSession::m_f90; vtable slot 28 (+0x70) returns the
  * current 64-bit Steam lobby id. */
@@ -264,7 +254,8 @@ class ISteamMatchmaking {
                               const char *value);       /* slot 20 (+0x50) */
     virtual void s21(); virtual void s22(); virtual void s23();
     virtual void s24(); virtual void s25(); virtual void s26();
-    virtual void s27(); virtual void s28();
+    virtual void s27();
+    virtual bool RequestLobbyData(CSteamID steamIDLobby); /* slot 28 (+0x70) */
     virtual void SetLobbyGameServer(CSteamID lobbyId, unsigned int ip,
                                     unsigned short port,
                                     CSteamID serverId); /* slot 29 (+0x74) */
@@ -441,6 +432,101 @@ int SteamSession::vfunc_25() {
 
 int SteamSession::vfunc_26() {
     return -1;
+}
+
+/* Steamworks CGameID + FriendGameInfo_t used by ISteamFriends::GetFriendGamePlayed. */
+class CGameID {
+ public:
+    unsigned long long m_ulGameID;
+    CGameID() { m_ulGameID = 0; }
+};
+
+struct FriendGameInfo_t {
+    CGameID m_gameID;
+    unsigned int m_unGameIP;
+    unsigned short m_usGamePort;
+    unsigned short m_usQueryPort;
+    CSteamID m_steamIDLobby;
+};
+
+/* Steamworks ISteamFriends interface returned by SteamFriends(). */
+class ISteamFriends {
+ public:
+    virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
+    virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7();
+    virtual bool GetFriendGamePlayed(CSteamID steamIDFriend,
+                                     FriendGameInfo_t *pFriendGameInfo); /* slot 8 (+0x20) */
+};
+
+struct SessionAppInfo30 {
+    char m_pad[0x1190];
+    unsigned int m_appId;
+};
+
+extern "C" __declspec(dllimport) ISteamFriends *SteamFriends();
+
+/* Same-TU template-instantiation body of SteamIDVec::InsertGrow so MSVC sees
+ * that &matched does not escape to a global pointer across EraseAt. Bound by
+ * relocation to the retail vector growth routine. */
+void SteamIDVec::InsertGrow(CSteamID *pos, const CSteamID &val) {
+    if (m_end < m_cap) {
+        if (m_end)
+            *m_end = *(m_end - 1);
+        ++m_end;
+        CSteamID *dst = m_end - 1;
+        CSteamID *src = m_end - 2;
+        while (src != pos) {
+            --src;
+            --dst;
+            *dst = *src;
+        }
+        *pos = val;
+        return;
+    }
+    unsigned int oldCap = (unsigned int)(m_end - m_begin);
+    unsigned int newCap = oldCap ? oldCap * 2 : 1;
+    CSteamID *newBuf = (CSteamID *)SteamMemAlloc(newCap * sizeof(CSteamID));
+    CSteamID *dst = newBuf;
+    for (CSteamID *p = m_begin; p < pos; ++p, ++dst)
+        if (dst)
+            *dst = *p;
+    if (dst)
+        *dst = val;
+    ++dst;
+    for (CSteamID *p = pos; p < m_end; ++p, ++dst)
+        if (dst)
+            *dst = *p;
+    if (m_begin)
+        SteamMemFree(m_begin);
+    m_begin = newBuf;
+    m_end = dst;
+    m_cap = newBuf + newCap;
+}
+
+void SteamSession::vfunc_30(FriendEntryVec *entries) {
+    SteamIDVec matched;
+    for (unsigned int i = 0; i < entries->size(); ++i) {
+        FriendGameInfo_t info;
+        if (SteamFriends()->GetFriendGamePlayed((*entries)[i].m_id, &info) &&
+            info.m_gameID.m_ulGameID == (unsigned long long)((SessionAppInfo30 *)g_af2418)->m_appId &&
+            info.m_steamIDLobby.IsValid()) {
+            matched.PushBack(info.m_steamIDLobby);
+            SteamMatchmaking()->RequestLobbyData(info.m_steamIDLobby);
+        }
+    }
+    for (unsigned int i = 0; i < m_fd8.size(); ++i) {
+        CSteamID *mb = matched.begin();
+        if (mb != matched.end()) {
+            CSteamID *p = mb;
+            for (; p != matched.end(); ++p) {
+                if (*p == m_fd8[i])
+                    break;
+            }
+            if (p != matched.end())
+                continue;
+        }
+        m_fd8.EraseAt(i);
+    }
 }
 
 void SteamSession::vfunc_33(int a, int b, int c, int d) {
