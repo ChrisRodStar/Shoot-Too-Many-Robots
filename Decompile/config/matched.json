@@ -6727,6 +6727,20 @@
       }
     },
     {
+      "address": "0x00742ba0",
+      "size": 1,
+      "symbol": "?vfunc_02@AwardAchievementJob@@QAEXXZ",
+      "source": "src/rebuild/online/AwardAchievementJob.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "online/AwardAchievementJob.cpp"
+    },
+    {
       "address": "0x00743090",
       "size": 30,
       "symbol": "?vfunc_00@AchievementManager@@QAEPAV1@D@Z",
