@@ -7281,6 +7281,37 @@
       }
     },
     {
+      "address": "0x007ace40",
+      "size": 578,
+      "symbol": "?vfunc_44@SteamProfiles@@UAEXPAH@Z",
+      "source": "src/rebuild/online/SteamProfiles.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/EHs",
+        "/IDecompile/include"
+      ],
+      "unit": "online/SteamProfiles.cpp",
+      "relocations": {
+        "__ehhandler$?vfunc_44@SteamProfiles@@UAEXPAH@Z": "0x009abb78",
+        "___security_cookie": "0x00ace428",
+        "?Erase@FriendElemVec@@QAEXPAUFriendElem@@0@Z": "0x0040f900",
+        "?FUN_00714e20@GColorFmt@@QAE_NXZ": "0x00714e20",
+        "__imp__SteamFriends": "0x009cc7c4",
+        "?Reserve@FriendElemVec@@QAEXH@Z": "0x007ad2d0",
+        "?Set@HString@@QAEXPBD@Z": "0x00821270",
+        "_g_af2418": "0x00af2418",
+        "??_C@_00CNPNBAHC@?$AA@": "0x009ce2eb",
+        "??0AppString@@QAE@PBD@Z": "0x00822800",
+        "?PushBack@FriendElemVec@@QAEXABUFriendElem@@@Z": "0x007ad4f0",
+        "??1AppString@@QAE@XZ": "0x008214a0",
+        "_SteamProfilesRefreshFriendsJob": "0x007ac700",
+        "?Enqueue@ProfileJobQueue@@QAEXP6AXPAX@Z0@Z": "0x00902380"
+      }
+    },
+    {
       "address": "0x007ad650",
       "size": 13,
       "symbol": "?vfunc_23@SteamProfiles@@UAEXPAHH@Z",
