@@ -59,6 +59,7 @@ class SteamSession {
     bool m_fa9;                 /* +0xfa9 vfunc_13 gate */
 
     void vfunc_01();
+    void vfunc_03();
     int vfunc_07(int *arg1, int *arg2);
     int vfunc_08(int unused, int *fn);
     int vfunc_09(int unused, int *fn);

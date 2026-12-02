@@ -7543,6 +7543,35 @@
       }
     },
     {
+      "address": "0x008fa7e0",
+      "size": 193,
+      "symbol": "?vfunc_03@SteamSession@@QAEXXZ",
+      "source": "src/rebuild/online/SteamSession.cpp",
+      "kind": "session_init",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/EHs",
+        "/IDecompile/include"
+      ],
+      "unit": "online/SteamSession.cpp",
+      "relocations": {
+        "__ehhandler$?vfunc_03@SteamSession@@QAEXXZ": "0x009b29c8",
+        "___security_cookie": "0x00ace428",
+        "?InitSession@SessionBaseV03@@QAEXXZ": "0x00726650",
+        "_g_af27a0": "0x00af27a0",
+        "?GetLoginEventId@SessionAppV03@@QAEHXZ": "0x00717250",
+        "_g_af298c": "0x00af298c",
+        "_SteamSession_vfunc64_thunk": "0x008fa920",
+        "_EventDelegate_Invoke": "0x00720030",
+        "?PushBack@EventDelegateVec@@QAEXABUEventDelegate@@@Z": "0x0040f720",
+        "??0AppString@@QAE@PBD@Z": "0x00822800",
+        "?RegisterEvent@EventManager@@QAEHABVAppString@@@Z": "0x0071dbf0",
+        "??1AppString@@QAE@XZ": "0x008214a0"
+      }
+    },
+    {
       "address": "0x008faa00",
       "size": 1,
       "symbol": "?vfunc_01@SteamProfiles@@UAEXXZ",

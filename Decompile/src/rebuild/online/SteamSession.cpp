@@ -82,6 +82,77 @@ void SteamSession::vfunc_01() {
     ((void (__fastcall *)(void *))target)(this);
 }
 
+/* 16-byte event listener delegate pushed to EventDesc::m_listeners. */
+struct EventDelegate {
+    void *obj;
+    void *fn;
+    int pad;
+    void *invoker;
+};
+
+struct EventDelegateVec {
+    void *m_begin;
+    void *m_end;
+    void *m_cap;
+    void PushBack(const EventDelegate &d);
+};
+
+/* 0x50-byte event descriptor stored in EventManager::m_events. */
+struct EventDesc {
+    char m_pad00[0x20];
+    int m_numArgs;                                      /* +0x20 */
+    int m_argType0;                                     /* +0x24 */
+    char m_pad28[0x1c];
+    EventDelegateVec m_listeners;                       /* +0x44 */
+};
+
+struct EventDescVec {
+    EventDesc *m_begin;
+    EventDesc *m_end;
+    EventDesc *m_cap;
+    EventDesc &operator[](int i) { return m_begin[i]; }
+};
+
+/* Global event manager singleton. Inlining AddListener through the
+ * EventDescVec subobject operator[] reproduces the exact register coloring
+ * (mov edx, [ecx]; add eax, edx; lea edx, [esp+0x18]). */
+struct EventManager {
+    EventDescVec m_events;
+    int RegisterEvent(const AppString &name);
+
+    void AddListener(int id, void *obj, void *fn, void *invoker) {
+        if (m_events[id].m_numArgs == 1 && m_events[id].m_argType0 == 0x5c) {
+            EventDelegate d;
+            d.obj = obj;
+            d.invoker = invoker;
+            d.fn = fn;
+            m_events[id].m_listeners.PushBack(d);
+        }
+    }
+};
+
+struct SessionBaseV03 {
+    void InitSession();                                 /* slot-63 virtual thunk */
+};
+
+struct SessionAppV03 {
+    int GetLoginEventId();                              /* +0x188 getter */
+};
+
+extern "C" EventManager *g_af298c;
+extern "C" void SteamSession_vfunc64_thunk();           /* slot-64 vcall thunk */
+extern "C" void EventDelegate_Invoke();                 /* delegate invoker thunk */
+
+void SteamSession::vfunc_03() {
+    ((SessionBaseV03 *)this)->InitSession();
+    g_af298c->AddListener(((SessionAppV03 *)g_af27a0)->GetLoginEventId(),
+                          this,
+                          (void *)&SteamSession_vfunc64_thunk,
+                          (void *)&EventDelegate_Invoke);
+    AppString eventName("LoginConnectionLost");
+    m_fieldf3c = g_af298c->RegisterEvent(eventName);
+}
+
 int SteamSession::vfunc_07(int *arg1, int *arg2) {
     if (SessionBoolCall<1>(this) && ((SessionArg1 *)arg1)->m_field10 == 0) {
         m_field28 = 7;
