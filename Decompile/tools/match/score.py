@@ -138,6 +138,33 @@ def normalize(text: str) -> str:
     return (mnem + (" " + ops if ops else "")).strip()
 
 
+_GP_REGS = re.compile(
+    r"\b(?:eax|ebx|ecx|edx|esi|edi|ebp|"
+    r"ax|bx|cx|dx|si|di|bp|"
+    r"al|ah|bl|bh|cl|ch|dl|dh)\b"
+)
+_STACK_DISP_RE = re.compile(r"\[esp\s*([+-])\s*(?:0x[0-9a-f]+|\d+)\]")
+_STACK_ADJ_RE = re.compile(r"^(sub|add)\s+esp,\s*(?:0x[0-9a-f]+|\d+)$")
+
+
+def normalize_structural(text: str) -> str:
+    """objdiff-style structural form: ignore regalloc and stack-frame shifts.
+
+    Keeps mnemonics, struct/member offsets (e.g. [REG + 0x104]), immediates,
+    and control-flow shape intact so a 4-byte stack shift or ebx<->ebp swap
+    does not disguise a 95% structural match as 55%.
+    """
+    t = normalize(text)
+    if not t:
+        return t
+    m = _STACK_ADJ_RE.match(t)
+    if m:
+        return f"{m.group(1)} esp, STACK"
+    t = _STACK_DISP_RE.sub(r"[esp \1 STACK]", t)
+    t = _GP_REGS.sub("REG", t)
+    return t
+
+
 def _tokens(ops: str) -> list[str]:
     return re.findall(r"[a-z][a-z0-9]*|0x[0-9a-f]+|-?\d+", ops.lower())
 
@@ -188,11 +215,16 @@ def score(orig: list[str], cand: list[str]) -> dict:
     blocks = [b for b in sm.get_matching_blocks() if b.size]
     matched = sum(b.size for b in blocks)
     total = max(len(orig), len(cand), 1)
-    opcode_matched = 0
-    for block in blocks:
-        for k in range(block.size):
-            if orig[block.a + k].split(" ", 1)[0] == cand[block.b + k].split(" ", 1)[0]:
-                opcode_matched += 1
+
+    orig_opcodes = [s.split(" ", 1)[0] for s in orig]
+    cand_opcodes = [s.split(" ", 1)[0] for s in cand]
+    op_sm = difflib.SequenceMatcher(None, orig_opcodes, cand_opcodes, autojunk=False)
+    opcode_matched = sum(b.size for b in op_sm.get_matching_blocks() if b.size)
+
+    orig_struct = [normalize_structural(s) for s in orig]
+    cand_struct = [normalize_structural(s) for s in cand]
+    st_sm = difflib.SequenceMatcher(None, orig_struct, cand_struct, autojunk=False)
+    struct_matched = sum(b.size for b in st_sm.get_matching_blocks() if b.size)
 
     first = None
     for tag, i1, i2, j1, j2 in sm.get_opcodes():
@@ -212,13 +244,14 @@ def score(orig: list[str], cand: list[str]) -> dict:
         break
 
     pct = 100.0 * matched / total
+    struct_pct = 100.0 * struct_matched / total
     # Advisory bands, not match claims: relocation placeholders can make an
     # already-matched function score below 100. verify.py decides matches.
     if pct >= 100.0 and len(orig) == len(cand):
         tier = "identical"
     elif pct >= 95.0:
         tier = "near"
-    elif 100.0 * opcode_matched / total >= 60.0:
+    elif struct_pct >= 85.0 or 100.0 * opcode_matched / total >= 60.0:
         tier = "partial"
     else:
         tier = "far"
@@ -227,6 +260,7 @@ def score(orig: list[str], cand: list[str]) -> dict:
         "instructions_cand": len(cand),
         "matched": matched,
         "percent": round(pct, 2),
+        "struct_percent": round(struct_pct, 2),
         "opcode_percent": round(100.0 * opcode_matched / total, 2),
         "tier": tier,
         "first_diff": first,
@@ -304,6 +338,7 @@ def main() -> int:
     first = result["first_diff"]
     print(f"{addr}  {result['percent']:6.2f}%  "
           f"({result['matched']}/{max(len(orig), len(cand))} insns, "
+          f"struct {result['struct_percent']:.1f}%, "
           f"opcodes {result['opcode_percent']:.1f}%, "
           f"unit {record['size']}B, candidate {sum(i['size'] for i in cand)}B, "
           f"tier {result['tier']})")

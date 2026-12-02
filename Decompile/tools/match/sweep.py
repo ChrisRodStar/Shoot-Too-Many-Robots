@@ -37,6 +37,7 @@ import argparse
 import itertools
 import json
 import re
+import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -160,6 +161,8 @@ def main() -> int:
     ap.add_argument("--jobs", type=int, default=6)
     ap.add_argument("--keep", action="store_true",
                     help="keep the generated variant sources on disk")
+    ap.add_argument("--facs", action="store_true",
+                    help="emit MSVC /FAcs C++ + asm listing (.cod) for the best variant")
     ap.add_argument("--json", action="store_true")
     args = ap.parse_args()
 
@@ -229,6 +232,7 @@ def main() -> int:
                                        obj_name=f"sw_{slug(base.stem)}_{index:02d}")
         except SystemExit as exc:
             row.update(status="COMPILE FAIL", size="-", score="-",
+                       struct="-", score_num=-1.0, struct_num=-1.0,
                        diff=short(str(exc), 70))
             return row
         row["cached"] = cached
@@ -238,6 +242,7 @@ def main() -> int:
                                  record["name"])
         except SystemExit as exc:
             row.update(status="NO SYMBOL", size="-", score="-",
+                       struct="-", score_num=-1.0, struct_num=-1.0,
                        diff=str(exc)[:60])
             return row
         sizes = {s.name: size for s, size, _ in coff.functions()}
@@ -250,7 +255,8 @@ def main() -> int:
                              resolver)
         row["status"] = result["status"].upper()
         if row["status"] == "MATCH":
-            row.update(score="100.0%", diff="-")
+            row.update(score="100.0%", struct="100.0%",
+                       score_num=100.0, struct_num=100.0, diff="-")
             return row
         orig = scoremod.image_instructions(pe, int(addr, 16), record["size"])
         cand = scoremod.symbol_instructions(obj, symbol)
@@ -258,33 +264,63 @@ def main() -> int:
             scored = scoremod.score([scoremod.normalize(i["text"]) for i in orig],
                                     [scoremod.normalize(i["text"]) for i in cand])
             row["score"] = f"{scored['percent']:.1f}%"
+            row["struct"] = f"{scored['struct_percent']:.1f}%"
+            row["score_num"] = float(scored["percent"])
+            row["struct_num"] = float(scored["struct_percent"])
             first = scored.get("first_diff")
             row["diff"] = (f"{first['category']}: {short(first['orig']) } -> "
                            f"{short(first['cand'])}" if first else result["detail"])
         else:
-            row.update(score="-", diff=result["detail"])
+            row.update(score="-", struct="-", score_num=-1.0, struct_num=-1.0,
+                       diff=result["detail"])
         return row
 
     with ThreadPoolExecutor(max_workers=max(1, args.jobs)) as pool:
         rows = list(pool.map(run, enumerate(variants)))
 
-    matches = [r for r in rows if r["status"] == "MATCH"]
+    ordered = sorted(
+        rows,
+        key=lambda r: (r["status"] != "MATCH", -r.get("score_num", -1.0),
+                       -r.get("struct_num", -1.0)),
+    )
+    matches = [r for r in ordered if r["status"] == "MATCH"]
+
+    facs_path = None
+    if args.facs and ordered and ordered[0].get("status") != "COMPILE FAIL":
+        best = ordered[0]
+        cod = ROOT / best["source"]
+        cod_out = cod.with_suffix(".cod")
+        obj_out = cod.with_suffix(".facs.obj")
+        cl_cmd = [
+            str(DEC / "tools/msvc/cl.sh"),
+            *flags,
+            "/FAcs",
+            f"/Fa{cod_out.relative_to(ROOT).as_posix()}",
+            f"/Fo{obj_out.relative_to(ROOT).as_posix()}",
+            "/c",
+            best["source"],
+        ]
+        res = subprocess.run(cl_cmd, cwd=ROOT, capture_output=True, text=True)
+        if res.returncode == 0 and cod_out.is_file():
+            facs_path = cod_out.relative_to(ROOT).as_posix()
+
     if args.json:
-        print(json.dumps(rows, indent=2))
+        print(json.dumps(ordered, indent=2))
     else:
         print(f"0x{addr}  {record['name']}  {record['size']} bytes  "
               f"({flags[1] if len(flags) > 1 else ''})")
-        width = max(8, min(30, max(len(r["label"]) for r in rows)))
-        print(f"{'variant':{width}}  {'size':>4}  {'status':<11} {'score':>6}  first diff")
-        for r in sorted(rows, key=lambda r: (r["status"] != "MATCH",
-                                             str(r["score"]))):
+        width = max(8, min(30, max(len(r["label"]) for r in ordered)))
+        print(f"{'variant':{width}}  {'size':>4}  {'status':<11} {'score':>6}  {'struct':>6}  first diff")
+        for r in ordered:
             print(f"{r['label']:{width}}  {str(r['size']):>4}  "
-                  f"{r['status']:<11} {str(r['score']):>6}  {r['diff']}")
+                  f"{r['status']:<11} {str(r['score']):>6}  {str(r.get('struct', '-')):>6}  {r['diff']}")
         if matches:
             print(f"\nmatch: {matches[0]['label']} -> {matches[0]['source']}")
             print("  next: copy that source over your base, then submit.py")
         else:
             print("\nno match; read the first-diff column, not the whole objdump")
+        if facs_path:
+            print(f"  /FAcs listing: {facs_path}")
         print(f"  ({sum(1 for r in rows if r.get('cached'))}/{len(rows)} from cache, "
               f"{max(1, args.jobs)} jobs)")
 
