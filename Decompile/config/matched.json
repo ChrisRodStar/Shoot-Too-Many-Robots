@@ -6455,6 +6455,62 @@
       }
     },
     {
+      "address": "0x00722e90",
+      "size": 16,
+      "symbol": "?vfunc_04@CommerceManager@@QAEPAHH@Z",
+      "source": "src/rebuild/online/CommerceManager.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "online/CommerceManager.cpp"
+    },
+    {
+      "address": "0x007237a0",
+      "size": 5,
+      "symbol": "?vfunc_09@CommerceManager@@QAE_NHHHHHHHH@Z",
+      "source": "src/rebuild/online/CommerceManager.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "online/CommerceManager.cpp"
+    },
+    {
+      "address": "0x007237b0",
+      "size": 4,
+      "symbol": "?vfunc_17@CommerceManager@@QAEHXZ",
+      "source": "src/rebuild/online/CommerceManager.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "online/CommerceManager.cpp"
+    },
+    {
+      "address": "0x007237c0",
+      "size": 4,
+      "symbol": "?vfunc_18@CommerceManager@@QAEDXZ",
+      "source": "src/rebuild/online/CommerceManager.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "online/CommerceManager.cpp"
+    },
+    {
       "address": "0x007266e0",
       "size": 6,
       "symbol": "?vfunc_18@SessionInterface@@QAEHHH@Z",
