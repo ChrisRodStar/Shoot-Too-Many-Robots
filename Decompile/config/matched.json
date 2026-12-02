@@ -9,6 +9,78 @@
   ],
   "functions": [
     {
+      "address": "0x00401110",
+      "size": 27,
+      "symbol": "??0GSystem@@QAE@ABUHeapDesc@GMemoryHeap@@PAVGSysAlloc@@@Z",
+      "source": "src/rebuild/GSystem.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/Ob1",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "GSystem.cpp",
+      "relocations": {
+        "?Init@GSystem@@SAXABUHeapDesc@GMemoryHeap@@PAVGSysAlloc@@@Z": "0x005d4bf0"
+      }
+    },
+    {
+      "address": "0x00401130",
+      "size": 5,
+      "symbol": "??1GSystem@@QAE@XZ",
+      "source": "src/rebuild/GSystem.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/Ob1",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "GSystem.cpp",
+      "relocations": {
+        "?Destroy@GSystem@@SAXXZ": "0x005d4c20"
+      }
+    },
+    {
+      "address": "0x00401140",
+      "size": 72,
+      "symbol": "?Init@GSystem@@SAXPAVGSysAlloc@@@Z",
+      "source": "src/rebuild/GSystem.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/Ob1",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "GSystem.cpp",
+      "relocations": {
+        "?Init@GSystem@@SAXABUHeapDesc@GMemoryHeap@@PAVGSysAlloc@@@Z": "0x005d4bf0"
+      }
+    },
+    {
+      "address": "0x004022e0",
+      "size": 84,
+      "symbol": "??0GSystem@@QAE@PAVGSysAlloc@@@Z",
+      "source": "src/rebuild/GSystem.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/Ob1",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "GSystem.cpp",
+      "relocations": {
+        "?Init@GSystem@@SAXABUHeapDesc@GMemoryHeap@@PAVGSysAlloc@@@Z": "0x005d4bf0"
+      }
+    },
+    {
       "address": "0x00402340",
       "size": 123,
       "symbol": "?Swap@GMatrix2D@@QAEXPAV1@@Z",
@@ -21,6 +93,25 @@
         "/IDecompile/include"
       ],
       "unit": "GMatrix2D.cpp"
+    },
+    {
+      "address": "0x004026b0",
+      "size": 18,
+      "symbol": "??_FGSystem@@QAEXXZ",
+      "source": "src/rebuild/GSystem.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/Ob1",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "GSystem.cpp",
+      "relocations": {
+        "?InitSystemSingleton@?$GSysAlloc_SingletonSupport@VGSysAllocWinAPI@@@@SAPAVGSysAlloc@@XZ": "0x004023c0",
+        "??0GSystem@@QAE@PAVGSysAlloc@@@Z": "0x004022e0"
+      }
     },
     {
       "address": "0x00402a60",
@@ -4718,6 +4809,49 @@
         "/IDecompile/include"
       ],
       "unit": "SomervilleGameApp.cpp"
+    },
+    {
+      "address": "0x005d4bf0",
+      "size": 38,
+      "symbol": "?Init@GSystem@@SAXABUHeapDesc@GMemoryHeap@@PAVGSysAlloc@@@Z",
+      "source": "src/rebuild/GSystem.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/Ob1",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "GSystem.cpp",
+      "relocations": {
+        "?g_GSystemAlloc@@3PAVGSysAlloc@@A": "0x00ae6824",
+        "?GMemoryInitSysAlloc@@YGXPAVGSysAlloc@@@Z": "0x005d41e0",
+        "?GMemoryInitRootHeap@@YGXPBUHeapDesc@GMemoryHeap@@@Z": "0x005d4950"
+      }
+    },
+    {
+      "address": "0x005d4c20",
+      "size": 69,
+      "symbol": "?Destroy@GSystem@@SAXXZ",
+      "source": "src/rebuild/GSystem.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/Ob1",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "GSystem.cpp",
+      "relocations": {
+        "?g_GSystemAlloc@@3PAVGSysAlloc@@A": "0x00ae6824",
+        "?g_GMemoryGlobalHeap@@3PAVGMemoryHeap@@A": "0x00ae6810",
+        "?FinishAllThreads@GThread@@SAXXZ": "0x005d75f0",
+        "?ReleaseRootHeap@GMemoryHeap@@QAEXXZ": "0x005d3fd0",
+        "?GMemoryDestroyRootHeap@@YAXXZ": "0x005d49e0",
+        "?GMemoryDestroySysAlloc@@YAXXZ": "0x005d4890"
+      }
     },
     {
       "address": "0x005de800",
