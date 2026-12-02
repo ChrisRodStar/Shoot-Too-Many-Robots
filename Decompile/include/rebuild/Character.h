@@ -35,21 +35,58 @@
 
 struct CharacterGameFlow {
     bool IsIdle();                       /* 0x00717710 */
+    void Call717c90(void *a, void *b);   /* 0x00717c90 */
+    unsigned int Call717a00();           /* 0x00717a00 */
 };
 
 extern CharacterGameFlow *g_characterGameFlow; /* 0x00af27a0 */
 
+struct CharacterStr16 {
+    int a, b, c, d;
+};
+
+extern CharacterStr16 g_characterStr16;  /* 0x00adcce8 */
+extern int g_characterAdd048;            /* 0x00add048 */
+
 struct CharacterObjD4 {
     void Call72f980(float a, unsigned int b); /* 0x0072f980 */
+    void *Call72f7b0(int a, CharacterStr16 s); /* 0x0072f7b0 */
+};
+
+struct CharacterDynBase {
+    virtual ~CharacterDynBase();         /* 0x00ab963c */
+};
+
+struct CharacterDynDerived : public CharacterDynBase { /* 0x00abba58 */
+    virtual void m01(); virtual void m02(); virtual void m03(); virtual void m04();
+    virtual void m05(); virtual void m06(); virtual void m07(); virtual void m08();
+    virtual void m09(); virtual void m10(); virtual void m11(); virtual void m12();
+    virtual void m13(); virtual void m14();
+    virtual void m15(int a, int b, int c, int d, int e, int f, int g); /* 0x004f07a0 */
 };
 
 struct CharacterOwner04 {
+    CharacterDynBase *Call720fa0(int id); /* 0x00720fa0 */
     char pad_0000[0xd4];
     CharacterObjD4 *field_d4;            /* 0x004efd50 */
 };
 
 struct CharacterVec3 {
     float x, y, z;
+    CharacterVec3 operator-(const CharacterVec3 &o) const {
+        CharacterVec3 r;
+        r.x = x - o.x;
+        r.y = y - o.y;
+        r.z = z - o.z;
+        return r;
+    }
+    CharacterVec3 operator/(float s) const {
+        CharacterVec3 r;
+        r.x = x / s;
+        r.y = y / s;
+        r.z = z / s;
+        return r;
+    }
 };
 
 extern float g_characterDefaultVec[3];   /* 0x00c0f124 */
@@ -64,9 +101,63 @@ struct CharacterHelper58b {
     void SetValue(int value);            /* 0x0058bc40 */
 };
 
+struct CharacterStatic12 {
+    int a, b, c;
+    CharacterStatic12() : a(0), b(0), c(0) {}
+    ~CharacterStatic12();
+};
+
+struct CharacterObj590 {
+    void Call590670(int a);              /* 0x00590670 */
+    void Call58c940();                   /* 0x0058c940 */
+};
+
+class Character;
+struct CharacterDamageInfo;
+
+struct CharacterDamageAttacker {
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
+    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
+    virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
+    virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
+    virtual void v36();
+    virtual void vfunc_37(Character *target, CharacterDamageInfo *info);
+};
+
+struct CharacterDamageVec3 {
+    float x, y, z;
+    CharacterDamageVec3() {}
+    CharacterDamageVec3(const CharacterDamageVec3 &o) : x(o.x), y(o.y), z(o.z) {}
+};
+
+struct CharacterDamageInfo {
+    CharacterDamageAttacker *field_00;
+    int field_04;
+    char pad_08[0x14 - 0x08];
+    float field_14;
+    char pad_18[0x1c - 0x18];
+    unsigned char field_1c;
+    char pad_1d[0x20 - 0x1d];
+    CharacterDamageVec3 field_20;
+};
+
+struct CharacterGlobalMgr {
+    bool Call4293f0();                   /* 0x004293f0 */
+    void Call42b940(Character *target, CharacterDamageAttacker *attacker); /* 0x0042b940 */
+};
+
+extern CharacterGlobalMgr *g_characterGlobalMgr; /* 0x00ad9b58 */
+
 class Character {
 public:
+    Character();
     virtual ~Character();                /* slot 0 */
+    void operator delete(void *p);       /* 0x00821090 */
     virtual void vfunc_01();
     virtual void vfunc_02();
     virtual void vfunc_03();
@@ -82,7 +173,7 @@ public:
     virtual void vfunc_13(int a, int b);
     virtual void vfunc_14();
     virtual void vfunc_15();
-    virtual void vfunc_16();
+    virtual void vfunc_16(int a, int b, int c, int d, int e, int f, int g);
     virtual void vfunc_17();
     virtual void vfunc_18();
     virtual void vfunc_19();
@@ -98,7 +189,7 @@ public:
     virtual void vfunc_29();
     virtual void vfunc_30(float a);
     virtual void vfunc_31();
-    virtual void vfunc_32();
+    virtual void vfunc_32(CharacterDamageInfo *info);
     virtual void vfunc_33();
     virtual void vfunc_34();
     virtual void vfunc_35(float a, float b, float c);
@@ -110,12 +201,12 @@ public:
     virtual void vfunc_41();
     virtual void vfunc_42();
     virtual void vfunc_43();
-    virtual void vfunc_44();
-    virtual void vfunc_45();
+    virtual CharacterStatic12 *vfunc_44();
+    virtual CharacterStatic12 *vfunc_45();
     virtual void vfunc_46();
     virtual void vfunc_47(CharacterHelper58b *obj, int delta);
-    virtual void vfunc_48();
-    virtual void vfunc_49();
+    virtual void vfunc_48(int a);
+    virtual void vfunc_49(int a);
     virtual void vfunc_50(int a);
     virtual void vfunc_51();
     virtual void vfunc_52(int a);
@@ -125,19 +216,19 @@ public:
     virtual void vfunc_56();
     virtual void vfunc_57();
     virtual void vfunc_58();
-    virtual void vfunc_59();
+    virtual void vfunc_59(float dt);
     virtual void vfunc_60(float a);
     virtual void vfunc_61();
     virtual void vfunc_62();
     virtual void vfunc_63();
     virtual void vfunc_64();
-    virtual void vfunc_65();
-    virtual void vfunc_66();
+    virtual void vfunc_65(unsigned short a, float b);
+    virtual void vfunc_66(unsigned short a, int b);
     virtual void vfunc_67();
     virtual void vfunc_68();
     virtual void vfunc_69();
     virtual void vfunc_70();
-    virtual void vfunc_71();
+    virtual bool vfunc_71();
     virtual void vfunc_72(int *a, float *b, float *c);
     virtual void vfunc_73(float *a, float *b);
     virtual void vfunc_74();
@@ -145,13 +236,13 @@ public:
     virtual void vfunc_76();
     virtual void vfunc_77();
     virtual void vfunc_78();
-    virtual void vfunc_79();
+    virtual bool vfunc_79();
     virtual void vfunc_80();
-    virtual void vfunc_81();
+    virtual void vfunc_81(float dt);
     virtual unsigned int vfunc_82();
     virtual void vfunc_83();
     virtual void vfunc_84();
-    virtual void vfunc_85();
+    virtual void vfunc_85(CharacterVec3 &out, float dt);
     virtual void vfunc_86();
     virtual bool vfunc_87();
     virtual void vfunc_88();
@@ -163,28 +254,52 @@ public:
     virtual void vfunc_94(int a, int b);
     virtual void vfunc_95();
     virtual void vfunc_96();
-    virtual void vfunc_97();
-    virtual void vfunc_98();
+    virtual bool vfunc_97();
+    virtual float vfunc_98();
     virtual void vfunc_99();
-    virtual void vfunc_100(CharacterVec3 &out);
+    virtual CharacterVec3 vfunc_100();
+    virtual void vfunc_101();
+    virtual void vfunc_102();
+    virtual bool vfunc_103();
 
     void Helper4f1a20();                 /* 0x004f1a20 */
+    CharacterObj590 *Helper4f1990(int a); /* 0x004f1990 */
+    void Helper4f1880();                 /* 0x004f1880 */
 
     CharacterOwner04 *field_04;          /* 0x004efd50 */
     char pad_0008[0x24 - 0x08];
     unsigned char field_24;              /* 0x004f23c0: set to 1 */
-    char pad_0025[0x38 - 0x25];
+    char pad_0025[0x2c - 0x25];
+    float field_2c;                      /* 0x004f2000 */
+    char pad_0030[0x38 - 0x30];
     CharacterVec3 field_38;              /* 0x004f0290 */
-    char pad_0044[0x84 - 0x44];
+    char pad_0044[0x70 - 0x44];
+    float field_70;                      /* 0x004f2000 */
+    char pad_0074[0x84 - 0x74];
     float field_84;                      /* 0x004f04e0 */
     float field_88;                      /* 0x004f04e0 */
-    char pad_008c[0xb9 - 0x8c];
+    float field_8c;                      /* 0x004f2000 */
+    char pad_0090[0x9c - 0x90];
+    int *field_9c;                       /* 0x004f1fa0, 0x004f2150 */
+    int *field_a0;                       /* 0x004f1fa0, 0x004f2150 */
+    char pad_00a4[0xa8 - 0xa4];
+    int field_a8;                        /* 0x004f1fa0 */
+    char pad_00ac[0xb8 - 0xac];
+    unsigned char field_b8;              /* 0x004f2150 */
     unsigned char field_b9;              /* 0x004ef830: set to 1 */
     char pad_00ba[0xbc - 0xba];
-    float field_bc;                      /* 0x004ef830 */
-    float field_c0;                      /* 0x004ef830 */
-    float field_c4;                      /* 0x004ef830 */
+    union {
+        struct {
+            float field_bc;              /* 0x004ef830 */
+            float field_c0;              /* 0x004ef830 */
+            float field_c4;              /* 0x004ef830 */
+        };
+        CharacterVec3 field_bc_vec;      /* 0x004eff20 */
+    };
     CharacterSubC8 field_c8;             /* 0x004f0290 */
-    char pad_00c9[0x100 - 0xc9];
+    char pad_00c9[0xe8 - 0xc9];
+    unsigned short field_e8;             /* 0x004f2000 */
+    unsigned short field_ea;             /* 0x004f2000 */
+    char pad_00ec[0x100 - 0xec];
     float field_100;                     /* 0x004f04e0 */
 };

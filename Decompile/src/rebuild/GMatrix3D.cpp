@@ -262,3 +262,93 @@ void GMatrix3D::OrthoOffCenterLH(float left, float right, float bottom, float to
     M_[3][0] = (left + right) / (left - right);
     M_[3][1] = (bottom + top) / (bottom - top);
 }
+
+void GMatrix3D::Transpose() {
+    GMatrix3D tmp;
+    tmp.SetIdentity();
+    for (int i = 0; i < 4; ++i) {
+        for (int j = 0; j < 4; ++j) {
+            tmp.M_[j][i] = M_[i][j];
+        }
+    }
+    *this = tmp;
+}
+
+static inline void GMatrix3DCross(GPoint3<float> *out, const GPoint3<float> &a, const GPoint3<float> &b) {
+    out->x = a.y * b.z - a.z * b.y;
+    out->y = a.z * b.x - a.x * b.z;
+    out->z = a.x * b.y - a.y * b.x;
+}
+
+static inline void GMatrix3DNormalize(GPoint3<float> *v) {
+    float len = sqrtf(v->x * v->x + v->y * v->y + v->z * v->z);
+    v->x /= len;
+    v->y /= len;
+    v->z /= len;
+}
+
+void GMatrix3D::ViewRH(const GPoint3<float> &eye, const GPoint3<float> &lookAt, const GPoint3<float> &up) {
+    memset(M_, 0, sizeof(M_));
+    GPoint3<float> zaxis, xaxis, yaxis;
+    GPoint3<float> *p = &zaxis;
+    p->x = eye.x - lookAt.x;
+    p->y = eye.y - lookAt.y;
+    p->z = eye.z - lookAt.z;
+    GMatrix3DNormalize(p);
+    GMatrix3DCross(&xaxis, up, *p);
+    GMatrix3DNormalize(&xaxis);
+    GMatrix3DCross(&yaxis, *p, xaxis);
+
+    M_[0][0] = xaxis.x;
+    M_[1][0] = xaxis.y;
+    M_[2][0] = xaxis.z;
+    float tx = xaxis.x * eye.x + xaxis.y * eye.y + xaxis.z * eye.z;
+    M_[3][0] = -tx;
+
+    M_[0][1] = yaxis.x;
+    M_[1][1] = yaxis.y;
+    M_[2][1] = yaxis.z;
+    float ty = yaxis.x * eye.x + yaxis.y * eye.y + yaxis.z * eye.z;
+    M_[3][1] = -ty;
+
+    M_[0][2] = zaxis.x;
+    M_[1][2] = zaxis.y;
+    M_[2][2] = zaxis.z;
+    float tz = zaxis.x * eye.x + zaxis.y * eye.y + zaxis.z * eye.z;
+    M_[3][2] = -tz;
+
+    M_[3][3] = 1.0f;
+}
+
+void GMatrix3D::ViewLH(const GPoint3<float> &eye, const GPoint3<float> &lookAt, const GPoint3<float> &up) {
+    memset(M_, 0, sizeof(M_));
+    GPoint3<float> zaxis, xaxis, yaxis;
+    GPoint3<float> *p = &zaxis;
+    p->x = lookAt.x - eye.x;
+    p->y = lookAt.y - eye.y;
+    p->z = lookAt.z - eye.z;
+    GMatrix3DNormalize(p);
+    GMatrix3DCross(&xaxis, up, *p);
+    GMatrix3DNormalize(&xaxis);
+    GMatrix3DCross(&yaxis, *p, xaxis);
+
+    M_[0][0] = xaxis.x;
+    M_[1][0] = xaxis.y;
+    M_[2][0] = xaxis.z;
+    float tx = xaxis.x * eye.x + xaxis.y * eye.y + xaxis.z * eye.z;
+    M_[3][0] = -tx;
+
+    M_[0][1] = yaxis.x;
+    M_[1][1] = yaxis.y;
+    M_[2][1] = yaxis.z;
+    float ty = yaxis.x * eye.x + yaxis.y * eye.y + yaxis.z * eye.z;
+    M_[3][1] = -ty;
+
+    M_[0][2] = zaxis.x;
+    M_[1][2] = zaxis.y;
+    M_[2][2] = zaxis.z;
+    float tz = zaxis.x * eye.x + zaxis.y * eye.y + zaxis.z * eye.z;
+    M_[3][2] = -tz;
+
+    M_[3][3] = 1.0f;
+}

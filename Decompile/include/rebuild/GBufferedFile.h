@@ -13,17 +13,38 @@
 
 class GRefCountImplCore {
 public:
-    virtual ~GRefCountImplCore() {}
+    virtual ~GRefCountImplCore();
 };
 
 class GRefCountImpl : public GRefCountImplCore {
 public:
     volatile int RefCount; // +0x04
+    GRefCountImpl() : RefCount(1) {}
+    void AddRef();
+    void Release();
 };
+
+template <class C>
+class GPtr {
+public:
+    C* pObject;
+    GPtr() : pObject(0) {}
+    GPtr(C* p) { if (p) p->AddRef(); pObject = p; }
+    ~GPtr() { if (pObject) pObject->Release(); }
+    operator C*() const { return pObject; }
+    C* operator->() const { return pObject; }
+};
+
+class GBufferedFileMemoryHeap {
+public:
+    void* Alloc(unsigned int size, unsigned int align, const void* info);
+};
+
+extern GBufferedFileMemoryHeap* GBufferedFileGlobalHeap;
+void __stdcall GBufferedFileFree(void* p);
 
 class GFile : public GRefCountImpl {
 public:
-    virtual ~GFile() {}
     virtual const char* GetFilePath() = 0;           // +0x04
     virtual bool IsValid() = 0;                      // +0x08
     virtual bool IsWritable() = 0;                   // +0x0c
@@ -44,7 +65,34 @@ public:
     virtual bool Close() = 0;                        // +0x48
 };
 
-class GBufferedFile : public GFile {
+class GDelegatedFile : public GFile {
+protected:
+    GPtr<GFile> pFile; // +0x08
+    GDelegatedFile() : pFile(0) {}
+
+public:
+    GDelegatedFile(GFile* pfile) : pFile(pfile) {}
+    virtual const char* GetFilePath();
+    virtual bool IsValid();
+    virtual bool IsWritable();
+    virtual int Tell();
+    virtual long long LTell();
+    virtual int GetLength();
+    virtual long long LGetLength();
+    virtual int GetErrorCode();
+    virtual int Write(const unsigned char* psrcBuffer, int numBytes);
+    virtual int Read(unsigned char* pdestBuffer, int numBytes);
+    virtual int SkipBytes(int numBytes);
+    virtual int BytesAvailable();
+    virtual bool Flush();
+    virtual int Seek(int offset, int origin);
+    virtual long long LSeek(long long offset, int origin);
+    virtual bool ChangeSize(int newSize);
+    virtual int CopyFromStream(GFile* pstream, int byteSize);
+    virtual bool Close();
+};
+
+class GBufferedFile : public GDelegatedFile {
 public:
     enum BufferModeType {
         NoBuffer    = 0,
@@ -53,7 +101,6 @@ public:
     };
 
 protected:
-    GFile*         pFile;      // +0x08
     unsigned char* pBuffer;    // +0x0c
     BufferModeType BufferMode; // +0x10
     unsigned int   BufferPos;  // +0x14
@@ -63,9 +110,9 @@ protected:
     void LoadBuffer();
     void FlushBuffer();
     bool SetBufferMode(BufferModeType mode);
+    GBufferedFile();
 
 public:
-    GBufferedFile();
     GBufferedFile(GFile* pfile);
     virtual ~GBufferedFile();
 

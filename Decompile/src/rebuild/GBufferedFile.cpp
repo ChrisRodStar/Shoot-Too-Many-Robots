@@ -179,3 +179,121 @@ int GBufferedFile::Write(const unsigned char* psrcBuffer, int numBytes) {
         FilePos += written;
     return written;
 }
+
+GBufferedFile::GBufferedFile() {
+    pBuffer = (unsigned char*)GBufferedFileGlobalHeap->Alloc(0x1ff8, 0x20, 0);
+    BufferMode = NoBuffer;
+    FilePos = 0;
+    BufferPos = 0;
+    DataSize = 0;
+}
+
+GBufferedFile::GBufferedFile(GFile* pfile) : GDelegatedFile(pfile) {
+    pBuffer = (unsigned char*)GBufferedFileGlobalHeap->Alloc(0x1ff8, 0x20, 0);
+    BufferMode = NoBuffer;
+    FilePos = pfile->LTell();
+    BufferPos = 0;
+    DataSize = 0;
+}
+
+GBufferedFile::~GBufferedFile() {
+    if (pFile)
+        FlushBuffer();
+    if (pBuffer)
+        GBufferedFileFree(pBuffer);
+}
+
+int GBufferedFile::Read(unsigned char* pdestBuffer, int numBytes) {
+    if (BufferMode == ReadBuffer || SetBufferMode(ReadBuffer)) {
+        int avail = DataSize - BufferPos;
+        if (avail >= numBytes) {
+            memcpy(pdestBuffer, pBuffer + BufferPos, numBytes);
+            BufferPos += numBytes;
+            return numBytes;
+        }
+        memcpy(pdestBuffer, pBuffer + BufferPos, avail);
+        BufferPos = DataSize;
+        pdestBuffer += avail;
+        numBytes -= avail;
+        if (numBytes > 0x1000) {
+            int r = pFile->Read(pdestBuffer, numBytes);
+            if (r > 0) {
+                FilePos += r;
+                DataSize = 0;
+                BufferPos = 0;
+            }
+            return avail + ((r != -1) ? r : 0);
+        }
+        LoadBuffer();
+        int rem = DataSize - BufferPos;
+        if (rem < numBytes)
+            numBytes = rem;
+        memcpy(pdestBuffer, pBuffer + BufferPos, numBytes);
+        BufferPos += numBytes;
+        return avail + numBytes;
+    }
+    int r = pFile->Read(pdestBuffer, numBytes);
+    if (r > 0)
+        FilePos += r;
+    return r;
+}
+
+int GBufferedFile::Seek(int offset, int origin) {
+    if (BufferMode == ReadBuffer) {
+        if (origin == 1) {
+            unsigned int pos = BufferPos + offset;
+            if (pos <= DataSize) {
+                BufferPos = pos;
+                return (int)FilePos - DataSize + pos;
+            }
+            origin = 0;
+            offset += (int)FilePos - DataSize + BufferPos;
+            DataSize = 0;
+            BufferPos = 0;
+        } else if (origin == 0) {
+            unsigned long long d = ((unsigned long long)(unsigned int)offset - FilePos) + DataSize;
+            if (d <= DataSize) {
+                BufferPos = DataSize - (unsigned int)FilePos + offset;
+                return offset;
+            }
+            DataSize = 0;
+            BufferPos = 0;
+        } else {
+            FlushBuffer();
+        }
+    } else {
+        FlushBuffer();
+    }
+    FilePos = pFile->Seek(offset, origin);
+    return (int)FilePos;
+}
+
+long long GBufferedFile::LSeek(long long offset, int origin) {
+    if (BufferMode == ReadBuffer) {
+        if (origin == 1) {
+            unsigned int pos = BufferPos + (unsigned int)offset;
+            if (pos <= DataSize) {
+                BufferPos = pos;
+                return (FilePos - DataSize) + pos;
+            }
+            origin = 0;
+            offset += (FilePos - DataSize) + BufferPos;
+            DataSize = 0;
+            BufferPos = 0;
+        } else if (origin == 0) {
+            unsigned long long d = ((unsigned long long)DataSize - FilePos) + offset;
+            if (d <= DataSize) {
+                BufferPos = DataSize - (unsigned int)FilePos + (unsigned int)offset;
+                return offset;
+            }
+            DataSize = 0;
+            BufferPos = 0;
+        } else {
+            FlushBuffer();
+        }
+    } else {
+        FlushBuffer();
+    }
+    FilePos = pFile->LSeek(offset, origin);
+    return FilePos;
+}

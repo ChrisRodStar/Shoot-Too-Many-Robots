@@ -3,6 +3,15 @@
 /* The operator-delete entry reached from the scalar deleting destructor. */
 extern "C" void FreePlayer(void *);
 extern "C" void FreePlayerMoveNode(void *);
+extern "C" void *AllocPlayerMoveNode(unsigned size, int tag);
+extern "C" void gui_levelselect_select(Player4BCopy h);
+extern "C" void gui_metamap_changedifficultynormal(Player4BCopy h);
+extern "C" void *__cdecl PlayerDynamicCast(void *, int, void *, void *, int);
+extern "C" double __cdecl sqrt(double);
+extern "C" double __cdecl fabs(double);
+extern "C" void __cdecl FUN_004f1000(float arg, Player *p);
+extern "C" void __cdecl FUN_004f1110(float arg, Player *p);
+static inline float PlayerSqrtf(float x) { return (float)sqrt((double)x); }
 
 /* Thiscall callees reached through a Player receiver; bound by relocation. */
 class PlayerCallees {
@@ -28,22 +37,70 @@ class PlayerCallees {
     void FUN_0051acf0(PlayerVec3 *v);
     int FUN_0072f7b0(int a, Player16B b);
     void FUN_00717c90(const char *s, int x);
+    int *FUN_00441b80(int *out);
+    void FUN_0042aee0(PlayerBodySub *sub, int a, void *b, Player4B c);
+    unsigned FUN_00591fa0();
+    int FUN_0072f7b0_rank(int a, int *rank, Player16B b);
+    void FUN_00497770(const char *s, int x);
+    void FUN_0042adf0(PlayerBodySub *sub, PlayerOwner *owner, Player4BCopy c);
+    void *FUN_00720fa0(int a);
+    void FUN_00717530(Player16B *out);
+    Player16B *FUN_007179e0();
+    Player16B *FUN_007179f0();
+    bool FUN_006ed550(Player16B *other);
+    float FUN_005921b0(int idx);
+    Player16B *FUN_00716a90(Player16B *out);
+    int FUN_0072f7b0_vec(int a, PlayerVec3 *v, Player16B b);
+    int FUN_0072f7b0_stun(int a, float *dur, bool *flag, Player16B b);
+    void FUN_00496e90(const char *s, int x);
+    void FUN_00497d30(const char *s, int x);
+    void FUN_005950e0(int arg);
+    int FUN_0072f7b0_33(int a, char *flag, float *f1, PlayerVec3 *v1, PlayerVec3 *v2, const char **str, Player16B b);
+    void FUN_004f3090(const char *s, int x);
 };
 
 /* Global pointers and data bound by relocation. */
 extern "C" void *g_global_ptr;
 extern "C" void *g_obj_af27a0;
+extern "C" void *g_obj_ad9b58;
+extern "C" void *g_obj_adcd00[2];
+extern "C" void *g_obj_adcd14[2];
+extern "C" void *g_player_ptr_ace03c;
+extern "C" void *g_rtti_ab963c;
+extern "C" void *g_rtti_ab9838;
+extern "C" void *g_rtti_ab99d4;
+extern "C" void *g_rtti_abb224;
+extern "C" void *g_rtti_abba84;
 extern "C" PlayerHandleEntry *g_player_handle_table;
 extern "C" Player16B g_player_16b_adaaa0;
+extern "C" Player16B g_player_16b_adcce8;
+extern "C" char g_empty_str_9ce2eb[];
+extern "C" Player2B g_player_u16_adaa98;
+extern "C" void *g_player_vec_adaa84_begin;
+extern "C" void *g_player_vec_adaa84_end;
+extern "C" char g_player_str_add1b0[];
 extern "C" char g_player_str_add1c8[];
+extern "C" char g_player_str_add1dc[];
+extern "C" char g_player_str_add1e0[];
+extern "C" char g_player_str_add1f0[];
+extern "C" char g_player_str_add204[];
+extern "C" char g_player_str_add20c[];
+extern "C" char g_player_str_add254[];
+extern "C" char g_player_str_add040[];
 extern "C" char g_player_str_add214[];
+extern "C" char g_player_str_add23c[];
+extern "C" char g_player_str_add248[];
+extern "C" char g_player_str_add264[];
 
 class GlobalHolder {
  public:
-    char m_pad00[0x2a4];
+    char m_pad00[0x29c];
+    char *m_field29c;              // +0x29c
+    char m_pad2a0[0x4];
     void *m_field2a4;              // +0x2a4
     char m_pad2a8[0x60];
     void *m_field308;              // +0x308
+    void ***m_field30c;            // +0x30c
 };
 
 /* Rebuilt unit: Player.cpp
@@ -704,4 +761,225 @@ void Player::CompletedPunchManyBullets()
             g_player_str_add214,
             ((PlayerCallees *)d4)->FUN_0072f7b0(2, g_player_16b_adaaa0));
     }
+}
+
+void Player::CompletedRevive()
+{
+    m_field728 = -1;
+    ((PlayerVTable *)this)->v27(5);
+    m_field724 = -1.0f;
+    if (((PlayerCallees *)g_obj_af27a0)->FUN_00717710()) {
+        ++m_levelStats.m_field20;
+        m_levelStats.m_field24 = 1;
+        void *d4 = m_owner->m_fieldd4;
+        ((PlayerCallees *)g_obj_af27a0)->FUN_00717c90(
+            g_player_str_add264,
+            ((PlayerCallees *)d4)->FUN_0072f7b0(2, g_player_16b_adaaa0));
+    }
+}
+
+void Player::ShowLevelSelectScreen()
+{
+    if (((bool (__thiscall *)(Player *))vptr[0x28])(this)) {
+        if (m_fieldbac) {
+            gui_levelselect_select(FUN_004825e0());
+            return;
+        }
+        gui_metamap_changedifficultynormal(FUN_004825e0());
+        return;
+    }
+    if (((PlayerCallees *)g_obj_af27a0)->FUN_00717710()) {
+        void *d4 = m_owner->m_fieldd4;
+        ((PlayerCallees *)g_obj_af27a0)->FUN_00717c90(
+            g_player_str_add23c,
+            ((PlayerCallees *)d4)->FUN_0072f7b0(2, g_player_16b_adaaa0));
+    }
+}
+
+void Player::PlayUseHealthPackFailEffects()
+{
+    if (((bool (__thiscall *)(Player *))vptr[0x28])(this)) {
+        m_sound6dc.FUN_00722a50(&FUN_004f0410(), &FUN_004ef760(), 0);
+        PlayerBodySub *sub = &m_body->m_field628;
+        if (sub->FUN_0044c620()) {
+            PlayerOwner *owner = m_owner;
+            ((PlayerCallees *)g_obj_ad9b58)->FUN_0042adf0(sub, owner, FUN_004825e0());
+        }
+        return;
+    }
+    if (((PlayerCallees *)g_obj_af27a0)->FUN_00717710()) {
+        void *d4 = m_owner->m_fieldd4;
+        ((PlayerCallees *)g_obj_af27a0)->FUN_00717c90(
+            g_player_str_add1f0,
+            ((PlayerCallees *)d4)->FUN_0072f7b0(2, g_player_16b_adaaa0));
+    }
+}
+
+float PlayerActor::vfunc_16(int mode)
+{
+    switch (mode) {
+    case 0:
+        return *(float *)((char *)this - 0x88) * 57.295780181884766;
+    case 1:
+        if (GetOwner()) {
+            void *p = PlayerDynamicCast(((PlayerCallees *)GetOwner())->FUN_00720fa0(10), 0, &g_rtti_ab963c, &g_rtti_abb224, 0);
+            if (p)
+                return (float)*(unsigned *)((char *)p + 0x3c);
+        }
+        break;
+    case 2:
+        if (GetOwner()) {
+            void *p = PlayerDynamicCast(((PlayerCallees *)GetOwner())->FUN_00720fa0(10), 0, &g_rtti_ab963c, &g_rtti_abb224, 0);
+            if (p)
+                return (float)*(unsigned *)((char *)p + 0x40);
+        }
+        break;
+    }
+    return 0.0f;
+}
+
+void Player::RemoteTeleportComplete()
+{
+    m_fieldbc4 = false;
+    if (!((PlayerCallees *)g_obj_af27a0)->FUN_00717710())
+        return;
+    Player16B id;
+    ((PlayerCallees *)g_obj_af27a0)->FUN_00717530(&id);
+    Player16B *p = ((PlayerCallees *)g_obj_af27a0)->FUN_007179e0();
+    for (; p != ((PlayerCallees *)g_obj_af27a0)->FUN_007179f0(); ++p) {
+        Player16B cur = *p;
+        if (((PlayerCallees *)&cur)->FUN_006ed550(&id)) {
+            void *d4 = m_owner->m_fieldd4;
+            ((PlayerCallees *)g_obj_af27a0)->FUN_00717c90(
+                g_player_str_add1dc,
+                ((PlayerCallees *)d4)->FUN_0072f7b0(2, cur));
+        }
+    }
+}
+
+bool Player::FUN_00482a00()
+{
+    if (m_field724 >= 0.0f)
+        return true;
+    return false;
+}
+
+int Player::vfunc_71()
+{
+    if (FUN_00486010())
+        return 0;
+    if (m_field368 < 0.0f || (float)fabs((double)m_field368) < 1.1920928955078125e-07f) {
+        if (m_equipped->GetKind() == 8)
+            return 0;
+        if (m_equipped->GetKind() == 9)
+            return 0;
+        if (m_equipped->GetKind() == 10)
+            return 0;
+        int kind = m_equipped->GetKind();
+        if (kind == 5 || kind == 4 || kind == 6)
+            return 0;
+        if (m_fieldb8)
+            return 0;
+        if (FUN_00482a00())
+            return 0;
+        if (FUN_00482ef0())
+            return 0;
+        if (FUN_00482ca0())
+            return 0;
+        if (FUN_00482f10())
+            return 0;
+        if (!FUN_00483c30())
+            return 1;
+    }
+    return 0;
+}
+
+void Player::vfunc_35(PlayerVec3 v)
+{
+    if (((bool (__thiscall *)(Player *))vptr[0x28])(this)) {
+        if (m_field5d && v.z < 0.0f) {
+            v.z = 0.0f;
+        } else {
+            float s = PlayerSqrtf(((PlayerCallees *)&m_stats)->FUN_005921b0(0x21));
+            v.z *= s;
+        }
+        FUN_004ef830(v);
+        return;
+    }
+    void *d4 = m_owner->m_fieldd4;
+    Player16B id;
+    ((PlayerCallees *)&m_component164)->FUN_00716a90(&id);
+    ((PlayerCallees *)g_obj_af27a0)->FUN_00496e90(
+        g_player_str_add20c,
+        ((PlayerCallees *)d4)->FUN_0072f7b0_vec(2, &v, id));
+}
+
+void Player::Stun(float duration, bool flag)
+{
+    m_fieldbb0 = duration;
+    if (((bool (__thiscall *)(Player *))vptr[0x28])(this)) {
+        int kind = m_equipped->GetKind();
+        if (flag) {
+            m_equipped->Detach(6);
+            return;
+        }
+        if (kind == 3 || kind == 2) {
+            m_equipped->Detach(5);
+            return;
+        }
+        if (kind != 5 && m_body->m_field420 > 0.0f)
+            m_equipped->Detach(5);
+        return;
+    }
+    if (((PlayerCallees *)g_obj_af27a0)->FUN_00717710()) {
+        void *d4 = m_owner->m_fieldd4;
+        Player16B id;
+        ((PlayerCallees *)g_obj_af27a0)->FUN_00497d30(
+            g_player_str_add204,
+            ((PlayerCallees *)d4)->FUN_0072f7b0_stun(
+                2, &m_fieldbb0, &flag, *((PlayerCallees *)&m_component164)->FUN_00716a90(&id)));
+    }
+}
+
+void Player::vfunc_70(int arg)
+{
+    if (!((PlayerCallees *)g_obj_af27a0)->FUN_00717710())
+        return;
+    if (!m_owner)
+        return;
+    PlayerList70 *list = (PlayerList70 *)PlayerDynamicCast(
+        ((PlayerCallees *)m_owner)->FUN_00720fa0(0x12), 0, &g_rtti_ab963c, &g_rtti_abba84, 0);
+    if (!list)
+        return;
+    for (unsigned i = 0; i < list->Count(); ++i) {
+        PlayerList70Item *item = list->Get(i);
+        if (item && item->m_field10 == 5) {
+            void *sub = PlayerDynamicCast(item->m_fieldc4, 0, &g_rtti_ab9838, &g_rtti_ab99d4, 0);
+            if (sub)
+                ((PlayerCallees *)sub)->FUN_005950e0(arg);
+        }
+    }
+}
+
+void Player::vfunc_33(char flag, PlayerMsg33 *msg)
+{
+    if (((PlayerCallees *)g_obj_af27a0)->FUN_00717710()) {
+        ((void (__thiscall *)(Player *, PlayerMsg33 *))vptr[0x20])(this, msg);
+        return;
+    }
+    float f1 = msg->m_field14;
+    PlayerStr33 *s = msg->m_field08;
+    PlayerVec3 v1 = msg->m_vec50;
+    PlayerVec3 v2 = msg->m_vec5c;
+    const char *str;
+    if (s == msg->m_field0c)
+        str = g_empty_str_9ce2eb;
+    else if (s->m_cap <= 0x10)
+        str = s->m_buf;
+    else
+        str = s->m_ptr;
+    void *d4 = m_owner->m_fieldd4;
+    ((PlayerCallees *)g_obj_af27a0)->FUN_004f3090(
+        g_player_str_add040,
+        ((PlayerCallees *)d4)->FUN_0072f7b0_33(2, &flag, &f1, &v1, &v2, &str, g_player_16b_adcce8));
 }

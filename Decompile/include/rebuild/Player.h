@@ -91,10 +91,114 @@ struct Player16B {
     int a, b, c, d;
 };
 
+struct Player2B {
+    unsigned short v;
+};
+
+struct Player4B {
+    int v;
+};
+
+struct Player4BCopy {
+    int v;
+    Player4BCopy(const Player4BCopy &o) : v(o.v) {}
+};
+
+struct PlayerWeaponHandle {
+    int v;
+    PlayerWeaponHandle(int id);
+    ~PlayerWeaponHandle() {}
+};
+
+class PlayerStr33 {
+ public:
+    union {
+        char m_buf[0x10];
+        const char *m_ptr;
+    };
+    unsigned m_len;                // +0x10
+    unsigned m_cap;                // +0x14
+};
+
+class PlayerMsg33 {
+ public:
+    char m_pad00[0x8];
+    PlayerStr33 *m_field08;        // +0x08
+    PlayerStr33 *m_field0c;        // +0x0c
+    char m_pad10[0x4];
+    float m_field14;               // +0x14
+    char m_pad18[0x38];
+    PlayerVec3 m_vec50;            // +0x50
+    PlayerVec3 m_vec5c;            // +0x5c
+};
+
+class PlayerList70Item {
+ public:
+    char m_pad00[0x10];
+    int m_field10;                 // +0x10 vfunc_70
+    char m_pad14[0xb0];
+    void *m_fieldc4;               // +0xc4 vfunc_70
+};
+
+class PlayerList70 {
+ public:
+    unsigned Count();
+    PlayerList70Item *Get(unsigned index);
+};
+
+class PlayerWeapon {
+ public:
+    char m_pad00[0x300];
+    int m_field300;                // +0x300 SwitchToPrimaryWeapon
+};
+
+struct PlayerVTable {
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
+    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(int);
+    virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
+    virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
+    virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
+    virtual bool v40(); virtual void v41(); virtual void v42(); virtual void v43();
+    virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47();
+    virtual void v48(); virtual void v49(); virtual void v50(); virtual void v51();
+    virtual void v52(); virtual void v53(); virtual void v54(); virtual void v55();
+    virtual void v56(); virtual void v57(); virtual void v58(); virtual void v59();
+    virtual void v60(); virtual void v61(); virtual void v62(); virtual void v63();
+    virtual void v64(); virtual void v65(unsigned short, float);
+    virtual void v66(); virtual void v67(); virtual void v68(); virtual void v69();
+    virtual void v70(); virtual void v71(); virtual void v72(); virtual void v73();
+    virtual void v74(); virtual void v75(); virtual void v76(); virtual void v77();
+    virtual void v78(); virtual void v79(); virtual void v80(); virtual void v81();
+    virtual void v82(); virtual void v83(); virtual void v84(); virtual void v85();
+    virtual void v86(); virtual void v87(); virtual void v88(); virtual void v89();
+    virtual void v90(); virtual void v91(); virtual void v92(); virtual void v93();
+    virtual void v94(); virtual void v95(); virtual void v96(); virtual void v97();
+    virtual void v98(); virtual void v99(); virtual void v100(); virtual void v101();
+    virtual void v102(); virtual void v103(); virtual void v104(); virtual void v105();
+    virtual void v106(); virtual void v107(); virtual void v108();
+};
+
+struct PlayerSound3D {
+    char m_pad00[0x20];
+    bool FUN_00722a50(const PlayerVec3 *a, const PlayerVec3 *b, int c);
+    bool FUN_00722880(Player2B id, float vol);
+};
+
 struct PlayerHandleEntry {
     void *ptr;
     unsigned short gen;
     unsigned short pad;
+};
+
+struct PlayerMoveData {
+    unsigned short seq;
+    unsigned short m_pad02;
+    int m_pad04[0xd];
 };
 
 struct PlayerMoveNode {
@@ -102,6 +206,7 @@ struct PlayerMoveNode {
     char m_pad02[0x36];
     PlayerMoveNode *prev;
     PlayerMoveNode *next;
+    void CopyFrom(const PlayerMoveData &data);
 };
 
 class PlayerActor {
@@ -129,20 +234,34 @@ class PlayerActor {
     PlayerOwner *vfunc_11();
     void vfunc_03();
     void vfunc_07();
+    float vfunc_16(int mode);
+};
+
+class PlayerBodySub {
+ public:
+    char m_pad00[0x4];
+    bool FUN_0044c620();
 };
 
 /* The character body reached through Player+0x320. It is a large object; only
  * the offsets the Player bodies touch are named. */
 class PlayerBody {
  public:
-    char m_pad000[0x204];
+    char m_pad000[0x48];
+    bool m_field48;                // +0x048 vfunc_102
+    char m_pad049[0x1bb];
     float m_field204;              // +0x204 vfunc_63
     char m_pad208[0x18];
     float m_field220;              // +0x220 vfunc_90
     float m_field224;              // +0x224 vfunc_89
     char m_pad228[0x118];
     float m_field340;              // +0x340 vfunc_105
-    char m_pad344[0x3c0];
+    float m_field344;              // +0x344 vfunc_106
+    char m_pad348[0xd8];
+    float m_field420;              // +0x420 Stun
+    char m_pad424[0x204];
+    PlayerBodySub m_field628;      // +0x628 PlayUseHealthPackFailEffects
+    char m_pad62c[0xd8];
     int m_field704;                // +0x704 vfunc_96
     int m_field708;                // +0x708 vfunc_96
     float m_field70c[3];           // +0x70c vfunc_95
@@ -152,6 +271,8 @@ class PlayerBody {
     float m_vec730[3];             // +0x730 vfunc_100
     char m_pad73c[0x30];
     float m_field764;              // +0x764 vfunc_52
+    char m_pad768[0x244];
+    PlayerBodySub m_field9ac;      // +0x9ac vfunc_94
 };
 
 /* The server-side/progression block copied wholesale by
@@ -162,12 +283,17 @@ class PlayerLevelStats {
     char m_pad00[0x10];
     int m_field10;                 // +0x7d8
     char m_field14;                // +0x7dc
-    char m_pad15[0x17];
+    char m_pad15[0x0b];
+    int m_field20;                 // +0x7e8 CompletedRevive
+    char m_field24;                // +0x7ec CompletedRevive
+    char m_pad25[0x7];
     float m_field2c;               // +0x7f4 vfunc_37
     float m_field30;               // +0x7f8 vfunc_37
     char m_pad34[0x8];
     bool m_field3c;                // +0x804 CompletedPunchManyBullets
-    char m_pad3d[0x7];
+    char m_pad3d[0x2];
+    bool m_field3f;                // +0x807 NotifyLevelEndRank
+    char m_pad40[0x4];
 };
 
 /* Equipped-weapon object: 0x00588af0 loads the dword at +0x04. */
@@ -224,6 +350,7 @@ class PlayerCharacter {
     void vfunc_04();
     void vfunc_42();
     void DetachFromRobot(int *a, int *d);
+    void vfunc_94(int a, int b);
     float *vfunc_95(float *out);
 };
 
@@ -252,6 +379,14 @@ class PlayerOwnerField120 {
  public:
     char m_pad00[0x120];
     unsigned char m_field120;      // +0x120 PlayerActor::vfunc_15
+    char m_pad121[0x8];
+    bool m_field129;               // +0x129 vfunc_05/vfunc_06
+};
+
+struct PlayerOwnerFlags14 {
+    unsigned pad : 6;
+    unsigned bit6 : 1;
+    bool HasBit6() const { return bit6 != 0; }
 };
 
 /* The owner object stored at Player+0x004. */
@@ -259,7 +394,10 @@ class PlayerOwner {
  public:
     void SetEnabled(int enabled);
     void GetHandle(int *handle);
-    char m_pad000[0xbc];
+    PlayerOwnerFlags14 *GetFlags14() { return &m_flags14; }
+    char m_pad000[0x14];
+    PlayerOwnerFlags14 m_flags14;  // +0x014 vfunc_05/vfunc_06
+    char m_pad018[0xa4];
     PlayerOwnerComponent *m_fieldbc;  // +0x0bc
     char m_pad0c0[0xc];
     PlayerOwnerField120 *m_fieldcc;   // +0x0cc PlayerActor::vfunc_15
@@ -289,7 +427,11 @@ class Player {
     float m_field34;               // +0x034
     float m_field38;               // +0x038
     float m_field3c;               // +0x03c vfunc_84
-    char m_pad040[0x1d];
+    float m_field40;               // +0x040 vfunc_91
+    float m_field44;               // +0x044 vfunc_91
+    float m_field48;               // +0x048 vfunc_91
+    float m_field4c;               // +0x04c vfunc_91
+    char m_pad050[0xd];
     bool m_field5d;                // +0x05d vfunc_90
     char m_pad05e[0x12];
     float m_field70;               // +0x070 vfunc_63
@@ -298,7 +440,14 @@ class Player {
     float m_field84;               // +0x084 vfunc_28
     char m_pad088[0x4];
     float m_field8c;               // +0x08c vfunc_39
-    char m_pad090[0x60];
+    char m_pad090[0xc];
+    PlayerWeapon **m_weaponsBegin; // +0x09c SwitchToPrimaryWeapon
+    PlayerWeapon **m_weaponsEnd;   // +0x0a0 SwitchToPrimaryWeapon
+    char m_pada4[0x14];
+    bool m_fieldb8;                // +0x0b8 vfunc_71
+    char m_pad0b9[0xf];
+    PlayerSound3D m_soundC8;       // +0x0c8 vfunc_94
+    char m_pade8[0x8];
     int m_fieldf0;                 // +0x0f0 vfunc_27
     char m_pad0f4[0xc];
     float m_field100;              // +0x100 vfunc_29
@@ -317,13 +466,23 @@ class Player {
     char m_pad324[0x3c];
     float m_field360;              // +0x360 vfunc_50
     float m_field364;              // +0x364 vfunc_50
-    char m_pad368[0x3a8];
+    float m_field368;              // +0x368 vfunc_71
+    char m_pad36c[0x1b0];
+    PlayerSound3D m_sound51c;      // +0x51c vfunc_108
+    PlayerSound3D m_sound53c;      // +0x53c vfunc_106
+    char m_pad55c[0x100];
+    PlayerSound3D m_sound65c;      // +0x65c vfunc_102
+    char m_pad67c[0x60];
+    PlayerSound3D m_sound6dc;      // +0x6dc PlayUseHealthPackFailEffects
+    char m_pad6fc[0x14];
     unsigned m_field710;           // +0x710 vfunc_04
     char m_pad714[0x10];
     float m_field724;              // +0x724 vfunc_105
-    char m_pad728[0x34];
+    int m_field728;                // +0x728 CompletedRevive
+    char m_pad72c[0x30];
     unsigned short m_field75c;     // +0x75c vfunc_105
-    char m_pad75e[0x8];
+    unsigned short m_field75e;     // +0x75e vfunc_106
+    char m_pad760[0x6];
     unsigned short m_field766;     // +0x766 vfunc_50
     char m_pad768[0xa];
     unsigned short m_field772;     // +0x772 vfunc_52
@@ -340,17 +499,34 @@ class Player {
     PlayerLevelStats m_levelStats; // +0x7c8
     char m_pad80c[0xbc];
     PlayerMoveNode m_moveList;     // +0x8c8 ClientAcknowledgeMove
-    char m_pad908[0x7];
+    int m_moveCount;               // +0x908 ServerMove
+    unsigned short m_lastMoveSeq;  // +0x90c ServerMove
+    char m_pad90e[0x1];
     bool m_field90f;               // +0x90f vfunc_103
     char m_pad910[0x18];
     void *m_field928;              // +0x928 vfunc_04
-    unsigned m_flags92c;           // +0x92c vfunc_64
-    char m_pad930[0xb4];
+    union {
+        unsigned m_flags92c;       // +0x92c vfunc_64
+        struct {
+            unsigned m_flag92c_0 : 1;
+            unsigned m_flag92c_1 : 1;
+            unsigned m_flag92c_2 : 1;
+        };
+    };
+    char m_pad930[0x4];
+    unsigned m_field934;           // +0x934 vfunc_102
+    char m_pad938[0xac];
     PlayerStats m_stats;           // +0x9e4
     char m_pada24[0x178];
     int m_fieldb9c;                // +0xb9c vfunc_14
     char m_padba0[0x4];
     bool m_fieldba4;               // +0xba4 vfunc_48
+    char m_padba5[0x7];
+    bool m_fieldbac;               // +0xbac ShowLevelSelectScreen
+    char m_padbad[0x3];
+    float m_fieldbb0;              // +0xbb0 Stun
+    char m_padbb4[0x10];
+    bool m_fieldbc4;               // +0xbc4 RemoteTeleportComplete
 
     void vfunc_01();
     void *vfunc_00(char flags);
@@ -421,4 +597,43 @@ class Player {
     void FUN_0048ffd0();
     void ClearRPGItems();
     void CompletedPunchManyBullets();
+    void vfunc_108();
+    void ServerMove(PlayerMoveData move);
+    void CompletedRevive();
+    void ShowLevelSelectScreen();
+    void vfunc_94(int a, int b);
+    void InitiateRevive();
+    void vfunc_106();
+    void vfunc_102();
+    PlayerVec3 FUN_004ef760();
+    PlayerVec3 FUN_004f0410();
+    Player4BCopy FUN_004825e0();
+    Player *FUN_00485580();
+    void FUN_0048b580();
+    void FUN_00482830();
+    void CancelRevive();
+    unsigned vfunc_82();
+    void vfunc_91(PlayerVec3 v, float dt);
+    void NotifyLevelEndRank(int rank);
+    Player *FUN_0048b870();
+    unsigned FUN_004efd40();
+    bool FUN_00484520();
+    void FUN_004f0120();
+    void PlayUseHealthPackFailEffects();
+    void RemoteTeleportComplete();
+    int vfunc_71();
+    void vfunc_35(PlayerVec3 v);
+    bool FUN_00486010();
+    bool FUN_00482a00();
+    bool FUN_00482ef0();
+    bool FUN_00482ca0();
+    bool FUN_00482f10();
+    bool FUN_00483c30();
+    void FUN_004ef830(PlayerVec3 v);
+    void Stun(float duration, bool flag);
+    void vfunc_70(int arg);
+    void SwitchToPrimaryWeapon();
+    PlayerWeapon *FUN_004f1990(unsigned index);
+    void FUN_00491bd0(PlayerWeaponHandle h);
+    void vfunc_33(char flag, PlayerMsg33 *msg);
 };

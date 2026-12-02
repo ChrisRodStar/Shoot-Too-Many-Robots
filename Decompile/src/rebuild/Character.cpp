@@ -5,6 +5,10 @@
  */
 
 #include "rebuild/Character.h"
+#include <stdlib.h>
+
+Character::Character() {
+}
 
 void Character::vfunc_04() {
     Helper4f1a20();
@@ -14,11 +18,40 @@ void Character::vfunc_04() {
 void Character::vfunc_13(int a, int b) {
 }
 
+void Character::vfunc_16(int a, int b, int c, int d, int e, int f, int g) {
+    if (field_04) {
+        CharacterDynDerived *p = dynamic_cast<CharacterDynDerived *>(field_04->Call720fa0(0x11));
+        if (p) {
+            p->m15(a, b, c, d, e, f, g);
+        }
+    }
+}
+
 void Character::vfunc_30(float a) {
     float maxVal = field_100;
     float val = (a < maxVal) ? a : maxVal;
     field_84 = val;
     field_88 = val;
+}
+
+void Character::vfunc_32(CharacterDamageInfo *info) {
+    if (g_characterGameFlow->IsIdle()) {
+        float hp = field_84;
+        if (!g_characterGlobalMgr->Call4293f0()) {
+            float rem = field_84 - info->field_14;
+            hp = (rem > 0.0f) ? rem : 0.0f;
+        }
+        vfunc_30(hp);
+        if (info->field_04 && info->field_00) {
+            info->field_00->vfunc_37(this, info);
+            if (field_84 <= 0.0f) {
+                g_characterGlobalMgr->Call42b940(this, info->field_00);
+            }
+        }
+        if (info->field_1c) {
+            ((void (__thiscall *)(Character *, CharacterDamageVec3))(*(void ***)this)[35])(this, info->field_20);
+        }
+    }
 }
 
 void Character::vfunc_35(float a, float b, float c) {
@@ -34,13 +67,48 @@ void Character::vfunc_36(int a) {
 void Character::vfunc_37(int a, int b) {
 }
 
+void Character::vfunc_38() {
+    field_b8 = 1;
+    if (g_characterGameFlow->IsIdle() && vfunc_79()) {
+        CharacterObjD4 *d4 = field_04->field_d4;
+        g_characterGameFlow->Call717c90(&g_characterAdd048, d4->Call72f7b0(2, g_characterStr16));
+    }
+    unsigned int count = (unsigned int)(field_a0 - field_9c);
+    for (unsigned int i = 0; i < count; ++i) {
+        CharacterObj590 *o = Helper4f1990(i);
+        if (o) {
+            o->Call58c940();
+        }
+    }
+    Helper4f1880();
+}
+
 bool Character::vfunc_40() {
     return false;
+}
+
+CharacterStatic12 *Character::vfunc_44() {
+    static CharacterStatic12 s_val;
+    return &s_val;
+}
+
+CharacterStatic12 *Character::vfunc_45() {
+    static CharacterStatic12 s_val;
+    return &s_val;
 }
 
 void Character::vfunc_47(CharacterHelper58b *obj, int delta) {
     if (obj && obj->GetCount() > 0) {
         obj->SetValue(obj->GetValue() + delta);
+    }
+}
+
+void Character::vfunc_48(int a) {
+    if (field_9c != field_a0 && vfunc_71()) {
+        CharacterObj590 *o = Helper4f1990(field_a8);
+        o->Call590670(a);
+    } else if (vfunc_103()) {
+        vfunc_49(a);
     }
 }
 
@@ -56,6 +124,27 @@ int Character::vfunc_53(int a, int b) {
 
 float Character::vfunc_54(int a) {
     return 1.0f;
+}
+
+void Character::vfunc_59(float dt) {
+    vfunc_81(dt);
+    float r = (float)(rand() * (1.0 / 32768.0));
+    vfunc_65(field_e8, r);
+    if (field_8c > 0.0f) {
+        field_8c -= dt;
+    }
+    vfunc_66(field_ea, field_70 > 0.0f);
+    if (field_70 > 0.0f) {
+        field_70 -= dt;
+    }
+    Helper4f1880();
+    if (g_characterGameFlow->IsIdle() && g_characterGameFlow->Call717a00() > 0 && field_04->field_d4 && vfunc_97() && vfunc_98() > 1.1920929e-07f) {
+        field_2c += dt;
+        if (field_2c >= (double)vfunc_98()) {
+            field_2c = 0.0f;
+            vfunc_99();
+        }
+    }
 }
 
 void Character::vfunc_60(float a) {
@@ -84,8 +173,25 @@ unsigned int Character::vfunc_82() {
     return 0xe73fffffU;
 }
 
+void Character::vfunc_85(CharacterVec3 &out, float dt) {
+    if (field_b9) {
+        CharacterVec3 vel = (field_bc_vec - field_38) / dt;
+        out.x = vel.x;
+        out.y = vel.y;
+        out.z = vel.z;
+        field_b9 = 0;
+        field_bc_vec.x = g_characterDefaultVec[0];
+        field_bc_vec.y = g_characterDefaultVec[1];
+        field_bc_vec.z = g_characterDefaultVec[2];
+    }
+}
+
 bool Character::vfunc_87() {
     return true;
+}
+
+float Character::vfunc_89() {
+    return 10.0f;
 }
 
 float Character::vfunc_90() {
@@ -102,4 +208,12 @@ void Character::vfunc_94(int a, int b) {
     v.y = field_38.y;
     v.z = field_38.z;
     field_c8.Call(a, &v, 0);
+}
+
+CharacterVec3 Character::vfunc_100() {
+    CharacterVec3 r;
+    r.x = g_characterDefaultVec[0];
+    r.y = g_characterDefaultVec[1];
+    r.z = g_characterDefaultVec[2];
+    return r;
 }
