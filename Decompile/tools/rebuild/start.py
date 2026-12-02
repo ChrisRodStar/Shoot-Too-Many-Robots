@@ -190,7 +190,7 @@ def brief(stats: dict, targets: list[dict], plan: dict) -> str:
             "  No RTTI vtable for this class; use this-offset and callee evidence."
         lines += [
             "TASK 0 — THE HEADER",
-            f"  include/rebuild/{Path(stats['name']).stem}.h does not exist. Build it",
+            f"  include/rebuild/{Path(stats['name']).with_suffix('.h').as_posix()} does not exist. Build it",
             "  first from RTTI, vtable and this-offset evidence; a member function",
             "  cannot be written correctly without its layout. Record provenance in",
             "  the header comment, one line per proving function.",
@@ -294,6 +294,8 @@ def main() -> int:
         if chosen is None:
             all_stats = [unit_stats(u, reg_by_addr, rows) for u in units]
             chosen = next((s for s in all_stats if s["name"] == args.unit), None)
+            if chosen is None:
+                chosen = next((s for s in all_stats if Path(s["name"]).name == args.unit), None)
         if chosen is None:
             raise SystemExit(f"unknown unit {args.unit!r}")
         held = claims.load(chosen["name"])

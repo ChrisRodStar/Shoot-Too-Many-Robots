@@ -4,7 +4,7 @@
  * in this file is byte-verified against the retail image.
  */
 
-#include "rebuild/Character.h"
+#include "rebuild/game/Character.h"
 #include <stdlib.h>
 
 Character::Character() {

@@ -4,7 +4,7 @@
  * in this file is byte-verified against the retail image.
  */
 
-#include "rebuild/GBufferedFile.h"
+#include "rebuild/scaleform/GBufferedFile.h"
 #include <string.h>
 
 void GBufferedFile::LoadBuffer() {

@@ -1,4 +1,4 @@
-#include "rebuild/Player.h"
+#include "rebuild/game/Player.h"
 
 /* The operator-delete entry reached from the scalar deleting destructor. */
 extern "C" void FreePlayer(void *);

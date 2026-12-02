@@ -15237,7 +15237,7 @@
    "matched": 0
   },
   {
-   "name": "SomervilleGameApp.cpp",
+   "name": "game/SomervilleGameApp.cpp",
    "functions": [
     "0x004284c0",
     "0x004286e0",
@@ -15295,8 +15295,8 @@
     "0x00715480"
    ],
    "bytes": 37771,
-   "matched_bytes": 0,
-   "matched": 0
+   "matched_bytes": 405,
+   "matched": 20
   },
   {
    "name": "misc/unassigned_0015.cpp",
@@ -17349,173 +17349,6 @@
    "matched": 0
   },
   {
-   "name": "Player.cpp",
-   "functions": [
-    "0x004822f0",
-    "0x00482330",
-    "0x00482360",
-    "0x00482390",
-    "0x004823c0",
-    "0x004823e0",
-    "0x004823f0",
-    "0x00482400",
-    "0x00482410",
-    "0x004824b0",
-    "0x00482540",
-    "0x00482580",
-    "0x00482660",
-    "0x00482730",
-    "0x00482820",
-    "0x004828f0",
-    "0x00482980",
-    "0x00482990",
-    "0x004829a0",
-    "0x004829c0",
-    "0x004829d0",
-    "0x00482a70",
-    "0x00482ab0",
-    "0x00482b80",
-    "0x00482e50",
-    "0x00482f70",
-    "0x004831d0",
-    "0x004832a0",
-    "0x004833c0",
-    "0x004833d0",
-    "0x004833f0",
-    "0x00483400",
-    "0x004834d0",
-    "0x004835d0",
-    "0x00483610",
-    "0x00483670",
-    "0x004838e0",
-    "0x00483920",
-    "0x00483960",
-    "0x004839a0",
-    "0x00483ad0",
-    "0x00483ae0",
-    "0x00483ec0",
-    "0x00483f30",
-    "0x00484010",
-    "0x00484070",
-    "0x004840b0",
-    "0x00484140",
-    "0x00484280",
-    "0x004843f0",
-    "0x00484850",
-    "0x00484860",
-    "0x00484900",
-    "0x00484910",
-    "0x004849d0",
-    "0x00484a70",
-    "0x00484cd0",
-    "0x00484d30",
-    "0x00484dc0",
-    "0x00484e20",
-    "0x00484eb0",
-    "0x00484f70",
-    "0x00485300",
-    "0x00485350",
-    "0x00485460",
-    "0x00485680",
-    "0x00485710",
-    "0x00485d00",
-    "0x00485e10",
-    "0x00486060",
-    "0x00486220",
-    "0x00486380",
-    "0x00486bc0",
-    "0x00486c40",
-    "0x00487500",
-    "0x00487c90",
-    "0x00487d70",
-    "0x00488890",
-    "0x004891d0",
-    "0x00489210",
-    "0x00489e80",
-    "0x0048a060",
-    "0x0048a0c0",
-    "0x0048a220",
-    "0x0048b280",
-    "0x0048b490",
-    "0x0048b650",
-    "0x0048b8e0",
-    "0x0048b9a0",
-    "0x0048c150",
-    "0x0048c1c0",
-    "0x0048cc10",
-    "0x0048ccc0",
-    "0x0048cd70",
-    "0x0048d5f0",
-    "0x0048d770",
-    "0x0048d850",
-    "0x0048e2f0",
-    "0x0048e3a0",
-    "0x0048f0f0",
-    "0x0048f210",
-    "0x0048f330",
-    "0x0048f640",
-    "0x0048f660",
-    "0x0048f8a0",
-    "0x00490780",
-    "0x004910e0",
-    "0x004911a0",
-    "0x004915b0",
-    "0x004919f0",
-    "0x00491af0",
-    "0x00491b40",
-    "0x00491d10",
-    "0x00491df0",
-    "0x00491f90",
-    "0x00492080",
-    "0x00492160",
-    "0x00492450",
-    "0x00493110",
-    "0x004932b0",
-    "0x00493980",
-    "0x00494560",
-    "0x00496a90",
-    "0x00496aa0",
-    "0x00496ab0",
-    "0x00496ad0",
-    "0x00496ae0",
-    "0x00496af0",
-    "0x00496b00",
-    "0x00496b10",
-    "0x00497650",
-    "0x004ef810",
-    "0x004ef820",
-    "0x004efcd0",
-    "0x004effd0",
-    "0x004f0190",
-    "0x004f01c0",
-    "0x004f01f0",
-    "0x004f0220",
-    "0x004f0250",
-    "0x004f0490",
-    "0x004f0520",
-    "0x004f06f0",
-    "0x004f07e0",
-    "0x004f0890",
-    "0x004f0e70",
-    "0x004f1550",
-    "0x004f1630",
-    "0x004f1b00",
-    "0x004f1cc0",
-    "0x004f25d0",
-    "0x004f2ed0",
-    "0x004f2f40",
-    "0x0055d2f0",
-    "0x006a37b0",
-    "0x00752ae0",
-    "0x00752b50",
-    "0x00752be0",
-    "0x00763410"
-   ],
-   "bytes": 34148,
-   "matched_bytes": 0,
-   "matched": 0
-  },
-  {
    "name": "misc/unassigned_0021.cpp",
    "functions": [
     "0x00579080",
@@ -19273,6 +19106,173 @@
    "bytes": 30308,
    "matched_bytes": 0,
    "matched": 0
+  },
+  {
+   "name": "game/Player.cpp",
+   "functions": [
+    "0x004822f0",
+    "0x00482330",
+    "0x00482360",
+    "0x00482390",
+    "0x004823c0",
+    "0x004823e0",
+    "0x004823f0",
+    "0x00482400",
+    "0x00482410",
+    "0x004824b0",
+    "0x00482540",
+    "0x00482580",
+    "0x00482660",
+    "0x00482730",
+    "0x00482820",
+    "0x004828f0",
+    "0x00482980",
+    "0x00482990",
+    "0x004829a0",
+    "0x004829c0",
+    "0x004829d0",
+    "0x00482a70",
+    "0x00482ab0",
+    "0x00482b80",
+    "0x00482e50",
+    "0x00482f70",
+    "0x004831d0",
+    "0x004832a0",
+    "0x004833c0",
+    "0x004833d0",
+    "0x004833f0",
+    "0x00483400",
+    "0x004834d0",
+    "0x004835d0",
+    "0x00483610",
+    "0x00483670",
+    "0x004838e0",
+    "0x00483920",
+    "0x00483960",
+    "0x004839a0",
+    "0x00483ad0",
+    "0x00483ae0",
+    "0x00483ec0",
+    "0x00483f30",
+    "0x00484010",
+    "0x00484070",
+    "0x004840b0",
+    "0x00484140",
+    "0x00484280",
+    "0x004843f0",
+    "0x00484850",
+    "0x00484860",
+    "0x00484900",
+    "0x00484910",
+    "0x004849d0",
+    "0x00484a70",
+    "0x00484cd0",
+    "0x00484d30",
+    "0x00484dc0",
+    "0x00484e20",
+    "0x00484eb0",
+    "0x00484f70",
+    "0x00485300",
+    "0x00485350",
+    "0x00485460",
+    "0x00485680",
+    "0x00485710",
+    "0x00485d00",
+    "0x00485e10",
+    "0x00486060",
+    "0x00486220",
+    "0x00486380",
+    "0x00486bc0",
+    "0x00486c40",
+    "0x00487500",
+    "0x00487c90",
+    "0x00487d70",
+    "0x00488890",
+    "0x004891d0",
+    "0x00489210",
+    "0x00489e80",
+    "0x0048a060",
+    "0x0048a0c0",
+    "0x0048a220",
+    "0x0048b280",
+    "0x0048b490",
+    "0x0048b650",
+    "0x0048b8e0",
+    "0x0048b9a0",
+    "0x0048c150",
+    "0x0048c1c0",
+    "0x0048cc10",
+    "0x0048ccc0",
+    "0x0048cd70",
+    "0x0048d5f0",
+    "0x0048d770",
+    "0x0048d850",
+    "0x0048e2f0",
+    "0x0048e3a0",
+    "0x0048f0f0",
+    "0x0048f210",
+    "0x0048f330",
+    "0x0048f640",
+    "0x0048f660",
+    "0x0048f8a0",
+    "0x00490780",
+    "0x004910e0",
+    "0x004911a0",
+    "0x004915b0",
+    "0x004919f0",
+    "0x00491af0",
+    "0x00491b40",
+    "0x00491d10",
+    "0x00491df0",
+    "0x00491f90",
+    "0x00492080",
+    "0x00492160",
+    "0x00492450",
+    "0x00493110",
+    "0x004932b0",
+    "0x00493980",
+    "0x00494560",
+    "0x00496a90",
+    "0x00496aa0",
+    "0x00496ab0",
+    "0x00496ad0",
+    "0x00496ae0",
+    "0x00496af0",
+    "0x00496b00",
+    "0x00496b10",
+    "0x00497650",
+    "0x004ef810",
+    "0x004ef820",
+    "0x004efcd0",
+    "0x004effd0",
+    "0x004f0190",
+    "0x004f01c0",
+    "0x004f01f0",
+    "0x004f0220",
+    "0x004f0250",
+    "0x004f0490",
+    "0x004f0520",
+    "0x004f06f0",
+    "0x004f07e0",
+    "0x004f0890",
+    "0x004f0e70",
+    "0x004f1550",
+    "0x004f1630",
+    "0x004f1b00",
+    "0x004f1cc0",
+    "0x004f25d0",
+    "0x004f2ed0",
+    "0x004f2f40",
+    "0x0055d2f0",
+    "0x006a37b0",
+    "0x00752ae0",
+    "0x00752b50",
+    "0x00752be0",
+    "0x00763410"
+   ],
+   "bytes": 34148,
+   "matched_bytes": 4119,
+   "matched": 74
   },
   {
    "name": "misc/unassigned_0079.cpp",
@@ -22721,91 +22721,6 @@
    "matched": 0
   },
   {
-   "name": "BrownTown.cpp",
-   "functions": [
-    "0x0055c090",
-    "0x0055c110",
-    "0x0055c180",
-    "0x0055c1b0",
-    "0x0055c1e0",
-    "0x0055c980",
-    "0x0055d090",
-    "0x0055d300",
-    "0x0055d310",
-    "0x0055d330",
-    "0x0055d350",
-    "0x0055d360",
-    "0x0055d370",
-    "0x00560790",
-    "0x005607d0",
-    "0x005607f0",
-    "0x00560810",
-    "0x00560840",
-    "0x005608a0",
-    "0x005608c0",
-    "0x005608e0",
-    "0x00560910",
-    "0x00560930",
-    "0x00560960",
-    "0x00560970",
-    "0x00560980",
-    "0x00560990",
-    "0x00560ab0",
-    "0x00560ba0",
-    "0x00560c10",
-    "0x00560c20",
-    "0x00560c90",
-    "0x00561060",
-    "0x005610a0",
-    "0x005610e0",
-    "0x00561100",
-    "0x00561130",
-    "0x00561160",
-    "0x00561190",
-    "0x005611c0",
-    "0x005611f0",
-    "0x00561220",
-    "0x00561240",
-    "0x005612b0",
-    "0x00561310",
-    "0x00561520",
-    "0x00561550",
-    "0x00561560",
-    "0x00561650",
-    "0x00561790",
-    "0x005617b0",
-    "0x005617e0",
-    "0x00561800",
-    "0x00561820",
-    "0x005618d0",
-    "0x00561a70",
-    "0x00561d20",
-    "0x00561de0",
-    "0x00561fc0",
-    "0x005620b0",
-    "0x00562190",
-    "0x00562230",
-    "0x00562440",
-    "0x005625b0",
-    "0x00562630",
-    "0x00563870",
-    "0x00563b90",
-    "0x00564370",
-    "0x00564890",
-    "0x00564b10",
-    "0x00564e10",
-    "0x005650f0",
-    "0x00565110",
-    "0x00565a00",
-    "0x00565d90",
-    "0x00567c10",
-    "0x006f4cf0"
-   ],
-   "bytes": 13154,
-   "matched_bytes": 0,
-   "matched": 0
-  },
-  {
    "name": "misc/unassigned_0171.cpp",
    "functions": [
     "0x009b35f3",
@@ -23064,7 +22979,92 @@
    "matched": 0
   },
   {
-   "name": "RobotBehaviorBlimp.cpp",
+   "name": "game/BrownTown.cpp",
+   "functions": [
+    "0x0055c090",
+    "0x0055c110",
+    "0x0055c180",
+    "0x0055c1b0",
+    "0x0055c1e0",
+    "0x0055c980",
+    "0x0055d090",
+    "0x0055d300",
+    "0x0055d310",
+    "0x0055d330",
+    "0x0055d350",
+    "0x0055d360",
+    "0x0055d370",
+    "0x00560790",
+    "0x005607d0",
+    "0x005607f0",
+    "0x00560810",
+    "0x00560840",
+    "0x005608a0",
+    "0x005608c0",
+    "0x005608e0",
+    "0x00560910",
+    "0x00560930",
+    "0x00560960",
+    "0x00560970",
+    "0x00560980",
+    "0x00560990",
+    "0x00560ab0",
+    "0x00560ba0",
+    "0x00560c10",
+    "0x00560c20",
+    "0x00560c90",
+    "0x00561060",
+    "0x005610a0",
+    "0x005610e0",
+    "0x00561100",
+    "0x00561130",
+    "0x00561160",
+    "0x00561190",
+    "0x005611c0",
+    "0x005611f0",
+    "0x00561220",
+    "0x00561240",
+    "0x005612b0",
+    "0x00561310",
+    "0x00561520",
+    "0x00561550",
+    "0x00561560",
+    "0x00561650",
+    "0x00561790",
+    "0x005617b0",
+    "0x005617e0",
+    "0x00561800",
+    "0x00561820",
+    "0x005618d0",
+    "0x00561a70",
+    "0x00561d20",
+    "0x00561de0",
+    "0x00561fc0",
+    "0x005620b0",
+    "0x00562190",
+    "0x00562230",
+    "0x00562440",
+    "0x005625b0",
+    "0x00562630",
+    "0x00563870",
+    "0x00563b90",
+    "0x00564370",
+    "0x00564890",
+    "0x00564b10",
+    "0x00564e10",
+    "0x005650f0",
+    "0x00565110",
+    "0x00565a00",
+    "0x00565d90",
+    "0x00567c10",
+    "0x006f4cf0"
+   ],
+   "bytes": 13154,
+   "matched_bytes": 2456,
+   "matched": 45
+  },
+  {
+   "name": "game/robots/RobotBehaviorBlimp.cpp",
    "functions": [
     "0x00520060",
     "0x00520090",
@@ -23108,40 +23108,8 @@
     "0x0058b590"
    ],
    "bytes": 9715,
-   "matched_bytes": 0,
-   "matched": 0
-  },
-  {
-   "name": "RobotBehaviorSixPack.cpp",
-   "functions": [
-    "0x0053fb90",
-    "0x0053fc20",
-    "0x0053fce0",
-    "0x0053fcf0",
-    "0x0053fd00",
-    "0x0053fd30",
-    "0x0053fee0",
-    "0x00540150",
-    "0x00540e00",
-    "0x00542330",
-    "0x00542620",
-    "0x00542800",
-    "0x00543060",
-    "0x00543120",
-    "0x00543420",
-    "0x00543d60",
-    "0x00543fe0",
-    "0x00544650",
-    "0x00544a60",
-    "0x00544b90",
-    "0x00544e40",
-    "0x00546020",
-    "0x00546080",
-    "0x00546740"
-   ],
-   "bytes": 8978,
-   "matched_bytes": 0,
-   "matched": 0
+   "matched_bytes": 630,
+   "matched": 20
   },
   {
    "name": "misc/unassigned_0175.cpp",
@@ -23400,6 +23368,38 @@
    "bytes": 8366,
    "matched_bytes": 0,
    "matched": 0
+  },
+  {
+   "name": "game/robots/RobotBehaviorSixPack.cpp",
+   "functions": [
+    "0x0053fb90",
+    "0x0053fc20",
+    "0x0053fce0",
+    "0x0053fcf0",
+    "0x0053fd00",
+    "0x0053fd30",
+    "0x0053fee0",
+    "0x00540150",
+    "0x00540e00",
+    "0x00542330",
+    "0x00542620",
+    "0x00542800",
+    "0x00543060",
+    "0x00543120",
+    "0x00543420",
+    "0x00543d60",
+    "0x00543fe0",
+    "0x00544650",
+    "0x00544a60",
+    "0x00544b90",
+    "0x00544e40",
+    "0x00546020",
+    "0x00546080",
+    "0x00546740"
+   ],
+   "bytes": 8978,
+   "matched_bytes": 863,
+   "matched": 13
   },
   {
    "name": "misc/unassigned_0174.cpp",
@@ -24434,105 +24434,7 @@
    "matched": 0
   },
   {
-   "name": "Robot.cpp",
-   "functions": [
-    "0x004fc250",
-    "0x004fc270",
-    "0x004fc2a0",
-    "0x004fc2b0",
-    "0x004fc2c0",
-    "0x004fc2d0",
-    "0x00561480",
-    "0x005615d0",
-    "0x00561700",
-    "0x005623c0",
-    "0x00562520",
-    "0x00562e90",
-    "0x005642c0",
-    "0x00564400",
-    "0x00564660",
-    "0x005662f0",
-    "0x005666c0",
-    "0x005666f0",
-    "0x00567020",
-    "0x005670a0",
-    "0x005674e0",
-    "0x00568120",
-    "0x00568ee0",
-    "0x005691c0",
-    "0x005691e0",
-    "0x0056a3e0",
-    "0x0056a530"
-   ],
-   "bytes": 6677,
-   "matched_bytes": 0,
-   "matched": 0
-  },
-  {
-   "name": "RobotBehaviorFatboy.cpp",
-   "functions": [
-    "0x00530040",
-    "0x00530050",
-    "0x005303c0",
-    "0x00530500",
-    "0x00530510",
-    "0x00530520",
-    "0x005305a0",
-    "0x00530900",
-    "0x00530ce0",
-    "0x00531220",
-    "0x00531e40",
-    "0x00532dd0",
-    "0x00534290",
-    "0x00534cc0",
-    "0x00536b90",
-    "0x005373b0",
-    "0x005376c0",
-    "0x00537720",
-    "0x00538980",
-    "0x00538bc0",
-    "0x00538c50",
-    "0x00538d50",
-    "0x00538eb0",
-    "0x005395b0",
-    "0x00539660"
-   ],
-   "bytes": 6243,
-   "matched_bytes": 0,
-   "matched": 0
-  },
-  {
-   "name": "RobotBehaviorCharger.cpp",
-   "functions": [
-    "0x00526910",
-    "0x00526950",
-    "0x00526980",
-    "0x005269d0",
-    "0x00526a00",
-    "0x00526a80",
-    "0x00526d30",
-    "0x00526dd0",
-    "0x00526ee0",
-    "0x00526f00",
-    "0x00526f10",
-    "0x00526f50",
-    "0x00527150",
-    "0x005273c0",
-    "0x00527b90",
-    "0x00527c00",
-    "0x00527d00",
-    "0x00528140",
-    "0x00528360",
-    "0x00528380",
-    "0x005283b0",
-    "0x0055b3d0"
-   ],
-   "bytes": 6176,
-   "matched_bytes": 0,
-   "matched": 0
-  },
-  {
-   "name": "PlayerSettings.cpp",
+   "name": "game/settings/PlayerSettings.cpp",
    "functions": [
     "0x00450770",
     "0x00457660",
@@ -24801,62 +24703,39 @@
    "matched": 0
   },
   {
-   "name": "D3D9Device.cpp",
+   "name": "game/robots/Robot.cpp",
    "functions": [
-    "0x005cd110",
-    "0x005cd470",
-    "0x005cd4a0",
-    "0x005cd4c0",
-    "0x005cd570",
-    "0x005cd590",
-    "0x005cd5b0",
-    "0x005cd5c0",
-    "0x005cd5d0",
-    "0x005cd5e0",
-    "0x005cd670",
-    "0x005cd880",
-    "0x005cd8a0",
-    "0x005cd910",
-    "0x005cd980",
-    "0x005cda70",
-    "0x005cdaf0",
-    "0x005cdb70",
-    "0x005cdca0",
-    "0x005cdd20",
-    "0x005cddb0",
-    "0x005cde40",
-    "0x005cdef0",
-    "0x005cdf90",
-    "0x005cdfb0",
-    "0x005cdfc0",
-    "0x005ce120",
-    "0x005ce1a0",
-    "0x005ce1b0",
-    "0x005ce340",
-    "0x005ce3c0",
-    "0x005ce9c0",
-    "0x005ce9f0",
-    "0x005cea20",
-    "0x005cea70",
-    "0x005ceec0",
-    "0x005cef00",
-    "0x005cefa0",
-    "0x005cf1b0",
-    "0x005cf580",
-    "0x005cfee0",
-    "0x005d0340",
-    "0x005d1000",
-    "0x005d1010",
-    "0x005d1020",
-    "0x005d1030",
-    "0x005d1040",
-    "0x005d1050",
-    "0x005d1080",
-    "0x005d10b0"
+    "0x004fc250",
+    "0x004fc270",
+    "0x004fc2a0",
+    "0x004fc2b0",
+    "0x004fc2c0",
+    "0x004fc2d0",
+    "0x00561480",
+    "0x005615d0",
+    "0x00561700",
+    "0x005623c0",
+    "0x00562520",
+    "0x00562e90",
+    "0x005642c0",
+    "0x00564400",
+    "0x00564660",
+    "0x005662f0",
+    "0x005666c0",
+    "0x005666f0",
+    "0x00567020",
+    "0x005670a0",
+    "0x005674e0",
+    "0x00568120",
+    "0x00568ee0",
+    "0x005691c0",
+    "0x005691e0",
+    "0x0056a3e0",
+    "0x0056a530"
    ],
-   "bytes": 6012,
-   "matched_bytes": 0,
-   "matched": 0
+   "bytes": 6677,
+   "matched_bytes": 690,
+   "matched": 10
   },
   {
    "name": "misc/unassigned_0065.cpp",
@@ -25114,7 +24993,7 @@
    "matched": 0
   },
   {
-   "name": "Projectile.cpp",
+   "name": "game/Projectile.cpp",
    "functions": [
     "0x004f99c0",
     "0x004f99d0",
@@ -25144,7 +25023,7 @@
    "matched": 0
   },
   {
-   "name": "HazardComponent.cpp",
+   "name": "game/HazardComponent.cpp",
    "functions": [
     "0x00556fa0",
     "0x00556fc0",
@@ -25168,7 +25047,7 @@
    "matched": 0
   },
   {
-   "name": "PhysXScene.cpp",
+   "name": "physics/PhysXScene.cpp",
    "functions": [
     "0x00748170",
     "0x007481a0",
@@ -25199,7 +25078,7 @@
    "matched": 0
   },
   {
-   "name": "SpawnComponent.cpp",
+   "name": "game/SpawnComponent.cpp",
    "functions": [
     "0x0056bfa0",
     "0x0056d1f0",
@@ -25216,7 +25095,7 @@
    "matched": 0
   },
   {
-   "name": "GroundRobot.cpp",
+   "name": "game/robots/GroundRobot.cpp",
    "functions": [
     "0x0055de50",
     "0x0055de90",
@@ -25250,58 +25129,67 @@
    "matched": 0
   },
   {
-   "name": "Character.cpp",
+   "name": "game/robots/RobotBehaviorFatboy.cpp",
    "functions": [
-    "0x004ef830",
-    "0x004ef860",
-    "0x004ef870",
-    "0x004ef880",
-    "0x004ef890",
-    "0x004ef8c0",
-    "0x004ef8d0",
-    "0x004ef9f0",
-    "0x004efd40",
-    "0x004efd50",
-    "0x004efdb0",
-    "0x004eff20",
-    "0x004f0280",
-    "0x004f0290",
-    "0x004f02d0",
-    "0x004f0380",
-    "0x004f04e0",
-    "0x004f0570",
-    "0x004f0650",
-    "0x004f07a0",
-    "0x004f0a50",
-    "0x004f0ab0",
-    "0x004f0be0",
-    "0x004f0d50",
-    "0x004f0e00",
-    "0x004f1d90",
-    "0x004f1ec0",
-    "0x004f1fa0",
-    "0x004f2000",
-    "0x004f2150",
-    "0x004f2210",
-    "0x004f23c0",
-    "0x004f2480",
-    "0x004f26d0",
-    "0x004f2930",
-    "0x004f2ec0",
-    "0x004f2ee0",
-    "0x004f2f00",
-    "0x004f2f20",
-    "0x004f2f30",
-    "0x004f3170",
-    "0x004fc290",
-    "0x004fc2e0",
-    "0x004fc2f0",
-    "0x00699d50",
-    "0x00752000"
+    "0x00530040",
+    "0x00530050",
+    "0x005303c0",
+    "0x00530500",
+    "0x00530510",
+    "0x00530520",
+    "0x005305a0",
+    "0x00530900",
+    "0x00530ce0",
+    "0x00531220",
+    "0x00531e40",
+    "0x00532dd0",
+    "0x00534290",
+    "0x00534cc0",
+    "0x00536b90",
+    "0x005373b0",
+    "0x005376c0",
+    "0x00537720",
+    "0x00538980",
+    "0x00538bc0",
+    "0x00538c50",
+    "0x00538d50",
+    "0x00538eb0",
+    "0x005395b0",
+    "0x00539660"
    ],
-   "bytes": 5235,
-   "matched_bytes": 0,
-   "matched": 0
+   "bytes": 6243,
+   "matched_bytes": 920,
+   "matched": 14
+  },
+  {
+   "name": "game/robots/RobotBehaviorCharger.cpp",
+   "functions": [
+    "0x00526910",
+    "0x00526950",
+    "0x00526980",
+    "0x005269d0",
+    "0x00526a00",
+    "0x00526a80",
+    "0x00526d30",
+    "0x00526dd0",
+    "0x00526ee0",
+    "0x00526f00",
+    "0x00526f10",
+    "0x00526f50",
+    "0x00527150",
+    "0x005273c0",
+    "0x00527b90",
+    "0x00527c00",
+    "0x00527d00",
+    "0x00528140",
+    "0x00528360",
+    "0x00528380",
+    "0x005283b0",
+    "0x0055b3d0"
+   ],
+   "bytes": 6176,
+   "matched_bytes": 950,
+   "matched": 13
   },
   {
    "name": "misc/unassigned_0168.cpp",
@@ -25562,7 +25450,7 @@
    "matched": 0
   },
   {
-   "name": "PistonSmeltingPotComponent.cpp",
+   "name": "game/PistonSmeltingPotComponent.cpp",
    "functions": [
     "0x0059e3d0",
     "0x0059e610",
@@ -25576,7 +25464,7 @@
    "matched": 0
   },
   {
-   "name": "RobotBehaviorDriller.cpp",
+   "name": "game/robots/RobotBehaviorDriller.cpp",
    "functions": [
     "0x0054a350",
     "0x0054a3b0",
@@ -25606,40 +25494,7 @@
    "matched": 0
   },
   {
-   "name": "GMatrix3D.cpp",
-   "functions": [
-    "0x00402a60",
-    "0x004031b0",
-    "0x005e56d0",
-    "0x005e5720",
-    "0x005e5920",
-    "0x005e5940",
-    "0x005e5c50",
-    "0x005e5cd0",
-    "0x005e5d50",
-    "0x005e5dd0",
-    "0x005e5e00",
-    "0x005e5e30",
-    "0x005e5ed0",
-    "0x005e5f70",
-    "0x005e5fd0",
-    "0x005e6030",
-    "0x005e60c0",
-    "0x005e6150",
-    "0x005e61b0",
-    "0x005e6210",
-    "0x005e62a0",
-    "0x005e6330",
-    "0x005e63a0",
-    "0x005e65d0",
-    "0x005e6800"
-   ],
-   "bytes": 4916,
-   "matched_bytes": 0,
-   "matched": 0
-  },
-  {
-   "name": "GUIScreenModal.cpp",
+   "name": "game/ui/GUIScreenModal.cpp",
    "functions": [
     "0x00405140",
     "0x00405150",
@@ -25675,7 +25530,7 @@
    "matched": 0
   },
   {
-   "name": "RobotBehaviorGorilla.cpp",
+   "name": "game/robots/RobotBehaviorGorilla.cpp",
    "functions": [
     "0x00539fa0",
     "0x0053a010",
@@ -26741,7 +26596,7 @@
    "matched": 0
   },
   {
-   "name": "RobotBehaviorSuppressor.cpp",
+   "name": "game/robots/RobotBehaviorSuppressor.cpp",
    "functions": [
     "0x0052c4b0",
     "0x0052c4e0",
@@ -27027,7 +26882,7 @@
    "matched": 0
   },
   {
-   "name": "RobotBehaviorAerialPatrol.cpp",
+   "name": "game/robots/RobotBehaviorAerialPatrol.cpp",
    "functions": [
     "0x00528630",
     "0x005286d0",
@@ -27311,7 +27166,7 @@
    "matched": 0
   },
   {
-   "name": "RobotBehaviorTurret.cpp",
+   "name": "game/robots/RobotBehaviorTurret.cpp",
    "functions": [
     "0x00546910",
     "0x00546920",
@@ -27341,7 +27196,7 @@
    "matched": 0
   },
   {
-   "name": "SteamSession.cpp",
+   "name": "online/SteamSession.cpp",
    "functions": [
     "0x00792f30",
     "0x00792fb0",
@@ -27910,7 +27765,7 @@
    "matched": 0
   },
   {
-   "name": "GUIScreen_Lobby.cpp",
+   "name": "game/ui/GUIScreen_Lobby.cpp",
    "functions": [
     "0x00409420",
     "0x0040e120",
@@ -28179,7 +28034,7 @@
    "matched": 0
   },
   {
-   "name": "SomervilleKdTreeSceneManager.cpp",
+   "name": "game/SomervilleKdTreeSceneManager.cpp",
    "functions": [
     "0x00581ae0",
     "0x00581af0",
@@ -28202,7 +28057,7 @@
    "matched": 0
   },
   {
-   "name": "CampfireMoment.cpp",
+   "name": "game/CampfireMoment.cpp",
    "functions": [
     "0x00582a60",
     "0x00582a70",
@@ -28479,7 +28334,7 @@
    "matched": 0
   },
   {
-   "name": "Lobby2Client_Steam_Impl.cpp",
+   "name": "game/Lobby2Client_Steam_Impl.cpp",
    "functions": [
     "0x007b3a90",
     "0x007b3ad0",
@@ -28768,7 +28623,7 @@
    "matched": 0
   },
   {
-   "name": "RobotSettings.cpp",
+   "name": "game/settings/RobotSettings.cpp",
    "functions": [
     "0x0046b390",
     "0x0046bea0",
@@ -31617,7 +31472,7 @@
    "matched": 0
   },
   {
-   "name": "PlayerInteractionComponent.cpp",
+   "name": "game/PlayerInteractionComponent.cpp",
    "functions": [
     "0x004dedf0",
     "0x004deed0",
@@ -32158,7 +32013,7 @@
    "matched": 0
   },
   {
-   "name": "RPGPickup.cpp",
+   "name": "game/RPGPickup.cpp",
    "functions": [
     "0x00577310",
     "0x00577430",
@@ -33209,6 +33064,60 @@
    "bytes": 3669,
    "matched_bytes": 0,
    "matched": 0
+  },
+  {
+   "name": "game/Character.cpp",
+   "functions": [
+    "0x004ef830",
+    "0x004ef860",
+    "0x004ef870",
+    "0x004ef880",
+    "0x004ef890",
+    "0x004ef8c0",
+    "0x004ef8d0",
+    "0x004ef9f0",
+    "0x004efd40",
+    "0x004efd50",
+    "0x004efdb0",
+    "0x004eff20",
+    "0x004f0280",
+    "0x004f0290",
+    "0x004f02d0",
+    "0x004f0380",
+    "0x004f04e0",
+    "0x004f0570",
+    "0x004f0650",
+    "0x004f07a0",
+    "0x004f0a50",
+    "0x004f0ab0",
+    "0x004f0be0",
+    "0x004f0d50",
+    "0x004f0e00",
+    "0x004f1d90",
+    "0x004f1ec0",
+    "0x004f1fa0",
+    "0x004f2000",
+    "0x004f2150",
+    "0x004f2210",
+    "0x004f23c0",
+    "0x004f2480",
+    "0x004f26d0",
+    "0x004f2930",
+    "0x004f2ec0",
+    "0x004f2ee0",
+    "0x004f2f00",
+    "0x004f2f20",
+    "0x004f2f30",
+    "0x004f3170",
+    "0x004fc290",
+    "0x004fc2e0",
+    "0x004fc2f0",
+    "0x00699d50",
+    "0x00752000"
+   ],
+   "bytes": 5235,
+   "matched_bytes": 1596,
+   "matched": 31
   },
   {
    "name": "misc/unassigned_0149.cpp",
@@ -34501,7 +34410,7 @@
    "matched": 0
   },
   {
-   "name": "FxFactory.cpp",
+   "name": "render/FxFactory.cpp",
    "functions": [
     "0x00584ce0",
     "0x00584cf0",
@@ -35607,7 +35516,7 @@
    "matched": 0
   },
   {
-   "name": "WorldWeaponComponent.cpp",
+   "name": "game/WorldWeaponComponent.cpp",
    "functions": [
     "0x005af240",
     "0x005af530",
@@ -36158,7 +36067,7 @@
    "matched": 0
   },
   {
-   "name": "AerialPatrolRobot.cpp",
+   "name": "game/robots/AerialPatrolRobot.cpp",
    "functions": [
     "0x0056a550",
     "0x0056a560",
@@ -36702,26 +36611,6 @@
    "matched": 0
   },
   {
-   "name": "GColor.cpp",
-   "functions": [
-    "0x006c6a30",
-    "0x006c6b90",
-    "0x006c6d50",
-    "0x006c6ed0",
-    "0x006c7070",
-    "0x006c7210",
-    "0x006c73f0",
-    "0x006c74d0",
-    "0x006c75c0",
-    "0x006c7610",
-    "0x006c76d0",
-    "0x006c77f0"
-   ],
-   "bytes": 3334,
-   "matched_bytes": 0,
-   "matched": 0
-  },
-  {
    "name": "misc/unassigned_0142.cpp",
    "functions": [
     "0x0099718a",
@@ -37238,7 +37127,7 @@
    "matched": 0
   },
   {
-   "name": "ObjectiveGameMode.cpp",
+   "name": "game/ObjectiveGameMode.cpp",
    "functions": [
     "0x004e3610",
     "0x004e3680",
@@ -37513,7 +37402,7 @@
    "matched": 0
   },
   {
-   "name": "Weapon.cpp",
+   "name": "game/Weapon.cpp",
    "functions": [
     "0x0058c0e0",
     "0x0058cb40",
@@ -39597,7 +39486,7 @@
    "matched": 0
   },
   {
-   "name": "SurvivalGameMode.cpp",
+   "name": "game/SurvivalGameMode.cpp",
    "functions": [
     "0x0057b6f0",
     "0x0057b700",
@@ -40651,7 +40540,7 @@
    "matched": 0
   },
   {
-   "name": "SomervilleTitleManager.cpp",
+   "name": "game/SomervilleTitleManager.cpp",
    "functions": [
     "0x00404ff0",
     "0x00448510",
@@ -40930,7 +40819,7 @@
    "matched": 0
   },
   {
-   "name": "SteamProfiles.cpp",
+   "name": "online/SteamProfiles.cpp",
    "functions": [
     "0x007ab7a0",
     "0x007ab7c0",
@@ -42011,7 +41900,7 @@
    "matched": 0
   },
   {
-   "name": "FatboyRobotSettings.cpp",
+   "name": "game/settings/FatboyRobotSettings.cpp",
    "functions": [
     "0x0046a3c0",
     "0x0046abb0",
@@ -42022,7 +41911,7 @@
    "matched": 0
   },
   {
-   "name": "EnginePCSteam.cpp",
+   "name": "platform/EnginePCSteam.cpp",
    "functions": [
     "0x007a7010",
     "0x007a7060",
@@ -42308,7 +42197,7 @@
    "matched": 0
   },
   {
-   "name": "RenderPass.cpp",
+   "name": "game/RenderPass.cpp",
    "functions": [
     "0x00738ef0",
     "0x00738fb0",
@@ -42579,7 +42468,7 @@
    "matched": 0
   },
   {
-   "name": "Rocket.cpp",
+   "name": "game/Rocket.cpp",
    "functions": [
     "0x005c1e90",
     "0x005c2200",
@@ -42854,6 +42743,64 @@
    "matched": 0
   },
   {
+   "name": "d3d9/D3D9Device.cpp",
+   "functions": [
+    "0x005cd110",
+    "0x005cd470",
+    "0x005cd4a0",
+    "0x005cd4c0",
+    "0x005cd570",
+    "0x005cd590",
+    "0x005cd5b0",
+    "0x005cd5c0",
+    "0x005cd5d0",
+    "0x005cd5e0",
+    "0x005cd670",
+    "0x005cd880",
+    "0x005cd8a0",
+    "0x005cd910",
+    "0x005cd980",
+    "0x005cda70",
+    "0x005cdaf0",
+    "0x005cdb70",
+    "0x005cdca0",
+    "0x005cdd20",
+    "0x005cddb0",
+    "0x005cde40",
+    "0x005cdef0",
+    "0x005cdf90",
+    "0x005cdfb0",
+    "0x005cdfc0",
+    "0x005ce120",
+    "0x005ce1a0",
+    "0x005ce1b0",
+    "0x005ce340",
+    "0x005ce3c0",
+    "0x005ce9c0",
+    "0x005ce9f0",
+    "0x005cea20",
+    "0x005cea70",
+    "0x005ceec0",
+    "0x005cef00",
+    "0x005cefa0",
+    "0x005cf1b0",
+    "0x005cf580",
+    "0x005cfee0",
+    "0x005d0340",
+    "0x005d1000",
+    "0x005d1010",
+    "0x005d1020",
+    "0x005d1030",
+    "0x005d1040",
+    "0x005d1050",
+    "0x005d1080",
+    "0x005d10b0"
+   ],
+   "bytes": 6012,
+   "matched_bytes": 3169,
+   "matched": 45
+  },
+  {
    "name": "misc/unassigned_0118.cpp",
    "functions": [
     "0x00983179",
@@ -43112,7 +43059,7 @@
    "matched": 0
   },
   {
-   "name": "GUIScreen_ButtonDialog.cpp",
+   "name": "game/ui/GUIScreen_ButtonDialog.cpp",
    "functions": [
     "0x005504c0",
     "0x005504f0",
@@ -43128,7 +43075,7 @@
    "matched": 0
   },
   {
-   "name": "Slide.cpp",
+   "name": "game/Slide.cpp",
    "functions": [
     "0x00588d00",
     "0x00589ae0",
@@ -43915,7 +43862,7 @@
    "matched": 0
   },
   {
-   "name": "CaravanComponent.cpp",
+   "name": "game/CaravanComponent.cpp",
    "functions": [
     "0x005a35f0",
     "0x005a38b0",
@@ -44187,7 +44134,7 @@
    "matched": 0
   },
   {
-   "name": "DynamicWorldGeometry.cpp",
+   "name": "physics/DynamicWorldGeometry.cpp",
    "functions": [
     "0x005a24d0",
     "0x005a2570",
@@ -44202,7 +44149,7 @@
    "matched": 0
   },
   {
-   "name": "ParticleRenderer.cpp",
+   "name": "game/ParticleRenderer.cpp",
    "functions": [
     "0x007791d0",
     "0x007791e0",
@@ -44219,7 +44166,7 @@
    "matched": 0
   },
   {
-   "name": "SomervilleMovementComponent.cpp",
+   "name": "game/SomervilleMovementComponent.cpp",
    "functions": [
     "0x005c63a0",
     "0x005c6690",
@@ -44231,7 +44178,7 @@
    "matched": 0
   },
   {
-   "name": "OilPool.cpp",
+   "name": "game/OilPool.cpp",
    "functions": [
     "0x005a8710",
     "0x005a8840",
@@ -44247,7 +44194,7 @@
    "matched": 0
   },
   {
-   "name": "EnginePC.cpp",
+   "name": "platform/EnginePC.cpp",
    "functions": [
     "0x005c7dc0",
     "0x005c7df0",
@@ -44268,7 +44215,7 @@
    "matched": 0
   },
   {
-   "name": "GUITranslator.cpp",
+   "name": "scaleform/GUITranslator.cpp",
    "functions": [
     "0x0068bb10",
     "0x00768ce0",
@@ -44281,7 +44228,7 @@
    "matched": 0
   },
   {
-   "name": "RobotBehaviorShooter.cpp",
+   "name": "game/robots/RobotBehaviorShooter.cpp",
    "functions": [
     "0x0052aca0",
     "0x0052ad10",
@@ -44307,7 +44254,7 @@
    "matched": 0
   },
   {
-   "name": "CheckpointComponent.cpp",
+   "name": "game/CheckpointComponent.cpp",
    "functions": [
     "0x005aa560",
     "0x005aa760",
@@ -44320,7 +44267,7 @@
    "matched": 0
   },
   {
-   "name": "Campfire_FxSpawnRobot.cpp",
+   "name": "game/robots/Campfire_FxSpawnRobot.cpp",
    "functions": [
     "0x005b4ad0",
     "0x005b4ae0",
@@ -44346,7 +44293,7 @@
    "matched": 0
   },
   {
-   "name": "CaravanGameMode.cpp",
+   "name": "game/CaravanGameMode.cpp",
    "functions": [
     "0x00579160",
     "0x005791d0",
@@ -44366,7 +44313,7 @@
    "matched": 0
   },
   {
-   "name": "RobotDamageBehavior.cpp",
+   "name": "game/robots/RobotDamageBehavior.cpp",
    "functions": [
     "0x005b79f0",
     "0x005b7af0",
@@ -44383,7 +44330,7 @@
    "matched": 0
   },
   {
-   "name": "ItemDispenserComponent.cpp",
+   "name": "game/ItemDispenserComponent.cpp",
    "functions": [
     "0x005a5ab0",
     "0x005a5b40",
@@ -44399,7 +44346,7 @@
    "matched": 0
   },
   {
-   "name": "KillboxWaveEventComponent.cpp",
+   "name": "game/KillboxWaveEventComponent.cpp",
    "functions": [
     "0x004f99b0",
     "0x005ab400",
@@ -44414,7 +44361,7 @@
    "matched": 0
   },
   {
-   "name": "FxParticleComponent.cpp",
+   "name": "render/FxParticleComponent.cpp",
    "functions": [
     "0x0089acd0",
     "0x0089adf0",
@@ -44442,7 +44389,7 @@
    "matched": 0
   },
   {
-   "name": "GUIScreen_Inventory.cpp",
+   "name": "game/ui/GUIScreen_Inventory.cpp",
    "functions": [
     "0x004a1970",
     "0x004a33a0",
@@ -44453,7 +44400,7 @@
    "matched": 0
   },
   {
-   "name": "LevelSettings.cpp",
+   "name": "game/settings/LevelSettings.cpp",
    "functions": [
     "0x0046c340",
     "0x0046c7e0",
@@ -44464,35 +44411,7 @@
    "matched": 0
   },
   {
-   "name": "GBufferedFile.cpp",
-   "functions": [
-    "0x0063c7d0",
-    "0x0063c8c0",
-    "0x0063c930",
-    "0x0063c970",
-    "0x0063c9a0",
-    "0x0063c9f0",
-    "0x0063ca30",
-    "0x0063ca80",
-    "0x0063caf0",
-    "0x0063cb20",
-    "0x0063cb40",
-    "0x0063cc00",
-    "0x0063cce0",
-    "0x0063cd00",
-    "0x0063cd30",
-    "0x0063cd70",
-    "0x0063cdd0",
-    "0x0063ce90",
-    "0x0063d0c0",
-    "0x0063d110"
-   ],
-   "bytes": 1922,
-   "matched_bytes": 0,
-   "matched": 0
-  },
-  {
-   "name": "SixPackRobotSettings.cpp",
+   "name": "game/settings/SixPackRobotSettings.cpp",
    "functions": [
     "0x00459df0",
     "0x0045a2a0",
@@ -44503,7 +44422,7 @@
    "matched": 0
   },
   {
-   "name": "RoomBossOverlordComponent.cpp",
+   "name": "game/RoomBossOverlordComponent.cpp",
    "functions": [
     "0x005a19a0",
     "0x005a19b0",
@@ -44530,7 +44449,7 @@
    "matched": 0
   },
   {
-   "name": "SteamLeaderboardManager.cpp",
+   "name": "online/SteamLeaderboardManager.cpp",
    "functions": [
     "0x007a9d40",
     "0x007a9d50",
@@ -44546,7 +44465,7 @@
    "matched": 0
   },
   {
-   "name": "TraversalGameMode.cpp",
+   "name": "game/TraversalGameMode.cpp",
    "functions": [
     "0x005788e0",
     "0x00578950",
@@ -44565,7 +44484,7 @@
    "matched": 0
   },
   {
-   "name": "SessionInterface.cpp",
+   "name": "online/SessionInterface.cpp",
    "functions": [
     "0x00610330",
     "0x007266e0",
@@ -44593,7 +44512,7 @@
    "matched": 0
   },
   {
-   "name": "SpotLightComponent.cpp",
+   "name": "game/SpotLightComponent.cpp",
    "functions": [
     "0x007614b0",
     "0x00761590",
@@ -44611,7 +44530,7 @@
    "matched": 0
   },
   {
-   "name": "RoomBossCoordinator.cpp",
+   "name": "game/RoomBossCoordinator.cpp",
    "functions": [
     "0x005a08d0",
     "0x005a0a70",
@@ -44626,7 +44545,7 @@
    "matched": 0
   },
   {
-   "name": "TiXmlElement.cpp",
+   "name": "game/TiXmlElement.cpp",
    "functions": [
     "0x008f40f0",
     "0x008f4250",
@@ -45113,7 +45032,7 @@
    "matched": 0
   },
   {
-   "name": "PackageFileSystem.cpp",
+   "name": "game/PackageFileSystem.cpp",
    "functions": [
     "0x0082a900",
     "0x0082a940",
@@ -45127,7 +45046,7 @@
    "matched": 0
   },
   {
-   "name": "GUIScreen_MetaMap.cpp",
+   "name": "game/ui/GUIScreen_MetaMap.cpp",
    "functions": [
     "0x004d32a0",
     "0x004d3f60"
@@ -45137,7 +45056,7 @@
    "matched": 0
   },
   {
-   "name": "RoomBossBaseComponent.cpp",
+   "name": "game/RoomBossBaseComponent.cpp",
    "functions": [
     "0x004f9a10",
     "0x005c5790",
@@ -45155,7 +45074,7 @@
    "matched": 0
   },
   {
-   "name": "RobotBehaviorSuicideChopper.cpp",
+   "name": "game/robots/RobotBehaviorSuicideChopper.cpp",
    "functions": [
     "0x005397c0",
     "0x00539860",
@@ -45172,7 +45091,7 @@
    "matched": 0
   },
   {
-   "name": "HangTime.cpp",
+   "name": "game/HangTime.cpp",
    "functions": [
     "0x00588e00",
     "0x00588e80",
@@ -45186,7 +45105,7 @@
    "matched": 0
   },
   {
-   "name": "Campfire_FxGlobalLighting.cpp",
+   "name": "render/Campfire_FxGlobalLighting.cpp",
    "functions": [
     "0x005bd420",
     "0x005bd520",
@@ -45208,7 +45127,7 @@
    "matched": 0
   },
   {
-   "name": "BlimpRobotSettings.cpp",
+   "name": "game/settings/BlimpRobotSettings.cpp",
    "functions": [
     "0x0045a540",
     "0x0045a940",
@@ -45219,7 +45138,7 @@
    "matched": 0
   },
   {
-   "name": "AnimTriggeredEventComponent.cpp",
+   "name": "game/AnimTriggeredEventComponent.cpp",
    "functions": [
     "0x00598480",
     "0x00598650",
@@ -45231,7 +45150,7 @@
    "matched": 0
   },
   {
-   "name": "StationaryRobot.cpp",
+   "name": "game/robots/StationaryRobot.cpp",
    "functions": [
     "0x0055d3c0",
     "0x0055d3d0",
@@ -45521,7 +45440,7 @@
    "matched": 0
   },
   {
-   "name": "KilledRobotsTrigger.cpp",
+   "name": "game/robots/KilledRobotsTrigger.cpp",
    "functions": [
     "0x005acec0",
     "0x005ad030",
@@ -45534,7 +45453,7 @@
    "matched": 0
   },
   {
-   "name": "PrecipitationRenderer.cpp",
+   "name": "game/PrecipitationRenderer.cpp",
    "functions": [
     "0x00777e00",
     "0x007788d0",
@@ -45548,7 +45467,7 @@
    "matched": 0
   },
   {
-   "name": "TiXmlDeclaration.cpp",
+   "name": "game/TiXmlDeclaration.cpp",
    "functions": [
     "0x008f3720",
     "0x008f59f0",
@@ -45561,7 +45480,7 @@
    "matched": 0
   },
   {
-   "name": "DrillerRobotSettings.cpp",
+   "name": "game/settings/DrillerRobotSettings.cpp",
    "functions": [
     "0x004525a0",
     "0x00452980",
@@ -45572,7 +45491,7 @@
    "matched": 0
   },
   {
-   "name": "AttachmentComponent.cpp",
+   "name": "game/AttachmentComponent.cpp",
    "functions": [
     "0x0074c150",
     "0x0074c520",
@@ -45586,7 +45505,7 @@
    "matched": 0
   },
   {
-   "name": "ColladaImport.cpp",
+   "name": "physics/ColladaImport.cpp",
    "functions": [
     "0x008e0930",
     "0x008e2020",
@@ -45862,7 +45781,7 @@
    "matched": 0
   },
   {
-   "name": "CatchupEventComponent.cpp",
+   "name": "game/CatchupEventComponent.cpp",
    "functions": [
     "0x005ac370",
     "0x005ac4a0",
@@ -45876,7 +45795,7 @@
    "matched": 0
   },
   {
-   "name": "GorillaRobotSettings.cpp",
+   "name": "game/settings/GorillaRobotSettings.cpp",
    "functions": [
     "0x0044cce0",
     "0x0044d0d0",
@@ -45887,7 +45806,7 @@
    "matched": 0
   },
   {
-   "name": "GUIScreen_Confirmation.cpp",
+   "name": "game/ui/GUIScreen_Confirmation.cpp",
    "functions": [
     "0x0054fde0",
     "0x00550050",
@@ -45902,7 +45821,7 @@
    "matched": 0
   },
   {
-   "name": "Campfire_FxMovementController.cpp",
+   "name": "render/Campfire_FxMovementController.cpp",
    "functions": [
     "0x005bdd90",
     "0x005bde40",
@@ -45924,7 +45843,7 @@
    "matched": 0
   },
   {
-   "name": "NutPickup.cpp",
+   "name": "game/NutPickup.cpp",
    "functions": [
     "0x00580b10",
     "0x00580b30",
@@ -45941,7 +45860,7 @@
    "matched": 0
   },
   {
-   "name": "TutorialPopupComponent.cpp",
+   "name": "game/TutorialPopupComponent.cpp",
    "functions": [
     "0x005a4c30",
     "0x005a4c40",
@@ -45954,7 +45873,7 @@
    "matched": 0
   },
   {
-   "name": "FxParticleEmitter.cpp",
+   "name": "render/FxParticleEmitter.cpp",
    "functions": [
     "0x0089e830",
     "0x0089e870",
@@ -45978,7 +45897,7 @@
    "matched": 0
   },
   {
-   "name": "GSemaphore.cpp",
+   "name": "scaleform/GSemaphore.cpp",
    "functions": [
     "0x00401220",
     "0x005d4ee0",
@@ -46000,36 +45919,7 @@
    "matched": 0
   },
   {
-   "name": "GMatrix2D.cpp",
-   "functions": [
-    "0x00402340",
-    "0x005de800",
-    "0x005de8c0",
-    "0x005de8e0",
-    "0x005de990",
-    "0x005de9c0",
-    "0x005de9f0",
-    "0x005deaa0",
-    "0x005dead0",
-    "0x005deaf0",
-    "0x005deb00",
-    "0x005deb10",
-    "0x005deb30",
-    "0x005deb50",
-    "0x005deb60",
-    "0x005dec20",
-    "0x005dece0",
-    "0x005ded90",
-    "0x005dedf0",
-    "0x005def80",
-    "0x005df430"
-   ],
-   "bytes": 2529,
-   "matched_bytes": 1295,
-   "matched": 17
-  },
-  {
-   "name": "ModelComponent.cpp",
+   "name": "game/ModelComponent.cpp",
    "functions": [
     "0x00753870",
     "0x00753880",
@@ -46049,7 +45939,7 @@
    "matched": 0
   },
   {
-   "name": "GUIFile.cpp",
+   "name": "scaleform/GUIFile.cpp",
    "functions": [
     "0x005e5230",
     "0x007125d0",
@@ -46333,7 +46223,7 @@
    "matched": 0
   },
   {
-   "name": "D3D9VertexFormat.cpp",
+   "name": "d3d9/D3D9VertexFormat.cpp",
    "functions": [
     "0x005d3710",
     "0x005d3790",
@@ -46377,7 +46267,7 @@
    "matched": 0
   },
   {
-   "name": "Campfire_FxParticleTrigger.cpp",
+   "name": "render/Campfire_FxParticleTrigger.cpp",
    "functions": [
     "0x005bea90",
     "0x005beb50",
@@ -46400,7 +46290,7 @@
    "matched": 0
   },
   {
-   "name": "RobotBehaviorOverlord.cpp",
+   "name": "game/robots/RobotBehaviorOverlord.cpp",
    "functions": [
     "0x0054ee20",
     "0x0054ee30",
@@ -46423,7 +46313,7 @@
    "matched": 0
   },
   {
-   "name": "ParticleEventComponent.cpp",
+   "name": "game/ParticleEventComponent.cpp",
    "functions": [
     "0x005a7710",
     "0x005a7740",
@@ -46437,7 +46327,7 @@
    "matched": 0
   },
   {
-   "name": "SpawnEventComponent.cpp",
+   "name": "game/SpawnEventComponent.cpp",
    "functions": [
     "0x005adf10",
     "0x005adf20",
@@ -46451,7 +46341,7 @@
    "matched": 0
   },
   {
-   "name": "AnimationComponent.cpp",
+   "name": "game/AnimationComponent.cpp",
    "functions": [
     "0x0074de90",
     "0x0074f5a0",
@@ -46464,7 +46354,7 @@
    "matched": 0
   },
   {
-   "name": "C_RigidConstraint.cpp",
+   "name": "physics/C_RigidConstraint.cpp",
    "functions": [
     "0x007a05b0",
     "0x008dfdc0"
@@ -46474,7 +46364,7 @@
    "matched": 0
   },
   {
-   "name": "RotationComponent.cpp",
+   "name": "game/RotationComponent.cpp",
    "functions": [
     "0x00757b40",
     "0x00757da0",
@@ -46486,7 +46376,7 @@
    "matched": 0
   },
   {
-   "name": "MusicCueEventComponent.cpp",
+   "name": "game/MusicCueEventComponent.cpp",
    "functions": [
     "0x005aaf60",
     "0x005aaf80",
@@ -46498,7 +46388,7 @@
    "matched": 0
   },
   {
-   "name": "AnimatedSpawnerComponent.cpp",
+   "name": "game/AnimatedSpawnerComponent.cpp",
    "functions": [
     "0x005a03e0",
     "0x005a0470",
@@ -46773,7 +46663,7 @@
    "matched": 0
   },
   {
-   "name": "Campfire_FxCameraController.cpp",
+   "name": "render/Campfire_FxCameraController.cpp",
    "functions": [
     "0x005b67a0",
     "0x005b6a00",
@@ -46796,7 +46686,7 @@
    "matched": 0
   },
   {
-   "name": "BuffPickup.cpp",
+   "name": "game/BuffPickup.cpp",
    "functions": [
     "0x005a9d80",
     "0x005a9dd0",
@@ -46811,7 +46701,7 @@
    "matched": 0
   },
   {
-   "name": "FlipbookComponent.cpp",
+   "name": "render/FlipbookComponent.cpp",
    "functions": [
     "0x00758e00",
     "0x00759050",
@@ -46822,7 +46712,7 @@
    "matched": 0
   },
   {
-   "name": "SomervilleCamera.cpp",
+   "name": "game/SomervilleCamera.cpp",
    "functions": [
     "0x005178a0",
     "0x005178c0",
@@ -46845,7 +46735,7 @@
    "matched": 0
   },
   {
-   "name": "TouchTriggerComponent.cpp",
+   "name": "game/TouchTriggerComponent.cpp",
    "functions": [
     "0x005ae5e0",
     "0x005ae5f0",
@@ -46862,7 +46752,7 @@
    "matched": 0
   },
   {
-   "name": "TMaterialParameter.cpp",
+   "name": "game/TMaterialParameter.cpp",
    "functions": [
     "0x00482210",
     "0x00494f10",
@@ -46891,7 +46781,7 @@
    "matched": 0
   },
   {
-   "name": "PhysXActorLoaderListener.cpp",
+   "name": "physics/PhysXActorLoaderListener.cpp",
    "functions": [
     "0x00780930",
     "0x00780a70"
@@ -46901,7 +46791,7 @@
    "matched": 0
   },
   {
-   "name": "SomervilleTrialAchievementManager.cpp",
+   "name": "game/SomervilleTrialAchievementManager.cpp",
    "functions": [
     "0x00570ec0",
     "0x00571000",
@@ -46915,7 +46805,7 @@
    "matched": 0
   },
   {
-   "name": "RobotDamageSettings.cpp",
+   "name": "game/settings/RobotDamageSettings.cpp",
    "functions": [
     "0x0046af70",
     "0x0046b240",
@@ -46926,7 +46816,7 @@
    "matched": 0
   },
   {
-   "name": "Object.cpp",
+   "name": "game/Object.cpp",
    "functions": [
     "0x00720a40",
     "0x00721890",
@@ -46940,7 +46830,7 @@
    "matched": 0
   },
   {
-   "name": "GameMode.cpp",
+   "name": "game/GameMode.cpp",
    "functions": [
     "0x0049ca00",
     "0x0049ca20",
@@ -46959,7 +46849,7 @@
    "matched": 0
   },
   {
-   "name": "FxPreview.cpp",
+   "name": "render/FxPreview.cpp",
    "functions": [
     "0x0089d610",
     "0x0089d720",
@@ -46974,7 +46864,7 @@
    "matched": 0
   },
   {
-   "name": "RoomBossTurretComponent.cpp",
+   "name": "game/RoomBossTurretComponent.cpp",
    "functions": [
     "0x005a1ed0",
     "0x005a1ee0",
@@ -46992,7 +46882,7 @@
    "matched": 0
   },
   {
-   "name": "WorldDamageComponent.cpp",
+   "name": "game/WorldDamageComponent.cpp",
    "functions": [
     "0x005a6790",
     "0x005a67d0",
@@ -47263,7 +47153,7 @@
    "matched": 0
   },
   {
-   "name": "DirectionalLightComponent.cpp",
+   "name": "render/DirectionalLightComponent.cpp",
    "functions": [
     "0x00761150",
     "0x00761780",
@@ -47278,7 +47168,7 @@
    "matched": 0
   },
   {
-   "name": "TiXmlText.cpp",
+   "name": "game/TiXmlText.cpp",
    "functions": [
     "0x008f4bf0",
     "0x008f5800",
@@ -47291,7 +47181,7 @@
    "matched": 0
   },
   {
-   "name": "Campfire_FxPlaySoundEffect.cpp",
+   "name": "render/Campfire_FxPlaySoundEffect.cpp",
    "functions": [
     "0x005bfa70",
     "0x005bfa80",
@@ -47314,7 +47204,7 @@
    "matched": 0
   },
   {
-   "name": "GUIScreen_Upsell.cpp",
+   "name": "game/ui/GUIScreen_Upsell.cpp",
    "functions": [
     "0x004db9a0",
     "0x004dc200"
@@ -47324,7 +47214,7 @@
    "matched": 0
   },
   {
-   "name": "SuppressorRobotSettings.cpp",
+   "name": "game/settings/SuppressorRobotSettings.cpp",
    "functions": [
     "0x0044ee70",
     "0x0044f150",
@@ -47335,7 +47225,7 @@
    "matched": 0
   },
   {
-   "name": "SteamPlatformContent.cpp",
+   "name": "online/SteamPlatformContent.cpp",
    "functions": [
     "0x007ab390",
     "0x007ab540",
@@ -47346,7 +47236,7 @@
    "matched": 0
   },
   {
-   "name": "TiXmlDocument.cpp",
+   "name": "game/TiXmlDocument.cpp",
    "functions": [
     "0x008f34c0",
     "0x008f3500",
@@ -47360,7 +47250,7 @@
    "matched": 0
   },
   {
-   "name": "Pickup.cpp",
+   "name": "game/Pickup.cpp",
    "functions": [
     "0x005b3ed0",
     "0x005b4090",
@@ -47373,7 +47263,7 @@
    "matched": 0
   },
   {
-   "name": "ProjectileSettings.cpp",
+   "name": "game/settings/ProjectileSettings.cpp",
    "functions": [
     "0x0044ed70",
     "0x00451de0",
@@ -47384,7 +47274,7 @@
    "matched": 0
   },
   {
-   "name": "SolDataContentLoader.cpp",
+   "name": "game/SolDataContentLoader.cpp",
    "functions": [
     "0x00770780"
    ],
@@ -47393,7 +47283,7 @@
    "matched": 0
   },
   {
-   "name": "IndirectFireProjectile.cpp",
+   "name": "game/IndirectFireProjectile.cpp",
    "functions": [
     "0x005c30c0",
     "0x005c3120",
@@ -47407,7 +47297,7 @@
    "matched": 0
   },
   {
-   "name": "SoundEventComponent.cpp",
+   "name": "game/SoundEventComponent.cpp",
    "functions": [
     "0x005a7200",
     "0x005a7250",
@@ -47422,7 +47312,7 @@
    "matched": 0
   },
   {
-   "name": "Sprite.cpp",
+   "name": "game/Sprite.cpp",
    "functions": [
     "0x00752100",
     "0x00752230",
@@ -47441,7 +47331,7 @@
    "matched": 0
   },
   {
-   "name": "DiskFileSystem.cpp",
+   "name": "platform/DiskFileSystem.cpp",
    "functions": [
     "0x0082c5a0",
     "0x0082c8f0",
@@ -47458,7 +47348,7 @@
    "matched": 0
   },
   {
-   "name": "XInputDevice.cpp",
+   "name": "platform/XInputDevice.cpp",
    "functions": [
     "0x005c9ec0",
     "0x005c9fe0",
@@ -47471,7 +47361,7 @@
    "matched": 0
   },
   {
-   "name": "FxUIController.cpp",
+   "name": "render/FxUIController.cpp",
    "functions": [
     "0x0089cec0",
     "0x0089cf60",
@@ -47494,7 +47384,7 @@
    "matched": 0
   },
   {
-   "name": "PhysXDamageCollisionComponent.cpp",
+   "name": "physics/PhysXDamageCollisionComponent.cpp",
    "functions": [
     "0x007509f0",
     "0x007511d0",
@@ -47505,7 +47395,7 @@
    "matched": 0
   },
   {
-   "name": "PhysXDamageCollisionLoadListener.cpp",
+   "name": "physics/PhysXDamageCollisionLoadListener.cpp",
    "functions": [
     "0x00780e20",
     "0x00780fa0",
@@ -47516,7 +47406,7 @@
    "matched": 0
   },
   {
-   "name": "GThread.cpp",
+   "name": "scaleform/GThread.cpp",
    "functions": [
     "0x00401230",
     "0x005d66f0",
@@ -47544,7 +47434,7 @@
    "matched": 0
   },
   {
-   "name": "PackageSyncFile.cpp",
+   "name": "game/PackageSyncFile.cpp",
    "functions": [
     "0x0082a290",
     "0x0082a2a0",
@@ -47561,7 +47451,7 @@
    "matched": 0
   },
   {
-   "name": "TiXmlAttribute.cpp",
+   "name": "game/TiXmlAttribute.cpp",
    "functions": [
     "0x008f48b0",
     "0x008f56a0",
@@ -47573,7 +47463,7 @@
    "matched": 0
   },
   {
-   "name": "FileLogger.cpp",
+   "name": "platform/FileLogger.cpp",
    "functions": [
     "0x0083d2e0",
     "0x0083d360",
@@ -47847,7 +47737,7 @@
    "matched": 0
   },
   {
-   "name": "GAcquireInterface.cpp",
+   "name": "scaleform/GAcquireInterface.cpp",
    "functions": [
     "0x00401190",
     "0x004011f0",
@@ -47860,7 +47750,7 @@
    "matched": 0
   },
   {
-   "name": "AttachedObjectSettings.cpp",
+   "name": "game/settings/AttachedObjectSettings.cpp",
    "functions": [
     "0x0044c360",
     "0x0044c3d0",
@@ -47871,7 +47761,7 @@
    "matched": 0
   },
   {
-   "name": "LifetimeComponent.cpp",
+   "name": "game/LifetimeComponent.cpp",
    "functions": [
     "0x00758560",
     "0x007585f0",
@@ -47884,7 +47774,7 @@
    "matched": 0
   },
   {
-   "name": "SoundEventContentLoader.cpp",
+   "name": "game/SoundEventContentLoader.cpp",
    "functions": [
     "0x0076bf00"
    ],
@@ -47893,7 +47783,7 @@
    "matched": 0
   },
   {
-   "name": "GWaitable.cpp",
+   "name": "scaleform/GWaitable.cpp",
    "functions": [
     "0x005d5180",
     "0x005d53b0",
@@ -47909,7 +47799,7 @@
    "matched": 0
   },
   {
-   "name": "PCProfiles.cpp",
+   "name": "game/PCProfiles.cpp",
    "functions": [
     "0x008faa30",
     "0x008faa60",
@@ -47928,7 +47818,7 @@
    "matched": 0
   },
   {
-   "name": "D3D9RenderTarget2D.cpp",
+   "name": "d3d9/D3D9RenderTarget2D.cpp",
    "functions": [
     "0x005d16d0",
     "0x005d17f0",
@@ -47941,7 +47831,7 @@
    "matched": 0
   },
   {
-   "name": "GameInfo.cpp",
+   "name": "game/GameInfo.cpp",
    "functions": [
     "0x0071a770",
     "0x0071a8b0",
@@ -47955,7 +47845,7 @@
    "matched": 0
   },
   {
-   "name": "Campfire_FxAnimationController.cpp",
+   "name": "render/Campfire_FxAnimationController.cpp",
    "functions": [
     "0x005bb680",
     "0x005bb740",
@@ -47977,7 +47867,7 @@
    "matched": 0
   },
   {
-   "name": "ProgrammerLightControlComponent.cpp",
+   "name": "game/ProgrammerLightControlComponent.cpp",
    "functions": [
     "0x005a3270",
     "0x005a3280",
@@ -47989,7 +47879,7 @@
    "matched": 0
   },
   {
-   "name": "ScrollingTextureComponent.cpp",
+   "name": "game/ScrollingTextureComponent.cpp",
    "functions": [
     "0x00758a30",
     "0x00758be0",
@@ -48000,7 +47890,7 @@
    "matched": 0
   },
   {
-   "name": "GUIScreen_Credits.cpp",
+   "name": "game/ui/GUIScreen_Credits.cpp",
    "functions": [
     "0x004c6b40",
     "0x004c6e20"
@@ -48010,7 +47900,7 @@
    "matched": 0
   },
   {
-   "name": "TriggerComponentBase.cpp",
+   "name": "game/TriggerComponentBase.cpp",
    "functions": [
     "0x00756560",
     "0x00756860"
@@ -48020,7 +47910,7 @@
    "matched": 0
   },
   {
-   "name": "TurretRobotSettings.cpp",
+   "name": "game/settings/TurretRobotSettings.cpp",
    "functions": [
     "0x0044f250",
     "0x0044f440",
@@ -48031,7 +47921,7 @@
    "matched": 0
   },
   {
-   "name": "FxLightControlComponent.cpp",
+   "name": "render/FxLightControlComponent.cpp",
    "functions": [
     "0x008a14d0",
     "0x008a1690",
@@ -48043,7 +47933,7 @@
    "matched": 0
   },
   {
-   "name": "Campfire_FxAttachActorToObject.cpp",
+   "name": "render/Campfire_FxAttachActorToObject.cpp",
    "functions": [
     "0x005bb1e0",
     "0x005bb1f0",
@@ -48065,7 +47955,7 @@
    "matched": 0
   },
   {
-   "name": "BasicLogger.cpp",
+   "name": "platform/BasicLogger.cpp",
    "functions": [
     "0x0083cfa0",
     "0x0083cfc0",
@@ -48079,7 +47969,7 @@
    "matched": 0
   },
   {
-   "name": "ScreenInteractionComponent.cpp",
+   "name": "game/ScreenInteractionComponent.cpp",
    "functions": [
     "0x005a55f0",
     "0x005a56d0"
@@ -48089,7 +47979,7 @@
    "matched": 0
   },
   {
-   "name": "EnableDisableCollisionEventComponent.cpp",
+   "name": "game/EnableDisableCollisionEventComponent.cpp",
    "functions": [
     "0x005abed0",
     "0x005ac090",
@@ -48104,7 +47994,7 @@
    "matched": 0
   },
   {
-   "name": "ComboInfo.cpp",
+   "name": "game/ComboInfo.cpp",
    "functions": [
     "0x004ecfb0",
     "0x004ed090",
@@ -48115,7 +48005,7 @@
    "matched": 0
   },
   {
-   "name": "PointLightComponent.cpp",
+   "name": "game/PointLightComponent.cpp",
    "functions": [
     "0x007618a0",
     "0x00762ee0",
@@ -48127,7 +48017,7 @@
    "matched": 0
   },
   {
-   "name": "RobotBehavior.cpp",
+   "name": "game/robots/RobotBehavior.cpp",
    "functions": [
     "0x0055b410",
     "0x0055b4b0",
@@ -48139,7 +48029,7 @@
    "matched": 0
   },
   {
-   "name": "TutorialPopupEventComponent.cpp",
+   "name": "game/TutorialPopupEventComponent.cpp",
    "functions": [
     "0x0059fbe0",
     "0x0059fbf0",
@@ -48153,7 +48043,7 @@
    "matched": 0
   },
   {
-   "name": "PCPlatformContent.cpp",
+   "name": "game/PCPlatformContent.cpp",
    "functions": [
     "0x005cae20",
     "0x005caee0",
@@ -48165,7 +48055,7 @@
    "matched": 0
   },
   {
-   "name": "GUIScreen_Controls.cpp",
+   "name": "game/ui/GUIScreen_Controls.cpp",
    "functions": [
     "0x004d73a0",
     "0x004d84f0"
@@ -48175,7 +48065,7 @@
    "matched": 0
   },
   {
-   "name": "C_RigidBody.cpp",
+   "name": "physics/C_RigidBody.cpp",
    "functions": [
     "0x00795fc0",
     "0x008e1260",
@@ -48187,7 +48077,7 @@
    "matched": 0
   },
   {
-   "name": "PhysXContactReport.cpp",
+   "name": "physics/PhysXContactReport.cpp",
    "functions": [
     "0x0077c360",
     "0x0077c5a0"
@@ -48197,7 +48087,7 @@
    "matched": 0
   },
   {
-   "name": "GSysFile.cpp",
+   "name": "scaleform/GSysFile.cpp",
    "functions": [
     "0x005e50b0",
     "0x005e50d0",
@@ -48212,7 +48102,7 @@
    "matched": 0
   },
   {
-   "name": "RestrictedDiskFileSystem.cpp",
+   "name": "game/RestrictedDiskFileSystem.cpp",
    "functions": [
     "0x0082c640",
     "0x0082c6a0",
@@ -48231,7 +48121,7 @@
    "matched": 0
   },
   {
-   "name": "TiXmlUnknown.cpp",
+   "name": "game/TiXmlUnknown.cpp",
    "functions": [
     "0x008f37a0",
     "0x008f4e70",
@@ -48244,7 +48134,7 @@
    "matched": 0
   },
   {
-   "name": "Campfire_FxSpawnSolFile.cpp",
+   "name": "render/Campfire_FxSpawnSolFile.cpp",
    "functions": [
     "0x005c0fe0",
     "0x005c0ff0",
@@ -48267,7 +48157,7 @@
    "matched": 0
   },
   {
-   "name": "SomervilleFxScreenShakeManager.cpp",
+   "name": "game/SomervilleFxScreenShakeManager.cpp",
    "functions": [
     "0x00440290",
     "0x004ecab0",
@@ -48283,7 +48173,7 @@
    "matched": 0
   },
   {
-   "name": "GEvent.cpp",
+   "name": "scaleform/GEvent.cpp",
    "functions": [
     "0x00401210",
     "0x005d4df0",
@@ -48302,7 +48192,7 @@
    "matched": 0
   },
   {
-   "name": "VisibilityEventComponent.cpp",
+   "name": "game/VisibilityEventComponent.cpp",
    "functions": [
     "0x007581a0",
     "0x00758230",
@@ -48314,7 +48204,7 @@
    "matched": 0
   },
   {
-   "name": "MatchmakingDataStore.cpp",
+   "name": "game/MatchmakingDataStore.cpp",
    "functions": [
     "0x0059b670",
     "0x0059b750",
@@ -48326,7 +48216,7 @@
    "matched": 0
   },
   {
-   "name": "SweepCallback.cpp",
+   "name": "game/SweepCallback.cpp",
    "functions": [
     "0x0077b7b0",
     "0x0077ba10"
@@ -48336,7 +48226,7 @@
    "matched": 0
   },
   {
-   "name": "Campfire_FxEventTrigger.cpp",
+   "name": "render/Campfire_FxEventTrigger.cpp",
    "functions": [
     "0x005bc890",
     "0x005bc900",
@@ -48359,7 +48249,7 @@
    "matched": 0
   },
   {
-   "name": "DiskSyncFile.cpp",
+   "name": "platform/DiskSyncFile.cpp",
    "functions": [
     "0x007a6860",
     "0x0082c570",
@@ -48381,7 +48271,7 @@
    "matched": 0
   },
   {
-   "name": "SomervilleDependencyComponent.cpp",
+   "name": "game/SomervilleDependencyComponent.cpp",
    "functions": [
     "0x005a47c0",
     "0x005a4930",
@@ -48393,7 +48283,7 @@
    "matched": 0
   },
   {
-   "name": "BufferedSyncFile.cpp",
+   "name": "platform/BufferedSyncFile.cpp",
    "functions": [
     "0x0083a430",
     "0x0083a4a0",
@@ -48409,7 +48299,7 @@
    "matched": 0
   },
   {
-   "name": "TiXmlComment.cpp",
+   "name": "game/TiXmlComment.cpp",
    "functions": [
     "0x008f3660",
     "0x008f4bb0",
@@ -48422,7 +48312,7 @@
    "matched": 0
   },
   {
-   "name": "BatchRenderer.cpp",
+   "name": "render/BatchRenderer.cpp",
    "functions": [
     "0x0075b540",
     "0x0075b570",
@@ -48435,7 +48325,7 @@
    "matched": 0
   },
   {
-   "name": "GImage.cpp",
+   "name": "scaleform/GImage.cpp",
    "functions": [
     "0x004032f0",
     "0x00403360",
@@ -48449,7 +48339,7 @@
    "matched": 0
   },
   {
-   "name": "WeaponSettings.cpp",
+   "name": "game/settings/WeaponSettings.cpp",
    "functions": [
     "0x005749d0",
     "0x00577030",
@@ -48474,7 +48364,7 @@
    "matched": 0
   },
   {
-   "name": "SomervilleLightEventComponent.cpp",
+   "name": "game/SomervilleLightEventComponent.cpp",
    "functions": [
     "0x005a6460",
     "0x005a6530",
@@ -48486,7 +48376,7 @@
    "matched": 0
   },
   {
-   "name": "Campfire_FxPrecipitation.cpp",
+   "name": "render/Campfire_FxPrecipitation.cpp",
    "functions": [
     "0x005c0310",
     "0x005c0320",
@@ -48507,7 +48397,7 @@
    "matched": 0
   },
   {
-   "name": "SomervilleAchievementSet.cpp",
+   "name": "game/SomervilleAchievementSet.cpp",
    "functions": [
     "0x00570c90",
     "0x00570e90"
@@ -48517,7 +48407,7 @@
    "matched": 0
   },
   {
-   "name": "CampfireGameComponent.cpp",
+   "name": "game/CampfireGameComponent.cpp",
    "functions": [
     "0x005aff00",
     "0x005b05d0",
@@ -48529,7 +48419,7 @@
    "matched": 0
   },
   {
-   "name": "SomervillePC.cpp",
+   "name": "game/SomervillePC.cpp",
    "functions": [
     "0x00403670",
     "0x00403720",
@@ -48557,7 +48447,7 @@
    "matched": 0
   },
   {
-   "name": "RPGItem.cpp",
+   "name": "game/RPGItem.cpp",
    "functions": [
     "0x0047edf0",
     "0x0047ee00",
@@ -48583,7 +48473,7 @@
    "matched": 0
   },
   {
-   "name": "D3D9EffectStateManager.cpp",
+   "name": "d3d9/D3D9EffectStateManager.cpp",
    "functions": [
     "0x005d1dc0",
     "0x005d1dd0",
@@ -48612,7 +48502,7 @@
    "matched": 0
   },
   {
-   "name": "GMutex.cpp",
+   "name": "scaleform/GMutex.cpp",
    "functions": [
     "0x00401200",
     "0x005d6530",
@@ -48632,7 +48522,7 @@
    "matched": 0
   },
   {
-   "name": "SimpleFileReadJob.cpp",
+   "name": "game/SimpleFileReadJob.cpp",
    "functions": [
     "0x00755fe0",
     "0x00756040",
@@ -48645,7 +48535,7 @@
    "matched": 0
   },
   {
-   "name": "Campfire_FxColorCorrection.cpp",
+   "name": "render/Campfire_FxColorCorrection.cpp",
    "functions": [
     "0x005bbfc0",
     "0x005bbfd0",
@@ -48668,7 +48558,7 @@
    "matched": 0
   },
   {
-   "name": "D3D9Texture2d.cpp",
+   "name": "d3d9/D3D9Texture2d.cpp",
    "functions": [
     "0x005d2890",
     "0x005d2930",
@@ -48682,7 +48572,7 @@
    "matched": 0
   },
   {
-   "name": "Campfire_FxSetActorStateBool.cpp",
+   "name": "render/Campfire_FxSetActorStateBool.cpp",
    "functions": [
     "0x005c0ca0",
     "0x005c0cb0",
@@ -48707,7 +48597,7 @@
    "matched": 0
   },
   {
-   "name": "NetworkAnimSyncComponent.cpp",
+   "name": "game/NetworkAnimSyncComponent.cpp",
    "functions": [
     "0x004fc240",
     "0x0059e3a0",
@@ -48722,7 +48612,7 @@
    "matched": 0
   },
   {
-   "name": "SteamAchievementManager.cpp",
+   "name": "online/SteamAchievementManager.cpp",
    "functions": [
     "0x007a68a0",
     "0x007a6900",
@@ -48736,7 +48626,7 @@
    "matched": 0
   },
   {
-   "name": "SomervilleMatchmakerSteam.cpp",
+   "name": "online/SomervilleMatchmakerSteam.cpp",
    "functions": [
     "0x004012e0",
     "0x004019f0",
@@ -48750,7 +48640,7 @@
    "matched": 0
   },
   {
-   "name": "LightEventComponent.cpp",
+   "name": "game/LightEventComponent.cpp",
    "functions": [
     "0x00763b70",
     "0x00763c30",
@@ -48761,7 +48651,7 @@
    "matched": 0
   },
   {
-   "name": "SomervilleCustomAchievement.cpp",
+   "name": "game/SomervilleCustomAchievement.cpp",
    "functions": [
     "0x005ba020",
     "0x005ba1e0"
@@ -48771,7 +48661,7 @@
    "matched": 0
   },
   {
-   "name": "HazardComponentSettings.cpp",
+   "name": "game/settings/HazardComponentSettings.cpp",
    "functions": [
     "0x0045da20",
     "0x0047e950"
@@ -48781,7 +48671,7 @@
    "matched": 0
   },
   {
-   "name": "UserStream.cpp",
+   "name": "game/UserStream.cpp",
    "functions": [
     "0x008e56b0",
     "0x008e5710",
@@ -48803,7 +48693,7 @@
    "matched": 0
   },
   {
-   "name": "AmmoPickup.cpp",
+   "name": "game/AmmoPickup.cpp",
    "functions": [
     "0x005aa360",
     "0x005aa3f0",
@@ -48815,7 +48705,7 @@
    "matched": 0
   },
   {
-   "name": "SaveGameSlot.cpp",
+   "name": "game/SaveGameSlot.cpp",
    "functions": [
     "0x0049edb0",
     "0x0049edc0",
@@ -48830,7 +48720,7 @@
    "matched": 0
   },
   {
-   "name": "UserEntityReportCallback.cpp",
+   "name": "game/UserEntityReportCallback.cpp",
    "functions": [
     "0x0077b600",
     "0x0077b9f0"
@@ -48840,7 +48730,7 @@
    "matched": 0
   },
   {
-   "name": "DirectInputKeyboard.cpp",
+   "name": "platform/DirectInputKeyboard.cpp",
    "functions": [
     "0x005cb690",
     "0x005cc810",
@@ -48851,7 +48741,7 @@
    "matched": 0
   },
   {
-   "name": "CameraEventComponent.cpp",
+   "name": "game/CameraEventComponent.cpp",
    "functions": [
     "0x005aca80",
     "0x005aca90",
@@ -48864,7 +48754,7 @@
    "matched": 0
   },
   {
-   "name": "D3D9IncludeHandler.cpp",
+   "name": "d3d9/D3D9IncludeHandler.cpp",
    "functions": [
     "0x005cd100",
     "0x005ce810"
@@ -48874,7 +48764,7 @@
    "matched": 0
   },
   {
-   "name": "FxControllerVibrationManager.cpp",
+   "name": "render/FxControllerVibrationManager.cpp",
    "functions": [
     "0x0089ba70",
     "0x0089ba90",
@@ -48887,7 +48777,7 @@
    "matched": 0
   },
   {
-   "name": "GUIManagerD3D9.cpp",
+   "name": "scaleform/GUIManagerD3D9.cpp",
    "functions": [
     "0x005ccf10",
     "0x005ccf20",
@@ -48905,7 +48795,7 @@
    "matched": 0
   },
   {
-   "name": "TempRaycastReport.cpp",
+   "name": "game/TempRaycastReport.cpp",
    "functions": [
     "0x0074a260"
    ],
@@ -48914,7 +48804,7 @@
    "matched": 0
   },
   {
-   "name": "ObjVisitorSetAlphaNoAlpha.cpp",
+   "name": "game/ObjVisitorSetAlphaNoAlpha.cpp",
    "functions": [
     "0x004b8170",
     "0x004b8300"
@@ -48924,7 +48814,7 @@
    "matched": 0
   },
   {
-   "name": "DispatcherBasic.cpp",
+   "name": "game/DispatcherBasic.cpp",
    "functions": [
     "0x007bbc60",
     "0x007bbce0",
@@ -48939,7 +48829,7 @@
    "matched": 0
   },
   {
-   "name": "OnlineComponent.cpp",
+   "name": "game/OnlineComponent.cpp",
    "functions": [
     "0x0072f880",
     "0x0072f8d0",
@@ -48952,7 +48842,7 @@
    "matched": 0
   },
   {
-   "name": "CommerceManager.cpp",
+   "name": "online/CommerceManager.cpp",
    "functions": [
     "0x00722e90",
     "0x00722ea0",
@@ -48970,7 +48860,7 @@
    "matched": 0
   },
   {
-   "name": "DebugFrustum.cpp",
+   "name": "render/DebugFrustum.cpp",
    "functions": [
     "0x00733b40"
    ],
@@ -48979,7 +48869,7 @@
    "matched": 0
   },
   {
-   "name": "ImpactEffectSettings.cpp",
+   "name": "game/settings/ImpactEffectSettings.cpp",
    "functions": [
     "0x0044fad0",
     "0x0047bcc0",
@@ -48990,7 +48880,7 @@
    "matched": 0
   },
   {
-   "name": "DirectInputMouse.cpp",
+   "name": "platform/DirectInputMouse.cpp",
    "functions": [
     "0x005cb530",
     "0x005cb700",
@@ -49002,7 +48892,7 @@
    "matched": 0
   },
   {
-   "name": "CheckpointEventComponent.cpp",
+   "name": "game/CheckpointEventComponent.cpp",
    "functions": [
     "0x005acc60",
     "0x005acd40",
@@ -49015,7 +48905,7 @@
    "matched": 0
   },
   {
-   "name": "GUIScreen_TutorialCoOpPlayerJoin.cpp",
+   "name": "game/ui/GUIScreen_TutorialCoOpPlayerJoin.cpp",
    "functions": [
     "0x004dc270",
     "0x004dea30",
@@ -49026,7 +48916,7 @@
    "matched": 0
   },
   {
-   "name": "PostProcess.cpp",
+   "name": "render/PostProcess.cpp",
    "functions": [
     "0x00777950",
     "0x007779c0",
@@ -49038,7 +48928,7 @@
    "matched": 0
   },
   {
-   "name": "FxLightControl.cpp",
+   "name": "render/FxLightControl.cpp",
    "functions": [
     "0x0089ca70",
     "0x0089ca80",
@@ -49061,7 +48951,7 @@
    "matched": 0
   },
   {
-   "name": "MemoryWriteBuffer.cpp",
+   "name": "platform/MemoryWriteBuffer.cpp",
    "functions": [
     "0x008e58c0",
     "0x008e5940",
@@ -49077,7 +48967,7 @@
    "matched": 0
   },
   {
-   "name": "ImportMemoryWriteBuffer.cpp",
+   "name": "platform/ImportMemoryWriteBuffer.cpp",
    "functions": [
     "0x008e5b40",
     "0x008e5bc0",
@@ -49093,7 +48983,7 @@
    "matched": 0
   },
   {
-   "name": "StunnedSlide.cpp",
+   "name": "game/StunnedSlide.cpp",
    "functions": [
     "0x00588f20",
     "0x00588f50",
@@ -49104,7 +48994,7 @@
    "matched": 0
   },
   {
-   "name": "HitscanTracerComponent.cpp",
+   "name": "game/HitscanTracerComponent.cpp",
    "functions": [
     "0x005c1ba0",
     "0x005c1d70",
@@ -49115,7 +49005,7 @@
    "matched": 0
   },
   {
-   "name": "C_PhysicsModel.cpp",
+   "name": "physics/C_PhysicsModel.cpp",
    "functions": [
     "0x008ddc30",
     "0x008e15b0",
@@ -49126,7 +49016,7 @@
    "matched": 0
   },
   {
-   "name": "C_InstancePhysicsModel.cpp",
+   "name": "physics/C_InstancePhysicsModel.cpp",
    "functions": [
     "0x008e1750",
     "0x008e1760",
@@ -49137,7 +49027,7 @@
    "matched": 0
   },
   {
-   "name": "D3D9DepthStencilSurface.cpp",
+   "name": "d3d9/D3D9DepthStencilSurface.cpp",
    "functions": [
     "0x005c9860",
     "0x005c9900",
@@ -49151,7 +49041,7 @@
    "matched": 0
   },
   {
-   "name": "MorphemeContentLoader.cpp",
+   "name": "game/MorphemeContentLoader.cpp",
    "functions": [
     "0x0077ee90"
    ],
@@ -49160,7 +49050,7 @@
    "matched": 0
   },
   {
-   "name": "GSysAllocStatic.cpp",
+   "name": "scaleform/GSysAllocStatic.cpp",
    "functions": [
     "0x00401080",
     "0x005d37b0",
@@ -49172,7 +49062,7 @@
    "matched": 0
   },
   {
-   "name": "ChangeLevelEventComponent.cpp",
+   "name": "game/ChangeLevelEventComponent.cpp",
    "functions": [
     "0x0057f000",
     "0x0057f090",
@@ -49186,7 +49076,7 @@
    "matched": 0
   },
   {
-   "name": "WindowsKeyboard.cpp",
+   "name": "platform/WindowsKeyboard.cpp",
    "functions": [
     "0x005cba10",
     "0x005cbaf0",
@@ -49197,7 +49087,7 @@
    "matched": 0
   },
   {
-   "name": "GFxZlibSupport.cpp",
+   "name": "scaleform/GFxZlibSupport.cpp",
    "functions": [
     "0x008fb060",
     "0x008fb090"
@@ -49207,7 +49097,7 @@
    "matched": 0
   },
   {
-   "name": "FreelistMemoryAllocator.cpp",
+   "name": "platform/FreelistMemoryAllocator.cpp",
    "functions": [
     "0x007bb750",
     "0x0083c560",
@@ -49218,7 +49108,7 @@
    "matched": 0
   },
   {
-   "name": "GFxFileOpener.cpp",
+   "name": "scaleform/GFxFileOpener.cpp",
    "functions": [
     "0x008fb1a0",
     "0x008fb220",
@@ -49229,22 +49119,7 @@
    "matched": 0
   },
   {
-   "name": "GSystem.cpp",
-   "functions": [
-    "0x00401110",
-    "0x00401130",
-    "0x00401140",
-    "0x004022e0",
-    "0x004026b0",
-    "0x005d4bf0",
-    "0x005d4c20"
-   ],
-   "bytes": 313,
-   "matched_bytes": 0,
-   "matched": 0
-  },
-  {
-   "name": "D3D9VertexBuffer.cpp",
+   "name": "d3d9/D3D9VertexBuffer.cpp",
    "functions": [
     "0x005d23e0",
     "0x005d2400",
@@ -49256,7 +49131,7 @@
    "matched": 0
   },
   {
-   "name": "FootstepSettings.cpp",
+   "name": "game/settings/FootstepSettings.cpp",
    "functions": [
     "0x00456800",
     "0x0047da70",
@@ -49267,7 +49142,7 @@
    "matched": 0
   },
   {
-   "name": "EventTriggerComponent.cpp",
+   "name": "game/EventTriggerComponent.cpp",
    "functions": [
     "0x005a7010",
     "0x005a70b0",
@@ -49278,7 +49153,7 @@
    "matched": 0
   },
   {
-   "name": "GUIScreen_Matchmaking.cpp",
+   "name": "game/ui/GUIScreen_Matchmaking.cpp",
    "functions": [
     "0x004d4150",
     "0x004d4300"
@@ -49288,7 +49163,7 @@
    "matched": 0
   },
   {
-   "name": "DirectInputDevice.cpp",
+   "name": "platform/DirectInputDevice.cpp",
    "functions": [
     "0x005cb830",
     "0x005cca00",
@@ -49299,7 +49174,7 @@
    "matched": 0
   },
   {
-   "name": "Campfire_FxTriggerActorEvent.cpp",
+   "name": "render/Campfire_FxTriggerActorEvent.cpp",
    "functions": [
     "0x005b4640",
     "0x005b46c0",
@@ -49322,7 +49197,7 @@
    "matched": 0
   },
   {
-   "name": "Stunned.cpp",
+   "name": "game/Stunned.cpp",
    "functions": [
     "0x00589020",
     "0x00589060",
@@ -49333,7 +49208,7 @@
    "matched": 0
   },
   {
-   "name": "StunnedPostTeleport.cpp",
+   "name": "game/StunnedPostTeleport.cpp",
    "functions": [
     "0x005890b0",
     "0x005890f0",
@@ -49344,7 +49219,7 @@
    "matched": 0
   },
   {
-   "name": "Report.cpp",
+   "name": "game/Report.cpp",
    "functions": [
     "0x007f9250"
    ],
@@ -49353,7 +49228,7 @@
    "matched": 0
   },
   {
-   "name": "GUIScreen_OptionsHowToPlay.cpp",
+   "name": "game/ui/GUIScreen_OptionsHowToPlay.cpp",
    "functions": [
     "0x004d85a0",
     "0x004d8c20"
@@ -49363,7 +49238,7 @@
    "matched": 0
   },
   {
-   "name": "Campfire_FxParticulateAccumulation.cpp",
+   "name": "render/Campfire_FxParticulateAccumulation.cpp",
    "functions": [
     "0x005bf530",
     "0x005bf540",
@@ -49384,7 +49259,7 @@
    "matched": 0
   },
   {
-   "name": "RobotBehaviorPouncerChopper.cpp",
+   "name": "game/robots/RobotBehaviorPouncerChopper.cpp",
    "functions": [
     "0x00539e60",
     "0x00539ec0",
@@ -49395,7 +49270,7 @@
    "matched": 0
   },
   {
-   "name": "C_Mesh.cpp",
+   "name": "physics/C_Mesh.cpp",
    "functions": [
     "0x008e0e90",
     "0x008e0f90"
@@ -49405,7 +49280,7 @@
    "matched": 0
   },
   {
-   "name": "C_Scene.cpp",
+   "name": "physics/C_Scene.cpp",
    "functions": [
     "0x007962d0",
     "0x008e1f10",
@@ -49416,7 +49291,7 @@
    "matched": 0
   },
   {
-   "name": "TextureContentLoader.cpp",
+   "name": "game/TextureContentLoader.cpp",
    "functions": [
     "0x0077b470"
    ],
@@ -49425,7 +49300,7 @@
    "matched": 0
   },
   {
-   "name": "OnFire.cpp",
+   "name": "game/OnFire.cpp",
    "functions": [
     "0x00588fa0",
     "0x00588fd0",
@@ -49436,7 +49311,7 @@
    "matched": 0
   },
   {
-   "name": "SteamCommerceManager.cpp",
+   "name": "online/SteamCommerceManager.cpp",
    "functions": [
     "0x007a8950",
     "0x007a8960",
@@ -49450,7 +49325,7 @@
    "matched": 0
   },
   {
-   "name": "DirectInputDeviceEnumerator.cpp",
+   "name": "platform/DirectInputDeviceEnumerator.cpp",
    "functions": [
     "0x005cc710"
    ],
@@ -49459,7 +49334,7 @@
    "matched": 0
   },
   {
-   "name": "FxScreenShake.cpp",
+   "name": "render/FxScreenShake.cpp",
    "functions": [
     "0x0089c5f0",
     "0x0089c600",
@@ -49482,7 +49357,7 @@
    "matched": 0
   },
   {
-   "name": "Lobby2Client_Steam.cpp",
+   "name": "game/Lobby2Client_Steam.cpp",
    "functions": [
     "0x0061e8c0",
     "0x007b39e0",
@@ -49496,7 +49371,7 @@
    "matched": 0
   },
   {
-   "name": "VOIP.cpp",
+   "name": "game/VOIP.cpp",
    "functions": [
     "0x006f2c40",
     "0x007699f0",
@@ -49509,7 +49384,7 @@
    "matched": 0
   },
   {
-   "name": "Campfire_FxSetActorStateFloat.cpp",
+   "name": "render/Campfire_FxSetActorStateFloat.cpp",
    "functions": [
     "0x005c0ec0",
     "0x005c0ed0",
@@ -49523,7 +49398,7 @@
    "matched": 0
   },
   {
-   "name": "PhysXTriggerCallback.cpp",
+   "name": "physics/PhysXTriggerCallback.cpp",
    "functions": [
     "0x0074a460",
     "0x0077c670"
@@ -49533,7 +49408,7 @@
    "matched": 0
   },
   {
-   "name": "ArrVisitorDump.cpp",
+   "name": "game/ArrVisitorDump.cpp",
    "functions": [
     "0x004816b0"
    ],
@@ -49542,7 +49417,7 @@
    "matched": 0
   },
   {
-   "name": "ObjVisitorDump.cpp",
+   "name": "game/ObjVisitorDump.cpp",
    "functions": [
     "0x004817a0"
    ],
@@ -49551,7 +49426,7 @@
    "matched": 0
   },
   {
-   "name": "C_Triangles.cpp",
+   "name": "physics/C_Triangles.cpp",
    "functions": [
     "0x008e0d00",
     "0x008e0de0"
@@ -49561,7 +49436,7 @@
    "matched": 0
   },
   {
-   "name": "D3D9IndexBuffer.cpp",
+   "name": "d3d9/D3D9IndexBuffer.cpp",
    "functions": [
     "0x005d2290",
     "0x005d2300",
@@ -49573,7 +49448,7 @@
    "matched": 0
   },
   {
-   "name": "SimpleUpdateJob.cpp",
+   "name": "game/SimpleUpdateJob.cpp",
    "functions": [
     "0x00776990",
     "0x00776a10",
@@ -49586,7 +49461,7 @@
    "matched": 0
   },
   {
-   "name": "PhysXSimulatorJobManager.cpp",
+   "name": "physics/PhysXSimulatorJobManager.cpp",
    "functions": [
     "0x00733450",
     "0x007334b0",
@@ -49598,7 +49473,7 @@
    "matched": 0
   },
   {
-   "name": "AnimTriggeredEventSettings.cpp",
+   "name": "game/settings/AnimTriggeredEventSettings.cpp",
    "functions": [
     "0x00456d80",
     "0x0047db10",
@@ -49609,7 +49484,7 @@
    "matched": 0
   },
   {
-   "name": "EventComponent.cpp",
+   "name": "game/EventComponent.cpp",
    "functions": [
     "0x00760b70",
     "0x00760c80"
@@ -49619,7 +49494,7 @@
    "matched": 0
   },
   {
-   "name": "FxParticleEmitterFactory.cpp",
+   "name": "render/FxParticleEmitterFactory.cpp",
    "functions": [
     "0x0089ddd0",
     "0x0089ddf0",
@@ -49631,7 +49506,7 @@
    "matched": 0
   },
   {
-   "name": "TallyScreen.cpp",
+   "name": "game/TallyScreen.cpp",
    "functions": [
     "0x004291a0",
     "0x004302b0",
@@ -49642,7 +49517,7 @@
    "matched": 0
   },
   {
-   "name": "GameComponent.cpp",
+   "name": "game/GameComponent.cpp",
    "functions": [
     "0x004deda0",
     "0x004ef660",
@@ -49655,7 +49530,7 @@
    "matched": 0
   },
   {
-   "name": "HealthPickup.cpp",
+   "name": "game/HealthPickup.cpp",
    "functions": [
     "0x005aa240",
     "0x005aa2c0",
@@ -49666,7 +49541,7 @@
    "matched": 0
   },
   {
-   "name": "PCSession.cpp",
+   "name": "online/PCSession.cpp",
    "functions": [
     "0x008fa250",
     "0x008fa580",
@@ -49678,7 +49553,7 @@
    "matched": 0
   },
   {
-   "name": "AttachedRobotSettings.cpp",
+   "name": "game/settings/AttachedRobotSettings.cpp",
    "functions": [
     "0x0044c450",
     "0x004572d0"
@@ -49688,7 +49563,7 @@
    "matched": 0
   },
   {
-   "name": "FxControllerVibration.cpp",
+   "name": "render/FxControllerVibration.cpp",
    "functions": [
     "0x008a1820",
     "0x008a1920",
@@ -49711,7 +49586,7 @@
    "matched": 0
   },
   {
-   "name": "BodySlamHang.cpp",
+   "name": "game/robots/BodySlamHang.cpp",
    "functions": [
     "0x00589180",
     "0x005891a0",
@@ -49722,7 +49597,7 @@
    "matched": 0
   },
   {
-   "name": "AddCallbackVisitor.cpp",
+   "name": "game/AddCallbackVisitor.cpp",
    "functions": [
     "0x0059cb60"
    ],
@@ -49731,7 +49606,7 @@
    "matched": 0
   },
   {
-   "name": "C_Accessor.cpp",
+   "name": "physics/C_Accessor.cpp",
    "functions": [
     "0x00614900",
     "0x008e0a90",
@@ -49742,7 +49617,7 @@
    "matched": 0
   },
   {
-   "name": "C_VisualScene.cpp",
+   "name": "physics/C_VisualScene.cpp",
    "functions": [
     "0x006471b0",
     "0x008e1c10",
@@ -49753,7 +49628,7 @@
    "matched": 0
   },
   {
-   "name": "C_LibraryPhysicsMaterials.cpp",
+   "name": "physics/C_LibraryPhysicsMaterials.cpp",
    "functions": [
     "0x0064d770",
     "0x008e1e10",
@@ -49764,7 +49639,7 @@
    "matched": 0
   },
   {
-   "name": "C_LibraryVisualScenes.cpp",
+   "name": "physics/C_LibraryVisualScenes.cpp",
    "functions": [
     "0x0066d360",
     "0x008e1d10",
@@ -49775,7 +49650,7 @@
    "matched": 0
   },
   {
-   "name": "C_PhysicsScene.cpp",
+   "name": "physics/C_PhysicsScene.cpp",
    "functions": [
     "0x0079f7d0",
     "0x008e1900",
@@ -49786,7 +49661,7 @@
    "matched": 0
   },
   {
-   "name": "C_Vertices.cpp",
+   "name": "physics/C_Vertices.cpp",
    "functions": [
     "0x008e0b90",
     "0x008e0ba0",
@@ -49797,7 +49672,7 @@
    "matched": 0
   },
   {
-   "name": "C_LibraryPhysicsScenes.cpp",
+   "name": "physics/C_LibraryPhysicsScenes.cpp",
    "functions": [
     "0x008e1a00",
     "0x008e1a10",
@@ -49808,7 +49683,7 @@
    "matched": 0
   },
   {
-   "name": "CallbackRaycastAllHandler.cpp",
+   "name": "physics/CallbackRaycastAllHandler.cpp",
    "functions": [
     "0x0074a090"
    ],
@@ -49817,7 +49692,7 @@
    "matched": 0
   },
   {
-   "name": "FastHeapAllocator.cpp",
+   "name": "platform/FastHeapAllocator.cpp",
    "functions": [
     "0x0083b4c0",
     "0x0083b560"
@@ -49827,7 +49702,7 @@
    "matched": 0
   },
   {
-   "name": "HeldByRobot.cpp",
+   "name": "game/robots/HeldByRobot.cpp",
    "functions": [
     "0x00588bd0",
     "0x00588c00",
@@ -49838,7 +49713,7 @@
    "matched": 0
   },
   {
-   "name": "C_Geometry.cpp",
+   "name": "physics/C_Geometry.cpp",
    "functions": [
     "0x008e0fe0",
     "0x008e1090"
@@ -49848,7 +49723,7 @@
    "matched": 0
   },
   {
-   "name": "C_LibraryPhysicsModels.cpp",
+   "name": "physics/C_LibraryPhysicsModels.cpp",
    "functions": [
     "0x008e15f0",
     "0x008e16a0"
@@ -49858,7 +49733,7 @@
    "matched": 0
   },
   {
-   "name": "C_LibraryGeometries.cpp",
+   "name": "physics/C_LibraryGeometries.cpp",
    "functions": [
     "0x008e1b10",
     "0x008e1bc0"
@@ -49868,7 +49743,7 @@
    "matched": 0
   },
   {
-   "name": "FxParticleComponentBase.cpp",
+   "name": "render/FxParticleComponentBase.cpp",
    "functions": [
     "0x008a1bf0",
     "0x008a1c90",
@@ -49879,7 +49754,7 @@
    "matched": 0
   },
   {
-   "name": "GuiContentLoader.cpp",
+   "name": "game/GuiContentLoader.cpp",
    "functions": [
     "0x00768ad0"
    ],
@@ -49888,7 +49763,7 @@
    "matched": 0
   },
   {
-   "name": "PhysXSimulatorInternalJob.cpp",
+   "name": "physics/PhysXSimulatorInternalJob.cpp",
    "functions": [
     "0x007327d0",
     "0x00732810",
@@ -49900,7 +49775,7 @@
    "matched": 0
   },
   {
-   "name": "NxD6JointDesc.cpp",
+   "name": "physics/NxD6JointDesc.cpp",
    "functions": [
     "0x007f0560",
     "0x007f7c60"
@@ -49910,7 +49785,7 @@
    "matched": 0
   },
   {
-   "name": "FxErrorHandler.cpp",
+   "name": "render/FxErrorHandler.cpp",
    "functions": [
     "0x0089ded0",
     "0x0089df50",
@@ -49921,7 +49796,7 @@
    "matched": 0
   },
   {
-   "name": "SomervilleStatsEnumerator.cpp",
+   "name": "game/SomervilleStatsEnumerator.cpp",
    "functions": [
     "0x0055aab0"
    ],
@@ -49930,7 +49805,7 @@
    "matched": 0
   },
   {
-   "name": "CSVTableKey.cpp",
+   "name": "platform/CSVTableKey.cpp",
    "functions": [
     "0x00478b80",
     "0x00835460",
@@ -49941,7 +49816,7 @@
    "matched": 0
   },
   {
-   "name": "BodySlamFall.cpp",
+   "name": "game/robots/BodySlamFall.cpp",
    "functions": [
     "0x005891d0",
     "0x005891e0",
@@ -49952,7 +49827,7 @@
    "matched": 0
   },
   {
-   "name": "kdTreeSceneManager.cpp",
+   "name": "game/kdTreeSceneManager.cpp",
    "functions": [
     "0x007432f0",
     "0x007467d0"
@@ -49962,7 +49837,7 @@
    "matched": 0
   },
   {
-   "name": "NxWheelShapeDesc.cpp",
+   "name": "physics/NxWheelShapeDesc.cpp",
    "functions": [
     "0x0073d980",
     "0x00740e00",
@@ -49973,7 +49848,7 @@
    "matched": 0
   },
   {
-   "name": "FxEffectListener.cpp",
+   "name": "render/FxEffectListener.cpp",
    "functions": [
     "0x008a1240",
     "0x008a12c0",
@@ -49984,7 +49859,7 @@
    "matched": 0
   },
   {
-   "name": "FSCommandHandler.cpp",
+   "name": "render/FSCommandHandler.cpp",
    "functions": [
     "0x004498c0"
    ],
@@ -49993,7 +49868,7 @@
    "matched": 0
   },
   {
-   "name": "FxDelegate.cpp",
+   "name": "render/FxDelegate.cpp",
    "functions": [
     "0x004d43a0",
     "0x0059c1d0"
@@ -50003,7 +49878,7 @@
    "matched": 0
   },
   {
-   "name": "IniFileContentLoader.cpp",
+   "name": "game/IniFileContentLoader.cpp",
    "functions": [
     "0x005bb150",
     "0x005bb1b0",
@@ -50015,7 +49890,7 @@
    "matched": 0
   },
   {
-   "name": "CCallResult.cpp",
+   "name": "online/CCallResult.cpp",
    "functions": [
     "0x007a87d0",
     "0x007aac60",
@@ -50028,7 +49903,7 @@
    "matched": 0
   },
   {
-   "name": "C_IntArray.cpp",
+   "name": "physics/C_IntArray.cpp",
    "functions": [
     "0x008def00",
     "0x008def60",
@@ -50039,7 +49914,7 @@
    "matched": 0
   },
   {
-   "name": "C_FloatArray.cpp",
+   "name": "physics/C_FloatArray.cpp",
    "functions": [
     "0x008df030",
     "0x008df090",
@@ -50050,7 +49925,7 @@
    "matched": 0
   },
   {
-   "name": "AwardAchievementJob.cpp",
+   "name": "online/AwardAchievementJob.cpp",
    "functions": [
     "0x00742b80",
     "0x00742ba0",
@@ -50062,7 +49937,7 @@
    "matched": 0
   },
   {
-   "name": "GameApp.cpp",
+   "name": "game/GameApp.cpp",
    "functions": [
     "0x0043fff0",
     "0x00440000",
@@ -50077,7 +49952,7 @@
    "matched": 0
   },
   {
-   "name": "TiXmlNode.cpp",
+   "name": "game/TiXmlNode.cpp",
    "functions": [
     "0x008f3e00",
     "0x008f6690"
@@ -50087,7 +49962,7 @@
    "matched": 0
   },
   {
-   "name": "BaseContentLoader.cpp",
+   "name": "game/BaseContentLoader.cpp",
    "functions": [
     "0x00763f20",
     "0x00763f50",
@@ -50098,7 +49973,7 @@
    "matched": 0
   },
   {
-   "name": "Campfire_FxSetActorStateBase.cpp",
+   "name": "render/Campfire_FxSetActorStateBase.cpp",
    "functions": [
     "0x005c79f0",
     "0x005c7d60"
@@ -50108,7 +49983,7 @@
    "matched": 0
   },
   {
-   "name": "LightComponent.cpp",
+   "name": "game/LightComponent.cpp",
    "functions": [
     "0x00760de0",
     "0x00760df0",
@@ -50122,7 +49997,7 @@
    "matched": 0
   },
   {
-   "name": "FxAllocator.cpp",
+   "name": "render/FxAllocator.cpp",
    "functions": [
     "0x0089e020",
     "0x0089e080",
@@ -50134,7 +50009,7 @@
    "matched": 0
   },
   {
-   "name": "GUIFileOpener.cpp",
+   "name": "scaleform/GUIFileOpener.cpp",
    "functions": [
     "0x007125a0",
     "0x007125b0",
@@ -50145,7 +50020,7 @@
    "matched": 0
   },
   {
-   "name": "Camera.cpp",
+   "name": "render/Camera.cpp",
    "functions": [
     "0x00757450"
    ],
@@ -50154,7 +50029,7 @@
    "matched": 0
   },
   {
-   "name": "NxSphereForceFieldShapeDesc.cpp",
+   "name": "physics/NxSphereForceFieldShapeDesc.cpp",
    "functions": [
     "0x008a91d0",
     "0x008c8210"
@@ -50164,7 +50039,7 @@
    "matched": 0
   },
   {
-   "name": "NxJointDesc.cpp",
+   "name": "physics/NxJointDesc.cpp",
    "functions": [
     "0x00747f00",
     "0x0074a060",
@@ -50175,7 +50050,7 @@
    "matched": 0
   },
   {
-   "name": "NxShapeDesc.cpp",
+   "name": "physics/NxShapeDesc.cpp",
    "functions": [
     "0x0073d6b0",
     "0x007406f0",
@@ -50186,7 +50061,7 @@
    "matched": 0
   },
   {
-   "name": "PhysXActorComponent.cpp",
+   "name": "physics/PhysXActorComponent.cpp",
    "functions": [
     "0x0073f060",
     "0x00741020",
@@ -50199,7 +50074,7 @@
    "matched": 0
   },
   {
-   "name": "RobotFiringSettings.cpp",
+   "name": "game/settings/RobotFiringSettings.cpp",
    "functions": [
     "0x0044f7f0",
     "0x0047dc10"
@@ -50209,7 +50084,7 @@
    "matched": 0
   },
   {
-   "name": "BodySlamLanded.cpp",
+   "name": "game/robots/BodySlamLanded.cpp",
    "functions": [
     "0x00589220",
     "0x00589240",
@@ -50220,7 +50095,7 @@
    "matched": 0
   },
   {
-   "name": "SomervilleStandardAchievement.cpp",
+   "name": "game/SomervilleStandardAchievement.cpp",
    "functions": [
     "0x005ba4d0",
     "0x005bb0d0"
@@ -50230,7 +50105,7 @@
    "matched": 0
   },
   {
-   "name": "AttachedToObject.cpp",
+   "name": "game/AttachedToObject.cpp",
    "functions": [
     "0x005892b0",
     "0x005892e0",
@@ -50241,7 +50116,7 @@
    "matched": 0
   },
   {
-   "name": "EffectSettings.cpp",
+   "name": "game/settings/EffectSettings.cpp",
    "functions": [
     "0x0044c2d0",
     "0x0044c340"
@@ -50251,7 +50126,7 @@
    "matched": 0
   },
   {
-   "name": "AttachedLightSettings.cpp",
+   "name": "game/settings/AttachedLightSettings.cpp",
    "functions": [
     "0x0044c950",
     "0x00477080"
@@ -50261,7 +50136,7 @@
    "matched": 0
   },
   {
-   "name": "TickQueryJob.cpp",
+   "name": "game/TickQueryJob.cpp",
    "functions": [
     "0x007430f0",
     "0x00743150",
@@ -50273,7 +50148,7 @@
    "matched": 0
   },
   {
-   "name": "Component.cpp",
+   "name": "game/Component.cpp",
    "functions": [
     "0x005b4600",
     "0x005cd0b0",
@@ -50285,7 +50160,7 @@
    "matched": 0
   },
   {
-   "name": "MemoryReadBuffer.cpp",
+   "name": "game/MemoryReadBuffer.cpp",
    "functions": [
     "0x008e5a80",
     "0x008e5a90",
@@ -50301,7 +50176,7 @@
    "matched": 0
   },
   {
-   "name": "TacticalStance.cpp",
+   "name": "game/TacticalStance.cpp",
    "functions": [
     "0x00588b70",
     "0x00588b80",
@@ -50312,7 +50187,7 @@
    "matched": 0
   },
   {
-   "name": "NxPulleyJointDesc.cpp",
+   "name": "physics/NxPulleyJointDesc.cpp",
    "functions": [
     "0x008a9360",
     "0x008c8970"
@@ -50322,7 +50197,7 @@
    "matched": 0
   },
   {
-   "name": "NxSphericalJointDesc.cpp",
+   "name": "physics/NxSphericalJointDesc.cpp",
    "functions": [
     "0x008a92b0",
     "0x008c87d0"
@@ -50332,7 +50207,7 @@
    "matched": 0
   },
   {
-   "name": "GUIScreen_ModalUpsell.cpp",
+   "name": "game/ui/GUIScreen_ModalUpsell.cpp",
    "functions": [
     "0x004da890",
     "0x004db410"
@@ -50342,7 +50217,7 @@
    "matched": 0
   },
   {
-   "name": "GSysAllocWinAPI.cpp",
+   "name": "scaleform/GSysAllocWinAPI.cpp",
    "functions": [
     "0x004010a0",
     "0x005d3bf0",
@@ -50353,7 +50228,7 @@
    "matched": 0
   },
   {
-   "name": "ImportMemoryReadBuffer.cpp",
+   "name": "game/ImportMemoryReadBuffer.cpp",
    "functions": [
     "0x008e5d00",
     "0x008e5d10",
@@ -50367,7 +50242,7 @@
    "matched": 0
   },
   {
-   "name": "GWaitCondition.cpp",
+   "name": "scaleform/GWaitCondition.cpp",
    "functions": [
     "0x005d66d0",
     "0x005d66e0",
@@ -50380,7 +50255,7 @@
    "matched": 0
   },
   {
-   "name": "IndirectMaterialParameter.cpp",
+   "name": "game/IndirectMaterialParameter.cpp",
    "functions": [
     "0x00759b20",
     "0x00759b30",
@@ -50391,7 +50266,7 @@
    "matched": 0
   },
   {
-   "name": "FxScreenShakeManager.cpp",
+   "name": "render/FxScreenShakeManager.cpp",
    "functions": [
     "0x00898c50",
     "0x00898cc0"
@@ -50401,7 +50276,7 @@
    "matched": 0
   },
   {
-   "name": "DebugSphere.cpp",
+   "name": "render/DebugSphere.cpp",
    "functions": [
     "0x00733970"
    ],
@@ -50410,7 +50285,7 @@
    "matched": 0
   },
   {
-   "name": "PhysXUserAllocator.cpp",
+   "name": "physics/PhysXUserAllocator.cpp",
    "functions": [
     "0x00776ac0",
     "0x00776ae0",
@@ -50422,7 +50297,7 @@
    "matched": 0
   },
   {
-   "name": "FxContentLoader.cpp",
+   "name": "render/FxContentLoader.cpp",
    "functions": [
     "0x0089dd20"
    ],
@@ -50431,7 +50306,7 @@
    "matched": 0
   },
   {
-   "name": "SaveGameSettings.cpp",
+   "name": "game/settings/SaveGameSettings.cpp",
    "functions": [
     "0x0049eb30",
     "0x0049eb40",
@@ -50445,7 +50320,7 @@
    "matched": 0
   },
   {
-   "name": "RenderDevice.cpp",
+   "name": "game/RenderDevice.cpp",
    "functions": [
     "0x007681b0",
     "0x007681c0"
@@ -50455,7 +50330,7 @@
    "matched": 0
   },
   {
-   "name": "GRefCountImplCore.cpp",
+   "name": "scaleform/GRefCountImplCore.cpp",
    "functions": [
     "0x004010b0",
     "0x005d4a60"
@@ -50465,7 +50340,7 @@
    "matched": 0
   },
   {
-   "name": "Campfire_FxPauseCombat.cpp",
+   "name": "render/Campfire_FxPauseCombat.cpp",
    "functions": [
     "0x005bf900",
     "0x005bf910",
@@ -50485,7 +50360,7 @@
    "matched": 0
   },
   {
-   "name": "Melee.cpp",
+   "name": "game/Melee.cpp",
    "functions": [
     "0x00589130",
     "0x00589140",
@@ -50496,7 +50371,7 @@
    "matched": 0
   },
   {
-   "name": "CCallback.cpp",
+   "name": "online/CCallback.cpp",
    "functions": [
     "0x00670330",
     "0x00798e40",
@@ -50512,7 +50387,7 @@
    "matched": 0
   },
   {
-   "name": "HordeRobotSettings.cpp",
+   "name": "game/settings/HordeRobotSettings.cpp",
    "functions": [
     "0x0044d240"
    ],
@@ -50521,7 +50396,7 @@
    "matched": 0
   },
   {
-   "name": "PlayerSpawnComponent.cpp",
+   "name": "game/PlayerSpawnComponent.cpp",
    "functions": [
     "0x004f32f0",
     "0x0059e360"
@@ -50531,7 +50406,7 @@
    "matched": 0
   },
   {
-   "name": "Handleable.cpp",
+   "name": "game/Handleable.cpp",
    "functions": [
     "0x00722450",
     "0x00722470"
@@ -50541,7 +50416,7 @@
    "matched": 0
   },
   {
-   "name": "NxTireFunctionDesc.cpp",
+   "name": "physics/NxTireFunctionDesc.cpp",
    "functions": [
     "0x0073d8a0",
     "0x0073d8e0",
@@ -50552,7 +50427,7 @@
    "matched": 0
   },
   {
-   "name": "NxForceFieldShapeDesc.cpp",
+   "name": "physics/NxForceFieldShapeDesc.cpp",
    "functions": [
     "0x008a90b0",
     "0x008c81a0"
@@ -50562,7 +50437,7 @@
    "matched": 0
   },
   {
-   "name": "SaveGameLeaderboardData.cpp",
+   "name": "game/SaveGameLeaderboardData.cpp",
    "functions": [
     "0x00570430",
     "0x00570440",
@@ -50575,7 +50450,7 @@
    "matched": 0
   },
   {
-   "name": "MovementState.cpp",
+   "name": "game/MovementState.cpp",
    "functions": [
     "0x00588b40",
     "0x0058b5a0",
@@ -50586,7 +50461,7 @@
    "matched": 0
   },
   {
-   "name": "MorphemePersistentMemoryAllocator.cpp",
+   "name": "game/MorphemePersistentMemoryAllocator.cpp",
    "functions": [
     "0x0077f2b0",
     "0x0077f2d0",
@@ -50597,7 +50472,7 @@
    "matched": 0
   },
   {
-   "name": "Engine.cpp",
+   "name": "game/Engine.cpp",
    "functions": [
     "0x005c7db0",
     "0x00714b00",
@@ -50608,7 +50483,7 @@
    "matched": 0
   },
   {
-   "name": "PhysicsJointChooser.cpp",
+   "name": "game/PhysicsJointChooser.cpp",
    "functions": [
     "0x007d0440"
    ],
@@ -50617,7 +50492,7 @@
    "matched": 0
   },
   {
-   "name": "NxBoxForceFieldShapeDesc.cpp",
+   "name": "physics/NxBoxForceFieldShapeDesc.cpp",
    "functions": [
     "0x008a9190",
     "0x008c8190"
@@ -50627,7 +50502,7 @@
    "matched": 0
   },
   {
-   "name": "PhysicsPartChooser.cpp",
+   "name": "game/PhysicsPartChooser.cpp",
    "functions": [
     "0x007d03f0"
    ],
@@ -50636,7 +50511,7 @@
    "matched": 0
   },
   {
-   "name": "NxConvexForceFieldShapeDesc.cpp",
+   "name": "physics/NxConvexForceFieldShapeDesc.cpp",
    "functions": [
     "0x008a9250",
     "0x008c83c0"
@@ -50646,7 +50521,7 @@
    "matched": 0
   },
   {
-   "name": "NxUserAllocator.cpp",
+   "name": "physics/NxUserAllocator.cpp",
    "functions": [
     "0x00732690",
     "0x007326b0",
@@ -50657,7 +50532,7 @@
    "matched": 0
   },
   {
-   "name": "NxCapsuleForceFieldShapeDesc.cpp",
+   "name": "physics/NxCapsuleForceFieldShapeDesc.cpp",
    "functions": [
     "0x008a9210",
     "0x008c8360"
@@ -50667,7 +50542,7 @@
    "matched": 0
   },
   {
-   "name": "Effect.cpp",
+   "name": "render/Effect.cpp",
    "functions": [
     "0x005d3000",
     "0x005d3020",
@@ -50678,7 +50553,7 @@
    "matched": 0
   },
   {
-   "name": "GSysAlloc.cpp",
+   "name": "scaleform/GSysAlloc.cpp",
    "functions": [
     "0x00401040",
     "0x00401050",
@@ -50694,7 +50569,7 @@
    "matched": 0
   },
   {
-   "name": "InjectionMesh.cpp",
+   "name": "game/InjectionMesh.cpp",
    "functions": [
     "0x007778e0",
     "0x00777900"
@@ -50704,7 +50579,7 @@
    "matched": 0
   },
   {
-   "name": "logic_error.cpp",
+   "name": "game/logic_error.cpp",
    "functions": [
     "0x006f1510",
     "0x008febe0"
@@ -50714,7 +50589,7 @@
    "matched": 0
   },
   {
-   "name": "NxSpringAndDamperEffectorDesc.cpp",
+   "name": "physics/NxSpringAndDamperEffectorDesc.cpp",
    "functions": [
     "0x008a9070"
    ],
@@ -50723,7 +50598,7 @@
    "matched": 0
   },
   {
-   "name": "PCCommerceManager.cpp",
+   "name": "game/PCCommerceManager.cpp",
    "functions": [
     "0x008fa950",
     "0x008fa960",
@@ -50737,7 +50612,7 @@
    "matched": 0
   },
   {
-   "name": "NxTriangleMeshShapeDesc.cpp",
+   "name": "physics/NxTriangleMeshShapeDesc.cpp",
    "functions": [
     "0x0073d820",
     "0x00740ad0"
@@ -50747,7 +50622,7 @@
    "matched": 0
   },
   {
-   "name": "OverlordRobotSettings.cpp",
+   "name": "game/settings/OverlordRobotSettings.cpp",
    "functions": [
     "0x0044cc90"
    ],
@@ -50756,7 +50631,7 @@
    "matched": 0
   },
   {
-   "name": "SteamStatsSetter.cpp",
+   "name": "online/SteamStatsSetter.cpp",
    "functions": [
     "0x007a68b0",
     "0x007a68d0"
@@ -50766,7 +50641,7 @@
    "matched": 0
   },
   {
-   "name": "LeaderboardMenu.cpp",
+   "name": "online/LeaderboardMenu.cpp",
    "functions": [
     "0x00517580",
     "0x005175a0"
@@ -50776,7 +50651,7 @@
    "matched": 0
   },
   {
-   "name": "Campfire_FxFog.cpp",
+   "name": "render/Campfire_FxFog.cpp",
    "functions": [
     "0x005bcc70",
     "0x005bcc80",
@@ -50796,7 +50671,7 @@
    "matched": 0
   },
   {
-   "name": "D3D9Texture3d.cpp",
+   "name": "d3d9/D3D9Texture3d.cpp",
    "functions": [
     "0x005d2e50",
     "0x005d2e60",
@@ -50807,7 +50682,7 @@
    "matched": 0
   },
   {
-   "name": "Lobby2Plugin.cpp",
+   "name": "game/Lobby2Plugin.cpp",
    "functions": [
     "0x007b6560"
    ],
@@ -50816,7 +50691,7 @@
    "matched": 0
   },
   {
-   "name": "ControllerVibrationManager.cpp",
+   "name": "platform/ControllerVibrationManager.cpp",
    "functions": [
     "0x00722db0",
     "0x00722dc0",
@@ -50828,7 +50703,7 @@
    "matched": 0
   },
   {
-   "name": "NxHeightFieldShapeDesc.cpp",
+   "name": "physics/NxHeightFieldShapeDesc.cpp",
    "functions": [
     "0x0073d860",
     "0x00740c90"
@@ -50838,7 +50713,7 @@
    "matched": 0
   },
   {
-   "name": "DebugSettings.cpp",
+   "name": "game/settings/DebugSettings.cpp",
    "functions": [
     "0x0044d4c0"
    ],
@@ -50847,7 +50722,7 @@
    "matched": 0
   },
   {
-   "name": "GUIScreenBase.cpp",
+   "name": "game/ui/GUIScreenBase.cpp",
    "functions": [
     "0x00716fe0",
     "0x00716ff0",
@@ -50863,7 +50738,7 @@
    "matched": 0
   },
   {
-   "name": "NxDistanceJointDesc.cpp",
+   "name": "physics/NxDistanceJointDesc.cpp",
    "functions": [
     "0x008a9330",
     "0x008c8c70"
@@ -50873,7 +50748,7 @@
    "matched": 0
   },
   {
-   "name": "MeshLoadingJob.cpp",
+   "name": "game/MeshLoadingJob.cpp",
    "functions": [
     "0x00774c20"
    ],
@@ -50882,7 +50757,7 @@
    "matched": 0
   },
   {
-   "name": "SpriteSettings.cpp",
+   "name": "game/settings/SpriteSettings.cpp",
    "functions": [
     "0x0044d2b0"
    ],
@@ -50891,7 +50766,7 @@
    "matched": 0
   },
   {
-   "name": "ParticleComponent.cpp",
+   "name": "game/ParticleComponent.cpp",
    "functions": [
     "0x00752080",
     "0x0077da90"
@@ -50901,7 +50776,7 @@
    "matched": 0
   },
   {
-   "name": "ATL.cpp",
+   "name": "platform/ATL.cpp",
    "functions": [
     "0x005dca70"
    ],
@@ -50910,7 +50785,7 @@
    "matched": 0
   },
   {
-   "name": "ProfilesInterface.cpp",
+   "name": "game/ProfilesInterface.cpp",
    "functions": [
     "0x008fea70"
    ],
@@ -50919,7 +50794,7 @@
    "matched": 0
   },
   {
-   "name": "C_Shape.cpp",
+   "name": "physics/C_Shape.cpp",
    "functions": [
     "0x0079f0b0",
     "0x008e04b0"
@@ -50929,7 +50804,7 @@
    "matched": 0
   },
   {
-   "name": "GRefCountImpl.cpp",
+   "name": "scaleform/GRefCountImpl.cpp",
    "functions": [
     "0x005d4a90",
     "0x005ddae0"
@@ -50939,7 +50814,7 @@
    "matched": 0
   },
   {
-   "name": "RPGDropList.cpp",
+   "name": "game/RPGDropList.cpp",
    "functions": [
     "0x0057ef00"
    ],
@@ -50948,7 +50823,7 @@
    "matched": 0
   },
   {
-   "name": "PickupDropList.cpp",
+   "name": "game/PickupDropList.cpp",
    "functions": [
     "0x00588880"
    ],
@@ -50957,7 +50832,7 @@
    "matched": 0
   },
   {
-   "name": "_AFX_THREAD_STATE.cpp",
+   "name": "game/_AFX_THREAD_STATE.cpp",
    "functions": [
     "0x005d2230"
    ],
@@ -50966,7 +50841,7 @@
    "matched": 0
   },
   {
-   "name": "VertexFormat.cpp",
+   "name": "game/VertexFormat.cpp",
    "functions": [
     "0x005d36c0"
    ],
@@ -50975,7 +50850,7 @@
    "matched": 0
   },
   {
-   "name": "ThrownByRobot.cpp",
+   "name": "game/robots/ThrownByRobot.cpp",
    "functions": [
     "0x00588ca0",
     "0x00588cb0",
@@ -50986,7 +50861,7 @@
    "matched": 0
   },
   {
-   "name": "Incapacitated.cpp",
+   "name": "game/Incapacitated.cpp",
    "functions": [
     "0x00589270",
     "0x00589280",
@@ -50997,7 +50872,7 @@
    "matched": 0
   },
   {
-   "name": "GRefCountWeakSupportImpl.cpp",
+   "name": "scaleform/GRefCountWeakSupportImpl.cpp",
    "functions": [
     "0x005d4ac0"
    ],
@@ -51006,7 +50881,7 @@
    "matched": 0
   },
   {
-   "name": "ScreenShakeManager.cpp",
+   "name": "game/ScreenShakeManager.cpp",
    "functions": [
     "0x0074b680",
     "0x0074b690",
@@ -51018,7 +50893,7 @@
    "matched": 0
   },
   {
-   "name": "TextureCube.cpp",
+   "name": "game/TextureCube.cpp",
    "functions": [
     "0x005d2800",
     "0x0061b730"
@@ -51028,7 +50903,7 @@
    "matched": 0
   },
   {
-   "name": "IPoseable.cpp",
+   "name": "game/IPoseable.cpp",
    "functions": [
     "0x00751fe0",
     "0x00751ff0",
@@ -51039,7 +50914,7 @@
    "matched": 0
   },
   {
-   "name": "Somerville.cpp",
+   "name": "game/Somerville.cpp",
    "functions": [
     "0x00448420"
    ],
@@ -51048,7 +50923,7 @@
    "matched": 0
   },
   {
-   "name": "GFxLoader.cpp",
+   "name": "scaleform/GFxLoader.cpp",
    "functions": [
     "0x006a2cc0"
    ],
@@ -51057,7 +50932,7 @@
    "matched": 0
   },
   {
-   "name": "Texture3d.cpp",
+   "name": "game/Texture3d.cpp",
    "functions": [
     "0x005d27b0",
     "0x005d27c0"
@@ -51067,7 +50942,7 @@
    "matched": 0
   },
   {
-   "name": "NxEffectorDesc.cpp",
+   "name": "physics/NxEffectorDesc.cpp",
    "functions": [
     "0x008a9050",
     "0x008c8040"
@@ -51077,7 +50952,7 @@
    "matched": 0
   },
   {
-   "name": "SettingsBase.cpp",
+   "name": "game/SettingsBase.cpp",
    "functions": [
     "0x00476610"
    ],
@@ -51086,7 +50961,7 @@
    "matched": 0
   },
   {
-   "name": "BaseAchievement.cpp",
+   "name": "online/BaseAchievement.cpp",
    "functions": [
     "0x00763ef0"
    ],
@@ -51095,7 +50970,7 @@
    "matched": 0
   },
   {
-   "name": "CSVTableValue.cpp",
+   "name": "platform/CSVTableValue.cpp",
    "functions": [
     "0x00835340"
    ],
@@ -51104,7 +50979,7 @@
    "matched": 0
   },
   {
-   "name": "CSVTable.cpp",
+   "name": "platform/CSVTable.cpp",
    "functions": [
     "0x00836fa0"
    ],
@@ -51113,7 +50988,7 @@
    "matched": 0
   },
   {
-   "name": "FatboyLimbControls.cpp",
+   "name": "game/robots/FatboyLimbControls.cpp",
    "functions": [
     "0x0052ffa0",
     "0x00539640"
@@ -51123,7 +50998,7 @@
    "matched": 0
   },
   {
-   "name": "NxPlaneShapeDesc.cpp",
+   "name": "physics/NxPlaneShapeDesc.cpp",
    "functions": [
     "0x0073d7e0",
     "0x007409b0"
@@ -51133,7 +51008,7 @@
    "matched": 0
   },
   {
-   "name": "bad_alloc.cpp",
+   "name": "game/bad_alloc.cpp",
    "functions": [
     "0x007430c0"
    ],
@@ -51142,7 +51017,7 @@
    "matched": 0
   },
   {
-   "name": "MaterialLoadingJob.cpp",
+   "name": "game/MaterialLoadingJob.cpp",
    "functions": [
     "0x007752a0"
    ],
@@ -51151,7 +51026,7 @@
    "matched": 0
   },
   {
-   "name": "C_Base.cpp",
+   "name": "physics/C_Base.cpp",
    "functions": [
     "0x008de8f0",
     "0x008df5e0"
@@ -51161,7 +51036,7 @@
    "matched": 0
   },
   {
-   "name": "Texture2d.cpp",
+   "name": "game/Texture2d.cpp",
    "functions": [
     "0x005d2760"
    ],
@@ -51170,7 +51045,7 @@
    "matched": 0
   },
   {
-   "name": "MouseDevice.cpp",
+   "name": "game/MouseDevice.cpp",
    "functions": [
     "0x0072f690"
    ],
@@ -51179,7 +51054,7 @@
    "matched": 0
   },
   {
-   "name": "NxCapsuleShapeDesc.cpp",
+   "name": "physics/NxCapsuleShapeDesc.cpp",
    "functions": [
     "0x0073d7c0",
     "0x007408f0"
@@ -51189,7 +51064,7 @@
    "matched": 0
   },
   {
-   "name": "DepthStencilSurface.cpp",
+   "name": "render/DepthStencilSurface.cpp",
    "functions": [
     "0x007648b0"
    ],
@@ -51198,7 +51073,7 @@
    "matched": 0
   },
   {
-   "name": "RenderTarget2D.cpp",
+   "name": "game/RenderTarget2D.cpp",
    "functions": [
     "0x007689e0"
    ],
@@ -51207,7 +51082,7 @@
    "matched": 0
   },
   {
-   "name": "NXU_userNotify.cpp",
+   "name": "game/NXU_userNotify.cpp",
    "functions": [
     "0x007760d0",
     "0x007760e0"
@@ -51217,7 +51092,7 @@
    "matched": 0
   },
   {
-   "name": "FxListener.cpp",
+   "name": "render/FxListener.cpp",
    "functions": [
     "0x008a1210"
    ],
@@ -51226,7 +51101,7 @@
    "matched": 0
   },
   {
-   "name": "LightControlComponent.cpp",
+   "name": "game/LightControlComponent.cpp",
    "functions": [
     "0x008feb50"
    ],
@@ -51235,7 +51110,7 @@
    "matched": 0
   },
   {
-   "name": "HeapAllocator.cpp",
+   "name": "game/HeapAllocator.cpp",
    "functions": [
     "0x0083b490",
     "0x0083b4b0"
@@ -51245,7 +51120,7 @@
    "matched": 0
   },
   {
-   "name": "GFxFunctionHandler.cpp",
+   "name": "scaleform/GFxFunctionHandler.cpp",
    "functions": [
     "0x00481680"
    ],
@@ -51254,7 +51129,7 @@
    "matched": 0
   },
   {
-   "name": "FxDelegateHandler.cpp",
+   "name": "render/FxDelegateHandler.cpp",
    "functions": [
     "0x0059bc60"
    ],
@@ -51263,7 +51138,7 @@
    "matched": 0
   },
   {
-   "name": "GFxState.cpp",
+   "name": "scaleform/GFxState.cpp",
    "functions": [
     "0x00712ee0"
    ],
@@ -51272,7 +51147,7 @@
    "matched": 0
   },
   {
-   "name": "PostLoadJob.cpp",
+   "name": "game/PostLoadJob.cpp",
    "functions": [
     "0x00775690"
    ],
@@ -51281,7 +51156,7 @@
    "matched": 0
   },
   {
-   "name": "NxBoxShapeDesc.cpp",
+   "name": "physics/NxBoxShapeDesc.cpp",
    "functions": [
     "0x0073d7a0",
     "0x007407d0"
@@ -51291,7 +51166,7 @@
    "matched": 0
   },
   {
-   "name": "SomervilleMatchmaker.cpp",
+   "name": "online/SomervilleMatchmaker.cpp",
    "functions": [
     "0x00401290"
    ],
@@ -51300,7 +51175,7 @@
    "matched": 0
   },
   {
-   "name": "StatsEnumerator.cpp",
+   "name": "game/StatsEnumerator.cpp",
    "functions": [
     "0x004402c0"
    ],
@@ -51309,7 +51184,7 @@
    "matched": 0
   },
   {
-   "name": "Hashable.cpp",
+   "name": "game/Hashable.cpp",
    "functions": [
     "0x0044c140"
    ],
@@ -51318,7 +51193,7 @@
    "matched": 0
   },
   {
-   "name": "RPGItemInterface.cpp",
+   "name": "game/RPGItemInterface.cpp",
    "functions": [
     "0x0044c4f0"
    ],
@@ -51327,7 +51202,7 @@
    "matched": 0
   },
   {
-   "name": "ObjVisitor.cpp",
+   "name": "game/ObjVisitor.cpp",
    "functions": [
     "0x00480050"
    ],
@@ -51336,7 +51211,7 @@
    "matched": 0
   },
   {
-   "name": "ArrVisitor.cpp",
+   "name": "game/ArrVisitor.cpp",
    "functions": [
     "0x00480070"
    ],
@@ -51345,7 +51220,7 @@
    "matched": 0
   },
   {
-   "name": "Flash.cpp",
+   "name": "render/Flash.cpp",
    "functions": [
     "0x004815e0"
    ],
@@ -51354,7 +51229,7 @@
    "matched": 0
   },
   {
-   "name": "ICampfireActor.cpp",
+   "name": "game/ICampfireActor.cpp",
    "functions": [
     "0x004821f0"
    ],
@@ -51363,7 +51238,7 @@
    "matched": 0
   },
   {
-   "name": "GameSettings.cpp",
+   "name": "game/settings/GameSettings.cpp",
    "functions": [
     "0x0049c0c0"
    ],
@@ -51372,7 +51247,7 @@
    "matched": 0
   },
   {
-   "name": "ISpawn.cpp",
+   "name": "game/ISpawn.cpp",
    "functions": [
     "0x0056f2f0"
    ],
@@ -51381,7 +51256,7 @@
    "matched": 0
   },
   {
-   "name": "IMaterialParameter.cpp",
+   "name": "game/IMaterialParameter.cpp",
    "functions": [
     "0x00582410"
    ],
@@ -51390,7 +51265,7 @@
    "matched": 0
   },
   {
-   "name": "IFxUserData.cpp",
+   "name": "game/IFxUserData.cpp",
    "functions": [
     "0x00582840"
    ],
@@ -51399,7 +51274,7 @@
    "matched": 0
   },
   {
-   "name": "IPreviewHandler.cpp",
+   "name": "game/IPreviewHandler.cpp",
    "functions": [
     "0x00582870"
    ],
@@ -51408,7 +51283,7 @@
    "matched": 0
   },
   {
-   "name": "CallbackProcessor.cpp",
+   "name": "game/CallbackProcessor.cpp",
    "functions": [
     "0x0059c260"
    ],
@@ -51417,7 +51292,7 @@
    "matched": 0
   },
   {
-   "name": "TouchTriggerInterface.cpp",
+   "name": "game/TouchTriggerInterface.cpp",
    "functions": [
     "0x005ae5a0"
    ],
@@ -51426,7 +51301,7 @@
    "matched": 0
   },
   {
-   "name": "InputDeviceEnumerator.cpp",
+   "name": "game/InputDeviceEnumerator.cpp",
    "functions": [
     "0x005cc850"
    ],
@@ -51435,7 +51310,7 @@
    "matched": 0
   },
   {
-   "name": "IndexBuffer.cpp",
+   "name": "game/IndexBuffer.cpp",
    "functions": [
     "0x005d2270"
    ],
@@ -51444,7 +51319,7 @@
    "matched": 0
   },
   {
-   "name": "VertexBuffer.cpp",
+   "name": "game/VertexBuffer.cpp",
    "functions": [
     "0x005d23c0"
    ],
@@ -51453,7 +51328,7 @@
    "matched": 0
   },
   {
-   "name": "TitleManager.cpp",
+   "name": "game/TitleManager.cpp",
    "functions": [
     "0x007152d0"
    ],
@@ -51462,7 +51337,7 @@
    "matched": 0
   },
   {
-   "name": "HandleableBase.cpp",
+   "name": "game/HandleableBase.cpp",
    "functions": [
     "0x00720600"
    ],
@@ -51471,7 +51346,7 @@
    "matched": 0
   },
   {
-   "name": "NxUserOutputStream.cpp",
+   "name": "physics/NxUserOutputStream.cpp",
    "functions": [
     "0x00732670"
    ],
@@ -51480,7 +51355,7 @@
    "matched": 0
   },
   {
-   "name": "NxUserScheduler.cpp",
+   "name": "physics/NxUserScheduler.cpp",
    "functions": [
     "0x007327b0"
    ],
@@ -51489,7 +51364,7 @@
    "matched": 0
   },
   {
-   "name": "DebugRenderable.cpp",
+   "name": "render/DebugRenderable.cpp",
    "functions": [
     "0x00738680"
    ],
@@ -51498,7 +51373,7 @@
    "matched": 0
   },
   {
-   "name": "PhysXShapeDesc.cpp",
+   "name": "physics/PhysXShapeDesc.cpp",
    "functions": [
     "0x007420c0"
    ],
@@ -51507,7 +51382,7 @@
    "matched": 0
   },
   {
-   "name": "NxUserTriggerReport.cpp",
+   "name": "physics/NxUserTriggerReport.cpp",
    "functions": [
     "0x00747eb0"
    ],
@@ -51516,7 +51391,7 @@
    "matched": 0
   },
   {
-   "name": "Job.cpp",
+   "name": "game/Job.cpp",
    "functions": [
     "0x007752d0"
    ],
@@ -51525,7 +51400,7 @@
    "matched": 0
   },
   {
-   "name": "NxUserContactReport.cpp",
+   "name": "physics/NxUserContactReport.cpp",
    "functions": [
     "0x0077c100"
    ],
@@ -51534,7 +51409,7 @@
    "matched": 0
   },
   {
-   "name": "ErrorHandler.cpp",
+   "name": "platform/ErrorHandler.cpp",
    "functions": [
     "0x00791a40"
    ],
@@ -51543,7 +51418,7 @@
    "matched": 0
   },
   {
-   "name": "Allocator.cpp",
+   "name": "platform/Allocator.cpp",
    "functions": [
     "0x007921b0"
    ],
@@ -51552,7 +51427,7 @@
    "matched": 0
   },
   {
-   "name": "StatsCallback.cpp",
+   "name": "game/StatsCallback.cpp",
    "functions": [
     "0x007a6880"
    ],
@@ -51561,7 +51436,7 @@
    "matched": 0
   },
   {
-   "name": "SocketLayerOverride.cpp",
+   "name": "game/SocketLayerOverride.cpp",
    "functions": [
     "0x007b3a10"
    ],
@@ -51570,7 +51445,7 @@
    "matched": 0
   },
   {
-   "name": "Dispatcher.cpp",
+   "name": "game/Dispatcher.cpp",
    "functions": [
     "0x007bbec0"
    ],
@@ -51579,7 +51454,7 @@
    "matched": 0
   },
   {
-   "name": "PartChooser.cpp",
+   "name": "game/PartChooser.cpp",
    "functions": [
     "0x007cf6c0"
    ],
@@ -51588,7 +51463,7 @@
    "matched": 0
   },
   {
-   "name": "JointChooser.cpp",
+   "name": "game/JointChooser.cpp",
    "functions": [
     "0x007cf6e0"
    ],
@@ -51597,7 +51472,7 @@
    "matched": 0
   },
   {
-   "name": "NxUserRaycastReport.cpp",
+   "name": "physics/NxUserRaycastReport.cpp",
    "functions": [
     "0x007f9380"
    ],
@@ -51606,7 +51481,7 @@
    "matched": 0
   },
   {
-   "name": "IFileSystem.cpp",
+   "name": "game/IFileSystem.cpp",
    "functions": [
     "0x0082a1d0"
    ],
@@ -51615,7 +51490,7 @@
    "matched": 0
   },
   {
-   "name": "SyncFile.cpp",
+   "name": "game/SyncFile.cpp",
    "functions": [
     "0x0082b690"
    ],
@@ -51624,7 +51499,7 @@
    "matched": 0
   },
   {
-   "name": "NxuPhysicsInstantiator.cpp",
+   "name": "physics/NxuPhysicsInstantiator.cpp",
    "functions": [
     "0x008cdf20"
    ],
@@ -51633,7 +51508,7 @@
    "matched": 0
   },
   {
-   "name": "C_Query.cpp",
+   "name": "physics/C_Query.cpp",
    "functions": [
     "0x008de910"
    ],
@@ -51642,7 +51517,7 @@
    "matched": 0
   },
   {
-   "name": "NxStream.cpp",
+   "name": "physics/NxStream.cpp",
    "functions": [
     "0x008e5e30"
    ],
@@ -51651,7 +51526,7 @@
    "matched": 0
   },
   {
-   "name": "TiXmlBase.cpp",
+   "name": "game/TiXmlBase.cpp",
    "functions": [
     "0x008f2c50"
    ],
@@ -51660,7 +51535,7 @@
    "matched": 0
   },
   {
-   "name": "CameraSettings.cpp",
+   "name": "game/settings/CameraSettings.cpp",
    "functions": [
     "0x004404a0"
    ],
@@ -51669,7 +51544,7 @@
    "matched": 0
   },
   {
-   "name": "AreaOfEffectDamageSettings.cpp",
+   "name": "game/settings/AreaOfEffectDamageSettings.cpp",
    "functions": [
     "0x00441b60"
    ],
@@ -51678,7 +51553,7 @@
    "matched": 0
   },
   {
-   "name": "DispatchFunc.cpp",
+   "name": "game/DispatchFunc.cpp",
    "functions": [
     "0x00481910"
    ],
@@ -51687,7 +51562,7 @@
    "matched": 0
   },
   {
-   "name": "GUIScreen_Settings.cpp",
+   "name": "game/ui/GUIScreen_Settings.cpp",
    "functions": [
     "0x004da2a0"
    ],
@@ -51696,7 +51571,7 @@
    "matched": 0
   },
   {
-   "name": "ObjectiveType.cpp",
+   "name": "game/ObjectiveType.cpp",
    "functions": [
     "0x004e66b0"
    ],
@@ -51705,7 +51580,7 @@
    "matched": 0
   },
   {
-   "name": "ObjectiveVerb.cpp",
+   "name": "game/ObjectiveVerb.cpp",
    "functions": [
     "0x004e66d0"
    ],
@@ -51714,7 +51589,7 @@
    "matched": 0
   },
   {
-   "name": "RobotDeathEffectLoadBalancingComponent.cpp",
+   "name": "game/robots/RobotDeathEffectLoadBalancingComponent.cpp",
    "functions": [
     "0x005869f0"
    ],
@@ -51723,7 +51598,7 @@
    "matched": 0
   },
   {
-   "name": "MovementStateManager.cpp",
+   "name": "game/MovementStateManager.cpp",
    "functions": [
     "0x0058b850"
    ],
@@ -51732,7 +51607,7 @@
    "matched": 0
   },
   {
-   "name": "Objective.cpp",
+   "name": "game/Objective.cpp",
    "functions": [
     "0x0059e020"
    ],
@@ -51741,7 +51616,7 @@
    "matched": 0
   },
   {
-   "name": "OilPoolConfig.cpp",
+   "name": "game/OilPoolConfig.cpp",
    "functions": [
     "0x005a9b20"
    ],
@@ -51750,7 +51625,7 @@
    "matched": 0
   },
   {
-   "name": "IntegerProperty.cpp",
+   "name": "game/IntegerProperty.cpp",
    "functions": [
     "0x005bc4f0"
    ],
@@ -51759,7 +51634,7 @@
    "matched": 0
   },
   {
-   "name": "ImplPlatformContent.cpp",
+   "name": "game/ImplPlatformContent.cpp",
    "functions": [
     "0x005cb2c0"
    ],
@@ -51768,7 +51643,7 @@
    "matched": 0
   },
   {
-   "name": "BaseTexture.cpp",
+   "name": "render/BaseTexture.cpp",
    "functions": [
     "0x005d2730"
    ],
@@ -51777,7 +51652,7 @@
    "matched": 0
   },
   {
-   "name": "D3D9TextureCube.cpp",
+   "name": "d3d9/D3D9TextureCube.cpp",
    "functions": [
     "0x005d2ec0"
    ],
@@ -51786,7 +51661,7 @@
    "matched": 0
   },
   {
-   "name": "GUIManager.cpp",
+   "name": "scaleform/GUIManager.cpp",
    "functions": [
     "0x00712fe0"
    ],
@@ -51795,7 +51670,7 @@
    "matched": 0
   },
   {
-   "name": "LocManager.cpp",
+   "name": "game/LocManager.cpp",
    "functions": [
     "0x00716440"
    ],
@@ -51804,7 +51679,7 @@
    "matched": 0
   },
   {
-   "name": "SaveGame.cpp",
+   "name": "game/SaveGame.cpp",
    "functions": [
     "0x00729340"
    ],
@@ -51813,7 +51688,7 @@
    "matched": 0
   },
   {
-   "name": "SceneManager.cpp",
+   "name": "game/SceneManager.cpp",
    "functions": [
     "0x0072e8a0"
    ],
@@ -51822,7 +51697,7 @@
    "matched": 0
   },
   {
-   "name": "InputDevice.cpp",
+   "name": "game/InputDevice.cpp",
    "functions": [
     "0x0072f670"
    ],
@@ -51831,7 +51706,7 @@
    "matched": 0
   },
   {
-   "name": "LeaderboardManager.cpp",
+   "name": "online/LeaderboardManager.cpp",
    "functions": [
     "0x00738ed0"
    ],
@@ -51840,7 +51715,7 @@
    "matched": 0
   },
   {
-   "name": "AchievementManager.cpp",
+   "name": "online/AchievementManager.cpp",
    "functions": [
     "0x00743090"
    ],
@@ -51849,7 +51724,7 @@
    "matched": 0
   },
   {
-   "name": "MovementComponent.cpp",
+   "name": "game/MovementComponent.cpp",
    "functions": [
     "0x00751fb0"
    ],
@@ -51858,7 +51733,7 @@
    "matched": 0
   },
   {
-   "name": "DependencyComponent.cpp",
+   "name": "game/DependencyComponent.cpp",
    "functions": [
     "0x007579e0"
    ],
@@ -51867,7 +51742,7 @@
    "matched": 0
   },
   {
-   "name": "Mesh.cpp",
+   "name": "game/Mesh.cpp",
    "functions": [
     "0x0075cdd0"
    ],
@@ -51876,7 +51751,7 @@
    "matched": 0
   },
   {
-   "name": "BaseAchievementSet.cpp",
+   "name": "online/BaseAchievementSet.cpp",
    "functions": [
     "0x0075e7e0"
    ],
@@ -51885,7 +51760,7 @@
    "matched": 0
   },
   {
-   "name": "BaseGraphicsObject.cpp",
+   "name": "render/BaseGraphicsObject.cpp",
    "functions": [
     "0x00764b70"
    ],
@@ -51894,7 +51769,7 @@
    "matched": 0
   },
   {
-   "name": "MemoryAllocator.cpp",
+   "name": "game/MemoryAllocator.cpp",
    "functions": [
     "0x0077f1f0"
    ],
@@ -51903,7 +51778,7 @@
    "matched": 0
   },
   {
-   "name": "BaseListener.cpp",
+   "name": "game/BaseListener.cpp",
    "functions": [
     "0x0078e680"
    ],
@@ -51912,7 +51787,7 @@
    "matched": 0
   },
   {
-   "name": "SteamStatsGetter.cpp",
+   "name": "online/SteamStatsGetter.cpp",
    "functions": [
     "0x007a6910",
     "0x007a6920"
@@ -51922,7 +51797,7 @@
    "matched": 0
   },
   {
-   "name": "CSVFile.cpp",
+   "name": "platform/CSVFile.cpp",
    "functions": [
     "0x00836e40"
    ],
@@ -51931,7 +51806,7 @@
    "matched": 0
   },
   {
-   "name": "FxManager.cpp",
+   "name": "render/FxManager.cpp",
    "functions": [
     "0x0089ac80"
    ],
@@ -51940,7 +51815,7 @@
    "matched": 0
   },
   {
-   "name": "DuckDuck.cpp",
+   "name": "game/robots/DuckDuck.cpp",
    "functions": [
     "0x00900dd0"
    ],
@@ -51949,7 +51824,7 @@
    "matched": 0
   },
   {
-   "name": "ConvertToPhysicsChooser.cpp",
+   "name": "physics/ConvertToPhysicsChooser.cpp",
    "functions": [
     "0x00806e40"
    ],
@@ -51958,7 +51833,7 @@
    "matched": 0
   },
   {
-   "name": "NxSphereShapeDesc.cpp",
+   "name": "physics/NxSphereShapeDesc.cpp",
    "functions": [
     "0x0073d810",
     "0x00740a60"
@@ -51968,7 +51843,7 @@
    "matched": 0
   },
   {
-   "name": "GRefCountNTSImpl.cpp",
+   "name": "scaleform/GRefCountNTSImpl.cpp",
    "functions": [
     "0x005d4a70"
    ],
@@ -51977,7 +51852,7 @@
    "matched": 0
   },
   {
-   "name": "NxConvexShapeDesc.cpp",
+   "name": "physics/NxConvexShapeDesc.cpp",
    "functions": [
     "0x0073d840"
    ],
@@ -51986,7 +51861,7 @@
    "matched": 0
   },
   {
-   "name": "RemoveCallbackVisitor.cpp",
+   "name": "game/RemoveCallbackVisitor.cpp",
    "functions": [
     "0x0059c850"
    ],
@@ -51995,7 +51870,7 @@
    "matched": 0
   },
   {
-   "name": "NxRevoluteJointDesc.cpp",
+   "name": "physics/NxRevoluteJointDesc.cpp",
    "functions": [
     "0x008c8c60"
    ],
@@ -52004,7 +51879,7 @@
    "matched": 0
   },
   {
-   "name": "GUIScreen.cpp",
+   "name": "game/ui/GUIScreen.cpp",
    "functions": [
     "0x00717000",
     "0x00717010"
@@ -52014,7 +51889,7 @@
    "matched": 0
   },
   {
-   "name": "C_Node.cpp",
+   "name": "physics/C_Node.cpp",
    "functions": [
     "0x0067b860"
    ],
@@ -52023,7 +51898,7 @@
    "matched": 0
   },
   {
-   "name": "C_NameArray.cpp",
+   "name": "physics/C_NameArray.cpp",
    "functions": [
     "0x007951b0"
    ],
@@ -52032,7 +51907,7 @@
    "matched": 0
   },
   {
-   "name": "C_PhysicsMaterial.cpp",
+   "name": "physics/C_PhysicsMaterial.cpp",
    "functions": [
     "0x00795cc0"
    ],
@@ -52041,7 +51916,7 @@
    "matched": 0
   },
   {
-   "name": "C_DisableCollision.cpp",
+   "name": "physics/C_DisableCollision.cpp",
    "functions": [
     "0x007a0fa0"
    ],
@@ -52050,7 +51925,7 @@
    "matched": 0
   },
   {
-   "name": "NxFixedJointDesc.cpp",
+   "name": "physics/NxFixedJointDesc.cpp",
    "functions": [
     "0x008a92a0"
    ],
@@ -52059,7 +51934,7 @@
    "matched": 0
   },
   {
-   "name": "C_InstanceRigidConstraint.cpp",
+   "name": "physics/C_InstanceRigidConstraint.cpp",
    "functions": [
     "0x008dee40"
    ],
@@ -52068,7 +51943,7 @@
    "matched": 0
   },
   {
-   "name": "C_Param.cpp",
+   "name": "physics/C_Param.cpp",
    "functions": [
     "0x008df250"
    ],
@@ -52077,7 +51952,7 @@
    "matched": 0
   },
   {
-   "name": "C_Input.cpp",
+   "name": "physics/C_Input.cpp",
    "functions": [
     "0x008df350"
    ],
@@ -52086,7 +51961,7 @@
    "matched": 0
   },
   {
-   "name": "C_InstanceRigidBody.cpp",
+   "name": "physics/C_InstanceRigidBody.cpp",
    "functions": [
     "0x008df690"
    ],
@@ -52095,7 +51970,7 @@
    "matched": 0
   },
   {
-   "name": "C_InstancePhysicsScene.cpp",
+   "name": "physics/C_InstancePhysicsScene.cpp",
    "functions": [
     "0x008df930"
    ],
@@ -52104,7 +51979,7 @@
    "matched": 0
   },
   {
-   "name": "C_InstanceVisualScene.cpp",
+   "name": "physics/C_InstanceVisualScene.cpp",
    "functions": [
     "0x008df960"
    ],
@@ -52113,7 +51988,7 @@
    "matched": 0
   },
   {
-   "name": "PhysXOutputStream.cpp",
+   "name": "physics/PhysXOutputStream.cpp",
    "functions": [
     "0x007760c0"
    ],
@@ -52122,7 +51997,7 @@
    "matched": 0
   },
   {
-   "name": "std.cpp",
+   "name": "platform/std.cpp",
    "functions": [
     "0x0083dc37"
    ],
@@ -52131,13 +52006,138 @@
    "matched": 0
   },
   {
-   "name": "XInputDeviceEnumerator.cpp",
+   "name": "platform/XInputDeviceEnumerator.cpp",
    "functions": [
     "0x005c9fd0"
    ],
    "bytes": 3,
    "matched_bytes": 0,
    "matched": 0
+  },
+  {
+   "name": "scaleform/GSystem.cpp",
+   "functions": [
+    "0x00401110",
+    "0x00401130",
+    "0x00401140",
+    "0x004022e0",
+    "0x004026b0",
+    "0x005d4bf0",
+    "0x005d4c20"
+   ],
+   "bytes": 313,
+   "matched_bytes": 313,
+   "matched": 7
+  },
+  {
+   "name": "scaleform/GMatrix2D.cpp",
+   "functions": [
+    "0x00402340",
+    "0x005de800",
+    "0x005de8c0",
+    "0x005de8e0",
+    "0x005de990",
+    "0x005de9c0",
+    "0x005de9f0",
+    "0x005deaa0",
+    "0x005dead0",
+    "0x005deaf0",
+    "0x005deb00",
+    "0x005deb10",
+    "0x005deb30",
+    "0x005deb50",
+    "0x005deb60",
+    "0x005dec20",
+    "0x005dece0",
+    "0x005ded90",
+    "0x005dedf0",
+    "0x005def80",
+    "0x005df430"
+   ],
+   "bytes": 2529,
+   "matched_bytes": 2529,
+   "matched": 21
+  },
+  {
+   "name": "scaleform/GMatrix3D.cpp",
+   "functions": [
+    "0x00402a60",
+    "0x004031b0",
+    "0x005e56d0",
+    "0x005e5720",
+    "0x005e5920",
+    "0x005e5940",
+    "0x005e5c50",
+    "0x005e5cd0",
+    "0x005e5d50",
+    "0x005e5dd0",
+    "0x005e5e00",
+    "0x005e5e30",
+    "0x005e5ed0",
+    "0x005e5f70",
+    "0x005e5fd0",
+    "0x005e6030",
+    "0x005e60c0",
+    "0x005e6150",
+    "0x005e61b0",
+    "0x005e6210",
+    "0x005e62a0",
+    "0x005e6330",
+    "0x005e63a0",
+    "0x005e65d0",
+    "0x005e6800"
+   ],
+   "bytes": 4916,
+   "matched_bytes": 4916,
+   "matched": 25
+  },
+  {
+   "name": "scaleform/GBufferedFile.cpp",
+   "functions": [
+    "0x0063c7d0",
+    "0x0063c8c0",
+    "0x0063c930",
+    "0x0063c970",
+    "0x0063c9a0",
+    "0x0063c9f0",
+    "0x0063ca30",
+    "0x0063ca80",
+    "0x0063caf0",
+    "0x0063cb20",
+    "0x0063cb40",
+    "0x0063cc00",
+    "0x0063cce0",
+    "0x0063cd00",
+    "0x0063cd30",
+    "0x0063cd70",
+    "0x0063cdd0",
+    "0x0063ce90",
+    "0x0063d0c0",
+    "0x0063d110"
+   ],
+   "bytes": 1922,
+   "matched_bytes": 1922,
+   "matched": 20
+  },
+  {
+   "name": "scaleform/GColor.cpp",
+   "functions": [
+    "0x006c6a30",
+    "0x006c6b90",
+    "0x006c6d50",
+    "0x006c6ed0",
+    "0x006c7070",
+    "0x006c7210",
+    "0x006c73f0",
+    "0x006c74d0",
+    "0x006c75c0",
+    "0x006c7610",
+    "0x006c76d0",
+    "0x006c77f0"
+   ],
+   "bytes": 3334,
+   "matched_bytes": 3334,
+   "matched": 12
   }
  ]
 }

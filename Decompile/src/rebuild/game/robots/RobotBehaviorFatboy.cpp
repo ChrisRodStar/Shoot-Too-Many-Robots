@@ -4,7 +4,7 @@
  * in this file is byte-verified against the retail image.
  */
 
-#include "rebuild/RobotBehaviorFatboy.h"
+#include "rebuild/game/robots/RobotBehaviorFatboy.h"
 
 void *RobotBehaviorFatboy::vfunc_00(unsigned int flags) {
     sub_00533f90();

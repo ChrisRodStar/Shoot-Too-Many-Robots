@@ -75,10 +75,10 @@ def header_for(addr: str) -> tuple[str, str]:
     units = load_json(UNITS)["units"]
     for u in units:
         if addr.lower() in {a.lower() for a in u["functions"]}:
-            stem = Path(u["name"]).stem
-            h = DEC / "include/rebuild" / f"{stem}.h"
+            hdr_rel = Path(u["name"]).with_suffix(".h")
+            h = DEC / "include/rebuild" / hdr_rel
             if h.is_file():
-                return stem, h.read_text()[:1200]
+                return hdr_rel.with_suffix("").as_posix(), h.read_text()[:1200]
     return "", ""
 
 

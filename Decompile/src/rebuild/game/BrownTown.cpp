@@ -42,7 +42,7 @@
  *     faked calling convention (see vfunc_04).
  */
 
-#include "rebuild/BrownTown.h"
+#include "rebuild/game/BrownTown.h"
 
 unsigned char BrownTown::vfunc_104()
 {

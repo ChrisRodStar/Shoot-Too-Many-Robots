@@ -4,7 +4,7 @@
  * in this file is byte-verified against the retail image.
  */
 
-#include "rebuild/RobotBehaviorSixPack.h"
+#include "rebuild/game/robots/RobotBehaviorSixPack.h"
 
 void RobotBehaviorSixPack::vfunc_06() {
 }

@@ -41,7 +41,8 @@ def main() -> int:
                      "percent": round(100 * mbytes / max(1, u["bytes"]), 2)})
 
     if args.unit:
-        rows = [r for r in rows if r["unit"] == args.unit]
+        rows = [r for r in rows
+                if r["unit"] == args.unit or Path(r["unit"]).name == args.unit]
     else:
         if not args.misc:
             rows = [r for r in rows if not r["unit"].startswith("misc/")]

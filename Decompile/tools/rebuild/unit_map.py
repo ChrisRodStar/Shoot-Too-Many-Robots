@@ -58,9 +58,51 @@ def load_names() -> dict[str, str]:
     return names
 
 
+def subdir_for(cls: str) -> str:
+    """Assign an inferred class unit to a subsystem subdirectory."""
+    if cls.startswith("D3D9"):
+        return "d3d9"
+    if cls.startswith("GUIScreen"):
+        return "game/ui"
+    if cls.endswith("Settings"):
+        return "game/settings"
+    if (cls.startswith("G") and len(cls) > 1 and cls[1].isupper()
+            and not cls.startswith("GroundRobot")):
+        return "scaleform"
+    if ("Robot" in cls or cls.startswith(("BodySlam", "Fatboy"))
+            or cls == "DuckDuck"):
+        return "game/robots"
+    if (cls.startswith(("PhysX", "Nx", "C_", "Collada", "CallbackRaycast"))
+            or cls in ("ConvertToPhysicsChooser", "DynamicWorldGeometry")):
+        return "physics"
+    if (cls.startswith(("Steam", "CCallback", "CCallResult", "Achievement",
+                        "BaseAchievement", "AwardAchievement", "Leaderboard"))
+            or "Session" in cls or "Matchmaker" in cls
+            or cls == "CommerceManager"):
+        return "online"
+    if (cls.startswith(("Windows", "DirectInput", "XInput", "EnginePC",
+                        "Disk", "CSV", "BasicLogger", "FileLogger",
+                        "ErrorHandler", "MemoryWriteBuffer",
+                        "ImportMemoryWriteBuffer"))
+            or cls in ("ATL", "std", "Allocator", "FastHeapAllocator",
+                       "FreelistMemoryAllocator", "BufferedSyncFile",
+                       "ControllerVibrationManager")):
+        return "platform"
+    if (cls.startswith(("Fx", "PostProcess", "Campfire_Fx", "Debug"))
+            or cls in ("BatchRenderer", "BaseGraphicsObject", "BaseTexture",
+                       "DepthStencilSurface", "Effect", "Camera",
+                       "DirectionalLightComponent", "FlipbookComponent",
+                       "Flash", "FSCommandHandler")):
+        return "render"
+    return "game"
+
+
 def unit_for(name: str) -> str | None:
     m = re.match(r"([A-Za-z_]\w*)::", name or "")
-    return f"{m.group(1)}.cpp" if m else None
+    if not m:
+        return None
+    cls = m.group(1)
+    return f"{subdir_for(cls)}/{cls}.cpp"
 
 
 def main() -> int:

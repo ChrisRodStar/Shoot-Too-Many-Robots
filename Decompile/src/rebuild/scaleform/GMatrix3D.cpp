@@ -1,8 +1,8 @@
 #include <float.h>
 #include <math.h>
 #include <string.h>
-#include "rebuild/GMatrix2D.h"
-#include "rebuild/GMatrix3D.h"
+#include "rebuild/scaleform/GMatrix2D.h"
+#include "rebuild/scaleform/GMatrix3D.h"
 
 GMatrix3D::GMatrix3D(const GMatrix2D &m) {
     M_[0][0] = m.m[0][0];

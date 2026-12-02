@@ -6,7 +6,7 @@
 
 #include <float.h>
 
-#include "rebuild/Robot.h"
+#include "rebuild/game/robots/Robot.h"
 
 void Robot::ClientBehaviorPlayEffect(int param) {
     if (m_behavior)

@@ -1,4 +1,4 @@
-#include "rebuild/SomervilleGameApp.h"
+#include "rebuild/game/SomervilleGameApp.h"
 
 extern "C" void FUN_00416140(char);
 extern "C" void FUN_00428e50();

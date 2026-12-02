@@ -70,7 +70,7 @@ def header_type_names() -> set[str]:
     names: set[str] = set()
     if not HEADERS.is_dir():
         return names
-    for h in HEADERS.glob("*.h"):
+    for h in HEADERS.rglob("*.h"):
         text = h.read_text(errors="ignore")
         names.update(TYPE_DEF.findall(text))
         names.update(TYPEDEF.findall(text))

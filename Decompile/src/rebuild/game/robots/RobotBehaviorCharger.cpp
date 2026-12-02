@@ -4,7 +4,7 @@
  * in this file is byte-verified against the retail image.
  */
 
-#include "rebuild/RobotBehaviorCharger.h"
+#include "rebuild/game/robots/RobotBehaviorCharger.h"
 #include <math.h>
 
 /* The application singleton behind the global pointer at 0x00ad9b58; only the

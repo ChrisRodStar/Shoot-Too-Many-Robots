@@ -1,6 +1,6 @@
 #include <float.h>
 #include <math.h>
-#include "rebuild/GMatrix2D.h"
+#include "rebuild/scaleform/GMatrix2D.h"
 
 /* The shared float formatter (reached from GMatrix2D::Format and
  * GColor::Format) writes a run of values into a caller-supplied buffer:

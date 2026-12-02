@@ -4,7 +4,7 @@
  * in this file is byte-verified against the retail image.
  */
 
-#include "rebuild/RobotBehaviorBlimp.h"
+#include "rebuild/game/robots/RobotBehaviorBlimp.h"
 
 extern "C" BlimpBehaviorManager *g_behaviorManager;
 extern "C" void opDelete(void *p);

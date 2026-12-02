@@ -55,7 +55,7 @@ def unit_path(unit_name: str) -> Path:
 
 
 def header_path(unit_name: str) -> Path:
-    return HEADERS / f"{Path(unit_name).stem}.h"
+    return HEADERS / Path(unit_name).with_suffix(".h")
 
 
 def has_header(unit_name: str) -> bool:
@@ -67,7 +67,7 @@ def ensure_unit(unit_name: str) -> Path:
     path = unit_path(unit_name)
     if path.is_file():
         return path
-    stem = Path(unit_name).stem
+    hdr_rel = Path(unit_name).with_suffix(".h").as_posix()
     path.parent.mkdir(parents=True, exist_ok=True)
     lines = [
         f"/* Rebuilt unit: {unit_name}",
@@ -78,10 +78,10 @@ def ensure_unit(unit_name: str) -> Path:
         "",
     ]
     if has_header(unit_name):
-        lines.append(f'#include "rebuild/{stem}.h"')
+        lines.append(f'#include "rebuild/{hdr_rel}"')
     else:
         lines += [
-            f"/* TODO(header): create include/rebuild/{stem}.h from RTTI, vtable and",
+            f"/* TODO(header): create include/rebuild/{hdr_rel} from RTTI, vtable and",
             " * this-offset evidence before adding member functions. Private layouts",
             " * are allowed only while the shared header does not exist (Q5 flag). */",
         ]

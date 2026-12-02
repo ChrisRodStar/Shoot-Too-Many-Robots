@@ -102,9 +102,9 @@ def rebalance() -> dict:
 
 
 def allowed_paths(unit: str) -> list[str]:
-    stem = Path(unit).stem
+    hdr = Path(unit).with_suffix(".h").as_posix()
     return [f"Decompile/src/rebuild/{unit}",
-            f"Decompile/include/rebuild/{stem}.h"]
+            f"Decompile/include/rebuild/{hdr}"]
 
 
 def assign(number: int, unit: str, thread_id: str = "") -> dict:

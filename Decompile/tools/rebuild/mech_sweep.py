@@ -152,7 +152,9 @@ def sweep(addr: str, plan: dict, flags: str, jobs: int = 4) -> str | None:
     (shadow / "rebuild").mkdir(parents=True, exist_ok=True)
     work.mkdir(parents=True, exist_ok=True)
     stem = plan["stem"]
-    (shadow / "rebuild" / f"{stem}.h").write_text(plan["shadow_header"])
+    shadow_hdr = shadow / "rebuild" / f"{stem}.h"
+    shadow_hdr.parent.mkdir(parents=True, exist_ok=True)
+    shadow_hdr.write_text(plan["shadow_header"])
 
     base = work / f"{short}_member.c"
     base.write_text(plan["source"])

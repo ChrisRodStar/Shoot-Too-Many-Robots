@@ -12,7 +12,7 @@
       "address": "0x00401110",
       "size": 27,
       "symbol": "??0GSystem@@QAE@ABUHeapDesc@GMemoryHeap@@PAVGSysAlloc@@@Z",
-      "source": "src/rebuild/GSystem.cpp",
+      "source": "src/rebuild/scaleform/GSystem.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -21,7 +21,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "GSystem.cpp",
+      "unit": "scaleform/GSystem.cpp",
       "relocations": {
         "?Init@GSystem@@SAXABUHeapDesc@GMemoryHeap@@PAVGSysAlloc@@@Z": "0x005d4bf0"
       }
@@ -30,7 +30,7 @@
       "address": "0x00401130",
       "size": 5,
       "symbol": "??1GSystem@@QAE@XZ",
-      "source": "src/rebuild/GSystem.cpp",
+      "source": "src/rebuild/scaleform/GSystem.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -39,7 +39,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "GSystem.cpp",
+      "unit": "scaleform/GSystem.cpp",
       "relocations": {
         "?Destroy@GSystem@@SAXXZ": "0x005d4c20"
       }
@@ -48,7 +48,7 @@
       "address": "0x00401140",
       "size": 72,
       "symbol": "?Init@GSystem@@SAXPAVGSysAlloc@@@Z",
-      "source": "src/rebuild/GSystem.cpp",
+      "source": "src/rebuild/scaleform/GSystem.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -57,7 +57,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "GSystem.cpp",
+      "unit": "scaleform/GSystem.cpp",
       "relocations": {
         "?Init@GSystem@@SAXABUHeapDesc@GMemoryHeap@@PAVGSysAlloc@@@Z": "0x005d4bf0"
       }
@@ -66,7 +66,7 @@
       "address": "0x004022e0",
       "size": 84,
       "symbol": "??0GSystem@@QAE@PAVGSysAlloc@@@Z",
-      "source": "src/rebuild/GSystem.cpp",
+      "source": "src/rebuild/scaleform/GSystem.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -75,7 +75,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "GSystem.cpp",
+      "unit": "scaleform/GSystem.cpp",
       "relocations": {
         "?Init@GSystem@@SAXABUHeapDesc@GMemoryHeap@@PAVGSysAlloc@@@Z": "0x005d4bf0"
       }
@@ -84,7 +84,7 @@
       "address": "0x00402340",
       "size": 123,
       "symbol": "?Swap@GMatrix2D@@QAEXPAV1@@Z",
-      "source": "src/rebuild/GMatrix2D.cpp",
+      "source": "src/rebuild/scaleform/GMatrix2D.cpp",
       "kind": "swap",
       "flags": [
         "/O2",
@@ -92,13 +92,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "GMatrix2D.cpp"
+      "unit": "scaleform/GMatrix2D.cpp"
     },
     {
       "address": "0x004026b0",
       "size": 18,
       "symbol": "??_FGSystem@@QAEXXZ",
-      "source": "src/rebuild/GSystem.cpp",
+      "source": "src/rebuild/scaleform/GSystem.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -107,7 +107,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "GSystem.cpp",
+      "unit": "scaleform/GSystem.cpp",
       "relocations": {
         "?InitSystemSingleton@?$GSysAlloc_SingletonSupport@VGSysAllocWinAPI@@@@SAPAVGSysAlloc@@XZ": "0x004023c0",
         "??0GSystem@@QAE@PAVGSysAlloc@@@Z": "0x004022e0"
@@ -117,7 +117,7 @@
       "address": "0x00402a60",
       "size": 73,
       "symbol": "?Transform@GMatrix3D@@QBEXPAU?$GPoint@M@@ABU2@@Z",
-      "source": "src/rebuild/GMatrix3D.cpp",
+      "source": "src/rebuild/scaleform/GMatrix3D.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -125,13 +125,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "GMatrix3D.cpp"
+      "unit": "scaleform/GMatrix3D.cpp"
     },
     {
       "address": "0x004031b0",
       "size": 118,
       "symbol": "?Transform@GMatrix3D@@QBEXPAV?$GPoint3@M@@ABV2@@Z",
-      "source": "src/rebuild/GMatrix3D.cpp",
+      "source": "src/rebuild/scaleform/GMatrix3D.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -139,13 +139,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "GMatrix3D.cpp"
+      "unit": "scaleform/GMatrix3D.cpp"
     },
     {
       "address": "0x004287d0",
       "size": 18,
       "symbol": "?ClientUpdateQoSConnections@SomervilleGameApp@@QAEXXZ",
-      "source": "src/rebuild/SomervilleGameApp.cpp",
+      "source": "src/rebuild/game/SomervilleGameApp.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -153,7 +153,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "SomervilleGameApp.cpp",
+      "unit": "game/SomervilleGameApp.cpp",
       "relocations": {
         "?DAT_00ada020@@3PAXA": "0x00ada020"
       }
@@ -162,7 +162,7 @@
       "address": "0x00428850",
       "size": 5,
       "symbol": "?vfunc_30@SomervilleGameApp@@QAEXXZ",
-      "source": "src/rebuild/SomervilleGameApp.cpp",
+      "source": "src/rebuild/game/SomervilleGameApp.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -170,13 +170,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "SomervilleGameApp.cpp"
+      "unit": "game/SomervilleGameApp.cpp"
     },
     {
       "address": "0x00428990",
       "size": 33,
       "symbol": "?vfunc_16@SomervilleGameApp@@QAEXMI@Z",
-      "source": "src/rebuild/SomervilleGameApp.cpp",
+      "source": "src/rebuild/game/SomervilleGameApp.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -184,7 +184,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "SomervilleGameApp.cpp",
+      "unit": "game/SomervilleGameApp.cpp",
       "relocations": {
         "?SetAim@AimTarget@@QAEXDMI@Z": "0x004b2f10"
       }
@@ -193,7 +193,7 @@
       "address": "0x004289c0",
       "size": 33,
       "symbol": "?vfunc_17@SomervilleGameApp@@QAEXMI@Z",
-      "source": "src/rebuild/SomervilleGameApp.cpp",
+      "source": "src/rebuild/game/SomervilleGameApp.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -201,7 +201,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "SomervilleGameApp.cpp",
+      "unit": "game/SomervilleGameApp.cpp",
       "relocations": {
         "?SetAim@AimTarget@@QAEXDMI@Z": "0x004b2f10"
       }
@@ -210,7 +210,7 @@
       "address": "0x00428a40",
       "size": 9,
       "symbol": "?vfunc_20@SomervilleGameApp@@QAEXXZ",
-      "source": "src/rebuild/SomervilleGameApp.cpp",
+      "source": "src/rebuild/game/SomervilleGameApp.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -218,13 +218,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "SomervilleGameApp.cpp"
+      "unit": "game/SomervilleGameApp.cpp"
     },
     {
       "address": "0x00428a50",
       "size": 6,
       "symbol": "?vfunc_21@SomervilleGameApp@@QAEXXZ",
-      "source": "src/rebuild/SomervilleGameApp.cpp",
+      "source": "src/rebuild/game/SomervilleGameApp.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -232,13 +232,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "SomervilleGameApp.cpp"
+      "unit": "game/SomervilleGameApp.cpp"
     },
     {
       "address": "0x00428eb0",
       "size": 6,
       "symbol": "?ClientWaitInProgress@SomervilleGameApp@@QAEXXZ",
-      "source": "src/rebuild/SomervilleGameApp.cpp",
+      "source": "src/rebuild/game/SomervilleGameApp.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -246,13 +246,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "SomervilleGameApp.cpp"
+      "unit": "game/SomervilleGameApp.cpp"
     },
     {
       "address": "0x00428fb0",
       "size": 39,
       "symbol": "?ClientReceivePlayerCountForGameplayInitialization@SomervilleGameApp@@QAEXI@Z",
-      "source": "src/rebuild/SomervilleGameApp.cpp",
+      "source": "src/rebuild/game/SomervilleGameApp.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -260,7 +260,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "SomervilleGameApp.cpp",
+      "unit": "game/SomervilleGameApp.cpp",
       "relocations": {
         "?NotifyPlayerCount@SessionEventSource@@QAEXH@Z": "0x0071d9f0",
         "?DAT_00af298c@@3PAXA": "0x00af298c"
@@ -270,7 +270,7 @@
       "address": "0x0042a190",
       "size": 27,
       "symbol": "?vfunc_05@SomervilleGameApp@@QAEXM@Z",
-      "source": "src/rebuild/SomervilleGameApp.cpp",
+      "source": "src/rebuild/game/SomervilleGameApp.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -278,7 +278,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "SomervilleGameApp.cpp",
+      "unit": "game/SomervilleGameApp.cpp",
       "relocations": {
         "?SetDistance@VisibilityList@@QAEXM@Z": "0x00736aa0",
         "?DAT_00af2418@@3PAXA": "0x00af2418"
@@ -288,7 +288,7 @@
       "address": "0x0042ac50",
       "size": 5,
       "symbol": "?ClientExitToLobby@SomervilleGameApp@@QAEXXZ",
-      "source": "src/rebuild/SomervilleGameApp.cpp",
+      "source": "src/rebuild/game/SomervilleGameApp.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -296,13 +296,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "SomervilleGameApp.cpp"
+      "unit": "game/SomervilleGameApp.cpp"
     },
     {
       "address": "0x0042b400",
       "size": 43,
       "symbol": "?vfunc_24@SomervilleGameApp@@QAEXH@Z",
-      "source": "src/rebuild/SomervilleGameApp.cpp",
+      "source": "src/rebuild/game/SomervilleGameApp.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -310,7 +310,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "SomervilleGameApp.cpp",
+      "unit": "game/SomervilleGameApp.cpp",
       "relocations": {
         "?IsActive@GlobalState@@QAE_NXZ": "0x00717710",
         "?DAT_00af27a0@@3PAXA": "0x00af27a0"
@@ -320,7 +320,7 @@
       "address": "0x0042b5f0",
       "size": 23,
       "symbol": "?vfunc_29@SomervilleGameApp@@QAEHI@Z",
-      "source": "src/rebuild/SomervilleGameApp.cpp",
+      "source": "src/rebuild/game/SomervilleGameApp.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -328,7 +328,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "SomervilleGameApp.cpp",
+      "unit": "game/SomervilleGameApp.cpp",
       "relocations": {
         "?GetY@GridCell@@QAEHXZ": "0x0049f0a0"
       }
@@ -337,7 +337,7 @@
       "address": "0x0042b610",
       "size": 58,
       "symbol": "?vfunc_23@SomervilleGameApp@@QAEHH@Z",
-      "source": "src/rebuild/SomervilleGameApp.cpp",
+      "source": "src/rebuild/game/SomervilleGameApp.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -345,7 +345,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "SomervilleGameApp.cpp",
+      "unit": "game/SomervilleGameApp.cpp",
       "relocations": {
         "?GetX@GridCell@@QAEHXZ": "0x0049f140",
         "?GetY@GridCell@@QAEHXZ": "0x0049f0a0",
@@ -356,7 +356,7 @@
       "address": "0x0042c4c0",
       "size": 17,
       "symbol": "?vfunc_09@SomervilleGameApp@@QAEXXZ",
-      "source": "src/rebuild/SomervilleGameApp.cpp",
+      "source": "src/rebuild/game/SomervilleGameApp.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -364,13 +364,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "SomervilleGameApp.cpp"
+      "unit": "game/SomervilleGameApp.cpp"
     },
     {
       "address": "0x0042dcf0",
       "size": 42,
       "symbol": "?vfunc_11@SomervilleGameApp@@QAEXXZ",
-      "source": "src/rebuild/SomervilleGameApp.cpp",
+      "source": "src/rebuild/game/SomervilleGameApp.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -378,7 +378,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "SomervilleGameApp.cpp",
+      "unit": "game/SomervilleGameApp.cpp",
       "relocations": {
         "?IsPresent@InputDevice@@QAE_NXZ": "0x00714e50"
       }
@@ -387,7 +387,7 @@
       "address": "0x0043fbd0",
       "size": 15,
       "symbol": "?ClientLevelCompleted@SomervilleGameApp@@QAEXD@Z",
-      "source": "src/rebuild/SomervilleGameApp.cpp",
+      "source": "src/rebuild/game/SomervilleGameApp.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -395,13 +395,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "SomervilleGameApp.cpp"
+      "unit": "game/SomervilleGameApp.cpp"
     },
     {
       "address": "0x00447fe0",
       "size": 7,
       "symbol": "?vfunc_14@SomervilleGameApp@@QAEMXZ",
-      "source": "src/rebuild/SomervilleGameApp.cpp",
+      "source": "src/rebuild/game/SomervilleGameApp.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -409,13 +409,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "SomervilleGameApp.cpp"
+      "unit": "game/SomervilleGameApp.cpp"
     },
     {
       "address": "0x004822f0",
       "size": 64,
       "symbol": "?vfunc_01@PlayerActor@@QAE_NXZ",
-      "source": "src/rebuild/Player.cpp",
+      "source": "src/rebuild/game/Player.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -423,7 +423,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Player.cpp",
+      "unit": "game/Player.cpp",
       "relocations": {
         "?FUN_00717710@PlayerCallees@@QAE_NXZ": "0x00717710",
         "_g_obj_af27a0": "0x00af27a0",
@@ -435,7 +435,7 @@
       "address": "0x00482330",
       "size": 34,
       "symbol": "?vfunc_02@PlayerActor@@QAEXXZ",
-      "source": "src/rebuild/Player.cpp",
+      "source": "src/rebuild/game/Player.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -443,7 +443,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Player.cpp",
+      "unit": "game/Player.cpp",
       "relocations": {
         "?FUN_00717710@PlayerCallees@@QAE_NXZ": "0x00717710",
         "_g_obj_af27a0": "0x00af27a0"
@@ -453,7 +453,7 @@
       "address": "0x00482390",
       "size": 33,
       "symbol": "?vfunc_05@PlayerActor@@QAEXPBM@Z",
-      "source": "src/rebuild/Player.cpp",
+      "source": "src/rebuild/game/Player.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -461,13 +461,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Player.cpp"
+      "unit": "game/Player.cpp"
     },
     {
       "address": "0x004823c0",
       "size": 20,
       "symbol": "?vfunc_08@PlayerActor@@QAEPAVPlayerOwnerComponent@@XZ",
-      "source": "src/rebuild/Player.cpp",
+      "source": "src/rebuild/game/Player.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -475,13 +475,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Player.cpp"
+      "unit": "game/Player.cpp"
     },
     {
       "address": "0x004823e0",
       "size": 7,
       "symbol": "?vfunc_12@PlayerActor@@QAEHXZ",
-      "source": "src/rebuild/Player.cpp",
+      "source": "src/rebuild/game/Player.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -489,13 +489,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Player.cpp"
+      "unit": "game/Player.cpp"
     },
     {
       "address": "0x004823f0",
       "size": 13,
       "symbol": "?vfunc_13@PlayerActor@@QAEXH@Z",
-      "source": "src/rebuild/Player.cpp",
+      "source": "src/rebuild/game/Player.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -503,13 +503,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Player.cpp"
+      "unit": "game/Player.cpp"
     },
     {
       "address": "0x00482400",
       "size": 1,
       "symbol": "?vfunc_10@PlayerActor@@QAEXXZ",
-      "source": "src/rebuild/Player.cpp",
+      "source": "src/rebuild/game/Player.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -517,13 +517,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Player.cpp"
+      "unit": "game/Player.cpp"
     },
     {
       "address": "0x004824b0",
       "size": 140,
       "symbol": "?vfunc_15@PlayerActor@@QAEXHH@Z",
-      "source": "src/rebuild/Player.cpp",
+      "source": "src/rebuild/game/Player.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -531,7 +531,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Player.cpp",
+      "unit": "game/Player.cpp",
       "relocations": {
         "?FUN_0073dcb0@PlayerCallees@@QAEXH@Z": "0x0073dcb0"
       }
@@ -540,7 +540,7 @@
       "address": "0x00482660",
       "size": 131,
       "symbol": "?CompletedPunchManyBullets@Player@@QAEXXZ",
-      "source": "src/rebuild/Player.cpp",
+      "source": "src/rebuild/game/Player.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -548,7 +548,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Player.cpp",
+      "unit": "game/Player.cpp",
       "relocations": {
         "_g_obj_af27a0": "0x00af27a0",
         "_g_player_16b_adaaa0": "0x00adaaa0",
@@ -562,7 +562,7 @@
       "address": "0x00482730",
       "size": 33,
       "symbol": "?ClientReceiveLevelStats@Player@@QAEXVPlayerLevelStats@@@Z",
-      "source": "src/rebuild/Player.cpp",
+      "source": "src/rebuild/game/Player.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -570,7 +570,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Player.cpp",
+      "unit": "game/Player.cpp",
       "relocations": {
         "??1PlayerLevelStats@@QAE@XZ": "0x004ec2e0"
       }
@@ -579,7 +579,7 @@
       "address": "0x00482820",
       "size": 5,
       "symbol": "?vfunc_42@Player@@QAEXXZ",
-      "source": "src/rebuild/Player.cpp",
+      "source": "src/rebuild/game/Player.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -587,7 +587,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Player.cpp",
+      "unit": "game/Player.cpp",
       "relocations": {
         "?vfunc_42@PlayerCharacter@@QAEXXZ": "0x004f0650"
       }
@@ -596,7 +596,7 @@
       "address": "0x004828f0",
       "size": 116,
       "symbol": "?vfunc_54@Player@@QAEMH@Z",
-      "source": "src/rebuild/Player.cpp",
+      "source": "src/rebuild/game/Player.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -604,7 +604,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Player.cpp",
+      "unit": "game/Player.cpp",
       "relocations": {
         "?Get@PlayerStats@@QAEMH@Z": "0x005921b0"
       }
@@ -613,7 +613,7 @@
       "address": "0x00482980",
       "size": 14,
       "symbol": "?vfunc_55@Player@@QAEMXZ",
-      "source": "src/rebuild/Player.cpp",
+      "source": "src/rebuild/game/Player.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -621,7 +621,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Player.cpp",
+      "unit": "game/Player.cpp",
       "relocations": {
         "?Get@PlayerStats@@QAEMH@Z": "0x005921b0"
       }
@@ -630,7 +630,7 @@
       "address": "0x00482990",
       "size": 14,
       "symbol": "?vfunc_57@Player@@QAEMXZ",
-      "source": "src/rebuild/Player.cpp",
+      "source": "src/rebuild/game/Player.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -638,7 +638,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Player.cpp",
+      "unit": "game/Player.cpp",
       "relocations": {
         "?Get@PlayerStats@@QAEMH@Z": "0x005921b0"
       }
@@ -647,7 +647,7 @@
       "address": "0x004829a0",
       "size": 28,
       "symbol": "?vfunc_56@Player@@QAEHXZ",
-      "source": "src/rebuild/Player.cpp",
+      "source": "src/rebuild/game/Player.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -655,7 +655,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Player.cpp",
+      "unit": "game/Player.cpp",
       "relocations": {
         "?GetKind@PlayerEquipped@@QAEHXZ": "0x00588af0"
       }
@@ -664,7 +664,7 @@
       "address": "0x004829c0",
       "size": 14,
       "symbol": "?vfunc_58@Player@@QAEMXZ",
-      "source": "src/rebuild/Player.cpp",
+      "source": "src/rebuild/game/Player.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -672,7 +672,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Player.cpp",
+      "unit": "game/Player.cpp",
       "relocations": {
         "?Get@PlayerStats@@QAEMH@Z": "0x005921b0"
       }
@@ -681,7 +681,7 @@
       "address": "0x004831d0",
       "size": 79,
       "symbol": "?ClientSetTeleportPosition@Player@@QAEXUPlayerVec3@@D@Z",
-      "source": "src/rebuild/Player.cpp",
+      "source": "src/rebuild/game/Player.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -689,7 +689,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Player.cpp",
+      "unit": "game/Player.cpp",
       "relocations": {
         "_g_global_ptr": "0x00ad9b58",
         "?FUN_00720860@PlayerCallees@@QAEXPAUPlayerVec3@@@Z": "0x00720860",
@@ -701,7 +701,7 @@
       "address": "0x004832a0",
       "size": 215,
       "symbol": "?RemoteTeleportComplete@Player@@QAEXXZ",
-      "source": "src/rebuild/Player.cpp",
+      "source": "src/rebuild/game/Player.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -709,7 +709,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Player.cpp",
+      "unit": "game/Player.cpp",
       "relocations": {
         "_g_obj_af27a0": "0x00af27a0",
         "?FUN_00717710@PlayerCallees@@QAE_NXZ": "0x00717710",
@@ -726,7 +726,7 @@
       "address": "0x004833c0",
       "size": 11,
       "symbol": "?vfunc_114@Player@@QAEXXZ",
-      "source": "src/rebuild/Player.cpp",
+      "source": "src/rebuild/game/Player.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -734,13 +734,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Player.cpp"
+      "unit": "game/Player.cpp"
     },
     {
       "address": "0x004833d0",
       "size": 22,
       "symbol": "?vfunc_87@Player@@QAE_NXZ",
-      "source": "src/rebuild/Player.cpp",
+      "source": "src/rebuild/game/Player.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -748,7 +748,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Player.cpp",
+      "unit": "game/Player.cpp",
       "relocations": {
         "?GetKind@PlayerEquipped@@QAEHXZ": "0x00588af0"
       }
@@ -757,7 +757,7 @@
       "address": "0x004833f0",
       "size": 13,
       "symbol": "?vfunc_89@Player@@QAEMXZ",
-      "source": "src/rebuild/Player.cpp",
+      "source": "src/rebuild/game/Player.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -765,13 +765,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Player.cpp"
+      "unit": "game/Player.cpp"
     },
     {
       "address": "0x00483400",
       "size": 22,
       "symbol": "?vfunc_90@Player@@QAEMXZ",
-      "source": "src/rebuild/Player.cpp",
+      "source": "src/rebuild/game/Player.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -779,7 +779,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Player.cpp",
+      "unit": "game/Player.cpp",
       "relocations": {
         "?GetKind@PlayerEquipped@@QAEHXZ": "0x00588af0"
       }
@@ -788,7 +788,7 @@
       "address": "0x004834d0",
       "size": 6,
       "symbol": "?vfunc_84@Player@@QAEXXZ",
-      "source": "src/rebuild/Player.cpp",
+      "source": "src/rebuild/game/Player.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -796,13 +796,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Player.cpp"
+      "unit": "game/Player.cpp"
     },
     {
       "address": "0x004835d0",
       "size": 63,
       "symbol": "?vfunc_63@Player@@QAEXHM@Z",
-      "source": "src/rebuild/Player.cpp",
+      "source": "src/rebuild/game/Player.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -810,7 +810,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Player.cpp",
+      "unit": "game/Player.cpp",
       "relocations": {
         "?GetKind@PlayerEquipped@@QAEHXZ": "0x00588af0",
         "?FUN_004ef9f0@PlayerCallees@@QAEXHM@Z": "0x004ef9f0"
@@ -820,7 +820,7 @@
       "address": "0x00483610",
       "size": 83,
       "symbol": "?vfunc_16@Player@@QAEXPAVPlayerOwner@@HHHHHH@Z",
-      "source": "src/rebuild/Player.cpp",
+      "source": "src/rebuild/game/Player.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -828,7 +828,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Player.cpp",
+      "unit": "game/Player.cpp",
       "relocations": {
         "?GetObj@PlayerEquipped@@QAEPAVPlayerEquippedObj@@XZ": "0x00589350"
       }
@@ -837,7 +837,7 @@
       "address": "0x00483920",
       "size": 53,
       "symbol": "?vfunc_96@Player@@QAEHPAHD@Z",
-      "source": "src/rebuild/Player.cpp",
+      "source": "src/rebuild/game/Player.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -845,13 +845,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Player.cpp"
+      "unit": "game/Player.cpp"
     },
     {
       "address": "0x00483960",
       "size": 33,
       "symbol": "?vfunc_36@Player@@QAEXPAVPlayerMoveMessage@@@Z",
-      "source": "src/rebuild/Player.cpp",
+      "source": "src/rebuild/game/Player.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -859,13 +859,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Player.cpp"
+      "unit": "game/Player.cpp"
     },
     {
       "address": "0x00483ad0",
       "size": 12,
       "symbol": "?vfunc_44@Player@@QAEHXZ",
-      "source": "src/rebuild/Player.cpp",
+      "source": "src/rebuild/game/Player.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -873,13 +873,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Player.cpp"
+      "unit": "game/Player.cpp"
     },
     {
       "address": "0x00483ae0",
       "size": 12,
       "symbol": "?vfunc_45@Player@@QAEHXZ",
-      "source": "src/rebuild/Player.cpp",
+      "source": "src/rebuild/game/Player.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -887,13 +887,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Player.cpp"
+      "unit": "game/Player.cpp"
     },
     {
       "address": "0x00483f30",
       "size": 41,
       "symbol": "?vfunc_73@Player@@QAEXPAM0@Z",
-      "source": "src/rebuild/Player.cpp",
+      "source": "src/rebuild/game/Player.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -901,7 +901,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Player.cpp",
+      "unit": "game/Player.cpp",
       "relocations": {
         "?Get@PlayerStats@@QAEMH@Z": "0x005921b0"
       }
@@ -910,7 +910,7 @@
       "address": "0x00484010",
       "size": 89,
       "symbol": "?vfunc_50@Player@@QAEXH@Z",
-      "source": "src/rebuild/Player.cpp",
+      "source": "src/rebuild/game/Player.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -918,13 +918,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Player.cpp"
+      "unit": "game/Player.cpp"
     },
     {
       "address": "0x00484070",
       "size": 53,
       "symbol": "?vfunc_51@Player@@QAEXXZ",
-      "source": "src/rebuild/Player.cpp",
+      "source": "src/rebuild/game/Player.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -932,7 +932,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Player.cpp",
+      "unit": "game/Player.cpp",
       "relocations": {
         "?FUN_004f1f90@PlayerCallees@@QAEPAXXZ": "0x004f1f90",
         "?FUN_0058b920@PlayerCallees@@QAEPAXXZ": "0x0058b920",
@@ -944,7 +944,7 @@
       "address": "0x004840b0",
       "size": 136,
       "symbol": "?vfunc_52@Player@@QAEXH@Z",
-      "source": "src/rebuild/Player.cpp",
+      "source": "src/rebuild/game/Player.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -952,7 +952,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Player.cpp",
+      "unit": "game/Player.cpp",
       "relocations": {
         "_g_global_ptr": "0x00ad9b58",
         "?FUN_004abc00@PlayerCallees@@QAEXPAX@Z": "0x004abc00"
@@ -962,7 +962,7 @@
       "address": "0x00484140",
       "size": 16,
       "symbol": "?vfunc_49@Player@@QAEXH@Z",
-      "source": "src/rebuild/Player.cpp",
+      "source": "src/rebuild/game/Player.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -970,13 +970,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Player.cpp"
+      "unit": "game/Player.cpp"
     },
     {
       "address": "0x00484850",
       "size": 12,
       "symbol": "?vfunc_40@Player@@QAEXXZ",
-      "source": "src/rebuild/Player.cpp",
+      "source": "src/rebuild/game/Player.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -984,7 +984,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Player.cpp",
+      "unit": "game/Player.cpp",
       "relocations": {
         "?Toggle@PlayerComponent164@@QAEXXZ": "0x00716c20",
         "?vfunc_42@PlayerCharacter@@UAEXXZ": "0x004f0650",
@@ -996,7 +996,7 @@
       "address": "0x00484900",
       "size": 11,
       "symbol": "?vfunc_93@Player@@QAEIXZ",
-      "source": "src/rebuild/Player.cpp",
+      "source": "src/rebuild/game/Player.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -1004,7 +1004,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Player.cpp",
+      "unit": "game/Player.cpp",
       "relocations": {
         "?GetKind@PlayerEquipped@@QAEHXZ": "0x00588af0",
         "?GetObjectFlags@PlayerCharacter@@QAEIXZ": "0x004f02d0"
@@ -1014,7 +1014,7 @@
       "address": "0x004849d0",
       "size": 150,
       "symbol": "?ShowLevelSelectScreen@Player@@QAEXXZ",
-      "source": "src/rebuild/Player.cpp",
+      "source": "src/rebuild/game/Player.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -1022,7 +1022,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Player.cpp",
+      "unit": "game/Player.cpp",
       "relocations": {
         "?FUN_004825e0@Player@@QAE?AUPlayer4BCopy@@XZ": "0x004825e0",
         "_gui_levelselect_select": "0x00414d50",
@@ -1039,7 +1039,7 @@
       "address": "0x00484eb0",
       "size": 184,
       "symbol": "?vfunc_16@PlayerActor@@QAEMH@Z",
-      "source": "src/rebuild/Player.cpp",
+      "source": "src/rebuild/game/Player.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -1047,7 +1047,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Player.cpp",
+      "unit": "game/Player.cpp",
       "relocations": {
         "?FUN_00720fa0@PlayerCallees@@QAEPAXH@Z": "0x00720fa0",
         "_PlayerDynamicCast": "0x0083dd6a",
@@ -1059,7 +1059,7 @@
       "address": "0x00485350",
       "size": 70,
       "symbol": "?vfunc_47@Player@@QAEXPAXH@Z",
-      "source": "src/rebuild/Player.cpp",
+      "source": "src/rebuild/game/Player.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -1067,7 +1067,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Player.cpp",
+      "unit": "game/Player.cpp",
       "relocations": {
         "?FUN_0058b920@PlayerCallees@@QAEPAXXZ": "0x0058b920",
         "?FUN_004f1f90@PlayerCallees@@QAEPAXXZ": "0x004f1f90",
@@ -1079,7 +1079,7 @@
       "address": "0x00485460",
       "size": 39,
       "symbol": "?vfunc_103@Player@@QAEHXZ",
-      "source": "src/rebuild/Player.cpp",
+      "source": "src/rebuild/game/Player.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -1087,7 +1087,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Player.cpp",
+      "unit": "game/Player.cpp",
       "relocations": {
         "?GetKind@PlayerEquipped@@QAEHXZ": "0x00588af0"
       }
@@ -1096,7 +1096,7 @@
       "address": "0x00485680",
       "size": 141,
       "symbol": "?CompletedRevive@Player@@QAEXXZ",
-      "source": "src/rebuild/Player.cpp",
+      "source": "src/rebuild/game/Player.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -1104,7 +1104,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Player.cpp",
+      "unit": "game/Player.cpp",
       "relocations": {
         "_g_obj_af27a0": "0x00af27a0",
         "?FUN_00717710@PlayerCallees@@QAE_NXZ": "0x00717710",
@@ -1118,7 +1118,7 @@
       "address": "0x00486bc0",
       "size": 128,
       "symbol": "?vfunc_37@Player@@QAEXPAVPlayerMoveMessage@@PAVPlayerMoveInfo@@@Z",
-      "source": "src/rebuild/Player.cpp",
+      "source": "src/rebuild/game/Player.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -1126,7 +1126,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Player.cpp",
+      "unit": "game/Player.cpp",
       "relocations": {
         "_g_obj_af27a0": "0x00af27a0",
         "?FUN_00717710@PlayerCallees@@QAE_NXZ": "0x00717710"
@@ -1136,7 +1136,7 @@
       "address": "0x00486c40",
       "size": 211,
       "symbol": "?PlayUseHealthPackFailEffects@Player@@QAEXXZ",
-      "source": "src/rebuild/Player.cpp",
+      "source": "src/rebuild/game/Player.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -1144,7 +1144,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Player.cpp",
+      "unit": "game/Player.cpp",
       "relocations": {
         "?FUN_004ef760@Player@@QAE?AUPlayerVec3@@XZ": "0x004ef760",
         "?FUN_004f0410@Player@@QAE?AUPlayerVec3@@XZ": "0x004f0410",
@@ -1165,7 +1165,7 @@
       "address": "0x00487500",
       "size": 48,
       "symbol": "?vfunc_14@Player@@QAEXPAVPlayerOwner@@@Z",
-      "source": "src/rebuild/Player.cpp",
+      "source": "src/rebuild/game/Player.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -1173,7 +1173,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Player.cpp",
+      "unit": "game/Player.cpp",
       "relocations": {
         "?SetEnabled@PlayerOwner@@QAEXH@Z": "0x007208e0",
         "?GetHandle@PlayerOwner@@QAEXPAH@Z": "0x00441b80"
@@ -1183,7 +1183,7 @@
       "address": "0x00487c90",
       "size": 218,
       "symbol": "?vfunc_71@Player@@QAEHXZ",
-      "source": "src/rebuild/Player.cpp",
+      "source": "src/rebuild/game/Player.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -1191,7 +1191,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Player.cpp",
+      "unit": "game/Player.cpp",
       "relocations": {
         "?FUN_00486010@Player@@QAE_NXZ": "0x00486010",
         "?GetKind@PlayerEquipped@@QAEHXZ": "0x00588af0",
@@ -1206,7 +1206,7 @@
       "address": "0x0048a060",
       "size": 90,
       "symbol": "?ClientAcknowledgeMove@Player@@QAEXG@Z",
-      "source": "src/rebuild/Player.cpp",
+      "source": "src/rebuild/game/Player.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -1214,7 +1214,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Player.cpp",
+      "unit": "game/Player.cpp",
       "relocations": {
         "_FreePlayerMoveNode": "0x00821090"
       }
@@ -1223,7 +1223,7 @@
       "address": "0x0048b280",
       "size": 124,
       "symbol": "?vfunc_04@Player@@QAEXXZ",
-      "source": "src/rebuild/Player.cpp",
+      "source": "src/rebuild/game/Player.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -1231,7 +1231,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Player.cpp",
+      "unit": "game/Player.cpp",
       "relocations": {
         "_g_player_handle_table": "0x00c0f190",
         "?vfunc_04@PlayerCharacter@@QAEXXZ": "0x004f23c0",
@@ -1243,7 +1243,7 @@
       "address": "0x0048f0f0",
       "size": 18,
       "symbol": "?ClientDetachFromRobot@Player@@QAEXHHHHHH@Z",
-      "source": "src/rebuild/Player.cpp",
+      "source": "src/rebuild/game/Player.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -1251,7 +1251,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Player.cpp",
+      "unit": "game/Player.cpp",
       "relocations": {
         "?DetachFromRobot@PlayerCharacter@@QAEXPAH0@Z": "0x0048cf20"
       }
@@ -1260,7 +1260,7 @@
       "address": "0x0048f330",
       "size": 248,
       "symbol": "?Stun@Player@@QAEXM_N@Z",
-      "source": "src/rebuild/Player.cpp",
+      "source": "src/rebuild/game/Player.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -1268,7 +1268,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Player.cpp",
+      "unit": "game/Player.cpp",
       "relocations": {
         "?GetKind@PlayerEquipped@@QAEHXZ": "0x00588af0",
         "?Detach@PlayerEquipped@@QAEXH@Z": "0x00589360",
@@ -1284,7 +1284,7 @@
       "address": "0x0048f640",
       "size": 21,
       "symbol": "?ClientPlayBuffRunningOutEffect@Player@@QAEXI@Z",
-      "source": "src/rebuild/Player.cpp",
+      "source": "src/rebuild/game/Player.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -1292,7 +1292,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Player.cpp",
+      "unit": "game/Player.cpp",
       "relocations": {
         "?Toggle@PlayerComponent164@@QAEXXZ": "0x00716c20",
         "?vfunc_42@PlayerCharacter@@UAEXXZ": "0x004f0650",
@@ -1304,7 +1304,7 @@
       "address": "0x004919f0",
       "size": 6,
       "symbol": "?ServerStartEquippingWeaponByIndex@Player@@QAEXXZ",
-      "source": "src/rebuild/Player.cpp",
+      "source": "src/rebuild/game/Player.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -1312,7 +1312,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Player.cpp",
+      "unit": "game/Player.cpp",
       "relocations": {
         "?Toggle@PlayerComponent164@@QAEXXZ": "0x00716c20",
         "?vfunc_42@PlayerCharacter@@UAEXXZ": "0x004f0650",
@@ -1324,7 +1324,7 @@
       "address": "0x00491b40",
       "size": 130,
       "symbol": "?ClearRPGItems@Player@@QAEXXZ",
-      "source": "src/rebuild/Player.cpp",
+      "source": "src/rebuild/game/Player.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -1332,7 +1332,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Player.cpp",
+      "unit": "game/Player.cpp",
       "relocations": {
         "_g_obj_af27a0": "0x00af27a0",
         "_g_player_16b_adaaa0": "0x00adaaa0",
@@ -1347,7 +1347,7 @@
       "address": "0x00496a90",
       "size": 6,
       "symbol": "?vfunc_03@Player@@QAEHXZ",
-      "source": "src/rebuild/Player.cpp",
+      "source": "src/rebuild/game/Player.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -1355,13 +1355,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Player.cpp"
+      "unit": "game/Player.cpp"
     },
     {
       "address": "0x00496aa0",
       "size": 5,
       "symbol": "?vfunc_08@Player@@QAEXXZ",
-      "source": "src/rebuild/Player.cpp",
+      "source": "src/rebuild/game/Player.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -1369,13 +1369,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Player.cpp"
+      "unit": "game/Player.cpp"
     },
     {
       "address": "0x00496ab0",
       "size": 24,
       "symbol": "?vfunc_39@Player@@QAEHXZ",
-      "source": "src/rebuild/Player.cpp",
+      "source": "src/rebuild/game/Player.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -1383,7 +1383,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Player.cpp",
+      "unit": "game/Player.cpp",
       "relocations": {
         "?GetKind@PlayerEquipped@@QAEHXZ": "0x00588af0"
       }
@@ -1392,7 +1392,7 @@
       "address": "0x00496ad0",
       "size": 10,
       "symbol": "?vfunc_64@Player@@QAEIXZ",
-      "source": "src/rebuild/Player.cpp",
+      "source": "src/rebuild/game/Player.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -1400,13 +1400,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Player.cpp"
+      "unit": "game/Player.cpp"
     },
     {
       "address": "0x00496ae0",
       "size": 7,
       "symbol": "?vfunc_98@Player@@QAEMXZ",
-      "source": "src/rebuild/Player.cpp",
+      "source": "src/rebuild/game/Player.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -1414,13 +1414,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Player.cpp"
+      "unit": "game/Player.cpp"
     },
     {
       "address": "0x00496af0",
       "size": 15,
       "symbol": "?vfunc_53@Player@@QAEHDH@Z",
-      "source": "src/rebuild/Player.cpp",
+      "source": "src/rebuild/game/Player.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -1428,13 +1428,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Player.cpp"
+      "unit": "game/Player.cpp"
     },
     {
       "address": "0x00497650",
       "size": 30,
       "symbol": "?vfunc_00@Player@@QAEPAXD@Z",
-      "source": "src/rebuild/Player.cpp",
+      "source": "src/rebuild/game/Player.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -1442,7 +1442,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Player.cpp",
+      "unit": "game/Player.cpp",
       "relocations": {
         "?Destroy@PlayerCharacter@@QAEXXZ": "0x0048aeb0",
         "FreePlayer": "0x00821090"
@@ -1452,7 +1452,7 @@
       "address": "0x004ef810",
       "size": 7,
       "symbol": "?vfunc_28@Player@@QAEMXZ",
-      "source": "src/rebuild/Player.cpp",
+      "source": "src/rebuild/game/Player.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -1460,13 +1460,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Player.cpp"
+      "unit": "game/Player.cpp"
     },
     {
       "address": "0x004ef820",
       "size": 7,
       "symbol": "?vfunc_29@Player@@QAEMXZ",
-      "source": "src/rebuild/Player.cpp",
+      "source": "src/rebuild/game/Player.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -1474,13 +1474,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Player.cpp"
+      "unit": "game/Player.cpp"
     },
     {
       "address": "0x004ef830",
       "size": 40,
       "symbol": "?vfunc_35@Character@@UAEXMMM@Z",
-      "source": "src/rebuild/Character.cpp",
+      "source": "src/rebuild/game/Character.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -1488,13 +1488,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Character.cpp"
+      "unit": "game/Character.cpp"
     },
     {
       "address": "0x004ef860",
       "size": 3,
       "symbol": "?vfunc_36@Character@@UAEXH@Z",
-      "source": "src/rebuild/Character.cpp",
+      "source": "src/rebuild/game/Character.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -1502,13 +1502,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Character.cpp"
+      "unit": "game/Character.cpp"
     },
     {
       "address": "0x004ef870",
       "size": 3,
       "symbol": "?vfunc_37@Character@@UAEXHH@Z",
-      "source": "src/rebuild/Character.cpp",
+      "source": "src/rebuild/game/Character.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -1516,13 +1516,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Character.cpp"
+      "unit": "game/Character.cpp"
     },
     {
       "address": "0x004ef880",
       "size": 3,
       "symbol": "?vfunc_40@Character@@UAE_NXZ",
-      "source": "src/rebuild/Character.cpp",
+      "source": "src/rebuild/game/Character.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -1530,13 +1530,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Character.cpp"
+      "unit": "game/Character.cpp"
     },
     {
       "address": "0x004ef890",
       "size": 43,
       "symbol": "?vfunc_47@Character@@UAEXPAUCharacterHelper58b@@H@Z",
-      "source": "src/rebuild/Character.cpp",
+      "source": "src/rebuild/game/Character.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -1544,7 +1544,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Character.cpp",
+      "unit": "game/Character.cpp",
       "relocations": {
         "?GetCount@CharacterHelper58b@@QAEHXZ": "0x0058b930",
         "?GetValue@CharacterHelper58b@@QAEHXZ": "0x0058b920",
@@ -1555,7 +1555,7 @@
       "address": "0x004ef8c0",
       "size": 3,
       "symbol": "?vfunc_50@Character@@UAEXH@Z",
-      "source": "src/rebuild/Character.cpp",
+      "source": "src/rebuild/game/Character.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -1563,13 +1563,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Character.cpp"
+      "unit": "game/Character.cpp"
     },
     {
       "address": "0x004ef8d0",
       "size": 3,
       "symbol": "?vfunc_52@Character@@UAEXH@Z",
-      "source": "src/rebuild/Character.cpp",
+      "source": "src/rebuild/game/Character.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -1577,13 +1577,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Character.cpp"
+      "unit": "game/Character.cpp"
     },
     {
       "address": "0x004efcd0",
       "size": 72,
       "symbol": "?vfunc_62@Player@@QAEXPAMM@Z",
-      "source": "src/rebuild/Player.cpp",
+      "source": "src/rebuild/game/Player.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -1591,13 +1591,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Player.cpp"
+      "unit": "game/Player.cpp"
     },
     {
       "address": "0x004efd40",
       "size": 6,
       "symbol": "?vfunc_82@Character@@UAEIXZ",
-      "source": "src/rebuild/Character.cpp",
+      "source": "src/rebuild/game/Character.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -1605,13 +1605,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Character.cpp"
+      "unit": "game/Character.cpp"
     },
     {
       "address": "0x004efd50",
       "size": 89,
       "symbol": "?vfunc_60@Character@@UAEXM@Z",
-      "source": "src/rebuild/Character.cpp",
+      "source": "src/rebuild/game/Character.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -1619,7 +1619,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Character.cpp",
+      "unit": "game/Character.cpp",
       "relocations": {
         "?g_characterGameFlow@@3PAUCharacterGameFlow@@A": "0x00af27a0",
         "?IsIdle@CharacterGameFlow@@QAE_NXZ": "0x00717710",
@@ -1630,7 +1630,7 @@
       "address": "0x004efdb0",
       "size": 3,
       "symbol": "?vfunc_87@Character@@UAE_NXZ",
-      "source": "src/rebuild/Character.cpp",
+      "source": "src/rebuild/game/Character.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -1638,13 +1638,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Character.cpp"
+      "unit": "game/Character.cpp"
     },
     {
       "address": "0x004eff20",
       "size": 162,
       "symbol": "?vfunc_85@Character@@UAEXAAUCharacterVec3@@M@Z",
-      "source": "src/rebuild/Character.cpp",
+      "source": "src/rebuild/game/Character.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -1652,7 +1652,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Character.cpp",
+      "unit": "game/Character.cpp",
       "relocations": {
         "?g_characterDefaultVec@@3PAMA": "0x00c0f124"
       }
@@ -1661,7 +1661,7 @@
       "address": "0x004f0190",
       "size": 38,
       "symbol": "?vfunc_66@Player@@QAE_NHH@Z",
-      "source": "src/rebuild/Player.cpp",
+      "source": "src/rebuild/game/Player.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -1669,7 +1669,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Player.cpp",
+      "unit": "game/Player.cpp",
       "relocations": {
         "?Set66@PlayerOwnerComponent@@QAE_NHH@Z": "0x0074e050"
       }
@@ -1678,7 +1678,7 @@
       "address": "0x004f01c0",
       "size": 38,
       "symbol": "?vfunc_68@Player@@QAE_NHH@Z",
-      "source": "src/rebuild/Player.cpp",
+      "source": "src/rebuild/game/Player.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -1686,7 +1686,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Player.cpp",
+      "unit": "game/Player.cpp",
       "relocations": {
         "?Set68@PlayerOwnerComponent@@QAE_NHH@Z": "0x0074dfc0"
       }
@@ -1695,7 +1695,7 @@
       "address": "0x004f0220",
       "size": 41,
       "symbol": "?vfunc_65@Player@@QAE_NHM@Z",
-      "source": "src/rebuild/Player.cpp",
+      "source": "src/rebuild/game/Player.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -1703,7 +1703,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Player.cpp",
+      "unit": "game/Player.cpp",
       "relocations": {
         "?Set65@PlayerOwnerComponent@@QAE_NHM@Z": "0x0074e0c0"
       }
@@ -1712,7 +1712,7 @@
       "address": "0x004f0280",
       "size": 3,
       "symbol": "?vfunc_13@Character@@UAEXHH@Z",
-      "source": "src/rebuild/Character.cpp",
+      "source": "src/rebuild/game/Character.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -1720,13 +1720,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Character.cpp"
+      "unit": "game/Character.cpp"
     },
     {
       "address": "0x004f0290",
       "size": 52,
       "symbol": "?vfunc_94@Character@@UAEXHH@Z",
-      "source": "src/rebuild/Character.cpp",
+      "source": "src/rebuild/game/Character.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -1734,7 +1734,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Character.cpp",
+      "unit": "game/Character.cpp",
       "relocations": {
         "?Call@CharacterSubC8@@QAEXHPAUCharacterVec3@@H@Z": "0x00722a50"
       }
@@ -1743,7 +1743,7 @@
       "address": "0x004f02d0",
       "size": 6,
       "symbol": "?vfunc_93@Character@@UAEHXZ",
-      "source": "src/rebuild/Character.cpp",
+      "source": "src/rebuild/game/Character.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -1751,13 +1751,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Character.cpp"
+      "unit": "game/Character.cpp"
     },
     {
       "address": "0x004f0490",
       "size": 77,
       "symbol": "?vfunc_27@Player@@QAEXH@Z",
-      "source": "src/rebuild/Player.cpp",
+      "source": "src/rebuild/game/Player.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -1765,7 +1765,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Player.cpp",
+      "unit": "game/Player.cpp",
       "relocations": {
         "?FUN_00717710@PlayerCallees@@QAE_NXZ": "0x00717710",
         "_g_obj_af27a0": "0x00af27a0",
@@ -1777,7 +1777,7 @@
       "address": "0x004f04e0",
       "size": 56,
       "symbol": "?vfunc_30@Character@@UAEXM@Z",
-      "source": "src/rebuild/Character.cpp",
+      "source": "src/rebuild/game/Character.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -1785,13 +1785,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Character.cpp"
+      "unit": "game/Character.cpp"
     },
     {
       "address": "0x004f0520",
       "size": 71,
       "symbol": "?vfunc_31@Player@@QAEXM@Z",
-      "source": "src/rebuild/Player.cpp",
+      "source": "src/rebuild/game/Player.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -1799,13 +1799,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Player.cpp"
+      "unit": "game/Player.cpp"
     },
     {
       "address": "0x004f0570",
       "size": 216,
       "symbol": "?vfunc_32@Character@@UAEXPAUCharacterDamageInfo@@@Z",
-      "source": "src/rebuild/Character.cpp",
+      "source": "src/rebuild/game/Character.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -1813,7 +1813,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Character.cpp",
+      "unit": "game/Character.cpp",
       "relocations": {
         "?g_characterGameFlow@@3PAUCharacterGameFlow@@A": "0x00af27a0",
         "?IsIdle@CharacterGameFlow@@QAE_NXZ": "0x00717710",
@@ -1826,7 +1826,7 @@
       "address": "0x004f07a0",
       "size": 53,
       "symbol": "?vfunc_16@Character@@UAEXHHHHHHH@Z",
-      "source": "src/rebuild/Character.cpp",
+      "source": "src/rebuild/game/Character.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -1834,7 +1834,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Character.cpp",
+      "unit": "game/Character.cpp",
       "relocations": {
         "?Call720fa0@CharacterOwner04@@QAEPAUCharacterDynBase@@H@Z": "0x00720fa0",
         "___RTDynamicCast": "0x0083dd6a",
@@ -1846,7 +1846,7 @@
       "address": "0x004f07e0",
       "size": 165,
       "symbol": "?vfunc_70@Player@@QAEXH@Z",
-      "source": "src/rebuild/Player.cpp",
+      "source": "src/rebuild/game/Player.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -1854,7 +1854,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Player.cpp",
+      "unit": "game/Player.cpp",
       "relocations": {
         "_g_obj_af27a0": "0x00af27a0",
         "?FUN_00717710@PlayerCallees@@QAE_NXZ": "0x00717710",
@@ -1873,7 +1873,7 @@
       "address": "0x004f0d50",
       "size": 55,
       "symbol": "?vfunc_45@Character@@UAEPAUCharacterStatic12@@XZ",
-      "source": "src/rebuild/Character.cpp",
+      "source": "src/rebuild/game/Character.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -1881,7 +1881,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Character.cpp",
+      "unit": "game/Character.cpp",
       "relocations": {
         "?$S2@?1??vfunc_45@Character@@UAEPAUCharacterStatic12@@XZ@4IA": "0x00adcd70",
         "?s_val@?1??vfunc_45@Character@@UAEPAUCharacterStatic12@@XZ@4U3@A": "0x00adcd64",
@@ -1893,7 +1893,7 @@
       "address": "0x004f1d90",
       "size": 55,
       "symbol": "?vfunc_44@Character@@UAEPAUCharacterStatic12@@XZ",
-      "source": "src/rebuild/Character.cpp",
+      "source": "src/rebuild/game/Character.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -1901,7 +1901,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Character.cpp",
+      "unit": "game/Character.cpp",
       "relocations": {
         "?$S1@?1??vfunc_44@Character@@UAEPAUCharacterStatic12@@XZ@4IA": "0x00adcd90",
         "?s_val@?1??vfunc_44@Character@@UAEPAUCharacterStatic12@@XZ@4U3@A": "0x00adcd84",
@@ -1913,7 +1913,7 @@
       "address": "0x004f1fa0",
       "size": 90,
       "symbol": "?vfunc_48@Character@@UAEXH@Z",
-      "source": "src/rebuild/Character.cpp",
+      "source": "src/rebuild/game/Character.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -1921,7 +1921,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Character.cpp",
+      "unit": "game/Character.cpp",
       "relocations": {
         "?Helper4f1990@Character@@QAEPAUCharacterObj590@@H@Z": "0x004f1990",
         "?Call590670@CharacterObj590@@QAEXH@Z": "0x00590670"
@@ -1931,7 +1931,7 @@
       "address": "0x004f2000",
       "size": 332,
       "symbol": "?vfunc_59@Character@@UAEXM@Z",
-      "source": "src/rebuild/Character.cpp",
+      "source": "src/rebuild/game/Character.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -1939,7 +1939,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Character.cpp",
+      "unit": "game/Character.cpp",
       "relocations": {
         "__imp__rand": "0x009cc4f8",
         "?Helper4f1880@Character@@QAEXXZ": "0x004f1880",
@@ -1952,7 +1952,7 @@
       "address": "0x004f2150",
       "size": 179,
       "symbol": "?vfunc_38@Character@@UAEXXZ",
-      "source": "src/rebuild/Character.cpp",
+      "source": "src/rebuild/game/Character.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -1960,7 +1960,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Character.cpp",
+      "unit": "game/Character.cpp",
       "relocations": {
         "?g_characterGameFlow@@3PAUCharacterGameFlow@@A": "0x00af27a0",
         "?IsIdle@CharacterGameFlow@@QAE_NXZ": "0x00717710",
@@ -1977,7 +1977,7 @@
       "address": "0x004f23c0",
       "size": 14,
       "symbol": "?vfunc_04@Character@@UAEXXZ",
-      "source": "src/rebuild/Character.cpp",
+      "source": "src/rebuild/game/Character.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -1985,7 +1985,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Character.cpp",
+      "unit": "game/Character.cpp",
       "relocations": {
         "?Helper4f1a20@Character@@QAEXXZ": "0x004f1a20"
       }
@@ -1994,7 +1994,7 @@
       "address": "0x004f2ec0",
       "size": 5,
       "symbol": "?vfunc_54@Character@@UAEMH@Z",
-      "source": "src/rebuild/Character.cpp",
+      "source": "src/rebuild/game/Character.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -2002,13 +2002,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Character.cpp"
+      "unit": "game/Character.cpp"
     },
     {
       "address": "0x004f2ed0",
       "size": 3,
       "symbol": "?vfunc_77@Player@@QAEMXZ",
-      "source": "src/rebuild/Player.cpp",
+      "source": "src/rebuild/game/Player.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -2016,13 +2016,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Player.cpp"
+      "unit": "game/Player.cpp"
     },
     {
       "address": "0x004f2ee0",
       "size": 27,
       "symbol": "?vfunc_72@Character@@UAEXPAHPAM1@Z",
-      "source": "src/rebuild/Character.cpp",
+      "source": "src/rebuild/game/Character.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -2030,13 +2030,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Character.cpp"
+      "unit": "game/Character.cpp"
     },
     {
       "address": "0x004f2f00",
       "size": 17,
       "symbol": "?vfunc_73@Character@@UAEXPAM0@Z",
-      "source": "src/rebuild/Character.cpp",
+      "source": "src/rebuild/game/Character.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -2044,13 +2044,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Character.cpp"
+      "unit": "game/Character.cpp"
     },
     {
       "address": "0x004f2f20",
       "size": 7,
       "symbol": "?vfunc_89@Character@@UAEMXZ",
-      "source": "src/rebuild/Character.cpp",
+      "source": "src/rebuild/game/Character.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -2058,13 +2058,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Character.cpp"
+      "unit": "game/Character.cpp"
     },
     {
       "address": "0x004f2f30",
       "size": 3,
       "symbol": "?vfunc_90@Character@@UAEMXZ",
-      "source": "src/rebuild/Character.cpp",
+      "source": "src/rebuild/game/Character.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -2072,13 +2072,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Character.cpp"
+      "unit": "game/Character.cpp"
     },
     {
       "address": "0x004f2f40",
       "size": 7,
       "symbol": "?vfunc_23@Player@@QAEMXZ",
-      "source": "src/rebuild/Player.cpp",
+      "source": "src/rebuild/game/Player.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -2086,13 +2086,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Player.cpp"
+      "unit": "game/Player.cpp"
     },
     {
       "address": "0x004f3170",
       "size": 30,
       "symbol": "??_GCharacter@@UAEPAXI@Z",
-      "source": "src/rebuild/Character.cpp",
+      "source": "src/rebuild/game/Character.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -2100,7 +2100,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Character.cpp",
+      "unit": "game/Character.cpp",
       "relocations": {
         "??1Character@@UAE@XZ": "0x004f2210",
         "??3Character@@SAXPAX@Z": "0x00821090"
@@ -2110,7 +2110,7 @@
       "address": "0x00520090",
       "size": 72,
       "symbol": "?vfunc_05@RobotBehaviorBlimp@@UAEXPAUBlimpAttacker@@HHHHHH@Z",
-      "source": "src/rebuild/RobotBehaviorBlimp.cpp",
+      "source": "src/rebuild/game/robots/RobotBehaviorBlimp.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -2118,7 +2118,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "RobotBehaviorBlimp.cpp",
+      "unit": "game/robots/RobotBehaviorBlimp.cpp",
       "relocations": {
         "?IsDisabled@BlimpBehaviorManager@@QAE_NXZ": "0x00717710",
         "g_behaviorManager": "0x00af27a0"
@@ -2128,7 +2128,7 @@
       "address": "0x005200e0",
       "size": 1,
       "symbol": "?vfunc_06@RobotBehaviorBlimp@@UAEXXZ",
-      "source": "src/rebuild/RobotBehaviorBlimp.cpp",
+      "source": "src/rebuild/game/robots/RobotBehaviorBlimp.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -2136,13 +2136,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "RobotBehaviorBlimp.cpp"
+      "unit": "game/robots/RobotBehaviorBlimp.cpp"
     },
     {
       "address": "0x00520170",
       "size": 1,
       "symbol": "?vfunc_12@RobotBehaviorBlimp@@UAEXXZ",
-      "source": "src/rebuild/RobotBehaviorBlimp.cpp",
+      "source": "src/rebuild/game/robots/RobotBehaviorBlimp.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -2150,13 +2150,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "RobotBehaviorBlimp.cpp"
+      "unit": "game/robots/RobotBehaviorBlimp.cpp"
     },
     {
       "address": "0x00520180",
       "size": 1,
       "symbol": "?vfunc_13@RobotBehaviorBlimp@@UAEXXZ",
-      "source": "src/rebuild/RobotBehaviorBlimp.cpp",
+      "source": "src/rebuild/game/robots/RobotBehaviorBlimp.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -2164,13 +2164,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "RobotBehaviorBlimp.cpp"
+      "unit": "game/robots/RobotBehaviorBlimp.cpp"
     },
     {
       "address": "0x00520190",
       "size": 39,
       "symbol": "?vfunc_19@RobotBehaviorBlimp@@UAEXH@Z",
-      "source": "src/rebuild/RobotBehaviorBlimp.cpp",
+      "source": "src/rebuild/game/robots/RobotBehaviorBlimp.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -2178,7 +2178,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "RobotBehaviorBlimp.cpp",
+      "unit": "game/robots/RobotBehaviorBlimp.cpp",
       "relocations": {
         "?IsDisabled@BlimpBehaviorManager@@QAE_NXZ": "0x00717710",
         "g_behaviorManager": "0x00af27a0"
@@ -2188,7 +2188,7 @@
       "address": "0x005201c0",
       "size": 44,
       "symbol": "?vfunc_17@RobotBehaviorBlimp@@UAEXH@Z",
-      "source": "src/rebuild/RobotBehaviorBlimp.cpp",
+      "source": "src/rebuild/game/robots/RobotBehaviorBlimp.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -2196,7 +2196,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "RobotBehaviorBlimp.cpp",
+      "unit": "game/robots/RobotBehaviorBlimp.cpp",
       "relocations": {
         "?IsDisabled@BlimpBehaviorManager@@QAE_NXZ": "0x00717710",
         "g_behaviorManager": "0x00af27a0"
@@ -2206,7 +2206,7 @@
       "address": "0x005202b0",
       "size": 40,
       "symbol": "?vfunc_26@RobotBehaviorBlimp@@UAEMXZ",
-      "source": "src/rebuild/RobotBehaviorBlimp.cpp",
+      "source": "src/rebuild/game/robots/RobotBehaviorBlimp.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -2214,13 +2214,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "RobotBehaviorBlimp.cpp"
+      "unit": "game/robots/RobotBehaviorBlimp.cpp"
     },
     {
       "address": "0x00520310",
       "size": 30,
       "symbol": "?vfunc_34@RobotBehaviorBlimp@@UAEXPBM@Z",
-      "source": "src/rebuild/RobotBehaviorBlimp.cpp",
+      "source": "src/rebuild/game/robots/RobotBehaviorBlimp.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -2228,13 +2228,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "RobotBehaviorBlimp.cpp"
+      "unit": "game/robots/RobotBehaviorBlimp.cpp"
     },
     {
       "address": "0x005226b0",
       "size": 15,
       "symbol": "?vfunc_31@RobotBehaviorBlimp@@UAEXI@Z",
-      "source": "src/rebuild/RobotBehaviorBlimp.cpp",
+      "source": "src/rebuild/game/robots/RobotBehaviorBlimp.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -2242,7 +2242,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "RobotBehaviorBlimp.cpp",
+      "unit": "game/robots/RobotBehaviorBlimp.cpp",
       "relocations": {
         "?sub_00520fc0@RobotBehaviorBlimp@@QAEXXZ": "0x00520fc0"
       }
@@ -2251,7 +2251,7 @@
       "address": "0x00525bd0",
       "size": 97,
       "symbol": "?vfunc_07@RobotBehaviorBlimp@@UAEXM@Z",
-      "source": "src/rebuild/RobotBehaviorBlimp.cpp",
+      "source": "src/rebuild/game/robots/RobotBehaviorBlimp.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -2259,7 +2259,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "RobotBehaviorBlimp.cpp",
+      "unit": "game/robots/RobotBehaviorBlimp.cpp",
       "relocations": {
         "?IsDisabled@BlimpBehaviorManager@@QAE_NXZ": "0x00717710",
         "g_behaviorManager": "0x00af27a0",
@@ -2273,7 +2273,7 @@
       "address": "0x00526150",
       "size": 24,
       "symbol": "?vfunc_21@RobotBehaviorBlimp@@UAEXPBM@Z",
-      "source": "src/rebuild/RobotBehaviorBlimp.cpp",
+      "source": "src/rebuild/game/robots/RobotBehaviorBlimp.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -2281,13 +2281,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "RobotBehaviorBlimp.cpp"
+      "unit": "game/robots/RobotBehaviorBlimp.cpp"
     },
     {
       "address": "0x00526170",
       "size": 19,
       "symbol": "?vfunc_22@RobotBehaviorBlimp@@UAEIXZ",
-      "source": "src/rebuild/RobotBehaviorBlimp.cpp",
+      "source": "src/rebuild/game/robots/RobotBehaviorBlimp.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -2295,13 +2295,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "RobotBehaviorBlimp.cpp"
+      "unit": "game/robots/RobotBehaviorBlimp.cpp"
     },
     {
       "address": "0x00526190",
       "size": 30,
       "symbol": "?vfunc_36@RobotBehaviorBlimp@@UAEXPBM@Z",
-      "source": "src/rebuild/RobotBehaviorBlimp.cpp",
+      "source": "src/rebuild/game/robots/RobotBehaviorBlimp.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -2309,13 +2309,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "RobotBehaviorBlimp.cpp"
+      "unit": "game/robots/RobotBehaviorBlimp.cpp"
     },
     {
       "address": "0x005261b0",
       "size": 10,
       "symbol": "?vfunc_38@RobotBehaviorBlimp@@UAEXH@Z",
-      "source": "src/rebuild/RobotBehaviorBlimp.cpp",
+      "source": "src/rebuild/game/robots/RobotBehaviorBlimp.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -2323,13 +2323,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "RobotBehaviorBlimp.cpp"
+      "unit": "game/robots/RobotBehaviorBlimp.cpp"
     },
     {
       "address": "0x005261c0",
       "size": 24,
       "symbol": "?vfunc_33@RobotBehaviorBlimp@@UAEXPBM@Z",
-      "source": "src/rebuild/RobotBehaviorBlimp.cpp",
+      "source": "src/rebuild/game/robots/RobotBehaviorBlimp.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -2337,13 +2337,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "RobotBehaviorBlimp.cpp"
+      "unit": "game/robots/RobotBehaviorBlimp.cpp"
     },
     {
       "address": "0x00526240",
       "size": 30,
       "symbol": "?vfunc_00@RobotBehaviorBlimp@@UAEPAXI@Z",
-      "source": "src/rebuild/RobotBehaviorBlimp.cpp",
+      "source": "src/rebuild/game/robots/RobotBehaviorBlimp.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -2351,7 +2351,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "RobotBehaviorBlimp.cpp",
+      "unit": "game/robots/RobotBehaviorBlimp.cpp",
       "relocations": {
         "?sub_00522d50@RobotBehaviorBlimp@@QAEXXZ": "0x00522d50",
         "opDelete": "0x00821090"
@@ -2361,7 +2361,7 @@
       "address": "0x00526910",
       "size": 63,
       "symbol": "?vfunc_06@RobotBehaviorCharger@@UAEXXZ",
-      "source": "src/rebuild/RobotBehaviorCharger.cpp",
+      "source": "src/rebuild/game/robots/RobotBehaviorCharger.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -2369,7 +2369,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "RobotBehaviorCharger.cpp",
+      "unit": "game/robots/RobotBehaviorCharger.cpp",
       "relocations": {
         "_g_chargerFlow": "0xaf27a0",
         "_g_brownTownApp": "0xad9b58",
@@ -2382,7 +2382,7 @@
       "address": "0x00526980",
       "size": 75,
       "symbol": "?vfunc_09@RobotBehaviorCharger@@UAEXPAMM@Z",
-      "source": "src/rebuild/RobotBehaviorCharger.cpp",
+      "source": "src/rebuild/game/robots/RobotBehaviorCharger.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -2390,7 +2390,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "RobotBehaviorCharger.cpp",
+      "unit": "game/robots/RobotBehaviorCharger.cpp",
       "relocations": {
         "?GetPosition@ChargerOwner@@QAEPAMPAM@Z": "0x560120",
         "?vfunc_55@RobotBehaviorCharger@@UAEXPAMM@Z": "0x5273c0"
@@ -2400,7 +2400,7 @@
       "address": "0x005269d0",
       "size": 48,
       "symbol": "?vfunc_26@RobotBehaviorCharger@@UAEMXZ",
-      "source": "src/rebuild/RobotBehaviorCharger.cpp",
+      "source": "src/rebuild/game/robots/RobotBehaviorCharger.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -2408,7 +2408,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "RobotBehaviorCharger.cpp",
+      "unit": "game/robots/RobotBehaviorCharger.cpp",
       "relocations": {
         "_g_chargerFlow": "0xaf27a0",
         "_g_brownTownApp": "0xad9b58",
@@ -2421,7 +2421,7 @@
       "address": "0x00526a00",
       "size": 113,
       "symbol": "?vfunc_19@RobotBehaviorCharger@@UAEXM@Z",
-      "source": "src/rebuild/RobotBehaviorCharger.cpp",
+      "source": "src/rebuild/game/robots/RobotBehaviorCharger.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -2429,7 +2429,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "RobotBehaviorCharger.cpp",
+      "unit": "game/robots/RobotBehaviorCharger.cpp",
       "relocations": {
         "_g_chargerFlow": "0xaf27a0",
         "_g_brownTownApp": "0xad9b58",
@@ -2442,7 +2442,7 @@
       "address": "0x00526d30",
       "size": 146,
       "symbol": "?vfunc_17@RobotBehaviorCharger@@UAEXH@Z",
-      "source": "src/rebuild/RobotBehaviorCharger.cpp",
+      "source": "src/rebuild/game/robots/RobotBehaviorCharger.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -2450,7 +2450,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "RobotBehaviorCharger.cpp",
+      "unit": "game/robots/RobotBehaviorCharger.cpp",
       "relocations": {
         "_g_chargerFlow": "0xaf27a0",
         "_g_brownTownApp": "0xad9b58",
@@ -2464,7 +2464,7 @@
       "address": "0x00526ee0",
       "size": 21,
       "symbol": "?vfunc_11@RobotBehaviorCharger@@UAEXXZ",
-      "source": "src/rebuild/RobotBehaviorCharger.cpp",
+      "source": "src/rebuild/game/robots/RobotBehaviorCharger.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -2472,13 +2472,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "RobotBehaviorCharger.cpp"
+      "unit": "game/robots/RobotBehaviorCharger.cpp"
     },
     {
       "address": "0x00526f00",
       "size": 10,
       "symbol": "?vfunc_12@RobotBehaviorCharger@@UAEXXZ",
-      "source": "src/rebuild/RobotBehaviorCharger.cpp",
+      "source": "src/rebuild/game/robots/RobotBehaviorCharger.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -2486,13 +2486,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "RobotBehaviorCharger.cpp"
+      "unit": "game/robots/RobotBehaviorCharger.cpp"
     },
     {
       "address": "0x00526f10",
       "size": 53,
       "symbol": "?vfunc_13@RobotBehaviorCharger@@UAEXXZ",
-      "source": "src/rebuild/RobotBehaviorCharger.cpp",
+      "source": "src/rebuild/game/robots/RobotBehaviorCharger.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -2500,7 +2500,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "RobotBehaviorCharger.cpp",
+      "unit": "game/robots/RobotBehaviorCharger.cpp",
       "relocations": {
         "_g_chargerFlow": "0xaf27a0",
         "_g_brownTownApp": "0xad9b58",
@@ -2513,7 +2513,7 @@
       "address": "0x00527b90",
       "size": 106,
       "symbol": "?vfunc_07@RobotBehaviorCharger@@UAEXM@Z",
-      "source": "src/rebuild/RobotBehaviorCharger.cpp",
+      "source": "src/rebuild/game/robots/RobotBehaviorCharger.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -2521,7 +2521,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "RobotBehaviorCharger.cpp",
+      "unit": "game/robots/RobotBehaviorCharger.cpp",
       "relocations": {
         "_g_chargerFlow": "0xaf27a0",
         "?IsIdle@ChargerGameFlow@@QAE_NXZ": "0x717710"
@@ -2531,7 +2531,7 @@
       "address": "0x00527c00",
       "size": 242,
       "symbol": "?vfunc_15@RobotBehaviorCharger@@UAEXHPAH@Z",
-      "source": "src/rebuild/RobotBehaviorCharger.cpp",
+      "source": "src/rebuild/game/robots/RobotBehaviorCharger.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -2539,7 +2539,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "RobotBehaviorCharger.cpp",
+      "unit": "game/robots/RobotBehaviorCharger.cpp",
       "relocations": {
         "_g_chargerFlow": "0x00af27a0",
         "?IsIdle@ChargerGameFlow@@QAE_NXZ": "0x00717710",
@@ -2559,7 +2559,7 @@
       "address": "0x00528360",
       "size": 24,
       "symbol": "?vfunc_35@RobotBehaviorCharger@@UAE?AURobotBehaviorChargerVec2@@XZ",
-      "source": "src/rebuild/RobotBehaviorCharger.cpp",
+      "source": "src/rebuild/game/robots/RobotBehaviorCharger.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -2567,7 +2567,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "RobotBehaviorCharger.cpp",
+      "unit": "game/robots/RobotBehaviorCharger.cpp",
       "relocations": {
         "_g_chargerVec2": "0x00c0f1c8"
       }
@@ -2576,7 +2576,7 @@
       "address": "0x00528380",
       "size": 13,
       "symbol": "?vfunc_40@RobotBehaviorCharger@@UAEXH@Z",
-      "source": "src/rebuild/RobotBehaviorCharger.cpp",
+      "source": "src/rebuild/game/robots/RobotBehaviorCharger.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -2584,13 +2584,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "RobotBehaviorCharger.cpp"
+      "unit": "game/robots/RobotBehaviorCharger.cpp"
     },
     {
       "address": "0x005283b0",
       "size": 36,
       "symbol": "??_GRobotBehaviorCharger@@UAEPAXI@Z",
-      "source": "src/rebuild/RobotBehaviorCharger.cpp",
+      "source": "src/rebuild/game/robots/RobotBehaviorCharger.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -2598,7 +2598,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "RobotBehaviorCharger.cpp",
+      "unit": "game/robots/RobotBehaviorCharger.cpp",
       "relocations": {
         "??_7RobotBehaviorCharger@@6B@": "0x9e1d2c",
         "??3@YAXPAX@Z": "0x821090",
@@ -2609,7 +2609,7 @@
       "address": "0x00530040",
       "size": 3,
       "symbol": "?vfunc_05@RobotBehaviorFatboy@@UAEXHHHHHHH@Z",
-      "source": "src/rebuild/RobotBehaviorFatboy.cpp",
+      "source": "src/rebuild/game/robots/RobotBehaviorFatboy.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -2617,13 +2617,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "RobotBehaviorFatboy.cpp"
+      "unit": "game/robots/RobotBehaviorFatboy.cpp"
     },
     {
       "address": "0x00530050",
       "size": 34,
       "symbol": "?vfunc_24@RobotBehaviorFatboy@@UAEXPAUFatboyEvent@@@Z",
-      "source": "src/rebuild/RobotBehaviorFatboy.cpp",
+      "source": "src/rebuild/game/robots/RobotBehaviorFatboy.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -2631,13 +2631,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "RobotBehaviorFatboy.cpp"
+      "unit": "game/robots/RobotBehaviorFatboy.cpp"
     },
     {
       "address": "0x005303c0",
       "size": 3,
       "symbol": "?vfunc_26@RobotBehaviorFatboy@@UAEMXZ",
-      "source": "src/rebuild/RobotBehaviorFatboy.cpp",
+      "source": "src/rebuild/game/robots/RobotBehaviorFatboy.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -2645,13 +2645,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "RobotBehaviorFatboy.cpp"
+      "unit": "game/robots/RobotBehaviorFatboy.cpp"
     },
     {
       "address": "0x00530500",
       "size": 1,
       "symbol": "?vfunc_12@RobotBehaviorFatboy@@UAEXXZ",
-      "source": "src/rebuild/RobotBehaviorFatboy.cpp",
+      "source": "src/rebuild/game/robots/RobotBehaviorFatboy.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -2659,13 +2659,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "RobotBehaviorFatboy.cpp"
+      "unit": "game/robots/RobotBehaviorFatboy.cpp"
     },
     {
       "address": "0x00530510",
       "size": 1,
       "symbol": "?vfunc_13@RobotBehaviorFatboy@@UAEXXZ",
-      "source": "src/rebuild/RobotBehaviorFatboy.cpp",
+      "source": "src/rebuild/game/robots/RobotBehaviorFatboy.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -2673,13 +2673,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "RobotBehaviorFatboy.cpp"
+      "unit": "game/robots/RobotBehaviorFatboy.cpp"
     },
     {
       "address": "0x00530520",
       "size": 14,
       "symbol": "?vfunc_19@RobotBehaviorFatboy@@UAE_NH@Z",
-      "source": "src/rebuild/RobotBehaviorFatboy.cpp",
+      "source": "src/rebuild/game/robots/RobotBehaviorFatboy.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -2687,7 +2687,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "RobotBehaviorFatboy.cpp",
+      "unit": "game/robots/RobotBehaviorFatboy.cpp",
       "relocations": {
         "?IsIdle@FatboyGameFlow@@QAE_NXZ": "0x00717710",
         "?g_fatboyGameFlow@@3PAUFatboyGameFlow@@A": "0x00af27a0"
@@ -2697,7 +2697,7 @@
       "address": "0x005305a0",
       "size": 3,
       "symbol": "?vfunc_17@RobotBehaviorFatboy@@UAEXH@Z",
-      "source": "src/rebuild/RobotBehaviorFatboy.cpp",
+      "source": "src/rebuild/game/robots/RobotBehaviorFatboy.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -2705,13 +2705,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "RobotBehaviorFatboy.cpp"
+      "unit": "game/robots/RobotBehaviorFatboy.cpp"
     },
     {
       "address": "0x00531220",
       "size": 81,
       "symbol": "?vfunc_09@RobotBehaviorFatboy@@UAEXPAMH@Z",
-      "source": "src/rebuild/RobotBehaviorFatboy.cpp",
+      "source": "src/rebuild/game/robots/RobotBehaviorFatboy.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -2719,7 +2719,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "RobotBehaviorFatboy.cpp",
+      "unit": "game/robots/RobotBehaviorFatboy.cpp",
       "relocations": {
         "?g_fatboyAimOffset@@3PAMA": "0x00c0f124",
         "?GetAimPoint@FatboyRobot@@QAEPAMPAM@Z": "0x0055d930"
@@ -2729,7 +2729,7 @@
       "address": "0x00532dd0",
       "size": 16,
       "symbol": "?vfunc_08@RobotBehaviorFatboy@@UAEXM@Z",
-      "source": "src/rebuild/RobotBehaviorFatboy.cpp",
+      "source": "src/rebuild/game/robots/RobotBehaviorFatboy.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -2737,13 +2737,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "RobotBehaviorFatboy.cpp"
+      "unit": "game/robots/RobotBehaviorFatboy.cpp"
     },
     {
       "address": "0x00536b90",
       "size": 38,
       "symbol": "?vfunc_18@RobotBehaviorFatboy@@UAEXXZ",
-      "source": "src/rebuild/RobotBehaviorFatboy.cpp",
+      "source": "src/rebuild/game/robots/RobotBehaviorFatboy.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -2751,13 +2751,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "RobotBehaviorFatboy.cpp"
+      "unit": "game/robots/RobotBehaviorFatboy.cpp"
     },
     {
       "address": "0x00538980",
       "size": 571,
       "symbol": "?vfunc_07@RobotBehaviorFatboy@@UAEXM@Z",
-      "source": "src/rebuild/RobotBehaviorFatboy.cpp",
+      "source": "src/rebuild/game/robots/RobotBehaviorFatboy.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -2765,7 +2765,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "RobotBehaviorFatboy.cpp",
+      "unit": "game/robots/RobotBehaviorFatboy.cpp",
       "relocations": {
         "?sub_00537fd0@RobotBehaviorFatboy@@QAEXXZ": "0x00537fd0",
         "?sub_0055b4b0@RobotBehaviorFatboy@@QAEXM@Z": "0x0055b4b0",
@@ -2792,7 +2792,7 @@
       "address": "0x00538c50",
       "size": 118,
       "symbol": "?vfunc_47@RobotBehaviorFatboy@@UAEXXZ",
-      "source": "src/rebuild/RobotBehaviorFatboy.cpp",
+      "source": "src/rebuild/game/robots/RobotBehaviorFatboy.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -2800,7 +2800,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "RobotBehaviorFatboy.cpp",
+      "unit": "game/robots/RobotBehaviorFatboy.cpp",
       "relocations": {
         "?SetRate@FatboyRamp@@QAEXM@Z": "0x00537d40",
         "?sub_0055b880@RobotBehaviorFatboy@@QAEXXZ": "0x0055b880"
@@ -2810,7 +2810,7 @@
       "address": "0x005395b0",
       "size": 7,
       "symbol": "?vfunc_48@RobotBehaviorFatboy@@UAEHXZ",
-      "source": "src/rebuild/RobotBehaviorFatboy.cpp",
+      "source": "src/rebuild/game/robots/RobotBehaviorFatboy.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -2818,13 +2818,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "RobotBehaviorFatboy.cpp"
+      "unit": "game/robots/RobotBehaviorFatboy.cpp"
     },
     {
       "address": "0x00539660",
       "size": 30,
       "symbol": "?vfunc_00@RobotBehaviorFatboy@@UAEPAXI@Z",
-      "source": "src/rebuild/RobotBehaviorFatboy.cpp",
+      "source": "src/rebuild/game/robots/RobotBehaviorFatboy.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -2832,7 +2832,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "RobotBehaviorFatboy.cpp",
+      "unit": "game/robots/RobotBehaviorFatboy.cpp",
       "relocations": {
         "?sub_00533f90@RobotBehaviorFatboy@@QAEXXZ": "0x00533f90",
         "?DeleteImageMemory@@YAXPAX@Z": "0x00821090"
@@ -2842,7 +2842,7 @@
       "address": "0x0053fb90",
       "size": 139,
       "symbol": "?vfunc_05@RobotBehaviorSixPack@@UAEXPAUSixPackTargetInfo@@HHHPAUSixPackRangeCheck@@HH@Z",
-      "source": "src/rebuild/RobotBehaviorSixPack.cpp",
+      "source": "src/rebuild/game/robots/RobotBehaviorSixPack.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -2850,7 +2850,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "RobotBehaviorSixPack.cpp",
+      "unit": "game/robots/RobotBehaviorSixPack.cpp",
       "relocations": {
         "?g_gameFlow@@3PAUSixPackGameFlow@@A": "0x00af27a0",
         "?IsIdle@SixPackGameFlow@@QAE_NXZ": "0x00717710",
@@ -2863,7 +2863,7 @@
       "address": "0x0053fc20",
       "size": 1,
       "symbol": "?vfunc_06@RobotBehaviorSixPack@@UAEXXZ",
-      "source": "src/rebuild/RobotBehaviorSixPack.cpp",
+      "source": "src/rebuild/game/robots/RobotBehaviorSixPack.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -2871,13 +2871,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "RobotBehaviorSixPack.cpp"
+      "unit": "game/robots/RobotBehaviorSixPack.cpp"
     },
     {
       "address": "0x0053fce0",
       "size": 1,
       "symbol": "?vfunc_12@RobotBehaviorSixPack@@UAEXXZ",
-      "source": "src/rebuild/RobotBehaviorSixPack.cpp",
+      "source": "src/rebuild/game/robots/RobotBehaviorSixPack.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -2885,13 +2885,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "RobotBehaviorSixPack.cpp"
+      "unit": "game/robots/RobotBehaviorSixPack.cpp"
     },
     {
       "address": "0x0053fcf0",
       "size": 1,
       "symbol": "?vfunc_13@RobotBehaviorSixPack@@UAEXXZ",
-      "source": "src/rebuild/RobotBehaviorSixPack.cpp",
+      "source": "src/rebuild/game/robots/RobotBehaviorSixPack.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -2899,13 +2899,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "RobotBehaviorSixPack.cpp"
+      "unit": "game/robots/RobotBehaviorSixPack.cpp"
     },
     {
       "address": "0x0053fd00",
       "size": 39,
       "symbol": "?vfunc_19@RobotBehaviorSixPack@@UAEXH@Z",
-      "source": "src/rebuild/RobotBehaviorSixPack.cpp",
+      "source": "src/rebuild/game/robots/RobotBehaviorSixPack.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -2913,7 +2913,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "RobotBehaviorSixPack.cpp",
+      "unit": "game/robots/RobotBehaviorSixPack.cpp",
       "relocations": {
         "?IsIdle@SixPackGameFlow@@QAE_NXZ": "0x00717710",
         "?g_gameFlow@@3PAUSixPackGameFlow@@A": "0x00af27a0"
@@ -2923,7 +2923,7 @@
       "address": "0x0053fd30",
       "size": 44,
       "symbol": "?vfunc_17@RobotBehaviorSixPack@@UAEXI@Z",
-      "source": "src/rebuild/RobotBehaviorSixPack.cpp",
+      "source": "src/rebuild/game/robots/RobotBehaviorSixPack.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -2931,7 +2931,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "RobotBehaviorSixPack.cpp",
+      "unit": "game/robots/RobotBehaviorSixPack.cpp",
       "relocations": {
         "?IsIdle@SixPackGameFlow@@QAE_NXZ": "0x00717710",
         "?g_gameFlow@@3PAUSixPackGameFlow@@A": "0x00af27a0"
@@ -2941,7 +2941,7 @@
       "address": "0x0053fee0",
       "size": 24,
       "symbol": "?vfunc_34@RobotBehaviorSixPack@@UAEXPBM@Z",
-      "source": "src/rebuild/RobotBehaviorSixPack.cpp",
+      "source": "src/rebuild/game/robots/RobotBehaviorSixPack.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -2949,13 +2949,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "RobotBehaviorSixPack.cpp"
+      "unit": "game/robots/RobotBehaviorSixPack.cpp"
     },
     {
       "address": "0x00540e00",
       "size": 36,
       "symbol": "?vfunc_35@RobotBehaviorSixPack@@UAE?AUSixPackVec2@@XZ",
-      "source": "src/rebuild/RobotBehaviorSixPack.cpp",
+      "source": "src/rebuild/game/robots/RobotBehaviorSixPack.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -2963,13 +2963,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "RobotBehaviorSixPack.cpp"
+      "unit": "game/robots/RobotBehaviorSixPack.cpp"
     },
     {
       "address": "0x00543120",
       "size": 282,
       "symbol": "?vfunc_11@RobotBehaviorSixPack@@UAEXXZ",
-      "source": "src/rebuild/RobotBehaviorSixPack.cpp",
+      "source": "src/rebuild/game/robots/RobotBehaviorSixPack.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -2977,7 +2977,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "RobotBehaviorSixPack.cpp",
+      "unit": "game/robots/RobotBehaviorSixPack.cpp",
       "relocations": {
         "?sub_0055b410@RobotBehaviorSixPack@@QAEXXZ": "0x0055b410",
         "?sub_005429a0@RobotBehaviorSixPack@@QAEXXZ": "0x005429a0",
@@ -2990,7 +2990,7 @@
       "address": "0x00543420",
       "size": 39,
       "symbol": "?vfunc_31@RobotBehaviorSixPack@@UAEXE@Z",
-      "source": "src/rebuild/RobotBehaviorSixPack.cpp",
+      "source": "src/rebuild/game/robots/RobotBehaviorSixPack.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -2998,7 +2998,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "RobotBehaviorSixPack.cpp",
+      "unit": "game/robots/RobotBehaviorSixPack.cpp",
       "relocations": {
         "?sub_00542a50@RobotBehaviorSixPack@@QAEXH@Z": "0x00542a50"
       }
@@ -3007,7 +3007,7 @@
       "address": "0x00544a60",
       "size": 138,
       "symbol": "?vfunc_45@RobotBehaviorSixPack@@UAEX_K@Z",
-      "source": "src/rebuild/RobotBehaviorSixPack.cpp",
+      "source": "src/rebuild/game/robots/RobotBehaviorSixPack.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -3015,7 +3015,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "RobotBehaviorSixPack.cpp",
+      "unit": "game/robots/RobotBehaviorSixPack.cpp",
       "relocations": {
         "?sub_00540e30@RobotBehaviorSixPack@@QAEHXZ": "0x00540e30",
         "?GetAt@RobotBehaviorSixPackD4@@QAEPAXH@Z": "0x0072f7b0",
@@ -3030,7 +3030,7 @@
       "address": "0x00546020",
       "size": 89,
       "symbol": "?vfunc_07@RobotBehaviorSixPack@@UAEXM@Z",
-      "source": "src/rebuild/RobotBehaviorSixPack.cpp",
+      "source": "src/rebuild/game/robots/RobotBehaviorSixPack.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -3038,7 +3038,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "RobotBehaviorSixPack.cpp",
+      "unit": "game/robots/RobotBehaviorSixPack.cpp",
       "relocations": {
         "?IsIdle@SixPackGameFlow@@QAE_NXZ": "0x00717710",
         "?g_gameFlow@@3PAUSixPackGameFlow@@A": "0x00af27a0",
@@ -3052,7 +3052,7 @@
       "address": "0x00546740",
       "size": 30,
       "symbol": "?vfunc_00@RobotBehaviorSixPack@@QAEPAXI@Z",
-      "source": "src/rebuild/RobotBehaviorSixPack.cpp",
+      "source": "src/rebuild/game/robots/RobotBehaviorSixPack.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -3060,7 +3060,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "RobotBehaviorSixPack.cpp",
+      "unit": "game/robots/RobotBehaviorSixPack.cpp",
       "relocations": {
         "?sub_005439c0@RobotBehaviorSixPack@@QAEXXZ": "0x005439c0",
         "sub_00821090": "0x00821090"
@@ -3070,7 +3070,7 @@
       "address": "0x0055abb0",
       "size": 27,
       "symbol": "?vfunc_02@RobotBehaviorBlimp@@UAEXF@Z",
-      "source": "src/rebuild/RobotBehaviorBlimp.cpp",
+      "source": "src/rebuild/game/robots/RobotBehaviorBlimp.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -3078,7 +3078,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "RobotBehaviorBlimp.cpp",
+      "unit": "game/robots/RobotBehaviorBlimp.cpp",
       "relocations": {
         "g_blimpId": "0x00adcd0c"
       }
@@ -3087,7 +3087,7 @@
       "address": "0x0055aca0",
       "size": 4,
       "symbol": "?vfunc_48@RobotBehaviorBlimp@@UAEHXZ",
-      "source": "src/rebuild/RobotBehaviorBlimp.cpp",
+      "source": "src/rebuild/game/robots/RobotBehaviorBlimp.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -3095,13 +3095,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "RobotBehaviorBlimp.cpp"
+      "unit": "game/robots/RobotBehaviorBlimp.cpp"
     },
     {
       "address": "0x0055acb0",
       "size": 117,
       "symbol": "?vfunc_50@RobotBehaviorBlimp@@UAEXPAHMM@Z",
-      "source": "src/rebuild/RobotBehaviorBlimp.cpp",
+      "source": "src/rebuild/game/robots/RobotBehaviorBlimp.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -3109,13 +3109,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "RobotBehaviorBlimp.cpp"
+      "unit": "game/robots/RobotBehaviorBlimp.cpp"
     },
     {
       "address": "0x0055c090",
       "size": 74,
       "symbol": "?vfunc_125@BrownTown@@QAEXPBD@Z",
-      "source": "src/rebuild/BrownTown.cpp",
+      "source": "src/rebuild/game/BrownTown.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -3123,7 +3123,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "BrownTown.cpp",
+      "unit": "game/BrownTown.cpp",
       "relocations": {
         "_g_brownTownNameA": "0x9e4260",
         "_g_brownTownNameB": "0x9e4258",
@@ -3134,7 +3134,7 @@
       "address": "0x0055c180",
       "size": 42,
       "symbol": "?vfunc_38@BrownTown@@QAEXXZ",
-      "source": "src/rebuild/BrownTown.cpp",
+      "source": "src/rebuild/game/BrownTown.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -3142,7 +3142,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "BrownTown.cpp",
+      "unit": "game/BrownTown.cpp",
       "relocations": {
         "?Robot_vfunc_38@BrownTown@@QAEXXZ": "0x005691e0"
       }
@@ -3151,7 +3151,7 @@
       "address": "0x0055c1e0",
       "size": 17,
       "symbol": "?vfunc_32@BrownTown@@QAEXH@Z",
-      "source": "src/rebuild/BrownTown.cpp",
+      "source": "src/rebuild/game/BrownTown.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -3159,7 +3159,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "BrownTown.cpp",
+      "unit": "game/BrownTown.cpp",
       "relocations": {
         "?Robot_vfunc_32@BrownTown@@QAEXH@Z": "0x00568120"
       }
@@ -3168,7 +3168,7 @@
       "address": "0x0055d2f0",
       "size": 7,
       "symbol": "?vfunc_11@PlayerActor@@QAEPAVPlayerOwner@@XZ",
-      "source": "src/rebuild/Player.cpp",
+      "source": "src/rebuild/game/Player.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -3176,13 +3176,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Player.cpp"
+      "unit": "game/Player.cpp"
     },
     {
       "address": "0x0055d300",
       "size": 7,
       "symbol": "?vfunc_104@BrownTown@@QAEEXZ",
-      "source": "src/rebuild/BrownTown.cpp",
+      "source": "src/rebuild/game/BrownTown.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -3190,13 +3190,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "BrownTown.cpp"
+      "unit": "game/BrownTown.cpp"
     },
     {
       "address": "0x0055d310",
       "size": 24,
       "symbol": "?vfunc_116@BrownTown@@QAEHXZ",
-      "source": "src/rebuild/BrownTown.cpp",
+      "source": "src/rebuild/game/BrownTown.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -3204,13 +3204,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "BrownTown.cpp"
+      "unit": "game/BrownTown.cpp"
     },
     {
       "address": "0x0055d330",
       "size": 30,
       "symbol": "?vfunc_53@BrownTown@@QAEHDD@Z",
-      "source": "src/rebuild/BrownTown.cpp",
+      "source": "src/rebuild/game/BrownTown.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -3218,13 +3218,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "BrownTown.cpp"
+      "unit": "game/BrownTown.cpp"
     },
     {
       "address": "0x0055d360",
       "size": 7,
       "symbol": "?vfunc_77@BrownTown@@QAEMXZ",
-      "source": "src/rebuild/BrownTown.cpp",
+      "source": "src/rebuild/game/BrownTown.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -3232,13 +3232,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "BrownTown.cpp"
+      "unit": "game/BrownTown.cpp"
     },
     {
       "address": "0x005607d0",
       "size": 30,
       "symbol": "?vfunc_01@BrownTown@@QAE_NXZ",
-      "source": "src/rebuild/BrownTown.cpp",
+      "source": "src/rebuild/game/BrownTown.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -3246,13 +3246,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "BrownTown.cpp"
+      "unit": "game/BrownTown.cpp"
     },
     {
       "address": "0x005607f0",
       "size": 25,
       "symbol": "?vfunc_02@BrownTown@@QAEXXZ",
-      "source": "src/rebuild/BrownTown.cpp",
+      "source": "src/rebuild/game/BrownTown.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -3260,13 +3260,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "BrownTown.cpp"
+      "unit": "game/BrownTown.cpp"
     },
     {
       "address": "0x00560810",
       "size": 35,
       "symbol": "?vfunc_03@BrownTown@@QAE_NXZ",
-      "source": "src/rebuild/BrownTown.cpp",
+      "source": "src/rebuild/game/BrownTown.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -3274,13 +3274,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "BrownTown.cpp"
+      "unit": "game/BrownTown.cpp"
     },
     {
       "address": "0x00560840",
       "size": 91,
       "symbol": "?vfunc_04@BrownTownActor@@QAEPAMPAM@Z",
-      "source": "src/rebuild/BrownTown.cpp",
+      "source": "src/rebuild/game/BrownTown.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -3288,7 +3288,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "BrownTown.cpp",
+      "unit": "game/BrownTown.cpp",
       "relocations": {
         "?SetPos@BrownTownComponent@@QAEXPAM@Z": "0x0055abd0",
         "?ReadPos@BrownTownBody@@QAEXPAM@Z": "0x007206e0",
@@ -3299,7 +3299,7 @@
       "address": "0x005608a0",
       "size": 25,
       "symbol": "?vfunc_05@BrownTown@@QAEXH@Z",
-      "source": "src/rebuild/BrownTown.cpp",
+      "source": "src/rebuild/game/BrownTown.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -3307,13 +3307,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "BrownTown.cpp"
+      "unit": "game/BrownTown.cpp"
     },
     {
       "address": "0x005608c0",
       "size": 30,
       "symbol": "?vfunc_06@BrownTown@@QAEXXZ",
-      "source": "src/rebuild/BrownTown.cpp",
+      "source": "src/rebuild/game/BrownTown.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -3321,13 +3321,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "BrownTown.cpp"
+      "unit": "game/BrownTown.cpp"
     },
     {
       "address": "0x005608e0",
       "size": 34,
       "symbol": "?vfunc_07@BrownTown@@QAE_NXZ",
-      "source": "src/rebuild/BrownTown.cpp",
+      "source": "src/rebuild/game/BrownTown.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -3335,13 +3335,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "BrownTown.cpp"
+      "unit": "game/BrownTown.cpp"
     },
     {
       "address": "0x00560910",
       "size": 20,
       "symbol": "@vfunc_08@4",
-      "source": "src/rebuild/BrownTown.cpp",
+      "source": "src/rebuild/game/BrownTown.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -3349,13 +3349,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "BrownTown.cpp"
+      "unit": "game/BrownTown.cpp"
     },
     {
       "address": "0x00560930",
       "size": 36,
       "symbol": "?vfunc_09@BrownTown@@QAEXXZ",
-      "source": "src/rebuild/BrownTown.cpp",
+      "source": "src/rebuild/game/BrownTown.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -3363,13 +3363,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "BrownTown.cpp"
+      "unit": "game/BrownTown.cpp"
     },
     {
       "address": "0x00560960",
       "size": 7,
       "symbol": "?vfunc_12@BrownTown@@QAEHXZ",
-      "source": "src/rebuild/BrownTown.cpp",
+      "source": "src/rebuild/game/BrownTown.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -3377,13 +3377,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "BrownTown.cpp"
+      "unit": "game/BrownTown.cpp"
     },
     {
       "address": "0x00560970",
       "size": 13,
       "symbol": "?vfunc_13@BrownTown@@QAEXH@Z",
-      "source": "src/rebuild/BrownTown.cpp",
+      "source": "src/rebuild/game/BrownTown.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -3391,13 +3391,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "BrownTown.cpp"
+      "unit": "game/BrownTown.cpp"
     },
     {
       "address": "0x00560980",
       "size": 16,
       "symbol": "@vfunc_10@4",
-      "source": "src/rebuild/BrownTown.cpp",
+      "source": "src/rebuild/game/BrownTown.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -3405,7 +3405,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "BrownTown.cpp",
+      "unit": "game/BrownTown.cpp",
       "relocations": {
         "?Release@BrownTownBody@@QAEXXZ": "0x00720900"
       }
@@ -3414,7 +3414,7 @@
       "address": "0x00560ab0",
       "size": 209,
       "symbol": "?vfunc_15@BrownTownActor@@QAEXH_N@Z",
-      "source": "src/rebuild/BrownTown.cpp",
+      "source": "src/rebuild/game/BrownTown.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -3422,7 +3422,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "BrownTown.cpp",
+      "unit": "game/BrownTown.cpp",
       "relocations": {
         "?Call_73dcb0@BrownTownBodySubDC@@QAEX_N@Z": "0x0073dcb0"
       }
@@ -3431,7 +3431,7 @@
       "address": "0x00560c10",
       "size": 12,
       "symbol": "?vfunc_44@BrownTown@@QAEPAXXZ",
-      "source": "src/rebuild/BrownTown.cpp",
+      "source": "src/rebuild/game/BrownTown.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -3439,13 +3439,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "BrownTown.cpp"
+      "unit": "game/BrownTown.cpp"
     },
     {
       "address": "0x00560c20",
       "size": 29,
       "symbol": "?vfunc_14@BrownTown@@QAEXPAX@Z",
-      "source": "src/rebuild/BrownTown.cpp",
+      "source": "src/rebuild/game/BrownTown.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -3453,7 +3453,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "BrownTown.cpp",
+      "unit": "game/BrownTown.cpp",
       "relocations": {
         "?Select@BrownTownBody@@QAEXH@Z": "0x007208e0"
       }
@@ -3462,7 +3462,7 @@
       "address": "0x005610a0",
       "size": 53,
       "symbol": "?vfunc_96@BrownTown@@QAEPAHPAHD@Z",
-      "source": "src/rebuild/BrownTown.cpp",
+      "source": "src/rebuild/game/BrownTown.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -3470,13 +3470,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "BrownTown.cpp"
+      "unit": "game/BrownTown.cpp"
     },
     {
       "address": "0x00561100",
       "size": 37,
       "symbol": "?vfunc_114@BrownTown@@QAEPAUBrownTownTag@@PAU2@@Z",
-      "source": "src/rebuild/BrownTown.cpp",
+      "source": "src/rebuild/game/BrownTown.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -3484,13 +3484,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "BrownTown.cpp"
+      "unit": "game/BrownTown.cpp"
     },
     {
       "address": "0x00561130",
       "size": 37,
       "symbol": "?vfunc_109@BrownTown@@QAEPAUBrownTownTag@@PAU2@@Z",
-      "source": "src/rebuild/BrownTown.cpp",
+      "source": "src/rebuild/game/BrownTown.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -3498,13 +3498,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "BrownTown.cpp"
+      "unit": "game/BrownTown.cpp"
     },
     {
       "address": "0x00561160",
       "size": 37,
       "symbol": "?vfunc_110@BrownTown@@QAEPAUBrownTownTag@@PAU2@@Z",
-      "source": "src/rebuild/BrownTown.cpp",
+      "source": "src/rebuild/game/BrownTown.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -3512,13 +3512,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "BrownTown.cpp"
+      "unit": "game/BrownTown.cpp"
     },
     {
       "address": "0x00561190",
       "size": 39,
       "symbol": "?vfunc_111@BrownTown@@QAEHXZ",
-      "source": "src/rebuild/BrownTown.cpp",
+      "source": "src/rebuild/game/BrownTown.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -3526,7 +3526,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "BrownTown.cpp",
+      "unit": "game/BrownTown.cpp",
       "relocations": {
         "_g_brownTownSlotTable": "0xb0eab4"
       }
@@ -3535,7 +3535,7 @@
       "address": "0x005611c0",
       "size": 37,
       "symbol": "?vfunc_112@BrownTown@@QAEPAUBrownTownTag@@PAU2@@Z",
-      "source": "src/rebuild/BrownTown.cpp",
+      "source": "src/rebuild/game/BrownTown.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -3543,13 +3543,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "BrownTown.cpp"
+      "unit": "game/BrownTown.cpp"
     },
     {
       "address": "0x005611f0",
       "size": 39,
       "symbol": "?vfunc_113@BrownTown@@QAEHXZ",
-      "source": "src/rebuild/BrownTown.cpp",
+      "source": "src/rebuild/game/BrownTown.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -3557,7 +3557,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "BrownTown.cpp",
+      "unit": "game/BrownTown.cpp",
       "relocations": {
         "_g_brownTownSlotTable": "0xb0eab4"
       }
@@ -3566,7 +3566,7 @@
       "address": "0x00561220",
       "size": 31,
       "symbol": "?vfunc_84@BrownTown@@QAEXXZ",
-      "source": "src/rebuild/BrownTown.cpp",
+      "source": "src/rebuild/game/BrownTown.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -3574,13 +3574,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "BrownTown.cpp"
+      "unit": "game/BrownTown.cpp"
     },
     {
       "address": "0x00561240",
       "size": 107,
       "symbol": "?vfunc_82@BrownTown@@QAEHXZ",
-      "source": "src/rebuild/BrownTown.cpp",
+      "source": "src/rebuild/game/BrownTown.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -3588,7 +3588,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "BrownTown.cpp",
+      "unit": "game/BrownTown.cpp",
       "relocations": {
         "?Base_vfunc_82@BrownTown@@QAEHXZ": "0x004efd40",
         "_g_brownTownApp": "0x00ad9b58"
@@ -3598,7 +3598,7 @@
       "address": "0x005612b0",
       "size": 13,
       "symbol": "?vfunc_132@BrownTown@@QAEMXZ",
-      "source": "src/rebuild/BrownTown.cpp",
+      "source": "src/rebuild/game/BrownTown.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -3606,13 +3606,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "BrownTown.cpp"
+      "unit": "game/BrownTown.cpp"
     },
     {
       "address": "0x00561310",
       "size": 36,
       "symbol": "?vfunc_71@BrownTown@@QAEHXZ",
-      "source": "src/rebuild/BrownTown.cpp",
+      "source": "src/rebuild/game/BrownTown.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -3620,13 +3620,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "BrownTown.cpp"
+      "unit": "game/BrownTown.cpp"
     },
     {
       "address": "0x00561480",
       "size": 149,
       "symbol": "?vfunc_60@Robot@@UAEXM@Z",
-      "source": "src/rebuild/Robot.cpp",
+      "source": "src/rebuild/game/robots/Robot.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -3634,7 +3634,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Robot.cpp",
+      "unit": "game/robots/Robot.cpp",
       "relocations": {
         "?StepRobot@Robot@@AAEXM@Z": "0x004efd50",
         "_g_gameFlow": "0x00af27a0",
@@ -3649,7 +3649,7 @@
       "address": "0x00561520",
       "size": 33,
       "symbol": "?vfunc_39@BrownTown@@QAEHXZ",
-      "source": "src/rebuild/BrownTown.cpp",
+      "source": "src/rebuild/game/BrownTown.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -3657,7 +3657,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "BrownTown.cpp",
+      "unit": "game/BrownTown.cpp",
       "relocations": {
         "_g_brownTownSlotTable": "0xb0eab4"
       }
@@ -3666,7 +3666,7 @@
       "address": "0x00561550",
       "size": 3,
       "symbol": "?vfunc_115@BrownTown@@QAEXH@Z",
-      "source": "src/rebuild/BrownTown.cpp",
+      "source": "src/rebuild/game/BrownTown.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -3674,13 +3674,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "BrownTown.cpp"
+      "unit": "game/BrownTown.cpp"
     },
     {
       "address": "0x00561560",
       "size": 70,
       "symbol": "?vfunc_04@BrownTown@@QAEXXZ",
-      "source": "src/rebuild/BrownTown.cpp",
+      "source": "src/rebuild/game/BrownTown.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -3688,7 +3688,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "BrownTown.cpp",
+      "unit": "game/BrownTown.cpp",
       "relocations": {
         "?Base_vfunc_4f23c0@BrownTown@@QAEXXZ": "0x4f23c0",
         "?Unlink@BrownTownComponent@@QAEXPAX@Z": "0x582a10"
@@ -3698,7 +3698,7 @@
       "address": "0x005615d0",
       "size": 25,
       "symbol": "?ClientBehaviorPlayEffect@Robot@@QAEXH@Z",
-      "source": "src/rebuild/Robot.cpp",
+      "source": "src/rebuild/game/robots/Robot.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -3706,13 +3706,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Robot.cpp"
+      "unit": "game/robots/Robot.cpp"
     },
     {
       "address": "0x00561700",
       "size": 135,
       "symbol": "?LeaveCampfirePrematurely@Robot@@QAEXXZ",
-      "source": "src/rebuild/Robot.cpp",
+      "source": "src/rebuild/game/robots/Robot.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -3720,7 +3720,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Robot.cpp",
+      "unit": "game/robots/Robot.cpp",
       "relocations": {
         "?Stop@RobotCampfireDriver@@QAEXPAX@Z": "0x005829a0",
         "?IsIdle@RobotGameFlow@@QAE_NXZ": "0x00717710",
@@ -3735,7 +3735,7 @@
       "address": "0x00561820",
       "size": 84,
       "symbol": "?vfunc_94@BrownTown@@QAEXHH@Z",
-      "source": "src/rebuild/BrownTown.cpp",
+      "source": "src/rebuild/game/BrownTown.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -3743,7 +3743,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "BrownTown.cpp",
+      "unit": "game/BrownTown.cpp",
       "relocations": {
         "?Character_vfunc_94@BrownTown@@QAEXHH@Z": "0x004f0290",
         "?Check_44c620@BrownTownBodySub@@QAE_NXZ": "0x0044c620",
@@ -3756,7 +3756,7 @@
       "address": "0x00561a70",
       "size": 28,
       "symbol": "?vfunc_75@BrownTown@@QAE_NXZ",
-      "source": "src/rebuild/BrownTown.cpp",
+      "source": "src/rebuild/game/BrownTown.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -3764,13 +3764,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "BrownTown.cpp"
+      "unit": "game/BrownTown.cpp"
     },
     {
       "address": "0x00561d20",
       "size": 184,
       "symbol": "?vfunc_16@BrownTownActor@@QAEMH@Z",
-      "source": "src/rebuild/BrownTown.cpp",
+      "source": "src/rebuild/game/BrownTown.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -3778,7 +3778,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "BrownTown.cpp",
+      "unit": "game/BrownTown.cpp",
       "relocations": {
         "?Call_720fa0@BrownTownBody@@QAEPAUBrownTownDynBase@@H@Z": "0x00720fa0",
         "___RTDynamicCast": "0x0083dd6a",
@@ -3791,7 +3791,7 @@
       "address": "0x00561de0",
       "size": 391,
       "symbol": "?vfunc_17@BrownTownActor@@QAEXHM@Z",
-      "source": "src/rebuild/BrownTown.cpp",
+      "source": "src/rebuild/game/BrownTown.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -3799,7 +3799,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "BrownTown.cpp",
+      "unit": "game/BrownTown.cpp",
       "relocations": {
         "?Call_720660@BrownTownCompSub04@@QAEPAUBrownTownVec4F@@PAU2@@Z": "0x00720660",
         "?Call_720fa0@BrownTownBody@@QAEPAUBrownTownDynBase@@H@Z": "0x00720fa0",
@@ -3816,7 +3816,7 @@
       "address": "0x00562190",
       "size": 158,
       "symbol": "?vfunc_85@BrownTown@@QAEXPAUBrownTownVec3POD@@M@Z",
-      "source": "src/rebuild/BrownTown.cpp",
+      "source": "src/rebuild/game/BrownTown.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -3824,7 +3824,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "BrownTown.cpp",
+      "unit": "game/BrownTown.cpp",
       "relocations": {
         "?Call_7329c0@BrownTownGlobal80@@QAEPAUBrownTownObj85@@XZ": "0x007329c0",
         "?Character_vfunc_85@BrownTown@@QAEXPAUBrownTownVec3POD@@M@Z": "0x004eff20",
@@ -3835,7 +3835,7 @@
       "address": "0x00562230",
       "size": 67,
       "symbol": "?vfunc_131@BrownTown@@QAEXM@Z",
-      "source": "src/rebuild/BrownTown.cpp",
+      "source": "src/rebuild/game/BrownTown.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -3843,13 +3843,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "BrownTown.cpp"
+      "unit": "game/BrownTown.cpp"
     },
     {
       "address": "0x00562520",
       "size": 132,
       "symbol": "?ClientBehaviorReceiveAggroTarget@Robot@@QAEXF@Z",
-      "source": "src/rebuild/Robot.cpp",
+      "source": "src/rebuild/game/robots/Robot.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -3857,7 +3857,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Robot.cpp",
+      "unit": "game/robots/Robot.cpp",
       "relocations": {
         "?GetId@RobotNetId@@QAEFXZ": "0x0072f8c0",
         "g_aggroPool": "0x00adaa84"
@@ -3867,7 +3867,7 @@
       "address": "0x00564370",
       "size": 130,
       "symbol": "?vfunc_35@BrownTown@@QAEXUBrownTownVec3@@@Z",
-      "source": "src/rebuild/BrownTown.cpp",
+      "source": "src/rebuild/game/BrownTown.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -3875,7 +3875,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "BrownTown.cpp",
+      "unit": "game/BrownTown.cpp",
       "relocations": {
         "?Character_vfunc_35@BrownTown@@QAEXUBrownTownVec3@@@Z": "0x004ef830",
         "?IsIdle@BrownTownGameFlow@@QAE_NXZ": "0x00717710",
@@ -3890,7 +3890,7 @@
       "address": "0x005650f0",
       "size": 26,
       "symbol": "?vfunc_122@BrownTown@@QAEXPAX@Z",
-      "source": "src/rebuild/BrownTown.cpp",
+      "source": "src/rebuild/game/BrownTown.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -3898,7 +3898,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "BrownTown.cpp",
+      "unit": "game/BrownTown.cpp",
       "relocations": {
         "?Helper_564fc0@BrownTown@@QAEXPAX0H@Z": "0x00564fc0",
         "_g_brownTownGlobal_adfb48": "0x00adfb48"
@@ -3908,7 +3908,7 @@
       "address": "0x005662f0",
       "size": 36,
       "symbol": "?ClientTakeDamage_NonDamager@Robot@@QAEXHH@Z",
-      "source": "src/rebuild/Robot.cpp",
+      "source": "src/rebuild/game/robots/Robot.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -3916,7 +3916,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Robot.cpp",
+      "unit": "game/robots/Robot.cpp",
       "relocations": {
         "?GetPos@RobotOwner@@QAE?AVRobotVec3@@XZ": "0x007206e0",
         "?ClientTakeDamage_Damager@Robot@@QAEXVRobotVec3@@HH@Z": "0x00564400"
@@ -3926,7 +3926,7 @@
       "address": "0x005666c0",
       "size": 35,
       "symbol": "?ClientDropNuts@Robot@@QAEXI@Z",
-      "source": "src/rebuild/Robot.cpp",
+      "source": "src/rebuild/game/robots/Robot.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -3934,7 +3934,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Robot.cpp",
+      "unit": "game/robots/Robot.cpp",
       "relocations": {
         "?SpawnNuts@Robot@@AAEXIIH@Z": "0x00564fc0"
       }
@@ -3943,7 +3943,7 @@
       "address": "0x005666f0",
       "size": 53,
       "symbol": "?ClientDiedDropNuts@Robot@@QAEXI@Z",
-      "source": "src/rebuild/Robot.cpp",
+      "source": "src/rebuild/game/robots/Robot.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -3951,7 +3951,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Robot.cpp",
+      "unit": "game/robots/Robot.cpp",
       "relocations": {
         "?SpawnNuts@Robot@@AAEXIIH@Z": "0x00564fc0"
       }
@@ -3960,7 +3960,7 @@
       "address": "0x005670a0",
       "size": 77,
       "symbol": "?ClientDropOilPool@Robot@@QAEXHHHHHH@Z",
-      "source": "src/rebuild/Robot.cpp",
+      "source": "src/rebuild/game/robots/Robot.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -3968,7 +3968,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Robot.cpp",
+      "unit": "game/robots/Robot.cpp",
       "relocations": {
         "?ReadSpawnHandle@Robot@@AAEXAAH0@Z": "0x00566520",
         "_g_netTable": "0x00c0f190",
@@ -3980,7 +3980,7 @@
       "address": "0x005691c0",
       "size": 18,
       "symbol": "?ClientDestroyOwnerNoDeathEffects@Robot@@QAEXXZ",
-      "source": "src/rebuild/Robot.cpp",
+      "source": "src/rebuild/game/robots/Robot.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -3988,7 +3988,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Robot.cpp",
+      "unit": "game/robots/Robot.cpp",
       "relocations": {
         "?DropOwnerAttachments@Robot@@AAEXXZ": "0x00568080",
         "?DestroyNoDeathEffects@RobotOwner@@QAEXXZ": "0x00720900"
@@ -3998,7 +3998,7 @@
       "address": "0x0056a530",
       "size": 30,
       "symbol": "?vfunc_00@Robot@@UAEPAXI@Z",
-      "source": "src/rebuild/Robot.cpp",
+      "source": "src/rebuild/game/robots/Robot.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -4006,7 +4006,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Robot.cpp",
+      "unit": "game/robots/Robot.cpp",
       "relocations": {
         "?Cleanup@Robot@@AAEXXZ": "0x005679a0",
         "?DeleteImageMemory@@YAXPAX@Z": "0x00821090"
@@ -4016,7 +4016,7 @@
       "address": "0x0058b590",
       "size": 5,
       "symbol": "?vfunc_10@RobotBehaviorBlimp@@UAE_NH@Z",
-      "source": "src/rebuild/RobotBehaviorBlimp.cpp",
+      "source": "src/rebuild/game/robots/RobotBehaviorBlimp.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -4024,13 +4024,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "RobotBehaviorBlimp.cpp"
+      "unit": "game/robots/RobotBehaviorBlimp.cpp"
     },
     {
       "address": "0x005cd470",
       "size": 43,
       "symbol": "?vfunc_09@D3D9Device@@UAEXXZ",
-      "source": "src/rebuild/D3D9Device.cpp",
+      "source": "src/rebuild/d3d9/D3D9Device.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -4039,13 +4039,13 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "D3D9Device.cpp"
+      "unit": "d3d9/D3D9Device.cpp"
     },
     {
       "address": "0x005cd4a0",
       "size": 26,
       "symbol": "?vfunc_10@D3D9Device@@UAEXXZ",
-      "source": "src/rebuild/D3D9Device.cpp",
+      "source": "src/rebuild/d3d9/D3D9Device.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -4054,13 +4054,13 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "D3D9Device.cpp"
+      "unit": "d3d9/D3D9Device.cpp"
     },
     {
       "address": "0x005cd4c0",
       "size": 51,
       "symbol": "?vfunc_11@D3D9Device@@UAEXXZ",
-      "source": "src/rebuild/D3D9Device.cpp",
+      "source": "src/rebuild/d3d9/D3D9Device.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -4069,7 +4069,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "D3D9Device.cpp",
+      "unit": "d3d9/D3D9Device.cpp",
       "relocations": {
         "?Method_005d2170@D3D9DeviceSubD0@@QAEXXZ": "0x005d2170",
         "?Method_005d1da0@D3D9DeviceSubD0@@QAEXXZ": "0x005d1da0",
@@ -4081,7 +4081,7 @@
       "address": "0x005cd570",
       "size": 32,
       "symbol": "?vfunc_12@D3D9Device@@UAEXH@Z",
-      "source": "src/rebuild/D3D9Device.cpp",
+      "source": "src/rebuild/d3d9/D3D9Device.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -4090,7 +4090,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "D3D9Device.cpp",
+      "unit": "d3d9/D3D9Device.cpp",
       "relocations": {
         "?ConvertBlendMode@@YAHH@Z": "0x005cd500"
       }
@@ -4099,7 +4099,7 @@
       "address": "0x005cd590",
       "size": 32,
       "symbol": "?vfunc_13@D3D9Device@@UAEXH@Z",
-      "source": "src/rebuild/D3D9Device.cpp",
+      "source": "src/rebuild/d3d9/D3D9Device.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -4108,7 +4108,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "D3D9Device.cpp",
+      "unit": "d3d9/D3D9Device.cpp",
       "relocations": {
         "?ConvertBlendMode@@YAHH@Z": "0x005cd500"
       }
@@ -4117,7 +4117,7 @@
       "address": "0x005cd5b0",
       "size": 12,
       "symbol": "?vfunc_14@D3D9Device@@UAEXXZ",
-      "source": "src/rebuild/D3D9Device.cpp",
+      "source": "src/rebuild/d3d9/D3D9Device.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -4126,7 +4126,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "D3D9Device.cpp",
+      "unit": "d3d9/D3D9Device.cpp",
       "relocations": {
         "?vfunc_14_target@D3D9DeviceSubD0@@QAEXXZ": "0x005d1d70"
       }
@@ -4135,7 +4135,7 @@
       "address": "0x005cd5c0",
       "size": 4,
       "symbol": "?vfunc_15@D3D9Device@@UAEPAUD3D9DeviceSize@@XZ",
-      "source": "src/rebuild/D3D9Device.cpp",
+      "source": "src/rebuild/d3d9/D3D9Device.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -4144,13 +4144,13 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "D3D9Device.cpp"
+      "unit": "d3d9/D3D9Device.cpp"
     },
     {
       "address": "0x005cd5d0",
       "size": 4,
       "symbol": "?vfunc_16@D3D9Device@@UAEPAUD3D9DeviceSize@@XZ",
-      "source": "src/rebuild/D3D9Device.cpp",
+      "source": "src/rebuild/d3d9/D3D9Device.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -4159,13 +4159,13 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "D3D9Device.cpp"
+      "unit": "d3d9/D3D9Device.cpp"
     },
     {
       "address": "0x005cd5e0",
       "size": 130,
       "symbol": "?vfunc_18@D3D9Device@@UAEXPAUD3D9DeviceSize@@@Z",
-      "source": "src/rebuild/D3D9Device.cpp",
+      "source": "src/rebuild/d3d9/D3D9Device.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -4174,13 +4174,13 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "D3D9Device.cpp"
+      "unit": "d3d9/D3D9Device.cpp"
     },
     {
       "address": "0x005cd670",
       "size": 47,
       "symbol": "?vfunc_19@D3D9Device@@UAE_NXZ",
-      "source": "src/rebuild/D3D9Device.cpp",
+      "source": "src/rebuild/d3d9/D3D9Device.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -4189,13 +4189,13 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "D3D9Device.cpp"
+      "unit": "d3d9/D3D9Device.cpp"
     },
     {
       "address": "0x005cd880",
       "size": 25,
       "symbol": "?vfunc_20@D3D9Device@@UAENXZ",
-      "source": "src/rebuild/D3D9Device.cpp",
+      "source": "src/rebuild/d3d9/D3D9Device.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -4204,7 +4204,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "D3D9Device.cpp",
+      "unit": "d3d9/D3D9Device.cpp",
       "relocations": {
         "__real@41f0000000000000": "0x009d00b8"
       }
@@ -4213,7 +4213,7 @@
       "address": "0x005cd8a0",
       "size": 111,
       "symbol": "?vfunc_23@D3D9Device@@UAEPAXPAX@Z",
-      "source": "src/rebuild/D3D9Device.cpp",
+      "source": "src/rebuild/d3d9/D3D9Device.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -4222,7 +4222,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "D3D9Device.cpp",
+      "unit": "d3d9/D3D9Device.cpp",
       "relocations": {
         "___security_cookie": "0x00ace428",
         "__ehhandler$?vfunc_23@D3D9Device@@UAEPAXPAX@Z": "0x009a074f",
@@ -4234,7 +4234,7 @@
       "address": "0x005cd910",
       "size": 111,
       "symbol": "?vfunc_24@D3D9Device@@UAEPAXPAX@Z",
-      "source": "src/rebuild/D3D9Device.cpp",
+      "source": "src/rebuild/d3d9/D3D9Device.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -4243,7 +4243,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "D3D9Device.cpp",
+      "unit": "d3d9/D3D9Device.cpp",
       "relocations": {
         "___security_cookie": "0x00ace428",
         "__ehhandler$?vfunc_24@D3D9Device@@UAEPAXPAX@Z": "0x009a0779",
@@ -4255,7 +4255,7 @@
       "address": "0x005cd980",
       "size": 232,
       "symbol": "?vfunc_26@D3D9Device@@UAEPAXIEH@Z",
-      "source": "src/rebuild/D3D9Device.cpp",
+      "source": "src/rebuild/d3d9/D3D9Device.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -4264,7 +4264,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "D3D9Device.cpp",
+      "unit": "d3d9/D3D9Device.cpp",
       "relocations": {
         "___security_cookie": "0x00ace428",
         "__ehhandler$?vfunc_26@D3D9Device@@UAEPAXIEH@Z": "0x009a07a3",
@@ -4276,7 +4276,7 @@
       "address": "0x005cda70",
       "size": 118,
       "symbol": "?vfunc_27@D3D9Device@@UAEPAXPAX0@Z",
-      "source": "src/rebuild/D3D9Device.cpp",
+      "source": "src/rebuild/d3d9/D3D9Device.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -4285,7 +4285,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "D3D9Device.cpp",
+      "unit": "d3d9/D3D9Device.cpp",
       "relocations": {
         "___security_cookie": "0x00ace428",
         "__ehhandler$?vfunc_27@D3D9Device@@UAEPAXPAX0@Z": "0x009a07cd",
@@ -4297,7 +4297,7 @@
       "address": "0x005cdaf0",
       "size": 118,
       "symbol": "?vfunc_28@D3D9Device@@UAEPAXPAX0@Z",
-      "source": "src/rebuild/D3D9Device.cpp",
+      "source": "src/rebuild/d3d9/D3D9Device.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -4306,7 +4306,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "D3D9Device.cpp",
+      "unit": "d3d9/D3D9Device.cpp",
       "relocations": {
         "___security_cookie": "0x00ace428",
         "__ehhandler$?vfunc_28@D3D9Device@@UAEPAXPAX0@Z": "0x009a07f7",
@@ -4318,7 +4318,7 @@
       "address": "0x005cdb70",
       "size": 220,
       "symbol": "?vfunc_31@D3D9Device@@UAEPAXPAXHHIH@Z",
-      "source": "src/rebuild/D3D9Device.cpp",
+      "source": "src/rebuild/d3d9/D3D9Device.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -4327,7 +4327,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "D3D9Device.cpp",
+      "unit": "d3d9/D3D9Device.cpp",
       "relocations": {
         "___security_cookie": "0x00ace428",
         "__ehhandler$?vfunc_31@D3D9Device@@UAEPAXPAXHHIH@Z": "0x009a0821",
@@ -4341,7 +4341,7 @@
       "address": "0x005cdca0",
       "size": 102,
       "symbol": "?vfunc_34@D3D9Device@@UAEXIII@Z",
-      "source": "src/rebuild/D3D9Device.cpp",
+      "source": "src/rebuild/d3d9/D3D9Device.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -4350,13 +4350,13 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "D3D9Device.cpp"
+      "unit": "d3d9/D3D9Device.cpp"
     },
     {
       "address": "0x005cdd20",
       "size": 109,
       "symbol": "?vfunc_35@D3D9Device@@UAEXIIPBXI@Z",
-      "source": "src/rebuild/D3D9Device.cpp",
+      "source": "src/rebuild/d3d9/D3D9Device.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -4365,13 +4365,13 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "D3D9Device.cpp"
+      "unit": "d3d9/D3D9Device.cpp"
     },
     {
       "address": "0x005cddb0",
       "size": 117,
       "symbol": "?vfunc_36@D3D9Device@@UAEXIHIIII@Z",
-      "source": "src/rebuild/D3D9Device.cpp",
+      "source": "src/rebuild/d3d9/D3D9Device.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -4380,13 +4380,13 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "D3D9Device.cpp"
+      "unit": "d3d9/D3D9Device.cpp"
     },
     {
       "address": "0x005cde40",
       "size": 137,
       "symbol": "?vfunc_37@D3D9Device@@UAEXIIIIPBXH0I@Z",
-      "source": "src/rebuild/D3D9Device.cpp",
+      "source": "src/rebuild/d3d9/D3D9Device.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -4395,13 +4395,13 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "D3D9Device.cpp"
+      "unit": "d3d9/D3D9Device.cpp"
     },
     {
       "address": "0x005cdef0",
       "size": 145,
       "symbol": "?vfunc_38@D3D9Device@@UAEXIHIIIIII@Z",
-      "source": "src/rebuild/D3D9Device.cpp",
+      "source": "src/rebuild/d3d9/D3D9Device.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -4410,13 +4410,13 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "D3D9Device.cpp"
+      "unit": "d3d9/D3D9Device.cpp"
     },
     {
       "address": "0x005cdf90",
       "size": 24,
       "symbol": "?vfunc_39@D3D9Device@@UAEHPAUD3D9DeviceArg39@@@Z",
-      "source": "src/rebuild/D3D9Device.cpp",
+      "source": "src/rebuild/d3d9/D3D9Device.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -4425,7 +4425,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "D3D9Device.cpp",
+      "unit": "d3d9/D3D9Device.cpp",
       "relocations": {
         "?MethodA@D3D9DeviceArg39@@QAEHXZ": "0x007414e0",
         "?MethodB@D3D9DeviceArg39@@SAHXZ": "0x007415d0"
@@ -4435,7 +4435,7 @@
       "address": "0x005cdfb0",
       "size": 5,
       "symbol": "?vfunc_40@D3D9Device@@UAEHH@Z",
-      "source": "src/rebuild/D3D9Device.cpp",
+      "source": "src/rebuild/d3d9/D3D9Device.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -4444,13 +4444,13 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "D3D9Device.cpp"
+      "unit": "d3d9/D3D9Device.cpp"
     },
     {
       "address": "0x005cdfc0",
       "size": 3,
       "symbol": "?vfunc_41@D3D9Device@@UAEHXZ",
-      "source": "src/rebuild/D3D9Device.cpp",
+      "source": "src/rebuild/d3d9/D3D9Device.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -4459,13 +4459,13 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "D3D9Device.cpp"
+      "unit": "d3d9/D3D9Device.cpp"
     },
     {
       "address": "0x005ce120",
       "size": 116,
       "symbol": "?vfunc_17@D3D9Device@@UAEIXZ",
-      "source": "src/rebuild/D3D9Device.cpp",
+      "source": "src/rebuild/d3d9/D3D9Device.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -4474,7 +4474,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "D3D9Device.cpp",
+      "unit": "d3d9/D3D9Device.cpp",
       "relocations": {
         "__real@4f800000": "0x009d1104"
       }
@@ -4483,7 +4483,7 @@
       "address": "0x005ce1a0",
       "size": 15,
       "symbol": "?vfunc_47@D3D9Device@@UAEXXZ",
-      "source": "src/rebuild/D3D9Device.cpp",
+      "source": "src/rebuild/d3d9/D3D9Device.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -4492,13 +4492,13 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "D3D9Device.cpp"
+      "unit": "d3d9/D3D9Device.cpp"
     },
     {
       "address": "0x005ce1b0",
       "size": 55,
       "symbol": "?vfunc_49@D3D9Device@@UAEXXZ",
-      "source": "src/rebuild/D3D9Device.cpp",
+      "source": "src/rebuild/d3d9/D3D9Device.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -4507,13 +4507,13 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "D3D9Device.cpp"
+      "unit": "d3d9/D3D9Device.cpp"
     },
     {
       "address": "0x005ce340",
       "size": 67,
       "symbol": "?vfunc_50@D3D9Device@@UAE_NXZ",
-      "source": "src/rebuild/D3D9Device.cpp",
+      "source": "src/rebuild/d3d9/D3D9Device.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -4522,7 +4522,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "D3D9Device.cpp",
+      "unit": "d3d9/D3D9Device.cpp",
       "relocations": {
         "__real@4f800000": "0x009d1104",
         "__real@3ff7333333333333": "0x009ee428"
@@ -4532,7 +4532,7 @@
       "address": "0x005ce3c0",
       "size": 12,
       "symbol": "?vfunc_46@D3D9Device@@UAE_NXZ",
-      "source": "src/rebuild/D3D9Device.cpp",
+      "source": "src/rebuild/d3d9/D3D9Device.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -4541,13 +4541,13 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "D3D9Device.cpp"
+      "unit": "d3d9/D3D9Device.cpp"
     },
     {
       "address": "0x005ce9c0",
       "size": 46,
       "symbol": "?vfunc_22@D3D9Device@@UAEXPAUD3D9DeviceArg22@@@Z",
-      "source": "src/rebuild/D3D9Device.cpp",
+      "source": "src/rebuild/d3d9/D3D9Device.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -4556,13 +4556,13 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "D3D9Device.cpp"
+      "unit": "d3d9/D3D9Device.cpp"
     },
     {
       "address": "0x005ce9f0",
       "size": 46,
       "symbol": "?vfunc_29@D3D9Device@@UAEXPAUD3D9DeviceArg29@@@Z",
-      "source": "src/rebuild/D3D9Device.cpp",
+      "source": "src/rebuild/d3d9/D3D9Device.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -4571,13 +4571,13 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "D3D9Device.cpp"
+      "unit": "d3d9/D3D9Device.cpp"
     },
     {
       "address": "0x005cea20",
       "size": 74,
       "symbol": "?vfunc_30@D3D9Device@@UAEXIPAUD3D9DeviceArg30@@II@Z",
-      "source": "src/rebuild/D3D9Device.cpp",
+      "source": "src/rebuild/d3d9/D3D9Device.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -4586,7 +4586,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "D3D9Device.cpp",
+      "unit": "d3d9/D3D9Device.cpp",
       "relocations": {
         "?Method_005d2510@D3D9DeviceArg30@@QAEXXZ": "0x005d2510"
       }
@@ -4595,7 +4595,7 @@
       "address": "0x005cea70",
       "size": 261,
       "symbol": "?vfunc_32@D3D9Device@@UAEPAXUD3D9EffectName@@ABUD3D9ByteBuf@@@Z",
-      "source": "src/rebuild/D3D9Device.cpp",
+      "source": "src/rebuild/d3d9/D3D9Device.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -4604,7 +4604,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "D3D9Device.cpp",
+      "unit": "d3d9/D3D9Device.cpp",
       "relocations": {
         "___security_cookie": "0x00ace428",
         "__ehhandler$?vfunc_32@D3D9Device@@UAEPAXUD3D9EffectName@@ABUD3D9ByteBuf@@@Z": "0x009a08a4",
@@ -4619,7 +4619,7 @@
       "address": "0x005cef00",
       "size": 101,
       "symbol": "?vfunc_43@D3D9Device@@UAEHXZ",
-      "source": "src/rebuild/D3D9Device.cpp",
+      "source": "src/rebuild/d3d9/D3D9Device.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -4628,13 +4628,13 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "D3D9Device.cpp"
+      "unit": "d3d9/D3D9Device.cpp"
     },
     {
       "address": "0x005cefa0",
       "size": 106,
       "symbol": "?vfunc_53@D3D9Device@@UAE_NXZ",
-      "source": "src/rebuild/D3D9Device.cpp",
+      "source": "src/rebuild/d3d9/D3D9Device.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -4643,13 +4643,13 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "D3D9Device.cpp"
+      "unit": "d3d9/D3D9Device.cpp"
     },
     {
       "address": "0x005cf580",
       "size": 162,
       "symbol": "?vfunc_08@D3D9Device@@UAE_NXZ",
-      "source": "src/rebuild/D3D9Device.cpp",
+      "source": "src/rebuild/d3d9/D3D9Device.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -4658,7 +4658,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "D3D9Device.cpp",
+      "unit": "d3d9/D3D9Device.cpp",
       "relocations": {
         "?Helper_005cef70@D3D9Device@@QAEXXZ": "0x005cef70",
         "?Helper_005ce1f0@D3D9Device@@QAEXXZ": "0x005ce1f0",
@@ -4670,7 +4670,7 @@
       "address": "0x005d1000",
       "size": 5,
       "symbol": "?vfunc_04@D3D9Device@@UAEXXZ",
-      "source": "src/rebuild/D3D9Device.cpp",
+      "source": "src/rebuild/d3d9/D3D9Device.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -4679,13 +4679,13 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "D3D9Device.cpp"
+      "unit": "d3d9/D3D9Device.cpp"
     },
     {
       "address": "0x005d1010",
       "size": 9,
       "symbol": "?vfunc_07@D3D9Device@@UAE_NXZ",
-      "source": "src/rebuild/D3D9Device.cpp",
+      "source": "src/rebuild/d3d9/D3D9Device.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -4694,13 +4694,13 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "D3D9Device.cpp"
+      "unit": "d3d9/D3D9Device.cpp"
     },
     {
       "address": "0x005d1020",
       "size": 4,
       "symbol": "?vfunc_45@D3D9Device@@UAE_NXZ",
-      "source": "src/rebuild/D3D9Device.cpp",
+      "source": "src/rebuild/d3d9/D3D9Device.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -4709,13 +4709,13 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "D3D9Device.cpp"
+      "unit": "d3d9/D3D9Device.cpp"
     },
     {
       "address": "0x005d1030",
       "size": 7,
       "symbol": "?vfunc_44@D3D9Device@@UAE_NXZ",
-      "source": "src/rebuild/D3D9Device.cpp",
+      "source": "src/rebuild/d3d9/D3D9Device.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -4724,13 +4724,13 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "D3D9Device.cpp"
+      "unit": "d3d9/D3D9Device.cpp"
     },
     {
       "address": "0x005d1040",
       "size": 4,
       "symbol": "?vfunc_48@D3D9Device@@UAE_NXZ",
-      "source": "src/rebuild/D3D9Device.cpp",
+      "source": "src/rebuild/d3d9/D3D9Device.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -4739,13 +4739,13 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "D3D9Device.cpp"
+      "unit": "d3d9/D3D9Device.cpp"
     },
     {
       "address": "0x005d1050",
       "size": 45,
       "symbol": "?vfunc_51@D3D9Device@@UAEMXZ",
-      "source": "src/rebuild/D3D9Device.cpp",
+      "source": "src/rebuild/d3d9/D3D9Device.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -4754,7 +4754,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "D3D9Device.cpp",
+      "unit": "d3d9/D3D9Device.cpp",
       "relocations": {
         "__real@4f800000": "0x009d1104"
       }
@@ -4763,7 +4763,7 @@
       "address": "0x005d1080",
       "size": 46,
       "symbol": "?vfunc_52@D3D9Device@@UAEMXZ",
-      "source": "src/rebuild/D3D9Device.cpp",
+      "source": "src/rebuild/d3d9/D3D9Device.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -4772,7 +4772,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "D3D9Device.cpp",
+      "unit": "d3d9/D3D9Device.cpp",
       "relocations": {
         "__real@4f800000": "0x009d1104"
       }
@@ -4781,7 +4781,7 @@
       "address": "0x005d10b0",
       "size": 30,
       "symbol": "?vfunc_00@D3D9Device@@UAEPAXI@Z",
-      "source": "src/rebuild/D3D9Device.cpp",
+      "source": "src/rebuild/d3d9/D3D9Device.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -4790,7 +4790,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "D3D9Device.cpp",
+      "unit": "d3d9/D3D9Device.cpp",
       "relocations": {
         "?Cleanup@D3D9Device@@QAEXXZ": "0x005d0230",
         "?DeleteImageMemory@@YAXPAX@Z": "0x00821090"
@@ -4800,7 +4800,7 @@
       "address": "0x005d3fc0",
       "size": 10,
       "symbol": "?vfunc_15@SomervilleGameApp@@QAEXI@Z",
-      "source": "src/rebuild/SomervilleGameApp.cpp",
+      "source": "src/rebuild/game/SomervilleGameApp.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -4808,13 +4808,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "SomervilleGameApp.cpp"
+      "unit": "game/SomervilleGameApp.cpp"
     },
     {
       "address": "0x005d4bf0",
       "size": 38,
       "symbol": "?Init@GSystem@@SAXABUHeapDesc@GMemoryHeap@@PAVGSysAlloc@@@Z",
-      "source": "src/rebuild/GSystem.cpp",
+      "source": "src/rebuild/scaleform/GSystem.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -4823,7 +4823,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "GSystem.cpp",
+      "unit": "scaleform/GSystem.cpp",
       "relocations": {
         "?g_GSystemAlloc@@3PAVGSysAlloc@@A": "0x00ae6824",
         "?GMemoryInitSysAlloc@@YGXPAVGSysAlloc@@@Z": "0x005d41e0",
@@ -4834,7 +4834,7 @@
       "address": "0x005d4c20",
       "size": 69,
       "symbol": "?Destroy@GSystem@@SAXXZ",
-      "source": "src/rebuild/GSystem.cpp",
+      "source": "src/rebuild/scaleform/GSystem.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -4843,7 +4843,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "GSystem.cpp",
+      "unit": "scaleform/GSystem.cpp",
       "relocations": {
         "?g_GSystemAlloc@@3PAVGSysAlloc@@A": "0x00ae6824",
         "?g_GMemoryGlobalHeap@@3PAVGMemoryHeap@@A": "0x00ae6810",
@@ -4857,7 +4857,7 @@
       "address": "0x005de800",
       "size": 181,
       "symbol": "?IsValid@GMatrix2D@@QBE_NXZ",
-      "source": "src/rebuild/GMatrix2D.cpp",
+      "source": "src/rebuild/scaleform/GMatrix2D.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -4870,7 +4870,7 @@
       "address": "0x005de8c0",
       "size": 22,
       "symbol": "?SetIdentity@GMatrix2D@@QAEXXZ",
-      "source": "src/rebuild/GMatrix2D.cpp",
+      "source": "src/rebuild/scaleform/GMatrix2D.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -4884,7 +4884,7 @@
       "address": "0x005de8e0",
       "size": 176,
       "symbol": "?SetLerp@GMatrix2D@@QAEXABV1@0M@Z",
-      "source": "src/rebuild/GMatrix2D.cpp",
+      "source": "src/rebuild/scaleform/GMatrix2D.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -4897,7 +4897,7 @@
       "address": "0x005de990",
       "size": 47,
       "symbol": "?Transform@GMatrix2D@@QAEXPAMPBM@Z",
-      "source": "src/rebuild/GMatrix2D.cpp",
+      "source": "src/rebuild/scaleform/GMatrix2D.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -4910,7 +4910,7 @@
       "address": "0x005de9c0",
       "size": 41,
       "symbol": "?TransformVector@GMatrix2D@@QAEXPAMPBM@Z",
-      "source": "src/rebuild/GMatrix2D.cpp",
+      "source": "src/rebuild/scaleform/GMatrix2D.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -4923,7 +4923,7 @@
       "address": "0x005de9f0",
       "size": 168,
       "symbol": "?SetInverse@GMatrix2D@@QAEXABV1@@Z",
-      "source": "src/rebuild/GMatrix2D.cpp",
+      "source": "src/rebuild/scaleform/GMatrix2D.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -4936,7 +4936,7 @@
       "address": "0x005deaa0",
       "size": 44,
       "symbol": "?DoesFlip@GMatrix2D@@QAE_NXZ",
-      "source": "src/rebuild/GMatrix2D.cpp",
+      "source": "src/rebuild/scaleform/GMatrix2D.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -4950,7 +4950,7 @@
       "address": "0x005dead0",
       "size": 22,
       "symbol": "?GetDeterminant@GMatrix2D@@QAEMXZ",
-      "source": "src/rebuild/GMatrix2D.cpp",
+      "source": "src/rebuild/scaleform/GMatrix2D.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -4964,7 +4964,7 @@
       "address": "0x005deaf0",
       "size": 4,
       "symbol": "?GetX@GMatrix2D@@QAEMXZ",
-      "source": "src/rebuild/GMatrix2D.cpp",
+      "source": "src/rebuild/scaleform/GMatrix2D.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -4978,7 +4978,7 @@
       "address": "0x005deb00",
       "size": 4,
       "symbol": "?GetY@GMatrix2D@@QAEMXZ",
-      "source": "src/rebuild/GMatrix2D.cpp",
+      "source": "src/rebuild/scaleform/GMatrix2D.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -4992,7 +4992,7 @@
       "address": "0x005deb10",
       "size": 18,
       "symbol": "?GetXScale@GMatrix2D@@QBENXZ",
-      "source": "src/rebuild/GMatrix2D.cpp",
+      "source": "src/rebuild/scaleform/GMatrix2D.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -5008,7 +5008,7 @@
       "address": "0x005deb30",
       "size": 19,
       "symbol": "?GetYScale@GMatrix2D@@QBENXZ",
-      "source": "src/rebuild/GMatrix2D.cpp",
+      "source": "src/rebuild/scaleform/GMatrix2D.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -5024,7 +5024,7 @@
       "address": "0x005deb50",
       "size": 10,
       "symbol": "?GetRotation@GMatrix2D@@QBENXZ",
-      "source": "src/rebuild/GMatrix2D.cpp",
+      "source": "src/rebuild/scaleform/GMatrix2D.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -5040,7 +5040,7 @@
       "address": "0x005deb60",
       "size": 181,
       "symbol": "?Prepend@GMatrix2D@@QAEAAV1@ABV1@@Z",
-      "source": "src/rebuild/GMatrix2D.cpp",
+      "source": "src/rebuild/scaleform/GMatrix2D.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -5053,7 +5053,7 @@
       "address": "0x005dec20",
       "size": 182,
       "symbol": "?Append@GMatrix2D@@QAEAAV1@ABV1@@Z",
-      "source": "src/rebuild/GMatrix2D.cpp",
+      "source": "src/rebuild/scaleform/GMatrix2D.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -5066,7 +5066,7 @@
       "address": "0x005dece0",
       "size": 161,
       "symbol": "?TransformByInverse@GMatrix2D@@QBEXPAU?$GPoint@M@@ABU2@@Z",
-      "source": "src/rebuild/GMatrix2D.cpp",
+      "source": "src/rebuild/scaleform/GMatrix2D.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -5074,13 +5074,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "GMatrix2D.cpp"
+      "unit": "scaleform/GMatrix2D.cpp"
     },
     {
       "address": "0x005ded90",
       "size": 82,
       "symbol": "?GetMaxScale@GMatrix2D@@QBEMXZ",
-      "source": "src/rebuild/GMatrix2D.cpp",
+      "source": "src/rebuild/scaleform/GMatrix2D.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -5096,7 +5096,7 @@
       "address": "0x005dedf0",
       "size": 210,
       "symbol": "?SetParlToParl@GMatrix2D@@QAEAAV1@PBM0@Z",
-      "source": "src/rebuild/GMatrix2D.cpp",
+      "source": "src/rebuild/scaleform/GMatrix2D.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -5104,7 +5104,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "GMatrix2D.cpp",
+      "unit": "scaleform/GMatrix2D.cpp",
       "relocations": {
         "?SetInverse@GMatrix2D@@QAEXABV1@@Z": "0x005de9f0",
         "?Append@GMatrix2D@@QAEAAV1@ABV1@@Z": "0x005dec20"
@@ -5114,7 +5114,7 @@
       "address": "0x005def80",
       "size": 740,
       "symbol": "?EncloseTransform@GMatrix2D@@QBEXPAU?$GRect@M@@ABU2@@Z",
-      "source": "src/rebuild/GMatrix2D.cpp",
+      "source": "src/rebuild/scaleform/GMatrix2D.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -5122,13 +5122,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "GMatrix2D.cpp"
+      "unit": "scaleform/GMatrix2D.cpp"
     },
     {
       "address": "0x005df430",
       "size": 94,
       "symbol": "?Format@GMatrix2D@@QBEXPAD@Z",
-      "source": "src/rebuild/GMatrix2D.cpp",
+      "source": "src/rebuild/scaleform/GMatrix2D.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -5144,7 +5144,7 @@
       "address": "0x005e56d0",
       "size": 77,
       "symbol": "??0GMatrix3D@@QAE@ABVGMatrix2D@@@Z",
-      "source": "src/rebuild/GMatrix3D.cpp",
+      "source": "src/rebuild/scaleform/GMatrix3D.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -5152,13 +5152,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "GMatrix3D.cpp"
+      "unit": "scaleform/GMatrix3D.cpp"
     },
     {
       "address": "0x005e5720",
       "size": 501,
       "symbol": "?IsValid@GMatrix3D@@QBE_NXZ",
-      "source": "src/rebuild/GMatrix3D.cpp",
+      "source": "src/rebuild/scaleform/GMatrix3D.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -5166,13 +5166,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "GMatrix3D.cpp"
+      "unit": "scaleform/GMatrix3D.cpp"
     },
     {
       "address": "0x005e5920",
       "size": 31,
       "symbol": "?SetIdentity@GMatrix3D@@QAEXXZ",
-      "source": "src/rebuild/GMatrix3D.cpp",
+      "source": "src/rebuild/scaleform/GMatrix3D.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -5180,7 +5180,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "GMatrix3D.cpp",
+      "unit": "scaleform/GMatrix3D.cpp",
       "relocations": {
         "_memset": "0x0083de2c"
       }
@@ -5189,7 +5189,7 @@
       "address": "0x005e5940",
       "size": 530,
       "symbol": "?MultiplyMatrix@GMatrix3D@@QAEXABV1@0@Z",
-      "source": "src/rebuild/GMatrix3D.cpp",
+      "source": "src/rebuild/scaleform/GMatrix3D.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -5197,13 +5197,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "GMatrix3D.cpp"
+      "unit": "scaleform/GMatrix3D.cpp"
     },
     {
       "address": "0x005e5c50",
       "size": 113,
       "symbol": "?RotateX@GMatrix3D@@QAEXM@Z",
-      "source": "src/rebuild/GMatrix3D.cpp",
+      "source": "src/rebuild/scaleform/GMatrix3D.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -5211,7 +5211,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "GMatrix3D.cpp",
+      "unit": "scaleform/GMatrix3D.cpp",
       "relocations": {
         "_memset": "0x0083de2c",
         "__CIcos": "0x0083e2bc",
@@ -5222,7 +5222,7 @@
       "address": "0x005e5cd0",
       "size": 113,
       "symbol": "?RotateY@GMatrix3D@@QAEXM@Z",
-      "source": "src/rebuild/GMatrix3D.cpp",
+      "source": "src/rebuild/scaleform/GMatrix3D.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -5230,7 +5230,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "GMatrix3D.cpp",
+      "unit": "scaleform/GMatrix3D.cpp",
       "relocations": {
         "_memset": "0x0083de2c",
         "__CIcos": "0x0083e2bc",
@@ -5241,7 +5241,7 @@
       "address": "0x005e5d50",
       "size": 113,
       "symbol": "?RotateZ@GMatrix3D@@QAEXM@Z",
-      "source": "src/rebuild/GMatrix3D.cpp",
+      "source": "src/rebuild/scaleform/GMatrix3D.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -5249,7 +5249,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "GMatrix3D.cpp",
+      "unit": "scaleform/GMatrix3D.cpp",
       "relocations": {
         "_memset": "0x0083de2c",
         "__CIcos": "0x0083e2bc",
@@ -5260,7 +5260,7 @@
       "address": "0x005e5dd0",
       "size": 42,
       "symbol": "?GetTranslation@GMatrix3D@@QBEXPAM00@Z",
-      "source": "src/rebuild/GMatrix3D.cpp",
+      "source": "src/rebuild/scaleform/GMatrix3D.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -5268,13 +5268,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "GMatrix3D.cpp"
+      "unit": "scaleform/GMatrix3D.cpp"
     },
     {
       "address": "0x005e5e00",
       "size": 41,
       "symbol": "?GetScale@GMatrix3D@@QBEXPAM00@Z",
-      "source": "src/rebuild/GMatrix3D.cpp",
+      "source": "src/rebuild/scaleform/GMatrix3D.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -5282,13 +5282,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "GMatrix3D.cpp"
+      "unit": "scaleform/GMatrix3D.cpp"
     },
     {
       "address": "0x005e5e30",
       "size": 152,
       "symbol": "?PerspectiveRH@GMatrix3D@@QAEXMMMM@Z",
-      "source": "src/rebuild/GMatrix3D.cpp",
+      "source": "src/rebuild/scaleform/GMatrix3D.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -5296,7 +5296,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "GMatrix3D.cpp",
+      "unit": "scaleform/GMatrix3D.cpp",
       "relocations": {
         "_memset": "0x0083de2c",
         "__CIcos": "0x0083e2bc",
@@ -5307,7 +5307,7 @@
       "address": "0x005e5ed0",
       "size": 150,
       "symbol": "?PerspectiveLH@GMatrix3D@@QAEXMMMM@Z",
-      "source": "src/rebuild/GMatrix3D.cpp",
+      "source": "src/rebuild/scaleform/GMatrix3D.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -5315,7 +5315,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "GMatrix3D.cpp",
+      "unit": "scaleform/GMatrix3D.cpp",
       "relocations": {
         "_memset": "0x0083de2c",
         "__CIcos": "0x0083e2bc",
@@ -5326,7 +5326,7 @@
       "address": "0x005e5f70",
       "size": 92,
       "symbol": "?PerspectiveViewVolRH@GMatrix3D@@QAEXMMMM@Z",
-      "source": "src/rebuild/GMatrix3D.cpp",
+      "source": "src/rebuild/scaleform/GMatrix3D.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -5334,7 +5334,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "GMatrix3D.cpp",
+      "unit": "scaleform/GMatrix3D.cpp",
       "relocations": {
         "_memset": "0x0083de2c"
       }
@@ -5343,7 +5343,7 @@
       "address": "0x005e5fd0",
       "size": 82,
       "symbol": "?PerspectiveViewVolLH@GMatrix3D@@QAEXMMMM@Z",
-      "source": "src/rebuild/GMatrix3D.cpp",
+      "source": "src/rebuild/scaleform/GMatrix3D.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -5351,7 +5351,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "GMatrix3D.cpp",
+      "unit": "scaleform/GMatrix3D.cpp",
       "relocations": {
         "_memset": "0x0083de2c"
       }
@@ -5360,7 +5360,7 @@
       "address": "0x005e6030",
       "size": 134,
       "symbol": "?PerspectiveOffCenterRH@GMatrix3D@@QAEXMMMMMM@Z",
-      "source": "src/rebuild/GMatrix3D.cpp",
+      "source": "src/rebuild/scaleform/GMatrix3D.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -5368,7 +5368,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "GMatrix3D.cpp",
+      "unit": "scaleform/GMatrix3D.cpp",
       "relocations": {
         "_memset": "0x0083de2c"
       }
@@ -5377,7 +5377,7 @@
       "address": "0x005e60c0",
       "size": 142,
       "symbol": "?PerspectiveOffCenterLH@GMatrix3D@@QAEXMMMMMM@Z",
-      "source": "src/rebuild/GMatrix3D.cpp",
+      "source": "src/rebuild/scaleform/GMatrix3D.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -5385,7 +5385,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "GMatrix3D.cpp",
+      "unit": "scaleform/GMatrix3D.cpp",
       "relocations": {
         "_memset": "0x0083de2c"
       }
@@ -5394,7 +5394,7 @@
       "address": "0x005e6150",
       "size": 82,
       "symbol": "?OrthoRH@GMatrix3D@@QAEXMMMM@Z",
-      "source": "src/rebuild/GMatrix3D.cpp",
+      "source": "src/rebuild/scaleform/GMatrix3D.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -5402,7 +5402,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "GMatrix3D.cpp",
+      "unit": "scaleform/GMatrix3D.cpp",
       "relocations": {
         "_memset": "0x0083de2c"
       }
@@ -5411,7 +5411,7 @@
       "address": "0x005e61b0",
       "size": 90,
       "symbol": "?OrthoLH@GMatrix3D@@QAEXMMMM@Z",
-      "source": "src/rebuild/GMatrix3D.cpp",
+      "source": "src/rebuild/scaleform/GMatrix3D.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -5419,7 +5419,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "GMatrix3D.cpp",
+      "unit": "scaleform/GMatrix3D.cpp",
       "relocations": {
         "_memset": "0x0083de2c"
       }
@@ -5428,7 +5428,7 @@
       "address": "0x005e6210",
       "size": 136,
       "symbol": "?OrthoOffCenterRH@GMatrix3D@@QAEXMMMMMM@Z",
-      "source": "src/rebuild/GMatrix3D.cpp",
+      "source": "src/rebuild/scaleform/GMatrix3D.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -5436,7 +5436,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "GMatrix3D.cpp",
+      "unit": "scaleform/GMatrix3D.cpp",
       "relocations": {
         "_memset": "0x0083de2c"
       }
@@ -5445,7 +5445,7 @@
       "address": "0x005e62a0",
       "size": 136,
       "symbol": "?OrthoOffCenterLH@GMatrix3D@@QAEXMMMMMM@Z",
-      "source": "src/rebuild/GMatrix3D.cpp",
+      "source": "src/rebuild/scaleform/GMatrix3D.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -5453,7 +5453,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "GMatrix3D.cpp",
+      "unit": "scaleform/GMatrix3D.cpp",
       "relocations": {
         "_memset": "0x0083de2c"
       }
@@ -5462,7 +5462,7 @@
       "address": "0x005e6330",
       "size": 102,
       "symbol": "?Transpose@GMatrix3D@@QAEXXZ",
-      "source": "src/rebuild/GMatrix3D.cpp",
+      "source": "src/rebuild/scaleform/GMatrix3D.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -5470,7 +5470,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "GMatrix3D.cpp",
+      "unit": "scaleform/GMatrix3D.cpp",
       "relocations": {
         "_memset": "0x0083de2c"
       }
@@ -5479,7 +5479,7 @@
       "address": "0x005e63a0",
       "size": 546,
       "symbol": "?ViewRH@GMatrix3D@@QAEXABV?$GPoint3@M@@00@Z",
-      "source": "src/rebuild/GMatrix3D.cpp",
+      "source": "src/rebuild/scaleform/GMatrix3D.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -5487,7 +5487,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "GMatrix3D.cpp",
+      "unit": "scaleform/GMatrix3D.cpp",
       "relocations": {
         "_memset": "0x0083de2c",
         "__CIsqrt": "0x0083e298"
@@ -5497,7 +5497,7 @@
       "address": "0x005e65d0",
       "size": 546,
       "symbol": "?ViewLH@GMatrix3D@@QAEXABV?$GPoint3@M@@00@Z",
-      "source": "src/rebuild/GMatrix3D.cpp",
+      "source": "src/rebuild/scaleform/GMatrix3D.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -5505,7 +5505,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "GMatrix3D.cpp",
+      "unit": "scaleform/GMatrix3D.cpp",
       "relocations": {
         "_memset": "0x0083de2c",
         "__CIsqrt": "0x0083e298"
@@ -5515,7 +5515,7 @@
       "address": "0x005e6800",
       "size": 774,
       "symbol": "?EncloseTransform@GMatrix3D@@QBEXPAU?$GRect@M@@ABU2@@Z",
-      "source": "src/rebuild/GMatrix3D.cpp",
+      "source": "src/rebuild/scaleform/GMatrix3D.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -5523,13 +5523,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "GMatrix3D.cpp"
+      "unit": "scaleform/GMatrix3D.cpp"
     },
     {
       "address": "0x005f9410",
       "size": 4,
       "symbol": "?vfunc_08@SomervilleGameApp@@QAEEXZ",
-      "source": "src/rebuild/SomervilleGameApp.cpp",
+      "source": "src/rebuild/game/SomervilleGameApp.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -5537,13 +5537,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "SomervilleGameApp.cpp"
+      "unit": "game/SomervilleGameApp.cpp"
     },
     {
       "address": "0x0063c7d0",
       "size": 156,
       "symbol": "?CopyFromStream@GBufferedFile@@UAEHPAVGFile@@H@Z",
-      "source": "src/rebuild/GBufferedFile.cpp",
+      "source": "src/rebuild/scaleform/GBufferedFile.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -5551,7 +5551,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "GBufferedFile.cpp",
+      "unit": "scaleform/GBufferedFile.cpp",
       "relocations": {
         "__chkstk": "0x0083e390",
         "___security_cookie": "0x00ace428",
@@ -5562,7 +5562,7 @@
       "address": "0x0063c8c0",
       "size": 97,
       "symbol": "?FlushBuffer@GBufferedFile@@IAEXXZ",
-      "source": "src/rebuild/GBufferedFile.cpp",
+      "source": "src/rebuild/scaleform/GBufferedFile.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -5570,13 +5570,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "GBufferedFile.cpp"
+      "unit": "scaleform/GBufferedFile.cpp"
     },
     {
       "address": "0x0063c930",
       "size": 54,
       "symbol": "?LoadBuffer@GBufferedFile@@IAEXXZ",
-      "source": "src/rebuild/GBufferedFile.cpp",
+      "source": "src/rebuild/scaleform/GBufferedFile.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -5584,13 +5584,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "GBufferedFile.cpp"
+      "unit": "scaleform/GBufferedFile.cpp"
     },
     {
       "address": "0x0063c970",
       "size": 46,
       "symbol": "?Tell@GBufferedFile@@UAEHXZ",
-      "source": "src/rebuild/GBufferedFile.cpp",
+      "source": "src/rebuild/scaleform/GBufferedFile.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -5598,13 +5598,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "GBufferedFile.cpp"
+      "unit": "scaleform/GBufferedFile.cpp"
     },
     {
       "address": "0x0063c9a0",
       "size": 68,
       "symbol": "?LTell@GBufferedFile@@UAE_JXZ",
-      "source": "src/rebuild/GBufferedFile.cpp",
+      "source": "src/rebuild/scaleform/GBufferedFile.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -5612,13 +5612,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "GBufferedFile.cpp"
+      "unit": "scaleform/GBufferedFile.cpp"
     },
     {
       "address": "0x0063c9f0",
       "size": 49,
       "symbol": "?GetLength@GBufferedFile@@UAEHXZ",
-      "source": "src/rebuild/GBufferedFile.cpp",
+      "source": "src/rebuild/scaleform/GBufferedFile.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -5626,13 +5626,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "GBufferedFile.cpp"
+      "unit": "scaleform/GBufferedFile.cpp"
     },
     {
       "address": "0x0063ca30",
       "size": 73,
       "symbol": "?LGetLength@GBufferedFile@@UAE_JXZ",
-      "source": "src/rebuild/GBufferedFile.cpp",
+      "source": "src/rebuild/scaleform/GBufferedFile.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -5640,13 +5640,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "GBufferedFile.cpp"
+      "unit": "scaleform/GBufferedFile.cpp"
     },
     {
       "address": "0x0063ca80",
       "size": 99,
       "symbol": "?SkipBytes@GBufferedFile@@UAEHH@Z",
-      "source": "src/rebuild/GBufferedFile.cpp",
+      "source": "src/rebuild/scaleform/GBufferedFile.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -5654,13 +5654,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "GBufferedFile.cpp"
+      "unit": "scaleform/GBufferedFile.cpp"
     },
     {
       "address": "0x0063caf0",
       "size": 45,
       "symbol": "?BytesAvailable@GBufferedFile@@UAEHXZ",
-      "source": "src/rebuild/GBufferedFile.cpp",
+      "source": "src/rebuild/scaleform/GBufferedFile.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -5668,13 +5668,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "GBufferedFile.cpp"
+      "unit": "scaleform/GBufferedFile.cpp"
     },
     {
       "address": "0x0063cb20",
       "size": 19,
       "symbol": "?Flush@GBufferedFile@@UAE_NXZ",
-      "source": "src/rebuild/GBufferedFile.cpp",
+      "source": "src/rebuild/scaleform/GBufferedFile.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -5682,13 +5682,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "GBufferedFile.cpp"
+      "unit": "scaleform/GBufferedFile.cpp"
     },
     {
       "address": "0x0063cb40",
       "size": 184,
       "symbol": "?Seek@GBufferedFile@@UAEHHH@Z",
-      "source": "src/rebuild/GBufferedFile.cpp",
+      "source": "src/rebuild/scaleform/GBufferedFile.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -5696,7 +5696,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "GBufferedFile.cpp",
+      "unit": "scaleform/GBufferedFile.cpp",
       "relocations": {
         "?FlushBuffer@GBufferedFile@@IAEXXZ": "0x0063c8c0"
       }
@@ -5705,7 +5705,7 @@
       "address": "0x0063cc00",
       "size": 212,
       "symbol": "?LSeek@GBufferedFile@@UAE_J_JH@Z",
-      "source": "src/rebuild/GBufferedFile.cpp",
+      "source": "src/rebuild/scaleform/GBufferedFile.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -5713,7 +5713,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "GBufferedFile.cpp",
+      "unit": "scaleform/GBufferedFile.cpp",
       "relocations": {
         "?FlushBuffer@GBufferedFile@@IAEXXZ": "0x0063c8c0"
       }
@@ -5722,7 +5722,7 @@
       "address": "0x0063cce0",
       "size": 19,
       "symbol": "?ChangeSize@GBufferedFile@@UAE_NH@Z",
-      "source": "src/rebuild/GBufferedFile.cpp",
+      "source": "src/rebuild/scaleform/GBufferedFile.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -5730,13 +5730,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "GBufferedFile.cpp"
+      "unit": "scaleform/GBufferedFile.cpp"
     },
     {
       "address": "0x0063cd00",
       "size": 41,
       "symbol": "?Close@GBufferedFile@@UAE_NXZ",
-      "source": "src/rebuild/GBufferedFile.cpp",
+      "source": "src/rebuild/scaleform/GBufferedFile.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -5744,13 +5744,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "GBufferedFile.cpp"
+      "unit": "scaleform/GBufferedFile.cpp"
     },
     {
       "address": "0x0063cd30",
       "size": 54,
       "symbol": "??1GBufferedFile@@UAE@XZ",
-      "source": "src/rebuild/GBufferedFile.cpp",
+      "source": "src/rebuild/scaleform/GBufferedFile.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -5758,7 +5758,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "GBufferedFile.cpp",
+      "unit": "scaleform/GBufferedFile.cpp",
       "relocations": {
         "??_7GBufferedFile@@6B@": "0x009f5dc8",
         "?FlushBuffer@GBufferedFile@@IAEXXZ": "0x0063c8c0",
@@ -5771,7 +5771,7 @@
       "address": "0x0063cd70",
       "size": 84,
       "symbol": "?SetBufferMode@GBufferedFile@@IAE_NW4BufferModeType@1@@Z",
-      "source": "src/rebuild/GBufferedFile.cpp",
+      "source": "src/rebuild/scaleform/GBufferedFile.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -5779,13 +5779,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "GBufferedFile.cpp"
+      "unit": "scaleform/GBufferedFile.cpp"
     },
     {
       "address": "0x0063cdd0",
       "size": 180,
       "symbol": "?Write@GBufferedFile@@UAEHPBEH@Z",
-      "source": "src/rebuild/GBufferedFile.cpp",
+      "source": "src/rebuild/scaleform/GBufferedFile.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -5793,7 +5793,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "GBufferedFile.cpp",
+      "unit": "scaleform/GBufferedFile.cpp",
       "relocations": {
         "_memcpy": "0x0083e29e"
       }
@@ -5802,7 +5802,7 @@
       "address": "0x0063ce90",
       "size": 259,
       "symbol": "?Read@GBufferedFile@@UAEHPAEH@Z",
-      "source": "src/rebuild/GBufferedFile.cpp",
+      "source": "src/rebuild/scaleform/GBufferedFile.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -5810,7 +5810,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "GBufferedFile.cpp",
+      "unit": "scaleform/GBufferedFile.cpp",
       "relocations": {
         "?FlushBuffer@GBufferedFile@@IAEXXZ": "0x0063c8c0",
         "?LoadBuffer@GBufferedFile@@IAEXXZ": "0x0063c930",
@@ -5821,7 +5821,7 @@
       "address": "0x0063d0c0",
       "size": 70,
       "symbol": "??0GBufferedFile@@IAE@XZ",
-      "source": "src/rebuild/GBufferedFile.cpp",
+      "source": "src/rebuild/scaleform/GBufferedFile.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -5829,7 +5829,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "GBufferedFile.cpp",
+      "unit": "scaleform/GBufferedFile.cpp",
       "relocations": {
         "??_7GRefCountImplCore@@6B@": "0x009ce240",
         "??_7GRefCountImpl@@6B@": "0x009ce240",
@@ -5845,7 +5845,7 @@
       "address": "0x0063d110",
       "size": 113,
       "symbol": "??0GBufferedFile@@QAE@PAVGFile@@@Z",
-      "source": "src/rebuild/GBufferedFile.cpp",
+      "source": "src/rebuild/scaleform/GBufferedFile.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -5853,7 +5853,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "GBufferedFile.cpp",
+      "unit": "scaleform/GBufferedFile.cpp",
       "relocations": {
         "??_7GRefCountImplCore@@6B@": "0x009ce240",
         "??_7GRefCountImpl@@6B@": "0x009ce240",
@@ -5869,7 +5869,7 @@
       "address": "0x00699d50",
       "size": 5,
       "symbol": "?vfunc_53@Character@@UAEHHH@Z",
-      "source": "src/rebuild/Character.cpp",
+      "source": "src/rebuild/game/Character.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -5877,13 +5877,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Character.cpp"
+      "unit": "game/Character.cpp"
     },
     {
       "address": "0x006a37b0",
       "size": 3,
       "symbol": "?vfunc_61@Player@@QAEXHH@Z",
-      "source": "src/rebuild/Player.cpp",
+      "source": "src/rebuild/game/Player.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -5891,13 +5891,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Player.cpp"
+      "unit": "game/Player.cpp"
     },
     {
       "address": "0x006c6a30",
       "size": 347,
       "symbol": "?SetHSV@GColor@@QAEXHHH@Z",
-      "source": "src/rebuild/GColor.cpp",
+      "source": "src/rebuild/scaleform/GColor.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -5905,13 +5905,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "GColor.cpp"
+      "unit": "scaleform/GColor.cpp"
     },
     {
       "address": "0x006c6b90",
       "size": 427,
       "symbol": "?SetHSV@GColor@@QAEXMMM@Z",
-      "source": "src/rebuild/GColor.cpp",
+      "source": "src/rebuild/scaleform/GColor.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -5919,7 +5919,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "GColor.cpp",
+      "unit": "scaleform/GColor.cpp",
       "relocations": {
         "__ftol2_sse": "0x0083e180"
       }
@@ -5928,7 +5928,7 @@
       "address": "0x006c6d50",
       "size": 383,
       "symbol": "?GetHSV@GColor@@QBEXPAH00@Z",
-      "source": "src/rebuild/GColor.cpp",
+      "source": "src/rebuild/scaleform/GColor.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -5936,13 +5936,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "GColor.cpp"
+      "unit": "scaleform/GColor.cpp"
     },
     {
       "address": "0x006c6ed0",
       "size": 411,
       "symbol": "?ConvertHSIToRGB@GColor@@SGXNNNPAN00@Z",
-      "source": "src/rebuild/GColor.cpp",
+      "source": "src/rebuild/scaleform/GColor.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -5950,7 +5950,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "GColor.cpp",
+      "unit": "scaleform/GColor.cpp",
       "relocations": {
         "__CItan": "0x0083e338",
         "__CIsqrt": "0x0083e298"
@@ -5960,7 +5960,7 @@
       "address": "0x006c7070",
       "size": 404,
       "symbol": "?Blend@GColor@@SG?AV1@V1@0M@Z",
-      "source": "src/rebuild/GColor.cpp",
+      "source": "src/rebuild/scaleform/GColor.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -5968,13 +5968,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "GColor.cpp"
+      "unit": "scaleform/GColor.cpp"
     },
     {
       "address": "0x006c7210",
       "size": 467,
       "symbol": "?GetHSV@GColor@@QBEXPAM00@Z",
-      "source": "src/rebuild/GColor.cpp",
+      "source": "src/rebuild/scaleform/GColor.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -5982,13 +5982,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "GColor.cpp"
+      "unit": "scaleform/GColor.cpp"
     },
     {
       "address": "0x006c73f0",
       "size": 220,
       "symbol": "?SetHSI@GColor@@QAEXMMM@Z",
-      "source": "src/rebuild/GColor.cpp",
+      "source": "src/rebuild/scaleform/GColor.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -5996,7 +5996,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "GColor.cpp",
+      "unit": "scaleform/GColor.cpp",
       "relocations": {
         "?ConvertHSIToRGB@GColor@@SGXNNNPAN00@Z": "0x006c6ed0"
       }
@@ -6005,7 +6005,7 @@
       "address": "0x006c74d0",
       "size": 234,
       "symbol": "?ConvertRGBToHSI@GColor@@SGXNNNPAN00@Z",
-      "source": "src/rebuild/GColor.cpp",
+      "source": "src/rebuild/scaleform/GColor.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -6013,7 +6013,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "GColor.cpp",
+      "unit": "scaleform/GColor.cpp",
       "relocations": {
         "__CIsqrt": "0x0083e298",
         "__CIacos": "0x0083e2b0"
@@ -6023,7 +6023,7 @@
       "address": "0x006c75c0",
       "size": 74,
       "symbol": "?SetHSI@GColor@@QAEXHHH@Z",
-      "source": "src/rebuild/GColor.cpp",
+      "source": "src/rebuild/scaleform/GColor.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -6031,7 +6031,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "GColor.cpp",
+      "unit": "scaleform/GColor.cpp",
       "relocations": {
         "?SetHSI@GColor@@QAEXMMM@Z": "0x006c73f0"
       }
@@ -6040,7 +6040,7 @@
       "address": "0x006c7610",
       "size": 181,
       "symbol": "?GetHSI@GColor@@QBEXPAM00@Z",
-      "source": "src/rebuild/GColor.cpp",
+      "source": "src/rebuild/scaleform/GColor.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -6048,7 +6048,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "GColor.cpp",
+      "unit": "scaleform/GColor.cpp",
       "relocations": {
         "?ConvertRGBToHSI@GColor@@SGXNNNPAN00@Z": "0x006c74d0"
       }
@@ -6057,7 +6057,7 @@
       "address": "0x006c76d0",
       "size": 89,
       "symbol": "?GetHSI@GColor@@QBEXPAH00@Z",
-      "source": "src/rebuild/GColor.cpp",
+      "source": "src/rebuild/scaleform/GColor.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -6065,7 +6065,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "GColor.cpp",
+      "unit": "scaleform/GColor.cpp",
       "relocations": {
         "?GetHSI@GColor@@QBEXPAM00@Z": "0x006c7610",
         "__ftol2_sse": "0x0083e180"
@@ -6075,7 +6075,7 @@
       "address": "0x006c77f0",
       "size": 97,
       "symbol": "?Format@GColor@@QBEXPAD@Z",
-      "source": "src/rebuild/GColor.cpp",
+      "source": "src/rebuild/scaleform/GColor.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -6083,7 +6083,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "GColor.cpp",
+      "unit": "scaleform/GColor.cpp",
       "relocations": {
         "_GColorFormatImpl": "0x006c7730"
       }
@@ -6092,7 +6092,7 @@
       "address": "0x006f4cf0",
       "size": 3,
       "symbol": "?vfunc_127@BrownTown@@QAEXHHHHHH@Z",
-      "source": "src/rebuild/BrownTown.cpp",
+      "source": "src/rebuild/game/BrownTown.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -6100,13 +6100,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "BrownTown.cpp"
+      "unit": "game/BrownTown.cpp"
     },
     {
       "address": "0x007153e0",
       "size": 5,
       "symbol": "?vfunc_07@SomervilleGameApp@@QAEXXZ",
-      "source": "src/rebuild/SomervilleGameApp.cpp",
+      "source": "src/rebuild/game/SomervilleGameApp.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -6114,13 +6114,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "SomervilleGameApp.cpp"
+      "unit": "game/SomervilleGameApp.cpp"
     },
     {
       "address": "0x00752000",
       "size": 33,
       "symbol": "?vfunc_100@Character@@UAE?AUCharacterVec3@@XZ",
-      "source": "src/rebuild/Character.cpp",
+      "source": "src/rebuild/game/Character.cpp",
       "kind": "method",
       "flags": [
         "/O2",
@@ -6128,7 +6128,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Character.cpp",
+      "unit": "game/Character.cpp",
       "relocations": {
         "?g_characterDefaultVec@@3PAMA": "0x00c0f124"
       }
@@ -6137,7 +6137,7 @@
       "address": "0x00752be0",
       "size": 4,
       "symbol": "?vfunc_10@Player@@QAEPAHXZ",
-      "source": "src/rebuild/Player.cpp",
+      "source": "src/rebuild/game/Player.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -6145,13 +6145,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Player.cpp"
+      "unit": "game/Player.cpp"
     },
     {
       "address": "0x00763410",
       "size": 7,
       "symbol": "?vfunc_01@Player@@QAEXXZ",
-      "source": "src/rebuild/Player.cpp",
+      "source": "src/rebuild/game/Player.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -6159,7 +6159,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "Player.cpp",
+      "unit": "game/Player.cpp",
       "relocations": {
         "?GetKind@PlayerEquipped@@QAEHXZ": "0x00588af0"
       }

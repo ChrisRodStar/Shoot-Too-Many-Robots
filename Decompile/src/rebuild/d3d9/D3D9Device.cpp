@@ -4,7 +4,7 @@
  * in this file is byte-verified against the retail image.
  */
 
-#include "rebuild/D3D9Device.h"
+#include "rebuild/d3d9/D3D9Device.h"
 
 static int ConvertBlendMode(int m) {
     switch (m) {

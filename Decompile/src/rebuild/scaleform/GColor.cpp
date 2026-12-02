@@ -4,7 +4,7 @@
  * in this file is byte-verified against the retail image.
  */
 
-#include "rebuild/GColor.h"
+#include "rebuild/scaleform/GColor.h"
 #include <math.h>
 
 void GColor::SetHSI(int h, int s, int i) {

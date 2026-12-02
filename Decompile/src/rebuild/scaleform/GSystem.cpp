@@ -4,7 +4,7 @@
  * in this file is byte-verified against the retail image.
  */
 
-#include "rebuild/GSystem.h"
+#include "rebuild/scaleform/GSystem.h"
 
 extern GSysAlloc *g_GSystemAlloc;
 extern GMemoryHeap *g_GMemoryGlobalHeap;
