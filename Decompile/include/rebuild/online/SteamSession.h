@@ -55,6 +55,7 @@ class SteamSession {
     int vfunc_10(int *fn);
     int vfunc_11(int *fn);
     int vfunc_12(int *fn);
+    int vfunc_17(int param_1, unsigned param_2, void (*param_3)(int, int));
     void vfunc_19(int, int, int, int, int);
     bool vfunc_22(int *arg1);
     bool vfunc_23(int, int, int);

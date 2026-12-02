@@ -6,6 +6,7 @@
 
 #include "rebuild/online/SteamSession.h"
 #include "rebuild/online/SessionInterface.h"
+#include "rebuild/game/SomervilleGameApp.h"  /* AppString (real definition) */
 #include <new>
 
 /* Global pointers and helpers bound by relocation. */
@@ -45,6 +46,35 @@ struct SessionHelpers {
 struct SessionArg1 {
     char m_pad00[0x10];
     int m_field10;              /* +0x10 */
+};
+
+/* One 0x44-byte element of the vector at this+0xf30. Only the thiscall
+ * accessor the body calls is proven (returns a char*). */
+struct SessionElem {
+    char m_pad[0x44];
+    char *FUN_006ed7b0(int a, int b);
+};
+
+/* The vector at this+0xf30: begin/end/cap, the same 12-byte layout the
+ * header's m_f30/m_f34/m_pad38 name. Only the element count is proven. */
+struct SessionVec {
+    SessionElem *m_begin;               /* +0xf30 */
+    SessionElem *m_end;                 /* +0xf34 */
+    SessionElem *m_cap;                 /* +0xf38 */
+    unsigned GetCount() { return (unsigned)(m_end - m_begin); }
+};
+
+/* The object behind g_af27a0; only the thiscall the body calls is proven
+ * the body calls is proven. */
+struct SessionGlobal {
+    void FUN_007193f0(AppString *s, int flag);
+};
+
+/* Primary-vtable slot 1 (offset 4): a no-arg bool. Declared as a unique
+ * placeholder so the body emits the real `call *vtable[1]` shape. */
+struct SessionSlot1 {
+    virtual void s0();
+    virtual bool f();                   /* slot 1 (0x4) */
 };
 
 void SteamSession::vfunc_01() {
@@ -107,6 +137,25 @@ int SteamSession::vfunc_12(int *fn) {
     ((SessionHelpers *)this)->FUN_00727240();
     if (fn)
         ((void (__cdecl *)(int, int))fn)(5, 1);
+    return m_field28;
+}
+
+int SteamSession::vfunc_17(int unused, unsigned index, void (*callback)(int, int)) {
+    (void)unused;
+    if (((SessionSlot1 *)this)->f()) {
+        if (callback)
+            callback(1, 0);
+    } else {
+        SessionVec *v = (SessionVec *)&m_f30;
+        if (index < v->GetCount()) {
+            SessionElem &e = ((SessionElem *)m_f30)[index];
+            m_field28 = 2;
+            AppString temp(e.FUN_006ed7b0(1, 0x7c));
+            ((SessionGlobal *)g_af27a0)->FUN_007193f0(&temp, 1);
+        }
+        if (callback)
+            callback(1, 1);
+    }
     return m_field28;
 }
 

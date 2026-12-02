@@ -4319,21 +4319,6 @@
       "unit": "game/robots/RobotBehaviorBlimp.cpp"
     },
     {
-      "address": "0x005cd110",
-      "size": 814,
-      "symbol": "?vfunc_05@D3D9Device@@UAEXIABUD3D9Color@@ME@Z",
-      "source": "src/rebuild/d3d9/D3D9Device.cpp",
-      "kind": "vfunc_05",
-      "flags": [
-        "/O2",
-        "/TP",
-        "/MD",
-        "/EHs",
-        "/IDecompile/include"
-      ],
-      "unit": "d3d9/D3D9Device.cpp"
-    },
-    {
       "address": "0x005cd470",
       "size": 43,
       "symbol": "?vfunc_09@D3D9Device@@UAEXXZ",
@@ -7494,6 +7479,30 @@
         "/IDecompile/include"
       ],
       "unit": "online/PCSession.cpp"
+    },
+    {
+      "address": "0x008fa5d0",
+      "size": 229,
+      "symbol": "?vfunc_17@SteamSession@@QAEHHIP6AXHH@Z@Z",
+      "source": "src/rebuild/online/SteamSession.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/EHs",
+        "/IDecompile/include"
+      ],
+      "unit": "online/SteamSession.cpp",
+      "relocations": {
+        "__ehhandler$?vfunc_17@SteamSession@@QAEHHIP6AXHH@Z@Z": "0x009b2982",
+        "___security_cookie": "0x00ace428",
+        "?FUN_006ed7b0@SessionElem@@QAEPADHH@Z": "0x006ed7b0",
+        "??0AppString@@QAE@PBD@Z": "0x00822800",
+        "_g_af27a0": "0x00af27a0",
+        "?FUN_007193f0@SessionGlobal@@QAEXPAVAppString@@H@Z": "0x007193f0",
+        "??1AppString@@QAE@XZ": "0x008214a0"
+      }
     },
     {
       "address": "0x008faa00",
