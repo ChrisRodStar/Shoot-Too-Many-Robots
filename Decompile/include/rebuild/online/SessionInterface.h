@@ -34,6 +34,8 @@ class SessionInterface {
     char m_pad38[0x38];         /* +0x38 .. +0x6f */
     int m_f70;                  /* +0x70 vfunc_28 */
 
+    ~SessionInterface();
+    SessionInterface *vfunc_00(char flags);
     char vfunc_01();
     char vfunc_02(char mask);
     int vfunc_18(int, int);

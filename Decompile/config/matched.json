@@ -6686,6 +6686,29 @@
       }
     },
     {
+      "address": "0x00728330",
+      "size": 30,
+      "symbol": "?vfunc_00@SessionInterface@@QAEPAV1@D@Z",
+      "source": "src/rebuild/online/SessionInterface.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "online/SessionInterface.cpp",
+      "relocations": {
+        "??1SessionInterface@@QAE@XZ": "0x007270d0",
+        "??3@YAXPAX@Z": "0x00821090",
+        "?FUN_00714f30@ColorFmt@@QAEHXZ": "0x00714f30",
+        "?FUN_0071d9f0@SessionHelpers@@QAEXH@Z": "0x0071d9f0",
+        "?FUN_00726940@SessionHelpers@@QAEXXZ": "0x00726940",
+        "?FUN_007271a0@SessionHelpers@@QAEXXZ": "0x007271a0",
+        "_g_af298c": "0x00af298c"
+      }
+    },
+    {
       "address": "0x00752000",
       "size": 33,
       "symbol": "?vfunc_100@Character@@UAE?AUCharacterVec3@@XZ",

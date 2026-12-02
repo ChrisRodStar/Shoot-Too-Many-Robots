@@ -21,6 +21,13 @@ struct ColorFmt {
     int FUN_00714f30();
 };
 
+SessionInterface *SessionInterface::vfunc_00(char flags) {
+    this->~SessionInterface();
+    if (flags & 1)
+        operator delete(this);
+    return this;
+}
+
 char SessionInterface::vfunc_01() {
     return m_f2d;
 }
