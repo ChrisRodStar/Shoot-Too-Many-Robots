@@ -7206,6 +7206,20 @@
       }
     },
     {
+      "address": "0x008fa580",
+      "size": 6,
+      "symbol": "?vfunc_13@PCSession@@QAEHHHHH@Z",
+      "source": "src/rebuild/online/PCSession.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "online/PCSession.cpp"
+    },
+    {
       "address": "0x008faa00",
       "size": 1,
       "symbol": "?vfunc_01@SteamProfiles@@UAEXXZ",
