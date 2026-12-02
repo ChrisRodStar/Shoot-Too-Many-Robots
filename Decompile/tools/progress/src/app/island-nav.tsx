@@ -1,35 +1,20 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState, useTransition } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 
 interface IslandNavProps {
   title: string;
-  hasReport: boolean;
 }
 
-const NAV_ITEMS = [
-  { href: '#activity', label: 'Activity' },
-  { href: '#units', label: 'Units' },
-  { href: '#report', label: 'Report', requiresReport: true },
-  { href: '#registry', label: 'Registry' },
-  { href: '#technical', label: 'Technical' },
-] as const;
-
-export function IslandNav({ title, hasReport }: IslandNavProps) {
+export function IslandNav({ title }: IslandNavProps) {
   const router = useRouter();
-  const [isPending, startTransition] = useTransition();
   const [watching, setWatching] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
   const pendingRefresh = useRef<number | undefined>(undefined);
-  const notchRef = useRef<HTMLDivElement>(null);
-  const burgerRef = useRef<HTMLButtonElement>(null);
-
-  const items = NAV_ITEMS.filter((item) => !('requiresReport' in item) || hasReport);
 
   const refresh = useCallback(() => {
-    startTransition(() => router.refresh());
-  }, [router, startTransition]);
+    router.refresh();
+  }, [router]);
 
   useEffect(() => {
     const poll = window.setInterval(refresh, 30_000);
@@ -60,44 +45,20 @@ export function IslandNav({ title, hasReport }: IslandNavProps) {
     };
   }, [refresh]);
 
-  useEffect(() => {
-    if (!menuOpen) return;
-
-    const onDocClick = (event: MouseEvent) => {
-      const target = event.target as Node | null;
-      if (target && notchRef.current && !notchRef.current.contains(target)) {
-        setMenuOpen(false);
-      }
-    };
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        setMenuOpen(false);
-        burgerRef.current?.focus();
-      }
-    };
-
-    document.addEventListener('click', onDocClick);
-    document.addEventListener('keydown', onKeyDown);
-    return () => {
-      document.removeEventListener('click', onDocClick);
-      document.removeEventListener('keydown', onKeyDown);
-    };
-  }, [menuOpen]);
-
   return (
-    <header className="island-header">
-      <div ref={notchRef} className={`island-notch${menuOpen ? ' is-open' : ''}`}>
+    <header className="pointer-events-none fixed inset-x-0 top-0 z-30 flex justify-center">
+      <div className="pointer-events-auto relative -mt-px inline-flex w-[86%] max-w-[400px] items-start drop-shadow-[0_10px_24px_rgba(0,0,0,0.32)] md:w-auto md:max-w-[100vw]">
         {/* Left top concave ear flare */}
         <svg
-          className="island-ear island-ear-left"
-          width="24"
-          height="24"
-          viewBox="0 0 24 24"
+          className="pointer-events-none absolute top-0 -left-[17px] z-[2] block h-[18px] w-[18px]"
+          width="18"
+          height="18"
+          viewBox="0 0 18 18"
           aria-hidden="true"
         >
-          <path d="M 0 0 C 14 0, 24 10, 24 24 L 24 0 Z" fill="#000000" />
+          <path d="M 0 0 C 10.5 0, 18 7.5, 18 18 L 18 0 Z" fill="#000000" />
           <path
-            d="M 0 1 C 14 1, 23.5 10, 23.5 24"
+            d="M 0 0.75 C 10.5 0.75, 17.5 7.5, 17.5 18"
             fill="none"
             stroke="rgba(255, 255, 255, 0.16)"
             strokeWidth="1"
@@ -105,116 +66,57 @@ export function IslandNav({ title, hasReport }: IslandNavProps) {
         </svg>
 
         {/* Center island body */}
-        <div className="island-body">
-          <div className="island-bar">
-            <a
-              href="#main-content"
-              className="island-brand"
-              aria-label={`${title} — back to top`}
-              onClick={() => setMenuOpen(false)}
-            >
-              <span className="brand-mark" aria-hidden="true">
-                <i />
-                <i />
-                <i />
-                <i />
-              </span>
-              <span className="island-brand-text">SMR Decomp</span>
-            </a>
-
-            <nav className="island-nav" aria-label="Dashboard sections">
-              {items.map((item) => (
-                <a key={item.href} href={item.href} className="island-link">
-                  {item.label}
-                </a>
-              ))}
-            </nav>
-
-            <div className="island-controls">
-              <span
-                className={`island-live${watching ? ' is-live' : ''}`}
-                title={watching ? 'Live SSE watch connected' : 'Polling every 30s'}
-              >
-                <span className="status-dot" aria-hidden="true" />
-                <span className="island-live-label">{watching ? 'LIVE WATCH' : 'POLL 30S'}</span>
-              </span>
-
-              <button
-                type="button"
-                className={`island-icon-btn${isPending ? ' is-spinning' : ''}`}
-                onClick={refresh}
-                disabled={isPending}
-                aria-label="Refresh decompilation progress now"
-                title="Refresh progress"
-              >
-                <svg
-                  viewBox="0 0 24 24"
-                  width="14"
-                  height="14"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M21 12a9 9 0 1 1-2.64-6.36" />
-                  <path d="M21 3v6h-6" />
-                </svg>
-              </button>
-
-              <button
-                ref={burgerRef}
-                type="button"
-                className="island-burger"
-                aria-label="Toggle navigation menu"
-                aria-expanded={menuOpen}
-                aria-controls="island-mobile-menu"
-                onClick={(event) => {
-                  event.stopPropagation();
-                  setMenuOpen((open) => !open);
-                }}
-              >
-                <span className="burger-line line-1" />
-                <span className="burger-line line-2" />
-                <span className="burger-line line-3" />
-              </button>
-            </div>
-          </div>
-
-          <nav
-            id="island-mobile-menu"
-            className="island-mobile-menu"
-            aria-label="Mobile navigation"
-            aria-hidden={!menuOpen}
+        <div className="relative z-[1] flex h-11 w-full items-center justify-between gap-2.5 rounded-b-[22px] border-b border-white/16 bg-black px-3.5 text-[#f6f5ee] md:w-[540px] md:gap-5 md:px-5">
+          <a
+            href="#main-content"
+            className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap no-underline"
+            aria-label={`${title} — back to top`}
           >
-            <div className="island-menu-divider" aria-hidden="true" />
-            <div className="island-menu-links">
-              {items.map((item) => (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  className="island-mobile-link"
-                  onClick={() => setMenuOpen(false)}
-                >
-                  {item.label}
-                </a>
-              ))}
-            </div>
-          </nav>
+            <span
+              className="grid grid-cols-2 gap-0.5 rounded-[4px] border border-white/15 bg-white/5 p-[3px]"
+              aria-hidden="true"
+            >
+              <i className="block h-1 w-1 rounded-[1px] bg-emerald-500" />
+              <i className="block h-1 w-1 rounded-[1px] bg-white/20" />
+              <i className="block h-1 w-1 rounded-[1px] bg-white/20" />
+              <i className="block h-1 w-1 rounded-[1px] bg-emerald-500" />
+            </span>
+            <span className="font-display text-[13px] font-semibold tracking-tight text-white">
+              SMR Decomp
+            </span>
+          </a>
+
+          <span
+            className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2 py-0.5 font-mono text-[9.5px] tracking-[0.05em] whitespace-nowrap ${
+              watching
+                ? 'border-emerald-500/35 bg-emerald-500/12 text-emerald-400'
+                : 'border-white/12 bg-white/5 text-[#9ba6b2]'
+            }`}
+            title={watching ? 'Live SSE watch connected' : 'Polling every 30s'}
+          >
+            <span
+              className={`h-1.5 w-1.5 shrink-0 rounded-full ${
+                watching
+                  ? 'bg-emerald-400 animate-[pulse-ring_2.2s_cubic-bezier(0.24,0,0.38,1)_infinite] motion-reduce:animate-none'
+                  : 'bg-zinc-500'
+              }`}
+              aria-hidden="true"
+            />
+            <span>{watching ? 'LIVE' : 'POLL'}</span>
+          </span>
         </div>
 
         {/* Right top concave ear flare */}
         <svg
-          className="island-ear island-ear-right"
-          width="24"
-          height="24"
-          viewBox="0 0 24 24"
+          className="pointer-events-none absolute top-0 -right-[17px] z-[2] block h-[18px] w-[18px]"
+          width="18"
+          height="18"
+          viewBox="0 0 18 18"
           aria-hidden="true"
         >
-          <path d="M 0 24 C 0 10, 10 0, 24 0 L 0 0 Z" fill="#000000" />
+          <path d="M 0 18 C 0 7.5, 7.5 0, 18 0 L 0 0 Z" fill="#000000" />
           <path
-            d="M 0.5 24 C 0.5 10, 10 1, 24 1"
+            d="M 0.5 18 C 0.5 7.5, 7.5 0.75, 18 0.75"
             fill="none"
             stroke="rgba(255, 255, 255, 0.16)"
             strokeWidth="1"
