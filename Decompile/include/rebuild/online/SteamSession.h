@@ -26,7 +26,10 @@ class SteamSession {
     void *vptr;                 /* +0x00 primary vtable 0x00a18534 */
     char m_pad04[0x24];         /* +0x04 .. +0x27 */
     int m_field28;              /* +0x28 vfunc_08/10/11/12 */
-    char m_pad2c[0xf10];        /* +0x2c .. +0xf3b */
+    char m_pad2c[0xf04];        /* +0x2c .. +0xf2f */
+    int m_f30;                  /* +0xf30 vfunc_22 */
+    int m_f34;                  /* +0xf34 vfunc_22 */
+    char m_pad38[4];            /* +0xf38 .. +0xf3b */
     int m_fieldf3c;             /* +0xf3c vfunc_25 */
 
     void vfunc_01();
@@ -37,6 +40,7 @@ class SteamSession {
     int vfunc_11(int *fn);
     int vfunc_12(int *fn);
     void vfunc_19(int, int, int, int, int);
+    bool vfunc_22(int *arg1);
     bool vfunc_23(int, int, int);
     int vfunc_24();
     int vfunc_25();
@@ -44,6 +48,7 @@ class SteamSession {
     void vfunc_33(int, int, int, int);
     void vfunc_35();
     void vfunc_45();
+    void vfunc_46(bool flag);
     bool vfunc_58(int);
     bool vfunc_59(int);
     bool vfunc_60(int);

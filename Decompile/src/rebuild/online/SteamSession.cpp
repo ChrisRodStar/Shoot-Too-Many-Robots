@@ -35,6 +35,10 @@ struct SessionHelpers {
     bool FUN_007192a0();
     void FUN_00727240();
     void FUN_00727290(Session16 v);
+    void FUN_007935f0();
+    void FUN_00794120();
+    void FUN_0059bd80(int a, int b);
+    void FUN_00717220();
 };
 
 /* The first argument of vfunc_07; only the int at +0x10 is proven. */
@@ -110,6 +114,19 @@ void SteamSession::vfunc_19(int a, int b, int c, int d, int e) {
     (void)a; (void)b; (void)c; (void)d; (void)e;
 }
 
+bool SteamSession::vfunc_22(int *arg1) {
+    if (SessionBoolCall<1>(this)) {
+        if (arg1)
+            ((void (__cdecl *)(int, int))arg1)(8, 0);
+        return false;
+    }
+    ((SessionHelpers *)&m_f30)->FUN_0059bd80(m_f30, m_f34);
+    ((SessionHelpers *)g_af27a0)->FUN_00717220();
+    if (arg1)
+        ((void (__cdecl *)(int, int))arg1)(8, 1);
+    return true;
+}
+
 bool SteamSession::vfunc_23(int a, int b, int c) {
     (void)a; (void)b; (void)c;
     return true;
@@ -138,6 +155,13 @@ void SteamSession::vfunc_35() {
 
 void SteamSession::vfunc_45() {
     ((SessionInterface *)this)->vfunc_45();
+}
+
+void SteamSession::vfunc_46(bool flag) {
+    if (!flag)
+        ((SessionHelpers *)this)->FUN_00794120();
+    else
+        ((SessionHelpers *)this)->FUN_007935f0();
 }
 
 bool SteamSession::vfunc_58(int a) {
