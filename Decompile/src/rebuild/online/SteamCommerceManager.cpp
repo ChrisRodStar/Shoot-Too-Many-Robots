@@ -6,6 +6,8 @@
 
 #include "rebuild/online/SteamCommerceManager.h"
 
+SteamCommerceManager::~SteamCommerceManager() {}
+
 bool SteamCommerceManager::vfunc_07(int a, int b) {
     (void)a; (void)b;
     return false;

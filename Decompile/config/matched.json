@@ -63,6 +63,56 @@
       }
     },
     {
+      "address": "0x00401290",
+      "size": 31,
+      "symbol": "??_GSomervilleMatchmaker@@UAEPAXI@Z",
+      "source": "src/rebuild/online/SomervilleMatchmaker.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "online/SomervilleMatchmaker.cpp",
+      "relocations": {
+        "??_7SomervilleMatchmaker@@6B@": "0x009ce260",
+        "??3@YAXPAX@Z": "0x00821090"
+      }
+    },
+    {
+      "address": "0x004012e0",
+      "size": 7,
+      "symbol": "?vfunc_02@SomervilleMatchmakerSteam@@UAEXXZ",
+      "source": "src/rebuild/online/SomervilleMatchmakerSteam.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "online/SomervilleMatchmakerSteam.cpp"
+    },
+    {
+      "address": "0x00401ed0",
+      "size": 30,
+      "symbol": "?vfunc_01@SomervilleMatchmakerSteam@@UAEXH@Z",
+      "source": "src/rebuild/online/SomervilleMatchmakerSteam.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "online/SomervilleMatchmakerSteam.cpp",
+      "relocations": {
+        "?FUN_00401390@SomervilleMatchmakerSteam@@QAEXH@Z": "0x00401390",
+        "?FUN_00401d10@SomervilleMatchmakerSteam@@QAEXXZ": "0x00401d10"
+      }
+    },
+    {
       "address": "0x004022e0",
       "size": 84,
       "symbol": "??0GSystem@@QAE@PAVGSysAlloc@@@Z",
@@ -6798,6 +6848,20 @@
       }
     },
     {
+      "address": "0x00742b80",
+      "size": 27,
+      "symbol": "?vfunc_01@AwardAchievementJob@@QAEHXZ",
+      "source": "src/rebuild/online/AwardAchievementJob.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "online/AwardAchievementJob.cpp"
+    },
+    {
       "address": "0x00742ba0",
       "size": 1,
       "symbol": "?vfunc_02@AwardAchievementJob@@QAEXXZ",
@@ -6893,6 +6957,25 @@
       "unit": "game/Player.cpp",
       "relocations": {
         "?GetKind@PlayerEquipped@@QAEHXZ": "0x00588af0"
+      }
+    },
+    {
+      "address": "0x00763ef0",
+      "size": 39,
+      "symbol": "??_GBaseAchievement@@UAEPAXI@Z",
+      "source": "src/rebuild/online/BaseAchievement.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "online/BaseAchievement.cpp",
+      "relocations": {
+        "??_7BaseAchievement@@6B@": "0x00a05704",
+        "??1AchievementStr@@QAE@XZ": "0x008214a0",
+        "??3@YAXPAX@Z": "0x00821090"
       }
     },
     {
@@ -7104,6 +7187,62 @@
       }
     },
     {
+      "address": "0x007a68a0",
+      "size": 5,
+      "symbol": "?vfunc_02@SteamAchievementManager@@QAE_NH@Z",
+      "source": "src/rebuild/online/SteamAchievementManager.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "online/SteamAchievementManager.cpp"
+    },
+    {
+      "address": "0x007a68b0",
+      "size": 25,
+      "symbol": "?vfunc_02@SteamStatsSetter@@UAEXHPAH@Z",
+      "source": "src/rebuild/online/SteamStatsSetter.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "online/SteamStatsSetter.cpp"
+    },
+    {
+      "address": "0x007a68d0",
+      "size": 33,
+      "symbol": "?vfunc_01@SteamStatsSetter@@UAEXHPAM@Z",
+      "source": "src/rebuild/online/SteamStatsSetter.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "online/SteamStatsSetter.cpp"
+    },
+    {
+      "address": "0x007a6900",
+      "size": 5,
+      "symbol": "?vfunc_04@SteamAchievementManager@@QAEXXZ",
+      "source": "src/rebuild/online/SteamAchievementManager.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "online/SteamAchievementManager.cpp"
+    },
+    {
       "address": "0x007a8950",
       "size": 5,
       "symbol": "?vfunc_07@SteamCommerceManager@@QAE_NHH@Z",
@@ -7158,6 +7297,76 @@
         "/IDecompile/include"
       ],
       "unit": "online/SteamCommerceManager.cpp"
+    },
+    {
+      "address": "0x007a8a60",
+      "size": 36,
+      "symbol": "??_GSteamCommerceManager@@UAEPAXI@Z",
+      "source": "src/rebuild/online/SteamCommerceManager.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "online/SteamCommerceManager.cpp",
+      "relocations": {
+        "??_7SteamCommerceManager@@6B@": "0x00a19244",
+        "??1SteamCommerceManagerBase@@UAE@XZ": "0x008fa9c0",
+        "??3@YAXPAX@Z": "0x00821090"
+      }
+    },
+    {
+      "address": "0x007a9d40",
+      "size": 3,
+      "symbol": "?vfunc_07@SteamLeaderboardManager@@QAE_NXZ",
+      "source": "src/rebuild/online/SteamLeaderboardManager.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "online/SteamLeaderboardManager.cpp"
+    },
+    {
+      "address": "0x007a9dd0",
+      "size": 26,
+      "symbol": "?vfunc_08@SteamLeaderboardManager@@QAE_NXZ",
+      "source": "src/rebuild/online/SteamLeaderboardManager.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "online/SteamLeaderboardManager.cpp",
+      "relocations": {
+        "??1SteamLeaderboardManager@@UAE@XZ": "0x007ab250",
+        "??3@YAXPAX@Z": "0x00821090"
+      }
+    },
+    {
+      "address": "0x007ab760",
+      "size": 36,
+      "symbol": "??_GSteamPlatformContent@@UAEPAXI@Z",
+      "source": "src/rebuild/online/SteamPlatformContent.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "online/SteamPlatformContent.cpp",
+      "relocations": {
+        "??_7SteamPlatformContent@@6B@": "0x00a193c0",
+        "??1SteamPlatformContentBase@@UAE@XZ": "0x005cb050",
+        "??3@YAXPAX@Z": "0x00821090"
+      }
     },
     {
       "address": "0x007ab7a0",
