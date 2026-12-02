@@ -51,7 +51,7 @@ struct FriendGameInfo_t {
 /* Steamworks ISteamFriends virtual interface. */
 class ISteamFriends {
  public:
-    virtual void s0();
+    virtual const char *GetPersonaName();
     virtual void s1();
     virtual void s2();
     virtual int GetFriendCount(int iFriendFlags);
@@ -60,6 +60,15 @@ class ISteamFriends {
     virtual int GetFriendPersonaState(CSteamID steamIDFriend);
     virtual const char *GetFriendPersonaName(CSteamID steamIDFriend);
     virtual bool GetFriendGamePlayed(CSteamID steamIDFriend, FriendGameInfo_t *pFriendGameInfo);
+    virtual void s9(); virtual void s10(); virtual void s11(); virtual void s12();
+    virtual void s13(); virtual void s14(); virtual void s15(); virtual void s16();
+    virtual void s17(); virtual void s18(); virtual void s19(); virtual void s20();
+    virtual void s21();
+    virtual void ActivateGameOverlayToUser(const char *dialog, ProfilePeerId user);
+    virtual void s23();
+    virtual void s24();
+    virtual void s25();
+    virtual void ActivateGameOverlayInviteDialog(CSteamID lobby);
 };
 
 /* Interned 16-bit string handle used for friend persona names. */
@@ -153,16 +162,18 @@ int SteamProfiles::vfunc_28() {
     return m_field0c;
 }
 
-void SteamProfiles::vfunc_26(int value, int unused1, int unused2) {
+bool SteamProfiles::vfunc_26(int value, int unused1, int unused2) {
     (void)unused1;
     (void)unused2;
-    m_field10 = true;
+    const bool updated = true;
+    m_field10 = updated;
     m_field14 = value;
+    return updated;
 }
 
-void SteamProfiles::vfunc_29(int a, void (*fn)(int)) {
-    if (fn)
-        fn(a);
+void SteamProfiles::vfunc_29(SteamProfileSlot slot, void (*callback)(SteamProfileSlot)) {
+    if (callback)
+        callback(slot);
 }
 
 int SteamProfiles::vfunc_06(int arg) {
@@ -197,21 +208,163 @@ bool SteamProfiles::vfunc_19(int *out, int unused) {
     return true;
 }
 
-bool SteamProfiles::vfunc_07(int a, int b) {
-    (void)b;
-    int t = a;
-    return vfunc_06((int)&t) == 3;
+struct SteamProfileStatusArg {
+    int index;
+    SteamProfileStatusArg(const SteamProfileSlot &slot) : index(slot.index) {}
+    ~SteamProfileStatusArg() {}
+};
+
+/* The slot check takes a copy of the user handle on the stack. */
+template <class Slot>
+struct SteamProfileDispatch {
+    virtual void s0();
+    virtual void s1();
+    virtual void s2();
+    virtual void s3();
+    virtual void s4();
+    virtual void s5();
+    virtual int GetSlotState(Slot slot);
+    virtual void s7();
+    virtual void s8();
+    virtual void s9();
+    virtual void s10();
+    virtual void s11();
+    virtual void s12();
+    virtual int Query13(Slot slot);
+    virtual int Query14(Slot slot);
+    virtual int Query15(Slot slot);
+    virtual int Query16(Slot slot);
+};
+
+int SteamProfiles::vfunc_09() {
+    int result = 2;
+    for (SteamProfileSlot slot(0); slot.index != 4; ++slot.index) {
+        if (slot.IsLocal() || slot.IsAvailable()) {
+            const int state = reinterpret_cast<SteamProfileDispatch<SteamProfileSlot> *>(this)->Query13(slot);
+            if (state == 3)
+                return 3;
+            if (state < result)
+                result = state;
+        }
+    }
+    return result;
 }
 
-int SteamProfiles::vfunc_08(int a, int b) {
-    (void)b;
-    int t = a;
-    return vfunc_06((int)&t) != 3 ? 2 : 1;
+int SteamProfiles::vfunc_10() {
+    int result = 2;
+    for (SteamProfileSlot slot(0); slot.index != 4; ++slot.index) {
+        if (slot.IsLocal() || slot.IsAvailable()) {
+            const int state = reinterpret_cast<SteamProfileDispatch<SteamProfileSlot> *>(this)->Query14(slot);
+            if (state == 3)
+                return 3;
+            if (state < result)
+                result = state;
+        }
+    }
+    return result;
 }
 
-void SteamProfiles::vfunc_17(int a, int b) {
-    int t = b;
-    vfunc_18(a, (int)&t);
+int SteamProfiles::vfunc_11() {
+    int result = 2;
+    for (SteamProfileSlot slot(0); slot.index != 4; ++slot.index) {
+        if (slot.IsLocal()) {
+            const int state = reinterpret_cast<SteamProfileDispatch<SteamProfileSlot> *>(this)->Query15(slot);
+            if (state == 3)
+                return 3;
+            if (state < result)
+                result = state;
+        }
+    }
+    return result;
+}
+
+int SteamProfiles::vfunc_12() {
+    int result = 2;
+    for (SteamProfileSlot slot(0); slot.index != 4; ++slot.index) {
+        if (slot.IsLocal()) {
+            const int state = reinterpret_cast<SteamProfileDispatch<SteamProfileSlot> *>(this)->Query16(slot);
+            if (state == 3)
+                return 3;
+            if (state < result)
+                result = state;
+        }
+    }
+    return result;
+}
+
+bool SteamProfiles::vfunc_07(SteamProfileSlot slot, int unused) {
+    (void)unused;
+    if (reinterpret_cast<SteamProfileDispatch<SteamProfileStatusArg> *>(this)->GetSlotState(slot) == 3)
+        return true;
+    return false;
+}
+
+int SteamProfiles::vfunc_08(SteamProfileSlot slot, int unused) {
+    (void)unused;
+    return reinterpret_cast<SteamProfileDispatch<SteamProfileSlot> *>(this)->GetSlotState(slot) == 3 ? 1 : 2;
+}
+
+void SteamProfiles::vfunc_17(AppString *name, SteamProfileSlot slot) {
+    vfunc_18(name, slot);
+}
+
+struct ProfileNameFallback {
+    void ReadName(AppString *name, SteamProfileSlot slot);
+};
+
+bool SteamProfiles::vfunc_18(AppString *name, SteamProfileSlot slot) {
+    if (!SteamFriends()) {
+        reinterpret_cast<ProfileNameFallback *>(this)->ReadName(name, slot);
+    } else {
+        name->Assign(AppString(static_cast<ISteamFriends *>(SteamFriends())->GetPersonaName()));
+    }
+    return true;
+}
+
+bool SteamProfiles::vfunc_36() {
+    return static_cast<ProfileSingleton *>(g_af2418)->vfunc_19();
+}
+
+struct SteamProfilesBase {
+    void Update();
+    void Shutdown(int reason, int flags);
+};
+
+struct SteamProfilesWorker {
+    void Refresh(int reason, int flags);
+};
+
+struct ProfileFrameState {
+    char m_pad[0x60];
+    float deltaTime;
+};
+
+void SteamProfiles::vfunc_04() {
+    reinterpret_cast<SteamProfilesBase *>(this)->Update();
+    if (vfunc_36() && static_cast<ProfileSingleton *>(g_af2418)->vfunc_18()) {
+        const float remaining = m_fielde8 - static_cast<ProfileFrameState *>(g_af2418)->deltaTime;
+        m_fielde8 = remaining;
+        if (remaining <= 0.0) {
+            m_fielde8 = remaining + 30.0;
+            reinterpret_cast<SteamProfilesWorker *>(m_field08)->Refresh(0, 0);
+        }
+    }
+}
+
+SteamProfilesVec *SteamProfiles::vfunc_43(int idLow, int idHigh) {
+    if (vfunc_36() && static_cast<ProfileSingleton *>(g_af2418)->vfunc_18()) {
+        SteamProfilesVec *entry = static_cast<SteamProfilesVec *>(m_vec24_begin);
+        SteamProfilesVec *end = static_cast<SteamProfilesVec *>(m_vec24_end);
+        for (; entry != end; ++entry) {
+            if (idLow == entry->m_id0 && idHigh == entry->m_id1)
+                return entry;
+        }
+    }
+    return 0;
+}
+
+void SteamProfiles::vfunc_46(int reason, int flags) {
+    reinterpret_cast<SteamProfilesBase *>(this)->Shutdown(reason, flags);
 }
 
 void SteamProfiles::vfunc_38() {
@@ -261,6 +414,54 @@ ProfileString SteamProfiles::vfunc_39(ProfilePeerRef peer) {
     ProfilePeerRecord rec;
     peer.CopyRecord(&rec);
     return rec.GetName();
+}
+
+struct SteamProfilesGameView {
+    unsigned long long GetLobbyId();
+};
+
+class ProfileMatchmaking {
+public:
+    virtual void s0();  virtual void s1();  virtual void s2();  virtual void s3();
+    virtual void s4();  virtual void s5();  virtual void s6();  virtual void s7();
+    virtual void s8();  virtual void s9();  virtual void s10(); virtual void s11();
+    virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15();
+    virtual bool InviteUserToLobby(CSteamID lobby, ProfilePeerId user);
+};
+
+extern "C" __declspec(dllimport) ProfileMatchmaking *SteamMatchmaking();
+
+bool SteamProfiles::vfunc_31(SteamProfileSlot slot, const ProfilePeerId *target) {
+    if (!reinterpret_cast<GColorFmt *>(&slot)->FUN_00714e20())
+        return false;
+    const ProfilePeerId user = *target;
+    static_cast<ISteamFriends *>(SteamFriends())->ActivateGameOverlayToUser("steamid", user);
+    return true;
+}
+
+bool SteamProfiles::vfunc_33(SteamProfileSlot slot, const ProfilePeerId *target) {
+    if (!reinterpret_cast<GColorFmt *>(&slot)->FUN_00714e20())
+        return false;
+    SteamProfilesGameView *game = static_cast<SteamProfilesGameView *>(
+        static_cast<ProfileSingleton *>(g_af2418)->GetGameView());
+    const unsigned long long lobby = game->GetLobbyId();
+    if (!lobby)
+        return false;
+    const ProfilePeerId user = *target;
+    return SteamMatchmaking()->InviteUserToLobby(lobby, user);
+}
+
+bool SteamProfiles::vfunc_34(SteamProfileSlot slot) {
+    if (reinterpret_cast<GColorFmt *>(&slot)->FUN_00714e20()) {
+        SteamProfilesGameView *game = static_cast<SteamProfilesGameView *>(
+            static_cast<ProfileSingleton *>(g_af2418)->GetGameView());
+        const unsigned long long lobby = game->GetLobbyId();
+        if (lobby) {
+            static_cast<ISteamFriends *>(SteamFriends())->ActivateGameOverlayInviteDialog(lobby);
+            return true;
+        }
+    }
+    return false;
 }
 
 void SteamProfiles::vfunc_44(int *a) {
