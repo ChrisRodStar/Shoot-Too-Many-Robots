@@ -47,6 +47,16 @@ class SteamSession {
     int m_f34;                  /* +0xf34 vfunc_22 */
     char m_pad38[4];            /* +0xf38 .. +0xf3b */
     int m_fieldf3c;             /* +0xf3c vfunc_25 */
+    char m_padf40[0x50];        /* +0xf40 .. +0xf8f */
+    void *m_f90;                /* +0xf90 vfunc_13: lobby manager (vtable slot 28 -> lobby id) */
+    char m_padf94[4];           /* +0xf94 .. +0xf97 */
+    bool m_f98;                 /* +0xf98 vfunc_13 gate */
+    char m_padf99;              /* +0xf99 */
+    bool m_f9a;                 /* +0xf9a vfunc_13 state byte */
+    char m_padf9b;              /* +0xf9b */
+    int m_f9c;                  /* +0xf9c vfunc_13 mode result */
+    char m_padfa0[9];           /* +0xfa0 .. +0xfa8 */
+    bool m_fa9;                 /* +0xfa9 vfunc_13 gate */
 
     void vfunc_01();
     int vfunc_07(int *arg1, int *arg2);
@@ -55,6 +65,7 @@ class SteamSession {
     int vfunc_10(int *fn);
     int vfunc_11(int *fn);
     int vfunc_12(int *fn);
+    int vfunc_13(int unused1, int unused2, int mode, void (*cb)(int, int));
     int vfunc_17(int param_1, unsigned param_2, void (*param_3)(int, int));
     void vfunc_19(int, int, int, int, int);
     bool vfunc_22(int *arg1);

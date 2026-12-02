@@ -107,6 +107,9 @@ class AppString {
     AppString(const char *str);
     ~AppString();
     void Assign(const AppString &o);   /* 0x008225d0 */
+    const char *c_str() const {
+        return m_data[5] > 0x10 ? *(const char * const *)m_data : (const char *)m_data;
+    }
     unsigned int m_data[6];
 };
 

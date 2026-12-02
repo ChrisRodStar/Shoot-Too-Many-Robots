@@ -6977,6 +6977,29 @@
       }
     },
     {
+      "address": "0x00793350",
+      "size": 293,
+      "symbol": "?vfunc_13@SteamSession@@QAEHHHHP6AXHH@Z@Z",
+      "source": "src/rebuild/online/SteamSession.cpp",
+      "kind": "session_mode",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/EHs",
+        "/IDecompile/include"
+      ],
+      "unit": "online/SteamSession.cpp",
+      "relocations": {
+        "__ehhandler$?vfunc_13@SteamSession@@QAEHHHHP6AXHH@Z@Z": "0x009a9ae5",
+        "___security_cookie": "0x00ace428",
+        "__imp__SteamMatchmaking": "0x009cc7f0",
+        "?FormatString@@YA?AVAppString@@PBDZZ": "0x00823aa0",
+        "??1AppString@@QAE@XZ": "0x008214a0",
+        "_g_lobbyModeKey": "0x00ac9e90"
+      }
+    },
+    {
       "address": "0x00794400",
       "size": 23,
       "symbol": "?vfunc_46@SteamSession@@QAEX_N@Z",
