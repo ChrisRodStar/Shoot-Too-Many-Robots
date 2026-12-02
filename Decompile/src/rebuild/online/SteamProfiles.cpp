@@ -146,3 +146,16 @@ bool SteamProfiles::vfunc_42(void *a) {
         return false;
     }
 }
+
+bool SteamProfiles::vfunc_41(AppString *a) {
+    if (this->vfunc_36()) {
+        if (((ProfileSingleton *)g_af2418)->vfunc_18()) {
+            unsigned n = m_48.m_name.m_size;
+            if (n <= 0) return false;
+            ProfileName *p = &m_48;
+            a->Assign(FUN_007abd20(*p, FUN_00834d00(p->m_name.m_cap >= 8 ? p->m_name.m_ptr : p->m_name.m_buf)));
+            return true;
+        }
+    }
+    return false;
+}

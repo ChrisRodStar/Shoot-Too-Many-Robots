@@ -1,5 +1,7 @@
 #pragma once
 
+#include "rebuild/game/SomervilleGameApp.h"  /* AppString (real definition) */
+
 /* SteamProfiles: the Steam profile/session facade (Seoul Engine GProfile).
  *
  * The image has no PDB, so this layout is proven from the retail bodies and
@@ -56,16 +58,44 @@
  *   0x007ad680 vfunc_00   scalar deleting destructor: FUN_007ac4e0, then delete
  */
 
-/* Inline small-string (capacity at +0x14, buffer/pointer at +0x00), the same
- * shape the retail bodies test at this+0x60 against 0x10. */
+/* 24-byte engine string (AppString / GStringW): inline capacity 8 wide chars,
+ * buffer/pointer at +0x00, size at +0x10, capacity at +0x14. The same shape the
+ * retail bodies test at this+0x60 against 0x8. */
 struct SteamProfilesStr {
     union {
-        char m_buf[0x10];
-        const char *m_ptr;
+        wchar_t *m_ptr;
+        wchar_t m_buf[8];
     };
     unsigned m_size;                /* +0x10 */
     unsigned m_cap;                 /* +0x14 */
-    const char *c_str() const { return m_cap <= 0x10 ? m_buf : m_ptr; }
+    const wchar_t *c_str() const { return m_cap < 8 ? m_buf : m_ptr; }
+};
+
+/* The object at this+0x48: a leading int, the name string at +0x04 and its own
+ * buffer/size/cap. Only the bytes the bodies touch are named. */
+struct ProfileName {
+    int m_field00;                  /* +0x00 */
+    SteamProfilesStr m_name;        /* +0x04 .. +0x1b (this+0x4c) */
+    char m_pad1c[0x14];             /* +0x1c .. +0x2f */
+    unsigned m_size;                /* +0x30 */
+    unsigned m_cap;                 /* +0x34 */
+};
+
+/* Builds an AppString from a wide string, returned by value (0x00834d00). */
+AppString FUN_00834d00(const wchar_t *str);
+
+/* Builds an AppString from the +0x48 name object and a temporary (0x007abd20). */
+AppString FUN_007abd20(const ProfileName &a, const AppString &b);
+
+/* The global at g_af2418; only its vtable slot 18 (a no-arg bool) is proven. */
+struct ProfileSingleton {
+    virtual void s0();  virtual void s1();  virtual void s2();
+    virtual void s3();  virtual void s4();  virtual void s5();
+    virtual void s6();  virtual void s7();  virtual void s8();
+    virtual void s9();  virtual void s10(); virtual void s11();
+    virtual void s12(); virtual void s13(); virtual void s14();
+    virtual void s15(); virtual void s16(); virtual void s17();
+    virtual bool vfunc_18();            /* slot 18 (0x48) */
 };
 
 /* One 0x30-byte element of the +0x18 and +0x24 vectors. Only the bytes the
@@ -132,12 +162,12 @@ class SteamProfiles {
     virtual unsigned vfunc_33(int a, int *out);     /* slot 33 */
     virtual bool vfunc_34();                        /* slot 34 */
     virtual void slot_35();                         /* slot 35 (SomervillePC) */
-    virtual void vfunc_36();                        /* slot 36 */
+    virtual bool vfunc_36();                        /* slot 36 */
     virtual void slot_37();                         /* slot 37 (RPGItem) */
     virtual void vfunc_38();                        /* slot 38 */
     virtual void vfunc_39(void *a);                 /* slot 39 */
     virtual bool vfunc_40(int *a, int unused);      /* slot 40 */
-    virtual bool vfunc_41();                        /* slot 41 */
+    virtual bool vfunc_41(AppString *a);            /* slot 41 */
     virtual bool vfunc_42(void *a);                 /* slot 42 */
     virtual int *vfunc_43(int a, int b);            /* slot 43 */
     virtual void vfunc_44(int *a);                  /* slot 44 */
@@ -157,9 +187,8 @@ class SteamProfiles {
     void *m_vec24_begin;            /* +0x24 vector of SteamProfilesVec */
     void *m_vec24_end;              /* +0x28 */
     void *m_vec24_cap;              /* +0x2c */
-    char m_pad30[0x1c];             /* +0x30 .. +0x4b (0x30 subobject) */
-    SteamProfilesStr m_name;        /* +0x4c .. +0x63 */
-    char m_pad64[0x1c];             /* +0x64 .. +0x7f */
+    char m_pad30[0x18];             /* +0x30 .. +0x47 */
+    ProfileName m_48;               /* +0x48 .. +0x7f (m_name at +0x4c) */
     int m_id0;                      /* +0x80 8-byte id */
     int m_id1;                      /* +0x84 */
     char m_pad88[0x48];             /* +0x88 .. +0xcf */

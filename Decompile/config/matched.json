@@ -7073,6 +7073,7 @@
         "/O2",
         "/TP",
         "/MD",
+        "/EHs",
         "/IDecompile/include"
       ],
       "unit": "online/SteamProfiles.cpp",
@@ -7094,6 +7095,7 @@
         "/O2",
         "/TP",
         "/MD",
+        "/EHs",
         "/IDecompile/include"
       ],
       "unit": "online/SteamProfiles.cpp",
@@ -7116,6 +7118,7 @@
         "/O2",
         "/TP",
         "/MD",
+        "/EHs",
         "/IDecompile/include"
       ],
       "unit": "online/SteamProfiles.cpp",
@@ -7128,6 +7131,30 @@
       }
     },
     {
+      "address": "0x007ac370",
+      "size": 219,
+      "symbol": "?vfunc_41@SteamProfiles@@UAE_NPAVAppString@@@Z",
+      "source": "src/rebuild/online/SteamProfiles.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/EHs",
+        "/IDecompile/include"
+      ],
+      "unit": "online/SteamProfiles.cpp",
+      "relocations": {
+        "_g_af2418": "0x00af2418",
+        "??1AppString@@QAE@XZ": "0x008214a0",
+        "?Assign@AppString@@QAEXABV1@@Z": "0x008225d0",
+        "?FUN_007abd20@@YA?AVAppString@@ABUProfileName@@ABV1@@Z": "0x007abd20",
+        "?FUN_00834d00@@YA?AVAppString@@PB_W@Z": "0x00834d00",
+        "___security_cookie": "0x00ace428",
+        "__ehhandler$?vfunc_41@SteamProfiles@@UAE_NPAVAppString@@@Z": "0x009aba2a"
+      }
+    },
+    {
       "address": "0x007ad650",
       "size": 13,
       "symbol": "?vfunc_23@SteamProfiles@@UAEXPAHH@Z",
@@ -7137,6 +7164,7 @@
         "/O2",
         "/TP",
         "/MD",
+        "/EHs",
         "/IDecompile/include"
       ],
       "unit": "online/SteamProfiles.cpp"
@@ -7462,6 +7490,7 @@
         "/O2",
         "/TP",
         "/MD",
+        "/EHs",
         "/IDecompile/include"
       ],
       "unit": "online/SteamProfiles.cpp",
@@ -7483,6 +7512,7 @@
         "/O2",
         "/TP",
         "/MD",
+        "/EHs",
         "/IDecompile/include"
       ],
       "unit": "online/SteamProfiles.cpp",
@@ -7504,6 +7534,7 @@
         "/O2",
         "/TP",
         "/MD",
+        "/EHs",
         "/IDecompile/include"
       ],
       "unit": "online/SteamProfiles.cpp",
@@ -7525,6 +7556,7 @@
         "/O2",
         "/TP",
         "/MD",
+        "/EHs",
         "/IDecompile/include"
       ],
       "unit": "online/SteamProfiles.cpp",
@@ -7546,6 +7578,7 @@
         "/O2",
         "/TP",
         "/MD",
+        "/EHs",
         "/IDecompile/include"
       ],
       "unit": "online/SteamProfiles.cpp",
@@ -7567,6 +7600,7 @@
         "/O2",
         "/TP",
         "/MD",
+        "/EHs",
         "/IDecompile/include"
       ],
       "unit": "online/SteamProfiles.cpp",
@@ -7588,6 +7622,7 @@
         "/O2",
         "/TP",
         "/MD",
+        "/EHs",
         "/IDecompile/include"
       ],
       "unit": "online/SteamProfiles.cpp",
@@ -7609,6 +7644,7 @@
         "/O2",
         "/TP",
         "/MD",
+        "/EHs",
         "/IDecompile/include"
       ],
       "unit": "online/SteamProfiles.cpp",
@@ -7630,6 +7666,7 @@
         "/O2",
         "/TP",
         "/MD",
+        "/EHs",
         "/IDecompile/include"
       ],
       "unit": "online/SteamProfiles.cpp"
@@ -7644,6 +7681,7 @@
         "/O2",
         "/TP",
         "/MD",
+        "/EHs",
         "/IDecompile/include"
       ],
       "unit": "online/SteamProfiles.cpp",
@@ -7665,6 +7703,7 @@
         "/O2",
         "/TP",
         "/MD",
+        "/EHs",
         "/IDecompile/include"
       ],
       "unit": "online/SteamProfiles.cpp",
@@ -7686,6 +7725,7 @@
         "/O2",
         "/TP",
         "/MD",
+        "/EHs",
         "/IDecompile/include"
       ],
       "unit": "online/SteamProfiles.cpp"
@@ -7700,6 +7740,7 @@
         "/O2",
         "/TP",
         "/MD",
+        "/EHs",
         "/IDecompile/include"
       ],
       "unit": "online/SteamProfiles.cpp",

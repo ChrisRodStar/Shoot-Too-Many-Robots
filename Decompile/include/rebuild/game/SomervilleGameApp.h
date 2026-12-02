@@ -106,6 +106,7 @@ class AppString {
  public:
     AppString(const char *str);
     ~AppString();
+    void Assign(const AppString &o);   /* 0x008225d0 */
     unsigned int m_data[6];
 };
 
