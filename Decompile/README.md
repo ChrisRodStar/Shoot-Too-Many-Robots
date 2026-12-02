@@ -9,7 +9,7 @@ This is the *readable source* half of the project. The parent repo contains a
 separate static-recompilation port that runs the game; nothing here is needed
 to play it, and nothing here is playable.
 
-> **Status: unit-first decompilation. One inferred unit is at 17/21; the verifier covers 17/17 registered functions.**
+> **Status: unit-first decompilation. 26 units hold 446 verified functions (31,333 bytes); the verifier covers 446/446.**
 > All 46,458 functions in the game's `.text` block have been exported as C by
 > Ghidra 12.2; 4 of them fail the decompiler and are marked in place. 3,770
 > functions carry names: 513 read from the executable's 200 Seoul Engine
@@ -18,10 +18,11 @@ to play it, and nothing here is playable.
 > deleting destructors at slot 0 and 141 constructors/destructors separated by
 > RTTI store order), and 132 from RPC registration. The other 42,688 are
 > `FUN_` placeholders. The 6 Steam-packer stubs in `.bind` are deliberately
-> excluded. **17 functions (1,295 verified bytes) now live in real translation
-> units** — `src/rebuild/GMatrix2D.cpp`, 17/21 functions — and pass every
-> standard, rebuilt byte-identical with MSVC 2008 under Wine/Docker. The older
-> per-function shards (12,054 functions, 160,822 bytes, 91,258 of them
+> excluded. **446 functions (31,333 verified bytes) now live in real translation
+> units** across 26 units — `scaleform/GMatrix2D.cpp` is 21/21, and the largest
+> frontier is `game/SomervilleGameApp.cpp` at 33/54 — and pass every standard,
+> rebuilt byte-identical with MSVC 2008 under Wine/Docker. The older per-function
+> shards (12,054 functions, 160,822 bytes, 91,258 of them
 > asm/funclet/thunk) were moved to the external `~/Documents/Shoot Many Robots Legacy/` archive:
 > `verify.py` checks only the unit registry. **New work is
 > unit-first:** `start.py` picks an inferred unit, `src/rebuild/<Unit>.cpp` is
@@ -186,8 +187,8 @@ much is actually unknown. See [docs/FINDINGS.md](docs/FINDINGS.md).
 - Original function names for 91.9% of the code.
 - Original struct layouts, enums, and class hierarchies beyond RTTI basics.
 - Original source file boundaries and compiler flags.
-- Whether most Ghidra bodies compile to the original bytes (one unit,
-  `GMatrix2D.cpp`, is 17/21; the rest of the image is untested).
+- Whether most Ghidra bodies compile to the original bytes (26 units, 446
+  functions, are verified; the rest of the image is untested).
 
 ---
 
@@ -205,9 +206,10 @@ compilers are installed; see [docs/MSVC2008.md](docs/MSVC2008.md).
 python3 Decompile/tools/match/verify.py
 ```
 
-Current registry (`config/matched.json`): **17/17 functions, 1,295 verified
-bytes**, every one of them a member function inside its real unit and clean
-under the standards. `verify.py` also checks the frozen
+Current registry (`config/matched.json`): **446 functions, 31,333 verified
+bytes** across 26 units, every one of them a unit member function and clean
+under the standards (0 refused). `verify.py` reports 446/446 matched, 31,502
+bytes with the original release. It also checks the frozen
 `~/Documents/Shoot Many Robots Legacy/` (12,054 functions, 160,822 bytes), outside the repository and
 not verified here.
 
@@ -219,8 +221,9 @@ Rebuild status:
 
 - **524 inferred named units**, plus 186 `misc/unassigned_*` fallbacks (no PDB; names
   and the call graph are the evidence).
-- Unit coverage: **1,295 bytes in 1 unit** (`src/rebuild/GMatrix2D.cpp`, 17 of
-  21 functions). That is the number to grow.
+- Unit coverage: **31,333 bytes in 26 units** (0.559% of `.text`). That is the
+  number to grow. The largest frontier is `game/SomervilleGameApp.cpp`
+  (33/54 functions); `scaleform/GMatrix2D.cpp` is complete at 21/21.
 - Legacy debt: 12,054 shard entries, 160,822 bytes, 91,258 of them
   `asm_verified`/funclet/thunk; archived in external `~/Documents/Shoot Many Robots Legacy/`, never accepted
   as new work.

@@ -5,6 +5,7 @@
  */
 
 #include "rebuild/online/SteamSession.h"
+#include "rebuild/online/SessionInterface.h"
 
 /* Global pointers and helpers bound by relocation. */
 extern "C" void *g_af2618;      /* the session manager singleton */
@@ -20,10 +21,8 @@ static inline bool SessionBoolCall(void *self) {
     return ((SessionBoolFn)vt[Slot])(self);
 }
 
-/* The secondary-base method reached by vfunc_45's tail call. */
-struct SessionInterface {
-    void vfunc_45();
-};
+/* The secondary-base method reached by vfunc_45's tail call is declared on the
+ * real SessionInterface class in rebuild/online/SessionInterface.h. */
 
 /* A 16-byte value passed by value to FUN_00727290. */
 struct Session16 {

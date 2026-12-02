@@ -23,9 +23,9 @@ export.
 | Functions with string references | **4,314** |
 | Call edges recorded | **81,390** |
 | Medium/high name suggestions | **4,026** |
-| Unit registry (`config/matched.json`) | **17** (1,295 bytes, all member functions) |
+| Unit registry (`config/matched.json`) | **446** (31,333 bytes, 26 units) |
 | Legacy archive (`~/Documents/Shoot Many Robots Legacy/`) | **12,054** (160,822 bytes, not verified here) |
-| Unit coverage (the headline) | **1,295 / 5,601,322 bytes (0.023%)** |
+| Unit coverage (the headline) | **31,333 / 5,601,322 bytes (0.559%)** |
 | Compiler | MSVC 2008 SP1 + RTM, under Wine/Docker |
 | Steam `.bind` packer stubs excluded | 6 |
 
@@ -79,9 +79,11 @@ PhysX imports.
 - `Class::vfunc_N` is a **locator**, not a source method name. Secondary base
   vtables and shared thunks mean 98 names repeat across 405 records (C++
   overloads account for some of that too).
-- **17 functions (1,295 bytes)** are verified in `src/rebuild/GMatrix2D.cpp`
-  (17/21); `python3 Decompile/tools/match/verify.py` checks exactly that
-  registry. The old 12,054 shard entries are archived in external `~/Documents/Shoot Many Robots Legacy/`.
+- **446 functions (31,333 verified bytes)** are in real translation units across
+  26 units, and pass every standard, rebuilt byte-identical with MSVC 2008 under
+  Wine/Docker. `python3 Decompile/tools/match/verify.py` checks exactly that
+  registry (446/446, 31,502 bytes with the original release). The old 12,054
+  shard entries are archived in external `~/Documents/Shoot Many Robots Legacy/`.
 - Reconstruction is unit-oriented: `config/units.json` infers 524 named source
   units, and `start.py` hands the next one to an agent.
 
@@ -94,10 +96,11 @@ OrbStack. Verified versions: **15.00.30729.01** (SP1) and **15.00.21022.08**
 
 ## Immediate next work
 
-1. Finish the first unit: `GMatrix2D.cpp` is at 17/21 (1,295 bytes). The next
-   session runs `start.py` and works `EncloseTransform`, `TransformByInverse`,
-   `Swap` and `FUN_005dedf0`.
-2. Build the first header for the next unit (`Player.h`, from its two RTTI
+1. `scaleform/GMatrix2D.cpp` is complete (21/21). The current frontier is
+   `game/SomervilleGameApp.cpp` (33/54, 2,047/37,771 bytes); run
+   `python3 Decompile/tools/rebuild/start.py` and work the brief's targets
+   largest-first.
+2. Build the next header a unit needs (`game/Player.h` from its two RTTI
    vtables) so member functions can be written without a private layout.
 3. Continue from the 132 names sourced from
    RPC registration to other named
