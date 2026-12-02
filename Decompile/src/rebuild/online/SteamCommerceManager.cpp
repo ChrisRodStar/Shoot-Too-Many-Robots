@@ -6,7 +6,21 @@
 
 #include "rebuild/online/SteamCommerceManager.h"
 
+extern "C" __declspec(dllimport) SteamAppsIface *__cdecl SteamApps();
+
 SteamCommerceManager::~SteamCommerceManager() {}
+
+bool SteamCommerceManager::vfunc_05(SCMDelegate cb, CMVec24 *items, int unused) {
+    (void)unused;
+    m_list->clear();
+    for (CMKey *it = items->first; it != items->last; ++it) {
+        if (SteamApps()->BIsDlcInstalled(it->d[0])) {
+            m_list->push_back(*it);
+        }
+    }
+    cb.invoke(SCMCbArg());
+    return true;
+}
 
 bool SteamCommerceManager::vfunc_07(int a, int b) {
     (void)a; (void)b;

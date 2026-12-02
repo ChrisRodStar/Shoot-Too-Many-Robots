@@ -6,6 +6,33 @@
 
 #include "rebuild/online/SteamLeaderboardManager.h"
 
+void SteamLeaderboardManager::vfunc_01(int unused) {
+    (void)unused;
+    if (!m_vec.empty()) {
+        if (!m_byte108) {
+            if (FindLeaderboard(m_vec.front().boardId)) {
+                m_byte108 = true;
+            }
+        } else if (m_byte10a && !m_byte109) {
+            LBScoreData d = m_vec.front();
+            UploadScore(d);
+        }
+    } else if (m_d8 < 0xffffffffu && m_byte10a && !m_byte10b) {
+        DownloadScores();
+    }
+}
+
+bool SteamLeaderboardManager::vfunc_05(LBIntVec *ids, LBUserRef user, LBStats *stats) {
+    if (LBIsOffline())
+        return false;
+    if (!user.IsValid())
+        return false;
+    for (unsigned int i = 0; i < ids->size(); ++i) {
+        vfunc_06_virt((*ids)[i], user, stats);
+    }
+    return true;
+}
+
 bool SteamLeaderboardManager::vfunc_07() {
     return true;
 }

@@ -6551,6 +6551,40 @@
       }
     },
     {
+      "address": "0x00722f00",
+      "size": 71,
+      "symbol": "?vfunc_06@CommerceManager@@QAEXH@Z",
+      "source": "src/rebuild/online/CommerceManager.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "online/CommerceManager.cpp",
+      "relocations": {
+        "_CMCopyRange24": "0x007230f0"
+      }
+    },
+    {
+      "address": "0x00722fb0",
+      "size": 79,
+      "symbol": "?vfunc_11@CommerceManager@@QAEXUCMKey@@@Z",
+      "source": "src/rebuild/online/CommerceManager.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "online/CommerceManager.cpp",
+      "relocations": {
+        "?insert@CMSub@@QAEXPAUCMKey@@PBU2@@Z": "0x00423f20"
+      }
+    },
+    {
       "address": "0x007237a0",
       "size": 5,
       "symbol": "?vfunc_09@CommerceManager@@QAE_NHHHHHHHH@Z",
@@ -6656,6 +6690,47 @@
       }
     },
     {
+      "address": "0x00726c50",
+      "size": 473,
+      "symbol": "?RPC_InternalGlobalUserDataServerToClient@SessionInterface@@QAEXHUSIUserData@@@Z",
+      "source": "src/rebuild/online/SessionInterface.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "online/SessionInterface.cpp",
+      "relocations": {
+        "_g_af298c": "0x00af298c",
+        "_g_netMgr": "0x00af27a0",
+        "_g_rpcTargetAll": "0x00af2db0",
+        "_g_rpcSignOutDesc": "0x00b041a8",
+        "_g_rpcUserDataDesc": "0x00b041b0",
+        "___security_cookie": "0x00ace428",
+        "@__security_check_cookie@4": "0x0083dd5a",
+        "?Init@SIUserData@@QAEXXZ": "0x00716580",
+        "?IsLocal@SIUserData@@QAE_NXZ": "0x00716530",
+        "?Equals@SIUserD8@@QAE_NPBU1@@Z": "0x00716460",
+        "?IsHost@SINetMgr@@QAE_NXZ": "0x00717710",
+        "?SendUserDataRpc@SINetMgr@@QAEXPAX0PAHPAUSIUserData@@USIRpcTarget@@@Z": "0x00728350",
+        "?SendSignOutRpc@SINetMgr@@QAEXPAX0PAHUSIRpcTarget@@@Z": "0x00446c00",
+        "?FUN_00726940@SessionHelpers@@QAEXXZ": "0x00726940",
+        "?FUN_007269d0@SessionHelpers@@QAEXXZ": "0x007269d0",
+        "?FUN_00727ed0@SessionHelpers@@QAEXHUSILocalUser@@HH@Z": "0x00727ed0",
+        "?FUN_00727f60@SessionHelpers@@QAEXHHUSIUserData@@0@Z": "0x00727f60",
+        "?RPC_InternalGlobalUserDataServerToClient@SessionInterface@@QAEXHUSIUserData@@@Z": "0x00726c50",
+        "?RPC_InternalGlobalUserSignOut@SessionInterface@@QAEXH@Z": "0x00727420",
+        "?GetLocalUserSlot@SessionInterface@@QAE?AUSIUserSlot@@USILocalUser@@@Z": "0x00726720",
+        "?HasLocalUser@SessionInterface@@QAE_NUSILocalUser@@@Z": "0x007267c0",
+        "?FindUserSlot@SessionInterface@@QAEHPAUSIUserData@@@Z": "0x00726860",
+        "?FindFreeSlot@SessionInterface@@QAEHXZ": "0x007268b0",
+        "?AllocateUserId@SessionInterface@@QAEHXZ": "0x00726920",
+        "?SignInLocalUser@SessionInterface@@QAEXUSILocalUser@@@Z": "0x00727bb0"
+      }
+    },
+    {
       "address": "0x00727260",
       "size": 16,
       "symbol": "?vfunc_47@SessionInterface@@QAEXXZ",
@@ -6716,6 +6791,211 @@
         "?FUN_00726940@SessionHelpers@@QAEXXZ": "0x00726940",
         "?FUN_007271a0@SessionHelpers@@QAEXXZ": "0x007271a0",
         "_g_af298c": "0x00af298c"
+      }
+    },
+    {
+      "address": "0x00727290",
+      "size": 135,
+      "symbol": "?vfunc_33@SessionInterface@@QAEXUSIRpcTarget@@@Z",
+      "source": "src/rebuild/online/SessionInterface.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "online/SessionInterface.cpp",
+      "relocations": {
+        "_g_af298c": "0x00af298c",
+        "_g_netMgr": "0x00af27a0",
+        "_g_rpcTargetAll": "0x00af2db0",
+        "_g_rpcSignOutDesc": "0x00b041a8",
+        "_g_rpcUserDataDesc": "0x00b041b0",
+        "___security_cookie": "0x00ace428",
+        "@__security_check_cookie@4": "0x0083dd5a",
+        "?Init@SIUserData@@QAEXXZ": "0x00716580",
+        "?IsLocal@SIUserData@@QAE_NXZ": "0x00716530",
+        "?Equals@SIUserD8@@QAE_NPBU1@@Z": "0x00716460",
+        "?IsHost@SINetMgr@@QAE_NXZ": "0x00717710",
+        "?SendUserDataRpc@SINetMgr@@QAEXPAX0PAHPAUSIUserData@@USIRpcTarget@@@Z": "0x00728350",
+        "?SendSignOutRpc@SINetMgr@@QAEXPAX0PAHUSIRpcTarget@@@Z": "0x00446c00",
+        "?FUN_00726940@SessionHelpers@@QAEXXZ": "0x00726940",
+        "?FUN_007269d0@SessionHelpers@@QAEXXZ": "0x007269d0",
+        "?FUN_00727ed0@SessionHelpers@@QAEXHUSILocalUser@@HH@Z": "0x00727ed0",
+        "?FUN_00727f60@SessionHelpers@@QAEXHHUSIUserData@@0@Z": "0x00727f60",
+        "?RPC_InternalGlobalUserDataServerToClient@SessionInterface@@QAEXHUSIUserData@@@Z": "0x00726c50",
+        "?RPC_InternalGlobalUserSignOut@SessionInterface@@QAEXH@Z": "0x00727420",
+        "?GetLocalUserSlot@SessionInterface@@QAE?AUSIUserSlot@@USILocalUser@@@Z": "0x00726720",
+        "?HasLocalUser@SessionInterface@@QAE_NUSILocalUser@@@Z": "0x007267c0",
+        "?FindUserSlot@SessionInterface@@QAEHPAUSIUserData@@@Z": "0x00726860",
+        "?FindFreeSlot@SessionInterface@@QAEHXZ": "0x007268b0",
+        "?AllocateUserId@SessionInterface@@QAEHXZ": "0x00726920",
+        "?SignInLocalUser@SessionInterface@@QAEXUSILocalUser@@@Z": "0x00727bb0"
+      }
+    },
+    {
+      "address": "0x00727320",
+      "size": 252,
+      "symbol": "?vfunc_34@SessionInterface@@QAEXUSIPeerTarget@@@Z",
+      "source": "src/rebuild/online/SessionInterface.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "online/SessionInterface.cpp",
+      "relocations": {
+        "_g_af298c": "0x00af298c",
+        "_g_netMgr": "0x00af27a0",
+        "_g_rpcTargetAll": "0x00af2db0",
+        "_g_rpcSignOutDesc": "0x00b041a8",
+        "_g_rpcUserDataDesc": "0x00b041b0",
+        "___security_cookie": "0x00ace428",
+        "@__security_check_cookie@4": "0x0083dd5a",
+        "?Init@SIUserData@@QAEXXZ": "0x00716580",
+        "?IsLocal@SIUserData@@QAE_NXZ": "0x00716530",
+        "?Equals@SIUserD8@@QAE_NPBU1@@Z": "0x00716460",
+        "?IsHost@SINetMgr@@QAE_NXZ": "0x00717710",
+        "?SendUserDataRpc@SINetMgr@@QAEXPAX0PAHPAUSIUserData@@USIRpcTarget@@@Z": "0x00728350",
+        "?SendSignOutRpc@SINetMgr@@QAEXPAX0PAHUSIRpcTarget@@@Z": "0x00446c00",
+        "?FUN_00726940@SessionHelpers@@QAEXXZ": "0x00726940",
+        "?FUN_007269d0@SessionHelpers@@QAEXXZ": "0x007269d0",
+        "?FUN_00727ed0@SessionHelpers@@QAEXHUSILocalUser@@HH@Z": "0x00727ed0",
+        "?FUN_00727f60@SessionHelpers@@QAEXHHUSIUserData@@0@Z": "0x00727f60",
+        "?RPC_InternalGlobalUserDataServerToClient@SessionInterface@@QAEXHUSIUserData@@@Z": "0x00726c50",
+        "?RPC_InternalGlobalUserSignOut@SessionInterface@@QAEXH@Z": "0x00727420",
+        "?GetLocalUserSlot@SessionInterface@@QAE?AUSIUserSlot@@USILocalUser@@@Z": "0x00726720",
+        "?HasLocalUser@SessionInterface@@QAE_NUSILocalUser@@@Z": "0x007267c0",
+        "?FindUserSlot@SessionInterface@@QAEHPAUSIUserData@@@Z": "0x00726860",
+        "?FindFreeSlot@SessionInterface@@QAEHXZ": "0x007268b0",
+        "?AllocateUserId@SessionInterface@@QAEHXZ": "0x00726920",
+        "?SignInLocalUser@SessionInterface@@QAEXUSILocalUser@@@Z": "0x00727bb0"
+      }
+    },
+    {
+      "address": "0x00727420",
+      "size": 185,
+      "symbol": "?RPC_InternalGlobalUserSignOut@SessionInterface@@QAEXH@Z",
+      "source": "src/rebuild/online/SessionInterface.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "online/SessionInterface.cpp",
+      "relocations": {
+        "_g_af298c": "0x00af298c",
+        "_g_netMgr": "0x00af27a0",
+        "_g_rpcTargetAll": "0x00af2db0",
+        "_g_rpcSignOutDesc": "0x00b041a8",
+        "_g_rpcUserDataDesc": "0x00b041b0",
+        "___security_cookie": "0x00ace428",
+        "@__security_check_cookie@4": "0x0083dd5a",
+        "?Init@SIUserData@@QAEXXZ": "0x00716580",
+        "?IsLocal@SIUserData@@QAE_NXZ": "0x00716530",
+        "?Equals@SIUserD8@@QAE_NPBU1@@Z": "0x00716460",
+        "?IsHost@SINetMgr@@QAE_NXZ": "0x00717710",
+        "?SendUserDataRpc@SINetMgr@@QAEXPAX0PAHPAUSIUserData@@USIRpcTarget@@@Z": "0x00728350",
+        "?SendSignOutRpc@SINetMgr@@QAEXPAX0PAHUSIRpcTarget@@@Z": "0x00446c00",
+        "?FUN_00726940@SessionHelpers@@QAEXXZ": "0x00726940",
+        "?FUN_007269d0@SessionHelpers@@QAEXXZ": "0x007269d0",
+        "?FUN_00727ed0@SessionHelpers@@QAEXHUSILocalUser@@HH@Z": "0x00727ed0",
+        "?FUN_00727f60@SessionHelpers@@QAEXHHUSIUserData@@0@Z": "0x00727f60",
+        "?RPC_InternalGlobalUserDataServerToClient@SessionInterface@@QAEXHUSIUserData@@@Z": "0x00726c50",
+        "?RPC_InternalGlobalUserSignOut@SessionInterface@@QAEXH@Z": "0x00727420",
+        "?GetLocalUserSlot@SessionInterface@@QAE?AUSIUserSlot@@USILocalUser@@@Z": "0x00726720",
+        "?HasLocalUser@SessionInterface@@QAE_NUSILocalUser@@@Z": "0x007267c0",
+        "?FindUserSlot@SessionInterface@@QAEHPAUSIUserData@@@Z": "0x00726860",
+        "?FindFreeSlot@SessionInterface@@QAEHXZ": "0x007268b0",
+        "?AllocateUserId@SessionInterface@@QAEHXZ": "0x00726920",
+        "?SignInLocalUser@SessionInterface@@QAEXUSILocalUser@@@Z": "0x00727bb0"
+      }
+    },
+    {
+      "address": "0x007274e0",
+      "size": 286,
+      "symbol": "?RPC_InternalGlobalUserDataClientToServer@SessionInterface@@QAEXUSIUserData@@@Z",
+      "source": "src/rebuild/online/SessionInterface.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "online/SessionInterface.cpp",
+      "relocations": {
+        "_g_af298c": "0x00af298c",
+        "_g_netMgr": "0x00af27a0",
+        "_g_rpcTargetAll": "0x00af2db0",
+        "_g_rpcSignOutDesc": "0x00b041a8",
+        "_g_rpcUserDataDesc": "0x00b041b0",
+        "___security_cookie": "0x00ace428",
+        "@__security_check_cookie@4": "0x0083dd5a",
+        "?Init@SIUserData@@QAEXXZ": "0x00716580",
+        "?IsLocal@SIUserData@@QAE_NXZ": "0x00716530",
+        "?Equals@SIUserD8@@QAE_NPBU1@@Z": "0x00716460",
+        "?IsHost@SINetMgr@@QAE_NXZ": "0x00717710",
+        "?SendUserDataRpc@SINetMgr@@QAEXPAX0PAHPAUSIUserData@@USIRpcTarget@@@Z": "0x00728350",
+        "?SendSignOutRpc@SINetMgr@@QAEXPAX0PAHUSIRpcTarget@@@Z": "0x00446c00",
+        "?FUN_00726940@SessionHelpers@@QAEXXZ": "0x00726940",
+        "?FUN_007269d0@SessionHelpers@@QAEXXZ": "0x007269d0",
+        "?FUN_00727ed0@SessionHelpers@@QAEXHUSILocalUser@@HH@Z": "0x00727ed0",
+        "?FUN_00727f60@SessionHelpers@@QAEXHHUSIUserData@@0@Z": "0x00727f60",
+        "?RPC_InternalGlobalUserDataServerToClient@SessionInterface@@QAEXHUSIUserData@@@Z": "0x00726c50",
+        "?RPC_InternalGlobalUserSignOut@SessionInterface@@QAEXH@Z": "0x00727420",
+        "?GetLocalUserSlot@SessionInterface@@QAE?AUSIUserSlot@@USILocalUser@@@Z": "0x00726720",
+        "?HasLocalUser@SessionInterface@@QAE_NUSILocalUser@@@Z": "0x007267c0",
+        "?FindUserSlot@SessionInterface@@QAEHPAUSIUserData@@@Z": "0x00726860",
+        "?FindFreeSlot@SessionInterface@@QAEHXZ": "0x007268b0",
+        "?AllocateUserId@SessionInterface@@QAEHXZ": "0x00726920",
+        "?SignInLocalUser@SessionInterface@@QAEXUSILocalUser@@@Z": "0x00727bb0"
+      }
+    },
+    {
+      "address": "0x00727cb0",
+      "size": 325,
+      "symbol": "?vfunc_05@SessionInterface@@QAEXXZ",
+      "source": "src/rebuild/online/SessionInterface.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "online/SessionInterface.cpp",
+      "relocations": {
+        "_g_af298c": "0x00af298c",
+        "_g_netMgr": "0x00af27a0",
+        "_g_rpcTargetAll": "0x00af2db0",
+        "_g_rpcSignOutDesc": "0x00b041a8",
+        "_g_rpcUserDataDesc": "0x00b041b0",
+        "___security_cookie": "0x00ace428",
+        "@__security_check_cookie@4": "0x0083dd5a",
+        "?Init@SIUserData@@QAEXXZ": "0x00716580",
+        "?IsLocal@SIUserData@@QAE_NXZ": "0x00716530",
+        "?Equals@SIUserD8@@QAE_NPBU1@@Z": "0x00716460",
+        "?IsHost@SINetMgr@@QAE_NXZ": "0x00717710",
+        "?SendUserDataRpc@SINetMgr@@QAEXPAX0PAHPAUSIUserData@@USIRpcTarget@@@Z": "0x00728350",
+        "?SendSignOutRpc@SINetMgr@@QAEXPAX0PAHUSIRpcTarget@@@Z": "0x00446c00",
+        "?FUN_00726940@SessionHelpers@@QAEXXZ": "0x00726940",
+        "?FUN_007269d0@SessionHelpers@@QAEXXZ": "0x007269d0",
+        "?FUN_00727ed0@SessionHelpers@@QAEXHUSILocalUser@@HH@Z": "0x00727ed0",
+        "?FUN_00727f60@SessionHelpers@@QAEXHHUSIUserData@@0@Z": "0x00727f60",
+        "?RPC_InternalGlobalUserDataServerToClient@SessionInterface@@QAEXHUSIUserData@@@Z": "0x00726c50",
+        "?RPC_InternalGlobalUserSignOut@SessionInterface@@QAEXH@Z": "0x00727420",
+        "?GetLocalUserSlot@SessionInterface@@QAE?AUSIUserSlot@@USILocalUser@@@Z": "0x00726720",
+        "?HasLocalUser@SessionInterface@@QAE_NUSILocalUser@@@Z": "0x007267c0",
+        "?FindUserSlot@SessionInterface@@QAEHPAUSIUserData@@@Z": "0x00726860",
+        "?FindFreeSlot@SessionInterface@@QAEHXZ": "0x007268b0",
+        "?AllocateUserId@SessionInterface@@QAEHXZ": "0x00726920",
+        "?SignInLocalUser@SessionInterface@@QAEXUSILocalUser@@@Z": "0x00727bb0"
       }
     },
     {
@@ -7213,6 +7493,7 @@
         "/O2",
         "/TP",
         "/MD",
+        "/EHs",
         "/IDecompile/include"
       ],
       "unit": "online/SteamAchievementManager.cpp"
@@ -7255,9 +7536,74 @@
         "/O2",
         "/TP",
         "/MD",
+        "/EHs",
         "/IDecompile/include"
       ],
       "unit": "online/SteamAchievementManager.cpp"
+    },
+    {
+      "address": "0x007a6970",
+      "size": 208,
+      "symbol": "?vfunc_07@SteamAchievementManager@@QAE_NPAUSAMAchievementVec@@@Z",
+      "source": "src/rebuild/online/SteamAchievementManager.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/EHs",
+        "/IDecompile/include"
+      ],
+      "unit": "online/SteamAchievementManager.cpp",
+      "relocations": {
+        "__ehhandler$?vfunc_07@SteamAchievementManager@@QAE_NPAUSAMAchievementVec@@@Z": "0x009aaf38",
+        "___security_cookie": "0x00ace428",
+        "@__security_check_cookie@4": "0x0083dd5a",
+        "?GetName@SAMAchievement@@QAE?AVSAMString@@XZ": "0x007a6860",
+        "??1SAMString@@QAE@XZ": "0x008214a0"
+      }
+    },
+    {
+      "address": "0x007a6a40",
+      "size": 86,
+      "symbol": "?vfunc_05@SteamAchievementManager@@QAEXXZ",
+      "source": "src/rebuild/online/SteamAchievementManager.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/EHs",
+        "/IDecompile/include"
+      ],
+      "unit": "online/SteamAchievementManager.cpp",
+      "relocations": {
+        "__ehhandler$?vfunc_05@SteamAchievementManager@@QAEXXZ": "0x009aaf68",
+        "___security_cookie": "0x00ace428",
+        "??_7SAMVisitor05@@6B@": "0x00a19024"
+      }
+    },
+    {
+      "address": "0x007a6b30",
+      "size": 169,
+      "symbol": "?vfunc_03@SteamAchievementManager@@QAEXXZ",
+      "source": "src/rebuild/online/SteamAchievementManager.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/EHs",
+        "/IDecompile/include"
+      ],
+      "unit": "online/SteamAchievementManager.cpp",
+      "relocations": {
+        "__ehhandler$?vfunc_03@SteamAchievementManager@@QAEXXZ": "0x009aaf8b",
+        "___security_cookie": "0x00ace428",
+        "?base_vfunc_03@SteamAchievementManagerBase@@QAEXXZ": "0x00742d80",
+        "??_7SAMVisitor03@@6B@": "0x00a19034",
+        "??_7SAMVisitorBase@@6B@": "0x00a19014"
+      }
     },
     {
       "address": "0x007a8950",
@@ -7316,6 +7662,24 @@
       "unit": "online/SteamCommerceManager.cpp"
     },
     {
+      "address": "0x007a8990",
+      "size": 207,
+      "symbol": "?vfunc_05@SteamCommerceManager@@QAE_NUSCMDelegate@@PAUCMVec24@@H@Z",
+      "source": "src/rebuild/online/SteamCommerceManager.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "online/SteamCommerceManager.cpp",
+      "relocations": {
+        "_CMCopyRange24": "0x007230f0",
+        "?insert@CMSub@@QAEXPAUCMKey@@PBU2@@Z": "0x00423f20"
+      }
+    },
+    {
       "address": "0x007a8a60",
       "size": 36,
       "symbol": "??_GSteamCommerceManager@@UAEPAXI@Z",
@@ -7344,9 +7708,29 @@
         "/O2",
         "/TP",
         "/MD",
+        "/EHs",
         "/IDecompile/include"
       ],
       "unit": "online/SteamLeaderboardManager.cpp"
+    },
+    {
+      "address": "0x007a9d50",
+      "size": 110,
+      "symbol": "?vfunc_05@SteamLeaderboardManager@@QAE_NPAULBIntVec@@ULBUserRef@@PAULBStats@@@Z",
+      "source": "src/rebuild/online/SteamLeaderboardManager.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/EHs",
+        "/IDecompile/include"
+      ],
+      "unit": "online/SteamLeaderboardManager.cpp",
+      "relocations": {
+        "_LBIsOffline": "0x00713340",
+        "?IsValid@LBUserRef@@QAE_NXZ": "0x00714e20"
+      }
     },
     {
       "address": "0x007a9dd0",
@@ -7358,12 +7742,110 @@
         "/O2",
         "/TP",
         "/MD",
+        "/EHs",
         "/IDecompile/include"
       ],
       "unit": "online/SteamLeaderboardManager.cpp",
       "relocations": {
         "??1SteamLeaderboardManager@@UAE@XZ": "0x007ab250",
         "??3@YAXPAX@Z": "0x00821090"
+      }
+    },
+    {
+      "address": "0x007aa6a0",
+      "size": 166,
+      "symbol": "?vfunc_01@SteamLeaderboardManager@@QAEXH@Z",
+      "source": "src/rebuild/online/SteamLeaderboardManager.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/EHs",
+        "/IDecompile/include"
+      ],
+      "unit": "online/SteamLeaderboardManager.cpp",
+      "relocations": {
+        "?FindLeaderboard@SteamLeaderboardManager@@QAE_NH@Z": "0x007aa3e0",
+        "?DownloadScores@SteamLeaderboardManager@@QAEXXZ": "0x007aa4b0",
+        "?UploadScore@SteamLeaderboardManager@@QAEXULBScoreData@@@Z": "0x007aa630"
+      }
+    },
+    {
+      "address": "0x007ab390",
+      "size": 425,
+      "symbol": "?vfunc_01@SteamPlatformContent@@QAEXUSPCDelegate@@H@Z",
+      "source": "src/rebuild/online/SteamPlatformContent.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/EHs",
+        "/IDecompile/include"
+      ],
+      "unit": "online/SteamPlatformContent.cpp",
+      "relocations": {
+        "_g_spcApp": "0x00af2418",
+        "_g_spcPathMgr": "0x00c0eae0",
+        "_g_spcFmt1": "0x009cecf8",
+        "___security_cookie": "0x00ace428",
+        "@__security_check_cookie@4": "0x0083dd5a",
+        "??0SPCString@@QAE@XZ": "0x00821480",
+        "??0SPCString@@QAE@ABV0@@Z": "0x008228a0",
+        "??1SPCString@@QAE@XZ": "0x008214a0",
+        "?Assign@SPCString@@QAEXABV1@@Z": "0x008225d0",
+        "?SPCFormatU64@@YA?AVSPCString@@PBD_K@Z": "0x00823aa0",
+        "?SPCCombinePath@@YA?AVSPCString@@ABV1@00@Z": "0x005cad90",
+        "?GetSaveBase@SPCPathMgr@@QAEABVSPCString@@XZ": "0x008270f0",
+        "?GetName@SPCUserRef@@QAE?AVSPCString@@XZ": "0x00714f90",
+        "?EnsureDir@SteamPlatformContentBase@@QAEXVSPCString@@@Z": "0x005cae30",
+        "??0SPCDiskSyncFile@@QAE@ABVSPCString@@HH@Z": "0x0082c9d0",
+        "??1SPCDiskSyncFile@@UAE@XZ": "0x0082c710",
+        "?IsOpen@SPCDiskSyncFile@@UAE_NXZ": "0x0082c570",
+        "?Save@SPCByteVec@@QAE_NPAVSPCDiskSyncFile@@@Z": "0x00838e80",
+        "__ehhandler$?vfunc_01@SteamPlatformContent@@QAEXUSPCDelegate@@H@Z": "0x009ab7e0"
+      }
+    },
+    {
+      "address": "0x007ab540",
+      "size": 543,
+      "symbol": "?vfunc_02@SteamPlatformContent@@QAEXUSPCDelegate@@@Z",
+      "source": "src/rebuild/online/SteamPlatformContent.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/EHs",
+        "/IDecompile/include"
+      ],
+      "unit": "online/SteamPlatformContent.cpp",
+      "relocations": {
+        "_g_spcApp": "0x00af2418",
+        "_g_spcPathMgr": "0x00c0eae0",
+        "_g_spcFmt1": "0x009cecf8",
+        "_g_spcFmt2": "0x00a193d8",
+        "_SPCAlloc": "0x00820e90",
+        "_SPCFree": "0x00821090",
+        "___security_cookie": "0x00ace428",
+        "@__security_check_cookie@4": "0x0083dd5a",
+        "??0SPCString@@QAE@XZ": "0x00821480",
+        "??0SPCString@@QAE@ABV0@@Z": "0x008228a0",
+        "??1SPCString@@QAE@XZ": "0x008214a0",
+        "?Assign@SPCString@@QAEXABV1@@Z": "0x008225d0",
+        "?SPCFormatU64@@YA?AVSPCString@@PBD_K@Z": "0x00823aa0",
+        "?SPCCombinePath@@YA?AVSPCString@@ABV1@00@Z": "0x005cad90",
+        "?GetSaveBase@SPCPathMgr@@QAEABVSPCString@@XZ": "0x008270f0",
+        "?GetName@SPCUserRef@@QAE?AVSPCString@@XZ": "0x00714f90",
+        "?EnsureDir@SteamPlatformContentBase@@QAEXVSPCString@@@Z": "0x005cae30",
+        "??0SPCDiskSyncFile@@QAE@ABVSPCString@@HH@Z": "0x0082c9d0",
+        "??1SPCDiskSyncFile@@UAE@XZ": "0x0082c710",
+        "?IsOpenDirect@SPCDiskSyncFile@@QAE_NXZ": "0x0082c570",
+        "?Save@SPCByteVec@@QAE_NPAVSPCDiskSyncFile@@@Z": "0x00838e80",
+        "?Load@SPCByteVec@@QAE_NPAVSPCDiskSyncFile@@@Z": "0x008391f0",
+        "__ehhandler$?vfunc_01@SteamPlatformContent@@QAEXUSPCDelegate@@H@Z": "0x009ab7e0",
+        "__ehhandler$?vfunc_02@SteamPlatformContent@@QAEXUSPCDelegate@@@Z": "0x009ab849"
       }
     },
     {
@@ -7376,6 +7858,7 @@
         "/O2",
         "/TP",
         "/MD",
+        "/EHs",
         "/IDecompile/include"
       ],
       "unit": "online/SteamPlatformContent.cpp",
