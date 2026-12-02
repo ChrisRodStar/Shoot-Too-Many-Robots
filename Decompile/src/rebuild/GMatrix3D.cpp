@@ -48,8 +48,9 @@ void GMatrix3D::GetScale(float *x, float *y, float *z) const {
 
 void GMatrix3D::Transform(GPoint<float> *out, const GPoint<float> &in) const {
     GPoint<float> tmp;
-    tmp.x = M_[1][0] * in.y + in.x * M_[0][0] + M_[2][0] + M_[3][0];
-    tmp.y = M_[0][1] * in.x + M_[1][1] * in.y + M_[2][1] + M_[3][1];
+    float z = 1.0f;
+    tmp.x = M_[0][0] * in.x + M_[1][0] * in.y + M_[2][0] * z + M_[3][0];
+    tmp.y = M_[0][1] * in.x + M_[1][1] * in.y + M_[2][1] * z + M_[3][1];
     out->x = tmp.x;
     out->y = tmp.y;
 }
@@ -351,4 +352,38 @@ void GMatrix3D::ViewLH(const GPoint3<float> &eye, const GPoint3<float> &lookAt, 
     M_[3][2] = -tz;
 
     M_[3][3] = 1.0f;
+}
+
+template <typename T>
+static inline T G_Min(T a, T b) {
+    return (a < b) ? a : b;
+}
+
+template <typename T>
+static inline T G_Max(T a, T b) {
+    return (a < b) ? b : a;
+}
+
+void GMatrix3D::EncloseTransform(GRect<float> *out, const GRect<float> &in) const {
+    GPoint<float> p0, p1, p2, p3;
+    Transform(&p0, in.TopLeft());
+    Transform(&p1, in.TopRight());
+    Transform(&p2, in.BottomRight());
+    Transform(&p3, in.BottomLeft());
+    out->left = p0.x;
+    out->top = p0.y;
+    out->bottom = p0.y;
+    out->right = p0.x;
+    out->left = G_Min(out->left, p1.x);
+    out->top = G_Min(out->top, p1.y);
+    out->right = G_Max(p1.x, out->right);
+    out->bottom = G_Max(p1.y, out->bottom);
+    out->left = G_Min(out->left, p2.x);
+    out->top = G_Min(out->top, p2.y);
+    out->right = G_Max(p2.x, out->right);
+    out->bottom = G_Max(p2.y, out->bottom);
+    out->left = G_Min(out->left, p3.x);
+    out->top = G_Min(out->top, p3.y);
+    out->right = G_Max(p3.x, out->right);
+    out->bottom = G_Max(p3.y, out->bottom);
 }

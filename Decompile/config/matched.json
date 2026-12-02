@@ -5132,6 +5132,20 @@
       }
     },
     {
+      "address": "0x005e6800",
+      "size": 774,
+      "symbol": "?EncloseTransform@GMatrix3D@@QBEXPAU?$GRect@M@@ABU2@@Z",
+      "source": "src/rebuild/GMatrix3D.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "GMatrix3D.cpp"
+    },
+    {
       "address": "0x005f9410",
       "size": 4,
       "symbol": "?vfunc_08@SomervilleGameApp@@QAEEXZ",
