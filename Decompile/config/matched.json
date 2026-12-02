@@ -6709,6 +6709,24 @@
       }
     },
     {
+      "address": "0x00743090",
+      "size": 30,
+      "symbol": "?vfunc_00@AchievementManager@@QAEPAV1@D@Z",
+      "source": "src/rebuild/online/AchievementManager.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "online/AchievementManager.cpp",
+      "relocations": {
+        "??1AchievementManager@@QAE@XZ": "0x00742cd0",
+        "??3@YAXPAX@Z": "0x00821090"
+      }
+    },
+    {
       "address": "0x00752000",
       "size": 33,
       "symbol": "?vfunc_100@Character@@UAE?AUCharacterVec3@@XZ",
