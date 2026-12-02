@@ -142,6 +142,54 @@
       "unit": "scaleform/GMatrix3D.cpp"
     },
     {
+      "address": "0x004286e0",
+      "size": 51,
+      "symbol": "?ClientReceiveQuickmatchListName@SomervilleGameApp@@QAEXI@Z",
+      "source": "src/rebuild/game/SomervilleGameApp.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/EHs",
+        "/IDecompile/include"
+      ],
+      "unit": "game/SomervilleGameApp.cpp",
+      "relocations": {
+        "?Init@QuickmatchName@@QAEXI@Z": "0x00821270",
+        "?SetListName@QuickmatchListTarget@@QAEXUQuickmatchName@@@Z": "0x00498a00"
+      }
+    },
+    {
+      "address": "0x00428720",
+      "size": 162,
+      "symbol": "?ClientReceiveQuickmatchCountdownTime@SomervilleGameApp@@QAEXM@Z",
+      "source": "src/rebuild/game/SomervilleGameApp.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/EHs",
+        "/IDecompile/include"
+      ],
+      "unit": "game/SomervilleGameApp.cpp",
+      "relocations": {
+        "__ehhandler$?ClientReceiveQuickmatchCountdownTime@SomervilleGameApp@@QAEXM@Z": "0x0097a236",
+        "___security_cookie": "0x00ace428",
+        "?DAT_00ab9424@@3PBDB": "0x00ab9424",
+        "??0AppString@@QAE@PBD@Z": "0x00822800",
+        "??_R0?AVCountdownWidget@@@8": "0x00ab90fc",
+        "??_R0?AVSceneObject@@@8": "0x00ab90d8",
+        "?DAT_00af23b0@@3PAVObjectManager@@A": "0x00af23b0",
+        "?Find@ObjectManager@@QAEPAVSceneObject@@ABVAppString@@@Z": "0x00710490",
+        "___RTDynamicCast": "0x0083dd6a",
+        "??1AppString@@QAE@XZ": "0x008214a0",
+        "?Activate@CountdownWidget@@QAEXXZ": "0x0040c460",
+        "?SetCountdown@CountdownWidget@@QAEXM@Z": "0x00405250"
+      }
+    },
+    {
       "address": "0x004287d0",
       "size": 18,
       "symbol": "?ClientUpdateQoSConnections@SomervilleGameApp@@QAEXXZ",
@@ -151,6 +199,7 @@
         "/O2",
         "/TP",
         "/MD",
+        "/EHs",
         "/IDecompile/include"
       ],
       "unit": "game/SomervilleGameApp.cpp",
@@ -168,6 +217,7 @@
         "/O2",
         "/TP",
         "/MD",
+        "/EHs",
         "/IDecompile/include"
       ],
       "unit": "game/SomervilleGameApp.cpp"
@@ -182,6 +232,7 @@
         "/O2",
         "/TP",
         "/MD",
+        "/EHs",
         "/IDecompile/include"
       ],
       "unit": "game/SomervilleGameApp.cpp",
@@ -199,12 +250,28 @@
         "/O2",
         "/TP",
         "/MD",
+        "/EHs",
         "/IDecompile/include"
       ],
       "unit": "game/SomervilleGameApp.cpp",
       "relocations": {
         "?SetAim@AimTarget@@QAEXDMI@Z": "0x004b2f10"
       }
+    },
+    {
+      "address": "0x004289f0",
+      "size": 71,
+      "symbol": "?vfunc_19@SomervilleGameApp@@QAEXFDM@Z",
+      "source": "src/rebuild/game/SomervilleGameApp.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/EHs",
+        "/IDecompile/include"
+      ],
+      "unit": "game/SomervilleGameApp.cpp"
     },
     {
       "address": "0x00428a40",
@@ -216,6 +283,7 @@
         "/O2",
         "/TP",
         "/MD",
+        "/EHs",
         "/IDecompile/include"
       ],
       "unit": "game/SomervilleGameApp.cpp"
@@ -230,6 +298,7 @@
         "/O2",
         "/TP",
         "/MD",
+        "/EHs",
         "/IDecompile/include"
       ],
       "unit": "game/SomervilleGameApp.cpp"
@@ -244,9 +313,34 @@
         "/O2",
         "/TP",
         "/MD",
+        "/EHs",
         "/IDecompile/include"
       ],
       "unit": "game/SomervilleGameApp.cpp"
+    },
+    {
+      "address": "0x00428ec0",
+      "size": 129,
+      "symbol": "?ClientTriggerEvent@SomervilleGameApp@@QAEXPBD@Z",
+      "source": "src/rebuild/game/SomervilleGameApp.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/EHs",
+        "/IDecompile/include"
+      ],
+      "unit": "game/SomervilleGameApp.cpp",
+      "relocations": {
+        "__ehhandler$?ClientTriggerEvent@SomervilleGameApp@@QAEXPBD@Z": "0x0097a2da",
+        "___security_cookie": "0x00ace428",
+        "??0AppString@@QAE@PBD@Z": "0x00822800",
+        "?DAT_00af298c@@3PAXA": "0x00af298c",
+        "?FindEvent@SessionEventSource@@QAEHABVAppString@@@Z": "0x0071d8f0",
+        "??1AppString@@QAE@XZ": "0x008214a0",
+        "?NotifyPlayerCount@SessionEventSource@@QAEXH@Z": "0x0071d9f0"
+      }
     },
     {
       "address": "0x00428fb0",
@@ -258,12 +352,63 @@
         "/O2",
         "/TP",
         "/MD",
+        "/EHs",
         "/IDecompile/include"
       ],
       "unit": "game/SomervilleGameApp.cpp",
       "relocations": {
         "?NotifyPlayerCount@SessionEventSource@@QAEXH@Z": "0x0071d9f0",
         "?DAT_00af298c@@3PAXA": "0x00af298c"
+      }
+    },
+    {
+      "address": "0x004294a0",
+      "size": 162,
+      "symbol": "?ServerResendDynamicRobotSpawnInformation@SomervilleGameApp@@QAEX_K@Z",
+      "source": "src/rebuild/game/SomervilleGameApp.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/EHs",
+        "/IDecompile/include"
+      ],
+      "unit": "game/SomervilleGameApp.cpp",
+      "relocations": {
+        "?DAT_00af2a20@@3PAUSceneEntity@@A": "0x00af2a20",
+        "?Find@ComponentContainer@@QAEPAVNetComponent@@H@Z": "0x0072f7b0",
+        "?GetNetId@NetComponent@@QAE_KXZ": "0x00722ce0",
+        "??_R0?AVRobotSpawnerOwner@@@8": "0x00ab985c",
+        "??_R0?AVEntityOwnerBase@@@8": "0x00ab9838",
+        "___RTDynamicCast": "0x0083dd6a"
+      }
+    },
+    {
+      "address": "0x00429fd0",
+      "size": 177,
+      "symbol": "?vfunc_10@SomervilleGameApp@@QAEXXZ",
+      "source": "src/rebuild/game/SomervilleGameApp.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/EHs",
+        "/IDecompile/include"
+      ],
+      "unit": "game/SomervilleGameApp.cpp",
+      "relocations": {
+        "__ehhandler$?vfunc_10@SomervilleGameApp@@QAEXXZ": "0x0097a4b2",
+        "___security_cookie": "0x00ace428",
+        "?DAT_009cfe54@@3QBDB": "0x009cfe54",
+        "??0AppString@@QAE@PBD@Z": "0x00822800",
+        "?DAT_00af23b0@@3PAVObjectManager@@A": "0x00af23b0",
+        "?Remove@ObjectManager@@QAEXABVAppString@@@Z": "0x00710c80",
+        "??1AppString@@QAE@XZ": "0x008214a0",
+        "?DAT_00ad9c68@@3FA": "0x00ad9c68",
+        "?DAT_00af2418@@3PAXA": "0x00af2418",
+        "?Reset@RendererSub9C@@QAEXUShortHandle@@H@Z": "0x0071b7f0"
       }
     },
     {
@@ -276,6 +421,7 @@
         "/O2",
         "/TP",
         "/MD",
+        "/EHs",
         "/IDecompile/include"
       ],
       "unit": "game/SomervilleGameApp.cpp",
@@ -294,6 +440,7 @@
         "/O2",
         "/TP",
         "/MD",
+        "/EHs",
         "/IDecompile/include"
       ],
       "unit": "game/SomervilleGameApp.cpp"
@@ -308,6 +455,7 @@
         "/O2",
         "/TP",
         "/MD",
+        "/EHs",
         "/IDecompile/include"
       ],
       "unit": "game/SomervilleGameApp.cpp",
@@ -326,6 +474,7 @@
         "/O2",
         "/TP",
         "/MD",
+        "/EHs",
         "/IDecompile/include"
       ],
       "unit": "game/SomervilleGameApp.cpp",
@@ -343,6 +492,7 @@
         "/O2",
         "/TP",
         "/MD",
+        "/EHs",
         "/IDecompile/include"
       ],
       "unit": "game/SomervilleGameApp.cpp",
@@ -350,6 +500,51 @@
         "?GetX@GridCell@@QAEHXZ": "0x0049f140",
         "?GetY@GridCell@@QAEHXZ": "0x0049f0a0",
         "?DAT_00adad00@@3PAXA": "0x00adad00"
+      }
+    },
+    {
+      "address": "0x0042bad0",
+      "size": 131,
+      "symbol": "?ServerResendPickupRPGItemOrWeapon@SomervilleGameApp@@QAEX_K@Z",
+      "source": "src/rebuild/game/SomervilleGameApp.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/EHs",
+        "/IDecompile/include"
+      ],
+      "unit": "game/SomervilleGameApp.cpp",
+      "relocations": {
+        "?DAT_00adaa84@@3PAPAVPickupItem@@A": "0x00adaa84",
+        "?DAT_00adaa88@@3PAPAVPickupItem@@A": "0x00adaa88",
+        "?Find@ComponentContainer@@QAEPAVNetComponent@@H@Z": "0x0072f7b0",
+        "?GetNetId@NetComponent@@QAE_KXZ": "0x00722ce0",
+        "?Resend@PickupItem@@QAEXXZ": "0x00492720"
+      }
+    },
+    {
+      "address": "0x0042bea0",
+      "size": 106,
+      "symbol": "?vfunc_27@SomervilleGameApp@@QAEHXZ",
+      "source": "src/rebuild/game/SomervilleGameApp.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/EHs",
+        "/IDecompile/include"
+      ],
+      "unit": "game/SomervilleGameApp.cpp",
+      "relocations": {
+        "?sub_0042a990@SomervilleGameApp@@QAEPBXXZ": "0x0042a990",
+        "?DAT_00af23b0@@3PAVObjectManager@@A": "0x00af23b0",
+        "?FindByKey@ObjectManager@@QAEPAVSceneObject@@PBX@Z": "0x00710490",
+        "??_R0?AVGameSceneObject@@@8": "0x00ab93bc",
+        "??_R0?AVSceneObject@@@8": "0x00ab90d8",
+        "___RTDynamicCast": "0x0083dd6a"
       }
     },
     {
@@ -362,6 +557,7 @@
         "/O2",
         "/TP",
         "/MD",
+        "/EHs",
         "/IDecompile/include"
       ],
       "unit": "game/SomervilleGameApp.cpp"
@@ -376,11 +572,105 @@
         "/O2",
         "/TP",
         "/MD",
+        "/EHs",
         "/IDecompile/include"
       ],
       "unit": "game/SomervilleGameApp.cpp",
       "relocations": {
         "?IsPresent@InputDevice@@QAE_NXZ": "0x00714e50"
+      }
+    },
+    {
+      "address": "0x0042ee90",
+      "size": 96,
+      "symbol": "?ServerConfirmHostMigrationTargetReceived@SomervilleGameApp@@QAEXUNetPeerId@@@Z",
+      "source": "src/rebuild/game/SomervilleGameApp.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/EHs",
+        "/IDecompile/include"
+      ],
+      "unit": "game/SomervilleGameApp.cpp",
+      "relocations": {
+        "?DAT_00af27a0@@3PAXA": "0x00af27a0",
+        "?GetSender@GlobalState@@QAE?AUNetPeerId@@XZ": "0x00717530",
+        "?GetHost@GlobalState@@QAE?AUNetPeerId@@XZ": "0x00717490",
+        "?Contains@PeerList@@QAE_NABUNetPeerId@@@Z": "0x00441fe0",
+        "?Add@PeerList@@QAEXABUNetPeerId@@@Z": "0x00444920"
+      }
+    },
+    {
+      "address": "0x00434040",
+      "size": 192,
+      "symbol": "?ClientReceiveHostMigrationTarget@SomervilleGameApp@@QAEXUNetPeerId@@UHostMigrationData@@@Z",
+      "source": "src/rebuild/game/SomervilleGameApp.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/EHs",
+        "/IDecompile/include"
+      ],
+      "unit": "game/SomervilleGameApp.cpp",
+      "relocations": {
+        "___security_cookie": "0x00ace428",
+        "?DAT_00af27a0@@3PAXA": "0x00af27a0",
+        "?SetHostMigrationTarget@GlobalState@@QAEXUNetPeerId@@UHostMigrationData@@@Z": "0x007174c0",
+        "?DAT_00ad9c28@@3UNetPeerId@@A": "0x00ad9c28",
+        "?DAT_00add0c0@@3PAEA": "0x00add0c0",
+        "?SendRPC@GlobalState@@QAEXPBXPAX0UNetPeerId@@@Z": "0x00447230",
+        "@__security_check_cookie@4": "0x0083dd5a"
+      }
+    },
+    {
+      "address": "0x00434ba0",
+      "size": 162,
+      "symbol": "?ClientLevelStarted@SomervilleGameApp@@QAEXPBD@Z",
+      "source": "src/rebuild/game/SomervilleGameApp.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/EHs",
+        "/IDecompile/include"
+      ],
+      "unit": "game/SomervilleGameApp.cpp",
+      "relocations": {
+        "__ehhandler$?ClientLevelStarted@SomervilleGameApp@@QAEXPBD@Z": "0x0097b368",
+        "___security_cookie": "0x00ace428",
+        "??0AppString@@QAE@PBD@Z": "0x00822800",
+        "?DAT_00adcea0@@3PAVLevelManager@@A": "0x00adcea0",
+        "?FindLevel@LevelManager@@QAEPAVLevelAsset@@ABVAppString@@@Z": "0x004f5950",
+        "??1AppString@@QAE@XZ": "0x008214a0",
+        "?GetParams@LevelAsset@@QAE?AULevelParams@@XZ": "0x007206e0",
+        "?StartLevel@LevelController@@QAEXABULevelParams@@@Z": "0x0051acf0",
+        "?sub_0042e360@SomervilleGameApp@@QAEXXZ": "0x0042e360",
+        "?sub_004346f0@SomervilleGameApp@@QAEXXZ": "0x004346f0"
+      }
+    },
+    {
+      "address": "0x0043f620",
+      "size": 73,
+      "symbol": "?ServerReceiveAverageQoSPing@SomervilleGameApp@@QAEXI@Z",
+      "source": "src/rebuild/game/SomervilleGameApp.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/EHs",
+        "/IDecompile/include"
+      ],
+      "unit": "game/SomervilleGameApp.cpp",
+      "relocations": {
+        "?DAT_00af27a0@@3PAXA": "0x00af27a0",
+        "?GetSender@GlobalState@@QAE?AUNetPeerId@@XZ": "0x00717530",
+        "?sub_0043b7c0@SomervilleGameApp@@QAEXUNetPeerId@@I@Z": "0x0043b7c0"
       }
     },
     {
@@ -393,6 +683,7 @@
         "/O2",
         "/TP",
         "/MD",
+        "/EHs",
         "/IDecompile/include"
       ],
       "unit": "game/SomervilleGameApp.cpp"
@@ -407,6 +698,7 @@
         "/O2",
         "/TP",
         "/MD",
+        "/EHs",
         "/IDecompile/include"
       ],
       "unit": "game/SomervilleGameApp.cpp"
@@ -4806,6 +5098,7 @@
         "/O2",
         "/TP",
         "/MD",
+        "/EHs",
         "/IDecompile/include"
       ],
       "unit": "game/SomervilleGameApp.cpp"
@@ -5535,6 +5828,7 @@
         "/O2",
         "/TP",
         "/MD",
+        "/EHs",
         "/IDecompile/include"
       ],
       "unit": "game/SomervilleGameApp.cpp"
@@ -6112,9 +6406,32 @@
         "/O2",
         "/TP",
         "/MD",
+        "/EHs",
         "/IDecompile/include"
       ],
       "unit": "game/SomervilleGameApp.cpp"
+    },
+    {
+      "address": "0x00715480",
+      "size": 130,
+      "symbol": "?vfunc_06@SomervilleGameApp@@QAEXXZ",
+      "source": "src/rebuild/game/SomervilleGameApp.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/EHs",
+        "/IDecompile/include"
+      ],
+      "unit": "game/SomervilleGameApp.cpp",
+      "relocations": {
+        "?DAT_00af2418@@3PAXA": "0x00af2418",
+        "?Start@FrameTimer@@QAEXXZ": "0x0082f2b0",
+        "?Stop@FrameTimer@@QAEXXZ": "0x0082f2e0",
+        "?GetElapsed@FrameTimer@@QAENXZ": "0x0082f570",
+        "?sub_00715350@SomervilleGameApp@@QAE_NXZ": "0x00715350"
+      }
     },
     {
       "address": "0x00752000",

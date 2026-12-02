@@ -94,7 +94,256 @@
 class GameApp {
  public:
     virtual ~GameApp();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
     void *m_owner;      /* +0x04 */
+};
+
+/* 24-byte string type used across SomervilleGameApp RPCs and object lookups.
+ * Constructed from const char* (0x00822800) and destroyed by 0x008214a0. */
+class AppString {
+ public:
+    AppString(const char *str);
+    ~AppString();
+    unsigned int m_data[6];
+};
+
+/* 16-byte network peer identifier returned by value from GlobalState::GetSender
+ * (0x00717530) and GlobalState::GetHost (0x00717490). */
+struct NetPeerId {
+    unsigned int w[4];
+    bool operator==(const NetPeerId &other) const {
+        return w[0] == other.w[0] && w[1] == other.w[1];
+    }
+};
+
+/* Peer list subobject at SomervilleGameApp +0xa0 (ServerConfirmHostMigrationTargetReceived). */
+class PeerList {
+ public:
+    bool Contains(const NetPeerId &peer);   /* 0x00441fe0 */
+    void Add(const NetPeerId &peer);        /* 0x00444920 */
+    int m_a0;
+    int m_a4;
+};
+
+/* 2-byte handle passed by value in vfunc_19 (0x00412700 / 0x00411ee0). */
+struct ShortHandle {
+    ShortHandle(short id) : m_id(id) {}
+    ShortHandle(const ShortHandle &other) : m_id(other.m_id) {}
+    ~ShortHandle() {}
+    short m_id;
+};
+
+/* 2-byte string-id wrapper passed by value in ClientReceiveQuickmatchListName
+ * (0x00821270 initializes from const char* after zeroing the short). */
+struct QuickmatchName {
+    QuickmatchName(unsigned int value) : m_id(0) { Init(value); }
+    QuickmatchName(const QuickmatchName &other) : m_id(other.m_id) {}
+    ~QuickmatchName() {}
+    void Init(unsigned int value);          /* 0x00821270 */
+    unsigned short m_id;
+};
+
+class QuickmatchListTarget {
+ public:
+    void SetListName(QuickmatchName name);  /* 0x00498a00 */
+};
+
+/* Base polymorphic object returned by ObjectManager::Find (0x00710490) and
+ * cast via dynamic_cast in vfunc_27 and ClientReceiveQuickmatchCountdownTime. */
+class SceneObject {
+ public:
+    virtual ~SceneObject();
+};
+
+class GameSceneObject : public SceneObject {
+ public:
+    virtual ~GameSceneObject();
+};
+
+class CountdownWidget : public SceneObject {
+ public:
+    virtual ~CountdownWidget();
+    void Activate();                        /* 0x0040c460 */
+    void SetCountdown(float seconds);       /* 0x00405250 */
+};
+
+class ObjectManager {
+ public:
+    SceneObject *Find(const AppString &name);   /* 0x00710490 */
+    SceneObject *FindByKey(const void *key);    /* 0x00710490 */
+    void Remove(const AppString &name);         /* 0x00710c80 */
+    unsigned char reserved_00[0x88];
+    int m_88;
+    int m_8c;
+};
+
+/* 65-byte host migration payload passed by value in ClientReceiveHostMigrationTarget. */
+struct HostMigrationData {
+    unsigned char bytes[0x41];
+};
+
+/* 8-byte inviter identifier used in AddSuccessfulInviter (m_380 vector). */
+struct InviterId {
+    unsigned int lo;
+    unsigned int hi;
+    bool IsValid() const;                       /* 0x007164b0 */
+    bool Equals(const InviterId &other) const;  /* 0x00716460 */
+};
+
+class InviterList {
+ public:
+    bool Contains(const InviterId &id);         /* 0x00443f90 */
+    void InsertGrow(InviterId *pos, const InviterId &id); /* 0x00443e00 */
+    void PushBack(const InviterId &id) {
+        if (m_end < m_cap) {
+            InviterId *slot = m_end;
+            m_end = slot + 1;
+            if (slot)
+                *slot = id;
+        } else {
+            InsertGrow(m_end, id);
+        }
+    }
+    InviterId *m_begin;     /* +0x380 */
+    InviterId *m_end;       /* +0x384 */
+    InviterId *m_cap;       /* +0x388 */
+};
+
+/* Secondary renderer subsystem at RendererGlobal +0x9c (vfunc_10). */
+class RendererSub9C {
+ public:
+    void Reset(ShortHandle handle, int zero);   /* 0x0071b7f0 */
+};
+
+/* Entity component lookup used by ServerResendPickupRPGItemOrWeapon and
+ * ServerResendDynamicRobotSpawnInformation. */
+class NetComponent {
+ public:
+    unsigned long long GetNetId();          /* 0x00722ce0 */
+};
+
+class ComponentContainer {
+ public:
+    NetComponent *Find(int type);           /* 0x0072f7b0 */
+    unsigned char reserved_00[0xa8];
+    void *m_a8;
+};
+
+class PickupEntity {
+ public:
+    unsigned char reserved_00[0xd4];
+    ComponentContainer *m_components;       /* +0xd4 */
+};
+
+class PickupItem {
+ public:
+    void Resend();                          /* 0x00492720 */
+    unsigned char reserved_00[0x4];
+    PickupEntity *m_entity;                 /* +0x04 */
+};
+
+class SpawnHandler {
+ public:
+    virtual void slot_00();
+    virtual void slot_01();
+    virtual void slot_02();
+    virtual void slot_03();
+    virtual void slot_04();
+    virtual void slot_05();
+    virtual void slot_06();
+    virtual void slot_07();
+    virtual void slot_08();
+    virtual void slot_09();
+    virtual void slot_10();
+    virtual void slot_11();
+    virtual void slot_12();
+    virtual void slot_13();
+    virtual void slot_14();
+    virtual void slot_15();
+    virtual void slot_16();
+    virtual void slot_17();
+    virtual void slot_18();
+    virtual void slot_19();
+    virtual void slot_20();
+    virtual void slot_21();
+    virtual void slot_22();
+    virtual void slot_23();
+    virtual void slot_24();
+    virtual void slot_25();
+    virtual void slot_26();
+    virtual void slot_27();
+    virtual void slot_28();
+    virtual void slot_29();
+    virtual void slot_30();
+    virtual void slot_31();
+    virtual void slot_32();
+    virtual void slot_33();
+    virtual void slot_34();
+    virtual void slot_35();
+    virtual void slot_36();
+    virtual void slot_37();
+    virtual void slot_38();
+    virtual void slot_39();
+    virtual void slot_40();
+    virtual void slot_41();
+    virtual void slot_42();
+    virtual void slot_43();
+    virtual void slot_44();
+    virtual void ResendSpawn(unsigned long long id);    /* +0xb4 */
+};
+
+class EntityOwnerBase {
+ public:
+    virtual ~EntityOwnerBase();
+};
+
+class RobotSpawnerOwner : public EntityOwnerBase {
+ public:
+    virtual ~RobotSpawnerOwner();
+    unsigned char reserved_04[0x278];
+    SpawnHandler *m_handler;                /* +0x27c */
+};
+
+struct SceneEntity {
+    unsigned char reserved_00[0x8];
+    SceneEntity *m_next;                    /* +0x08 */
+    unsigned char reserved_0c[0x4];
+    int m_type;                             /* +0x10 */
+    unsigned char reserved_14[0xb0];
+    EntityOwnerBase *m_owner;               /* +0xc4 */
+    unsigned char reserved_c8[0xc];
+    ComponentContainer *m_components;       /* +0xd4 */
+};
+
+/* Level lookup and start helpers used by ClientLevelStarted. */
+struct LevelParams {
+    unsigned int w[3];
+};
+
+class LevelAsset {
+ public:
+    LevelParams GetParams();                /* 0x007206e0 */
+};
+
+class LevelManager {
+ public:
+    LevelAsset *FindLevel(const AppString &name);   /* 0x004f5950 */
+};
+
+class LevelController {
+ public:
+    void StartLevel(const LevelParams &params);     /* 0x0051acf0 */
+};
+
+/* Frame timer subobject inside RendererGlobal at +0x38 (vfunc_06). */
+class FrameTimer {
+ public:
+    void Start();                           /* 0x0082f2b0 */
+    void Stop();                            /* 0x0082f2e0 */
+    double GetElapsed();                    /* 0x0082f570 */
+    unsigned char m_data[0x10];
 };
 
 /* Type of SomervilleGameApp::m_2a4. The retail method reached from vfunc_16
@@ -111,7 +360,8 @@ class AimTarget {
  * __thiscall, takes the player count and walks the listeners in the object. */
 class SessionEventSource {
  public:
-    void NotifyPlayerCount(int count);
+    int FindEvent(const AppString &name);   /* 0x0071d8f0 */
+    void NotifyPlayerCount(int count);      /* 0x0071d9f0 */
 };
 
 /* Type of the 4-byte slots behind SomervilleGameApp::m_2ec. vfunc_23 indexes
@@ -140,11 +390,16 @@ struct GridDimensions {
 class GlobalState {
  public:
     bool IsActive();
+    NetPeerId GetSender();      /* 0x00717530 */
+    NetPeerId GetHost();        /* 0x00717490 */
+    void SetHostMigrationTarget(NetPeerId target, HostMigrationData data); /* 0x007174c0 */
+    void SendRPC(const void *desc, void *obj, const void *arg, NetPeerId dest); /* 0x00447230 */
 };
 
 /* The global at 0x00af2418 is the renderer singleton. vfunc_05 loads its
  * +0x98 pointer and calls FUN_00736aa0 on it with a float; that body walks the
- * 0x18-byte vector at +0x08/+0x0c. The class names are not recovered. */
+ * 0x18-byte vector at +0x08/+0x0c. vfunc_06 drives the timer at +0x38, adds
+ * its elapsed time into +0x48, and toggles the flag at +0xa6. */
 class VisibilityList {
  public:
     void SetDistance(float value);
@@ -152,8 +407,14 @@ class VisibilityList {
 
 class RendererGlobal {
  public:
-    unsigned char reserved_00[0x98];
+    unsigned char reserved_00[0x38];
+    FrameTimer m_timer;             /* +0x38..+0x47 */
+    float m_elapsed;                /* +0x48 */
+    unsigned char reserved_4c[0x4c];
     VisibilityList *m_visibility;   /* +0x98 */
+    RendererSub9C *m_sub9c;         /* +0x9c */
+    unsigned char reserved_a0[0x6];
+    bool m_loading;                 /* +0xa6 */
 };
 
 /* The 4-byte value that sub_00429f00 and sub_0042c1e0 take by value. Retail
@@ -164,7 +425,7 @@ class PlayerSlot {
  public:
     PlayerSlot(unsigned int index) : m_index(index) {}
     PlayerSlot(const PlayerSlot &other) : m_index(other.m_index) {}
-    ~PlayerSlot() {}
+    InviterId GetInviter();         /* 0x00714dc0 */
     unsigned int m_index;
 };
 
@@ -231,25 +492,33 @@ class SomervilleGameApp : public GameApp {
     void vfunc_30();
     void vfunc_31();
 
-    /* Retail members reached from vfunc_09 and vfunc_11; bound by relocation.
-     * sub_00429f00 writes the +0x09 flag through this, sub_0042c1e0 walks the
-     * lobby state and takes the player slot by value. */
+    /* Retail members reached from vfunc_09, vfunc_11, vfunc_06, vfunc_27,
+     * ServerReceiveAverageQoSPing, and ClientLevelStarted; bound by relocation. */
     void sub_00429f00(PlayerSlot slot, char flag);
     unsigned int sub_0042c1e0(PlayerSlot slot, char flag);
     void sub_0043f670(int level);
+    void sub_0043b7c0(NetPeerId peer, unsigned int ping);
+    const void *sub_0042a990();
+    bool sub_00715350();
+    void sub_0042e360();
+    void sub_004346f0();
 
     void ClientExitToLobby();
     void ClientWaitInProgress();
     void ClientLevelCompleted(char);
+    void ClientLevelStarted(const char *);
+    void ClientReceiveHostMigrationTarget(NetPeerId, HostMigrationData);
+    void AddSuccessfulInviter(const InviterId *);
     void ClientUpdateQoSConnections();
     void ClientReceiveQuickmatchListName(unsigned int);
+    void ClientReceiveQuickmatchCountdownTime(float);
     void ClientReceivePlayerCountForGameplayInitialization(unsigned int);
     void ServerReceiveAverageQoSPing(unsigned int);
     void ServerResendWeaponInformation(unsigned int *, unsigned int);
-    void ServerConfirmHostMigrationTargetReceived(int, int);
-    void ServerResendPickupRPGItemOrWeapon(unsigned int, unsigned int);
-    void ServerResendDynamicRobotSpawnInformation(unsigned int, unsigned int);
-    void ClientTriggerEvent(unsigned int);
+    void ServerConfirmHostMigrationTargetReceived(NetPeerId);
+    void ServerResendPickupRPGItemOrWeapon(unsigned long long);
+    void ServerResendDynamicRobotSpawnInformation(unsigned long long);
+    void ClientTriggerEvent(const char *);
 
     bool m_b8;
     bool m_b9;
@@ -257,11 +526,11 @@ class SomervilleGameApp : public GameApp {
     int m_c;
     int m_10;
     int m_14;
-    unsigned char reserved_18[0x58];
+    unsigned char reserved_18[0x2c];
+    unsigned char m_44[0x2c];
     int m_70;
     unsigned char reserved_74[0x2c];
-    int m_a0;
-    int m_a4;
+    PeerList m_confirmedPeers;      /* +0xa0..+0xa7 */
     unsigned char reserved_a8[0x6];
     bool m_ae;
     unsigned char reserved_af[0x1];
@@ -281,7 +550,8 @@ class SomervilleGameApp : public GameApp {
     unsigned char reserved_f1[0x2b];
     void *m_11c;
     int m_120;
-    unsigned char reserved_124[0x15c];
+    unsigned char reserved_124[0x13c];
+    unsigned char m_260[0x20];
     bool m_280;
     unsigned char reserved_281[0x3];
     void *m_284;
@@ -334,9 +604,7 @@ class SomervilleGameApp : public GameApp {
     unsigned char reserved_36c[0x8];
     void *m_374;
     unsigned char reserved_378[0x8];
-    void *m_380;
-    unsigned char reserved_384[0x4];
-    int m_388;
+    InviterList m_inviters;         /* +0x380..+0x38b */
     unsigned char reserved_38c[0x4];
     void *m_390;
     void *m_394;
