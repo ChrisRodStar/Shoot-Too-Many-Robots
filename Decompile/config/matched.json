@@ -5514,6 +5514,37 @@
       "unit": "Player.cpp"
     },
     {
+      "address": "0x006c6a30",
+      "size": 347,
+      "symbol": "?SetHSV@GColor@@QAEXHHH@Z",
+      "source": "src/rebuild/GColor.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "GColor.cpp"
+    },
+    {
+      "address": "0x006c6b90",
+      "size": 427,
+      "symbol": "?SetHSV@GColor@@QAEXMMM@Z",
+      "source": "src/rebuild/GColor.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "GColor.cpp",
+      "relocations": {
+        "__ftol2_sse": "0x0083e180"
+      }
+    },
+    {
       "address": "0x006c6d50",
       "size": 383,
       "symbol": "?GetHSV@GColor@@QBEXPAH00@Z",
@@ -5528,9 +5559,41 @@
       "unit": "GColor.cpp"
     },
     {
+      "address": "0x006c6ed0",
+      "size": 411,
+      "symbol": "?ConvertHSIToRGB@GColor@@SGXNNNPAN00@Z",
+      "source": "src/rebuild/GColor.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "GColor.cpp",
+      "relocations": {
+        "__CItan": "0x0083e338",
+        "__CIsqrt": "0x0083e298"
+      }
+    },
+    {
       "address": "0x006c7070",
       "size": 404,
       "symbol": "?Blend@GColor@@SG?AV1@V1@0M@Z",
+      "source": "src/rebuild/GColor.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "GColor.cpp"
+    },
+    {
+      "address": "0x006c7210",
+      "size": 467,
+      "symbol": "?GetHSV@GColor@@QBEXPAM00@Z",
       "source": "src/rebuild/GColor.cpp",
       "kind": "method",
       "flags": [

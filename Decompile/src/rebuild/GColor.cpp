@@ -148,3 +148,142 @@ GColor __stdcall GColor::Blend(GColor c1, GColor c2, float f) {
     result.A = (unsigned char)(int)((float)(a1 + ((float)c2.A - a1) * f) + 0.5);
     return result;
 }
+
+template <typename T>
+static inline T G_Min(T a, T b) {
+    return (a < b) ? a : b;
+}
+
+template <typename T>
+static inline T G_Max(T a, T b) {
+    return (a < b) ? b : a;
+}
+
+void GColor::SetHSV(int h, int s, int v) {
+    int r = v;
+    int g = v;
+    int b = v;
+    if (s != 0 && h > -1) {
+        if (h >= 360) {
+            h %= 360;
+        }
+        int sector = h / 60;
+        int rem = h % 60;
+        unsigned int p = (unsigned int)((255 - s) * v * 2 + 255) / 510;
+        if (sector & 1) {
+            unsigned int q = (unsigned int)((15300 - rem * s) * v * 2 + 15300) / 30600;
+            switch (sector) {
+            case 1: r = q; g = v; b = p; break;
+            case 3: r = p; g = q; b = v; break;
+            case 5: r = v; g = p; b = q; break;
+            }
+        } else {
+            unsigned int t = (unsigned int)((15300 - (60 - rem) * s) * v * 2 + 15300) / 30600;
+            switch (sector) {
+            case 0: r = v; g = t; b = p; break;
+            case 2: r = p; g = v; b = t; break;
+            case 4: r = t; g = p; b = v; break;
+            }
+        }
+    }
+    R = (unsigned char)r;
+    G = (unsigned char)g;
+    B = (unsigned char)b;
+}
+
+void GColor::SetHSV(float h, float s, float v) {
+    float r;
+    float g;
+    float b;
+    if (s == 0.0f) {
+        r = g = b = v;
+    } else {
+        if (h == 1.0f) {
+            h = 0.0f;
+        } else {
+            h = (float)(h * 6.0);
+        }
+        int i = (int)h;
+        float f = h - i;
+        float p = v * (1.0f - s);
+        float q = v * (1.0f - s * f);
+        float t = v * (1.0f - s * (1.0f - f));
+        switch (i) {
+        case 0: r = v; g = t; b = p; break;
+        case 1: r = q; g = v; b = p; break;
+        case 2: r = p; g = v; b = t; break;
+        case 3: r = p; g = q; b = v; break;
+        case 4: r = t; g = p; b = v; break;
+        default: r = v; g = p; b = q; break;
+        }
+    }
+    R = (unsigned char)(int)(r * 255.0);
+    G = (unsigned char)(int)(g * 255.0);
+    B = (unsigned char)(int)(b * 255.0);
+}
+
+void __stdcall GColor::ConvertHSIToRGB(double h, double s, double i, double *r, double *g, double *b) {
+    const double pi = 3.14159265358979323846;
+    const double pi_3 = 1.0471975511965979;
+    const double pi2_3 = 2.0943951023931957;
+    const double pi4_3 = 4.188790204786391;
+    const double pi5_3 = 5.235987755982989;
+    double vr;
+    double vg;
+    double vb;
+    if (h == 0.0) {
+        vr = vg = vb = i;
+    } else if (h > 0.0 && h < pi2_3) {
+        double k = (1.0 / sqrt(3.0)) * tan(h - pi_3);
+        vb = i * (1.0 - s);
+        vg = i * (1.5 + 1.5 * k) - vb * (0.5 + 1.5 * k);
+        vr = 3.0 * i - vg - vb;
+    } else if (h >= pi2_3 && h < pi4_3) {
+        double k = (1.0 / sqrt(3.0)) * tan(h - pi);
+        vr = i * (1.0 - s);
+        vb = i * (1.5 + 1.5 * k) - vr * (0.5 + 1.5 * k);
+        vg = 3.0 * i - vb - vr;
+    } else {
+        double k = (1.0 / sqrt(3.0)) * tan(h - pi5_3);
+        vg = i * (1.0 - s);
+        vr = i * (1.5 + 1.5 * k) - vg * (0.5 + 1.5 * k);
+        vb = 3.0 * i - vr - vg;
+    }
+    *r = vr;
+    *g = vg;
+    *b = vb;
+}
+
+void GColor::GetHSV(float *ph, float *ps, float *pv) const {
+    float r = (float)((R == 0) ? 0.0 : (R / 255.0));
+    float g = (float)((G == 0) ? 0.0 : (G / 255.0));
+    float b = (float)((B == 0) ? 0.0 : (B / 255.0));
+    float minVal = G_Min(r, G_Min(g, b));
+    float maxVal = G_Max(G_Max(b, g), r);
+    float delta = maxVal - minVal;
+    *pv = maxVal;
+    if (maxVal != 0.0f) {
+        *ps = delta / maxVal;
+        if (*ps == 0.0f) {
+            *ph = 0.0f;
+            return;
+        }
+        if (r == maxVal) {
+            *ph = (g - b) / delta;
+        } else if (g == maxVal) {
+            *ph = (float)((b - r) / delta + 2.0);
+        } else {
+            *ph = (float)((r - g) / delta + 4.0);
+        }
+        *ph = (float)(*ph / 6.0);
+        if (*ph < 0.0f) {
+            *ph += 1.0f;
+        }
+        if (*ph > 1.0f) {
+            *ph -= 1.0f;
+        }
+    } else {
+        *ps = 0.0f;
+        *ph = 0.0f;
+    }
+}
