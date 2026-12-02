@@ -6,22 +6,59 @@
 
 #include "rebuild/online/SteamSession.h"
 
-/* Global pointer and helpers bound by relocation. */
+/* Global pointers and helpers bound by relocation. */
 extern "C" void *g_af2618;      /* the session manager singleton */
+extern "C" void *g_af27a0;      /* the game/app singleton */
+
+/* Virtual dispatch through this object's vtable (slot is a compile-time
+ * constant). Keeps the ECX receiver and the exact `call *vtable[slot]` shape
+ * without declaring a full placeholder class per slot. */
+typedef bool (__fastcall *SessionBoolFn)(void *self);
+template <int Slot>
+static inline bool SessionBoolCall(void *self) {
+    void **vt = *(void ***)self;
+    return ((SessionBoolFn)vt[Slot])(self);
+}
 
 /* The secondary-base method reached by vfunc_45's tail call. */
 struct SessionInterface {
     void vfunc_45();
 };
 
-/* Thiscall helper reached by vfunc_12. */
+/* A 16-byte value passed by value to FUN_00727290. */
+struct Session16 {
+    int a, b, c, d;
+};
+
+/* Thiscall helpers reached by vfunc_09/12/33. */
 struct SessionHelpers {
+    bool FUN_007192a0();
     void FUN_00727240();
+    void FUN_00727290(Session16 v);
+};
+
+/* The first argument of vfunc_07; only the int at +0x10 is proven. */
+struct SessionArg1 {
+    char m_pad00[0x10];
+    int m_field10;              /* +0x10 */
 };
 
 void SteamSession::vfunc_01() {
     void *target = ((void **)vptr)[165];
     ((void (__fastcall *)(void *))target)(this);
+}
+
+int SteamSession::vfunc_07(int *arg1, int *arg2) {
+    if (SessionBoolCall<1>(this) && ((SessionArg1 *)arg1)->m_field10 == 0) {
+        m_field28 = 7;
+        if (arg2)
+            ((void (__cdecl *)(int, int))arg2)(2, 0);
+    } else {
+        m_field28 = 2;
+        if (arg2)
+            ((void (__cdecl *)(int, int))arg2)(2, 1);
+    }
+    return m_field28;
 }
 
 int SteamSession::vfunc_08(int unused, int *fn) {
@@ -32,10 +69,24 @@ int SteamSession::vfunc_08(int unused, int *fn) {
     return m_field28;
 }
 
+int SteamSession::vfunc_09(int unused, int *fn) {
+    (void)unused;
+    if (((SessionHelpers *)g_af27a0)->FUN_007192a0()) {
+        m_field28 = 2;
+        if (fn)
+            ((void (__cdecl *)(int, int))fn)(2, 1);
+    } else {
+        m_field28 = 7;
+        if (fn)
+            ((void (__cdecl *)(int, int))fn)(2, 0);
+    }
+    return m_field28;
+}
+
 int SteamSession::vfunc_10(int *fn) {
     m_field28 = 4;
     if (fn)
-        ((void (*)(int, int))fn)(3, 1);
+        ((void (__cdecl *)(int, int))fn)(3, 1);
     return m_field28;
 }
 
@@ -43,7 +94,7 @@ int SteamSession::vfunc_11(int *fn) {
     if (m_field28 == 4)
         m_field28 = 2;
     if (fn)
-        ((void (*)(int, int))fn)(4, 1);
+        ((void (__cdecl *)(int, int))fn)(4, 1);
     return m_field28;
 }
 
@@ -51,7 +102,7 @@ int SteamSession::vfunc_12(int *fn) {
     m_field28 = 0;
     ((SessionHelpers *)this)->FUN_00727240();
     if (fn)
-        ((void (*)(int, int))fn)(5, 1);
+        ((void (__cdecl *)(int, int))fn)(5, 1);
     return m_field28;
 }
 
@@ -74,6 +125,11 @@ int SteamSession::vfunc_25() {
 
 int SteamSession::vfunc_26() {
     return -1;
+}
+
+void SteamSession::vfunc_33(int a, int b, int c, int d) {
+    Session16 v = {a, b, c, d};
+    ((SessionHelpers *)this)->FUN_00727290(v);
 }
 
 void SteamSession::vfunc_35() {

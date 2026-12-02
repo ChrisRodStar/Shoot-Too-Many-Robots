@@ -30,7 +30,9 @@ class SteamSession {
     int m_fieldf3c;             /* +0xf3c vfunc_25 */
 
     void vfunc_01();
+    int vfunc_07(int *arg1, int *arg2);
     int vfunc_08(int unused, int *fn);
+    int vfunc_09(int unused, int *fn);
     int vfunc_10(int *fn);
     int vfunc_11(int *fn);
     int vfunc_12(int *fn);
@@ -39,6 +41,7 @@ class SteamSession {
     int vfunc_24();
     int vfunc_25();
     int vfunc_26();
+    void vfunc_33(int, int, int, int);
     void vfunc_35();
     void vfunc_45();
     bool vfunc_58(int);

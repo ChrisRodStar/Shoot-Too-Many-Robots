@@ -6558,6 +6558,28 @@
       }
     },
     {
+      "address": "0x008fa360",
+      "size": 76,
+      "symbol": "?vfunc_09@SteamSession@@QAEHHPAH@Z",
+      "source": "src/rebuild/online/SteamSession.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "online/SteamSession.cpp",
+      "relocations": {
+        "?FUN_007192a0@SessionHelpers@@QAE_NXZ": "0x007192a0",
+        "?FUN_00727240@SessionHelpers@@QAEXXZ": "0x00727240",
+        "?FUN_00727290@SessionHelpers@@QAEXUSession16@@@Z": "0x00727290",
+        "?vfunc_45@SessionInterface@@QAEXXZ": "0x00727280",
+        "_g_af2618": "0x00af2618",
+        "_g_af27a0": "0x00af27a0"
+      }
+    },
+    {
       "address": "0x008fa3b0",
       "size": 34,
       "symbol": "?vfunc_10@SteamSession@@QAEHPAH@Z",
