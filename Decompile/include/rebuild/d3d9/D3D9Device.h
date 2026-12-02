@@ -66,7 +66,7 @@ struct D3D9DeviceID3D9 {
     virtual void slot_40();
     virtual int __stdcall BeginScene();  /* 0xa4 */
     virtual int __stdcall EndScene();    /* 0xa8 */
-    virtual void slot_43();
+    virtual int __stdcall Clear(unsigned int Count, const void *pRects, unsigned int Flags, unsigned int Color, float Z, unsigned int Stencil); /* 0xac */
     virtual void slot_44();
     virtual void slot_45();
     virtual void slot_46();
@@ -145,7 +145,19 @@ struct D3D9DeviceArg39 {
     static int MethodB();                /* 0x007415d0 */
 };
 
+struct D3D9Color {
+    float r, g, b, a;
+};
+
 struct D3D9DeviceSubD0 {
+    virtual void slot_00();
+    virtual void slot_01();
+    virtual void slot_02();
+    virtual void slot_03();
+    virtual void slot_04();
+    virtual void slot_05();
+    virtual void slot_06();
+    virtual int __stdcall SetRenderState(unsigned int state, unsigned int value); /* 0x1c */
     void vfunc_14_target();              /* 0x005d1d70 */
     void Method_005d2170();              /* 0x005d2170 */
     void Method_005d1da0();              /* 0x005d1da0 */
@@ -322,7 +334,7 @@ public:
     virtual void vfunc_02();             /* slot 02: 0x0058b590 */
     virtual void vfunc_03();             /* slot 03: 0x005cfee0 */
     virtual void vfunc_04();             /* slot 04: 0x005d1000 */
-    virtual void vfunc_05();             /* slot 05: 0x005cd110 */
+    virtual void vfunc_05(unsigned int flags, const D3D9Color &color, float z, unsigned char stencil); /* slot 05: 0x005cd110 */
     virtual void vfunc_06();             /* slot 06: 0x007ad640 */
     virtual bool vfunc_07();             /* slot 07: 0x005d1010 */
     virtual bool vfunc_08();             /* slot 08: 0x005cf580 */

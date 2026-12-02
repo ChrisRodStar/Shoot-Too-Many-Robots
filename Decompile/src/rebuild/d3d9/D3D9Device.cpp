@@ -34,6 +34,43 @@ void D3D9Device::vfunc_04() {
     field_44 = false;
 }
 
+void D3D9Device::vfunc_05(unsigned int flags, const D3D9Color &color, float z, unsigned char stencil) {
+    unsigned int d3dFlags = 0;
+    if (flags & 1) {
+        d3dFlags |= 1;
+        field_d0->SetRenderState(0xa8, 0xf);
+        field_d0->SetRenderState(0xbe, 0xf);
+        field_d0->SetRenderState(0xbf, 0xf);
+        field_d0->SetRenderState(0xc0, 0xf);
+    }
+    if (flags & 2) {
+        d3dFlags |= 2;
+    }
+    if (flags & 4) {
+        d3dFlags |= 4;
+    }
+    unsigned int dw =
+        (((unsigned int)(color.a * 255.0f) & 0xff) << 24) |
+        (((unsigned int)(color.r * 255.0f) & 0xff) << 16) |
+        (((unsigned int)(color.g * 255.0f) & 0xff) << 8) |
+        ((unsigned int)(color.b * 255.0f) & 0xff);
+
+    D3D9Color c;
+    const float f = 1.0f / 255.0f;
+    c.r = f * (float)(unsigned char)(dw >> 16);
+    c.g = f * (float)(unsigned char)(dw >> 8);
+    c.b = f * (float)(unsigned char)(dw >> 0);
+    c.a = f * (float)(unsigned char)(dw >> 24);
+
+    unsigned int dwR = c.r >= 1.0f ? 0xff : c.r <= 0.0f ? 0x00 : (unsigned int)(c.r * 255.0f + 0.5f);
+    unsigned int dwG = c.g >= 1.0f ? 0xff : c.g <= 0.0f ? 0x00 : (unsigned int)(c.g * 255.0f + 0.5f);
+    unsigned int dwB = c.b >= 1.0f ? 0xff : c.b <= 0.0f ? 0x00 : (unsigned int)(c.b * 255.0f + 0.5f);
+    unsigned int dwA = c.a >= 1.0f ? 0xff : c.a <= 0.0f ? 0x00 : (unsigned int)(c.a * 255.0f + 0.5f);
+    unsigned int outColor = (dwA << 24) | (dwR << 16) | (dwG << 8) | dwB;
+
+    field_bc->Clear(0, 0, d3dFlags, outColor, z, stencil);
+}
+
 bool D3D9Device::vfunc_07() {
     return !field_41;
 }
