@@ -214,9 +214,6 @@ export function UnitsBoard({ units }: UnitsBoardProps) {
                       <span className="w-12 text-right font-mono text-xs font-semibold text-ink">
                         {formatPercent(u.percent, 1)}
                       </span>
-                      <span className="font-mono text-[11px] text-muted md:hidden">
-                        {formatBytes(u.matchedBytes)}/{formatBytes(u.bytes)}
-                      </span>
                     </div>
 
                     <div className="hidden text-right font-mono text-[11.5px] text-muted md:block md:w-36">
