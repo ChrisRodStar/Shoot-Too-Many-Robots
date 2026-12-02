@@ -7317,6 +7317,44 @@
       }
     },
     {
+      "address": "0x00792fc0",
+      "size": 61,
+      "symbol": "?vfunc_47@SteamSession@@QAEXXZ",
+      "source": "src/rebuild/online/SteamSession.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/EHs",
+        "/IDecompile/include"
+      ],
+      "unit": "online/SteamSession.cpp",
+      "relocations": {
+        "?vfunc_47@SessionInterface@@QAEXXZ": "0x00727260",
+        "__imp__SteamGameServer": "0x009cc7b4",
+        "__imp__SteamGameServer_Shutdown": "0x009cc7e8"
+      }
+    },
+    {
+      "address": "0x00793000",
+      "size": 13,
+      "symbol": "?vfunc_35@SteamSession@@QAEXXZ",
+      "source": "src/rebuild/online/SteamSession.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/EHs",
+        "/IDecompile/include"
+      ],
+      "unit": "online/SteamSession.cpp",
+      "relocations": {
+        "_g_af2618": "0x00af2618"
+      }
+    },
+    {
       "address": "0x007930e0",
       "size": 3,
       "symbol": "?vfunc_63@SteamSession@@QAEXH@Z",
@@ -7390,6 +7428,25 @@
       }
     },
     {
+      "address": "0x00793320",
+      "size": 34,
+      "symbol": "?vfunc_56@SteamSession@@QAEXUProfilePeerRef@@@Z",
+      "source": "src/rebuild/online/SteamSession.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/EHs",
+        "/IDecompile/include"
+      ],
+      "unit": "online/SteamSession.cpp",
+      "relocations": {
+        "?GetId@ProfilePeerRef@@QAEPBUProfilePeerId@@XZ": "0x00716b40",
+        "?UpdatePeer@SessionPeerUpdates@@QAEXUProfilePeerId@@@Z": "0x007a92c0"
+      }
+    },
+    {
       "address": "0x00793350",
       "size": 293,
       "symbol": "?vfunc_13@SteamSession@@QAEHHHHP6AXHH@Z@Z",
@@ -7410,6 +7467,111 @@
         "?FormatString@@YA?AVAppString@@PBDZZ": "0x00823aa0",
         "??1AppString@@QAE@XZ": "0x008214a0",
         "_g_lobbyModeKey": "0x00ac9e90"
+      }
+    },
+    {
+      "address": "0x00793900",
+      "size": 198,
+      "symbol": "?vfunc_61@SteamSessionCallbacks@@QAEXPBUSessionLobbyOpened@@@Z",
+      "source": "src/rebuild/online/SteamSession.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/EHs",
+        "/IDecompile/include"
+      ],
+      "unit": "online/SteamSession.cpp",
+      "relocations": {
+        "_g_af2418": "0x00af2418",
+        "?ShowLobbyInvite@SessionOverlay@@QAEX_KHH@Z": "0x00902a10",
+        "__imp__SteamMatchmaking": "0x009cc7f0",
+        "_g_joinableKey": "0x00ac9e8c",
+        "??_C@_04LOAJBDKD@true?$AA@": "0x009db260",
+        "??_C@_00CNPNBAHC@?$AA@": "0x009ce2eb"
+      }
+    },
+    {
+      "address": "0x007939d0",
+      "size": 179,
+      "symbol": "?vfunc_57@SteamSessionCallbacks@@QAEXPBUSessionLobbyJoined@@@Z",
+      "source": "src/rebuild/online/SteamSession.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/EHs",
+        "/IDecompile/include"
+      ],
+      "unit": "online/SteamSession.cpp",
+      "relocations": {
+        "_g_af2418": "0x00af2418",
+        "?ShowLobbyInvite@SessionOverlay@@QAEX_KHH@Z": "0x00902a10",
+        "?g_sessionJoinFailure@@3GA": "0x00b049bc",
+        "?g_sessionLobbyUnavailable@@3GA": "0x00b049b8"
+      }
+    },
+    {
+      "address": "0x00793b40",
+      "size": 14,
+      "symbol": "?vfunc_18@SteamSession@@QAEXH@Z",
+      "source": "src/rebuild/online/SteamSession.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/EHs",
+        "/IDecompile/include"
+      ],
+      "unit": "online/SteamSession.cpp",
+      "relocations": {
+        "?RefreshLobbyOwner@SessionHelpers@@QAEXXZ": "0x007936b0"
+      }
+    },
+    {
+      "address": "0x00793b50",
+      "size": 157,
+      "symbol": "?vfunc_44@SteamSession@@QAEXXZ",
+      "source": "src/rebuild/online/SteamSession.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/EHs",
+        "/IDecompile/include"
+      ],
+      "unit": "online/SteamSession.cpp",
+      "relocations": {
+        "?vfunc_44@SessionInterface@@QAEXXZ": "0x00727270",
+        "_g_af27a0": "0x00af27a0",
+        "__imp__SteamGameServer": "0x009cc7b4",
+        "__imp__SteamGameServer_Init": "0x009cc7cc",
+        "?CreateLobby@SessionHelpers@@QAEXXZ": "0x00793500"
+      }
+    },
+    {
+      "address": "0x00793bf0",
+      "size": 240,
+      "symbol": "?vfunc_31@SteamSession@@QAE_NUSessionUserId@@@Z",
+      "source": "src/rebuild/online/SteamSession.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/EHs",
+        "/IDecompile/include"
+      ],
+      "unit": "online/SteamSession.cpp",
+      "relocations": {
+        "__imp__SteamFriends": "0x009cc7c4",
+        "_g_af2418": "0x00af2418",
+        "?IsValid@CSteamID@@QAE_NXZ": "0x00792ed0",
+        "?Find@SteamIDVec@@QAEPAVCSteamID@@ABV2@@Z": "0x0079caa0"
       }
     },
     {
@@ -7481,6 +7643,25 @@
         "?FUN_00726940@SessionHelpers@@QAEXXZ": "0x00726940",
         "?FUN_007271a0@SessionHelpers@@QAEXXZ": "0x007271a0",
         "_g_af298c": "0x00af298c"
+      }
+    },
+    {
+      "address": "0x007a2940",
+      "size": 40,
+      "symbol": "?vfunc_33@SteamSession@@QAEXUSession16@@@Z",
+      "source": "src/rebuild/online/SteamSession.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/EHs",
+        "/IDecompile/include"
+      ],
+      "unit": "online/SteamSession.cpp",
+      "relocations": {
+        "?vfunc_33@SessionInterface@@QAEXUSIRpcTarget@@@Z": "0x00727290",
+        "?FUN_00727290@SessionHelpers@@QAEXUSession16@@@Z": "0x00727290"
       }
     },
     {
@@ -8050,6 +8231,21 @@
       "unit": "online/CCallResult.cpp"
     },
     {
+      "address": "0x008fa2d0",
+      "size": 86,
+      "symbol": "?vfunc_07@SteamSession@@QAEHPAH0@Z",
+      "source": "src/rebuild/online/SteamSession.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/EHs",
+        "/IDecompile/include"
+      ],
+      "unit": "online/SteamSession.cpp"
+    },
+    {
       "address": "0x008fa330",
       "size": 34,
       "symbol": "?vfunc_08@SteamSession@@QAEHHPAH@Z",
@@ -8150,6 +8346,25 @@
         "?FUN_00727240@SessionHelpers@@QAEXXZ": "0x00727240",
         "?vfunc_45@SessionInterface@@QAEXXZ": "0x00727280",
         "_g_af2618": "0x00af2618"
+      }
+    },
+    {
+      "address": "0x008fa440",
+      "size": 167,
+      "symbol": "?vfunc_16@SteamSession@@QAEHHP6AXH_N@Z@Z",
+      "source": "src/rebuild/online/SteamSession.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/EHs",
+        "/IDecompile/include"
+      ],
+      "unit": "online/SteamSession.cpp",
+      "relocations": {
+        "_g_af27a0": "0x00af27a0",
+        "?FUN_007192a0@SessionHelpers@@QAE_NXZ": "0x007192a0"
       }
     },
     {
@@ -8397,6 +8612,44 @@
         "??0AppString@@QAE@PBD@Z": "0x00822800",
         "?RegisterEvent@EventManager@@QAEHABVAppString@@@Z": "0x0071dbf0",
         "??1AppString@@QAE@XZ": "0x008214a0"
+      }
+    },
+    {
+      "address": "0x008fa8b0",
+      "size": 96,
+      "symbol": "?vfunc_22@SteamSession@@QAE_NHP6AXHH@Z@Z",
+      "source": "src/rebuild/online/SteamSession.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/EHs",
+        "/IDecompile/include"
+      ],
+      "unit": "online/SteamSession.cpp",
+      "relocations": {
+        "?FUN_0059bd80@SessionHelpers@@QAEXHH@Z": "0x0059bd80",
+        "?FUN_00717220@SessionHelpers@@QAEXXZ": "0x00717220",
+        "_g_af27a0": "0x00af27a0"
+      }
+    },
+    {
+      "address": "0x008fa910",
+      "size": 12,
+      "symbol": "?vfunc_64@SteamSession@@QAEXPBX@Z",
+      "source": "src/rebuild/online/SteamSession.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/EHs",
+        "/IDecompile/include"
+      ],
+      "unit": "online/SteamSession.cpp",
+      "relocations": {
+        "?PushBack@SessionEntryList@@QAEXPBX@Z": "0x0059bf80"
       }
     },
     {

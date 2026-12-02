@@ -98,6 +98,7 @@ struct SteamIDVec {
     CSteamID *begin() { return m_begin; }
     CSteamID *end() { return m_end; }
     CSteamID &operator[](unsigned int i) { return m_begin[i]; }
+    CSteamID *Find(const CSteamID &id);
     void InsertGrow(CSteamID *pos, const CSteamID &val); /* 0x0079d570 */
     void PushBack(const CSteamID &val) {
         if (m_end < m_cap) {
@@ -117,6 +118,17 @@ struct SteamIDVec {
         --m_end;
     }
 };
+
+/* A 16-byte value passed by value to FUN_00727290. */
+struct Session16 {
+    int a, b, c, d;
+    Session16(const Session16 &other) : a(other.a), b(other.b), c(other.c), d(other.d) {}
+};
+struct SessionUserId {
+    unsigned long long value;
+};
+
+struct ProfilePeerRef;
 
 class SteamSession {
  public:
@@ -161,23 +173,30 @@ class SteamSession {
     int vfunc_11(int *fn);
     int vfunc_12(int *fn);
     int vfunc_13(int unused1, int unused2, int mode, void (*cb)(int, int));
+    int vfunc_16(int request, void (*callback)(int, bool));
     int vfunc_17(int param_1, unsigned param_2, void (*param_3)(int, int));
+    void vfunc_18(int unused);
     void vfunc_19(int, int, int, int, int);
-    bool vfunc_22(int *arg1);
+    bool vfunc_22(int unused, void (*callback)(int, int));
     bool vfunc_23(int, int, int);
     int vfunc_24();
     int vfunc_25();
     int vfunc_26();
     void vfunc_30(FriendEntryVec *entries);
-    void vfunc_33(int, int, int, int);
+    bool vfunc_31(SessionUserId user);
+    void vfunc_33(Session16 value);
     void vfunc_35();
+    void vfunc_44();
     void vfunc_45();
     void vfunc_46(bool flag);
+    void vfunc_47();
+    void vfunc_56(ProfilePeerRef peer);
     bool vfunc_58(int);
     bool vfunc_59(int);
     bool vfunc_60(int);
     bool vfunc_61(int);
     void vfunc_63();                             /* 0x00792f30 */
     void vfunc_63(int);                          /* 0x007930e0 (ret 4) */
+    void vfunc_64(const void *entry);
     void vfunc_165(int);
 };

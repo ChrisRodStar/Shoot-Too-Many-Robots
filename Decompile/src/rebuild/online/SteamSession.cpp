@@ -6,6 +6,7 @@
 
 #include "rebuild/online/SteamSession.h"
 #include "rebuild/online/SessionInterface.h"
+#include "rebuild/online/SteamProfiles.h"
 #include "rebuild/game/SomervilleGameApp.h"  /* AppString (real definition) */
 #include <new>
 
@@ -27,11 +28,6 @@ static inline bool SessionBoolCall(void *self) {
 /* The secondary-base method reached by vfunc_45's tail call is declared on the
  * real SessionInterface class in rebuild/online/SessionInterface.h. */
 
-/* A 16-byte value passed by value to FUN_00727290. */
-struct Session16 {
-    int a, b, c, d;
-};
-
 /* Thiscall helpers reached by vfunc_09/12/33. */
 struct SessionHelpers {
     bool FUN_007192a0();
@@ -41,6 +37,8 @@ struct SessionHelpers {
     void FUN_00794120();
     void FUN_0059bd80(int a, int b);
     void FUN_00717220();
+    void RefreshLobbyOwner();
+    void CreateLobby();
 };
 
 /* The first argument of vfunc_07; only the int at +0x10 is proven. */
@@ -155,7 +153,7 @@ void SteamSession::vfunc_03() {
 }
 
 int SteamSession::vfunc_07(int *arg1, int *arg2) {
-    if (SessionBoolCall<1>(this) && ((SessionArg1 *)arg1)->m_field10 == 0) {
+    if (reinterpret_cast<SessionSlot1 *>(this)->f() && ((SessionArg1 *)arg1)->m_field10 == 0) {
         m_field28 = 7;
         if (arg2)
             ((void (__cdecl *)(int, int))arg2)(2, 0);
@@ -233,11 +231,24 @@ class LobbyMgr {
 /* Steamworks ISteamGameServer interface returned by SteamGameServer(). */
 class ISteamGameServer {
  public:
-    virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
-    virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7();
+    virtual void s0();
+    virtual void SetProduct(const char *name);
+    virtual void SetGameDescription(const char *description);
+    virtual void SetGameDirectory(const char *name);
+    virtual void s4(); virtual void s5();
+    virtual void LogOn();
+    virtual void LogOff();
     virtual bool BLoggedOn();                           /* slot 8 (+0x20) */
     virtual void s9();
     virtual CSteamID GetSteamID();                      /* slot 10 (+0x28) */
+    virtual void s11(); virtual void s12(); virtual void s13(); virtual void s14();
+    virtual void s15(); virtual void s16(); virtual void s17(); virtual void s18();
+    virtual void s19(); virtual void s20(); virtual void s21(); virtual void s22();
+    virtual void s23(); virtual void s24(); virtual void s25(); virtual void s26();
+    virtual void s27(); virtual void s28(); virtual void s29(); virtual void s30();
+    virtual void s31(); virtual void s32(); virtual void s33(); virtual void s34();
+    virtual void s35(); virtual void s36(); virtual void s37(); virtual void s38();
+    virtual void EnableHeartbeats(bool enabled);
 };
 
 /* Steamworks ISteamMatchmaking interface returned by SteamMatchmaking(). */
@@ -266,6 +277,7 @@ class ISteamMatchmaking {
 
 struct SessionOverlay {
     void Update();
+    void ShowLobbyInvite(unsigned long long lobby, int first, int second);
 };
 
 struct SessionAppView {
@@ -280,6 +292,9 @@ struct SessionAppView {
     virtual void s32(); virtual void s33(); virtual void s34(); virtual void s35();
     virtual void s36();
     virtual SessionOverlay *GetOverlay();               /* slot 37 (+0x94) */
+    virtual void s38(); virtual void s39(); virtual void s40(); virtual void s41();
+    virtual void s42();
+    virtual void *FindFriend(unsigned long long user);
 };
 
 struct SessionRenderer {
@@ -381,6 +396,46 @@ int SteamSession::vfunc_13(int unused1, int unused2, int mode,
     return m_field28;
 }
 
+struct SessionStartRequest {
+    int player;
+    int game;
+    int mode;
+    bool persistent;
+    int slotCount;
+};
+
+struct SessionStartDispatch {
+    virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
+    virtual void s4(); virtual void s5(); virtual void s6();
+    virtual int Start(const SessionStartRequest *request, void (*callback)(int, int));
+    virtual void s8(); virtual void s9(); virtual void s10(); virtual void s11();
+    virtual int Reset(void (*callback)(int, int));
+};
+
+int SteamSession::vfunc_16(int request, void (*callback)(int, bool)) {
+    if (reinterpret_cast<SessionSlot1 *>(this)->f()) {
+        m_field28 = 7;
+        return 7;
+    }
+    bool started = false;
+    if (reinterpret_cast<SessionHelpers *>(g_af27a0)->FUN_007192a0()) {
+        SessionStartRequest args;
+        args.player = request;
+        args.persistent = true;
+        args.game = 0;
+        args.mode = 4;
+        args.slotCount = 0;
+        SessionStartDispatch *dispatch = reinterpret_cast<SessionStartDispatch *>(this);
+        dispatch->Reset(0);
+        started = dispatch->Start(&args, 0) == 2;
+    }
+    if (!started)
+        m_field28 = 7;
+    if (callback)
+        callback(1, started);
+    return m_field28;
+}
+
 int SteamSession::vfunc_17(int unused, unsigned index, void (*callback)(int, int)) {
     (void)unused;
     if (((SessionSlot1 *)this)->f()) {
@@ -400,20 +455,27 @@ int SteamSession::vfunc_17(int unused, unsigned index, void (*callback)(int, int
     return m_field28;
 }
 
+void SteamSession::vfunc_18(int unused) {
+    (void)unused;
+    char *session = reinterpret_cast<char *>(this) - offsetof(SteamSession, m_padf40);
+    reinterpret_cast<SessionHelpers *>(session)->RefreshLobbyOwner();
+}
+
 void SteamSession::vfunc_19(int a, int b, int c, int d, int e) {
     (void)a; (void)b; (void)c; (void)d; (void)e;
 }
 
-bool SteamSession::vfunc_22(int *arg1) {
-    if (SessionBoolCall<1>(this)) {
-        if (arg1)
-            ((void (__cdecl *)(int, int))arg1)(8, 0);
+bool SteamSession::vfunc_22(int unused, void (*callback)(int, int)) {
+    (void)unused;
+    if (reinterpret_cast<SessionSlot1 *>(this)->f()) {
+        if (callback)
+            callback(8, 0);
         return false;
     }
     ((SessionHelpers *)&m_f30)->FUN_0059bd80(m_f30, m_f34);
     ((SessionHelpers *)g_af27a0)->FUN_00717220();
-    if (arg1)
-        ((void (__cdecl *)(int, int))arg1)(8, 1);
+    if (callback)
+        callback(8, 1);
     return true;
 }
 
@@ -529,13 +591,168 @@ void SteamSession::vfunc_30(FriendEntryVec *entries) {
     }
 }
 
-void SteamSession::vfunc_33(int a, int b, int c, int d) {
-    Session16 v = {a, b, c, d};
-    ((SessionHelpers *)this)->FUN_00727290(v);
+struct SessionFriendLobby {
+    char padding[0x28];
+    CSteamID lobbyId;
+};
+
+struct SessionErrorCode {
+    unsigned short value;
+
+    SessionErrorCode(unsigned short code) : value(code) {}
+    ~SessionErrorCode() {}
+};
+
+extern unsigned short g_sessionJoinFailure;
+extern unsigned short g_sessionLobbyUnavailable;
+
+bool SteamSession::vfunc_31(SessionUserId user) {
+    FriendGameInfo_t info;
+    const bool playing = SteamFriends()->GetFriendGamePlayed(user.value, &info);
+    const SessionAppInfo30 *application = static_cast<SessionAppInfo30 *>(g_af2418);
+    if (playing) {
+        if (info.m_gameID.m_ulGameID == application->m_appId && info.m_steamIDLobby.IsValid()) {
+            CSteamID *found = m_fd8.Find(info.m_steamIDLobby);
+            return found != m_fd8.end();
+        }
+    } else {
+        SessionAppView *view = reinterpret_cast<SessionRenderer *>(g_af2418)->GetAppView();
+        const SessionFriendLobby *entry = static_cast<SessionFriendLobby *>(view->FindFriend(user.value));
+        if (entry) {
+            CSteamID *found = m_fd8.Find(entry->lobbyId);
+            return found != m_fd8.end();
+        }
+    }
+    return false;
+}
+
+struct SessionLobbyOpened {
+    char pad00[8];
+    int status;
+    char pad0c[0x44];
+    unsigned long long lobby;
+};
+
+struct SessionLobbyJoined {
+    char pad00[8];
+    int status;
+    char pad0c[0x34];
+    unsigned long long lobby;
+};
+
+struct SessionLobbyOpenDelegate {
+    void (*invoke)(void *context, bool success);
+    void *context;
+
+    bool IsBound() const { return invoke != 0; }
+    void Complete(bool success) const { invoke(context, success); }
+};
+
+struct SessionLobbyJoinDelegate {
+    void (*invoke)(void *context, bool success, SessionErrorCode error);
+    void *context;
+
+    bool IsBound() const { return invoke != 0; }
+    void Clear() { invoke = 0; context = 0; }
+};
+
+struct SteamSessionCallbacks {
+    char pad00[0x59];
+    bool serverNeedsLobby;
+    bool joinabilityDirty;
+    char pad5b;
+    int lobbyType;
+    unsigned int pendingLobbyLow;
+    unsigned int pendingLobbyHigh;
+    bool joinPending;
+    bool lobbyOpen;
+    char pad6a[2];
+    SessionLobbyOpenDelegate openCallback;
+    SessionLobbyJoinDelegate joinCallback;
+
+    void vfunc_61(const SessionLobbyOpened *event);
+    void vfunc_57(const SessionLobbyJoined *event);
+};
+
+void SteamSessionCallbacks::vfunc_61(const SessionLobbyOpened *event) {
+    if (event->status != 0) {
+        if (openCallback.IsBound())
+            openCallback.Complete(false);
+        return;
+    }
+    serverNeedsLobby = true;
+    lobbyOpen = true;
+    SessionOverlay *overlay = static_cast<SessionRenderer *>(g_af2418)->GetAppView()->GetOverlay();
+    if (overlay)
+        overlay->ShowLobbyInvite(event->lobby, 0, 0);
+    if (!joinabilityDirty) {
+        if (lobbyType == 0 || lobbyType == 3)
+            SteamMatchmaking()->SetLobbyData(event->lobby, g_joinableKey, "");
+        else
+            SteamMatchmaking()->SetLobbyData(event->lobby, g_joinableKey, "true");
+    }
+    if (openCallback.IsBound())
+        openCallback.Complete(true);
+}
+
+void SteamSessionCallbacks::vfunc_57(const SessionLobbyJoined *event) {
+    const int status = event->status;
+    const bool success = status == 0;
+    const unsigned long long lobby = event->lobby;
+    if (joinCallback.IsBound()) {
+        if (success)
+            joinCallback.invoke(joinCallback.context, true, 0);
+        else {
+            unsigned short error = g_sessionJoinFailure;
+            if (status == 0xf1)
+                error = g_sessionLobbyUnavailable;
+            joinCallback.invoke(joinCallback.context, false, error);
+        }
+    }
+    if (success) {
+        SessionOverlay *overlay = static_cast<SessionRenderer *>(g_af2418)->GetAppView()->GetOverlay();
+        if (overlay)
+            overlay->ShowLobbyInvite(lobby, 0, 0);
+    } else {
+        joinPending = false;
+    }
+    pendingLobbyLow = 0;
+    pendingLobbyHigh = 0;
+    joinCallback.Clear();
+}
+
+void SteamSession::vfunc_33(Session16 value) {
+    ((SessionHelpers *)this)->FUN_00727290(value);
 }
 
 void SteamSession::vfunc_35() {
-    ((void (__fastcall *)(void *))((void **)g_af2618)[11])(g_af2618);
+    typedef void (__thiscall *PollSession)(void *);
+    (*(PollSession **)g_af2618)[11](g_af2618);
+}
+
+extern "C" __declspec(dllimport) bool SteamGameServer_Init(
+    unsigned int ip, unsigned short steamPort, unsigned short gamePort,
+    unsigned short queryPort, int serverMode, const char *version);
+
+struct SessionNetworkConfig {
+    char m_pad[0x20];
+    unsigned short gamePort;
+};
+
+void SteamSession::vfunc_44() {
+    reinterpret_cast<SessionInterface *>(this)->vfunc_44();
+    const SessionNetworkConfig *network = static_cast<const SessionNetworkConfig *>(g_af27a0);
+    if (SteamGameServer_Init(0, 0x223e, network->gamePort, 0x6988, 3, "1.0.0.0")) {
+        m_f98 = true;
+        if (SteamGameServer()) {
+            SteamGameServer()->SetGameDirectory("Shoot Many Robots");
+            SteamGameServer()->SetProduct("Shoot Many Robots");
+            SteamGameServer()->SetGameDescription("PLACEHOLDER DESCRIPTION");
+            SteamGameServer()->LogOn();
+            SteamGameServer()->EnableHeartbeats(true);
+            reinterpret_cast<SessionHelpers *>(this)->CreateLobby();
+        }
+    }
 }
 
 void SteamSession::vfunc_45() {
@@ -547,6 +764,28 @@ void SteamSession::vfunc_46(bool flag) {
         ((SessionHelpers *)this)->FUN_00794120();
     else
         ((SessionHelpers *)this)->FUN_007935f0();
+}
+
+extern "C" __declspec(dllimport) void SteamGameServer_Shutdown();
+
+void SteamSession::vfunc_47() {
+    reinterpret_cast<SessionInterface *>(this)->vfunc_47();
+    m_f99 = false;
+    m_f9a = false;
+    if (m_f98) {
+        SteamGameServer()->LogOff();
+        SteamGameServer_Shutdown();
+        m_f98 = false;
+    }
+}
+
+struct SessionPeerUpdates {
+    void UpdatePeer(ProfilePeerId id);
+};
+
+void SteamSession::vfunc_56(ProfilePeerRef peer) {
+    SessionPeerUpdates *updates = static_cast<SessionPeerUpdates *>(m_fd4);
+    updates->UpdatePeer(*peer.GetId());
 }
 
 bool SteamSession::vfunc_58(int a) {
@@ -575,6 +814,14 @@ void SteamSession::vfunc_63() {
 
 void SteamSession::vfunc_63(int unused) {
     (void)unused;
+}
+
+struct SessionEntryList {
+    void PushBack(const void *entry);
+};
+
+void SteamSession::vfunc_64(const void *entry) {
+    reinterpret_cast<SessionEntryList *>(&m_f30)->PushBack(entry);
 }
 
 void SteamSession::vfunc_165(int a) {
