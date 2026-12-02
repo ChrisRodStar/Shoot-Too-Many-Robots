@@ -260,3 +260,141 @@ float D3D9Device::vfunc_51() {
 float D3D9Device::vfunc_52() {
     return (float)field_74 / (float)field_78;
 }
+
+struct D3D9DeviceViewportData {
+    unsigned int targetW;
+    unsigned int targetH;
+    unsigned int x;
+    unsigned int y;
+    unsigned int width;
+    unsigned int height;
+};
+
+struct D3D9DeviceNativeViewport {
+    unsigned int x;
+    unsigned int y;
+    unsigned int width;
+    unsigned int height;
+    float minZ;
+    float maxZ;
+};
+
+void D3D9Device::vfunc_18(D3D9DeviceSize *p) {
+    D3D9DeviceNativeViewport tmp;
+    tmp.minZ = 0.0f;
+    tmp.maxZ = 1.0f;
+    D3D9DeviceViewportData *src = (D3D9DeviceViewportData *)p;
+    D3D9DeviceViewportData *dst = (D3D9DeviceViewportData *)&field_64;
+    *dst = *src;
+    tmp.x = field_6c;
+    tmp.y = field_70;
+    tmp.width = field_74;
+    tmp.height = field_78;
+    D3D9DeviceNativeViewport vp = tmp;
+    field_bc->SetViewport(&vp);
+}
+
+void D3D9Device::vfunc_37(unsigned int type, unsigned int minIdx, unsigned int numVerts, unsigned int count, const void *indexData, int indexFmt, const void *vertexData, unsigned int stride) {
+    if (field_0c) {
+        field_04 += count;
+        field_08 += 1;
+    }
+    field_bc->DrawIndexedPrimitiveUP(MapPrimType(type), minIdx, numVerts, count, indexData, (indexFmt == 1) ? 0x66 : 0x65, vertexData, stride);
+}
+
+int D3D9Device::vfunc_43() {
+    for (unsigned int i = 0; i < field_d4.size(); ++i) {
+        const D3D9DeviceMode &m = field_d4[i];
+        if (m.d == field_134.d && m.c == field_134.c && m.a == field_134.a && m.b == field_134.b) {
+            return (int)i;
+        }
+    }
+    return -1;
+}
+
+bool D3D9Device::vfunc_53() {
+    for (unsigned int i = 0; i < field_d4.size(); ++i) {
+        unsigned int fmt = field_d4[i].d;
+        if (field_7c->CheckDeviceFormat(0, 1, fmt, 0x100000, 3, 0x74) != 0) {
+            return false;
+        }
+    }
+    return true;
+}
+
+void *operator new(unsigned int size, int category);
+void operator delete(void *ptr, int category);
+
+void *D3D9Device::vfunc_23(void *a) {
+    return new (0x14) D3D9Obj50(a);
+}
+
+void *D3D9Device::vfunc_24(void *a) {
+    return new (0x14) D3D9Obj5C(a);
+}
+
+void *D3D9Device::vfunc_26(unsigned int size, unsigned char flags, int indexFmt) {
+    unsigned int usage = 0;
+    if (flags & 1) {
+        usage = 0x20;
+    }
+    if (flags & 2) {
+        usage |= 0x200;
+    }
+    if (flags & 4) {
+        usage |= 0x100;
+    }
+    if (flags & 8) {
+        usage |= 0x40;
+    }
+    if (flags & 0x10) {
+        usage |= 0x80;
+    }
+    if (flags & 0x20) {
+        usage |= 0x10;
+    }
+    if (flags & 0x40) {
+        usage |= 8;
+    }
+    int fmt = (indexFmt == 1) ? 0x66 : 0x65;
+    void *ib = 0;
+    field_bc->CreateIndexBuffer(size, usage, fmt, 1, &ib, 0);
+    return new (0x14) D3D9IndexBufferObj(ib);
+}
+
+void *D3D9Device::vfunc_27(void *a, void *b) {
+    return new (0x14) D3D9VertexBufferObj(a, b, 0);
+}
+
+void *D3D9Device::vfunc_28(void *a, void *b) {
+    return new (0x14) D3D9VertexBufferObj(a, b, 1);
+}
+
+void *D3D9Device::vfunc_31(void *a, int width, int height, unsigned int levels, int format) {
+    int fmt = ConvertTextureFormat(format);
+    if (fmt != 0x29) {
+        void *tex = 0;
+        field_bc->CreateTexture(width, height, levels, 0, fmt, 1, &tex, 0);
+        return new (0x14) D3D9TextureObj(a, tex, GetTextureBytesPerPixel(format) * width * height);
+    }
+    return 0;
+}
+
+template <typename U>
+static inline void SafeRelease(U *&p) {
+    U *tmp = p;
+    p = 0;
+    if (tmp) {
+        tmp->Release();
+    }
+}
+
+void *D3D9Device::vfunc_32(D3D9EffectName name, const D3D9ByteBuf &buf) {
+    D3D9ID3DXEffect *effect = 0;
+    D3D9IUnknown *errors = 0;
+    int hr = D3DXCreateEffect(field_bc, buf.begin, buf.size(), 0, 0, 0, 0, &effect, &errors);
+    (void)hr;
+    SafeRelease(errors);
+    effect->SetStateManager(field_d0);
+    return new (0x14) D3D9EffectObj(effect, name.MakeStr(1), buf.size());
+}

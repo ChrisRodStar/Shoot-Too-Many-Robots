@@ -3945,6 +3945,7 @@
         "/O2",
         "/TP",
         "/MD",
+        "/EHs",
         "/IDecompile/include"
       ],
       "unit": "D3D9Device.cpp"
@@ -3959,6 +3960,7 @@
         "/O2",
         "/TP",
         "/MD",
+        "/EHs",
         "/IDecompile/include"
       ],
       "unit": "D3D9Device.cpp"
@@ -3973,6 +3975,7 @@
         "/O2",
         "/TP",
         "/MD",
+        "/EHs",
         "/IDecompile/include"
       ],
       "unit": "D3D9Device.cpp",
@@ -3993,6 +3996,7 @@
         "/O2",
         "/TP",
         "/MD",
+        "/EHs",
         "/IDecompile/include"
       ],
       "unit": "D3D9Device.cpp",
@@ -4010,6 +4014,7 @@
         "/O2",
         "/TP",
         "/MD",
+        "/EHs",
         "/IDecompile/include"
       ],
       "unit": "D3D9Device.cpp",
@@ -4027,6 +4032,7 @@
         "/O2",
         "/TP",
         "/MD",
+        "/EHs",
         "/IDecompile/include"
       ],
       "unit": "D3D9Device.cpp",
@@ -4044,6 +4050,7 @@
         "/O2",
         "/TP",
         "/MD",
+        "/EHs",
         "/IDecompile/include"
       ],
       "unit": "D3D9Device.cpp"
@@ -4058,6 +4065,22 @@
         "/O2",
         "/TP",
         "/MD",
+        "/EHs",
+        "/IDecompile/include"
+      ],
+      "unit": "D3D9Device.cpp"
+    },
+    {
+      "address": "0x005cd5e0",
+      "size": 130,
+      "symbol": "?vfunc_18@D3D9Device@@UAEXPAUD3D9DeviceSize@@@Z",
+      "source": "src/rebuild/D3D9Device.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/EHs",
         "/IDecompile/include"
       ],
       "unit": "D3D9Device.cpp"
@@ -4072,6 +4095,7 @@
         "/O2",
         "/TP",
         "/MD",
+        "/EHs",
         "/IDecompile/include"
       ],
       "unit": "D3D9Device.cpp"
@@ -4086,11 +4110,140 @@
         "/O2",
         "/TP",
         "/MD",
+        "/EHs",
         "/IDecompile/include"
       ],
       "unit": "D3D9Device.cpp",
       "relocations": {
         "__real@41f0000000000000": "0x009d00b8"
+      }
+    },
+    {
+      "address": "0x005cd8a0",
+      "size": 111,
+      "symbol": "?vfunc_23@D3D9Device@@UAEPAXPAX@Z",
+      "source": "src/rebuild/D3D9Device.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/EHs",
+        "/IDecompile/include"
+      ],
+      "unit": "D3D9Device.cpp",
+      "relocations": {
+        "___security_cookie": "0x00ace428",
+        "__ehhandler$?vfunc_23@D3D9Device@@UAEPAXPAX@Z": "0x009a074f",
+        "??2@YAPAXIH@Z": "0x00820e90",
+        "??0D3D9Obj50@@QAE@PAX@Z": "0x005c9b10"
+      }
+    },
+    {
+      "address": "0x005cd910",
+      "size": 111,
+      "symbol": "?vfunc_24@D3D9Device@@UAEPAXPAX@Z",
+      "source": "src/rebuild/D3D9Device.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/EHs",
+        "/IDecompile/include"
+      ],
+      "unit": "D3D9Device.cpp",
+      "relocations": {
+        "___security_cookie": "0x00ace428",
+        "__ehhandler$?vfunc_24@D3D9Device@@UAEPAXPAX@Z": "0x009a0779",
+        "??2@YAPAXIH@Z": "0x00820e90",
+        "??0D3D9Obj5C@@QAE@PAX@Z": "0x005d1c40"
+      }
+    },
+    {
+      "address": "0x005cd980",
+      "size": 232,
+      "symbol": "?vfunc_26@D3D9Device@@UAEPAXIEH@Z",
+      "source": "src/rebuild/D3D9Device.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/EHs",
+        "/IDecompile/include"
+      ],
+      "unit": "D3D9Device.cpp",
+      "relocations": {
+        "___security_cookie": "0x00ace428",
+        "__ehhandler$?vfunc_26@D3D9Device@@UAEPAXIEH@Z": "0x009a07a3",
+        "??2@YAPAXIH@Z": "0x00820e90",
+        "??0D3D9IndexBufferObj@@QAE@PAX@Z": "0x005d2310"
+      }
+    },
+    {
+      "address": "0x005cda70",
+      "size": 118,
+      "symbol": "?vfunc_27@D3D9Device@@UAEPAXPAX0@Z",
+      "source": "src/rebuild/D3D9Device.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/EHs",
+        "/IDecompile/include"
+      ],
+      "unit": "D3D9Device.cpp",
+      "relocations": {
+        "___security_cookie": "0x00ace428",
+        "__ehhandler$?vfunc_27@D3D9Device@@UAEPAXPAX0@Z": "0x009a07cd",
+        "??2@YAPAXIH@Z": "0x00820e90",
+        "??0D3D9VertexBufferObj@@QAE@PAX0H@Z": "0x005d25d0"
+      }
+    },
+    {
+      "address": "0x005cdaf0",
+      "size": 118,
+      "symbol": "?vfunc_28@D3D9Device@@UAEPAXPAX0@Z",
+      "source": "src/rebuild/D3D9Device.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/EHs",
+        "/IDecompile/include"
+      ],
+      "unit": "D3D9Device.cpp",
+      "relocations": {
+        "___security_cookie": "0x00ace428",
+        "__ehhandler$?vfunc_28@D3D9Device@@UAEPAXPAX0@Z": "0x009a07f7",
+        "??2@YAPAXIH@Z": "0x00820e90",
+        "??0D3D9VertexBufferObj@@QAE@PAX0H@Z": "0x005d25d0"
+      }
+    },
+    {
+      "address": "0x005cdb70",
+      "size": 220,
+      "symbol": "?vfunc_31@D3D9Device@@UAEPAXPAXHHIH@Z",
+      "source": "src/rebuild/D3D9Device.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/EHs",
+        "/IDecompile/include"
+      ],
+      "unit": "D3D9Device.cpp",
+      "relocations": {
+        "___security_cookie": "0x00ace428",
+        "__ehhandler$?vfunc_31@D3D9Device@@UAEPAXPAXHHIH@Z": "0x009a0821",
+        "??2@YAPAXIH@Z": "0x00820e90",
+        "?ConvertTextureFormat@@YAHH@Z": "0x005d12e0",
+        "?GetTextureBytesPerPixel@@YAHH@Z": "0x00764b90",
+        "??0D3D9TextureObj@@QAE@PAX0H@Z": "0x005d2db0"
       }
     },
     {
@@ -4103,6 +4256,7 @@
         "/O2",
         "/TP",
         "/MD",
+        "/EHs",
         "/IDecompile/include"
       ],
       "unit": "D3D9Device.cpp"
@@ -4117,6 +4271,7 @@
         "/O2",
         "/TP",
         "/MD",
+        "/EHs",
         "/IDecompile/include"
       ],
       "unit": "D3D9Device.cpp"
@@ -4131,6 +4286,22 @@
         "/O2",
         "/TP",
         "/MD",
+        "/EHs",
+        "/IDecompile/include"
+      ],
+      "unit": "D3D9Device.cpp"
+    },
+    {
+      "address": "0x005cde40",
+      "size": 137,
+      "symbol": "?vfunc_37@D3D9Device@@UAEXIIIIPBXH0I@Z",
+      "source": "src/rebuild/D3D9Device.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/EHs",
         "/IDecompile/include"
       ],
       "unit": "D3D9Device.cpp"
@@ -4145,6 +4316,7 @@
         "/O2",
         "/TP",
         "/MD",
+        "/EHs",
         "/IDecompile/include"
       ],
       "unit": "D3D9Device.cpp"
@@ -4159,6 +4331,7 @@
         "/O2",
         "/TP",
         "/MD",
+        "/EHs",
         "/IDecompile/include"
       ],
       "unit": "D3D9Device.cpp",
@@ -4177,6 +4350,7 @@
         "/O2",
         "/TP",
         "/MD",
+        "/EHs",
         "/IDecompile/include"
       ],
       "unit": "D3D9Device.cpp"
@@ -4191,6 +4365,7 @@
         "/O2",
         "/TP",
         "/MD",
+        "/EHs",
         "/IDecompile/include"
       ],
       "unit": "D3D9Device.cpp"
@@ -4205,6 +4380,7 @@
         "/O2",
         "/TP",
         "/MD",
+        "/EHs",
         "/IDecompile/include"
       ],
       "unit": "D3D9Device.cpp",
@@ -4222,6 +4398,7 @@
         "/O2",
         "/TP",
         "/MD",
+        "/EHs",
         "/IDecompile/include"
       ],
       "unit": "D3D9Device.cpp"
@@ -4236,6 +4413,7 @@
         "/O2",
         "/TP",
         "/MD",
+        "/EHs",
         "/IDecompile/include"
       ],
       "unit": "D3D9Device.cpp"
@@ -4250,6 +4428,7 @@
         "/O2",
         "/TP",
         "/MD",
+        "/EHs",
         "/IDecompile/include"
       ],
       "unit": "D3D9Device.cpp",
@@ -4268,6 +4447,7 @@
         "/O2",
         "/TP",
         "/MD",
+        "/EHs",
         "/IDecompile/include"
       ],
       "unit": "D3D9Device.cpp"
@@ -4282,6 +4462,7 @@
         "/O2",
         "/TP",
         "/MD",
+        "/EHs",
         "/IDecompile/include"
       ],
       "unit": "D3D9Device.cpp"
@@ -4296,6 +4477,7 @@
         "/O2",
         "/TP",
         "/MD",
+        "/EHs",
         "/IDecompile/include"
       ],
       "unit": "D3D9Device.cpp"
@@ -4310,12 +4492,67 @@
         "/O2",
         "/TP",
         "/MD",
+        "/EHs",
         "/IDecompile/include"
       ],
       "unit": "D3D9Device.cpp",
       "relocations": {
         "?Method_005d2510@D3D9DeviceArg30@@QAEXXZ": "0x005d2510"
       }
+    },
+    {
+      "address": "0x005cea70",
+      "size": 261,
+      "symbol": "?vfunc_32@D3D9Device@@UAEPAXUD3D9EffectName@@ABUD3D9ByteBuf@@@Z",
+      "source": "src/rebuild/D3D9Device.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/EHs",
+        "/IDecompile/include"
+      ],
+      "unit": "D3D9Device.cpp",
+      "relocations": {
+        "___security_cookie": "0x00ace428",
+        "__ehhandler$?vfunc_32@D3D9Device@@UAEPAXUD3D9EffectName@@ABUD3D9ByteBuf@@@Z": "0x009a08a4",
+        "_D3DXCreateEffect@36": "0x0083edc6",
+        "??2@YAPAXIH@Z": "0x00820e90",
+        "?MakeStr@D3D9EffectName@@QBE?AUD3D9TempStr@@H@Z": "0x0082a030",
+        "??0D3D9EffectObj@@QAE@PAUD3D9ID3DXEffect@@ABUD3D9TempStr@@I@Z": "0x005d3340",
+        "??1D3D9TempStr@@QAE@XZ": "0x008214a0"
+      }
+    },
+    {
+      "address": "0x005cef00",
+      "size": 101,
+      "symbol": "?vfunc_43@D3D9Device@@UAEHXZ",
+      "source": "src/rebuild/D3D9Device.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/EHs",
+        "/IDecompile/include"
+      ],
+      "unit": "D3D9Device.cpp"
+    },
+    {
+      "address": "0x005cefa0",
+      "size": 106,
+      "symbol": "?vfunc_53@D3D9Device@@UAE_NXZ",
+      "source": "src/rebuild/D3D9Device.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/EHs",
+        "/IDecompile/include"
+      ],
+      "unit": "D3D9Device.cpp"
     },
     {
       "address": "0x005cf580",
@@ -4327,6 +4564,7 @@
         "/O2",
         "/TP",
         "/MD",
+        "/EHs",
         "/IDecompile/include"
       ],
       "unit": "D3D9Device.cpp",
@@ -4347,6 +4585,7 @@
         "/O2",
         "/TP",
         "/MD",
+        "/EHs",
         "/IDecompile/include"
       ],
       "unit": "D3D9Device.cpp"
@@ -4361,6 +4600,7 @@
         "/O2",
         "/TP",
         "/MD",
+        "/EHs",
         "/IDecompile/include"
       ],
       "unit": "D3D9Device.cpp"
@@ -4375,6 +4615,7 @@
         "/O2",
         "/TP",
         "/MD",
+        "/EHs",
         "/IDecompile/include"
       ],
       "unit": "D3D9Device.cpp"
@@ -4389,6 +4630,7 @@
         "/O2",
         "/TP",
         "/MD",
+        "/EHs",
         "/IDecompile/include"
       ],
       "unit": "D3D9Device.cpp"
@@ -4403,6 +4645,7 @@
         "/O2",
         "/TP",
         "/MD",
+        "/EHs",
         "/IDecompile/include"
       ],
       "unit": "D3D9Device.cpp"
@@ -4417,6 +4660,7 @@
         "/O2",
         "/TP",
         "/MD",
+        "/EHs",
         "/IDecompile/include"
       ],
       "unit": "D3D9Device.cpp",
@@ -4434,6 +4678,7 @@
         "/O2",
         "/TP",
         "/MD",
+        "/EHs",
         "/IDecompile/include"
       ],
       "unit": "D3D9Device.cpp",
@@ -4451,6 +4696,7 @@
         "/O2",
         "/TP",
         "/MD",
+        "/EHs",
         "/IDecompile/include"
       ],
       "unit": "D3D9Device.cpp",

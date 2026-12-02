@@ -46,11 +46,11 @@ struct D3D9DeviceID3D9 {
     virtual void slot_20();
     virtual void slot_21();
     virtual void slot_22();
-    virtual void slot_23();
+    virtual int __stdcall CreateTexture(unsigned int, unsigned int, unsigned int, unsigned int, int, unsigned int, void **, void *); /* 0x5c */
     virtual void slot_24();
     virtual void slot_25();
     virtual void slot_26();
-    virtual void slot_27();
+    virtual int __stdcall CreateIndexBuffer(unsigned int, unsigned int, int, unsigned int, void **, void *); /* 0x6c */
     virtual void slot_28();
     virtual void slot_29();
     virtual void slot_30();
@@ -159,6 +159,87 @@ struct D3D9DeviceArg30 {
 
 void Helper_005d1740(unsigned int);      /* 0x005d1740 */
 void Helper_005c9910();                  /* 0x005c9910 */
+int ConvertTextureFormat(int);           /* 0x005d12e0 */
+int GetTextureBytesPerPixel(int);        /* 0x00764b90 */
+
+struct D3D9Obj50 {
+    char pad[0x50];
+    D3D9Obj50(void *a);                  /* 0x005c9b10 */
+};
+
+struct D3D9Obj5C {
+    char pad[0x5c];
+    D3D9Obj5C(void *a);                  /* 0x005d1c40 */
+};
+
+struct D3D9IndexBufferObj {
+    char pad[0x08];
+    D3D9IndexBufferObj(void *ib);        /* 0x005d2310 */
+};
+
+struct D3D9VertexBufferObj {
+    char pad[0x38];
+    D3D9VertexBufferObj(void *a, void *b, int c); /* 0x005d25d0 */
+};
+
+struct D3D9TextureObj {
+    char pad[0x38];
+    D3D9TextureObj(void *a, void *tex, int byteSize); /* 0x005d2db0 */
+};
+
+struct D3D9IUnknown {
+    virtual void QueryInterface();
+    virtual void AddRef();
+    virtual unsigned int __stdcall Release(); /* 0x08 */
+};
+
+struct D3D9ID3DXEffect {
+    virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
+    virtual void s04(); virtual void s05(); virtual void s06(); virtual void s07();
+    virtual void s08(); virtual void s09(); virtual void s10(); virtual void s11();
+    virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15();
+    virtual void s16(); virtual void s17(); virtual void s18(); virtual void s19();
+    virtual void s20(); virtual void s21(); virtual void s22(); virtual void s23();
+    virtual void s24(); virtual void s25(); virtual void s26(); virtual void s27();
+    virtual void s28(); virtual void s29(); virtual void s30(); virtual void s31();
+    virtual void s32(); virtual void s33(); virtual void s34(); virtual void s35();
+    virtual void s36(); virtual void s37(); virtual void s38(); virtual void s39();
+    virtual void s40(); virtual void s41(); virtual void s42(); virtual void s43();
+    virtual void s44(); virtual void s45(); virtual void s46(); virtual void s47();
+    virtual void s48(); virtual void s49(); virtual void s50(); virtual void s51();
+    virtual void s52(); virtual void s53(); virtual void s54(); virtual void s55();
+    virtual void s56(); virtual void s57(); virtual void s58(); virtual void s59();
+    virtual void s60(); virtual void s61(); virtual void s62(); virtual void s63();
+    virtual void s64(); virtual void s65(); virtual void s66(); virtual void s67();
+    virtual void s68(); virtual void s69(); virtual void s70();
+    virtual int __stdcall SetStateManager(void *); /* 0x11c */
+};
+
+extern "C" int __stdcall D3DXCreateEffect(
+    void *pDevice, const void *pSrcData, unsigned int SrcDataLen,
+    const void *pDefines, void *pInclude, unsigned int Flags,
+    void *pPool, D3D9ID3DXEffect **ppEffect, D3D9IUnknown **ppCompilationErrors);
+
+struct D3D9TempStr {
+    char data[0x18];
+    ~D3D9TempStr();                      /* 0x008214a0 */
+};
+
+struct D3D9EffectName {
+    int pad;
+    D3D9TempStr MakeStr(int flag) const; /* 0x0082a030 */
+};
+
+struct D3D9ByteBuf {
+    const char *begin;
+    const char *end;
+    unsigned int size() const { return (unsigned int)(end - begin); }
+};
+
+struct D3D9EffectObj {
+    char pad[0x64];
+    D3D9EffectObj(D3D9ID3DXEffect *effect, const D3D9TempStr &name, unsigned int size); /* 0x005d3340 */
+};
 
 struct D3D9DeviceDirect3D9 {
     virtual void slot_00();
@@ -259,16 +340,16 @@ public:
     virtual double vfunc_20();           /* slot 20: 0x005cd880 */
     virtual void vfunc_21();             /* slot 21: 0x005d0340 */
     virtual void vfunc_22(D3D9DeviceArg22 *); /* slot 22: 0x005ce9c0 */
-    virtual void vfunc_23();             /* slot 23: 0x005cd8a0 */
-    virtual void vfunc_24();             /* slot 24: 0x005cd910 */
+    virtual void *vfunc_23(void *a);     /* slot 23: 0x005cd8a0 */
+    virtual void *vfunc_24(void *a);     /* slot 24: 0x005cd910 */
     virtual void vfunc_25();             /* slot 25: 0x005eb5a0 */
-    virtual void vfunc_26();             /* slot 26: 0x005cd980 */
-    virtual void vfunc_27();             /* slot 27: 0x005cda70 */
-    virtual void vfunc_28();             /* slot 28: 0x005cdaf0 */
+    virtual void *vfunc_26(unsigned int size, unsigned char flags, int indexFmt); /* slot 26: 0x005cd980 */
+    virtual void *vfunc_27(void *a, void *b); /* slot 27: 0x005cda70 */
+    virtual void *vfunc_28(void *a, void *b); /* slot 28: 0x005cdaf0 */
     virtual void vfunc_29(D3D9DeviceArg29 *); /* slot 29: 0x005ce9f0 */
     virtual void vfunc_30(unsigned int, D3D9DeviceArg30 *, unsigned int, unsigned int); /* slot 30: 0x005cea20 */
-    virtual void vfunc_31();             /* slot 31: 0x005cdb70 */
-    virtual void vfunc_32();             /* slot 32: 0x005cea70 */
+    virtual void *vfunc_31(void *a, int width, int height, unsigned int levels, int format); /* slot 31: 0x005cdb70 */
+    virtual void *vfunc_32(D3D9EffectName name, const D3D9ByteBuf &buf); /* slot 32: 0x005cea70 */
     virtual void vfunc_33();             /* slot 33: 0x005cf1b0 */
     virtual void vfunc_34(unsigned int, unsigned int, unsigned int); /* slot 34: 0x005cdca0 */
     virtual void vfunc_35(unsigned int, unsigned int, const void *, unsigned int); /* slot 35: 0x005cdd20 */
