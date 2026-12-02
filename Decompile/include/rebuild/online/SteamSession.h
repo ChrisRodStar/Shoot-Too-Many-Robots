@@ -21,12 +21,28 @@
  *   0x00792fb0 vfunc_45   tail-calls SessionInterface::vfunc_45
  */
 
+/* Debug operator new(size, tag) from the CRT (0x00820e90); the tag 0x17 is
+ * the allocation group. */
+extern "C" void *FUN_00820e90(size_t size, int tag);
+
+/* The 0x68-byte object allocated by vfunc_63; only its ctor and debug
+ * operator new(size, tag) are proven. The class operator new wraps the debug
+ * operator new with the 0x17 tag so a normal new-expression emits the EH
+ * state-0 frame. */
+struct Session70 {
+    Session70();                                    /* 0x007a8920 */
+    static void *operator new(size_t size) { return FUN_00820e90(size, 0x17); }
+    char m_pad[0x68];                               /* the 0x68-byte object */
+};
+
 class SteamSession {
  public:
     void *vptr;                 /* +0x00 primary vtable 0x00a18534 */
     char m_pad04[0x24];         /* +0x04 .. +0x27 */
     int m_field28;              /* +0x28 vfunc_08/10/11/12 */
-    char m_pad2c[0xf04];        /* +0x2c .. +0xf2f */
+    char m_pad2c[0x44];         /* +0x2c .. +0x6f */
+    void *m_field70;            /* +0x70 vfunc_63 */
+    char m_pad74[0xebc];        /* +0x74 .. +0xf2f */
     int m_f30;                  /* +0xf30 vfunc_22 */
     int m_f34;                  /* +0xf34 vfunc_22 */
     char m_pad38[4];            /* +0xf38 .. +0xf3b */
@@ -53,6 +69,7 @@ class SteamSession {
     bool vfunc_59(int);
     bool vfunc_60(int);
     bool vfunc_61(int);
-    void vfunc_63(int);
+    void vfunc_63();                             /* 0x00792f30 */
+    void vfunc_63(int);                          /* 0x007930e0 (ret 4) */
     void vfunc_165(int);
 };

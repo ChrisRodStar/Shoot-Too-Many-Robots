@@ -6,6 +6,7 @@
 
 #include "rebuild/online/SteamSession.h"
 #include "rebuild/online/SessionInterface.h"
+#include <new>
 
 /* Global pointers and helpers bound by relocation. */
 extern "C" void *g_af2618;      /* the session manager singleton */
@@ -183,8 +184,12 @@ bool SteamSession::vfunc_61(int a) {
     return true;
 }
 
-void SteamSession::vfunc_63(int a) {
-    (void)a;
+void SteamSession::vfunc_63() {
+    m_field70 = new Session70();
+}
+
+void SteamSession::vfunc_63(int unused) {
+    (void)unused;
 }
 
 void SteamSession::vfunc_165(int a) {
