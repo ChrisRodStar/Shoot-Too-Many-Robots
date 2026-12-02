@@ -6480,6 +6480,310 @@
       "relocations": {
         "?GetKind@PlayerEquipped@@QAEHXZ": "0x00588af0"
       }
+    },
+    {
+      "address": "0x00792fb0",
+      "size": 5,
+      "symbol": "?vfunc_45@SteamSession@@QAEXXZ",
+      "source": "src/rebuild/online/SteamSession.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "online/SteamSession.cpp",
+      "relocations": {
+        "?FUN_00727240@SessionHelpers@@QAEXXZ": "0x00727240",
+        "?vfunc_45@SessionInterface@@QAEXXZ": "0x00727280",
+        "_g_af2618": "0x00af2618"
+      }
+    },
+    {
+      "address": "0x007930e0",
+      "size": 3,
+      "symbol": "?vfunc_63@SteamSession@@QAEXH@Z",
+      "source": "src/rebuild/online/SteamSession.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "online/SteamSession.cpp",
+      "relocations": {
+        "?FUN_00727240@SessionHelpers@@QAEXXZ": "0x00727240",
+        "?vfunc_45@SessionInterface@@QAEXXZ": "0x00727280",
+        "_g_af2618": "0x00af2618"
+      }
+    },
+    {
+      "address": "0x007930f0",
+      "size": 3,
+      "symbol": "?vfunc_165@SteamSession@@QAEXH@Z",
+      "source": "src/rebuild/online/SteamSession.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "online/SteamSession.cpp",
+      "relocations": {
+        "?FUN_00727240@SessionHelpers@@QAEXXZ": "0x00727240",
+        "?vfunc_45@SessionInterface@@QAEXXZ": "0x00727280",
+        "_g_af2618": "0x00af2618"
+      }
+    },
+    {
+      "address": "0x008fa330",
+      "size": 34,
+      "symbol": "?vfunc_08@SteamSession@@QAEHHPAH@Z",
+      "source": "src/rebuild/online/SteamSession.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "online/SteamSession.cpp",
+      "relocations": {
+        "?FUN_00727240@SessionHelpers@@QAEXXZ": "0x00727240",
+        "?vfunc_45@SessionInterface@@QAEXXZ": "0x00727280",
+        "_g_af2618": "0x00af2618"
+      }
+    },
+    {
+      "address": "0x008fa3b0",
+      "size": 34,
+      "symbol": "?vfunc_10@SteamSession@@QAEHPAH@Z",
+      "source": "src/rebuild/online/SteamSession.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "online/SteamSession.cpp",
+      "relocations": {
+        "?FUN_00727240@SessionHelpers@@QAEXXZ": "0x00727240",
+        "?vfunc_45@SessionInterface@@QAEXXZ": "0x00727280",
+        "_g_af2618": "0x00af2618"
+      }
+    },
+    {
+      "address": "0x008fa3e0",
+      "size": 40,
+      "symbol": "?vfunc_11@SteamSession@@QAEHPAH@Z",
+      "source": "src/rebuild/online/SteamSession.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "online/SteamSession.cpp",
+      "relocations": {
+        "?FUN_00727240@SessionHelpers@@QAEXXZ": "0x00727240",
+        "?vfunc_45@SessionInterface@@QAEXXZ": "0x00727280",
+        "_g_af2618": "0x00af2618"
+      }
+    },
+    {
+      "address": "0x008fa410",
+      "size": 39,
+      "symbol": "?vfunc_12@SteamSession@@QAEHPAH@Z",
+      "source": "src/rebuild/online/SteamSession.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "online/SteamSession.cpp",
+      "relocations": {
+        "?FUN_00727240@SessionHelpers@@QAEXXZ": "0x00727240",
+        "?vfunc_45@SessionInterface@@QAEXXZ": "0x00727280",
+        "_g_af2618": "0x00af2618"
+      }
+    },
+    {
+      "address": "0x008fa4f0",
+      "size": 3,
+      "symbol": "?vfunc_19@SteamSession@@QAEXHHHHH@Z",
+      "source": "src/rebuild/online/SteamSession.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "online/SteamSession.cpp",
+      "relocations": {
+        "?FUN_00727240@SessionHelpers@@QAEXXZ": "0x00727240",
+        "?vfunc_45@SessionInterface@@QAEXXZ": "0x00727280",
+        "_g_af2618": "0x00af2618"
+      }
+    },
+    {
+      "address": "0x008fa500",
+      "size": 5,
+      "symbol": "?vfunc_23@SteamSession@@QAE_NHHH@Z",
+      "source": "src/rebuild/online/SteamSession.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "online/SteamSession.cpp",
+      "relocations": {
+        "?FUN_00727240@SessionHelpers@@QAEXXZ": "0x00727240",
+        "?vfunc_45@SessionInterface@@QAEXXZ": "0x00727280",
+        "_g_af2618": "0x00af2618"
+      }
+    },
+    {
+      "address": "0x008fa510",
+      "size": 5,
+      "symbol": "?vfunc_58@SteamSession@@QAE_NH@Z",
+      "source": "src/rebuild/online/SteamSession.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "online/SteamSession.cpp",
+      "relocations": {
+        "?FUN_00727240@SessionHelpers@@QAEXXZ": "0x00727240",
+        "?vfunc_45@SessionInterface@@QAEXXZ": "0x00727280",
+        "_g_af2618": "0x00af2618"
+      }
+    },
+    {
+      "address": "0x008fa520",
+      "size": 5,
+      "symbol": "?vfunc_59@SteamSession@@QAE_NH@Z",
+      "source": "src/rebuild/online/SteamSession.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "online/SteamSession.cpp",
+      "relocations": {
+        "?FUN_00727240@SessionHelpers@@QAEXXZ": "0x00727240",
+        "?vfunc_45@SessionInterface@@QAEXXZ": "0x00727280",
+        "_g_af2618": "0x00af2618"
+      }
+    },
+    {
+      "address": "0x008fa530",
+      "size": 5,
+      "symbol": "?vfunc_60@SteamSession@@QAE_NH@Z",
+      "source": "src/rebuild/online/SteamSession.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "online/SteamSession.cpp",
+      "relocations": {
+        "?FUN_00727240@SessionHelpers@@QAEXXZ": "0x00727240",
+        "?vfunc_45@SessionInterface@@QAEXXZ": "0x00727280",
+        "_g_af2618": "0x00af2618"
+      }
+    },
+    {
+      "address": "0x008fa540",
+      "size": 5,
+      "symbol": "?vfunc_61@SteamSession@@QAE_NH@Z",
+      "source": "src/rebuild/online/SteamSession.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "online/SteamSession.cpp",
+      "relocations": {
+        "?FUN_00727240@SessionHelpers@@QAEXXZ": "0x00727240",
+        "?vfunc_45@SessionInterface@@QAEXXZ": "0x00727280",
+        "_g_af2618": "0x00af2618"
+      }
+    },
+    {
+      "address": "0x008fa550",
+      "size": 3,
+      "symbol": "?vfunc_24@SteamSession@@QAEHXZ",
+      "source": "src/rebuild/online/SteamSession.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "online/SteamSession.cpp",
+      "relocations": {
+        "?FUN_00727240@SessionHelpers@@QAEXXZ": "0x00727240",
+        "?vfunc_45@SessionInterface@@QAEXXZ": "0x00727280",
+        "_g_af2618": "0x00af2618"
+      }
+    },
+    {
+      "address": "0x008fa560",
+      "size": 7,
+      "symbol": "?vfunc_25@SteamSession@@QAEHXZ",
+      "source": "src/rebuild/online/SteamSession.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "online/SteamSession.cpp",
+      "relocations": {
+        "?FUN_00727240@SessionHelpers@@QAEXXZ": "0x00727240",
+        "?vfunc_45@SessionInterface@@QAEXXZ": "0x00727280",
+        "_g_af2618": "0x00af2618"
+      }
+    },
+    {
+      "address": "0x008fa570",
+      "size": 4,
+      "symbol": "?vfunc_26@SteamSession@@QAEHXZ",
+      "source": "src/rebuild/online/SteamSession.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "online/SteamSession.cpp",
+      "relocations": {
+        "?FUN_00727240@SessionHelpers@@QAEXXZ": "0x00727240",
+        "?vfunc_45@SessionInterface@@QAEXXZ": "0x00727280",
+        "_g_af2618": "0x00af2618"
+      }
     }
   ]
 }
