@@ -6758,6 +6758,24 @@
       "unit": "game/Player.cpp"
     },
     {
+      "address": "0x0075e7e0",
+      "size": 30,
+      "symbol": "?vfunc_00@BaseAchievementSet@@QAEPAV1@D@Z",
+      "source": "src/rebuild/online/BaseAchievementSet.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "online/BaseAchievementSet.cpp",
+      "relocations": {
+        "??1BaseAchievementSet@@QAE@XZ": "0x0075e620",
+        "??3@YAXPAX@Z": "0x00821090"
+      }
+    },
+    {
       "address": "0x00763410",
       "size": 7,
       "symbol": "?vfunc_01@Player@@QAEXXZ",
