@@ -4319,6 +4319,21 @@
       "unit": "game/robots/RobotBehaviorBlimp.cpp"
     },
     {
+      "address": "0x005cd110",
+      "size": 814,
+      "symbol": "?vfunc_05@D3D9Device@@UAEXIABUD3D9Color@@ME@Z",
+      "source": "src/rebuild/d3d9/D3D9Device.cpp",
+      "kind": "vfunc_05",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/EHs",
+        "/IDecompile/include"
+      ],
+      "unit": "d3d9/D3D9Device.cpp"
+    },
+    {
       "address": "0x005cd470",
       "size": 43,
       "symbol": "?vfunc_09@D3D9Device@@UAEXXZ",
