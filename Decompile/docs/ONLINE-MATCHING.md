@@ -39,6 +39,22 @@ Nine source bodies remain unmatched. Each was retired after the source-shape lim
 | `0x007a9f50` | SteamLeaderboardManager::vfunc_06 | 248 / 224 | At `+0x03`, retail saves EBX where the earlier expanded-record candidate saves EBP after allocating the same `0x50`-byte frame. The latest direct-allocation candidate reaches 242 bytes, but its first instruction allocates `0x54` bytes. Scoped definitions, a list reference and separate record construction also leave different lifetimes around allocation and list insertion. |
 | `0x007aa7d0` | SteamLeaderboardManager::vfunc_04 | 1,158 / 1,199 | At `+0x0e`, retail subtracts `0x138` from ESP where the split name-lookup candidate subtracts `0x120`. Splitting the initial checks, naming cursor temporaries and moving the name object out of the lookup scope emit a `0x110` frame. An earlier 1,246-byte candidate reproduced the retail frame but spilled arguments in a different order. Its first differing instruction loads EAX from `[esp+0x160]` where retail loads from `[esp+0x15c]`. |
 
+### Follow-up source trials
+
+Five more source shapes were compiled for each remaining body on `online-sol3`. Coverage held at 167 of 177 functions. The offsets below identify the first differing instruction, excluding relocated addresses and branch displacements. The leaderboard readback still has differences in temporary layout and control flow, so its remaining work extends beyond a register tie-break.
+
+| Address | Source trial and first differing instruction |
+| --- | --- |
+| `0x00722ea0` | Reference-parameter, aggregate-output, iterator operator, inline table helper and branch-on-entry forms still load the destination after lookup. The 52-byte branch-on-entry form emits `lea eax, [esp+0x10]` at `+0x03`, where retail emits `push esi`. |
+| `0x00722f50` | Explicit range removal and named reset state emit 96 bytes. At `+0x01` they zero EBX before saving EBP. Retail saves EBP first. Bulk zeroing, two-word copies, binding vector members by reference and assigning an empty key also change the register schedule. |
+| `0x00401ef0` | A shared zero, an inline clamp, an early exit, chained assignments and an explicit minimum check all diverge. The 137-byte inline clamp loads `[esi+0x30]` at `+0x0e`, where retail emits `fldz`. |
+| `0x00793a90` | Reading the local owner as a 64-bit value and comparing its halves separately emits 166 bytes. At `+0x2c` it loads the local high word into EAX, where retail loads the update's low word into EDX. Packed comparisons, combined word differences, a nested early exit and paired snapshots also leave mismatches. |
+| `0x007949d0` | An inline join helper with a shared lobby reference emits 246 bytes. Its first instruction allocates `0x18` local bytes versus retail `0x1c`. The 260-byte forms that share the join result still save EBP at `+0x0c`, where retail clears EBX. |
+| `0x007abb10` | The inline entry comparison and explicit tail count check each emit 187 bytes. At `+0x02` they move the receiver to EBP, where retail saves ESI. A guarded do-while loop, copying after the search, and a local peer ID snapshot introduce different register or stack changes. |
+| `0x007ac5d0` | Naming the count, using an inline size helper, taking the flag by reference and changing the loop comparison produce 259 bytes. At `+0x18` they load the output list into EBP, where retail uses EBX. Splitting the filter branches also leaves a mismatch. |
+| `0x007a9f50` | Direct node initialization with a reference to the previous list link recovers the `0x50` frame and emits 224 bytes. At `+0x03` it saves EBP, where retail saves EBX. A default value constructor, temporary score record, inline append and explicit null branch leave different frames or register assignments. |
+| `0x007aa7d0` | A published row containing a separate property table and two distinct name-lookup paths recovers the `0x138` frame and emits 1,242 bytes. At `+0x52` it spills EAX to `[esp+0x30]`, where retail uses `[esp+0x2c]`. Giving each property write an explicit iterator result slot preserves this first difference, as does reading the score key through the output parameter. The combined lookup path uses a smaller frame. |
+
 ### Compiler-generated entry
 
 `0x007a2970` is a 12-byte secondary-base deleting-destructor adjustor thunk. It subtracts `0xf40` from ECX and jumps to the verified primary deleting destructor at `0x007a4010`. The unit standards exclude direct thunk submissions. It remains in the 177-function index.
