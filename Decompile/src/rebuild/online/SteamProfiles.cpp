@@ -367,12 +367,15 @@ void SteamProfiles::vfunc_46(int reason, int flags) {
     reinterpret_cast<SteamProfilesBase *>(this)->Shutdown(reason, flags);
 }
 
+static inline ProfileMember *TakeProfileMember(ProfileMember *&member) {
+    ProfileMember *owned = member;
+    member = 0;
+    return owned;
+}
+
 void SteamProfiles::vfunc_38() {
-    if (m_field08) {
-        ProfileMember *p = m_field08;
-        m_field08 = 0;
-        delete p;
-    }
+    if (m_field08)
+        delete TakeProfileMember(m_field08);
 }
 
 bool SteamProfiles::vfunc_42(void *a) {
@@ -489,4 +492,11 @@ void SteamProfiles::vfunc_44(int *a) {
         FriendElemVec *v24 = (FriendElemVec *)&m_vec24_begin;
         v24->Clear();
     }
+}
+
+SteamProfiles *SteamProfiles::vfunc_00(char flags) {
+    this->SteamProfiles::~SteamProfiles();
+    if (flags & 1)
+        operator delete(this);
+    return this;
 }

@@ -8,6 +8,7 @@
 #include "rebuild/online/SessionInterface.h"
 #include "rebuild/online/SteamProfiles.h"
 #include "rebuild/game/SomervilleGameApp.h"  /* AppString (real definition) */
+#include "rebuild/online/SteamCommerceManager.h"
 #include <new>
 
 /* Global pointers and helpers bound by relocation. */
@@ -118,6 +119,8 @@ struct EventDescVec {
 struct EventManager {
     EventDescVec m_events;
     int RegisterEvent(const AppString &name);
+    void RemoveListener(int id, SteamSession *session, void (*callback)());
+    void UnregisterEvent(int id);
 
     void AddListener(int id, void *obj, void *fn, void *invoker) {
         if (m_events[id].m_numArgs == 1 && m_events[id].m_argType0 == 0x5c) {
@@ -826,4 +829,43 @@ void SteamSession::vfunc_64(const void *entry) {
 
 void SteamSession::vfunc_165(int a) {
     (void)a;
+}
+
+SteamSession *SteamSession::vfunc_00(char flags) {
+    this->SteamSession::~SteamSession();
+    if (flags & 1)
+        operator delete(this);
+    return this;
+}
+
+extern "C" void SteamSession_RemoveConnectionListener();
+
+static inline SteamCommerceManagerBase *TakeSessionCommerce(void *&commerce) {
+    SteamCommerceManagerBase *owned = static_cast<SteamCommerceManagerBase *>(commerce);
+    commerce = 0;
+    return owned;
+}
+
+void SteamSession::vfunc_04() {
+    int loginEvent = static_cast<SessionAppV03 *>(g_af27a0)->GetLoginEventId();
+    g_af298c->RemoveListener(loginEvent, this, &SteamSession_RemoveConnectionListener);
+    if (m_field70)
+        delete TakeSessionCommerce(m_field70);
+    g_af298c->UnregisterEvent(m_fieldf3c);
+}
+
+class SessionSteamUser {
+public:
+    virtual void s0();
+    virtual bool BLoggedOn();
+};
+
+extern "C" __declspec(dllimport) SessionSteamUser *SteamUser();
+
+bool SteamSession::vfunc_57(int) {
+    if (!m_fe4) {
+        m_loggedOn = SteamUser() && SteamUser()->BLoggedOn();
+        m_fe4 = true;
+    }
+    return m_loggedOn;
 }

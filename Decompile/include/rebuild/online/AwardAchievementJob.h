@@ -27,21 +27,30 @@ class AwardCallback {
     virtual bool vfunc_07(void *arg);   /* slot 7 (0x1c) */
 };
 
-/* The abstract base subobject at +0x00 (dtor 0x00756230); only its destructor
- * is needed to reproduce the derived scalar deleting destructor. */
+/* The Job base subobject at +0x00. The derived destructor waits for it
+ * at 0x00756230 before destroying the owned record. */
 class AwardAchievementJobBase {
  public:
-    virtual ~AwardAchievementJobBase();
+    virtual ~AwardAchievementJobBase() {}
+    void WaitForCompletion();
 };
+
+extern "C" void FreeAchievementRecord(void *record);
 
 /* The 12-byte record at +0x1c; its first word is freed by the destructor. */
 struct AwardField1C {
     void *m_ptr;
     char m_pad[8];
+
+    ~AwardField1C() {
+        if (m_ptr)
+            FreeAchievementRecord(m_ptr);
+    }
 };
 
 class AwardAchievementJob : public AwardAchievementJobBase {
  public:
+    AwardAchievementJob *vfunc_00(char flags);
     virtual ~AwardAchievementJob();
 
     void vfunc_02();

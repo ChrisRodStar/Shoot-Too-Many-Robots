@@ -11,5 +11,6 @@
 
 class SomervilleMatchmaker {
  public:
-    virtual ~SomervilleMatchmaker();
+    virtual ~SomervilleMatchmaker() {}
+    SomervilleMatchmaker *vfunc_00(char flags);
 };

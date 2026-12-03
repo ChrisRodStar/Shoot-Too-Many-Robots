@@ -11,9 +11,14 @@
 
 class PCSession {
  public:
+    ~PCSession();
+    PCSession *vfunc_00(char flags);
     void *vptr;                 /* +0x00 */
     char m_pad04[0x24];         /* +0x04 .. +0x27 */
     int m_28;                   /* +0x28 vfunc_13 */
+    char m_pad2c[0x44];
+    void *m_commerce;           /* +0x70 vfunc_63 */
 
+    void vfunc_63();
     int vfunc_13(int, int, int, int);
 };

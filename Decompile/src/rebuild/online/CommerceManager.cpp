@@ -37,3 +37,10 @@ int CommerceManager::vfunc_17() {
 char CommerceManager::vfunc_18() {
     return m_34;
 }
+
+CommerceManager *CommerceManager::vfunc_00(char flags) {
+    this->CommerceManager::~CommerceManager();
+    if (flags & 1)
+        operator delete(this);
+    return this;
+}

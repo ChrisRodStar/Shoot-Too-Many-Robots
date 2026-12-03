@@ -6,12 +6,8 @@
 
 #include "rebuild/online/AwardAchievementJob.h"
 
-#include <stdlib.h>
-
-/* Complete object destructor is not yet matched; this body only needs to
- * stay large enough that the scalar deleting destructor chains it. */
 AwardAchievementJob::~AwardAchievementJob() {
-    free(m_field1c.m_ptr);
+    WaitForCompletion();
 }
 
 void AwardAchievementJob::vfunc_02() {
@@ -19,4 +15,11 @@ void AwardAchievementJob::vfunc_02() {
 
 int AwardAchievementJob::vfunc_01() {
     return m_field28->vfunc_07(&m_field1c) ? 4 : 5;
+}
+
+AwardAchievementJob *AwardAchievementJob::vfunc_00(char flags) {
+    this->AwardAchievementJob::~AwardAchievementJob();
+    if (flags & 1)
+        operator delete(this);
+    return this;
 }

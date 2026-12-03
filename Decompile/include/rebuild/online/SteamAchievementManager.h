@@ -93,6 +93,7 @@ class SteamAchievementManagerBase {
 
 class SteamAchievementManager : public SteamAchievementManagerBase {
  public:
+    SteamAchievementManager *vfunc_00(char flags);
     virtual ~SteamAchievementManager();   /* complete dtor defined elsewhere */
 
     bool vfunc_02(int unused);

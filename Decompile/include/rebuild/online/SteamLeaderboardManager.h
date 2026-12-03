@@ -62,6 +62,7 @@ struct LBVec {
 
 class SteamLeaderboardManager {
  public:
+    SteamLeaderboardManager *vfunc_00(char flags);
     virtual ~SteamLeaderboardManager();                 /* slot 0 (+0x00) */
     virtual void s1();                                  /* slot 1 (+0x04) */
     virtual void s2();                                  /* slot 2 (+0x08) */

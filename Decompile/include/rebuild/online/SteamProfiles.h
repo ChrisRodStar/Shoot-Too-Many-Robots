@@ -182,7 +182,8 @@ struct SteamProfileSlot {
 class SteamProfiles {
  public:
     /* Primary vtable 0x00a1942c, slots 0..46. */
-    virtual void vfunc_00(char flags);              /* slot 0  scalar deleting dtor */
+    ~SteamProfiles();
+    virtual SteamProfiles *vfunc_00(char flags);              /* slot 0  scalar deleting dtor */
     virtual void vfunc_01();                        /* slot 1 */
     virtual void vfunc_02();                        /* slot 2 */
     virtual void slot_03();                         /* slot 3  (GThread::OnExit) */

@@ -49,3 +49,10 @@ bool SteamAchievementManager::vfunc_07(SAMAchievementVec *list) {
     }
     return true;
 }
+
+SteamAchievementManager *SteamAchievementManager::vfunc_00(char flags) {
+    this->SteamAchievementManager::~SteamAchievementManager();
+    if (flags & 1)
+        operator delete(this);
+    return this;
+}

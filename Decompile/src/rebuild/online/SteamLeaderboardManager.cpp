@@ -42,3 +42,10 @@ bool SteamLeaderboardManager::vfunc_08() {
     if (p->m_end != (void *)p || m_byte108) return true;
     return false;
 }
+
+SteamLeaderboardManager *SteamLeaderboardManager::vfunc_00(char flags) {
+    this->SteamLeaderboardManager::~SteamLeaderboardManager();
+    if (flags & 1)
+        operator delete(this);
+    return this;
+}

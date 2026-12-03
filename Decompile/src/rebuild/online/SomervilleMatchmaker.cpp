@@ -6,4 +6,9 @@
 
 #include "rebuild/online/SomervilleMatchmaker.h"
 
-SomervilleMatchmaker::~SomervilleMatchmaker() {}
+SomervilleMatchmaker *SomervilleMatchmaker::vfunc_00(char flags) {
+    this->SomervilleMatchmaker::~SomervilleMatchmaker();
+    if (flags & 1)
+        operator delete(this);
+    return this;
+}

@@ -68,6 +68,8 @@ struct CMSub {
 
 class CommerceManager {
  public:
+    ~CommerceManager();
+    CommerceManager *vfunc_00(char flags);
     void *vptr;                 /* +0x00 */
     CMVec24 *m_lists;           /* +0x04 vfunc_04 / vfunc_06 */
     char m_pad08[0x20];         /* +0x08 .. +0x27 */

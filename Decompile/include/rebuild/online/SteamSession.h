@@ -132,6 +132,8 @@ struct ProfilePeerRef;
 
 class SteamSession {
  public:
+    ~SteamSession();
+    SteamSession *vfunc_00(char flags);
     void *vptr;                 /* +0x00 primary vtable 0x00a18534 */
     char m_pad04[0x24];         /* +0x04 .. +0x27 */
     int m_field28;              /* +0x28 vfunc_08/10/11/12 */
@@ -162,9 +164,11 @@ class SteamSession {
     void *m_fd4;                /* +0xfd4 vfunc_05 subobject updated each tick */
     SteamIDVec m_fd8;           /* +0xfd8 .. +0xfe3 vfunc_30 tracked lobbies */
     bool m_fe4;                 /* +0xfe4 vfunc_05 cleared each tick */
+    bool m_loggedOn;            /* +0xfe5 vfunc_57 */
 
     void vfunc_01();
     void vfunc_03();
+    void vfunc_04();
     void vfunc_05();
     int vfunc_07(int *arg1, int *arg2);
     int vfunc_08(int unused, int *fn);
@@ -191,6 +195,7 @@ class SteamSession {
     void vfunc_46(bool flag);
     void vfunc_47();
     void vfunc_56(ProfilePeerRef peer);
+    bool vfunc_57(int unused);
     bool vfunc_58(int);
     bool vfunc_59(int);
     bool vfunc_60(int);
