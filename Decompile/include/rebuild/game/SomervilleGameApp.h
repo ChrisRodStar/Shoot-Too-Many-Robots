@@ -393,10 +393,20 @@ struct GridDimensions {
 
 /* Type of the global at 0x00af27a0. FUN_00717710 reads its +0x1c state word
  * and reports true for 0 or 1; vfunc_24 and vfunc_25 gate on it. */
+struct NetPeerAddress {
+    int type;
+    union {
+        int ipv4;
+        char ipv6[16];
+    } address;
+};
+
 class GlobalState {
  public:
     bool IsActive();
     NetPeerId GetSender();      /* 0x00717530 */
+    NetPeerId *GetLocalPeer(NetPeerId *out); /* 0x00717460 */
+    NetPeerAddress GetPeerAddress(NetPeerId peer); /* 0x007175e0 */
     NetPeerId GetHost();        /* 0x00717490 */
     void SetHostMigrationTarget(NetPeerId target, HostMigrationData data); /* 0x007174c0 */
     void SendRPC(const void *desc, void *obj, const void *arg, NetPeerId dest); /* 0x00447230 */

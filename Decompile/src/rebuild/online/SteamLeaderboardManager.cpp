@@ -49,3 +49,20 @@ SteamLeaderboardManager *SteamLeaderboardManager::vfunc_00(char flags) {
         operator delete(this);
     return this;
 }
+
+int SteamLeaderboardManager::vfunc_03(LBDownloadOptions options) {
+    if (!options.user.IsValid())
+        return 4;
+    if (vfunc_08())
+        return 2;
+    if (!FindLeaderboard(options.board))
+        return 4;
+    bool &pending = m_byte108;
+    pending = true;
+    m_d8 = options.board;
+    m_downloadUser = options.user.m_val;
+    m_downloadStart = options.start;
+    m_downloadEnd = options.end;
+    m_downloadFlags = options.flags;
+    return 0;
+}

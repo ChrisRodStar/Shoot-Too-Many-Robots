@@ -60,21 +60,29 @@ struct LBVec {
     LBScoreData &front() { return m_next->data; }
 };
 
+struct LBDownloadOptions {
+    LBUserRef user;
+    unsigned board;
+    int start;
+    int end;
+    int flags;
+};
+
 class SteamLeaderboardManager {
  public:
     SteamLeaderboardManager *vfunc_00(char flags);
     virtual ~SteamLeaderboardManager();                 /* slot 0 (+0x00) */
     virtual void s1();                                  /* slot 1 (+0x04) */
     virtual void s2();                                  /* slot 2 (+0x08) */
-    virtual void s3();                                  /* slot 3 (+0x0c) */
+    virtual int vfunc_03(LBDownloadOptions options);                                  /* slot 3 (+0x0c) */
     virtual void s4();                                  /* slot 4 (+0x10) */
     virtual void s5();                                  /* slot 5 (+0x14) */
     virtual bool vfunc_06_virt(int boardId, LBUserRef user, LBStats *stats); /* slot 6 (+0x18) */
+    virtual bool vfunc_07();
+    virtual bool vfunc_08();
 
     void vfunc_01(int unused);
     bool vfunc_05(LBIntVec *ids, LBUserRef user, LBStats *stats);
-    bool vfunc_07();
-    bool vfunc_08();
 
     bool FindLeaderboard(int boardId);                  /* 0x007aa3e0 */
     void DownloadScores();                              /* 0x007aa4b0 */
@@ -82,7 +90,11 @@ class SteamLeaderboardManager {
 
     char m_pad04[0xd4];     /* +0x04 .. +0xd7 */
     unsigned int m_d8;      /* +0xd8 */
-    char m_pad_dc[0x14];    /* +0xdc .. +0xef */
+    int m_downloadUser;     /* +0xdc */
+    int m_downloadStart;    /* +0xe0 */
+    int m_downloadEnd;      /* +0xe4 */
+    int m_downloadFlags;    /* +0xe8 */
+    char m_pad_ec[4];    /* +0xdc .. +0xef */
     LBVec m_vec;            /* +0xf0 .. +0x107 */
     bool m_byte108;         /* +0x108 */
     bool m_byte109;         /* +0x109 */

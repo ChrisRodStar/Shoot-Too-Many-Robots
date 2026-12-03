@@ -5,6 +5,7 @@
  */
 
 #include "rebuild/online/PCSession.h"
+#include "rebuild/online/SessionInterface.h"
 #include "rebuild/online/SteamSession.h"
 #include <new>
 
@@ -31,4 +32,16 @@ struct PCSessionCommerce {
 
 void PCSession::vfunc_63() {
     m_commerce = new PCSessionCommerce;
+}
+
+void PCSession::vfunc_05() {
+    m_currentUserStates.first[0] = 3;
+    unsigned index = 1;
+    if (index < m_currentUserStates.size()) {
+        do {
+            m_currentUserStates.first[index] = 0;
+            ++index;
+        } while (index < m_currentUserStates.size());
+    }
+    reinterpret_cast<SessionInterface *>(this)->SessionInterface::vfunc_05();
 }

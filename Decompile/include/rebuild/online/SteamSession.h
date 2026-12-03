@@ -130,6 +130,19 @@ struct SessionUserId {
 
 struct ProfilePeerRef;
 
+struct SessionAddressPayload {
+    union {
+        char bytes[64];
+        int ipv4;
+    } address;
+    bool hasAddress;
+};
+
+struct SessionAddressOutput {
+    char m_pad00[0x94];
+    SessionAddressPayload payload;
+};
+
 class SteamSession {
  public:
     ~SteamSession();
@@ -200,6 +213,7 @@ class SteamSession {
     bool vfunc_59(int);
     bool vfunc_60(int);
     bool vfunc_61(int);
+    bool vfunc_62(SessionAddressOutput *output);
     void vfunc_63();                             /* 0x00792f30 */
     void vfunc_63(int);                          /* 0x007930e0 (ret 4) */
     void vfunc_64(const void *entry);

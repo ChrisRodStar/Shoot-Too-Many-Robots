@@ -7888,6 +7888,29 @@
       }
     },
     {
+      "address": "0x007a2980",
+      "size": 126,
+      "symbol": "?vfunc_62@SteamSession@@QAE_NPAUSessionAddressOutput@@@Z",
+      "source": "src/rebuild/online/SteamSession.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/EHs",
+        "/IDecompile/include"
+      ],
+      "unit": "online/SteamSession.cpp",
+      "relocations": {
+        "___security_cookie": "0x00ace428",
+        "_g_af27a0": "0x00af27a0",
+        "?GetLocalPeer@GlobalState@@QAEPAUNetPeerId@@PAU2@@Z": "0x00717460",
+        "?GetPeerAddress@GlobalState@@QAE?AUNetPeerAddress@@UNetPeerId@@@Z": "0x007175e0",
+        "_memset": "0x0083de2c",
+        "@__security_check_cookie@4": "0x0083dd5a"
+      }
+    },
+    {
       "address": "0x007a4010",
       "size": 30,
       "symbol": "?vfunc_00@SteamSession@@QAEPAV1@D@Z",
@@ -8227,7 +8250,7 @@
     {
       "address": "0x007a9d40",
       "size": 3,
-      "symbol": "?vfunc_07@SteamLeaderboardManager@@QAE_NXZ",
+      "symbol": "?vfunc_07@SteamLeaderboardManager@@UAE_NXZ",
       "source": "src/rebuild/online/SteamLeaderboardManager.cpp",
       "kind": "function",
       "flags": [
@@ -8261,7 +8284,7 @@
     {
       "address": "0x007a9dd0",
       "size": 26,
-      "symbol": "?vfunc_08@SteamLeaderboardManager@@QAE_NXZ",
+      "symbol": "?vfunc_08@SteamLeaderboardManager@@UAE_NXZ",
       "source": "src/rebuild/online/SteamLeaderboardManager.cpp",
       "kind": "function",
       "flags": [
@@ -8295,6 +8318,25 @@
         "?FindLeaderboard@SteamLeaderboardManager@@QAE_NH@Z": "0x007aa3e0",
         "?DownloadScores@SteamLeaderboardManager@@QAEXXZ": "0x007aa4b0",
         "?UploadScore@SteamLeaderboardManager@@QAEXULBScoreData@@@Z": "0x007aa630"
+      }
+    },
+    {
+      "address": "0x007aa750",
+      "size": 126,
+      "symbol": "?vfunc_03@SteamLeaderboardManager@@UAEHULBDownloadOptions@@@Z",
+      "source": "src/rebuild/online/SteamLeaderboardManager.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/EHs",
+        "/IDecompile/include"
+      ],
+      "unit": "online/SteamLeaderboardManager.cpp",
+      "relocations": {
+        "?IsValid@LBUserRef@@QAE_NXZ": "0x00714e20",
+        "?FindLeaderboard@SteamLeaderboardManager@@QAE_NH@Z": "0x007aa3e0"
       }
     },
     {
@@ -9274,6 +9316,24 @@
         "/IDecompile/include"
       ],
       "unit": "online/PCSession.cpp"
+    },
+    {
+      "address": "0x008fa590",
+      "size": 58,
+      "symbol": "?vfunc_05@PCSession@@QAEXXZ",
+      "source": "src/rebuild/online/PCSession.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/EHs",
+        "/IDecompile/include"
+      ],
+      "unit": "online/PCSession.cpp",
+      "relocations": {
+        "?vfunc_05@SessionInterface@@QAEXXZ": "0x00727cb0"
+      }
     },
     {
       "address": "0x008fa5d0",

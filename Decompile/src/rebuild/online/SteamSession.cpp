@@ -10,6 +10,7 @@
 #include "rebuild/game/SomervilleGameApp.h"  /* AppString (real definition) */
 #include "rebuild/online/SteamCommerceManager.h"
 #include <new>
+#include <string.h>
 
 /* Global pointers and helpers bound by relocation. */
 extern "C" void *g_af2418;      /* the renderer/app singleton */
@@ -1043,4 +1044,14 @@ bool SteamSession::vfunc_57(int) {
         m_fe4 = true;
     }
     return m_loggedOn;
+}
+
+bool SteamSession::vfunc_62(SessionAddressOutput *output) {
+    NetPeerId peer;
+    const NetPeerId *id = static_cast<GlobalState *>(g_af27a0)->GetLocalPeer(&peer);
+    NetPeerAddress address = static_cast<GlobalState *>(g_af27a0)->GetPeerAddress(*id);
+    SessionAddressPayload *payload = &output->payload;
+    memset(payload->address.bytes, 0, sizeof(payload->address.bytes));
+    payload->address.ipv4 = address.address.ipv4;
+    return payload->hasAddress = true;
 }

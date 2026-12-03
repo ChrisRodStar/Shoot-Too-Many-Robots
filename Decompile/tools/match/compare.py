@@ -107,7 +107,8 @@ def _unit_short(pe: PE, va: int, want: bytes, got: bytes) -> int:
     extra = len(got) - len(want)
     if extra <= 0 or extra > 15:
         return 0
-    if not _ends_in_terminator(got):
+    cuts_tail_jump = extra <= 4 and _ends_in_jmp_rel32(got)
+    if not (_ends_in_terminator(got) or cuts_tail_jump):
         return 0
     try:
         orig = pe.read_va(va + len(want), extra)
