@@ -77,9 +77,184 @@ struct SessionSlot1 {
     virtual bool f();                   /* slot 1 (0x4) */
 };
 
-void SteamSession::vfunc_01() {
-    void *target = ((void **)vptr)[165];
-    ((void (__fastcall *)(void *))target)(this);
+
+/* Local helper type (not the SDK definition) used only to reach vtable slot
+ * 165 (offset 0x294) through a real thiscall virtual dispatch. A handwritten
+ * function-pointer call selects EDX and is not a tail call; the virtual call
+ * reuses EAX for the slot load and emits the retail 10-byte tail. The 165
+ * leading pure virtuals place slot165 at 165*4 = 0x294. */
+class SteamSessionSlot165 {
+ public:
+    virtual void _pad0() = 0;
+    virtual void _pad1() = 0;
+    virtual void _pad2() = 0;
+    virtual void _pad3() = 0;
+    virtual void _pad4() = 0;
+    virtual void _pad5() = 0;
+    virtual void _pad6() = 0;
+    virtual void _pad7() = 0;
+    virtual void _pad8() = 0;
+    virtual void _pad9() = 0;
+    virtual void _pad10() = 0;
+    virtual void _pad11() = 0;
+    virtual void _pad12() = 0;
+    virtual void _pad13() = 0;
+    virtual void _pad14() = 0;
+    virtual void _pad15() = 0;
+    virtual void _pad16() = 0;
+    virtual void _pad17() = 0;
+    virtual void _pad18() = 0;
+    virtual void _pad19() = 0;
+    virtual void _pad20() = 0;
+    virtual void _pad21() = 0;
+    virtual void _pad22() = 0;
+    virtual void _pad23() = 0;
+    virtual void _pad24() = 0;
+    virtual void _pad25() = 0;
+    virtual void _pad26() = 0;
+    virtual void _pad27() = 0;
+    virtual void _pad28() = 0;
+    virtual void _pad29() = 0;
+    virtual void _pad30() = 0;
+    virtual void _pad31() = 0;
+    virtual void _pad32() = 0;
+    virtual void _pad33() = 0;
+    virtual void _pad34() = 0;
+    virtual void _pad35() = 0;
+    virtual void _pad36() = 0;
+    virtual void _pad37() = 0;
+    virtual void _pad38() = 0;
+    virtual void _pad39() = 0;
+    virtual void _pad40() = 0;
+    virtual void _pad41() = 0;
+    virtual void _pad42() = 0;
+    virtual void _pad43() = 0;
+    virtual void _pad44() = 0;
+    virtual void _pad45() = 0;
+    virtual void _pad46() = 0;
+    virtual void _pad47() = 0;
+    virtual void _pad48() = 0;
+    virtual void _pad49() = 0;
+    virtual void _pad50() = 0;
+    virtual void _pad51() = 0;
+    virtual void _pad52() = 0;
+    virtual void _pad53() = 0;
+    virtual void _pad54() = 0;
+    virtual void _pad55() = 0;
+    virtual void _pad56() = 0;
+    virtual void _pad57() = 0;
+    virtual void _pad58() = 0;
+    virtual void _pad59() = 0;
+    virtual void _pad60() = 0;
+    virtual void _pad61() = 0;
+    virtual void _pad62() = 0;
+    virtual void _pad63() = 0;
+    virtual void _pad64() = 0;
+    virtual void _pad65() = 0;
+    virtual void _pad66() = 0;
+    virtual void _pad67() = 0;
+    virtual void _pad68() = 0;
+    virtual void _pad69() = 0;
+    virtual void _pad70() = 0;
+    virtual void _pad71() = 0;
+    virtual void _pad72() = 0;
+    virtual void _pad73() = 0;
+    virtual void _pad74() = 0;
+    virtual void _pad75() = 0;
+    virtual void _pad76() = 0;
+    virtual void _pad77() = 0;
+    virtual void _pad78() = 0;
+    virtual void _pad79() = 0;
+    virtual void _pad80() = 0;
+    virtual void _pad81() = 0;
+    virtual void _pad82() = 0;
+    virtual void _pad83() = 0;
+    virtual void _pad84() = 0;
+    virtual void _pad85() = 0;
+    virtual void _pad86() = 0;
+    virtual void _pad87() = 0;
+    virtual void _pad88() = 0;
+    virtual void _pad89() = 0;
+    virtual void _pad90() = 0;
+    virtual void _pad91() = 0;
+    virtual void _pad92() = 0;
+    virtual void _pad93() = 0;
+    virtual void _pad94() = 0;
+    virtual void _pad95() = 0;
+    virtual void _pad96() = 0;
+    virtual void _pad97() = 0;
+    virtual void _pad98() = 0;
+    virtual void _pad99() = 0;
+    virtual void _pad100() = 0;
+    virtual void _pad101() = 0;
+    virtual void _pad102() = 0;
+    virtual void _pad103() = 0;
+    virtual void _pad104() = 0;
+    virtual void _pad105() = 0;
+    virtual void _pad106() = 0;
+    virtual void _pad107() = 0;
+    virtual void _pad108() = 0;
+    virtual void _pad109() = 0;
+    virtual void _pad110() = 0;
+    virtual void _pad111() = 0;
+    virtual void _pad112() = 0;
+    virtual void _pad113() = 0;
+    virtual void _pad114() = 0;
+    virtual void _pad115() = 0;
+    virtual void _pad116() = 0;
+    virtual void _pad117() = 0;
+    virtual void _pad118() = 0;
+    virtual void _pad119() = 0;
+    virtual void _pad120() = 0;
+    virtual void _pad121() = 0;
+    virtual void _pad122() = 0;
+    virtual void _pad123() = 0;
+    virtual void _pad124() = 0;
+    virtual void _pad125() = 0;
+    virtual void _pad126() = 0;
+    virtual void _pad127() = 0;
+    virtual void _pad128() = 0;
+    virtual void _pad129() = 0;
+    virtual void _pad130() = 0;
+    virtual void _pad131() = 0;
+    virtual void _pad132() = 0;
+    virtual void _pad133() = 0;
+    virtual void _pad134() = 0;
+    virtual void _pad135() = 0;
+    virtual void _pad136() = 0;
+    virtual void _pad137() = 0;
+    virtual void _pad138() = 0;
+    virtual void _pad139() = 0;
+    virtual void _pad140() = 0;
+    virtual void _pad141() = 0;
+    virtual void _pad142() = 0;
+    virtual void _pad143() = 0;
+    virtual void _pad144() = 0;
+    virtual void _pad145() = 0;
+    virtual void _pad146() = 0;
+    virtual void _pad147() = 0;
+    virtual void _pad148() = 0;
+    virtual void _pad149() = 0;
+    virtual void _pad150() = 0;
+    virtual void _pad151() = 0;
+    virtual void _pad152() = 0;
+    virtual void _pad153() = 0;
+    virtual void _pad154() = 0;
+    virtual void _pad155() = 0;
+    virtual void _pad156() = 0;
+    virtual void _pad157() = 0;
+    virtual void _pad158() = 0;
+    virtual void _pad159() = 0;
+    virtual void _pad160() = 0;
+    virtual void _pad161() = 0;
+    virtual void _pad162() = 0;
+    virtual void _pad163() = 0;
+    virtual void _pad164() = 0;
+    virtual void slot165(int a) = 0;   /* slot 165 (0x294) */
+};
+
+void SteamSession::vfunc_01(int arg) {
+    ((SteamSessionSlot165 *)this)->slot165(arg);
 }
 
 /* 16-byte event listener delegate pushed to EventDesc::m_listeners. */

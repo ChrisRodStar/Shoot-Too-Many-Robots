@@ -7965,6 +7965,34 @@
       "unit": "online/SteamAchievementManager.cpp"
     },
     {
+      "address": "0x007a6910",
+      "size": 15,
+      "symbol": "?vfunc_02@SteamStatsGetter@@UAEXPBDPAH@Z",
+      "source": "src/rebuild/online/SteamStatsGetter.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "online/SteamStatsGetter.cpp"
+    },
+    {
+      "address": "0x007a6920",
+      "size": 15,
+      "symbol": "?vfunc_01@SteamStatsGetter@@UAEXPBDPAM@Z",
+      "source": "src/rebuild/online/SteamStatsGetter.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "online/SteamStatsGetter.cpp"
+    },
+    {
       "address": "0x007a6970",
       "size": 208,
       "symbol": "?vfunc_07@SteamAchievementManager@@QAE_NPAUSAMAchievementVec@@@Z",
@@ -8822,6 +8850,21 @@
         "??1SteamProfiles@@QAE@XZ": "0x007ac4e0",
         "??3@YAXPAX@Z": "0x00821090"
       }
+    },
+    {
+      "address": "0x007ad720",
+      "size": 10,
+      "symbol": "?vfunc_01@SteamSession@@QAEXH@Z",
+      "source": "src/rebuild/online/SteamSession.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/EHs",
+        "/IDecompile/include"
+      ],
+      "unit": "online/SteamSession.cpp"
     },
     {
       "address": "0x007b3170",

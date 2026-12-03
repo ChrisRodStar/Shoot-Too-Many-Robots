@@ -166,7 +166,7 @@ class SteamSession {
     bool m_fe4;                 /* +0xfe4 vfunc_05 cleared each tick */
     bool m_loggedOn;            /* +0xfe5 vfunc_57 */
 
-    void vfunc_01();
+    void vfunc_01(int arg);   /* 0x007ad720 forwards to vfunc_165 */
     void vfunc_03();
     void vfunc_04();
     void vfunc_05();
