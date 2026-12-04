@@ -15,10 +15,10 @@ readable report and verdict classification.
 
 Typical use:
 
-    ./scripts/recomp verify                 # the default startup subset
-    ./scripts/recomp verify --full          # every exported game function
-    ./scripts/recomp verify 0x83ed3e        # one function, useful after a fix
-    ./scripts/recomp verify --failures      # re-run whatever failed last time
+    ./recomp/scripts/recomp verify                 # the default startup subset
+    ./recomp/scripts/recomp verify --full          # every exported game function
+    ./recomp/scripts/recomp verify 0x83ed3e        # one function, useful after a fix
+    ./recomp/scripts/recomp verify --failures      # re-run whatever failed last time
 
 Verdicts:
 

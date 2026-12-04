@@ -15,9 +15,9 @@ The entry set lives in ``work/dev/entry-set.json`` and the generated C in
 ``work/generated/game-entry``.  A copy of the previous generated directory is
 kept under ``work/dev/backups/`` so a failed promotion can be reverted.
 
-    ./scripts/recomp promote --dry-run
-    ./scripts/recomp promote
-    ./scripts/recomp promote 0x5c88f0 --no-closure
+    ./recomp/scripts/recomp promote --dry-run
+    ./recomp/scripts/recomp promote
+    ./recomp/scripts/recomp promote 0x5c88f0 --no-closure
 """
 from __future__ import annotations
 
@@ -249,7 +249,7 @@ def main(argv=None):
             {"updated": time.strftime("%Y-%m-%dT%H:%M:%S"), "addresses": sorted(addresses)},
         )
         print()
-        print(f"  restored      {written} entries from {backup.relative_to(common.ROOT)}")
+        print(f"  restored      {written} entries from {common.display_path(backup)}")
         if args.no_build:
             print()
             return 0
@@ -325,7 +325,7 @@ def main(argv=None):
     generated = common.VARIANTS["entry"]["generated"]
     backup = backup_state(generated)
     if backup:
-        print(f"  backup        {backup.relative_to(common.ROOT)}")
+        print(f"  backup        {common.display_path(backup)}")
 
     entry_set = current | add
     written = write_subset(entry_set)

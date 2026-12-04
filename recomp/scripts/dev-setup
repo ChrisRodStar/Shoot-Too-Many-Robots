@@ -1,21 +1,21 @@
 #!/bin/bash
 # Populate an ignored work/ directory for a fresh checkout or git worktree.
 #
-#   ./scripts/dev-setup [--with-ghidra] [DATA_ROOT]
+#   ./recomp/scripts/dev-setup [--with-ghidra] [DATA_ROOT]
 #
 # DATA_ROOT holds the read-only guest inputs and P-code exports. It defaults to
 # $SMR_DATA_ROOT, then to this checkout's work/ directory. In a normal checkout
 # that is enough. In a worktree, point it at the main checkout's work/:
 #
-#   ./scripts/dev-setup /Users/dev/Desktop/Shoot\ Too\ Many\ Robots/work
+#   ./recomp/scripts/dev-setup /Users/dev/Desktop/Shoot\ Too\ Many\ Robots/work
 #
 # Generated C directories are copied, not symlinked, because re-emitting would
-# otherwise overwrite the shared baseline. Ghidra is symlinked read-only unless
-# --with-ghidra (or SMR_SETUP_GHIDRA=1) asks for a writable copy.
+# otherwise overwrite the shared baseline. The Ghidra symlink is for inspection.
+# --with-ghidra (or SMR_SETUP_GHIDRA=1) makes a checkout-local copy for editing.
 set -euo pipefail
 
 project="$(cd "$(dirname "$0")/.." && pwd)"
-work="$project/work"
+work="$(cd "$project/.." && pwd)/work"
 with_ghidra="${SMR_SETUP_GHIDRA:-0}"
 
 if [[ "${1:-}" == "--with-ghidra" ]]; then
@@ -31,6 +31,7 @@ fi
 
 mkdir -p "$work/build" "$work/run" "$work/dev" "$project/logs"
 data_real="$(cd "$data" && pwd -P)"
+data="$data_real"
 work_real="$(cd "$work" && pwd -P)"
 
 if [[ "$data_real" == "$work_real" ]]; then
@@ -46,11 +47,25 @@ else
             ln -sfn "$data/$item" "$work/$item"
         fi
     done
-    if [[ -d "$data/ghidra" && ! -e "$work/ghidra" ]]; then
-        if [[ "$with_ghidra" == 1 ]]; then
-            cp -cR "$data/ghidra" "$work/ghidra" 2>/dev/null || cp -a "$data/ghidra" "$work/ghidra"
-        else
-            ln -sfn "$data/ghidra" "$work/ghidra"
+    if [[ -d "$data/ghidra" ]]; then
+        if [[ "$with_ghidra" == 1 && -L "$work/ghidra" ]]; then
+            staging="$(mktemp -d "$work/ghidra-copy.XXXXXX")"
+            cp -cR "$data/ghidra" "$staging/ghidra" 2>/dev/null ||
+                cp -a "$data/ghidra" "$staging/ghidra"
+            mv "$work/ghidra" "$staging/shared-ghidra"
+            if ! mv "$staging/ghidra" "$work/ghidra"; then
+                mv "$staging/shared-ghidra" "$work/ghidra"
+                exit 1
+            fi
+            unlink "$staging/shared-ghidra"
+            rmdir "$staging"
+        elif [[ ! -e "$work/ghidra" ]]; then
+            if [[ "$with_ghidra" == 1 ]]; then
+                cp -cR "$data/ghidra" "$work/ghidra" 2>/dev/null ||
+                    cp -a "$data/ghidra" "$work/ghidra"
+            else
+                ln -sfn "$data/ghidra" "$work/ghidra"
+            fi
         fi
     fi
 fi
@@ -75,6 +90,9 @@ if [[ ! -e "$project/.venv" ]]; then
     if [[ -z "$venv" && -x "$data/venv/bin/python" ]]; then
         venv="$data/venv"
     fi
+    if [[ -z "$venv" && -x "$data/../recomp/.venv/bin/python" ]]; then
+        venv="$data/../recomp/.venv"
+    fi
     if [[ -z "$venv" && -x "$data/../.venv/bin/python" ]]; then
         venv="$data/../.venv"
     fi
@@ -89,4 +107,4 @@ fi
 printf 'dev-setup: ready\n'
 printf '  data root  %s\n' "$data"
 printf '  work       %s\n' "$work"
-printf '  next       ./scripts/recomp doctor && ./scripts/recomp status\n'
+printf '  next       ./recomp/scripts/recomp doctor && ./recomp/scripts/recomp status\n'

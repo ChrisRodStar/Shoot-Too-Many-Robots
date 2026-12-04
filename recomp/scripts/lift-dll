@@ -1,22 +1,28 @@
 #!/bin/bash
-# Usage: scripts/lift-dll <module-name> <dll> <runtime-base>
+# Usage: recomp/scripts/lift-dll <module-name> <dll> <runtime-base>
 set -euo pipefail
-cd "$(dirname "$0")/.."
-if [[ $# != 3 || ! $1 =~ ^[a-zA-Z0-9_]+$ || $1 == smr ]]; then
+if [[ $# != 3 || ! $1 =~ ^[a-zA-Z0-9_]+$ || $1 =~ ^(smr|game|decompile)$ ]]; then
     echo 'Usage: lift-dll <module-name> <dll> <runtime-base>' >&2
     exit 2
 fi
 name=$1
-project="$PWD/work/ghidra-$name"
-output="$PWD/work/$name-generated"
+source="$(cd "$(dirname "$2")" && pwd)/$(basename "$2")"
+cd "$(dirname "$0")/.."
+work="$(cd .. && pwd)/work"
+project="$work/ghidra/$name"
+output="$work/generated/$name"
+if [[ -L "$work/ghidra" || -L "$project" ]]; then
+    echo "Use a writable checkout-local Ghidra project: $project" >&2
+    exit 2
+fi
 if [[ -e "$output" && ! -f "$output/lifted-dll" ]]; then
     echo "Existing output belongs to another build: $output" >&2
     exit 2
 fi
-mkdir -p "$project"
+mkdir -p "$project" "$work/generated"
 python="$PWD/.venv/bin/python"
 dll="$project/$(basename "$2")"
-"$python" tools/recomp/relocate_pe.py "$2" "$3" "$dll"
+"$python" tools/recomp/relocate_pe.py "$source" "$3" "$dll"
 export JAVA_HOME="$(brew --prefix openjdk@25)/libexec/openjdk.jdk/Contents/Home"
 headless="$(brew --prefix ghidra)/libexec/support/analyzeHeadless"
 stage=$(mktemp -d "$project/lift.XXXXXX")
@@ -38,4 +44,9 @@ fi
 printf '%s %s\n' "$(basename "$2")" "$3" > "$stage/generated/lifted-dll"
 mv "$stage"/functions.jsonl* "$stage/extra_entries.json" "$project/"
 [[ ! -e "$output" ]] || mv "$output" "$stage/previous"
-mv "$stage/generated" "$output"
+if ! mv "$stage/generated" "$output"; then
+    if [[ -d "$stage/previous" ]]; then
+        mv "$stage/previous" "$output"
+    fi
+    exit 1
+fi

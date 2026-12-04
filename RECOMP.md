@@ -50,7 +50,7 @@ ShootManyRobots.exe (x86 PE)
 
 ### Repository Layout
 
-Tracked source, config, and tools are strictly separated from large/generated local artifacts (`work/` and `logs/`, both git-ignored).
+Tracked source, config, and tools are strictly separated from large/generated local artifacts (`work/` and `recomp/logs/`, both git-ignored).
 
 | Path | Role |
 | --- | --- |
@@ -59,32 +59,52 @@ Tracked source, config, and tools are strictly separated from large/generated lo
 | [`recomp/vendor/recompiler/`](recomp/vendor/recompiler/) | Pinned x86 P-code exporter and C emitter (`emit.py`) |
 | [`recomp/tools/recomp/`](recomp/tools/recomp/) | Python CLI backing `./recomp/scripts/recomp` (build, run, differential verify, explain, promote, doctor) |
 | [`recomp/tools/assets/`](recomp/tools/assets/) | SAR v3 extractor and local Next.js asset viewer |
-| [`tools/ghidra/scripts/`](recomp/tools/ghidra/scripts/) | Ghidra headless analysis and P-code export scripts (`DumpPcode.java`, `FixSplitEntry.java`, etc.) |
+| [`recomp/tools/ghidra/scripts/`](recomp/tools/ghidra/scripts/) | Ghidra headless analysis and P-code export scripts (`DumpPcode.java`, `FixSplitEntry.java`, etc.) |
 | [`recomp/scripts/`](recomp/scripts/) | Entry points (`recomp`, `startup-probe`, `dev-setup`) and deterministic input scripts (`smr-title.script`, `smr-tutorial.script`) |
 | [`recomp/config/`](recomp/config/) | Curated small inputs (`guest-manifest.json`, `entry-set.json`, `smr-extra-entries.json`, `learned-entries.txt`) |
 | [`recomp/patches/`](recomp/patches/) | Reusable upstream reference deltas (`pe-image-base.patch`, `recompiler-mmx-sse.patch`) |
 | [`AGENTS.md`](AGENTS.md) | Agent handoff: status heartbeat, decompilation rules, dashboard contract |
-| `work/` *(ignored)* | Local 7 GB workspace — guest inputs, P-code, Ghidra projects, generated C, builds, reports, runtime scratch, extracted assets, and packaged app. See [the work layout](#work-directory-layout) |
-| `logs/` *(ignored)* | Build and runtime logs (`window-full-startup.log`, `window-startup.log`, `native-startup.log`) |
+| `work/` *(ignored)* | Local workspace — guest inputs, P-code, Ghidra projects, generated C, builds, reports, runtime scratch, extracted assets, and packaged app. See [the work layout](#work-directory-layout) |
+| `recomp/logs/` *(ignored)* | Build and runtime logs (`window-full-startup.log`, `window-startup.log`, `native-startup.log`) |
 
 ### Work Directory Layout
 
-`work/` is organized by lifecycle, so each top-level directory answers one question: what it is, whether it can be rebuilt, and whether it is safe to delete.
-
 ```text
 work/
-├── inputs/        guest inputs (exe, installed, vc90, d3dx, toolchains)
-├── pcode/         Ghidra P-code exports
-├── ghidra/        analysis projects, one per module
-├── generated/     emitted C, one per module
-├── assets/        extracted SAR content and upgrade experiments
-├── toolchains/    MSVC 2008 for the decompiler verifier
-├── match/         decompiler object cache (verify.py)
-├── scratch/       recomp perf samples and one-off patches
-└── dev/           current unit plans, fragments, keys and reports
+├── inputs/              prepared game executable, installed content and guest DLLs
+├── ghidra/
+│   ├── game/            baseline analysis used for runtime P-code and future imports
+│   ├── decompile/       active annotated project and its refresh report
+│   └── <module>/       rebased DLLs and their per-module Ghidra projects
+├── pcode/               game P-code export and register/userop sidecars
+├── generated/           emitted runtime C (game, game-entry and lifted DLLs)
+├── build/               native host builds and object caches
+├── run/                 frame captures, per-probe diagnostics and runtime user data
+├── dist/                packaged app output
+├── reports/             standalone differential fixtures and reports
+├── assets/              extracted SAR content and art experiments
+├── toolchains/          MSVC 2008 for the byte-match verifier
+├── match/               object cache for byte matching
+├── scratch/             local experimental work
+└── dev/                 unit plans, match fragments, logs, reports and local configuration
 ```
 
-Only `inputs/`, `pcode/` and `ghidra/` are expensive to recreate. `generated/` is re-emitted from `pcode/`; `assets/` is re-extracted from `inputs/`; `match/`, `scratch/` and most of `dev/` are caches. Earlier revisions of this guide mention `work/build/`, `work/reports/`, `work/run/` and `work/dist/`; those directories are no longer part of the tree.
+The working decompilation export lives in `Decompile/src/game/`,
+`Decompile/build/game/`, and `Decompile/include/game/`. Run
+`python3 Decompile/tools/ghidra_feedback.py --install` to refresh it and the
+annotated project together. `recomp explain` reads the active function index
+by address for recovered names, signatures and named call targets. Runtime
+dispatch and emitted C symbols still use addresses from the baseline P-code.
+A naming refresh therefore takes effect in diagnostics without a native
+rebuild. The baseline export includes 46,464 primary entries. The annotated
+index covers 46,458 entries in `.text`; other entries retain their P-code
+labels. A new runtime lift belongs under `work/ghidra/<module>/` and
+`work/generated/<module>/`; use `recomp/scripts/lift-dll` to generate it.
+
+`work/` is ignored by Git. Preserve guest inputs, Ghidra projects, runtime
+saves, local credentials, experiment results and active match work when
+cleaning. Reports, generated files and caches can be recreated when their
+inputs are available.
 
 ---
 
@@ -92,16 +112,16 @@ Only `inputs/`, `pcode/` and `ghidra/` are expensive to recreate. `generated/` i
 
 ### Browse Extracted Assets
 
-From the project root, install the viewer and start it with Node.js 20.9 or later. If `work/assets/extracted/manifest.json` is missing, run `python3 tools/assets/extract_sar.py` first.
+From the project root, install the viewer and start it with Node.js 20.9 or later. If `work/assets/extracted/manifest.json` is missing, run `python3 recomp/tools/assets/extract_sar.py` first.
 
 ```sh
-npm ci --prefix tools/assets/viewer
-npm --prefix tools/assets/viewer run dev
+npm ci --prefix recomp/tools/assets/viewer
+npm --prefix recomp/tools/assets/viewer run dev
 ```
 
 Open [the local asset viewer](http://127.0.0.1:3060). It reads the SHA-256 manifest in `work/assets/extracted/`, where originals retain their archive-relative paths. Categories follow the assets' role, with separate filters for file type and group. For example, choose **Environment → Image / texture** for environment textures or **Interface → HUD** for the HUD files. **Save original** returns the extracted file. The [standalone viewer](recomp/tools/assets/viewer.html) is also available for browsing an ad hoc folder from the browser.
 
-With Pillow installed, `python3 tools/assets/extract_sar.py --previews-only` refreshes the PNG previews and adds original dimensions and encoding to the manifest. The previews fit within 512 × 512 pixels. For image work, decode a full-resolution master from the original DDS or SIF.
+With Pillow installed, `python3 recomp/tools/assets/extract_sar.py --previews-only` refreshes the PNG previews and adds original dimensions and encoding to the manifest. The previews fit within 512 × 512 pixels. For image work, decode a full-resolution master from the original DDS or SIF.
 
 ### Track Decompilation Progress
 
@@ -134,7 +154,7 @@ Use a separate ignored location such as `work/assets/upgrades/` for experiments.
 Use Python 3 with Pillow 11.3+ and the [Real-ESRGAN macOS portable release](https://github.com/xinntao/Real-ESRGAN/releases/tag/v0.2.5.0). The script looks for the executable and its adjacent `models/` folder under `work/assets/upgrades/tools/realesrgan/`. Use `--upscaler` if the executable is elsewhere.
 
 ```sh
-python3 tools/assets/upscale_textures.py --pack-from work/inputs/installed/app/ShootManyRobots/Data/PC_ContentPC.sar
+python3 recomp/tools/assets/upscale_textures.py --pack-from work/inputs/installed/app/ShootManyRobots/Data/PC_ContentPC.sar
 ```
 
 The default pilot contains the Overlord diffuse map and one Farmland dirt texture. It writes PNG previews, DDS-backed SIF replacements, and the optional test archive under `work/assets/upgrades/texture-pilot/`. The test archive preserves the other entries from the original. The script checks dimensions and compression and regenerates the mip chain.
@@ -146,7 +166,7 @@ Use `--list` with repeated `--match` globs to review a larger batch before runni
 ### Run the Full 2× Art Batch
 
 ```sh
-python3 tools/assets/upscale_all_art.py
+python3 recomp/tools/assets/upscale_all_art.py
 ```
 
 The full pass reuses completed character and ground textures. It uses Real-ESRGAN for world and character color maps and interpolates UI and effect images to preserve their shapes and transparency. It keeps identified data maps, weather cubemaps, and images above the input limit at their original size. The batch records every decision in `work/assets/upgrades/all-art-2x/inventory.tsv` and writes rebuilt archives beside it.
@@ -176,10 +196,10 @@ First verify your local toolchain and game data under `work/`:
 
 | Mode | Command | Notes |
 | --- | --- | --- |
-| Full windowed Metal | `SMR_FULL=1 SMR_WINDOW=1 ./scripts/startup-probe` | Runs all 50,203 native functions in a live window; logs to `logs/window-full-startup.log` |
-| Entry-subset windowed | `SMR_WINDOW=1 ./scripts/startup-probe` | Fast-build 189-entry startup subset with Unicorn fallback |
-| Offscreen first-frame | `SMR_METAL=1 ./scripts/startup-probe` | Stops after first D3D9 `Present` and saves `work/run/frames/frame_1.png` |
-| Headless diagnostics | `./scripts/startup-probe` | No GPU/window; logs to `logs/native-startup.log` |
+| Full windowed Metal | `SMR_FULL=1 SMR_WINDOW=1 ./recomp/scripts/startup-probe` | Runs all 50,203 native functions in a live window; logs to `recomp/logs/window-full-startup.log` |
+| Entry-subset windowed | `SMR_WINDOW=1 ./recomp/scripts/startup-probe` | Fast-build 189-entry startup subset with Unicorn fallback |
+| Offscreen first-frame | `SMR_METAL=1 ./recomp/scripts/startup-probe` | Stops after first D3D9 `Present` and saves `work/run/frames/frame_1.png` |
+| Headless diagnostics | `./recomp/scripts/startup-probe` | No GPU/window; logs to `recomp/logs/native-startup.log` |
 
 Useful environment flags: `SMR_BUILD_ONLY=1` (compile without launching), `SMR_TRACE=1` (Win32 API trace), `FNV_DUMP_FRAMES=1,60,300` (dump specific frame numbers), `SMR_CONTINUE=1` / `SMR_PROBE_SECONDS=60` (headless runs).
 
@@ -190,7 +210,7 @@ Useful environment flags: `SMR_BUILD_ONLY=1` (compile without launching), `SMR_T
 ```sh
 git worktree add ../smr-task -b task/name
 cd ../smr-task
-SMR_DATA_ROOT="/path/to/main/checkout/work" ./scripts/dev-setup
+SMR_DATA_ROOT="/path/to/main/checkout/work" ./recomp/scripts/dev-setup
 ./recomp/scripts/recomp doctor
 ```
 
@@ -237,18 +257,18 @@ export JAVA_HOME="$(brew --prefix openjdk@25)/libexec/openjdk.jdk/Contents/Home"
 headless="$(brew --prefix ghidra)/libexec/support/analyzeHeadless"
 
 "$headless" "$PWD/work/ghidra/game" smr -process ShootManyRobots.exe -noanalysis \
-  -scriptPath "$PWD/tools/ghidra/scripts" \
+  -scriptPath "$PWD/recomp/tools/ghidra/scripts" \
   -postScript FixSplitEntry.java 0x626770:0x626772
 
 "$headless" "$PWD/work/ghidra/game" smr -process ShootManyRobots.exe -noanalysis -readOnly \
-  -scriptPath "$PWD/tools/ghidra/scripts" \
+  -scriptPath "$PWD/recomp/tools/ghidra/scripts" \
   -postScript DumpPcode.java "$PWD/work/pcode/smr-fixed.jsonl" all
 
-.venv/bin/python vendor/recompiler/recomp/emit.py work/pcode/smr-fixed.jsonl work/generated/game \
-  --extra config/smr-extra-entries.json
+recomp/.venv/bin/python recomp/vendor/recompiler/recomp/emit.py work/pcode/smr-fixed.jsonl work/generated/game \
+  --extra recomp/config/smr-extra-entries.json
 ```
 
-Keep `--extra config/smr-extra-entries.json` so re-emission preserves the `3,739` recovered secondary entries.
+Keep `--extra recomp/config/smr-extra-entries.json` so re-emission preserves the `3,739` recovered secondary entries.
 
 </details>
 
@@ -260,17 +280,17 @@ Early validation extracted 33 leaf functions from `PhysXLoader.dll` (`0x10000000
 ```sh
 set -e
 work="$PWD/work"
-repo="$PWD/vendor/recompiler"
+repo="$PWD/recomp/vendor/recompiler"
 installer="$HOME/Downloads/Shoot Many Robots.exe"
 dll="$work/inputs/installed/app/ShootManyRobots/Binaries/PhysXLoader.dll"
-python="$PWD/.venv/bin/python"
+python="$PWD/recomp/.venv/bin/python"
 
 innoextract --extract --output-dir "$work/inputs/installed" "$installer"
 export JAVA_HOME="$(brew --prefix openjdk@25)/libexec/openjdk.jdk/Contents/Home"
 headless="$(brew --prefix ghidra)/libexec/support/analyzeHeadless"
-mkdir -p "$work/ghidra/middleware"
+mkdir -p "$work/ghidra/middleware" "$work/reports"
 "$headless" "$work/ghidra/middleware" middleware -import "$dll" -overwrite \
-  -analysisTimeoutPerFile 120 -scriptPath "$PWD/tools/ghidra/scripts" \
+  -analysisTimeoutPerFile 120 -scriptPath "$PWD/recomp/tools/ghidra/scripts" \
   -postScript DumpPcode.java "$work/pcode/physx-leaf.jsonl" leaf
 
 "$python" "$repo/recomp/emit.py" "$work/pcode/physx-leaf.jsonl" "$work/generated/physx"

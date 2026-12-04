@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Backend for ./scripts/recomp — the static-recompilation dev loop."""
+"""Backend for ./recomp/scripts/recomp — the static-recompilation dev loop."""
 from __future__ import annotations
 
 import argparse
@@ -21,9 +21,8 @@ COMMANDS = {
 
 def clean(rest) -> int:
     """Drop rebuildable caches; never touches the guest, generated C or run history."""
-    import argparse
+    import os
     import shutil
-    from pathlib import Path
 
     from . import common
 
@@ -34,6 +33,9 @@ def clean(rest) -> int:
 
     def drop(path):
         nonlocal freed
+        if path.is_symlink():
+            path.unlink()
+            return
         if not path.exists():
             return
         if path.is_dir():
@@ -49,12 +51,13 @@ def clean(rest) -> int:
             path.unlink()
 
     drop(common.DEV / "testlib")
-    for pattern in ("tu-*.json", "pcode-index.json", "verify-*.json", "verify-*-last.json"):
+    for pattern in ("tu-*.json", "pcode-index.json"):
         for path in common.DEV.glob(pattern):
             drop(path)
     if args.all:
-        for pattern in ("last-run.json", "runs.jsonl"):
-            drop(common.DEV / pattern)
+        for pattern in ("last-run.json", "runs.jsonl", "verify-entry*.json", "verify-full*.json"):
+            for path in common.DEV.glob(pattern):
+                drop(path)
         drop(common.DEV / "runs")
     print(f"recomp clean: freed {common.human_size(freed)}" + (" (everything)" if args.all else ""))
     return 0
@@ -63,7 +66,7 @@ def clean(rest) -> int:
 def usage() -> str:
     return """recomp — static-recompilation dev loop
 
-usage: ./scripts/recomp <command> [options]
+usage: ./recomp/scripts/recomp <command> [options]
 
   status                 coverage, last run, last equivalence check, next action
   verify [addresses...]  offline native-vs-x86 differential test (no game launch)
@@ -74,25 +77,25 @@ usage: ./scripts/recomp <command> [options]
                          (--dry-run, --revert to roll back a measured loss)
   build [--full]         rebuild the host only, with cache statistics
   explain <address>      original instructions, calls, generated C, last verdict
-  clean [--all]          drop rebuildable caches (testlib, indexes, reports)
+  clean [--all]          drop testlib and index caches (--all also removes run summaries and verify results)
   doctor                 check local inputs and tools
 
 common examples:
-  ./scripts/recomp verify                     check the startup subset
-  ./scripts/recomp verify --changed           only what was recompiled since last time
-  ./scripts/recomp verify --full              check every exported game function
-  ./scripts/recomp verify 0x83ed3e --all      one function, full failure detail
-  ./scripts/recomp verify --failures          re-run the last failures
-  ./scripts/recomp explain 0x83ed3e            why did this one mismatch?
-  ./scripts/recomp promote --dry-run          what would become native?
-  ./scripts/recomp promote                    take the last run's fallbacks native
-  ./scripts/recomp run --to tutorial          build + boot + summarize
-  ./scripts/recomp run --to tutorial --full   same with all 46k functions native
-  ./scripts/recomp run --to tutorial --full --release   optimized host (-O2, no trace)
-  ./scripts/recomp run --to tutorial --full --native    zero-Unicorn native host
-  ./scripts/recomp build --full               rebuild only
+  ./recomp/scripts/recomp verify                     check the startup subset
+  ./recomp/scripts/recomp verify --changed           only what was recompiled since last time
+  ./recomp/scripts/recomp verify --full              check every exported game function
+  ./recomp/scripts/recomp verify 0x83ed3e --all      one function, full failure detail
+  ./recomp/scripts/recomp verify --failures          re-run the last failures
+  ./recomp/scripts/recomp explain 0x83ed3e            why did this one mismatch?
+  ./recomp/scripts/recomp promote --dry-run          what would become native?
+  ./recomp/scripts/recomp promote                    take the last run's fallbacks native
+  ./recomp/scripts/recomp run --to tutorial          build + boot + summarize
+  ./recomp/scripts/recomp run --to tutorial --full   same with all 46k functions native
+  ./recomp/scripts/recomp run --to tutorial --full --release   optimized host (-O2, no trace)
+  ./recomp/scripts/recomp run --to tutorial --full --native    zero-Unicorn native host
+  ./recomp/scripts/recomp build --full               rebuild only
 
-Run './scripts/recomp <command> --help' for command-specific help.
+Run './recomp/scripts/recomp <command> --help' for command-specific help.
 """
 
 

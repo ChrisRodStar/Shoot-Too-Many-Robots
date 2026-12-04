@@ -12,12 +12,15 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 import time
 from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-WORK = ROOT.parent / "work"
+REPO = ROOT.parent
+WORK = REPO / "work"
+DECOMPILE_INDEX = REPO / "Decompile" / "build" / "game" / "functions.jsonl"
 VENDOR = ROOT / "vendor"
 RUNTIME = VENDOR / "macos-runtime"
 UPSTREAM = RUNTIME / "upstream" / "recomp"
@@ -25,7 +28,7 @@ HOST = UPSTREAM / "host"
 LOCAL_HOST = ROOT / "src" / "host"
 CONFIG = ROOT / "config"
 # Shared read-only guest inputs and P-code exports. Override per worktree with
-# SMR_DATA_ROOT; writable generated/build state always stays under ROOT/work.
+# SMR_DATA_ROOT; writable generated/build state always stays under the checkout's work/.
 DATA = Path(os.environ.get("SMR_DATA_ROOT", str(WORK))).expanduser()
 INPUTS = DATA / "inputs"
 LOGS = ROOT / "logs"
@@ -149,9 +152,24 @@ def load_json(path: Path, default=None):
 def save_json(path: Path, data):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_suffix(path.suffix + ".tmp")
-    tmp.write_text(json.dumps(data, indent=1, sort_keys=True) + "\n")
-    os.replace(tmp, path)
+    text = json.dumps(data, indent=1, sort_keys=True) + "\n"
+    stream = tempfile.NamedTemporaryFile(mode="w", dir=path.parent, prefix=f".{path.name}.",
+                                         encoding="utf-8", delete=False)
+    tmp = Path(stream.name)
+    try:
+        with stream:
+            stream.write(text)
+        tmp.replace(path)
+    finally:
+        tmp.unlink(missing_ok=True)
+
+
+def display_path(path: Path) -> str:
+    """Use checkout-relative paths for both recomp sources and work artifacts."""
+    try:
+        return str(path.relative_to(REPO))
+    except ValueError:
+        return str(path)
 
 
 def human_size(n: int) -> str:
@@ -254,6 +272,7 @@ def perf_summary(log_text: str) -> dict:
 
 def parse_log(log_text: str, frames_dir: Path | None = None) -> dict:
     roots = [int(value, 16) for value in FALLBACK_RE.findall(log_text)]
+    diagnostics = re.search(r"^\[probe\] diagnostics (.+)$", log_text, re.M)
     unique = sorted(set(roots))
     metal = METAL_RE.findall(log_text)
     fps_series = [(int(frame), float(fps), int(draws)) for frame, fps, draws in metal]
@@ -267,9 +286,10 @@ def parse_log(log_text: str, frames_dir: Path | None = None) -> dict:
     captures = []
     if frames_dir and frames_dir.is_dir():
         captures = sorted(
-            str(p.relative_to(ROOT)) for p in frames_dir.glob("frame_*.png")
+            display_path(p) for p in frames_dir.glob("frame_*.png")
         )
     return {
+        "diagnostics": display_path(Path(diagnostics[1])) if diagnostics else None,
         "fallback_roots": unique,
         "fallback_counts": dict(Counter(hex(a) for a in roots)),
         "fallback_exe": [a for a in unique if module_of(a) == "game.exe"],

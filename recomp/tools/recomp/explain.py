@@ -4,8 +4,8 @@
 Useful the moment `verify` reports a mismatch, because it puts the P-code, the
 translation and the test result in one place.
 
-    ./scripts/recomp explain 0x83ed3e
-    ./scripts/recomp explain 0x83ed3e --calls
+    ./recomp/scripts/recomp explain 0x83ed3e
+    ./recomp/scripts/recomp explain 0x83ed3e --calls
 """
 from __future__ import annotations
 
@@ -14,25 +14,33 @@ import json
 import re
 from pathlib import Path
 
-from . import common, verify
+from . import common, status, verify
 
 
 def pcode_entry(address: int) -> dict:
-    cache = common.load_json(common.ensure_dev() / "pcode-index.json", None)
     if not common.PCODE.is_file():
         common.fail(f"missing {common.PCODE}")
-    stat = common.PCODE.stat()
-    if not cache or cache.get("size") != stat.st_size:
-        from . import status
-
-        status.pcode_index()
-        cache = common.load_json(common.ensure_dev() / "pcode-index.json", {})
-    offset = (cache.get("entries") or {}).get(str(address)) or (cache.get("entries") or {}).get(address)
+    offset = status.pcode_index().get(address)
     if offset is None:
         return {}
     with common.PCODE.open("rb") as handle:
         handle.seek(int(offset))
         return json.loads(handle.readline())
+
+
+def recovered_functions(addresses: set[int]) -> dict[int, dict]:
+    if not common.DECOMPILE_INDEX.is_file():
+        return {}
+    functions = {}
+    with common.DECOMPILE_INDEX.open(encoding="utf-8") as stream:
+        for line in stream:
+            record = json.loads(line)
+            entry = int(record["addr"], 16)
+            if entry in addresses:
+                functions[entry] = record
+            if len(functions) == len(addresses):
+                break
+    return functions
 
 
 def generated_source(variant: str, address: int) -> tuple[Path | None, str]:
@@ -82,16 +90,24 @@ def main(argv=None):
     if not fn:
         common.fail(f"0x{address:x} is not a function entry in the P-code export")
 
-    print()
-    print(f"  0x{address:x}  {fn.get('name', '?')}  ({len(fn.get('insns', []))} instructions)")
-
     calls = []
     for insn in fn.get("insns", []):
         for opc, _, inputs in insn.get("ops", []):
-            if opc in ("CALL", "CALLIND") and inputs:
-                target = inputs[0]
-                if target and target[0] == "const":
-                    calls.append(target[1])
+            if opc == "CALL" and inputs and inputs[0] and inputs[0][0] in ("ram", "const"):
+                calls.append(inputs[0][1])
+
+    recovered = recovered_functions({address, *calls})
+    record = recovered.get(address, {})
+    pcode_name = fn.get("name", "?")
+    name = record.get("name", pcode_name)
+    print()
+    print(f"  0x{address:x}  {name}  ({len(fn.get('insns', []))} instructions)")
+    if name != pcode_name:
+        print(f"  P-code name {pcode_name}")
+    if record.get("name_source"):
+        print(f"  name source {record['name_source']}")
+    if record.get("signature"):
+        print(f"  signature   {record['signature']}")
     if calls:
         unique = sorted(set(calls))
         print(
@@ -103,12 +119,13 @@ def main(argv=None):
         from collections import Counter
 
         for target, count in sorted(Counter(calls).items()):
-            print(f"             0x{target:<8x} x{count}")
+            callee = recovered.get(target, {}).get("name")
+            print(f"             0x{target:<8x} x{count}" + (f"  {callee}" if callee else ""))
 
     variant = "full" if args.full else "entry"
     owner, source = generated_source(variant, address)
     if owner:
-        print(f"  source      {owner.relative_to(common.ROOT)}")
+        print(f"  source      {common.display_path(owner)}")
     print()
     insns = fn.get("insns", [])[: args.max_insns]
     for insn in insns:

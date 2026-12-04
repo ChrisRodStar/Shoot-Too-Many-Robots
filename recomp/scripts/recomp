@@ -1,5 +1,5 @@
 #!/bin/bash
-# Front door for the recomp dev loop. See docs/RECOMP-WORKFLOW.md.
+# Front door for the recomp dev loop. See RECOMP.md at the checkout root.
 set -euo pipefail
 project="$(cd "$(dirname "$0")/.." && pwd)"
 python="$project/.venv/bin/python"
@@ -7,5 +7,9 @@ if [[ ! -x "$python" ]]; then
     printf 'recomp: missing %s (create the venv described in the README)\n' "$python" >&2
     exit 2
 fi
+case "${SMR_DATA_ROOT:-}" in
+    ""|/*) ;;
+    *) export SMR_DATA_ROOT="$PWD/$SMR_DATA_ROOT" ;;
+esac
 cd "$project"
 exec "$python" -m tools.recomp.cli "$@"

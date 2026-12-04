@@ -21,8 +21,10 @@ def pcode_index() -> dict:
     if not common.PCODE.is_file():
         return {}
     stat = common.PCODE.stat()
+    fingerprint = {"size": stat.st_size, "mtime_ns": stat.st_mtime_ns,
+                   "file": str(common.PCODE.resolve())}
     cached = common.load_json(cache_path, None)
-    if cached and cached.get("size") == stat.st_size and cached.get("mtime") == int(stat.st_mtime):
+    if cached and all(cached.get(key) == value for key, value in fingerprint.items()):
         return {int(k): v for k, v in cached["entries"].items()}
     entries = {}
     offset = 0
@@ -34,7 +36,7 @@ def pcode_index() -> dict:
                 if end > 0:
                     entries[int(line[len(prefix):end])] = offset
             offset += len(line)
-    common.save_json(cache_path, {"size": stat.st_size, "mtime": int(stat.st_mtime), "entries": entries})
+    common.save_json(cache_path, {**fingerprint, "entries": entries})
     return entries
 
 
@@ -42,7 +44,11 @@ def last_run() -> tuple[dict, Path | None, bool]:
     """Return (summary, log path, is_live_fallback)."""
     data = common.load_json(common.DEV / "last-run.json", None)
     if data:
-        return data, common.ROOT / data["log"] if data.get("log") else None, False
+        log = Path(data["log"]) if data.get("log") else None
+        if log and not log.is_absolute():
+            # Older reports used paths relative to recomp/.
+            log = (common.ROOT if log.parts[0] == "logs" else common.REPO) / log
+        return data, log, False
     logs = sorted(common.LOGS.glob("window*-startup.log"), key=lambda p: p.stat().st_mtime, reverse=True)
     if not logs:
         logs = sorted(common.LOGS.glob("native*-startup.log"), key=lambda p: p.stat().st_mtime, reverse=True)
@@ -55,7 +61,7 @@ def last_run() -> tuple[dict, Path | None, bool]:
             "when": time.strftime("%Y-%m-%dT%H:%M:%S", time.localtime(log.stat().st_mtime)),
             "variant": "full" if "full" in log.name else "entry",
             "mode": "window" if log.name.startswith("window") else "headless",
-            "log": str(log.relative_to(common.ROOT)),
+            "log": common.display_path(log),
         }
     )
     return parsed, log, True
@@ -215,16 +221,16 @@ def main(argv=None):
             + " are not in the P-code export (re-run DumpPcode for their containing functions)"
         )
     if not last_verify_path.is_file():
-        print("    ./scripts/recomp verify           # equivalence-check the startup subset offline")
+        print("    ./recomp/scripts/recomp verify           # equivalence-check the startup subset offline")
     else:
         data = common.load_json(last_verify_path, {}) or {}
         breakdown = data.get("breakdown") or {}
         real = sum(v for k, v in breakdown.items() if k.startswith("fail")) + breakdown.get("crash", 0)
         if real:
-            print("    ./scripts/recomp verify --failures --all")
+            print("    ./recomp/scripts/recomp verify --failures --all")
         else:
-            print("    ./scripts/recomp run --to tutorial   # hands-free boot to the tutorial")
-    print("    ./scripts/recomp run --to tutorial --full   # same, using all 46k native functions")
+            print("    ./recomp/scripts/recomp run --to tutorial   # hands-free boot to the tutorial")
+    print("    ./recomp/scripts/recomp run --to tutorial --full   # same, using all 46k native functions")
     print()
 
     if args.json:

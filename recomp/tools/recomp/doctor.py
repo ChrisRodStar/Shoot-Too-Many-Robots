@@ -6,7 +6,6 @@ import os
 import platform
 import shutil
 import subprocess
-import sys
 
 from . import common
 
@@ -52,17 +51,14 @@ def main(argv=None):
         ("differential harness", common.DIFFTEST),
         ("startup host", common.STARTUP_PROBE),
     ]:
-        try:
-            detail = str(path.relative_to(common.ROOT))
-        except ValueError:
-            detail = str(path)
+        detail = common.display_path(path)
         required_ok &= check(label, path.exists(), detail)
 
     for variant, spec in common.VARIANTS.items():
         check(
             f"generated ({variant})",
             (spec["generated"] / "table.c").is_file(),
-            str(spec["generated"].relative_to(common.ROOT)),
+            common.display_path(spec["generated"]),
             required=variant == "entry",
         )
 
@@ -71,18 +67,16 @@ def main(argv=None):
         ("D3DX DLLs", common.INPUTS / "d3dx"),
         ("game binaries", common.INPUTS / "installed" / "app" / "ShootManyRobots" / "Binaries"),
     ]:
-        detail = str(path)
-        try:
-            detail = str(path.relative_to(common.ROOT))
-        except ValueError:
-            pass
-        check(label, path.is_dir(), detail, required=False)
+        check(label, path.is_dir(), common.display_path(path), required=False)
 
     check(
         "vendored runtime",
         (common.RUNTIME / "tools" / "startup_build.py").is_file(),
-        str(common.RUNTIME.relative_to(common.ROOT)),
+        common.display_path(common.RUNTIME),
     )
+
+    check("annotated game index", common.DECOMPILE_INDEX.is_file(),
+          common.display_path(common.DECOMPILE_INDEX), required=False)
 
     usage = shutil.disk_usage(common.WORK if common.WORK.exists() else common.ROOT)
     check(
@@ -93,6 +87,6 @@ def main(argv=None):
     )
 
     print()
-    print("  next: ./scripts/recomp status")
+    print("  next: ./recomp/scripts/recomp status")
     print()
     return 0 if required_ok else 1

@@ -20,7 +20,7 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-WORK = ROOT / 'work'
+WORK = ROOT.parent / 'work'
 RUNTIME = ROOT / 'vendor/macos-runtime'
 APP_NAME = 'Shoot Too Many Robots'
 BUNDLE_ID = 'com.smr.macos.recomp'
@@ -121,7 +121,7 @@ def select_host(release: bool, native: bool) -> Path:
         return candidate
     raise SystemExit(
         'package-app: no windowed host binary found.\n'
-        '  Build one first: ./scripts/recomp build --full' + (' --release' if release else '') + '\n'
+        '  Build one first: ./recomp/scripts/recomp build --full' + (' --release' if release else '') + '\n'
         '  Expected under work/build/window-host*/ (fnv-discovery or fnv-startup).'
     )
 
@@ -348,7 +348,7 @@ def main() -> int:
     if not exe.is_file() or not (installed / 'Data').is_dir():
         raise SystemExit(f'package-app: missing installed game files at {installed}')
     host = select_host(args.release, args.native)
-    print(f'package-app: host {host.relative_to(ROOT)}', flush=True)
+    print(f'package-app: host {host.relative_to(ROOT.parent)}', flush=True)
 
     app = args.out.resolve() / f'{APP_NAME}.app'
     contents = app / 'Contents'

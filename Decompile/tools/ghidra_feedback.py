@@ -74,6 +74,8 @@ def install(output, project_name):
         raise RuntimeError("Fresh export is missing the type header")
 
     canonical = ROOT / "work/ghidra/decompile"
+    if canonical.parent.is_symlink() or canonical.is_symlink():
+        raise RuntimeError("The annotated project needs a checkout-local work/ghidra directory")
     if any(canonical.glob(f"{project_name}.lock*")):
         raise RuntimeError(f"Close the annotated Ghidra project before replacing {canonical}")
     if not (output / "persisted.txt").is_file():
@@ -125,6 +127,8 @@ def main():
 
     config = json.loads((DECOMPILE / "config/project.json").read_text())
     ghidra = config["ghidra"]
+    if args.install and (ROOT / "work/ghidra").is_symlink():
+        parser.error("use recomp/scripts/dev-setup --with-ghidra for a checkout-local Ghidra copy")
     source = ROOT / ghidra["project_dir"]
     name = ghidra["project_name"]
     if any(source.glob(f"{name}.lock*")):

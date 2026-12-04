@@ -13,10 +13,10 @@ but makes the run reproducible and machine-readable:
 
 Examples:
 
-    ./scripts/recomp run --to tutorial
-    ./scripts/recomp run --to tutorial --full
-    ./scripts/recomp run --to tutorial --verify      # equivalence gate first
-    ./scripts/recomp run --build-only
+    ./recomp/scripts/recomp run --to tutorial
+    ./recomp/scripts/recomp run --to tutorial --full
+    ./recomp/scripts/recomp run --to tutorial --verify      # equivalence gate first
+    ./recomp/scripts/recomp run --build-only
 """
 from __future__ import annotations
 
@@ -53,10 +53,13 @@ def artifacts(variant: str, mode: str, release: bool = False) -> tuple[Path, Pat
     if mode == "window":
         return (
             common.LOGS / f"window{suffix}-startup.log",
-            common.RUN / "frames" / f"window{suffix}-frames",
+            common.RUN / "frames" / f"window{suffix}",
         )
     if mode == "metal":
-        return common.LOGS / f"native{suffix}-startup.log", common.RUN / "frames" / f"metal{suffix}-frames"
+        frames = common.RUN / "frames"
+        if suffix:
+            frames /= f"metal{suffix}"
+        return common.LOGS / f"native{suffix}-startup.log", frames
     return common.LOGS / f"native{suffix}-startup.log", None
 
 
@@ -127,19 +130,13 @@ def delta_line(label, before, after, unit="", better="higher"):
 def summarize(variant, mode, log_path, frames_dir, elapsed, timed_out, exit_code, before, started_at, release=False, native=False) -> dict:
     text = log_path.read_text(errors="replace") if log_path.is_file() else ""
     parsed = common.parse_log(text)
-    def display_path(path: Path) -> str:
-        try:
-            return str(path.relative_to(common.ROOT))
-        except ValueError:
-            return str(path)
-
     if frames_dir and frames_dir.is_dir():
         parsed["captures"] = sorted(
-            display_path(p)
+            common.display_path(p)
             for p in frames_dir.glob("frame_*.png")
             if p.stat().st_mtime >= started_at - 1
         )
-        parsed["frames_dir"] = display_path(frames_dir)
+        parsed["frames_dir"] = common.display_path(frames_dir)
     else:
         parsed["frames_dir"] = None
     perf = parsed["perf"]
@@ -154,8 +151,8 @@ def summarize(variant, mode, log_path, frames_dir, elapsed, timed_out, exit_code
         "exit": exit_code,
         "timed_out": timed_out,
         "elapsed_s": round(elapsed, 1),
-        "log": str(log_path.relative_to(common.ROOT)) if log_path.is_file() else None,
-        "frames_dir": str(frames_dir.relative_to(common.ROOT)) if frames_dir else None,
+        "log": common.display_path(log_path) if log_path.is_file() else None,
+        "frames_dir": common.display_path(frames_dir) if frames_dir else None,
         **parsed,
     }
     previous = before or {}
@@ -203,7 +200,7 @@ def summarize(variant, mode, log_path, frames_dir, elapsed, timed_out, exit_code
     if perf.get("compile_ms_total"):
         print(f"  shader compile  {perf['compile_ms_total']:.0f} ms in window")
     if parsed["captures"]:
-        print(f"  frames          {len(parsed['captures'])} dumped under {frames_dir.relative_to(common.ROOT)}")
+        print(f"  frames          {len(parsed['captures'])} dumped under {common.display_path(frames_dir)}")
     if parsed["fallback_roots"]:
         by_module = ", ".join(
             f"{name} {count}" for name, count in sorted(parsed["fallback_by_module"].items())
@@ -284,21 +281,18 @@ def main(argv=None):
     if frames_dir:
         frames_dir.mkdir(parents=True, exist_ok=True)
     before = previous_run()
-    if args.mode == "window" and not log_path.is_file():
-        # The host writes this file; its absence after a failure is still informative.
-        pass
-
     print(f"recomp run: {args.variant}/{args.mode}", file=os.sys.stderr)
     wall_start = time.time()
+    env = probe_env(args)
+    env["SMR_SKIP_BUILD"] = "1"
     code, out, elapsed, timed_out = common.run_with_timeout(
-        [str(common.STARTUP_PROBE)], env=probe_env(args), timeout=args.timeout
+        [str(common.STARTUP_PROBE)], env=env, timeout=args.timeout
     )
     if timed_out:
-        print(
-            f"recomp: run exceeded {args.timeout}s and was terminated "
-            "(the input script may not have reached its quit step)",
-            file=os.sys.stderr,
-        )
+        print(f"recomp: run exceeded the {args.timeout}s command timeout", file=os.sys.stderr)
+    elif code == 124:
+        print("recomp: startup probe reached its time limit", file=os.sys.stderr)
+        timed_out = True
     entry = summarize(
         args.variant, args.mode, log_path, frames_dir, elapsed, timed_out, code, before, wall_start,
         args.release, args.native,
@@ -313,5 +307,5 @@ def main(argv=None):
     if log_path.is_file():
         shutil.copy2(log_path, run_dir / "startup.log")
     common.save_json(run_dir / "summary.json", entry)
-    print(f"  saved           {run_dir.relative_to(common.ROOT)}")
-    return 1 if timed_out else 0
+    print(f"  saved           {common.display_path(run_dir)}")
+    return 124 if timed_out else code

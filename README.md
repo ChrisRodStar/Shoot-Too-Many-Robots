@@ -17,14 +17,14 @@ Neither project distributes the game. You need your own copy.
 | Track | State |
 | --- | --- |
 | Recompilation | 50,203 / 50,204 functions translated; 0 `game.exe` fallbacks; boots to the tutorial at about 59 fps |
-| Decompilation | `src/rebuild/GMatrix2D.cpp` at 17 / 21 functions, 1,295 bytes; `verify.py` 17 / 17 |
+| Decompilation | 551 / 551 registry entries verified (43,518 bytes); 46,458 function records in the annotated Ghidra export |
 
 ## How the two fit
 
 ```text
 ShootManyRobots.exe (x86 PE)
-├── recomp/     Ghidra P-code → C emitter → ARM64 host (Metal, Win32/CRT shims)
-└── Decompile/  Ghidra indexes + RTTI → src/rebuild/<Unit>.cpp → MSVC 2008
+├── recomp/     Baseline Ghidra P-code → C emitter → ARM64 host (Metal, Win32/CRT shims)
+└── Decompile/  Annotated Ghidra indexes + RTTI → src/rebuild/<Unit>.cpp → MSVC 2008
                 → byte-identical COFF at the original address
 ```
 
@@ -35,7 +35,7 @@ ShootManyRobots.exe (x86 PE)
 | `recomp/` | Host runtime, emitter, scripts, config and patches. Runs the game. |
 | `Decompile/` | Unit-first decompilation, verifier, standards and dashboard. |
 | `work/` | Local inputs, toolchains, caches and generated data. Git-ignored. |
-| `logs/` | Build and runtime logs. Git-ignored. |
+| `recomp/logs/` | Build and runtime logs. Git-ignored. |
 | `RECOMP.md` | Long-form recompilation notes: work layout, assets, commands. |
 | `AGENTS.md` | Agent handoff and the unit-first workflow rules. |
 
