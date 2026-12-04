@@ -145,6 +145,34 @@ name      GWaitable::Wait
 
 ---
 
+## Apply recovered metadata to Ghidra
+
+```sh
+python3 Decompile/tools/match/verify.py
+python3 Decompile/tools/ghidra_feedback.py --export
+```
+
+Close the baseline Ghidra project before copying it. The script creates a fresh
+`work/ghidra-feedback-*/project/smr.gpr`, checks the imported executable's
+fingerprint and x86 image base, and applies metadata from the match registry and
+the [RPC registration name map](config/ghidra_rpc_names.csv). The baseline
+project and the existing generated tree stay in their original locations.
+Use `--names path/to/names_applied.csv` to supply a newer naming audit.
+
+The importer uses supported MSVC prototypes for scalar and pointer types,
+preserves Ghidra's protected signatures, and records each import result in
+`import.tsv`. Registry names describe the reconstruction, so a name such as
+`vfunc_25` still denotes a slot label. The SteamSession pilot applies documented
+field offsets and types selected primary vtable slots after checking their
+targets in the retail image. Unknown parts of the layout remain undefined.
+
+The report compares a seeded random sample of up to 128 unfinished direct
+callers. It saves the first changed caller in that shuffled sample and a
+separate SteamSession example. A fresh read-only headless process checks that
+the saved project reproduces both outputs. Pass `--seed` to repeat the
+selection. With `--export`, the same run also writes the full C tree and index
+under the run's `export/` directory.
+
 ## How it works
 
 1. The parent project's Ghidra analysis (`work/ghidra/game`, program `smr`) is
