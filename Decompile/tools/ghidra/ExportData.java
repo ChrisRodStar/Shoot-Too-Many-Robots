@@ -56,7 +56,9 @@ public class ExportData extends GhidraScript {
                 rows++;
             }
 
-            for (Symbol s : st.getAllSymbols(true)) {
+            SymbolIterator symbols = st.getDefinedSymbols();
+            while (symbols.hasNext()) {
+                Symbol s = symbols.next();
                 SymbolType t = s.getSymbolType();
                 if (t == SymbolType.CLASS || t == SymbolType.NAMESPACE
                     || t == SymbolType.LIBRARY) {

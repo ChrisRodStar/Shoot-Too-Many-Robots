@@ -56,6 +56,7 @@ def main() -> int:
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--image", default=str(ROOT / "work/inputs/exe/ShootManyRobots.exe"))
     ap.add_argument("--module", default="game")
+    ap.add_argument("--out", type=Path, default=DECOMPILE)
     ap.add_argument("--units", default=str(DECOMPILE / "build/game/units.json"))
     args = ap.parse_args()
 
@@ -166,7 +167,7 @@ def main() -> int:
                 names[int(f["address"], 16)] = f["name"]
 
     out = Path(args.module)
-    build = DECOMPILE / "build" / out
+    build = args.out / "build" / out
     build.mkdir(parents=True, exist_ok=True)
 
     with (build / "vtables.csv").open("w", newline="", encoding="utf-8") as fh:

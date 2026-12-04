@@ -15,6 +15,7 @@ import ghidra.app.util.demangler.microsoft.*;
 import ghidra.program.model.address.Address;
 import ghidra.program.model.data.*;
 import ghidra.program.model.listing.*;
+import ghidra.program.model.util.StringPropertyMap;
 import ghidra.program.model.symbol.*;
 import ghidra.app.util.NamespaceUtils;
 
@@ -26,6 +27,7 @@ public class ImportRecovery extends GhidraScript {
     private final MicrosoftDemangler demangler = new MicrosoftDemangler();
     private final MicrosoftDemanglerOptions options = new MicrosoftDemanglerOptions();
     private final Map<Address, Function> typed = new TreeMap<>();
+    private StringPropertyMap nameEvidence;
 
     private record Signature(String convention, DataType result, List<Parameter> parameters) {}
     private record Field(int offset, DataType type, String name) {}
@@ -67,6 +69,7 @@ public class ImportRecovery extends GhidraScript {
         samples.add(layoutExample);
         Map<Address, String> before = decompile(samples);
 
+        nameEvidence = currentProgram.getUsrPropertyManager().createStringPropertyMap("SMR name evidence");
         List<String> audit = new ArrayList<>();
         audit.add("address\tevidence\tname\tsignature\treason");
         int rpcRenamed = 0;
@@ -76,8 +79,10 @@ public class ImportRecovery extends GhidraScript {
             JsonObject record = row.getAsJsonObject();
             Address entry = address(record.get("address").getAsString());
             String name = record.get("name").getAsString();
-            Function function = eligible(entry);
-            boolean renamed = function != null && rename(function, name);
+            Function function = getFunctionAt(entry);
+            boolean renamed = function != null && !function.isExternal() &&
+                function.getSymbol().getSource() != SourceType.USER_DEFINED &&
+                rename(function, name, "rpc:registration");
             if (renamed) {
                 rpcRenamed++;
             }
@@ -101,7 +106,7 @@ public class ImportRecovery extends GhidraScript {
                         String name = declaration.getNamespace() == null ? declaration.getName() :
                             declaration.getNamespace().getNamespaceString() + "::" + declaration.getName();
                         boolean named = !declaration.getName().matches("(?:FUN_|sub_)[0-9a-fA-F]+");
-                        if (named && rename(function, name)) {
+                        if (named && rename(function, name, "match:registry")) {
                             registryRenamed++;
                         }
                         Signature signature = safeSignature(function, declaration);
@@ -136,6 +141,30 @@ public class ImportRecovery extends GhidraScript {
             audit.add(entry + "\tmatch registry\t" + symbol + "\t" + applied + "\t" + reason);
         }
 
+        int priorRenamed = 0;
+        for (JsonElement row : input.getAsJsonArray("labels")) {
+            monitor.checkCancelled();
+            JsonObject record = row.getAsJsonObject();
+            Address entry = address(record.get("address").getAsString());
+            String name = record.get("name").getAsString();
+            String evidence = record.get("source").getAsString();
+            Function function = getFunctionAt(entry);
+            boolean renamed = false;
+            if (function != null && !function.isExternal() && !function.isThunk() &&
+                    function.getSymbol().getSource() != SourceType.USER_DEFINED) {
+                renamed = rename(function, name, evidence);
+                if (function.getName(true).equals(name)) {
+                    nameEvidence.add(entry, name + "\t" + record.get("placeholder").getAsString() +
+                        "\t" + evidence);
+                }
+            }
+            if (renamed) {
+                priorRenamed++;
+            }
+            audit.add(entry + "\t" + evidence + "\t" + name + "\tfalse\t" +
+                (renamed ? "renamed" : "already named, missing, thunk, or protected"));
+        }
+
         Files.write(output.resolve("import.tsv"), audit);
         int slots = applySteamSessionLayout(layoutExample);
         Map<Address, String> after = decompile(samples);
@@ -155,6 +184,7 @@ public class ImportRecovery extends GhidraScript {
             "Seed: " + seed,
             "RPC names newly applied: " + rpcRenamed + " / " + input.getAsJsonArray("rpc").size(),
             "Registry names newly applied: " + registryRenamed,
+            "Existing labels reapplied: " + priorRenamed,
             "Registry signatures applied: " + typed.size() + " / " + matched.size(),
             "SteamSession vtable slots typed: " + slots,
             "Eligible unfinished callers sampled: " + callers.size(),
@@ -179,21 +209,24 @@ public class ImportRecovery extends GhidraScript {
         return function;
     }
 
-    private boolean rename(Function function, String qualified) throws Exception {
+    private boolean rename(Function function, String qualified, String evidence) throws Exception {
         int scope = qualified.lastIndexOf("::");
-        if (scope < 0 || !qualified.matches("[A-Za-z_0-9]+(?:::[A-Za-z_0-9]+)+")) {
+        if (!qualified.matches("(?:[A-Za-z_0-9]+::)*~?[A-Za-z_0-9]+") ||
+                (scope < 0 && !evidence.equals("string:suggestion"))) {
             return false;
         }
-        String name = qualified.substring(scope + 2);
-        if (!function.getName().startsWith("FUN_") &&
+        String name = scope < 0 ? qualified : qualified.substring(scope + 2);
+        boolean defaultThunk = evidence.equals("rpc:registration") && function.isThunk() &&
+            function.getSymbol().getSource() == SourceType.DEFAULT;
+        if (!defaultThunk && !function.getName().startsWith("FUN_") &&
                 !function.getName(true).equals(qualified)) {
             return false;
         }
         if (function.getName(true).equals(qualified) &&
-                function.getParentNamespace() instanceof GhidraClass) {
+                (scope < 0 || function.getParentNamespace() instanceof GhidraClass)) {
             return false;
         }
-        String[] parts = qualified.substring(0, scope).split("::");
+        String[] parts = scope < 0 ? new String[0] : qualified.substring(0, scope).split("::");
         Namespace namespace = currentProgram.getGlobalNamespace();
         SymbolTable symbols = currentProgram.getSymbolTable();
         for (int i = 0; i < parts.length; i++) {
@@ -209,7 +242,9 @@ public class ImportRecovery extends GhidraScript {
             }
             namespace = child;
         }
+        String original = function.getName(true);
         function.getSymbol().setNameAndNamespace(name, namespace, RECOVERED);
+        nameEvidence.add(function.getEntryPoint(), qualified + "\t" + original + "\t" + evidence);
         return true;
     }
 

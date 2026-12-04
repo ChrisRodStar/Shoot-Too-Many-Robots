@@ -17,11 +17,12 @@ from __future__ import annotations
 import argparse
 import collections
 import json
+import os
 import re
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(os.environ.get("SMR_OUT") or Path(__file__).resolve().parents[1])
 DEFAULT_MODULE = "game"
 
 
@@ -93,7 +94,9 @@ def cmd_status(args):
     idxp = ROOT / "build" / args.module / "functions.jsonl"
     if idxp.is_file():
         print(f"index           {idxp}")
-    print(f"Ghidra project  <repo>/work/ghidra/game (smr / ShootManyRobots.exe)")
+    ghidra = Path(__file__).resolve().parents[2] / "work/ghidra"
+    project = "decompile" if (ghidra / "decompile/smr.gpr").is_file() else "game"
+    print(f"Ghidra project  <repo>/work/ghidra/{project} (smr / ShootManyRobots.exe)")
 
 
 def cmd_search(args):

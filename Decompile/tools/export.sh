@@ -6,7 +6,7 @@
 #   Decompile/tools/export.sh [module] [jobs]
 #
 # Environment overrides:
-#   SMR_GHIDRA_PROJECT   default <repo>/work/ghidra/game
+#   SMR_GHIDRA_PROJECT   default <repo>/work/ghidra/decompile if installed, else game
 #   SMR_PROJECT_NAME     default smr
 #   SMR_PROGRAM          default ShootManyRobots.exe
 #   SMR_OUT              default <repo>/Decompile
@@ -23,7 +23,11 @@ root="$(cd "$here/../.." && pwd)"
 module="${1:-game}"
 jobs="${2:-4}"
 
-project="${SMR_GHIDRA_PROJECT:-$root/work/ghidra/game}"
+default_project="$root/work/ghidra/game"
+if [[ "$module" == game && -f "$root/work/ghidra/decompile/smr.gpr" ]]; then
+  default_project="$root/work/ghidra/decompile"
+fi
+project="${SMR_GHIDRA_PROJECT:-$default_project}"
 project_name="${SMR_PROJECT_NAME:-smr}"
 program="${SMR_PROGRAM:-ShootManyRobots.exe}"
 out="${SMR_OUT:-$root/Decompile}"

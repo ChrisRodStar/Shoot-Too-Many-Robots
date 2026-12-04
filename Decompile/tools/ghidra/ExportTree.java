@@ -33,6 +33,7 @@ import ghidra.program.model.data.StringDataInstance;
 import ghidra.program.model.listing.*;
 import ghidra.program.model.symbol.Reference;
 import ghidra.program.model.symbol.ReferenceManager;
+import ghidra.program.model.util.StringPropertyMap;
 
 public class ExportTree extends GhidraScript {
 
@@ -159,6 +160,8 @@ public class ExportTree extends GhidraScript {
         }
 
         Listing listing = currentProgram.getListing();
+        StringPropertyMap nameEvidence =
+            currentProgram.getUsrPropertyManager().getStringPropertyMap("SMR name evidence");
         ReferenceManager refs = currentProgram.getReferenceManager();
         long t0 = System.currentTimeMillis();
         int doneBanks = 0, doneFuncs = 0, failed = 0;
@@ -234,8 +237,16 @@ public class ExportTree extends GhidraScript {
                         .append("\",\"region\":\"").append(esc(region))
                         .append("\",\"source\":\"").append(esc(source))
                         .append("\",\"decompiled\":").append(ok)
-                        .append(",\"signature\":\"").append(esc(sig))
-                        .append("\",\"calls\":[");
+                        .append(",\"signature\":\"").append(esc(sig)).append('"');
+                    String evidence = nameEvidence == null ? null : nameEvidence.getString(f.getEntryPoint());
+                    if (evidence != null) {
+                        String[] parts = evidence.split("\t", 3);
+                        if (parts.length == 3 && parts[0].equals(name)) {
+                            meta.append(",\"placeholder\":\"").append(esc(parts[1]))
+                                .append("\",\"name_source\":\"").append(esc(parts[2])).append('"');
+                        }
+                    }
+                    meta.append(",\"calls\":[");
                     for (int k = 0; k < calls.size(); k++) {
                         if (k > 0) meta.append(',');
                         meta.append('"').append(calls.get(k)).append('"');
@@ -267,11 +278,11 @@ public class ExportTree extends GhidraScript {
 
         println(String.format("ExportTree[%s]: %d banks, %d functions, %d failed -> %s",
             module, doneBanks, doneFuncs, failed, outDir));
-        if (shardK == 0 && shardN == 1) merge(metaDir, buildDir);
+        if (shardK == 0 && shardN == 1) merge(metaDir, buildDir, nameEvidence != null);
     }
 
     /** Merge per-bank metadata into the stable index files. */
-    private void merge(File metaDir, File buildDir) throws IOException {
+    private void merge(File metaDir, File buildDir, boolean writeNameAudit) throws IOException {
         File[] metas = metaDir.listFiles((d, n) -> n.endsWith(".jsonl"));
         if (metas == null) return;
         Arrays.sort(metas);
@@ -280,6 +291,7 @@ public class ExportTree extends GhidraScript {
         File protos = new File(buildDir, "prototypes.h");
         File syms = new File(buildDir, "symbols.csv");
         File strs = new File(buildDir, "strings.tsv");
+        File names = new File(buildDir, "names_applied.csv");
         int count = 0, bad = 0;
 
         try (BufferedWriter wf = new BufferedWriter(new OutputStreamWriter(
@@ -289,13 +301,16 @@ public class ExportTree extends GhidraScript {
              PrintWriter ws = new PrintWriter(new OutputStreamWriter(
                  new FileOutputStream(syms), StandardCharsets.UTF_8));
              PrintWriter wt = new PrintWriter(new OutputStreamWriter(
-                 new FileOutputStream(strs), StandardCharsets.UTF_8))) {
+                 new FileOutputStream(strs), StandardCharsets.UTF_8));
+             PrintWriter wn = writeNameAudit ?
+                 new PrintWriter(Files.newBufferedWriter(names.toPath(), StandardCharsets.UTF_8)) : null) {
 
             wp.println("/* Prototypes as recovered by the Ghidra decompiler. */");
             wp.println("#pragma once");
             wp.println("#include \"smr_ghidra_types.h\"\n");
             ws.println("address,size,name,source,decompiled");
             wt.println("# address\tname\tstrings");
+            if (wn != null) wn.println("address,placeholder,name,source");
 
             for (File m : metas) {
                 for (String line : Files.readAllLines(m.toPath(), StandardCharsets.UTF_8)) {
@@ -318,6 +333,10 @@ public class ExportTree extends GhidraScript {
                     boolean ok = o.get("decompiled").getAsBoolean();
                     if (!ok) bad++;
                     ws.println(addr + "," + size + "," + csv(name) + "," + csv(source) + "," + ok);
+                    if (wn != null && o.has("placeholder") && o.has("name_source")) {
+                        wn.println(addr + "," + csv(o.get("placeholder").getAsString()) + "," +
+                            csv(name) + "," + csv(o.get("name_source").getAsString()));
+                    }
                     if (!sig.isEmpty()) {
                         wp.println(sig.endsWith(";") ? sig : sig + ";");
                     }

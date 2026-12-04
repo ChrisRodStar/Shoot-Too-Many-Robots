@@ -149,15 +149,19 @@ name      GWaitable::Wait
 
 ```sh
 python3 Decompile/tools/match/verify.py
-python3 Decompile/tools/ghidra_feedback.py --export
+python3 Decompile/tools/ghidra_feedback.py --install
 ```
 
-Close the baseline Ghidra project before copying it. The script creates a fresh
-`work/ghidra-feedback-*/project/smr.gpr`, checks the imported executable's
-fingerprint and x86 image base, and applies metadata from the match registry and
-the [RPC registration name map](config/ghidra_rpc_names.csv). The baseline
-project and the existing generated tree stay in their original locations.
-Use `--names path/to/names_applied.csv` to supply a newer naming audit.
+Close both Ghidra projects before refreshing. The script
+copies the baseline project, checks the executable fingerprint and x86 image
+base, and applies the match registry, the
+[RPC registration name map](config/ghidra_rpc_names.csv), and existing exported
+labels. It stages the full game export, checks coverage and the byte-match
+registry, then replaces the active generated files. Open the active annotated
+project at `work/ghidra/decompile/smr.gpr`. The recompilation tools and future
+imports use the baseline at `work/ghidra/game/smr.gpr`.
+Use `--names path/to/names_applied.csv` for newer RPC evidence or `--labels`
+with an audit to replace the saved input for existing labels.
 
 The importer uses supported MSVC prototypes for scalar and pointer types,
 preserves Ghidra's protected signatures, and records each import result in
@@ -170,13 +174,15 @@ The report compares a seeded random sample of up to 128 unfinished direct
 callers. It saves the first changed caller in that shuffled sample and a
 separate SteamSession example. A fresh read-only headless process checks that
 the saved project reproduces both outputs. Pass `--seed` to repeat the
-selection. With `--export`, the same run also writes the full C tree and index
-under the run's `export/` directory.
+selection. Installed runs save the comparison and provenance under
+`work/ghidra/decompile/report/`. Use `--export` for a standalone export
+under `work/ghidra-feedback-*/export/`.
 
 ## How it works
 
-1. The parent project's Ghidra analysis (`work/ghidra/game`, program `smr`) is
-   opened **read-only**.
+1. The annotated Ghidra project (`work/ghidra/decompile`, program `smr`) is
+   opened **read-only**. Before the first refresh, the exporter uses
+   `work/ghidra/game`.
 2. `ExportTree.java` decompiles each function and writes it to an address-range
    bank, together with a JSON record of callees and referenced strings.
 3. A final single pass merges the per-bank records into the indexes and
