@@ -28,21 +28,6 @@ def pcode_entry(address: int) -> dict:
         return json.loads(handle.readline())
 
 
-def recovered_functions(addresses: set[int]) -> dict[int, dict]:
-    if not common.DECOMPILE_INDEX.is_file():
-        return {}
-    functions = {}
-    with common.DECOMPILE_INDEX.open(encoding="utf-8") as stream:
-        for line in stream:
-            record = json.loads(line)
-            entry = int(record["addr"], 16)
-            if entry in addresses:
-                functions[entry] = record
-            if len(functions) == len(addresses):
-                break
-    return functions
-
-
 def generated_source(variant: str, address: int) -> tuple[Path | None, str]:
     generated = common.VARIANTS[variant]["generated"]
     files, _ = verify.tu_manifest(variant, generated)
@@ -96,7 +81,7 @@ def main(argv=None):
             if opc == "CALL" and inputs and inputs[0] and inputs[0][0] in ("ram", "const"):
                 calls.append(inputs[0][1])
 
-    recovered = recovered_functions({address, *calls})
+    recovered = common.recovered_functions({address, *calls})
     record = recovered.get(address, {})
     pcode_name = fn.get("name", "?")
     name = record.get("name", pcode_name)

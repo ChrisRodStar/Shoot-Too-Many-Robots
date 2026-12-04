@@ -31,8 +31,8 @@ from pathlib import Path
 from . import common, verify
 
 SCRIPTS = {
-    "tutorial": common.ROOT / "scripts" / "smr-tutorial.script",
-    "title": common.ROOT / "scripts" / "smr-title.script",
+    "tutorial": common.CONFIG / "input" / "tutorial.script",
+    "title": common.CONFIG / "input" / "title.script",
 }
 
 MODE_ENV = {

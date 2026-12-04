@@ -27,11 +27,14 @@ UPSTREAM = RUNTIME / "upstream" / "recomp"
 HOST = UPSTREAM / "host"
 LOCAL_HOST = ROOT / "src" / "host"
 CONFIG = ROOT / "config"
+ENTRY_CONFIG = CONFIG / "entries"
+VALIDATION = ROOT / "tools" / "validation"
 # Shared read-only guest inputs and P-code exports. Override per worktree with
 # SMR_DATA_ROOT; writable generated/build state always stays under the checkout's work/.
 DATA = Path(os.environ.get("SMR_DATA_ROOT", str(WORK))).expanduser()
 INPUTS = DATA / "inputs"
-LOGS = ROOT / "logs"
+LOGS = WORK / "logs" / "recomp"
+LEGACY_LOGS = ROOT / "logs"
 GHIDRA = WORK / "ghidra"
 GENERATED = WORK / "generated"
 BUILD = WORK / "build"
@@ -44,7 +47,7 @@ EXE = INPUTS / "exe" / "ShootManyRobots.exe"
 PCODE = DATA / "pcode" / "smr-fixed.jsonl"
 REGS = DATA / "pcode" / "smr-fixed.jsonl.regs.json"
 DIFFTEST = RUNTIME / "tools" / "differential" / "difftest.py"
-DIFFTEST_FULL = ROOT / "tools" / "recomp" / "difftest_full.py"
+DIFFTEST_FULL = VALIDATION / "difftest_full_memory.py"
 STARTUP_PROBE = ROOT / "scripts" / "startup-probe"
 
 VARIANTS = {
@@ -162,6 +165,21 @@ def save_json(path: Path, data):
         tmp.replace(path)
     finally:
         tmp.unlink(missing_ok=True)
+
+
+def recovered_functions(addresses: set[int]) -> dict[int, dict]:
+    if not DECOMPILE_INDEX.is_file():
+        return {}
+    functions = {}
+    with DECOMPILE_INDEX.open(encoding="utf-8") as stream:
+        for line in stream:
+            record = json.loads(line)
+            entry = int(record["addr"], 16)
+            if entry in addresses:
+                functions[entry] = record
+            if len(functions) == len(addresses):
+                break
+    return functions
 
 
 def display_path(path: Path) -> str:

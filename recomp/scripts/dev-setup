@@ -29,7 +29,7 @@ if [[ ! -d "$data" ]]; then
     exit 2
 fi
 
-mkdir -p "$work/build" "$work/run" "$work/dev" "$project/logs"
+mkdir -p "$work/build" "$work/run" "$work/dev" "$work/logs/recomp"
 data_real="$(cd "$data" && pwd -P)"
 data="$data_real"
 work_real="$(cd "$work" && pwd -P)"

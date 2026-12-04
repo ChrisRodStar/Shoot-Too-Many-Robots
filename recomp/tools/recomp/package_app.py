@@ -19,7 +19,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 WORK = ROOT.parent / 'work'
 RUNTIME = ROOT / 'vendor/macos-runtime'
 APP_NAME = 'Shoot Too Many Robots'

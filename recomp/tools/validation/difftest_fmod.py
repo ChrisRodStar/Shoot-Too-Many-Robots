@@ -79,6 +79,7 @@ def fmod_event_cases(case):
 
 
 def main():
+    REPORTS.mkdir(parents=True, exist_ok=True)
     fixtures = REPORTS
     commands = []
     reports = {}
@@ -102,7 +103,7 @@ def main():
             "entries": entries}))
         report = fixtures / f"{name}-diff.json"
         reports[name] = (report, set(entries))
-        commands.append([sys.executable, str(ROOT / "tools/recomp/difftest_full.py"),
+        commands.append([sys.executable, str(Path(__file__).with_name("difftest_full_memory.py")),
                          str(project / meta["executable"]),
                          str(WORK / "build/window-host-full/libfnv-differential.dylib"),
                          str(project / "functions.jsonl.regs.json"), str(report),

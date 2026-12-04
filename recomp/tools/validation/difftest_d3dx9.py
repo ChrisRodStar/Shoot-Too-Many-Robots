@@ -18,6 +18,7 @@ def write(address, fmt, *values):
 
 
 def main():
+    REPORTS.mkdir(parents=True, exist_ok=True)
     entries = {}
 
     def case(entry, args, *memory):
@@ -50,7 +51,7 @@ def main():
         "executable_sha256": "8f28dcef5d6f8ccb8b9d040c3a93281f8c28d631a40a2e2e6b77044af0ed333b",
         "entries": entries}))
     report = REPORTS / "d3dx9-diff.json"
-    subprocess.run([sys.executable, str(ROOT / "tools/recomp/difftest_full.py"),
+    subprocess.run([sys.executable, str(Path(__file__).with_name("difftest_full_memory.py")),
                     PROJECT / "d3dx9_43.dll", WORK / "build/window-host-full/libfnv-differential.dylib",
                     PROJECT / "functions.jsonl.regs.json", report, "--jobs", "2", "--trials", "4",
                     "--fixtures", fixtures, "--only", ",".join(entries)], check=True)

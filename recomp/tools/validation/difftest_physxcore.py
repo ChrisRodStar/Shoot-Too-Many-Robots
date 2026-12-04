@@ -19,6 +19,7 @@ def write(address, fmt, *values):
 
 
 def main():
+    REPORTS.mkdir(parents=True, exist_ok=True)
     entries = {}
 
     def case(entry, *memory, registers=None):
@@ -69,7 +70,7 @@ def main():
     if not dylib.is_file():
         raise SystemExit(f"missing {dylib}; build the merged full host first")
     report = REPORTS / "physxcore-diff.json"
-    subprocess.run([sys.executable, str(ROOT / "tools/recomp/difftest_full.py"),
+    subprocess.run([sys.executable, str(Path(__file__).with_name("difftest_full_memory.py")),
                     PROJECT / "PhysXCore.dll", dylib,
                     PROJECT / "functions.jsonl.regs.json", report, "--jobs", "2",
                     "--trials", "4", "--fixtures", fixtures,

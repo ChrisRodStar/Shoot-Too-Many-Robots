@@ -46,15 +46,20 @@ def last_run() -> tuple[dict, Path | None, bool]:
     if data:
         log = Path(data["log"]) if data.get("log") else None
         if log and not log.is_absolute():
-            # Older reports used paths relative to recomp/.
+            # Earlier reports stored either logs/ or recomp/logs/.
             log = (common.ROOT if log.parts[0] == "logs" else common.REPO) / log
+        if log and log.parent == common.LEGACY_LOGS and not log.is_file():
+            log = common.LOGS / log.name
+        if log:
+            data["log"] = common.display_path(log)
         return data, log, False
-    logs = sorted(common.LOGS.glob("window*-startup.log"), key=lambda p: p.stat().st_mtime, reverse=True)
+    dirs = (common.LOGS, common.LEGACY_LOGS)
+    logs = [p for directory in dirs for p in directory.glob("window*-startup.log")]
     if not logs:
-        logs = sorted(common.LOGS.glob("native*-startup.log"), key=lambda p: p.stat().st_mtime, reverse=True)
+        logs = [p for directory in dirs for p in directory.glob("native*-startup.log")]
     if not logs:
         return {}, None, False
-    log = logs[0]
+    log = max(logs, key=lambda p: p.stat().st_mtime)
     parsed = common.parse_log(log.read_text(errors="replace"))
     parsed.update(
         {
@@ -189,6 +194,8 @@ def main(argv=None):
 
     # The full build is the reference for what is still missing from the game image.
     full_log = common.LOGS / "window-full-startup.log"
+    if not full_log.is_file():
+        full_log = common.LEGACY_LOGS / full_log.name
     full_gaps = []
     if full_log.is_file() and (not run_log or full_log.resolve() != run_log.resolve()):
         full_gaps = common.parse_log(full_log.read_text(errors="replace")).get("fallback_exe") or []

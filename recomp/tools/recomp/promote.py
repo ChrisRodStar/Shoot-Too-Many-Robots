@@ -30,7 +30,7 @@ import subprocess
 import time
 from pathlib import Path
 
-from . import common, run, verify
+from . import common, run, status, verify
 
 SUBSET = common.DEV / "smr-entrypoints.jsonl"
 EMIT = common.RUNTIME / "tools" / "translate" / "emit.py"
@@ -83,13 +83,11 @@ def load_entry_set() -> set[int]:
         return {int(a) for a in data["addresses"]}
     if SUBSET.is_file():
         return {json.loads(line)["entry"] for line in SUBSET.open()}
-    return set()
-
-
-def pcode_entries() -> set[int]:
-    from . import status
-
-    return set(status.pcode_index())
+    addresses = common.table_addresses(common.VARIANTS["entry"]["generated"])
+    if addresses:
+        return set(addresses)
+    baseline = common.load_json(common.ENTRY_CONFIG / "startup-set.json", {}) or {}
+    return {int(a) for a in baseline.get("addresses", [])}
 
 
 def closure(roots: set[int], calls: dict[int, list[int]], known: set[int], limit: int) -> set[int]:
@@ -110,12 +108,8 @@ def closure(roots: set[int], calls: dict[int, list[int]], known: set[int], limit
 STATE_FILES = ("entry-set.json", "smr-entrypoints.jsonl", "smr-entrypoints.jsonl.userops.json")
 
 
-def state_path(name: str) -> Path:
-    return (common.DEV if name == "entry-set.json" else common.WORK) / name
-
-
 def backup_state(generated: Path) -> Path | None:
-    if not (generated / "table.c").is_file() and not any(state_path(n).is_file() for n in STATE_FILES):
+    if not (generated / "table.c").is_file() and not any((common.DEV / n).is_file() for n in STATE_FILES):
         return None
     backups = common.ensure_dev() / "backups"
     backups.mkdir(parents=True, exist_ok=True)
@@ -125,7 +119,7 @@ def backup_state(generated: Path) -> Path | None:
     if (generated / "table.c").is_file():
         shutil.copytree(generated, target / "generated", dirs_exist_ok=True)
     for name in STATE_FILES:
-        source = state_path(name)
+        source = common.DEV / name
         exists[name] = source.is_file()
         if source.is_file():
             shutil.copy2(source, target / name)
@@ -146,7 +140,7 @@ def restore_state(backup: Path, generated: Path):
         shutil.copytree(backup / "generated", generated)
     exists = common.load_json(backup / "manifest.json", {}) or {}
     for name in STATE_FILES:
-        destination = state_path(name)
+        destination = common.DEV / name
         if exists.get(name):
             shutil.copy2(backup / name, destination)
         elif destination.exists():
@@ -276,7 +270,8 @@ def main(argv=None):
         if not requested:
             common.fail("no game.exe fallbacks in work/dev/last-run.json")
 
-    known = pcode_entries()
+    offsets = status.pcode_index()
+    known = set(offsets)
     outside = sorted(a for a in requested if not in_game(a))
     unexported = sorted(a for a in requested if in_game(a) and a not in known)
     roots = {a for a in requested if in_game(a) and a in known}
@@ -303,19 +298,15 @@ def main(argv=None):
         print()
         return 0
 
-    names = {}
-    preview = sorted(add)
     if args.dry_run:
+        recovered = common.recovered_functions(add)
         with common.PCODE.open("rb") as handle:
-            wanted = set(preview)
-            for line in handle:
-                if not line.startswith(b'{"entry":'):
-                    continue
-                fn = json.loads(line)
-                if fn["entry"] in wanted:
-                    names[fn["entry"]] = fn.get("name", "?")
-        for address in preview:
-            print(f"    + 0x{address:<8x} {names.get(address, '')}")
+            for address in sorted(add):
+                name = recovered.get(address, {}).get("name")
+                if not name:
+                    handle.seek(offsets[address])
+                    name = json.loads(handle.readline()).get("name", "")
+                print(f"    + 0x{address:<8x} {name}")
         print()
         print(f"  would add     {len(add)} function(s), {len(current)} -> {len(current | add)}")
         print()

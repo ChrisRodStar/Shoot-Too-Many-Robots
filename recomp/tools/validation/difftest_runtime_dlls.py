@@ -8,7 +8,7 @@ deterministic seed; the string/CRT helpers read the harness scratch heap.
 
 Run after a --full build:
 
-    .venv/bin/python tools/recomp/difftest_remaining_dlls.py
+    recomp/.venv/bin/python recomp/tools/validation/difftest_runtime_dlls.py
 """
 from __future__ import annotations
 
@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parents[2]
 WORK = ROOT.parent / "work"
 DYLD = WORK / "build" / "window-host-full" / "libfnv-differential.dylib"
 REPORTS = WORK / "reports"
-DIFFTEST = ROOT / "tools" / "recomp" / "difftest_full.py"
+DIFFTEST = Path(__file__).with_name("difftest_full_memory.py")
 
 # (module, dll in its Ghidra project, {entry: description})
 MODULES = [
@@ -116,7 +116,7 @@ def main() -> int:
             sys.executable, str(DIFFTEST), str(dll), str(DYLD), str(regs), str(report),
             "--jobs", "2", "--trials", "4", "--only", ",".join(hex(e) for e in entries),
         ]
-        # difftest_full exits non-zero on flags-only as well; inspect the report instead.
+        # difftest_full_memory exits non-zero on flags-only as well; inspect the report instead.
         subprocess.run(command, check=False)
         results = json.loads(report.read_text())["results"]
         covered = {result["entry"] for result in results}

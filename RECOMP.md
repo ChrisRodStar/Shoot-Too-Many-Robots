@@ -50,7 +50,7 @@ ShootManyRobots.exe (x86 PE)
 
 ### Repository Layout
 
-Tracked source, config, and tools are strictly separated from large/generated local artifacts (`work/` and `recomp/logs/`, both git-ignored).
+Tracked source, configuration, and tools live in `recomp/`. Local inputs and build, run, and log artifacts live in the ignored `work/` directory.
 
 | Path | Role |
 | --- | --- |
@@ -59,13 +59,14 @@ Tracked source, config, and tools are strictly separated from large/generated lo
 | [`recomp/vendor/recompiler/`](recomp/vendor/recompiler/) | Pinned x86 P-code exporter and C emitter (`emit.py`) |
 | [`recomp/tools/recomp/`](recomp/tools/recomp/) | Python CLI backing `./recomp/scripts/recomp` (build, run, differential verify, explain, promote, doctor) |
 | [`recomp/tools/assets/`](recomp/tools/assets/) | SAR v3 extractor and local Next.js asset viewer |
-| [`recomp/tools/ghidra/scripts/`](recomp/tools/ghidra/scripts/) | Ghidra headless analysis and P-code export scripts (`DumpPcode.java`, `FixSplitEntry.java`, etc.) |
-| [`recomp/scripts/`](recomp/scripts/) | Entry points (`recomp`, `startup-probe`, `dev-setup`) and deterministic input scripts (`smr-title.script`, `smr-tutorial.script`) |
-| [`recomp/config/`](recomp/config/) | Curated small inputs (`guest-manifest.json`, `entry-set.json`, `smr-extra-entries.json`, `learned-entries.txt`) |
-| [`recomp/patches/`](recomp/patches/) | Reusable upstream reference deltas (`pe-image-base.patch`, `recompiler-mmx-sse.patch`) |
+| [`recomp/tools/ghidra/`](recomp/tools/ghidra/) | Ghidra headless analysis and P-code export scripts (`DumpPcode.java`, `FixSplitEntry.java`, etc.) |
+| [`recomp/tools/validation/`](recomp/tools/validation/) | Standalone game and middleware differential checks and frame validation |
+| [`recomp/scripts/`](recomp/scripts/) | Executable entry points for setup, build, launch, DLL lifting, and packaging |
+| [`recomp/config/`](recomp/config/) | Guest manifest, startup input sequences under `input/`, and entry seeds under `entries/` |
+| [`recomp/vendor/patches/`](recomp/vendor/patches/) | Reference patches for the vendored components |
 | [`AGENTS.md`](AGENTS.md) | Agent handoff: status heartbeat, decompilation rules, dashboard contract |
 | `work/` *(ignored)* | Local workspace — guest inputs, P-code, Ghidra projects, generated C, builds, reports, runtime scratch, extracted assets, and packaged app. See [the work layout](#work-directory-layout) |
-| `recomp/logs/` *(ignored)* | Build and runtime logs (`window-full-startup.log`, `window-startup.log`, `native-startup.log`) |
+| `work/logs/recomp/` *(ignored)* | Build and runtime logs (`window-full-startup.log`, `window-startup.log`, `native-startup.log`) |
 
 ### Work Directory Layout
 
@@ -82,6 +83,7 @@ work/
 ├── run/                 frame captures, per-probe diagnostics and runtime user data
 ├── dist/                packaged app output
 ├── reports/             standalone differential fixtures and reports
+├── logs/recomp/         build and runtime logs
 ├── assets/              extracted SAR content and art experiments
 ├── toolchains/          MSVC 2008 for the byte-match verifier
 ├── match/               object cache for byte matching
@@ -196,12 +198,21 @@ First verify your local toolchain and game data under `work/`:
 
 | Mode | Command | Notes |
 | --- | --- | --- |
-| Full windowed Metal | `SMR_FULL=1 SMR_WINDOW=1 ./recomp/scripts/startup-probe` | Runs all 50,203 native functions in a live window; logs to `recomp/logs/window-full-startup.log` |
+| Full windowed Metal | `SMR_FULL=1 SMR_WINDOW=1 ./recomp/scripts/startup-probe` | Runs all 50,203 native functions in a live window; logs to `work/logs/recomp/window-full-startup.log` |
 | Entry-subset windowed | `SMR_WINDOW=1 ./recomp/scripts/startup-probe` | Fast-build 189-entry startup subset with Unicorn fallback |
 | Offscreen first-frame | `SMR_METAL=1 ./recomp/scripts/startup-probe` | Stops after first D3D9 `Present` and saves `work/run/frames/frame_1.png` |
-| Headless diagnostics | `./recomp/scripts/startup-probe` | No GPU/window; logs to `recomp/logs/native-startup.log` |
+| Headless diagnostics | `./recomp/scripts/startup-probe` | No GPU/window; logs to `work/logs/recomp/native-startup.log` |
 
 Useful environment flags: `SMR_BUILD_ONLY=1` (compile without launching), `SMR_TRACE=1` (Win32 API trace), `FNV_DUMP_FRAMES=1,60,300` (dump specific frame numbers), `SMR_CONTINUE=1` / `SMR_PROBE_SECONDS=60` (headless runs).
+
+### File Naming
+
+Use hyphenated names for shell entry points and configuration, snake_case
+for Python and native source files, and Java class names for Ghidra scripts.
+Keep DLL entry seeds in `config/entries/modules/<module>.txt` using the same
+module key as `work/ghidra/<module>/` and `work/generated/<module>/`.
+Place recorded input sequences in `config/input/` and validation scripts
+in `tools/validation/`.
 
 ### Working with Git Worktrees
 
@@ -257,25 +268,25 @@ export JAVA_HOME="$(brew --prefix openjdk@25)/libexec/openjdk.jdk/Contents/Home"
 headless="$(brew --prefix ghidra)/libexec/support/analyzeHeadless"
 
 "$headless" "$PWD/work/ghidra/game" smr -process ShootManyRobots.exe -noanalysis \
-  -scriptPath "$PWD/recomp/tools/ghidra/scripts" \
+  -scriptPath "$PWD/recomp/tools/ghidra" \
   -postScript FixSplitEntry.java 0x626770:0x626772
 
 "$headless" "$PWD/work/ghidra/game" smr -process ShootManyRobots.exe -noanalysis -readOnly \
-  -scriptPath "$PWD/recomp/tools/ghidra/scripts" \
+  -scriptPath "$PWD/recomp/tools/ghidra" \
   -postScript DumpPcode.java "$PWD/work/pcode/smr-fixed.jsonl" all
 
 recomp/.venv/bin/python recomp/vendor/recompiler/recomp/emit.py work/pcode/smr-fixed.jsonl work/generated/game \
-  --extra recomp/config/smr-extra-entries.json
+  --extra recomp/config/entries/game-extra.json
 ```
 
-Keep `--extra recomp/config/smr-extra-entries.json` so re-emission preserves the `3,739` recovered secondary entries.
+Keep `--extra recomp/config/entries/game-extra.json` so re-emission preserves the `3,739` recovered secondary entries.
 
 </details>
 
 <details>
 <summary><strong>Middleware Probe (<code>PhysXLoader.dll</code>)</strong></summary>
 
-Early validation extracted 33 leaf functions from `PhysXLoader.dll` (`0x10000000` image base, requiring [`recomp/patches/pe-image-base.patch`](recomp/patches/pe-image-base.patch)) and verified them against Unicorn (`10` pass, `15` flags-only, `8` untestable, `0` real mismatches):
+Early validation extracted 33 leaf functions from `PhysXLoader.dll` (`0x10000000` image base, requiring [`recomp/vendor/patches/pe-image-base.patch`](recomp/vendor/patches/pe-image-base.patch)) and verified them against Unicorn (`10` pass, `15` flags-only, `8` untestable, `0` real mismatches):
 
 ```sh
 set -e
@@ -290,7 +301,7 @@ export JAVA_HOME="$(brew --prefix openjdk@25)/libexec/openjdk.jdk/Contents/Home"
 headless="$(brew --prefix ghidra)/libexec/support/analyzeHeadless"
 mkdir -p "$work/ghidra/middleware" "$work/reports"
 "$headless" "$work/ghidra/middleware" middleware -import "$dll" -overwrite \
-  -analysisTimeoutPerFile 120 -scriptPath "$PWD/recomp/tools/ghidra/scripts" \
+  -analysisTimeoutPerFile 120 -scriptPath "$PWD/recomp/tools/ghidra" \
   -postScript DumpPcode.java "$work/pcode/physx-leaf.jsonl" leaf
 
 "$python" "$repo/recomp/emit.py" "$work/pcode/physx-leaf.jsonl" "$work/generated/physx"

@@ -35,7 +35,7 @@ ShootManyRobots.exe (x86 PE)
 | `recomp/` | Host runtime, emitter, scripts, config and patches. Runs the game. |
 | `Decompile/` | Unit-first decompilation, verifier, standards and dashboard. |
 | `work/` | Local inputs, toolchains, caches and generated data. Git-ignored. |
-| `recomp/logs/` | Build and runtime logs. Git-ignored. |
+| `work/logs/recomp/` | Build and runtime logs. Git-ignored. |
 | `RECOMP.md` | Long-form recompilation notes: work layout, assets, commands. |
 | `AGENTS.md` | Agent handoff and the unit-first workflow rules. |
 
