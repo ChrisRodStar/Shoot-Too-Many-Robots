@@ -4,7 +4,7 @@
  * is byte-verified against the retail image.
  */
 
-#include "rebuild/online/SteamPlatformContent.h"
+#include "rebuild/online/steam/SteamPlatformContent.h"
 
 extern "C" SPCApp *g_spcApp;            /* 0x00af2418 */
 extern "C" SPCPathMgr *g_spcPathMgr;    /* 0x00c0eae0 */

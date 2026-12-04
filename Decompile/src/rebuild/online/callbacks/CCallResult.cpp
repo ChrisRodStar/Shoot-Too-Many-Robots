@@ -1,4 +1,4 @@
-#include "rebuild/online/CCallResult.h"
+#include "rebuild/online/callbacks/CCallResult.h"
 
 template <typename Owner, typename Event>
 void CCallResult<Owner, Event>::vfunc_00(Event *event, bool failed, SteamCallHandle call) {

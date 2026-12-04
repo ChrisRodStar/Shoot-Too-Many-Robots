@@ -4,7 +4,7 @@
  * is byte-verified against the retail image.
  */
 
-#include "rebuild/online/SessionInterface.h"
+#include "rebuild/online/matchmaking/SessionInterface.h"
 
 /* Global pointers and RPC descriptors bound by relocation. */
 extern "C" void *g_af298c;              /* 0x00af298c: profile manager singleton */

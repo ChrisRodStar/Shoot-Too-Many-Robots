@@ -4,7 +4,7 @@
  * is byte-verified against the retail image.
  */
 
-#include "rebuild/online/SteamLeaderboardManager.h"
+#include "rebuild/online/leaderboards/SteamLeaderboardManager.h"
 
 void SteamLeaderboardManager::vfunc_01(int unused) {
     (void)unused;

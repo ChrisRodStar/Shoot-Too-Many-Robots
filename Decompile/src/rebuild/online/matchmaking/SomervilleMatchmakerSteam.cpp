@@ -4,7 +4,7 @@
  * is byte-verified against the retail image.
  */
 
-#include "rebuild/online/SomervilleMatchmakerSteam.h"
+#include "rebuild/online/matchmaking/SomervilleMatchmakerSteam.h"
 
 SomervilleMatchmakerSteam::~SomervilleMatchmakerSteam() {
     vfunc_03();

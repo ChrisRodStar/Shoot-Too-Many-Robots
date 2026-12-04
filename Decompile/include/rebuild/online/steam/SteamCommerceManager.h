@@ -1,6 +1,6 @@
 #pragma once
 
-#include "rebuild/online/CommerceManager.h"
+#include "rebuild/online/commerce/CommerceManager.h"
 
 /* SteamCommerceManager: the Steam commerce backend.
  *

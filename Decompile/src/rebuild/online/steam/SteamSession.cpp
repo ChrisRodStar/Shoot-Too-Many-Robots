@@ -4,11 +4,11 @@
  * is byte-verified against the retail image.
  */
 
-#include "rebuild/online/SteamSession.h"
-#include "rebuild/online/SessionInterface.h"
-#include "rebuild/online/SteamProfiles.h"
+#include "rebuild/online/steam/SteamSession.h"
+#include "rebuild/online/matchmaking/SessionInterface.h"
+#include "rebuild/online/steam/SteamProfiles.h"
 #include "rebuild/game/SomervilleGameApp.h"  /* AppString (real definition) */
-#include "rebuild/online/SteamCommerceManager.h"
+#include "rebuild/online/steam/SteamCommerceManager.h"
 #include <new>
 #include <string.h>
 

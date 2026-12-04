@@ -66,7 +66,7 @@
       "address": "0x00401290",
       "size": 31,
       "symbol": "?vfunc_00@SomervilleMatchmaker@@QAEPAV1@D@Z",
-      "source": "src/rebuild/online/SomervilleMatchmaker.cpp",
+      "source": "src/rebuild/online/matchmaking/SomervilleMatchmaker.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -74,7 +74,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "online/SomervilleMatchmaker.cpp",
+      "unit": "online/matchmaking/SomervilleMatchmaker.cpp",
       "relocations": {
         "??_7SomervilleMatchmaker@@6B@": "0x009ce260",
         "??3@YAXPAX@Z": "0x00821090"
@@ -84,7 +84,7 @@
       "address": "0x004012e0",
       "size": 7,
       "symbol": "?vfunc_02@SomervilleMatchmakerSteam@@UAEXXZ",
-      "source": "src/rebuild/online/SomervilleMatchmakerSteam.cpp",
+      "source": "src/rebuild/online/matchmaking/SomervilleMatchmakerSteam.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -93,13 +93,13 @@
         "/EHsc",
         "/IDecompile/include"
       ],
-      "unit": "online/SomervilleMatchmakerSteam.cpp"
+      "unit": "online/matchmaking/SomervilleMatchmakerSteam.cpp"
     },
     {
       "address": "0x004019f0",
       "size": 129,
       "symbol": "?vfunc_03@SomervilleMatchmakerSteam@@UAEXXZ",
-      "source": "src/rebuild/online/SomervilleMatchmakerSteam.cpp",
+      "source": "src/rebuild/online/matchmaking/SomervilleMatchmakerSteam.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -108,7 +108,7 @@
         "/EHsc",
         "/IDecompile/include"
       ],
-      "unit": "online/SomervilleMatchmakerSteam.cpp",
+      "unit": "online/matchmaking/SomervilleMatchmakerSteam.cpp",
       "relocations": {
         "?FUN_00401390@SomervilleMatchmakerSteam@@QAEXH@Z": "0x00401390",
         "_CMCopyRange24": "0x007230f0",
@@ -120,7 +120,7 @@
       "address": "0x00401a80",
       "size": 152,
       "symbol": "??1SomervilleMatchmakerSteam@@UAE@XZ",
-      "source": "src/rebuild/online/SomervilleMatchmakerSteam.cpp",
+      "source": "src/rebuild/online/matchmaking/SomervilleMatchmakerSteam.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -129,7 +129,7 @@
         "/EHsc",
         "/IDecompile/include"
       ],
-      "unit": "online/SomervilleMatchmakerSteam.cpp",
+      "unit": "online/matchmaking/SomervilleMatchmakerSteam.cpp",
       "relocations": {
         "__ehhandler$??1SomervilleMatchmakerSteam@@UAE@XZ": "0x00975885",
         "___security_cookie": "0x00ace428",
@@ -146,7 +146,7 @@
       "address": "0x00401ed0",
       "size": 30,
       "symbol": "?vfunc_01@SomervilleMatchmakerSteam@@UAEXH@Z",
-      "source": "src/rebuild/online/SomervilleMatchmakerSteam.cpp",
+      "source": "src/rebuild/online/matchmaking/SomervilleMatchmakerSteam.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -155,7 +155,7 @@
         "/EHsc",
         "/IDecompile/include"
       ],
-      "unit": "online/SomervilleMatchmakerSteam.cpp",
+      "unit": "online/matchmaking/SomervilleMatchmakerSteam.cpp",
       "relocations": {
         "?FUN_00401390@SomervilleMatchmakerSteam@@QAEXH@Z": "0x00401390",
         "?FUN_00401d10@SomervilleMatchmakerSteam@@QAEXXZ": "0x00401d10"
@@ -244,7 +244,7 @@
       "address": "0x00403430",
       "size": 30,
       "symbol": "?vfunc_00@SomervilleMatchmakerSteam@@QAEPAV1@D@Z",
-      "source": "src/rebuild/online/SomervilleMatchmakerSteam.cpp",
+      "source": "src/rebuild/online/matchmaking/SomervilleMatchmakerSteam.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -253,7 +253,7 @@
         "/EHsc",
         "/IDecompile/include"
       ],
-      "unit": "online/SomervilleMatchmakerSteam.cpp",
+      "unit": "online/matchmaking/SomervilleMatchmakerSteam.cpp",
       "relocations": {
         "??1SomervilleMatchmakerSteam@@UAE@XZ": "0x00401a80",
         "??3@YAXPAX@Z": "0x00821090"
@@ -2520,7 +2520,7 @@
       "address": "0x00517580",
       "size": 27,
       "symbol": "?vfunc_01@LeaderboardMenu@@QAEHH@Z",
-      "source": "src/rebuild/online/LeaderboardMenu.cpp",
+      "source": "src/rebuild/online/leaderboards/LeaderboardMenu.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -2528,13 +2528,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "online/LeaderboardMenu.cpp"
+      "unit": "online/leaderboards/LeaderboardMenu.cpp"
     },
     {
       "address": "0x005175a0",
       "size": 30,
       "symbol": "?vfunc_00@LeaderboardMenu@@QAEPAV1@D@Z",
-      "source": "src/rebuild/online/LeaderboardMenu.cpp",
+      "source": "src/rebuild/online/leaderboards/LeaderboardMenu.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -2542,7 +2542,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "online/LeaderboardMenu.cpp",
+      "unit": "online/leaderboards/LeaderboardMenu.cpp",
       "relocations": {
         "??1LeaderboardMenu@@QAE@XZ": "0x005169f0",
         "??3@YAXPAX@Z": "0x00821090"
@@ -6002,7 +6002,7 @@
       "address": "0x00610330",
       "size": 4,
       "symbol": "?vfunc_48@SessionInterface@@QAEHXZ",
-      "source": "src/rebuild/online/SessionInterface.cpp",
+      "source": "src/rebuild/online/matchmaking/SessionInterface.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -6010,7 +6010,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "online/SessionInterface.cpp",
+      "unit": "online/matchmaking/SessionInterface.cpp",
       "relocations": {
         "?FUN_00714f30@ColorFmt@@QAEHXZ": "0x00714f30",
         "?FUN_0071d9f0@SessionHelpers@@QAEXH@Z": "0x0071d9f0",
@@ -6349,7 +6349,7 @@
       "address": "0x00670330",
       "size": 6,
       "symbol": "?vfunc_02@?$CCallback@VSteamAchievementManager@@UUserStatsStored_t@@@@QAEHXZ",
-      "source": "src/rebuild/online/CCallback.cpp",
+      "source": "src/rebuild/online/callbacks/CCallback.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -6357,7 +6357,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "online/CCallback.cpp"
+      "unit": "online/callbacks/CCallback.cpp"
     },
     {
       "address": "0x00699d50",
@@ -6637,7 +6637,7 @@
       "address": "0x00722e90",
       "size": 16,
       "symbol": "?vfunc_04@CommerceManager@@QAEPAHH@Z",
-      "source": "src/rebuild/online/CommerceManager.cpp",
+      "source": "src/rebuild/online/commerce/CommerceManager.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -6645,13 +6645,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "online/CommerceManager.cpp"
+      "unit": "online/commerce/CommerceManager.cpp"
     },
     {
       "address": "0x00722ee0",
       "size": 30,
       "symbol": "?vfunc_12@CommerceManager@@QAE_NHHHHHH@Z",
-      "source": "src/rebuild/online/CommerceManager.cpp",
+      "source": "src/rebuild/online/commerce/CommerceManager.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -6659,7 +6659,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "online/CommerceManager.cpp",
+      "unit": "online/commerce/CommerceManager.cpp",
       "relocations": {
         "?method@CMSub@@QAEHPAH@Z": "0x00723320"
       }
@@ -6668,7 +6668,7 @@
       "address": "0x00722f00",
       "size": 71,
       "symbol": "?vfunc_06@CommerceManager@@QAEXH@Z",
-      "source": "src/rebuild/online/CommerceManager.cpp",
+      "source": "src/rebuild/online/commerce/CommerceManager.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -6676,7 +6676,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "online/CommerceManager.cpp",
+      "unit": "online/commerce/CommerceManager.cpp",
       "relocations": {
         "_CMCopyRange24": "0x007230f0"
       }
@@ -6685,7 +6685,7 @@
       "address": "0x00722fb0",
       "size": 79,
       "symbol": "?vfunc_11@CommerceManager@@QAEXUCMKey@@@Z",
-      "source": "src/rebuild/online/CommerceManager.cpp",
+      "source": "src/rebuild/online/commerce/CommerceManager.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -6693,7 +6693,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "online/CommerceManager.cpp",
+      "unit": "online/commerce/CommerceManager.cpp",
       "relocations": {
         "?insert@CMSub@@QAEXPAUCMKey@@PBU2@@Z": "0x00423f20"
       }
@@ -6702,7 +6702,7 @@
       "address": "0x007237a0",
       "size": 5,
       "symbol": "?vfunc_09@CommerceManager@@QAE_NHHHHHHHH@Z",
-      "source": "src/rebuild/online/CommerceManager.cpp",
+      "source": "src/rebuild/online/commerce/CommerceManager.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -6710,13 +6710,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "online/CommerceManager.cpp"
+      "unit": "online/commerce/CommerceManager.cpp"
     },
     {
       "address": "0x007237b0",
       "size": 4,
       "symbol": "?vfunc_17@CommerceManager@@QAEHXZ",
-      "source": "src/rebuild/online/CommerceManager.cpp",
+      "source": "src/rebuild/online/commerce/CommerceManager.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -6724,13 +6724,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "online/CommerceManager.cpp"
+      "unit": "online/commerce/CommerceManager.cpp"
     },
     {
       "address": "0x007237c0",
       "size": 4,
       "symbol": "?vfunc_18@CommerceManager@@QAEDXZ",
-      "source": "src/rebuild/online/CommerceManager.cpp",
+      "source": "src/rebuild/online/commerce/CommerceManager.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -6738,13 +6738,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "online/CommerceManager.cpp"
+      "unit": "online/commerce/CommerceManager.cpp"
     },
     {
       "address": "0x00723870",
       "size": 30,
       "symbol": "?vfunc_00@CommerceManager@@QAEPAV1@D@Z",
-      "source": "src/rebuild/online/CommerceManager.cpp",
+      "source": "src/rebuild/online/commerce/CommerceManager.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -6752,7 +6752,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "online/CommerceManager.cpp",
+      "unit": "online/commerce/CommerceManager.cpp",
       "relocations": {
         "??1CommerceManager@@QAE@XZ": "0x007237d0",
         "??3@YAXPAX@Z": "0x00821090"
@@ -6762,7 +6762,7 @@
       "address": "0x007266e0",
       "size": 6,
       "symbol": "?vfunc_18@SessionInterface@@QAEHHH@Z",
-      "source": "src/rebuild/online/SessionInterface.cpp",
+      "source": "src/rebuild/online/matchmaking/SessionInterface.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -6770,7 +6770,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "online/SessionInterface.cpp",
+      "unit": "online/matchmaking/SessionInterface.cpp",
       "relocations": {
         "?FUN_00714f30@ColorFmt@@QAEHXZ": "0x00714f30",
         "?FUN_0071d9f0@SessionHelpers@@QAEXH@Z": "0x0071d9f0",
@@ -6783,7 +6783,7 @@
       "address": "0x007266f0",
       "size": 41,
       "symbol": "?vfunc_02@SessionInterface@@QAEDD@Z",
-      "source": "src/rebuild/online/SessionInterface.cpp",
+      "source": "src/rebuild/online/matchmaking/SessionInterface.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -6791,7 +6791,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "online/SessionInterface.cpp",
+      "unit": "online/matchmaking/SessionInterface.cpp",
       "relocations": {
         "?FUN_00714f30@ColorFmt@@QAEHXZ": "0x00714f30",
         "?FUN_0071d9f0@SessionHelpers@@QAEXH@Z": "0x0071d9f0",
@@ -6804,7 +6804,7 @@
       "address": "0x00726840",
       "size": 22,
       "symbol": "?vfunc_57@SessionInterface@@QAE_NH@Z",
-      "source": "src/rebuild/online/SessionInterface.cpp",
+      "source": "src/rebuild/online/matchmaking/SessionInterface.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -6812,7 +6812,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "online/SessionInterface.cpp",
+      "unit": "online/matchmaking/SessionInterface.cpp",
       "relocations": {
         "?FUN_00714f30@ColorFmt@@QAEHXZ": "0x00714f30",
         "?FUN_0071d9f0@SessionHelpers@@QAEXH@Z": "0x0071d9f0",
@@ -6825,7 +6825,7 @@
       "address": "0x00726c50",
       "size": 473,
       "symbol": "?RPC_InternalGlobalUserDataServerToClient@SessionInterface@@QAEXHUSIUserData@@@Z",
-      "source": "src/rebuild/online/SessionInterface.cpp",
+      "source": "src/rebuild/online/matchmaking/SessionInterface.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -6833,7 +6833,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "online/SessionInterface.cpp",
+      "unit": "online/matchmaking/SessionInterface.cpp",
       "relocations": {
         "_g_af298c": "0x00af298c",
         "_g_netMgr": "0x00af27a0",
@@ -6866,7 +6866,7 @@
       "address": "0x00727260",
       "size": 16,
       "symbol": "?vfunc_47@SessionInterface@@QAEXXZ",
-      "source": "src/rebuild/online/SessionInterface.cpp",
+      "source": "src/rebuild/online/matchmaking/SessionInterface.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -6874,7 +6874,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "online/SessionInterface.cpp",
+      "unit": "online/matchmaking/SessionInterface.cpp",
       "relocations": {
         "?FUN_00714f30@ColorFmt@@QAEHXZ": "0x00714f30",
         "?FUN_0071d9f0@SessionHelpers@@QAEXH@Z": "0x0071d9f0",
@@ -6887,7 +6887,7 @@
       "address": "0x00727270",
       "size": 16,
       "symbol": "?vfunc_44@SessionInterface@@QAEXXZ",
-      "source": "src/rebuild/online/SessionInterface.cpp",
+      "source": "src/rebuild/online/matchmaking/SessionInterface.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -6895,7 +6895,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "online/SessionInterface.cpp",
+      "unit": "online/matchmaking/SessionInterface.cpp",
       "relocations": {
         "?FUN_00714f30@ColorFmt@@QAEHXZ": "0x00714f30",
         "?FUN_0071d9f0@SessionHelpers@@QAEXH@Z": "0x0071d9f0",
@@ -6908,7 +6908,7 @@
       "address": "0x00727280",
       "size": 16,
       "symbol": "?vfunc_45@SessionInterface@@QAEXXZ",
-      "source": "src/rebuild/online/SessionInterface.cpp",
+      "source": "src/rebuild/online/matchmaking/SessionInterface.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -6916,7 +6916,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "online/SessionInterface.cpp",
+      "unit": "online/matchmaking/SessionInterface.cpp",
       "relocations": {
         "?FUN_00714f30@ColorFmt@@QAEHXZ": "0x00714f30",
         "?FUN_0071d9f0@SessionHelpers@@QAEXH@Z": "0x0071d9f0",
@@ -6929,7 +6929,7 @@
       "address": "0x00727290",
       "size": 135,
       "symbol": "?vfunc_33@SessionInterface@@QAEXUSIRpcTarget@@@Z",
-      "source": "src/rebuild/online/SessionInterface.cpp",
+      "source": "src/rebuild/online/matchmaking/SessionInterface.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -6937,7 +6937,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "online/SessionInterface.cpp",
+      "unit": "online/matchmaking/SessionInterface.cpp",
       "relocations": {
         "_g_af298c": "0x00af298c",
         "_g_netMgr": "0x00af27a0",
@@ -6970,7 +6970,7 @@
       "address": "0x00727320",
       "size": 252,
       "symbol": "?vfunc_34@SessionInterface@@QAEXUSIPeerTarget@@@Z",
-      "source": "src/rebuild/online/SessionInterface.cpp",
+      "source": "src/rebuild/online/matchmaking/SessionInterface.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -6978,7 +6978,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "online/SessionInterface.cpp",
+      "unit": "online/matchmaking/SessionInterface.cpp",
       "relocations": {
         "_g_af298c": "0x00af298c",
         "_g_netMgr": "0x00af27a0",
@@ -7011,7 +7011,7 @@
       "address": "0x00727420",
       "size": 185,
       "symbol": "?RPC_InternalGlobalUserSignOut@SessionInterface@@QAEXH@Z",
-      "source": "src/rebuild/online/SessionInterface.cpp",
+      "source": "src/rebuild/online/matchmaking/SessionInterface.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -7019,7 +7019,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "online/SessionInterface.cpp",
+      "unit": "online/matchmaking/SessionInterface.cpp",
       "relocations": {
         "_g_af298c": "0x00af298c",
         "_g_netMgr": "0x00af27a0",
@@ -7052,7 +7052,7 @@
       "address": "0x007274e0",
       "size": 286,
       "symbol": "?RPC_InternalGlobalUserDataClientToServer@SessionInterface@@QAEXUSIUserData@@@Z",
-      "source": "src/rebuild/online/SessionInterface.cpp",
+      "source": "src/rebuild/online/matchmaking/SessionInterface.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -7060,7 +7060,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "online/SessionInterface.cpp",
+      "unit": "online/matchmaking/SessionInterface.cpp",
       "relocations": {
         "_g_af298c": "0x00af298c",
         "_g_netMgr": "0x00af27a0",
@@ -7093,7 +7093,7 @@
       "address": "0x00727cb0",
       "size": 325,
       "symbol": "?vfunc_05@SessionInterface@@QAEXXZ",
-      "source": "src/rebuild/online/SessionInterface.cpp",
+      "source": "src/rebuild/online/matchmaking/SessionInterface.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -7101,7 +7101,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "online/SessionInterface.cpp",
+      "unit": "online/matchmaking/SessionInterface.cpp",
       "relocations": {
         "_g_af298c": "0x00af298c",
         "_g_netMgr": "0x00af27a0",
@@ -7134,7 +7134,7 @@
       "address": "0x00728130",
       "size": 4,
       "symbol": "?vfunc_28@SessionInterface@@QAEHXZ",
-      "source": "src/rebuild/online/SessionInterface.cpp",
+      "source": "src/rebuild/online/matchmaking/SessionInterface.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -7142,7 +7142,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "online/SessionInterface.cpp",
+      "unit": "online/matchmaking/SessionInterface.cpp",
       "relocations": {
         "?FUN_00714f30@ColorFmt@@QAEHXZ": "0x00714f30",
         "?FUN_0071d9f0@SessionHelpers@@QAEXH@Z": "0x0071d9f0",
@@ -7155,7 +7155,7 @@
       "address": "0x00728140",
       "size": 5,
       "symbol": "?vfunc_31@SessionInterface@@QAE_NHH@Z",
-      "source": "src/rebuild/online/SessionInterface.cpp",
+      "source": "src/rebuild/online/matchmaking/SessionInterface.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -7163,7 +7163,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "online/SessionInterface.cpp",
+      "unit": "online/matchmaking/SessionInterface.cpp",
       "relocations": {
         "?FUN_00714f30@ColorFmt@@QAEHXZ": "0x00714f30",
         "?FUN_0071d9f0@SessionHelpers@@QAEXH@Z": "0x0071d9f0",
@@ -7176,7 +7176,7 @@
       "address": "0x00728150",
       "size": 3,
       "symbol": "?vfunc_54@SessionInterface@@QAEXHHHHH@Z",
-      "source": "src/rebuild/online/SessionInterface.cpp",
+      "source": "src/rebuild/online/matchmaking/SessionInterface.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -7184,7 +7184,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "online/SessionInterface.cpp",
+      "unit": "online/matchmaking/SessionInterface.cpp",
       "relocations": {
         "?FUN_00714f30@ColorFmt@@QAEHXZ": "0x00714f30",
         "?FUN_0071d9f0@SessionHelpers@@QAEXH@Z": "0x0071d9f0",
@@ -7197,7 +7197,7 @@
       "address": "0x00728160",
       "size": 4,
       "symbol": "?vfunc_55@SessionInterface@@QAEDXZ",
-      "source": "src/rebuild/online/SessionInterface.cpp",
+      "source": "src/rebuild/online/matchmaking/SessionInterface.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -7205,7 +7205,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "online/SessionInterface.cpp",
+      "unit": "online/matchmaking/SessionInterface.cpp",
       "relocations": {
         "?FUN_00714f30@ColorFmt@@QAEHXZ": "0x00714f30",
         "?FUN_0071d9f0@SessionHelpers@@QAEXH@Z": "0x0071d9f0",
@@ -7218,7 +7218,7 @@
       "address": "0x00728170",
       "size": 5,
       "symbol": "?vfunc_56@SessionInterface@@QAEMHH@Z",
-      "source": "src/rebuild/online/SessionInterface.cpp",
+      "source": "src/rebuild/online/matchmaking/SessionInterface.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -7226,7 +7226,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "online/SessionInterface.cpp",
+      "unit": "online/matchmaking/SessionInterface.cpp",
       "relocations": {
         "?FUN_00714f30@ColorFmt@@QAEHXZ": "0x00714f30",
         "?FUN_0071d9f0@SessionHelpers@@QAEXH@Z": "0x0071d9f0",
@@ -7239,7 +7239,7 @@
       "address": "0x00728330",
       "size": 30,
       "symbol": "?vfunc_00@SessionInterface@@QAEPAV1@D@Z",
-      "source": "src/rebuild/online/SessionInterface.cpp",
+      "source": "src/rebuild/online/matchmaking/SessionInterface.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -7247,7 +7247,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "online/SessionInterface.cpp",
+      "unit": "online/matchmaking/SessionInterface.cpp",
       "relocations": {
         "??1SessionInterface@@QAE@XZ": "0x007270d0",
         "??3@YAXPAX@Z": "0x00821090",
@@ -7262,7 +7262,7 @@
       "address": "0x00738ed0",
       "size": 30,
       "symbol": "?vfunc_00@LeaderboardManager@@QAEPAV1@D@Z",
-      "source": "src/rebuild/online/LeaderboardManager.cpp",
+      "source": "src/rebuild/online/leaderboards/LeaderboardManager.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -7270,7 +7270,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "online/LeaderboardManager.cpp",
+      "unit": "online/leaderboards/LeaderboardManager.cpp",
       "relocations": {
         "??1LeaderboardManager@@QAE@XZ": "0x00738c80",
         "??3@YAXPAX@Z": "0x00821090"
@@ -7280,7 +7280,7 @@
       "address": "0x00742b80",
       "size": 27,
       "symbol": "?vfunc_01@AwardAchievementJob@@QAEHXZ",
-      "source": "src/rebuild/online/AwardAchievementJob.cpp",
+      "source": "src/rebuild/online/achievements/AwardAchievementJob.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -7289,13 +7289,13 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "online/AwardAchievementJob.cpp"
+      "unit": "online/achievements/AwardAchievementJob.cpp"
     },
     {
       "address": "0x00742ba0",
       "size": 1,
       "symbol": "?vfunc_02@AwardAchievementJob@@QAEXXZ",
-      "source": "src/rebuild/online/AwardAchievementJob.cpp",
+      "source": "src/rebuild/online/achievements/AwardAchievementJob.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -7304,13 +7304,13 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "online/AwardAchievementJob.cpp"
+      "unit": "online/achievements/AwardAchievementJob.cpp"
     },
     {
       "address": "0x00743000",
       "size": 103,
       "symbol": "??1AwardAchievementJob@@UAE@XZ",
-      "source": "src/rebuild/online/AwardAchievementJob.cpp",
+      "source": "src/rebuild/online/achievements/AwardAchievementJob.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -7319,7 +7319,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "online/AwardAchievementJob.cpp",
+      "unit": "online/achievements/AwardAchievementJob.cpp",
       "relocations": {
         "?WaitForCompletion@AwardAchievementJobBase@@QAEXXZ": "0x00756230",
         "_FreeAchievementRecord": "0x00820e60",
@@ -7333,7 +7333,7 @@
       "address": "0x00743070",
       "size": 30,
       "symbol": "?vfunc_00@AwardAchievementJob@@QAEPAV1@D@Z",
-      "source": "src/rebuild/online/AwardAchievementJob.cpp",
+      "source": "src/rebuild/online/achievements/AwardAchievementJob.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -7342,7 +7342,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "online/AwardAchievementJob.cpp",
+      "unit": "online/achievements/AwardAchievementJob.cpp",
       "relocations": {
         "??1AwardAchievementJob@@UAE@XZ": "0x00743000",
         "??3@YAXPAX@Z": "0x00821090"
@@ -7352,7 +7352,7 @@
       "address": "0x00743090",
       "size": 30,
       "symbol": "?vfunc_00@AchievementManager@@QAEPAV1@D@Z",
-      "source": "src/rebuild/online/AchievementManager.cpp",
+      "source": "src/rebuild/online/achievements/AchievementManager.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -7360,7 +7360,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "online/AchievementManager.cpp",
+      "unit": "online/achievements/AchievementManager.cpp",
       "relocations": {
         "??1AchievementManager@@QAE@XZ": "0x00742cd0",
         "??3@YAXPAX@Z": "0x00821090"
@@ -7401,7 +7401,7 @@
       "address": "0x0075e7e0",
       "size": 30,
       "symbol": "?vfunc_00@BaseAchievementSet@@QAEPAV1@D@Z",
-      "source": "src/rebuild/online/BaseAchievementSet.cpp",
+      "source": "src/rebuild/online/achievements/BaseAchievementSet.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -7409,7 +7409,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "online/BaseAchievementSet.cpp",
+      "unit": "online/achievements/BaseAchievementSet.cpp",
       "relocations": {
         "??1BaseAchievementSet@@QAE@XZ": "0x0075e620",
         "??3@YAXPAX@Z": "0x00821090"
@@ -7436,7 +7436,7 @@
       "address": "0x00763ef0",
       "size": 39,
       "symbol": "??_GBaseAchievement@@UAEPAXI@Z",
-      "source": "src/rebuild/online/BaseAchievement.cpp",
+      "source": "src/rebuild/online/achievements/BaseAchievement.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -7444,7 +7444,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "online/BaseAchievement.cpp",
+      "unit": "online/achievements/BaseAchievement.cpp",
       "relocations": {
         "??_7BaseAchievement@@6B@": "0x00a05704",
         "??1AchievementStr@@QAE@XZ": "0x008214a0",
@@ -7455,7 +7455,7 @@
       "address": "0x00792f30",
       "size": 113,
       "symbol": "?vfunc_63@SteamSession@@QAEXXZ",
-      "source": "src/rebuild/online/SteamSession.cpp",
+      "source": "src/rebuild/online/steam/SteamSession.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -7464,7 +7464,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "online/SteamSession.cpp",
+      "unit": "online/steam/SteamSession.cpp",
       "relocations": {
         "??2Session70@@SAPAXI@Z": "0x00820e90",
         "??0Session70@@QAE@XZ": "0x007a8920",
@@ -7476,7 +7476,7 @@
       "address": "0x00792fb0",
       "size": 5,
       "symbol": "?vfunc_45@SteamSession@@QAEXXZ",
-      "source": "src/rebuild/online/SteamSession.cpp",
+      "source": "src/rebuild/online/steam/SteamSession.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -7485,7 +7485,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "online/SteamSession.cpp",
+      "unit": "online/steam/SteamSession.cpp",
       "relocations": {
         "?FUN_00727240@SessionHelpers@@QAEXXZ": "0x00727240",
         "?vfunc_45@SessionInterface@@QAEXXZ": "0x00727280",
@@ -7496,7 +7496,7 @@
       "address": "0x00792fc0",
       "size": 61,
       "symbol": "?vfunc_47@SteamSession@@QAEXXZ",
-      "source": "src/rebuild/online/SteamSession.cpp",
+      "source": "src/rebuild/online/steam/SteamSession.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -7505,7 +7505,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "online/SteamSession.cpp",
+      "unit": "online/steam/SteamSession.cpp",
       "relocations": {
         "?vfunc_47@SessionInterface@@QAEXXZ": "0x00727260",
         "__imp__SteamGameServer": "0x009cc7b4",
@@ -7516,7 +7516,7 @@
       "address": "0x00793000",
       "size": 13,
       "symbol": "?vfunc_35@SteamSession@@QAEXXZ",
-      "source": "src/rebuild/online/SteamSession.cpp",
+      "source": "src/rebuild/online/steam/SteamSession.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -7525,7 +7525,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "online/SteamSession.cpp",
+      "unit": "online/steam/SteamSession.cpp",
       "relocations": {
         "_g_af2618": "0x00af2618"
       }
@@ -7534,7 +7534,7 @@
       "address": "0x00793010",
       "size": 92,
       "symbol": "?vfunc_57@SteamSession@@QAE_NH@Z",
-      "source": "src/rebuild/online/SteamSession.cpp",
+      "source": "src/rebuild/online/steam/SteamSession.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -7543,7 +7543,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "online/SteamSession.cpp",
+      "unit": "online/steam/SteamSession.cpp",
       "relocations": {
         "_g_af27a0": "0x00af27a0",
         "_g_af2418": "0x00af2418"
@@ -7553,7 +7553,7 @@
       "address": "0x007930e0",
       "size": 3,
       "symbol": "?vfunc_63@SteamSession@@QAEXH@Z",
-      "source": "src/rebuild/online/SteamSession.cpp",
+      "source": "src/rebuild/online/steam/SteamSession.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -7562,7 +7562,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "online/SteamSession.cpp",
+      "unit": "online/steam/SteamSession.cpp",
       "relocations": {
         "?FUN_00727240@SessionHelpers@@QAEXXZ": "0x00727240",
         "?vfunc_45@SessionInterface@@QAEXXZ": "0x00727280",
@@ -7573,7 +7573,7 @@
       "address": "0x007930f0",
       "size": 3,
       "symbol": "?vfunc_165@SteamSession@@QAEXH@Z",
-      "source": "src/rebuild/online/SteamSession.cpp",
+      "source": "src/rebuild/online/steam/SteamSession.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -7582,7 +7582,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "online/SteamSession.cpp",
+      "unit": "online/steam/SteamSession.cpp",
       "relocations": {
         "?FUN_00727240@SessionHelpers@@QAEXXZ": "0x00727240",
         "?vfunc_45@SessionInterface@@QAEXXZ": "0x00727280",
@@ -7593,7 +7593,7 @@
       "address": "0x00793100",
       "size": 531,
       "symbol": "?vfunc_05@SteamSession@@QAEXXZ",
-      "source": "src/rebuild/online/SteamSession.cpp",
+      "source": "src/rebuild/online/steam/SteamSession.cpp",
       "kind": "session_tick",
       "flags": [
         "/O2",
@@ -7602,7 +7602,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "online/SteamSession.cpp",
+      "unit": "online/steam/SteamSession.cpp",
       "relocations": {
         "__ehhandler$?vfunc_05@SteamSession@@QAEXXZ": "0x009a9ac2",
         "___security_cookie": "0x00ace428",
@@ -7626,7 +7626,7 @@
       "address": "0x00793320",
       "size": 34,
       "symbol": "?vfunc_56@SteamSession@@QAEXUProfilePeerRef@@@Z",
-      "source": "src/rebuild/online/SteamSession.cpp",
+      "source": "src/rebuild/online/steam/SteamSession.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -7635,7 +7635,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "online/SteamSession.cpp",
+      "unit": "online/steam/SteamSession.cpp",
       "relocations": {
         "?GetId@ProfilePeerRef@@QAEPBUProfilePeerId@@XZ": "0x00716b40",
         "?UpdatePeer@SessionPeerUpdates@@QAEXUProfilePeerId@@@Z": "0x007a92c0"
@@ -7645,7 +7645,7 @@
       "address": "0x00793350",
       "size": 293,
       "symbol": "?vfunc_13@SteamSession@@QAEHHHHP6AXHH@Z@Z",
-      "source": "src/rebuild/online/SteamSession.cpp",
+      "source": "src/rebuild/online/steam/SteamSession.cpp",
       "kind": "session_mode",
       "flags": [
         "/O2",
@@ -7654,7 +7654,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "online/SteamSession.cpp",
+      "unit": "online/steam/SteamSession.cpp",
       "relocations": {
         "__ehhandler$?vfunc_13@SteamSession@@QAEHHHHP6AXHH@Z@Z": "0x009a9ae5",
         "___security_cookie": "0x00ace428",
@@ -7668,7 +7668,7 @@
       "address": "0x00793900",
       "size": 198,
       "symbol": "?vfunc_61@SteamSessionCallbacks@@QAEXPBUSessionLobbyOpened@@@Z",
-      "source": "src/rebuild/online/SteamSession.cpp",
+      "source": "src/rebuild/online/steam/SteamSession.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -7677,7 +7677,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "online/SteamSession.cpp",
+      "unit": "online/steam/SteamSession.cpp",
       "relocations": {
         "_g_af2418": "0x00af2418",
         "?ShowLobbyInvite@SessionOverlay@@QAEX_KHH@Z": "0x00902a10",
@@ -7691,7 +7691,7 @@
       "address": "0x007939d0",
       "size": 179,
       "symbol": "?vfunc_57@SteamSessionCallbacks@@QAEXPBUSessionLobbyJoined@@@Z",
-      "source": "src/rebuild/online/SteamSession.cpp",
+      "source": "src/rebuild/online/steam/SteamSession.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -7700,7 +7700,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "online/SteamSession.cpp",
+      "unit": "online/steam/SteamSession.cpp",
       "relocations": {
         "_g_af2418": "0x00af2418",
         "?ShowLobbyInvite@SessionOverlay@@QAEX_KHH@Z": "0x00902a10",
@@ -7712,7 +7712,7 @@
       "address": "0x00793b40",
       "size": 14,
       "symbol": "?vfunc_18@SteamSession@@QAEXH@Z",
-      "source": "src/rebuild/online/SteamSession.cpp",
+      "source": "src/rebuild/online/steam/SteamSession.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -7721,7 +7721,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "online/SteamSession.cpp",
+      "unit": "online/steam/SteamSession.cpp",
       "relocations": {
         "?RefreshLobbyOwner@SessionHelpers@@QAEXXZ": "0x007936b0"
       }
@@ -7730,7 +7730,7 @@
       "address": "0x00793b50",
       "size": 157,
       "symbol": "?vfunc_44@SteamSession@@QAEXXZ",
-      "source": "src/rebuild/online/SteamSession.cpp",
+      "source": "src/rebuild/online/steam/SteamSession.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -7739,7 +7739,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "online/SteamSession.cpp",
+      "unit": "online/steam/SteamSession.cpp",
       "relocations": {
         "?vfunc_44@SessionInterface@@QAEXXZ": "0x00727270",
         "_g_af27a0": "0x00af27a0",
@@ -7752,7 +7752,7 @@
       "address": "0x00793bf0",
       "size": 240,
       "symbol": "?vfunc_31@SteamSession@@QAE_NUSessionUserId@@@Z",
-      "source": "src/rebuild/online/SteamSession.cpp",
+      "source": "src/rebuild/online/steam/SteamSession.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -7761,7 +7761,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "online/SteamSession.cpp",
+      "unit": "online/steam/SteamSession.cpp",
       "relocations": {
         "__imp__SteamFriends": "0x009cc7c4",
         "_g_af2418": "0x00af2418",
@@ -7773,7 +7773,7 @@
       "address": "0x00794400",
       "size": 23,
       "symbol": "?vfunc_46@SteamSession@@QAEX_N@Z",
-      "source": "src/rebuild/online/SteamSession.cpp",
+      "source": "src/rebuild/online/steam/SteamSession.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -7782,7 +7782,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "online/SteamSession.cpp",
+      "unit": "online/steam/SteamSession.cpp",
       "relocations": {
         "?FUN_007192a0@SessionHelpers@@QAE_NXZ": "0x007192a0",
         "?FUN_00727240@SessionHelpers@@QAEXXZ": "0x00727240",
@@ -7798,7 +7798,7 @@
       "address": "0x00794420",
       "size": 545,
       "symbol": "?vfunc_30@SteamSession@@QAEXPAUFriendEntryVec@@@Z",
-      "source": "src/rebuild/online/SteamSession.cpp",
+      "source": "src/rebuild/online/steam/SteamSession.cpp",
       "kind": "friend_lobbies",
       "flags": [
         "/O2",
@@ -7807,7 +7807,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "online/SteamSession.cpp",
+      "unit": "online/steam/SteamSession.cpp",
       "relocations": {
         "__ehhandler$?vfunc_30@SteamSession@@QAEXPAUFriendEntryVec@@@Z": "0x009a9c96",
         "___security_cookie": "0x00ace428",
@@ -7823,7 +7823,7 @@
       "address": "0x00798e40",
       "size": 6,
       "symbol": "?vfunc_02@?$CCallback@VSteamAchievementManager@@UUserAchievementStored_t@@@@QAEHXZ",
-      "source": "src/rebuild/online/CCallback.cpp",
+      "source": "src/rebuild/online/callbacks/CCallback.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -7831,13 +7831,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "online/CCallback.cpp"
+      "unit": "online/callbacks/CCallback.cpp"
     },
     {
       "address": "0x00799b30",
       "size": 13,
       "symbol": "?vfunc_01@?$CCallback@VLobby2Client_Steam_Impl@RakNet@@ULobbyDataUpdate_t@@@@QAEXPAULobbyDataUpdate_t@@@Z",
-      "source": "src/rebuild/online/CCallback.cpp",
+      "source": "src/rebuild/online/callbacks/CCallback.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -7845,13 +7845,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "online/CCallback.cpp"
+      "unit": "online/callbacks/CCallback.cpp"
     },
     {
       "address": "0x007a2930",
       "size": 4,
       "symbol": "?vfunc_01@SessionInterface@@QAEDXZ",
-      "source": "src/rebuild/online/SessionInterface.cpp",
+      "source": "src/rebuild/online/matchmaking/SessionInterface.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -7859,7 +7859,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "online/SessionInterface.cpp",
+      "unit": "online/matchmaking/SessionInterface.cpp",
       "relocations": {
         "?FUN_00714f30@ColorFmt@@QAEHXZ": "0x00714f30",
         "?FUN_0071d9f0@SessionHelpers@@QAEXH@Z": "0x0071d9f0",
@@ -7872,7 +7872,7 @@
       "address": "0x007a2940",
       "size": 40,
       "symbol": "?vfunc_33@SteamSession@@QAEXUSession16@@@Z",
-      "source": "src/rebuild/online/SteamSession.cpp",
+      "source": "src/rebuild/online/steam/SteamSession.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -7881,7 +7881,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "online/SteamSession.cpp",
+      "unit": "online/steam/SteamSession.cpp",
       "relocations": {
         "?vfunc_33@SessionInterface@@QAEXUSIRpcTarget@@@Z": "0x00727290",
         "?FUN_00727290@SessionHelpers@@QAEXUSession16@@@Z": "0x00727290"
@@ -7891,7 +7891,7 @@
       "address": "0x007a2980",
       "size": 126,
       "symbol": "?vfunc_62@SteamSession@@QAE_NPAUSessionAddressOutput@@@Z",
-      "source": "src/rebuild/online/SteamSession.cpp",
+      "source": "src/rebuild/online/steam/SteamSession.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -7900,7 +7900,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "online/SteamSession.cpp",
+      "unit": "online/steam/SteamSession.cpp",
       "relocations": {
         "___security_cookie": "0x00ace428",
         "_g_af27a0": "0x00af27a0",
@@ -7914,7 +7914,7 @@
       "address": "0x007a4010",
       "size": 30,
       "symbol": "?vfunc_00@SteamSession@@QAEPAV1@D@Z",
-      "source": "src/rebuild/online/SteamSession.cpp",
+      "source": "src/rebuild/online/steam/SteamSession.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -7923,7 +7923,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "online/SteamSession.cpp",
+      "unit": "online/steam/SteamSession.cpp",
       "relocations": {
         "??1SteamSession@@QAE@XZ": "0x00794270",
         "??3@YAXPAX@Z": "0x00821090"
@@ -7933,7 +7933,7 @@
       "address": "0x007a68a0",
       "size": 5,
       "symbol": "?vfunc_02@SteamAchievementManager@@QAE_NH@Z",
-      "source": "src/rebuild/online/SteamAchievementManager.cpp",
+      "source": "src/rebuild/online/steam/SteamAchievementManager.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -7942,13 +7942,13 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "online/SteamAchievementManager.cpp"
+      "unit": "online/steam/SteamAchievementManager.cpp"
     },
     {
       "address": "0x007a68b0",
       "size": 25,
       "symbol": "?vfunc_02@SteamStatsSetter@@UAEXHPAH@Z",
-      "source": "src/rebuild/online/SteamStatsSetter.cpp",
+      "source": "src/rebuild/online/steam/SteamStatsSetter.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -7956,13 +7956,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "online/SteamStatsSetter.cpp"
+      "unit": "online/steam/SteamStatsSetter.cpp"
     },
     {
       "address": "0x007a68d0",
       "size": 33,
       "symbol": "?vfunc_01@SteamStatsSetter@@UAEXHPAM@Z",
-      "source": "src/rebuild/online/SteamStatsSetter.cpp",
+      "source": "src/rebuild/online/steam/SteamStatsSetter.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -7970,13 +7970,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "online/SteamStatsSetter.cpp"
+      "unit": "online/steam/SteamStatsSetter.cpp"
     },
     {
       "address": "0x007a6900",
       "size": 5,
       "symbol": "?vfunc_04@SteamAchievementManager@@QAEXXZ",
-      "source": "src/rebuild/online/SteamAchievementManager.cpp",
+      "source": "src/rebuild/online/steam/SteamAchievementManager.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -7985,13 +7985,13 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "online/SteamAchievementManager.cpp"
+      "unit": "online/steam/SteamAchievementManager.cpp"
     },
     {
       "address": "0x007a6910",
       "size": 15,
       "symbol": "?vfunc_02@SteamStatsGetter@@UAEXPBDPAH@Z",
-      "source": "src/rebuild/online/SteamStatsGetter.cpp",
+      "source": "src/rebuild/online/steam/SteamStatsGetter.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -7999,13 +7999,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "online/SteamStatsGetter.cpp"
+      "unit": "online/steam/SteamStatsGetter.cpp"
     },
     {
       "address": "0x007a6920",
       "size": 15,
       "symbol": "?vfunc_01@SteamStatsGetter@@UAEXPBDPAM@Z",
-      "source": "src/rebuild/online/SteamStatsGetter.cpp",
+      "source": "src/rebuild/online/steam/SteamStatsGetter.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -8013,13 +8013,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "online/SteamStatsGetter.cpp"
+      "unit": "online/steam/SteamStatsGetter.cpp"
     },
     {
       "address": "0x007a6970",
       "size": 208,
       "symbol": "?vfunc_07@SteamAchievementManager@@QAE_NPAUSAMAchievementVec@@@Z",
-      "source": "src/rebuild/online/SteamAchievementManager.cpp",
+      "source": "src/rebuild/online/steam/SteamAchievementManager.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -8028,7 +8028,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "online/SteamAchievementManager.cpp",
+      "unit": "online/steam/SteamAchievementManager.cpp",
       "relocations": {
         "__ehhandler$?vfunc_07@SteamAchievementManager@@QAE_NPAUSAMAchievementVec@@@Z": "0x009aaf38",
         "___security_cookie": "0x00ace428",
@@ -8041,7 +8041,7 @@
       "address": "0x007a6a40",
       "size": 86,
       "symbol": "?vfunc_05@SteamAchievementManager@@QAEXXZ",
-      "source": "src/rebuild/online/SteamAchievementManager.cpp",
+      "source": "src/rebuild/online/steam/SteamAchievementManager.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -8050,7 +8050,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "online/SteamAchievementManager.cpp",
+      "unit": "online/steam/SteamAchievementManager.cpp",
       "relocations": {
         "__ehhandler$?vfunc_05@SteamAchievementManager@@QAEXXZ": "0x009aaf68",
         "___security_cookie": "0x00ace428",
@@ -8061,7 +8061,7 @@
       "address": "0x007a6b30",
       "size": 169,
       "symbol": "?vfunc_03@SteamAchievementManager@@QAEXXZ",
-      "source": "src/rebuild/online/SteamAchievementManager.cpp",
+      "source": "src/rebuild/online/steam/SteamAchievementManager.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -8070,7 +8070,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "online/SteamAchievementManager.cpp",
+      "unit": "online/steam/SteamAchievementManager.cpp",
       "relocations": {
         "__ehhandler$?vfunc_03@SteamAchievementManager@@QAEXXZ": "0x009aaf8b",
         "___security_cookie": "0x00ace428",
@@ -8083,7 +8083,7 @@
       "address": "0x007a6e10",
       "size": 30,
       "symbol": "?vfunc_00@SteamAchievementManager@@QAEPAV1@D@Z",
-      "source": "src/rebuild/online/SteamAchievementManager.cpp",
+      "source": "src/rebuild/online/steam/SteamAchievementManager.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -8092,7 +8092,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "online/SteamAchievementManager.cpp",
+      "unit": "online/steam/SteamAchievementManager.cpp",
       "relocations": {
         "??1SteamAchievementManager@@UAE@XZ": "0x007a6ad0",
         "??3@YAXPAX@Z": "0x00821090"
@@ -8102,7 +8102,7 @@
       "address": "0x007a87d0",
       "size": 27,
       "symbol": "?vfunc_01@?$CCallResult@VSteamLeaderboardManager@@ULeaderboardScoresDownloaded_t@@@@UAEXPAULeaderboardScoresDownloaded_t@@@Z",
-      "source": "src/rebuild/online/CCallResult.cpp",
+      "source": "src/rebuild/online/callbacks/CCallResult.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -8110,13 +8110,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "online/CCallResult.cpp"
+      "unit": "online/callbacks/CCallResult.cpp"
     },
     {
       "address": "0x007a8950",
       "size": 5,
       "symbol": "?vfunc_07@SteamCommerceManager@@QAE_NHH@Z",
-      "source": "src/rebuild/online/SteamCommerceManager.cpp",
+      "source": "src/rebuild/online/steam/SteamCommerceManager.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -8124,13 +8124,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "online/SteamCommerceManager.cpp"
+      "unit": "online/steam/SteamCommerceManager.cpp"
     },
     {
       "address": "0x007a8960",
       "size": 5,
       "symbol": "?vfunc_08@SteamCommerceManager@@QAE_NHHHHHHHHH@Z",
-      "source": "src/rebuild/online/SteamCommerceManager.cpp",
+      "source": "src/rebuild/online/steam/SteamCommerceManager.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -8138,13 +8138,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "online/SteamCommerceManager.cpp"
+      "unit": "online/steam/SteamCommerceManager.cpp"
     },
     {
       "address": "0x007a8970",
       "size": 5,
       "symbol": "?vfunc_13@SteamCommerceManager@@QAE_NHHHHHHHHH@Z",
-      "source": "src/rebuild/online/SteamCommerceManager.cpp",
+      "source": "src/rebuild/online/steam/SteamCommerceManager.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -8152,13 +8152,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "online/SteamCommerceManager.cpp"
+      "unit": "online/steam/SteamCommerceManager.cpp"
     },
     {
       "address": "0x007a8980",
       "size": 5,
       "symbol": "?vfunc_14@SteamCommerceManager@@QAE_NHHHHHHHHH@Z",
-      "source": "src/rebuild/online/SteamCommerceManager.cpp",
+      "source": "src/rebuild/online/steam/SteamCommerceManager.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -8166,13 +8166,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "online/SteamCommerceManager.cpp"
+      "unit": "online/steam/SteamCommerceManager.cpp"
     },
     {
       "address": "0x007a8990",
       "size": 207,
       "symbol": "?vfunc_05@SteamCommerceManager@@QAE_NUSCMDelegate@@PAUCMVec24@@H@Z",
-      "source": "src/rebuild/online/SteamCommerceManager.cpp",
+      "source": "src/rebuild/online/steam/SteamCommerceManager.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -8180,7 +8180,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "online/SteamCommerceManager.cpp",
+      "unit": "online/steam/SteamCommerceManager.cpp",
       "relocations": {
         "_CMCopyRange24": "0x007230f0",
         "?insert@CMSub@@QAEXPAUCMKey@@PBU2@@Z": "0x00423f20"
@@ -8190,7 +8190,7 @@
       "address": "0x007a8a60",
       "size": 36,
       "symbol": "??_GSteamCommerceManager@@UAEPAXI@Z",
-      "source": "src/rebuild/online/SteamCommerceManager.cpp",
+      "source": "src/rebuild/online/steam/SteamCommerceManager.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -8198,7 +8198,7 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "online/SteamCommerceManager.cpp",
+      "unit": "online/steam/SteamCommerceManager.cpp",
       "relocations": {
         "??_7SteamCommerceManager@@6B@": "0x00a19244",
         "??1SteamCommerceManagerBase@@UAE@XZ": "0x008fa9c0",
@@ -8209,7 +8209,7 @@
       "address": "0x007a9a00",
       "size": 10,
       "symbol": "?vfunc_01@?$CCallback@VSteamAchievementManager@@UUserStatsReceived_t@@@@QAEXPAUUserStatsReceived_t@@@Z",
-      "source": "src/rebuild/online/CCallback.cpp",
+      "source": "src/rebuild/online/callbacks/CCallback.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -8217,13 +8217,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "online/CCallback.cpp"
+      "unit": "online/callbacks/CCallback.cpp"
     },
     {
       "address": "0x007a9a10",
       "size": 18,
       "symbol": "?vfunc_00@?$CCallback@VSteamAchievementManager@@UUserStatsReceived_t@@@@QAEXPAUUserStatsReceived_t@@_N_K@Z",
-      "source": "src/rebuild/online/CCallback.cpp",
+      "source": "src/rebuild/online/callbacks/CCallback.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -8231,13 +8231,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "online/CCallback.cpp"
+      "unit": "online/callbacks/CCallback.cpp"
     },
     {
       "address": "0x007a9a70",
       "size": 6,
       "symbol": "?vfunc_02@?$CCallback@VLobby2Client_Steam_Impl@RakNet@@ULobbyChatUpdate_t@@@@QAEHXZ",
-      "source": "src/rebuild/online/CCallback.cpp",
+      "source": "src/rebuild/online/callbacks/CCallback.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -8245,13 +8245,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "online/CCallback.cpp"
+      "unit": "online/callbacks/CCallback.cpp"
     },
     {
       "address": "0x007a9d40",
       "size": 3,
       "symbol": "?vfunc_07@SteamLeaderboardManager@@UAE_NXZ",
-      "source": "src/rebuild/online/SteamLeaderboardManager.cpp",
+      "source": "src/rebuild/online/leaderboards/SteamLeaderboardManager.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -8260,13 +8260,13 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "online/SteamLeaderboardManager.cpp"
+      "unit": "online/leaderboards/SteamLeaderboardManager.cpp"
     },
     {
       "address": "0x007a9d50",
       "size": 110,
       "symbol": "?vfunc_05@SteamLeaderboardManager@@QAE_NPAULBIntVec@@ULBUserRef@@PAULBStats@@@Z",
-      "source": "src/rebuild/online/SteamLeaderboardManager.cpp",
+      "source": "src/rebuild/online/leaderboards/SteamLeaderboardManager.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -8275,7 +8275,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "online/SteamLeaderboardManager.cpp",
+      "unit": "online/leaderboards/SteamLeaderboardManager.cpp",
       "relocations": {
         "_LBIsOffline": "0x00713340",
         "?IsValid@LBUserRef@@QAE_NXZ": "0x00714e20"
@@ -8285,7 +8285,7 @@
       "address": "0x007a9dd0",
       "size": 26,
       "symbol": "?vfunc_08@SteamLeaderboardManager@@UAE_NXZ",
-      "source": "src/rebuild/online/SteamLeaderboardManager.cpp",
+      "source": "src/rebuild/online/leaderboards/SteamLeaderboardManager.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -8294,7 +8294,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "online/SteamLeaderboardManager.cpp",
+      "unit": "online/leaderboards/SteamLeaderboardManager.cpp",
       "relocations": {
         "??1SteamLeaderboardManager@@UAE@XZ": "0x007ab250",
         "??3@YAXPAX@Z": "0x00821090"
@@ -8304,7 +8304,7 @@
       "address": "0x007aa6a0",
       "size": 166,
       "symbol": "?vfunc_01@SteamLeaderboardManager@@QAEXH@Z",
-      "source": "src/rebuild/online/SteamLeaderboardManager.cpp",
+      "source": "src/rebuild/online/leaderboards/SteamLeaderboardManager.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -8313,7 +8313,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "online/SteamLeaderboardManager.cpp",
+      "unit": "online/leaderboards/SteamLeaderboardManager.cpp",
       "relocations": {
         "?FindLeaderboard@SteamLeaderboardManager@@QAE_NH@Z": "0x007aa3e0",
         "?DownloadScores@SteamLeaderboardManager@@QAEXXZ": "0x007aa4b0",
@@ -8324,7 +8324,7 @@
       "address": "0x007aa750",
       "size": 126,
       "symbol": "?vfunc_03@SteamLeaderboardManager@@UAEHULBDownloadOptions@@@Z",
-      "source": "src/rebuild/online/SteamLeaderboardManager.cpp",
+      "source": "src/rebuild/online/leaderboards/SteamLeaderboardManager.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -8333,7 +8333,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "online/SteamLeaderboardManager.cpp",
+      "unit": "online/leaderboards/SteamLeaderboardManager.cpp",
       "relocations": {
         "?IsValid@LBUserRef@@QAE_NXZ": "0x00714e20",
         "?FindLeaderboard@SteamLeaderboardManager@@QAE_NH@Z": "0x007aa3e0"
@@ -8343,7 +8343,7 @@
       "address": "0x007aac60",
       "size": 49,
       "symbol": "?vfunc_00@?$CCallResult@VSteamLeaderboardManager@@ULeaderboardScoresDownloaded_t@@@@UAEXPAULeaderboardScoresDownloaded_t@@_NUSteamCallHandle@@@Z",
-      "source": "src/rebuild/online/CCallResult.cpp",
+      "source": "src/rebuild/online/callbacks/CCallResult.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -8351,13 +8351,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "online/CCallResult.cpp"
+      "unit": "online/callbacks/CCallResult.cpp"
     },
     {
       "address": "0x007aaca0",
       "size": 6,
       "symbol": "?vfunc_02@?$CCallback@VSteamAchievementManager@@UUserStatsReceived_t@@@@QAEHXZ",
-      "source": "src/rebuild/online/CCallback.cpp",
+      "source": "src/rebuild/online/callbacks/CCallback.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -8365,13 +8365,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "online/CCallback.cpp"
+      "unit": "online/callbacks/CCallback.cpp"
     },
     {
       "address": "0x007ab250",
       "size": 30,
       "symbol": "?vfunc_00@SteamLeaderboardManager@@QAEPAV1@D@Z",
-      "source": "src/rebuild/online/SteamLeaderboardManager.cpp",
+      "source": "src/rebuild/online/leaderboards/SteamLeaderboardManager.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -8380,7 +8380,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "online/SteamLeaderboardManager.cpp",
+      "unit": "online/leaderboards/SteamLeaderboardManager.cpp",
       "relocations": {
         "??1SteamLeaderboardManager@@UAE@XZ": "0x007ab120",
         "??3@YAXPAX@Z": "0x00821090"
@@ -8390,7 +8390,7 @@
       "address": "0x007ab390",
       "size": 425,
       "symbol": "?vfunc_01@SteamPlatformContent@@QAEXUSPCDelegate@@H@Z",
-      "source": "src/rebuild/online/SteamPlatformContent.cpp",
+      "source": "src/rebuild/online/steam/SteamPlatformContent.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -8399,7 +8399,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "online/SteamPlatformContent.cpp",
+      "unit": "online/steam/SteamPlatformContent.cpp",
       "relocations": {
         "_g_spcApp": "0x00af2418",
         "_g_spcPathMgr": "0x00c0eae0",
@@ -8426,7 +8426,7 @@
       "address": "0x007ab540",
       "size": 543,
       "symbol": "?vfunc_02@SteamPlatformContent@@QAEXUSPCDelegate@@@Z",
-      "source": "src/rebuild/online/SteamPlatformContent.cpp",
+      "source": "src/rebuild/online/steam/SteamPlatformContent.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -8435,7 +8435,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "online/SteamPlatformContent.cpp",
+      "unit": "online/steam/SteamPlatformContent.cpp",
       "relocations": {
         "_g_spcApp": "0x00af2418",
         "_g_spcPathMgr": "0x00c0eae0",
@@ -8467,7 +8467,7 @@
       "address": "0x007ab760",
       "size": 36,
       "symbol": "??_GSteamPlatformContent@@UAEPAXI@Z",
-      "source": "src/rebuild/online/SteamPlatformContent.cpp",
+      "source": "src/rebuild/online/steam/SteamPlatformContent.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -8476,7 +8476,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "online/SteamPlatformContent.cpp",
+      "unit": "online/steam/SteamPlatformContent.cpp",
       "relocations": {
         "??_7SteamPlatformContent@@6B@": "0x00a193c0",
         "??1SteamPlatformContentBase@@UAE@XZ": "0x005cb050",
@@ -8487,7 +8487,7 @@
       "address": "0x007ab7a0",
       "size": 24,
       "symbol": "?vfunc_06@SteamProfiles@@UAEHH@Z",
-      "source": "src/rebuild/online/SteamProfiles.cpp",
+      "source": "src/rebuild/online/steam/SteamProfiles.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -8496,7 +8496,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "online/SteamProfiles.cpp",
+      "unit": "online/steam/SteamProfiles.cpp",
       "relocations": {
         "?FUN_00714e20@GColorFmt@@QAE_NXZ": "0x00714e20",
         "?FUN_00714f30@GColorFmt@@QAEHXZ": "0x00714f30",
@@ -8509,7 +8509,7 @@
       "address": "0x007ab7c0",
       "size": 155,
       "symbol": "?vfunc_18@SteamProfiles@@UAE_NPAVAppString@@USteamProfileSlot@@@Z",
-      "source": "src/rebuild/online/SteamProfiles.cpp",
+      "source": "src/rebuild/online/steam/SteamProfiles.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -8518,7 +8518,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "online/SteamProfiles.cpp",
+      "unit": "online/steam/SteamProfiles.cpp",
       "relocations": {
         "__imp__SteamFriends": "0x009cc7c4",
         "??0AppString@@QAE@PBD@Z": "0x00822800",
@@ -8533,7 +8533,7 @@
       "address": "0x007ab860",
       "size": 6,
       "symbol": "?vfunc_46@SteamProfiles@@UAEXHH@Z",
-      "source": "src/rebuild/online/SteamProfiles.cpp",
+      "source": "src/rebuild/online/steam/SteamProfiles.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -8542,7 +8542,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "online/SteamProfiles.cpp",
+      "unit": "online/steam/SteamProfiles.cpp",
       "relocations": {
         "?Shutdown@SteamProfilesBase@@QAEXHH@Z": "0x008fac40"
       }
@@ -8551,7 +8551,7 @@
       "address": "0x007ab870",
       "size": 35,
       "symbol": "?vfunc_42@SteamProfiles@@UAE_NPAX@Z",
-      "source": "src/rebuild/online/SteamProfiles.cpp",
+      "source": "src/rebuild/online/steam/SteamProfiles.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -8560,7 +8560,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "online/SteamProfiles.cpp",
+      "unit": "online/steam/SteamProfiles.cpp",
       "relocations": {
         "?FUN_00714e20@GColorFmt@@QAE_NXZ": "0x00714e20",
         "?FUN_00714f30@GColorFmt@@QAEHXZ": "0x00714f30",
@@ -8574,7 +8574,7 @@
       "address": "0x007ab8a0",
       "size": 82,
       "symbol": "?vfunc_34@SteamProfiles@@UAE_NUSteamProfileSlot@@@Z",
-      "source": "src/rebuild/online/SteamProfiles.cpp",
+      "source": "src/rebuild/online/steam/SteamProfiles.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -8583,7 +8583,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "online/SteamProfiles.cpp",
+      "unit": "online/steam/SteamProfiles.cpp",
       "relocations": {
         "?FUN_00714e20@GColorFmt@@QAE_NXZ": "0x00714e20",
         "_g_af2418": "0x00af2418",
@@ -8596,7 +8596,7 @@
       "address": "0x007ab900",
       "size": 97,
       "symbol": "?vfunc_33@SteamProfiles@@UAE_NUSteamProfileSlot@@PBUProfilePeerId@@@Z",
-      "source": "src/rebuild/online/SteamProfiles.cpp",
+      "source": "src/rebuild/online/steam/SteamProfiles.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -8605,7 +8605,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "online/SteamProfiles.cpp",
+      "unit": "online/steam/SteamProfiles.cpp",
       "relocations": {
         "?FUN_00714e20@GColorFmt@@QAE_NXZ": "0x00714e20",
         "_g_af2418": "0x00af2418",
@@ -8618,7 +8618,7 @@
       "address": "0x007ab970",
       "size": 56,
       "symbol": "?vfunc_31@SteamProfiles@@UAE_NUSteamProfileSlot@@PBUProfilePeerId@@@Z",
-      "source": "src/rebuild/online/SteamProfiles.cpp",
+      "source": "src/rebuild/online/steam/SteamProfiles.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -8627,7 +8627,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "online/SteamProfiles.cpp",
+      "unit": "online/steam/SteamProfiles.cpp",
       "relocations": {
         "?FUN_00714e20@GColorFmt@@QAE_NXZ": "0x00714e20",
         "_g_af2418": "0x00af2418",
@@ -8640,7 +8640,7 @@
       "address": "0x007ab9b0",
       "size": 31,
       "symbol": "?vfunc_19@SteamProfiles@@UAE_NPAHH@Z",
-      "source": "src/rebuild/online/SteamProfiles.cpp",
+      "source": "src/rebuild/online/steam/SteamProfiles.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -8649,7 +8649,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "online/SteamProfiles.cpp",
+      "unit": "online/steam/SteamProfiles.cpp",
       "relocations": {
         "@FUN_00714e20@8": "0x00714e20",
         "@FUN_00714f30@8": "0x00714f30",
@@ -8662,7 +8662,7 @@
       "address": "0x007abad0",
       "size": 13,
       "symbol": "?vfunc_36@SteamProfiles@@UAE_NXZ",
-      "source": "src/rebuild/online/SteamProfiles.cpp",
+      "source": "src/rebuild/online/steam/SteamProfiles.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -8671,7 +8671,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "online/SteamProfiles.cpp",
+      "unit": "online/steam/SteamProfiles.cpp",
       "relocations": {
         "_g_af2418": "0x00af2418"
       }
@@ -8680,7 +8680,7 @@
       "address": "0x007abe60",
       "size": 74,
       "symbol": "?vfunc_43@SteamProfiles@@UAEPAUSteamProfilesVec@@HH@Z",
-      "source": "src/rebuild/online/SteamProfiles.cpp",
+      "source": "src/rebuild/online/steam/SteamProfiles.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -8689,7 +8689,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "online/SteamProfiles.cpp",
+      "unit": "online/steam/SteamProfiles.cpp",
       "relocations": {
         "_g_af2418": "0x00af2418"
       }
@@ -8698,7 +8698,7 @@
       "address": "0x007abeb0",
       "size": 113,
       "symbol": "?vfunc_04@SteamProfiles@@UAEXXZ",
-      "source": "src/rebuild/online/SteamProfiles.cpp",
+      "source": "src/rebuild/online/steam/SteamProfiles.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -8707,7 +8707,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "online/SteamProfiles.cpp",
+      "unit": "online/steam/SteamProfiles.cpp",
       "relocations": {
         "?Update@SteamProfilesBase@@QAEXXZ": "0x008fadf0",
         "?Refresh@SteamProfilesWorker@@QAEXHH@Z": "0x00902f40",
@@ -8718,7 +8718,7 @@
       "address": "0x007ac1e0",
       "size": 385,
       "symbol": "?vfunc_39@SteamProfiles@@UAE?AVProfileString@@UProfilePeerRef@@@Z",
-      "source": "src/rebuild/online/SteamProfiles.cpp",
+      "source": "src/rebuild/online/steam/SteamProfiles.cpp",
       "kind": "profile_name",
       "flags": [
         "/O2",
@@ -8727,7 +8727,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "online/SteamProfiles.cpp",
+      "unit": "online/steam/SteamProfiles.cpp",
       "relocations": {
         "__ehhandler$?vfunc_39@SteamProfiles@@UAE?AVProfileString@@UProfilePeerRef@@@Z": "0x009ab9ec",
         "___security_cookie": "0x00ace428",
@@ -8748,7 +8748,7 @@
       "address": "0x007ac370",
       "size": 219,
       "symbol": "?vfunc_41@SteamProfiles@@UAE_NPAVAppString@@@Z",
-      "source": "src/rebuild/online/SteamProfiles.cpp",
+      "source": "src/rebuild/online/steam/SteamProfiles.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -8757,7 +8757,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "online/SteamProfiles.cpp",
+      "unit": "online/steam/SteamProfiles.cpp",
       "relocations": {
         "_g_af2418": "0x00af2418",
         "??1AppString@@QAE@XZ": "0x008214a0",
@@ -8772,7 +8772,7 @@
       "address": "0x007ace40",
       "size": 578,
       "symbol": "?vfunc_44@SteamProfiles@@UAEXPAH@Z",
-      "source": "src/rebuild/online/SteamProfiles.cpp",
+      "source": "src/rebuild/online/steam/SteamProfiles.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -8781,7 +8781,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "online/SteamProfiles.cpp",
+      "unit": "online/steam/SteamProfiles.cpp",
       "relocations": {
         "__ehhandler$?vfunc_44@SteamProfiles@@UAEXPAH@Z": "0x009abb78",
         "___security_cookie": "0x00ace428",
@@ -8803,7 +8803,7 @@
       "address": "0x007ad5b0",
       "size": 31,
       "symbol": "?vfunc_07@SteamProfiles@@UAE_NUSteamProfileSlot@@H@Z",
-      "source": "src/rebuild/online/SteamProfiles.cpp",
+      "source": "src/rebuild/online/steam/SteamProfiles.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -8812,13 +8812,13 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "online/SteamProfiles.cpp"
+      "unit": "online/steam/SteamProfiles.cpp"
     },
     {
       "address": "0x007ad5d0",
       "size": 30,
       "symbol": "?vfunc_08@SteamProfiles@@UAEHUSteamProfileSlot@@H@Z",
-      "source": "src/rebuild/online/SteamProfiles.cpp",
+      "source": "src/rebuild/online/steam/SteamProfiles.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -8827,13 +8827,13 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "online/SteamProfiles.cpp"
+      "unit": "online/steam/SteamProfiles.cpp"
     },
     {
       "address": "0x007ad5f0",
       "size": 24,
       "symbol": "?vfunc_17@SteamProfiles@@UAEXPAVAppString@@USteamProfileSlot@@@Z",
-      "source": "src/rebuild/online/SteamProfiles.cpp",
+      "source": "src/rebuild/online/steam/SteamProfiles.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -8842,13 +8842,13 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "online/SteamProfiles.cpp"
+      "unit": "online/steam/SteamProfiles.cpp"
     },
     {
       "address": "0x007ad620",
       "size": 23,
       "symbol": "?vfunc_29@SteamProfiles@@UAEXUSteamProfileSlot@@P6AX0@Z@Z",
-      "source": "src/rebuild/online/SteamProfiles.cpp",
+      "source": "src/rebuild/online/steam/SteamProfiles.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -8857,13 +8857,13 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "online/SteamProfiles.cpp"
+      "unit": "online/steam/SteamProfiles.cpp"
     },
     {
       "address": "0x007ad650",
       "size": 13,
       "symbol": "?vfunc_23@SteamProfiles@@UAEXPAHH@Z",
-      "source": "src/rebuild/online/SteamProfiles.cpp",
+      "source": "src/rebuild/online/steam/SteamProfiles.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -8872,13 +8872,13 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "online/SteamProfiles.cpp"
+      "unit": "online/steam/SteamProfiles.cpp"
     },
     {
       "address": "0x007ad680",
       "size": 30,
       "symbol": "?vfunc_00@SteamProfiles@@UAEPAV1@D@Z",
-      "source": "src/rebuild/online/SteamProfiles.cpp",
+      "source": "src/rebuild/online/steam/SteamProfiles.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -8887,7 +8887,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "online/SteamProfiles.cpp",
+      "unit": "online/steam/SteamProfiles.cpp",
       "relocations": {
         "??1SteamProfiles@@QAE@XZ": "0x007ac4e0",
         "??3@YAXPAX@Z": "0x00821090"
@@ -8897,7 +8897,7 @@
       "address": "0x007ad720",
       "size": 10,
       "symbol": "?vfunc_01@SteamSession@@QAEXH@Z",
-      "source": "src/rebuild/online/SteamSession.cpp",
+      "source": "src/rebuild/online/steam/SteamSession.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -8906,13 +8906,13 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "online/SteamSession.cpp"
+      "unit": "online/steam/SteamSession.cpp"
     },
     {
       "address": "0x007b3170",
       "size": 6,
       "symbol": "?vfunc_02@?$CCallResult@VLobby2Client_Steam_Impl@RakNet@@ULobbyMatchList_t@@@@UAEHXZ",
-      "source": "src/rebuild/online/CCallResult.cpp",
+      "source": "src/rebuild/online/callbacks/CCallResult.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -8920,13 +8920,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "online/CCallResult.cpp"
+      "unit": "online/callbacks/CCallResult.cpp"
     },
     {
       "address": "0x007b3180",
       "size": 30,
       "symbol": "?vfunc_01@?$CCallResult@VLobby2Client_Steam_Impl@RakNet@@ULobbyMatchList_t@@@@UAEXPAULobbyMatchList_t@@@Z",
-      "source": "src/rebuild/online/CCallResult.cpp",
+      "source": "src/rebuild/online/callbacks/CCallResult.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -8934,13 +8934,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "online/CCallResult.cpp"
+      "unit": "online/callbacks/CCallResult.cpp"
     },
     {
       "address": "0x007b31a0",
       "size": 52,
       "symbol": "?vfunc_00@?$CCallResult@VLobby2Client_Steam_Impl@RakNet@@ULobbyMatchList_t@@@@UAEXPAULobbyMatchList_t@@_NUSteamCallHandle@@@Z",
-      "source": "src/rebuild/online/CCallResult.cpp",
+      "source": "src/rebuild/online/callbacks/CCallResult.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -8948,13 +8948,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "online/CCallResult.cpp"
+      "unit": "online/callbacks/CCallResult.cpp"
     },
     {
       "address": "0x007b3c30",
       "size": 21,
       "symbol": "?vfunc_00@?$CCallback@VLobby2Client_Steam_Impl@RakNet@@ULobbyDataUpdate_t@@@@QAEXPAULobbyDataUpdate_t@@_N_K@Z",
-      "source": "src/rebuild/online/CCallback.cpp",
+      "source": "src/rebuild/online/callbacks/CCallback.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -8962,13 +8962,13 @@
         "/MD",
         "/IDecompile/include"
       ],
-      "unit": "online/CCallback.cpp"
+      "unit": "online/callbacks/CCallback.cpp"
     },
     {
       "address": "0x008fa250",
       "size": 113,
       "symbol": "?vfunc_63@PCSession@@QAEXXZ",
-      "source": "src/rebuild/online/PCSession.cpp",
+      "source": "src/rebuild/online/matchmaking/PCSession.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -8977,7 +8977,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "online/PCSession.cpp",
+      "unit": "online/matchmaking/PCSession.cpp",
       "relocations": {
         "_FUN_00820e90": "0x00820e90",
         "??0PCSessionCommerce@@QAE@XZ": "0x008fa9a0",
@@ -8989,7 +8989,7 @@
       "address": "0x008fa2d0",
       "size": 86,
       "symbol": "?vfunc_07@SteamSession@@QAEHPAH0@Z",
-      "source": "src/rebuild/online/SteamSession.cpp",
+      "source": "src/rebuild/online/steam/SteamSession.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -8998,13 +8998,13 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "online/SteamSession.cpp"
+      "unit": "online/steam/SteamSession.cpp"
     },
     {
       "address": "0x008fa330",
       "size": 34,
       "symbol": "?vfunc_08@SteamSession@@QAEHHPAH@Z",
-      "source": "src/rebuild/online/SteamSession.cpp",
+      "source": "src/rebuild/online/steam/SteamSession.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -9013,7 +9013,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "online/SteamSession.cpp",
+      "unit": "online/steam/SteamSession.cpp",
       "relocations": {
         "?FUN_00727240@SessionHelpers@@QAEXXZ": "0x00727240",
         "?vfunc_45@SessionInterface@@QAEXXZ": "0x00727280",
@@ -9024,7 +9024,7 @@
       "address": "0x008fa360",
       "size": 76,
       "symbol": "?vfunc_09@SteamSession@@QAEHHPAH@Z",
-      "source": "src/rebuild/online/SteamSession.cpp",
+      "source": "src/rebuild/online/steam/SteamSession.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -9033,7 +9033,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "online/SteamSession.cpp",
+      "unit": "online/steam/SteamSession.cpp",
       "relocations": {
         "?FUN_007192a0@SessionHelpers@@QAE_NXZ": "0x007192a0",
         "?FUN_00727240@SessionHelpers@@QAEXXZ": "0x00727240",
@@ -9047,7 +9047,7 @@
       "address": "0x008fa3b0",
       "size": 34,
       "symbol": "?vfunc_10@SteamSession@@QAEHPAH@Z",
-      "source": "src/rebuild/online/SteamSession.cpp",
+      "source": "src/rebuild/online/steam/SteamSession.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -9056,7 +9056,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "online/SteamSession.cpp",
+      "unit": "online/steam/SteamSession.cpp",
       "relocations": {
         "?FUN_00727240@SessionHelpers@@QAEXXZ": "0x00727240",
         "?vfunc_45@SessionInterface@@QAEXXZ": "0x00727280",
@@ -9067,7 +9067,7 @@
       "address": "0x008fa3e0",
       "size": 40,
       "symbol": "?vfunc_11@SteamSession@@QAEHPAH@Z",
-      "source": "src/rebuild/online/SteamSession.cpp",
+      "source": "src/rebuild/online/steam/SteamSession.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -9076,7 +9076,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "online/SteamSession.cpp",
+      "unit": "online/steam/SteamSession.cpp",
       "relocations": {
         "?FUN_00727240@SessionHelpers@@QAEXXZ": "0x00727240",
         "?vfunc_45@SessionInterface@@QAEXXZ": "0x00727280",
@@ -9087,7 +9087,7 @@
       "address": "0x008fa410",
       "size": 39,
       "symbol": "?vfunc_12@SteamSession@@QAEHPAH@Z",
-      "source": "src/rebuild/online/SteamSession.cpp",
+      "source": "src/rebuild/online/steam/SteamSession.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -9096,7 +9096,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "online/SteamSession.cpp",
+      "unit": "online/steam/SteamSession.cpp",
       "relocations": {
         "?FUN_00727240@SessionHelpers@@QAEXXZ": "0x00727240",
         "?vfunc_45@SessionInterface@@QAEXXZ": "0x00727280",
@@ -9107,7 +9107,7 @@
       "address": "0x008fa440",
       "size": 167,
       "symbol": "?vfunc_16@SteamSession@@QAEHHP6AXH_N@Z@Z",
-      "source": "src/rebuild/online/SteamSession.cpp",
+      "source": "src/rebuild/online/steam/SteamSession.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -9116,7 +9116,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "online/SteamSession.cpp",
+      "unit": "online/steam/SteamSession.cpp",
       "relocations": {
         "_g_af27a0": "0x00af27a0",
         "?FUN_007192a0@SessionHelpers@@QAE_NXZ": "0x007192a0"
@@ -9126,7 +9126,7 @@
       "address": "0x008fa4f0",
       "size": 3,
       "symbol": "?vfunc_19@SteamSession@@QAEXHHHHH@Z",
-      "source": "src/rebuild/online/SteamSession.cpp",
+      "source": "src/rebuild/online/steam/SteamSession.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -9135,7 +9135,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "online/SteamSession.cpp",
+      "unit": "online/steam/SteamSession.cpp",
       "relocations": {
         "?FUN_00727240@SessionHelpers@@QAEXXZ": "0x00727240",
         "?vfunc_45@SessionInterface@@QAEXXZ": "0x00727280",
@@ -9146,7 +9146,7 @@
       "address": "0x008fa500",
       "size": 5,
       "symbol": "?vfunc_23@SteamSession@@QAE_NHHH@Z",
-      "source": "src/rebuild/online/SteamSession.cpp",
+      "source": "src/rebuild/online/steam/SteamSession.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -9155,7 +9155,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "online/SteamSession.cpp",
+      "unit": "online/steam/SteamSession.cpp",
       "relocations": {
         "?FUN_00727240@SessionHelpers@@QAEXXZ": "0x00727240",
         "?vfunc_45@SessionInterface@@QAEXXZ": "0x00727280",
@@ -9166,7 +9166,7 @@
       "address": "0x008fa510",
       "size": 5,
       "symbol": "?vfunc_58@SteamSession@@QAE_NH@Z",
-      "source": "src/rebuild/online/SteamSession.cpp",
+      "source": "src/rebuild/online/steam/SteamSession.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -9175,7 +9175,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "online/SteamSession.cpp",
+      "unit": "online/steam/SteamSession.cpp",
       "relocations": {
         "?FUN_00727240@SessionHelpers@@QAEXXZ": "0x00727240",
         "?vfunc_45@SessionInterface@@QAEXXZ": "0x00727280",
@@ -9186,7 +9186,7 @@
       "address": "0x008fa520",
       "size": 5,
       "symbol": "?vfunc_59@SteamSession@@QAE_NH@Z",
-      "source": "src/rebuild/online/SteamSession.cpp",
+      "source": "src/rebuild/online/steam/SteamSession.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -9195,7 +9195,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "online/SteamSession.cpp",
+      "unit": "online/steam/SteamSession.cpp",
       "relocations": {
         "?FUN_00727240@SessionHelpers@@QAEXXZ": "0x00727240",
         "?vfunc_45@SessionInterface@@QAEXXZ": "0x00727280",
@@ -9206,7 +9206,7 @@
       "address": "0x008fa530",
       "size": 5,
       "symbol": "?vfunc_60@SteamSession@@QAE_NH@Z",
-      "source": "src/rebuild/online/SteamSession.cpp",
+      "source": "src/rebuild/online/steam/SteamSession.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -9215,7 +9215,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "online/SteamSession.cpp",
+      "unit": "online/steam/SteamSession.cpp",
       "relocations": {
         "?FUN_00727240@SessionHelpers@@QAEXXZ": "0x00727240",
         "?vfunc_45@SessionInterface@@QAEXXZ": "0x00727280",
@@ -9226,7 +9226,7 @@
       "address": "0x008fa540",
       "size": 5,
       "symbol": "?vfunc_61@SteamSession@@QAE_NH@Z",
-      "source": "src/rebuild/online/SteamSession.cpp",
+      "source": "src/rebuild/online/steam/SteamSession.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -9235,7 +9235,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "online/SteamSession.cpp",
+      "unit": "online/steam/SteamSession.cpp",
       "relocations": {
         "?FUN_00727240@SessionHelpers@@QAEXXZ": "0x00727240",
         "?vfunc_45@SessionInterface@@QAEXXZ": "0x00727280",
@@ -9246,7 +9246,7 @@
       "address": "0x008fa550",
       "size": 3,
       "symbol": "?vfunc_24@SteamSession@@QAEHXZ",
-      "source": "src/rebuild/online/SteamSession.cpp",
+      "source": "src/rebuild/online/steam/SteamSession.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -9255,7 +9255,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "online/SteamSession.cpp",
+      "unit": "online/steam/SteamSession.cpp",
       "relocations": {
         "?FUN_00727240@SessionHelpers@@QAEXXZ": "0x00727240",
         "?vfunc_45@SessionInterface@@QAEXXZ": "0x00727280",
@@ -9266,7 +9266,7 @@
       "address": "0x008fa560",
       "size": 7,
       "symbol": "?vfunc_25@SteamSession@@QAEHXZ",
-      "source": "src/rebuild/online/SteamSession.cpp",
+      "source": "src/rebuild/online/steam/SteamSession.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -9275,7 +9275,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "online/SteamSession.cpp",
+      "unit": "online/steam/SteamSession.cpp",
       "relocations": {
         "?FUN_00727240@SessionHelpers@@QAEXXZ": "0x00727240",
         "?vfunc_45@SessionInterface@@QAEXXZ": "0x00727280",
@@ -9286,7 +9286,7 @@
       "address": "0x008fa570",
       "size": 4,
       "symbol": "?vfunc_26@SteamSession@@QAEHXZ",
-      "source": "src/rebuild/online/SteamSession.cpp",
+      "source": "src/rebuild/online/steam/SteamSession.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -9295,7 +9295,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "online/SteamSession.cpp",
+      "unit": "online/steam/SteamSession.cpp",
       "relocations": {
         "?FUN_00727240@SessionHelpers@@QAEXXZ": "0x00727240",
         "?vfunc_45@SessionInterface@@QAEXXZ": "0x00727280",
@@ -9306,7 +9306,7 @@
       "address": "0x008fa580",
       "size": 6,
       "symbol": "?vfunc_13@PCSession@@QAEHHHHH@Z",
-      "source": "src/rebuild/online/PCSession.cpp",
+      "source": "src/rebuild/online/matchmaking/PCSession.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -9315,13 +9315,13 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "online/PCSession.cpp"
+      "unit": "online/matchmaking/PCSession.cpp"
     },
     {
       "address": "0x008fa590",
       "size": 58,
       "symbol": "?vfunc_05@PCSession@@QAEXXZ",
-      "source": "src/rebuild/online/PCSession.cpp",
+      "source": "src/rebuild/online/matchmaking/PCSession.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -9330,7 +9330,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "online/PCSession.cpp",
+      "unit": "online/matchmaking/PCSession.cpp",
       "relocations": {
         "?vfunc_05@SessionInterface@@QAEXXZ": "0x00727cb0"
       }
@@ -9339,7 +9339,7 @@
       "address": "0x008fa5d0",
       "size": 229,
       "symbol": "?vfunc_17@SteamSession@@QAEHHIP6AXHH@Z@Z",
-      "source": "src/rebuild/online/SteamSession.cpp",
+      "source": "src/rebuild/online/steam/SteamSession.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -9348,7 +9348,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "online/SteamSession.cpp",
+      "unit": "online/steam/SteamSession.cpp",
       "relocations": {
         "__ehhandler$?vfunc_17@SteamSession@@QAEHHIP6AXHH@Z@Z": "0x009b2982",
         "___security_cookie": "0x00ace428",
@@ -9363,7 +9363,7 @@
       "address": "0x008fa6c0",
       "size": 80,
       "symbol": "?vfunc_04@SteamSession@@QAEXXZ",
-      "source": "src/rebuild/online/SteamSession.cpp",
+      "source": "src/rebuild/online/steam/SteamSession.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -9372,7 +9372,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "online/SteamSession.cpp",
+      "unit": "online/steam/SteamSession.cpp",
       "relocations": {
         "_g_af27a0": "0x00af27a0",
         "_g_af2418": "0x00af2418",
@@ -9387,7 +9387,7 @@
       "address": "0x008fa7e0",
       "size": 193,
       "symbol": "?vfunc_03@SteamSession@@QAEXXZ",
-      "source": "src/rebuild/online/SteamSession.cpp",
+      "source": "src/rebuild/online/steam/SteamSession.cpp",
       "kind": "session_init",
       "flags": [
         "/O2",
@@ -9396,7 +9396,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "online/SteamSession.cpp",
+      "unit": "online/steam/SteamSession.cpp",
       "relocations": {
         "__ehhandler$?vfunc_03@SteamSession@@QAEXXZ": "0x009b29c8",
         "___security_cookie": "0x00ace428",
@@ -9416,7 +9416,7 @@
       "address": "0x008fa8b0",
       "size": 96,
       "symbol": "?vfunc_22@SteamSession@@QAE_NHP6AXHH@Z@Z",
-      "source": "src/rebuild/online/SteamSession.cpp",
+      "source": "src/rebuild/online/steam/SteamSession.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -9425,7 +9425,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "online/SteamSession.cpp",
+      "unit": "online/steam/SteamSession.cpp",
       "relocations": {
         "?FUN_0059bd80@SessionHelpers@@QAEXHH@Z": "0x0059bd80",
         "?FUN_00717220@SessionHelpers@@QAEXXZ": "0x00717220",
@@ -9436,7 +9436,7 @@
       "address": "0x008fa910",
       "size": 12,
       "symbol": "?vfunc_64@SteamSession@@QAEXPBX@Z",
-      "source": "src/rebuild/online/SteamSession.cpp",
+      "source": "src/rebuild/online/steam/SteamSession.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -9445,7 +9445,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "online/SteamSession.cpp",
+      "unit": "online/steam/SteamSession.cpp",
       "relocations": {
         "?PushBack@SessionEntryList@@QAEXPBX@Z": "0x0059bf80"
       }
@@ -9454,7 +9454,7 @@
       "address": "0x008fa930",
       "size": 30,
       "symbol": "?vfunc_00@PCSession@@QAEPAV1@D@Z",
-      "source": "src/rebuild/online/PCSession.cpp",
+      "source": "src/rebuild/online/matchmaking/PCSession.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -9463,7 +9463,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "online/PCSession.cpp",
+      "unit": "online/matchmaking/PCSession.cpp",
       "relocations": {
         "??1PCSession@@QAE@XZ": "0x008fa740",
         "??3@YAXPAX@Z": "0x00821090"
@@ -9473,7 +9473,7 @@
       "address": "0x008faa00",
       "size": 1,
       "symbol": "?vfunc_01@SteamProfiles@@UAEXXZ",
-      "source": "src/rebuild/online/SteamProfiles.cpp",
+      "source": "src/rebuild/online/steam/SteamProfiles.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -9482,7 +9482,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "online/SteamProfiles.cpp",
+      "unit": "online/steam/SteamProfiles.cpp",
       "relocations": {
         "@FUN_00714e20@8": "0x00714e20",
         "@FUN_00714f30@8": "0x00714f30",
@@ -9495,7 +9495,7 @@
       "address": "0x008faa10",
       "size": 1,
       "symbol": "?vfunc_02@SteamProfiles@@UAEXXZ",
-      "source": "src/rebuild/online/SteamProfiles.cpp",
+      "source": "src/rebuild/online/steam/SteamProfiles.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -9504,7 +9504,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "online/SteamProfiles.cpp",
+      "unit": "online/steam/SteamProfiles.cpp",
       "relocations": {
         "@FUN_00714e20@8": "0x00714e20",
         "@FUN_00714f30@8": "0x00714f30",
@@ -9517,7 +9517,7 @@
       "address": "0x008faa20",
       "size": 14,
       "symbol": "?vfunc_20@SteamProfiles@@UAEXXZ",
-      "source": "src/rebuild/online/SteamProfiles.cpp",
+      "source": "src/rebuild/online/steam/SteamProfiles.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -9526,7 +9526,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "online/SteamProfiles.cpp",
+      "unit": "online/steam/SteamProfiles.cpp",
       "relocations": {
         "?FUN_00714e20@GColorFmt@@QAE_NXZ": "0x00714e20",
         "?FUN_00714f30@GColorFmt@@QAEHXZ": "0x00714f30",
@@ -9539,7 +9539,7 @@
       "address": "0x008faa50",
       "size": 3,
       "symbol": "?vfunc_05@SteamProfiles@@UAEXH@Z",
-      "source": "src/rebuild/online/SteamProfiles.cpp",
+      "source": "src/rebuild/online/steam/SteamProfiles.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -9548,7 +9548,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "online/SteamProfiles.cpp",
+      "unit": "online/steam/SteamProfiles.cpp",
       "relocations": {
         "@FUN_00714e20@8": "0x00714e20",
         "@FUN_00714f30@8": "0x00714f30",
@@ -9561,7 +9561,7 @@
       "address": "0x008faa70",
       "size": 25,
       "symbol": "?vfunc_13@SteamProfiles@@UAEHH@Z",
-      "source": "src/rebuild/online/SteamProfiles.cpp",
+      "source": "src/rebuild/online/steam/SteamProfiles.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -9570,7 +9570,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "online/SteamProfiles.cpp",
+      "unit": "online/steam/SteamProfiles.cpp",
       "relocations": {
         "?FUN_00714e20@GColorFmt@@QAE_NXZ": "0x00714e20",
         "?FUN_00714f30@GColorFmt@@QAEHXZ": "0x00714f30",
@@ -9583,7 +9583,7 @@
       "address": "0x008faa90",
       "size": 25,
       "symbol": "?vfunc_14@SteamProfiles@@UAEHH@Z",
-      "source": "src/rebuild/online/SteamProfiles.cpp",
+      "source": "src/rebuild/online/steam/SteamProfiles.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -9592,7 +9592,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "online/SteamProfiles.cpp",
+      "unit": "online/steam/SteamProfiles.cpp",
       "relocations": {
         "?FUN_00714e20@GColorFmt@@QAE_NXZ": "0x00714e20",
         "?FUN_00714f30@GColorFmt@@QAEHXZ": "0x00714f30",
@@ -9605,7 +9605,7 @@
       "address": "0x008faab0",
       "size": 25,
       "symbol": "?vfunc_15@SteamProfiles@@UAEHH@Z",
-      "source": "src/rebuild/online/SteamProfiles.cpp",
+      "source": "src/rebuild/online/steam/SteamProfiles.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -9614,7 +9614,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "online/SteamProfiles.cpp",
+      "unit": "online/steam/SteamProfiles.cpp",
       "relocations": {
         "?FUN_00714e20@GColorFmt@@QAE_NXZ": "0x00714e20",
         "?FUN_00714f30@GColorFmt@@QAEHXZ": "0x00714f30",
@@ -9627,7 +9627,7 @@
       "address": "0x008faad0",
       "size": 25,
       "symbol": "?vfunc_16@SteamProfiles@@UAEHH@Z",
-      "source": "src/rebuild/online/SteamProfiles.cpp",
+      "source": "src/rebuild/online/steam/SteamProfiles.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -9636,7 +9636,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "online/SteamProfiles.cpp",
+      "unit": "online/steam/SteamProfiles.cpp",
       "relocations": {
         "?FUN_00714e20@GColorFmt@@QAE_NXZ": "0x00714e20",
         "?FUN_00714f30@GColorFmt@@QAEHXZ": "0x00714f30",
@@ -9649,7 +9649,7 @@
       "address": "0x008faaf0",
       "size": 15,
       "symbol": "?vfunc_27@SteamProfiles@@UAE_NHPAH@Z",
-      "source": "src/rebuild/online/SteamProfiles.cpp",
+      "source": "src/rebuild/online/steam/SteamProfiles.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -9658,13 +9658,13 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "online/SteamProfiles.cpp"
+      "unit": "online/steam/SteamProfiles.cpp"
     },
     {
       "address": "0x008fab00",
       "size": 3,
       "symbol": "?vfunc_24@SteamProfiles@@UAE_NXZ",
-      "source": "src/rebuild/online/SteamProfiles.cpp",
+      "source": "src/rebuild/online/steam/SteamProfiles.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -9673,7 +9673,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "online/SteamProfiles.cpp",
+      "unit": "online/steam/SteamProfiles.cpp",
       "relocations": {
         "@FUN_00714e20@8": "0x00714e20",
         "@FUN_00714f30@8": "0x00714f30",
@@ -9686,7 +9686,7 @@
       "address": "0x008fab10",
       "size": 3,
       "symbol": "?vfunc_25@SteamProfiles@@UAE_NXZ",
-      "source": "src/rebuild/online/SteamProfiles.cpp",
+      "source": "src/rebuild/online/steam/SteamProfiles.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -9695,7 +9695,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "online/SteamProfiles.cpp",
+      "unit": "online/steam/SteamProfiles.cpp",
       "relocations": {
         "@FUN_00714e20@8": "0x00714e20",
         "@FUN_00714f30@8": "0x00714f30",
@@ -9708,7 +9708,7 @@
       "address": "0x008fab20",
       "size": 15,
       "symbol": "?vfunc_26@SteamProfiles@@UAE_NHHH@Z",
-      "source": "src/rebuild/online/SteamProfiles.cpp",
+      "source": "src/rebuild/online/steam/SteamProfiles.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -9717,13 +9717,13 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "online/SteamProfiles.cpp"
+      "unit": "online/steam/SteamProfiles.cpp"
     },
     {
       "address": "0x008fab30",
       "size": 4,
       "symbol": "?vfunc_28@SteamProfiles@@UAEHXZ",
-      "source": "src/rebuild/online/SteamProfiles.cpp",
+      "source": "src/rebuild/online/steam/SteamProfiles.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -9732,13 +9732,13 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "online/SteamProfiles.cpp"
+      "unit": "online/steam/SteamProfiles.cpp"
     },
     {
       "address": "0x008fab50",
       "size": 5,
       "symbol": "?vfunc_32@SteamProfiles@@UAE_NH@Z",
-      "source": "src/rebuild/online/SteamProfiles.cpp",
+      "source": "src/rebuild/online/steam/SteamProfiles.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -9747,7 +9747,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "online/SteamProfiles.cpp",
+      "unit": "online/steam/SteamProfiles.cpp",
       "relocations": {
         "@FUN_00714e20@8": "0x00714e20",
         "@FUN_00714f30@8": "0x00714f30",
@@ -9760,7 +9760,7 @@
       "address": "0x008fad60",
       "size": 31,
       "symbol": "?vfunc_38@SteamProfiles@@UAEXXZ",
-      "source": "src/rebuild/online/SteamProfiles.cpp",
+      "source": "src/rebuild/online/steam/SteamProfiles.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -9769,13 +9769,13 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "online/SteamProfiles.cpp"
+      "unit": "online/steam/SteamProfiles.cpp"
     },
     {
       "address": "0x008fe8d0",
       "size": 102,
       "symbol": "?vfunc_09@SteamProfiles@@UAEHXZ",
-      "source": "src/rebuild/online/SteamProfiles.cpp",
+      "source": "src/rebuild/online/steam/SteamProfiles.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -9784,7 +9784,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "online/SteamProfiles.cpp",
+      "unit": "online/steam/SteamProfiles.cpp",
       "relocations": {
         "?IsLocal@SteamProfileSlot@@QAE_NXZ": "0x00714d30",
         "?IsAvailable@SteamProfileSlot@@QAE_NXZ": "0x00715160"
@@ -9794,7 +9794,7 @@
       "address": "0x008fe940",
       "size": 102,
       "symbol": "?vfunc_10@SteamProfiles@@UAEHXZ",
-      "source": "src/rebuild/online/SteamProfiles.cpp",
+      "source": "src/rebuild/online/steam/SteamProfiles.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -9803,7 +9803,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "online/SteamProfiles.cpp",
+      "unit": "online/steam/SteamProfiles.cpp",
       "relocations": {
         "?IsLocal@SteamProfileSlot@@QAE_NXZ": "0x00714d30",
         "?IsAvailable@SteamProfileSlot@@QAE_NXZ": "0x00715160"
@@ -9813,7 +9813,7 @@
       "address": "0x008fe9b0",
       "size": 89,
       "symbol": "?vfunc_11@SteamProfiles@@UAEHXZ",
-      "source": "src/rebuild/online/SteamProfiles.cpp",
+      "source": "src/rebuild/online/steam/SteamProfiles.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -9822,7 +9822,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "online/SteamProfiles.cpp",
+      "unit": "online/steam/SteamProfiles.cpp",
       "relocations": {
         "?IsLocal@SteamProfileSlot@@QAE_NXZ": "0x00714d30",
         "?IsAvailable@SteamProfileSlot@@QAE_NXZ": "0x00715160"
@@ -9832,7 +9832,7 @@
       "address": "0x008fea10",
       "size": 89,
       "symbol": "?vfunc_12@SteamProfiles@@UAEHXZ",
-      "source": "src/rebuild/online/SteamProfiles.cpp",
+      "source": "src/rebuild/online/steam/SteamProfiles.cpp",
       "kind": "function",
       "flags": [
         "/O2",
@@ -9841,7 +9841,7 @@
         "/EHs",
         "/IDecompile/include"
       ],
-      "unit": "online/SteamProfiles.cpp",
+      "unit": "online/steam/SteamProfiles.cpp",
       "relocations": {
         "?IsLocal@SteamProfileSlot@@QAE_NXZ": "0x00714d30",
         "?IsAvailable@SteamProfileSlot@@QAE_NXZ": "0x00715160"

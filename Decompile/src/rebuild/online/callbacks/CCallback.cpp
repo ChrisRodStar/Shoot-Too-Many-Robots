@@ -1,4 +1,4 @@
-#include "rebuild/online/CCallback.h"
+#include "rebuild/online/callbacks/CCallback.h"
 
 template <typename Owner, typename Event>
 void CCallback<Owner, Event>::vfunc_00(Event *event, bool, unsigned long long) {

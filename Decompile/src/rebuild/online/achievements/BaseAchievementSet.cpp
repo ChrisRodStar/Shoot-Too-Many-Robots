@@ -4,7 +4,7 @@
  * is byte-verified against the retail image.
  */
 
-#include "rebuild/online/BaseAchievementSet.h"
+#include "rebuild/online/achievements/BaseAchievementSet.h"
 
 BaseAchievementSet *BaseAchievementSet::vfunc_00(char flags) {
     this->~BaseAchievementSet();

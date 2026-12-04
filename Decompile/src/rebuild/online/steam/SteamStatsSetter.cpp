@@ -4,7 +4,7 @@
  * is byte-verified against the retail image.
  */
 
-#include "rebuild/online/SteamStatsSetter.h"
+#include "rebuild/online/steam/SteamStatsSetter.h"
 
 extern "C" __declspec(dllimport) SteamUserStatsIface *__cdecl SteamUserStats();
 

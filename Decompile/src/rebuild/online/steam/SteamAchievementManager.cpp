@@ -4,7 +4,7 @@
  * is byte-verified against the retail image.
  */
 
-#include "rebuild/online/SteamAchievementManager.h"
+#include "rebuild/online/steam/SteamAchievementManager.h"
 
 extern "C" __declspec(dllimport) SAMUserStatsIface *__cdecl SteamUserStats();
 

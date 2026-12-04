@@ -4,7 +4,7 @@
  * is byte-verified against the retail image.
  */
 
-#include "rebuild/online/SteamCommerceManager.h"
+#include "rebuild/online/steam/SteamCommerceManager.h"
 
 extern "C" __declspec(dllimport) SteamAppsIface *__cdecl SteamApps();
 

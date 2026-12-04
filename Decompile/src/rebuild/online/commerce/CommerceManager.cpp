@@ -4,7 +4,7 @@
  * is byte-verified against the retail image.
  */
 
-#include "rebuild/online/CommerceManager.h"
+#include "rebuild/online/commerce/CommerceManager.h"
 
 int *CommerceManager::vfunc_04(int idx) {
     int *base = *(int **)((char *)this + 4);

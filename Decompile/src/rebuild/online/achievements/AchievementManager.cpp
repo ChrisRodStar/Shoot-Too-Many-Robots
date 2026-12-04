@@ -4,7 +4,7 @@
  * is byte-verified against the retail image.
  */
 
-#include "rebuild/online/AchievementManager.h"
+#include "rebuild/online/achievements/AchievementManager.h"
 
 AchievementManager *AchievementManager::vfunc_00(char flags) {
     this->~AchievementManager();

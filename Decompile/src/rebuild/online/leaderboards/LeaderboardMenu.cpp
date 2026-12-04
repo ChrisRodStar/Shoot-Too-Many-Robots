@@ -1,4 +1,4 @@
-#include "rebuild/online/LeaderboardMenu.h"
+#include "rebuild/online/leaderboards/LeaderboardMenu.h"
 
 LeaderboardMenu *LeaderboardMenu::vfunc_00(char flags) {
     this->LeaderboardMenu::~LeaderboardMenu();

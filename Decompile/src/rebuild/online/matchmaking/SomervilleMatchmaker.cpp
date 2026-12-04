@@ -4,7 +4,7 @@
  * is byte-verified against the retail image.
  */
 
-#include "rebuild/online/SomervilleMatchmaker.h"
+#include "rebuild/online/matchmaking/SomervilleMatchmaker.h"
 
 SomervilleMatchmaker *SomervilleMatchmaker::vfunc_00(char flags) {
     this->SomervilleMatchmaker::~SomervilleMatchmaker();

@@ -4,7 +4,7 @@
  * is byte-verified against the retail image.
  */
 
-#include "rebuild/online/AwardAchievementJob.h"
+#include "rebuild/online/achievements/AwardAchievementJob.h"
 
 AwardAchievementJob::~AwardAchievementJob() {
     WaitForCompletion();

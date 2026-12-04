@@ -4,6 +4,6 @@
  * is byte-verified against the retail image.
  */
 
-#include "rebuild/online/BaseAchievement.h"
+#include "rebuild/online/achievements/BaseAchievement.h"
 
 BaseAchievement::~BaseAchievement() {}

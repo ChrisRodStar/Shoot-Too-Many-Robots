@@ -4,8 +4,8 @@
  * is byte-verified against the retail image.
  */
 
-#include "rebuild/online/SteamProfiles.h"
-#include "rebuild/online/SteamSession.h"
+#include "rebuild/online/steam/SteamProfiles.h"
+#include "rebuild/online/steam/SteamSession.h"
 
 /* Global pointers and helpers bound by relocation. */
 extern "C" void *g_af2418;      /* the profile/session singleton */

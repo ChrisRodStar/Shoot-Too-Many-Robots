@@ -1,8 +1,8 @@
 #pragma once
 
-#include "rebuild/online/SomervilleMatchmaker.h"
-#include "rebuild/online/CommerceManager.h"
-#include "rebuild/online/CCallResult.h"
+#include "rebuild/online/matchmaking/SomervilleMatchmaker.h"
+#include "rebuild/online/commerce/CommerceManager.h"
+#include "rebuild/online/callbacks/CCallResult.h"
 
 /* SomervilleMatchmakerSteam: the Steam matchmaker implementation.
  *

@@ -4,7 +4,7 @@
  * is byte-verified against the retail image.
  */
 
-#include "rebuild/online/LeaderboardManager.h"
+#include "rebuild/online/leaderboards/LeaderboardManager.h"
 
 LeaderboardManager *LeaderboardManager::vfunc_00(char flags) {
     this->~LeaderboardManager();

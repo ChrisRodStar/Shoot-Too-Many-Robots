@@ -4,9 +4,9 @@
  * is byte-verified against the retail image.
  */
 
-#include "rebuild/online/PCSession.h"
-#include "rebuild/online/SessionInterface.h"
-#include "rebuild/online/SteamSession.h"
+#include "rebuild/online/matchmaking/PCSession.h"
+#include "rebuild/online/matchmaking/SessionInterface.h"
+#include "rebuild/online/steam/SteamSession.h"
 #include <new>
 
 int PCSession::vfunc_13(int a, int b, int c, int d) {
