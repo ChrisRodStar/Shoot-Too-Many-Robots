@@ -2,18 +2,22 @@
  *
  * One translation unit per inferred original source file.
  *
- * Status: 2 of 21 functions are byte-verified against the retail image
- * (QueryInterface, AddRef) and are the only entries this file contributes to
- * the registry. The 18 device forwarders (vtable slots 3-20) and Release
- * (slot 2) are drafted below but are NOT byte-exact and must not be counted
- * as matched.
+ * Status: 5 of 21 functions are byte-verified against the retail image
+ * (QueryInterface, AddRef, Release, vfunc_07, vfunc_11) and are the only
+ * entries this file contributes to the registry. The 15 device forwarders
+ * (vtable slots 3-6 and 9-20) and vfunc_08 (slot 8) are drafted below but
+ * are NOT byte-exact and must not be counted as matched: this compiler
+ * allocates the forwarded `this`/value to EDI and loads the device vtable
+ * slot into EDX before the argument store, where the retail body keeps the
+ * value in EBX, stores the device to [esp+4] first, and reuses EAX for the
+ * slot (a register-colouring tie-break, the same family BrownTown.cpp parks).
  */
 
 #include "rebuild/d3d9/D3D9EffectStateManager.h"
 
 // External helper called by vfunc_08
 // FUN_00722280 - container growth helper
-extern "C" void __cdecl ContainerGrow(void** current, unsigned int* value);
+extern "C" void __stdcall ContainerGrow(void** current, unsigned int* value);
 
 // IUnknown methods
 
@@ -33,17 +37,12 @@ unsigned int __stdcall D3D9EffectStateManager::AddRef()
 // Slot 2: Release: decrements refcount; at zero calls vtable[21](1)
 unsigned int __stdcall D3D9EffectStateManager::Release()
 {
-    D3D9EffectStateManager* self = this;
-    int* refCount = &self->m_refCount;
-    *refCount = *refCount - 1;
-    unsigned int ref = *refCount;
+    m_refCount = m_refCount - 1;
+    unsigned int ref = m_refCount;
     if (ref == 0)
     {
-        // Call scalar deleting destructor (vtable slot 21) with flag=1
-        // This is a virtual call through the vtable
-        typedef void (__stdcall *DestructorFn)(D3D9EffectStateManager*, int);
-        DestructorFn dtor = reinterpret_cast<DestructorFn>(reinterpret_cast<void***>(self)[0][21]);
-        dtor(self, 1);
+        // Scalar deleting destructor (vtable slot 21) with flag=1
+        delete this;
     }
     return ref;
 }
@@ -105,18 +104,13 @@ int __stdcall D3D9EffectStateManager::vfunc_08(unsigned int index, unsigned int 
 
     if (m_flagBytes[index] == 0)
     {
-        void** current = m_containerCurrent;
-        if (current < m_containerEnd)
+        if (m_containerCurrent < m_containerEnd)
         {
-            m_containerCurrent = current + 1;
-            if (current != 0)
-            {
-                *current = reinterpret_cast<void*>(index);
-            }
+            *m_containerCurrent++ = reinterpret_cast<void*>(index);
         }
         else
         {
-            ContainerGrow(current, &index);
+            ContainerGrow(m_containerCurrent, &index);
         }
         m_flagBytes[index] = 1;
     }
@@ -139,11 +133,11 @@ void __stdcall D3D9EffectStateManager::vfunc_10()
     m_pDevice->lpVtbl->slot_69(m_pDevice);
 }
 
-// Slot 11: forwards to device vtable+0x13c (slot 79), 1 arg
-void __stdcall D3D9EffectStateManager::vfunc_11(unsigned int param)
+// Slot 11: forwards to device vtable+0x13c (slot 79), 1 float arg
+void __stdcall D3D9EffectStateManager::vfunc_11(float f)
 {
-    // Device vtable slot 79 (0x13c/4) - takes (device, param)
-    m_pDevice->lpVtbl->slot_79(m_pDevice, param);
+    // Device vtable slot 79 (0x13c/4) - takes (device, float)
+    m_pDevice->lpVtbl->slot_79(m_pDevice, f);
 }
 
 // Slot 12: forwards to device vtable+0x164 (slot 89), 0 args

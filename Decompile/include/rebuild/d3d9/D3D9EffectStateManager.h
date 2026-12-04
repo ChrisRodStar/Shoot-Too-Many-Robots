@@ -32,7 +32,7 @@
  *   +0x00c  container begin (void**)
  *   +0x010  container current (void**)
  *   +0x014  container end (void**)
- *   +0x018  flag byte array (unsigned char[]) indexed by state
+ *   +0x018  flag byte array (unsigned char[0x200]) indexed by state
  *   +0x218  cached state 0x16 value (unsigned int)
  *
  * Working hypothesis: COM-style effect state manager (IUnknown + 18 methods)
@@ -124,7 +124,7 @@ struct IDirect3DDevice9Vtbl
     void (__stdcall *slot_76)(void*);
     void (__stdcall *slot_77)(void*);
     void (__stdcall *slot_78)(void*);
-    void (__stdcall *slot_79)(void*, unsigned int);
+    void (__stdcall *slot_79)(void*, float);
     void (__stdcall *slot_80)(void*);
     void (__stdcall *slot_81)(void*);
     void (__stdcall *slot_82)(void*);
@@ -190,7 +190,7 @@ public:
     virtual int __stdcall vfunc_08(unsigned int index, unsigned int value);                       // slot 8
     virtual void __stdcall vfunc_09();                                                            // slot 9
     virtual void __stdcall vfunc_10();                                                            // slot 10
-    virtual void __stdcall vfunc_11(unsigned int param);                                          // slot 11
+    virtual void __stdcall vfunc_11(float f);                                                        // slot 11
     virtual void __stdcall vfunc_12();                                                            // slot 12
     virtual void __stdcall vfunc_13();                                                            // slot 13
     virtual void __stdcall vfunc_14();                                                            // slot 14
@@ -212,7 +212,7 @@ protected:
     void**                 m_containerBegin;  // +0x00c: container start
     void**                 m_containerCurrent;// +0x010: container current (write position)
     void**                 m_containerEnd;    // +0x014: container end (capacity)
-    unsigned char*         m_flagBytes;       // +0x018: per-index flag byte array (indexed by state)
+    unsigned char          m_flagBytes[0x200];// +0x018: per-index flag byte array (indexed by state)
     unsigned int           m_cachedState16;   // +0x218: cached value for state 0x16 (D3DRS_*)
 
     // Padding to match class size (0x21c bytes observed)

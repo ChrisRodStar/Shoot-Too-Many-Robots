@@ -288,7 +288,7 @@ interface MeterProps {
 
 function Meter({ value, max, label, tone = 'green', size = 'sm', align = 'left' }: MeterProps) {
   const width = max > 0 ? Math.min(100, (value / max) * 100) : 0;
-  const heightClass = size === 'hero' ? 'h-2.5 sm:h-2' : size === 'md' ? 'h-1.5' : 'h-[5px]';
+  const heightClass = size === 'hero' ? 'h-2.5 sm:h-[18px]' : size === 'md' ? 'h-1.5' : 'h-[5px]';
   const fillClass =
     tone === 'amber'
       ? 'bg-amber-600'
@@ -433,33 +433,33 @@ export default function Page() {
             <div className="absolute inset-0 bg-[radial-gradient(rgba(20,20,19,0.07)_1px,transparent_1px)] bg-[size:28px_28px] [mask-image:radial-gradient(ellipse_62%_52%_at_50%_42%,rgba(0,0,0,0.45)_0%,transparent_75%)]" />
           </div>
 
-          <div className="relative z-[1] mx-auto flex w-full max-w-[1280px] flex-1 flex-col justify-between px-[clamp(16px,3.6vw,44px)] pt-[84px] sm:pt-[clamp(88px,10vh,120px)]">
+          <div className="relative z-[1] mx-auto flex w-full max-w-[1720px] flex-1 flex-col justify-between px-[clamp(20px,3.6vw,64px)] pt-[84px] sm:pt-[clamp(88px,10vh,120px)]">
             <div className="flex w-full flex-1 flex-col items-center justify-center">
-              <p className="m-0 inline-flex items-center justify-center gap-2 font-mono text-[10px] font-semibold tracking-[0.11em] uppercase text-ink-soft sm:gap-2.5 sm:text-[11px] sm:tracking-[0.16em]">
-                <span className="h-px w-4 bg-ink/40 sm:w-[22px]" aria-hidden="true" />
+              <p className="m-0 inline-flex items-center justify-center gap-2.5 font-mono text-[10px] font-semibold tracking-[0.11em] uppercase text-ink-soft sm:gap-4 sm:text-[18px] sm:tracking-[0.18em]">
+                <span className="h-px w-5 bg-ink/40 sm:w-[40px]" aria-hidden="true" />
                 <span>Byte-Exact C++ Rebuild</span>
               </p>
 
               <h1
                 id="page-title"
-                className="mx-auto mt-[clamp(18px,2.4vh,26px)] mb-[clamp(16px,2.2vh,24px)] max-w-[16ch] font-display text-[clamp(42px,11vw,60px)] font-semibold leading-[1.02] tracking-[-0.045em] text-ink text-balance sm:text-[clamp(52px,7.6vw,108px)] sm:tracking-[-0.055em]"
+                className="mx-auto mt-[clamp(24px,3.4vh,38px)] mb-[clamp(20px,3vh,34px)] max-w-[16ch] font-display text-[clamp(42px,11vw,60px)] font-semibold leading-[1.02] tracking-[-0.045em] text-ink text-balance sm:text-[clamp(72px,8vw,172px)] sm:tracking-[-0.055em]"
               >
                 {game.title}
               </h1>
 
-              <p className="mx-auto mb-[clamp(24px,3vh,32px)] max-w-[52ch] text-[13.5px] leading-[1.65] text-ink-soft sm:text-[clamp(14.5px,1.35vw,16.5px)]">
+              <p className="mx-auto mb-[clamp(34px,4vh,46px)] max-w-[52ch] text-[13.5px] leading-[1.65] text-ink-soft sm:text-[clamp(20px,1.45vw,25px)]">
                 Source reconstruction of the PC release, verified byte-for-byte with MSVC 2008.
               </p>
 
-              <div className="flex w-full max-w-[360px] flex-wrap justify-center gap-2.5 sm:w-auto sm:max-w-none sm:gap-3">
+              <div className="flex w-full max-w-[440px] flex-wrap justify-center gap-2.5 sm:w-auto sm:max-w-none sm:gap-4">
                 <a
-                  className="inline-flex min-h-[42px] flex-1 items-center justify-center rounded-[10px] bg-ink px-4 py-2.5 text-[12.5px] font-medium tracking-[-0.01em] whitespace-nowrap text-white shadow-[0_1px_2px_rgba(0,0,0,0.08)] transition-all duration-150 hover:-translate-y-px hover:bg-[#2a2a27] active:translate-y-px active:scale-[0.985] sm:min-h-[46px] sm:flex-initial sm:px-6 sm:py-3 sm:text-[13.5px]"
+                  className="inline-flex min-h-[42px] flex-1 items-center justify-center rounded-[10px] bg-ink px-4 py-2.5 text-[12.5px] font-medium tracking-[-0.01em] whitespace-nowrap text-white shadow-[0_1px_2px_rgba(0,0,0,0.08)] transition-all duration-150 hover:-translate-y-px hover:bg-[#2a2a27] active:translate-y-px active:scale-[0.985] sm:min-h-[68px] sm:flex-initial sm:rounded-[13px] sm:px-11 sm:py-4 sm:text-[18px]"
                   href="#registry"
                 >
                   Match registry
                 </a>
                 <a
-                  className="inline-flex min-h-[42px] flex-1 items-center justify-center rounded-[10px] border border-black/15 bg-surface px-4 py-2.5 text-[12.5px] font-medium tracking-[-0.01em] whitespace-nowrap text-ink shadow-[0_1px_2px_rgba(0,0,0,0.04)] transition-all duration-150 hover:-translate-y-px hover:border-black/25 hover:bg-surface-2 active:translate-y-px active:scale-[0.985] sm:min-h-[46px] sm:flex-initial sm:px-6 sm:py-3 sm:text-[13.5px]"
+                  className="inline-flex min-h-[42px] flex-1 items-center justify-center rounded-[10px] border border-black/15 bg-surface px-4 py-2.5 text-[12.5px] font-medium tracking-[-0.01em] whitespace-nowrap text-ink shadow-[0_1px_2px_rgba(0,0,0,0.04)] transition-all duration-150 hover:-translate-y-px hover:border-black/25 hover:bg-surface-2 active:translate-y-px active:scale-[0.985] sm:min-h-[68px] sm:flex-initial sm:rounded-[13px] sm:px-11 sm:py-4 sm:text-[18px]"
                   href="#units"
                 >
                   Priority units
@@ -467,17 +467,17 @@ export default function Page() {
               </div>
 
               <div
-                className="mx-auto mt-[clamp(26px,4vh,44px)] w-full max-w-[880px] rounded-2xl border border-black/[0.08] bg-surface/80 p-4 sm:rounded-none sm:border-0 sm:border-t sm:border-black/10 sm:bg-transparent sm:p-0 sm:pt-6"
+                className="mx-auto mt-[clamp(34px,5vh,56px)] w-full max-w-[1180px] rounded-2xl border border-black/[0.08] bg-surface/80 p-4 sm:rounded-none sm:border-0 sm:border-t sm:border-black/10 sm:bg-transparent sm:p-0 sm:pt-12"
                 aria-label="Headline coverage metrics"
               >
                 {/* Primary Progress Bars — full-width and front-and-center */}
-                <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2 md:gap-x-7">
-                  <div className="grid gap-1.5">
+                <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2 md:gap-x-12">
+                  <div className="grid gap-1.5 sm:gap-2.5">
                     <div className="flex items-baseline justify-between gap-2">
-                      <span className="font-mono text-[11px] font-semibold tracking-[0.08em] uppercase text-ink-soft">
+                      <span className="font-mono text-[11px] font-semibold tracking-[0.08em] uppercase text-ink-soft sm:text-[15.5px]">
                         .text bytes
                       </span>
-                      <span className="font-mono text-xs font-bold text-accent">
+                      <span className="font-mono text-xs font-bold text-accent sm:text-[17px]">
                         {formatPercent(verifiedBytesPct, 2)}
                       </span>
                     </div>
@@ -489,12 +489,12 @@ export default function Page() {
                     />
                   </div>
 
-                  <div className="grid gap-1.5">
+                  <div className="grid gap-1.5 sm:gap-2.5">
                     <div className="flex items-baseline justify-between gap-2 md:flex-row-reverse">
-                      <span className="font-mono text-[11px] font-semibold tracking-[0.08em] uppercase text-ink-soft">
+                      <span className="font-mono text-[11px] font-semibold tracking-[0.08em] uppercase text-ink-soft sm:text-[15.5px]">
                         Functions
                       </span>
-                      <span className="font-mono text-xs font-bold text-accent">
+                      <span className="font-mono text-xs font-bold text-accent sm:text-[17px]">
                         {formatPercent(verifiedPct, 2)}
                       </span>
                     </div>
@@ -509,51 +509,51 @@ export default function Page() {
                 </div>
 
                 {/* Supporting KPI counts */}
-                <div className="mt-4 grid grid-cols-2 gap-3 border-t border-black/[0.08] pt-4 text-center md:mt-5 md:grid-cols-4 md:gap-4 md:pt-5 md:text-left">
+                <div className="mt-4 grid grid-cols-2 gap-3 border-t border-black/[0.08] pt-4 text-center md:mt-6 md:grid-cols-4 md:gap-4 md:pt-8 md:text-left">
                   <div className="flex flex-col gap-0.5">
-                    <span className="font-mono text-[10px] tracking-[0.09em] uppercase text-muted sm:text-[10.5px]">
+                    <span className="font-mono text-[10px] tracking-[0.09em] uppercase text-muted sm:text-[14.5px]">
                       Functions matched
                     </span>
-                    <strong className="font-display text-[clamp(22px,2.8vw,32px)] font-bold leading-[1.05] tracking-[-0.03em] text-accent">
+                    <strong className="font-display text-[clamp(22px,2.8vw,32px)] font-bold leading-[1.05] tracking-[-0.03em] sm:text-[clamp(34px,3.6vw,54px)] text-accent">
                       {formatInt(verifiedCount)}
                     </strong>
-                    <span className="font-mono text-[11px] text-muted">
+                    <span className="font-mono text-[11px] text-muted sm:text-[14px]">
                       of {formatInt(totals.functions)}
                     </span>
                   </div>
 
                   <div className="flex flex-col gap-0.5 border-l border-black/[0.08] pl-3 md:pl-4">
-                    <span className="font-mono text-[10px] tracking-[0.09em] uppercase text-muted sm:text-[10.5px]">
+                    <span className="font-mono text-[10px] tracking-[0.09em] uppercase text-muted sm:text-[14.5px]">
                       Bytes matched
                     </span>
-                    <strong className="font-display text-[clamp(22px,2.8vw,32px)] font-bold leading-[1.05] tracking-[-0.03em] text-ink">
+                    <strong className="font-display text-[clamp(22px,2.8vw,32px)] font-bold leading-[1.05] tracking-[-0.03em] sm:text-[clamp(34px,3.6vw,54px)] text-ink">
                       {formatInt(verifiedBytes)}
                     </strong>
-                    <span className="font-mono text-[11px] text-muted">
+                    <span className="font-mono text-[11px] text-muted sm:text-[14px]">
                       of {formatBytes(totals.bytes)}
                     </span>
                   </div>
 
                   <div className="flex flex-col gap-0.5 border-t border-black/[0.08] pt-3 md:border-t-0 md:border-l md:pt-0 md:pl-4">
-                    <span className="font-mono text-[10px] tracking-[0.09em] uppercase text-muted sm:text-[10.5px]">
+                    <span className="font-mono text-[10px] tracking-[0.09em] uppercase text-muted sm:text-[14.5px]">
                       Matched today
                     </span>
-                    <strong className="font-display text-[clamp(22px,2.8vw,32px)] font-bold leading-[1.05] tracking-[-0.03em] text-ink">
+                    <strong className="font-display text-[clamp(22px,2.8vw,32px)] font-bold leading-[1.05] tracking-[-0.03em] sm:text-[clamp(34px,3.6vw,54px)] text-ink">
                       {todayRow ? `+${formatInt(todayRow.functions)}` : '+0'}
                     </strong>
-                    <span className="font-mono text-[11px] text-muted">
+                    <span className="font-mono text-[11px] text-muted sm:text-[14px]">
                       {todayRow ? `+${formatBytes(todayRow.bytes)}` : 'No cycle yet'}
                     </span>
                   </div>
 
                   <div className="flex flex-col gap-0.5 border-t border-l border-black/[0.08] pt-3 pl-3 md:border-t-0 md:pt-0 md:pl-4">
-                    <span className="font-mono text-[10px] tracking-[0.09em] uppercase text-muted sm:text-[10.5px]">
+                    <span className="font-mono text-[10px] tracking-[0.09em] uppercase text-muted sm:text-[14.5px]">
                       Active units
                     </span>
-                    <strong className="font-display text-[clamp(22px,2.8vw,32px)] font-bold leading-[1.05] tracking-[-0.03em] text-ink">
+                    <strong className="font-display text-[clamp(22px,2.8vw,32px)] font-bold leading-[1.05] tracking-[-0.03em] sm:text-[clamp(34px,3.6vw,54px)] text-ink">
                       {formatInt(totals.matchedUnits)}
                     </strong>
-                    <span className="font-mono text-[11px] text-muted">
+                    <span className="font-mono text-[11px] text-muted sm:text-[14px]">
                       of {formatInt(totals.units)} inferred
                     </span>
                   </div>
@@ -561,16 +561,16 @@ export default function Page() {
               </div>
             </div>
 
-            <div className="flex w-full shrink-0 items-center justify-center gap-4 py-6 font-mono text-[10.5px] text-muted sm:justify-between">
+            <div className="flex w-full shrink-0 items-center justify-center gap-4 py-6 font-mono text-[10.5px] text-muted sm:justify-between sm:py-8 sm:text-[13px]">
               <span className="hidden sm:inline">
                 {game.image} · cl {game.clVersion}
               </span>
               <a
                 href="#activity"
-                className="text-[10px] tracking-[0.16em] text-ink-soft transition-colors hover:text-ink"
+                className="text-[10px] tracking-[0.16em] text-ink-soft transition-colors hover:text-ink sm:text-[12.5px]"
               >
                 SCROLL TO EXPLORE{' '}
-                <span className="ml-2 text-sm" aria-hidden="true">
+                <span className="ml-2 text-sm sm:text-base" aria-hidden="true">
                   ↓
                 </span>
               </a>
