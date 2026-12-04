@@ -5282,6 +5282,48 @@
       "unit": "d3d9/D3D9EffectStateManager.cpp"
     },
     {
+      "address": "0x005d1de0",
+      "size": 29,
+      "symbol": "?Release@D3D9EffectStateManager@@UAGIXZ",
+      "source": "src/rebuild/d3d9/D3D9EffectStateManager.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "d3d9/D3D9EffectStateManager.cpp"
+    },
+    {
+      "address": "0x005d1e80",
+      "size": 44,
+      "symbol": "?vfunc_07@D3D9EffectStateManager@@UAGXII@Z",
+      "source": "src/rebuild/d3d9/D3D9EffectStateManager.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "d3d9/D3D9EffectStateManager.cpp"
+    },
+    {
+      "address": "0x005d1ef0",
+      "size": 29,
+      "symbol": "?vfunc_11@D3D9EffectStateManager@@UAGXM@Z",
+      "source": "src/rebuild/d3d9/D3D9EffectStateManager.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "d3d9/D3D9EffectStateManager.cpp"
+    },
+    {
       "address": "0x005d3fc0",
       "size": 10,
       "symbol": "?vfunc_15@SomervilleGameApp@@QAEXI@Z",
