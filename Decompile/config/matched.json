@@ -5254,6 +5254,34 @@
       }
     },
     {
+      "address": "0x005d1dc0",
+      "size": 8,
+      "symbol": "?QueryInterface@D3D9EffectStateManager@@UAGHPAX0@Z",
+      "source": "src/rebuild/d3d9/D3D9EffectStateManager.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "d3d9/D3D9EffectStateManager.cpp"
+    },
+    {
+      "address": "0x005d1dd0",
+      "size": 13,
+      "symbol": "?AddRef@D3D9EffectStateManager@@UAGIXZ",
+      "source": "src/rebuild/d3d9/D3D9EffectStateManager.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "d3d9/D3D9EffectStateManager.cpp"
+    },
+    {
       "address": "0x005d3fc0",
       "size": 10,
       "symbol": "?vfunc_15@SomervilleGameApp@@QAEXI@Z",
