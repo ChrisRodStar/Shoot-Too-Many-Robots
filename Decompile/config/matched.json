@@ -4889,6 +4889,24 @@
       }
     },
     {
+      "address": "0x005ccfd0",
+      "size": 59,
+      "symbol": "?vfunc_08@GUIManagerD3D9@@UAEPAUGUIManagerD3D9Point@@PAU2@@Z",
+      "source": "src/rebuild/scaleform/GUIManagerD3D9.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "scaleform/GUIManagerD3D9.cpp",
+      "relocations": {
+        "__imp__GetCursorPos@4": "0x009cc5a8",
+        "__imp__ScreenToClient@8": "0x009cc5a4"
+      }
+    },
+    {
       "address": "0x005cd010",
       "size": 20,
       "symbol": "?vfunc_09@GUIManagerD3D9@@UAEXXZ",

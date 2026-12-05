@@ -15,6 +15,16 @@ GUIManagerD3D9Rect *GUIManagerD3D9::vfunc_07(GUIManagerD3D9Rect *out)
     return out;
 }
 
+/* Queries the cursor screen position and maps it into m_hWnd (+0xc8). */
+GUIManagerD3D9Point *GUIManagerD3D9::vfunc_08(GUIManagerD3D9Point *out)
+{
+    GUIManagerD3D9Point pt;
+    GetCursorPos(&pt);
+    ScreenToClient(m_hWnd, &pt);
+    *out = pt;
+    return out;
+}
+
 /* Sends WM_DESTROY to the window at +0xc8. */
 void GUIManagerD3D9::vfunc_09()
 {
