@@ -2,8 +2,8 @@
  *
  * One translation unit per inferred original source file.
  *
- * Status: 3 of 6 functions are byte-verified against the retail image
- * (vfunc_05, vfunc_08, vfunc_09) and are the only entries this file
+ * Status: 4 of 6 functions are byte-verified against the retail image
+ * (vfunc_02, vfunc_05, vfunc_08, vfunc_09) and are the only entries this file
  * contributes to the registry. vfunc_06 and vfunc_07 below are drafts and
  * are NOT byte-exact.
  */
@@ -15,6 +15,8 @@ extern "C" void *__cdecl D3D9Texture2dCopyRect(void *dst, const void *src);
 
 /* Maps a D3DFORMAT to the engine pixel-format enum. */
 extern "C" int __cdecl D3D9Texture2dFormatFromD3D(unsigned int format);
+
+extern "C" void opDelete(void *p);
 
 struct D3D9LockedRect {
     unsigned int pitch;      /* 0x00 */
@@ -41,6 +43,15 @@ struct D3D9LockResult {
 };
 
 #define VTBL(p) (*(D3D9Texture2dVtbl *)(*(void **)(p)))
+
+/* Scalar deleting destructor. */
+void *D3D9Texture2d::vfunc_02(unsigned char flags) {
+    D3D9Texture2d::~D3D9Texture2d();
+    if (flags & 1) {
+        opDelete(this);
+    }
+    return this;
+}
 
 bool D3D9Texture2d::vfunc_05(unsigned int *out) {
     *out = field_30;

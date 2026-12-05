@@ -65,6 +65,7 @@ struct D3D9Texture2d {
     unsigned char field_34;             /* vfunc_06/07 set, vfunc_08 clears */
 
     virtual ~D3D9Texture2d();                              /* slot 2 */
+    virtual void *vfunc_02(unsigned char flags);           /* slot 2: 0x005d2e80 */
     virtual bool vfunc_05(unsigned int *out);              /* slot 5 */
     virtual char vfunc_06(unsigned int level, const void *rect, void *out,
                           unsigned int flags);           /* slot 6 */
