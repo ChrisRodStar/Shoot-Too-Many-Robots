@@ -9695,6 +9695,20 @@
       "unit": "physics/C_Input.cpp"
     },
     {
+      "address": "0x008df690",
+      "size": 6,
+      "symbol": "?vfunc_01@C_InstanceRigidBody@@UAEHXZ",
+      "source": "src/rebuild/physics/C_InstanceRigidBody.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "physics/C_InstanceRigidBody.cpp"
+    },
+    {
       "address": "0x008fa250",
       "size": 113,
       "symbol": "?vfunc_63@PCSession@@QAEXXZ",
