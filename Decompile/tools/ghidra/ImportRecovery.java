@@ -64,9 +64,13 @@ public class ImportRecovery extends GhidraScript {
 
         long seed = input.get("seed").getAsLong();
         List<Address> callers = sampleCallers(targets, matched, seed);
-        Address layoutExample = address("008fa560");
-        List<Address> samples = new ArrayList<>(callers);
-        samples.add(layoutExample);
+        Map<String, Address> examples = new LinkedHashMap<>();
+        for (JsonElement row : input.getAsJsonArray("layouts")) {
+            JsonObject spec = row.getAsJsonObject();
+            examples.put(spec.get("name").getAsString(), address(spec.get("receiver").getAsString()));
+        }
+        Set<Address> samples = new LinkedHashSet<>(callers);
+        samples.addAll(examples.values());
         Map<Address, String> before = decompile(samples);
 
         nameEvidence = currentProgram.getUsrPropertyManager().createStringPropertyMap("SMR name evidence");
@@ -166,32 +170,45 @@ public class ImportRecovery extends GhidraScript {
         }
 
         Files.write(output.resolve("import.tsv"), audit);
-        int slots = applySteamSessionLayout(layoutExample);
+        List<String> layoutSummary = new ArrayList<>();
+        for (JsonElement row : input.getAsJsonArray("layouts")) {
+            JsonObject spec = row.getAsJsonObject();
+            String name = spec.get("name").getAsString();
+            layoutSummary.add(applyLayout(spec, examples.get(name)));
+        }
         Map<Address, String> after = decompile(samples);
         List<Address> changed = callers.stream()
             .filter(entry -> before.containsKey(entry) && after.containsKey(entry))
             .filter(entry -> !before.get(entry).equals(after.get(entry))).toList();
         int compared = (int) callers.stream()
             .filter(entry -> before.containsKey(entry) && after.containsKey(entry)).count();
-        if (changed.isEmpty() || !after.containsKey(layoutExample)) {
-            throw new IllegalStateException("Could not capture the caller and layout comparisons");
+        Map<String, Address> comparisons = new LinkedHashMap<>();
+        if (!changed.isEmpty()) {
+            comparisons.put("random-caller", changed.get(0));
         }
-        Address selected = changed.get(0);
-        writeComparison(output, "random-caller", selected, before, after);
-        writeComparison(output, "steam-session", layoutExample, before, after);
-        Files.writeString(output.resolve("selection.txt"), selected + "\n" + layoutExample + "\n");
-        Files.write(output.resolve("summary.txt"), List.of(
+        examples.forEach((name, entry) -> comparisons.put("layout-" + name.replace("::", "-"), entry));
+        List<String> selection = new ArrayList<>();
+        for (var comparison : comparisons.entrySet()) {
+            String label = comparison.getKey();
+            Address entry = comparison.getValue();
+            if (!before.containsKey(entry) || !after.containsKey(entry)) {
+                throw new IllegalStateException("Could not decompile comparison " + label);
+            }
+            writeComparison(output, label, entry, before, after);
+            selection.add(label + "\t" + entry);
+        }
+        Files.write(output.resolve("selection.txt"), selection);
+        List<String> summary = new ArrayList<>(List.of(
             "Seed: " + seed,
             "RPC names newly applied: " + rpcRenamed + " / " + input.getAsJsonArray("rpc").size(),
             "Registry names newly applied: " + registryRenamed,
             "Existing labels reapplied: " + priorRenamed,
             "Registry signatures applied: " + typed.size() + " / " + matched.size(),
-            "SteamSession vtable slots typed: " + slots,
             "Eligible unfinished callers sampled: " + callers.size(),
             "Callers decompiled both times: " + compared,
-            "Callers with changed pseudocode: " + changed.size(),
-            "Random changed caller: " + selected,
-            "SteamSession field example: " + layoutExample));
+            "Callers with changed pseudocode: " + changed.size()));
+        summary.addAll(layoutSummary);
+        Files.write(output.resolve("summary.txt"), summary);
     }
 
     private Address address(String value) {
@@ -291,31 +308,89 @@ public class ImportRecovery extends GhidraScript {
             type instanceof CharDataType;
     }
 
-    private int applySteamSessionLayout(Address example) throws Exception {
-        Function getter = typed.get(example);
-        if (getter == null || !(getter.getParameter(0).getDataType() instanceof Pointer pointer) ||
+    private String applyLayout(JsonObject spec, Address example) throws Exception {
+        String name = spec.get("name").getAsString();
+        String evidence = spec.get("evidence").getAsString();
+        Function receiver = typed.get(example);
+        if (receiver == null || !THISCALL.equals(receiver.getCallingConventionName()) ||
+                !(receiver.getParameter(0).getDataType() instanceof Pointer pointer) ||
                 !(pointer.getDataType() instanceof Structure layout) ||
-                !layout.getName().equals("SteamSession")) {
-            throw new IllegalStateException("SteamSession receiver was not recovered: " +
-                (getter == null ? "no applied signature" : getter.getPrototypeString(true, true)));
+                !receiver.getParentNamespace().getName(true).equals(name)) {
+            throw new IllegalStateException("No verified receiver type for " + name + " at " + example);
+        }
+        if (layout.isPackingEnabled()) {
+            throw new IllegalStateException("Cannot overlay offsets onto packed structure " + name);
         }
 
-        // Evidence: include/rebuild/online/SteamSession.h. Unknown bytes stay undefined.
         DataTypeManager types = currentProgram.getDataTypeManager();
-        Structure table = new StructureDataType(RECOVERY_TYPES, "SteamSession_vtable", 166 * 4, types);
-        Address tableAddress = address("00a18534");
+        List<Field> fields = new ArrayList<>();
+        for (JsonElement row : spec.getAsJsonArray("fields")) {
+            JsonObject field = row.getAsJsonObject();
+            DataType type = switch (field.get("type").getAsString()) {
+                case "bool" -> BooleanDataType.dataType;
+                case "byte" -> UnsignedCharDataType.dataType;
+                case "int" -> IntegerDataType.dataType;
+                case "uint" -> UnsignedIntegerDataType.dataType;
+                case "float" -> FloatDataType.dataType;
+                case "pointer" -> types.getPointer(VoidDataType.dataType);
+                default -> throw new IllegalArgumentException("Unsupported layout field type: " + field);
+            };
+            fields.add(new Field(field.get("offset").getAsInt(), type, field.get("name").getAsString()));
+        }
         int slots = 0;
-        for (int slot = 0; slot < 166; slot++) {
+        if (spec.has("vtable")) {
+            JsonObject table = spec.getAsJsonObject("vtable");
+            slots = applyVtable(name.replace("::", "_"), receiver, table, fields);
+        }
+        fields.sort(Comparator.comparingInt(Field::offset));
+        int end = 0;
+        for (Field field : fields) {
+            if (field.offset() < end) {
+                throw new IllegalArgumentException("Invalid or overlapping recovered fields in " + name);
+            }
+            end = Math.addExact(field.offset(), field.type().getLength());
+        }
+        int length = layout.isNotYetDefined() ? 0 : layout.getLength();
+        if (length < end) {
+            layout.growStructure(end - length);
+        }
+        int applied = 0;
+        for (Field field : fields) {
+            int fieldEnd = field.offset() + field.type().getLength();
+            boolean occupied = Arrays.stream(layout.getDefinedComponents()).anyMatch(component ->
+                component.getOffset() < fieldEnd &&
+                component.getOffset() + component.getLength() > field.offset());
+            if (!occupied) {
+                layout.replaceAtOffset(field.offset(), field.type(), field.type().getLength(),
+                    field.name(), "Recovered from " + evidence);
+                applied++;
+            }
+        }
+        if (layout.getDescription() == null || layout.getDescription().isBlank()) {
+            layout.setDescription("Partial retail layout from " + evidence);
+        }
+        return name + " at " + example + ": " + applied + "/" + fields.size() +
+            " fields applied, " + slots + " vtable slots typed";
+    }
+
+    private int applyVtable(String name, Function receiver, JsonObject spec, List<Field> fields)
+            throws Exception {
+        DataTypeManager types = currentProgram.getDataTypeManager();
+        int slotCount = spec.get("slots").getAsInt();
+        Structure table = new StructureDataType(RECOVERY_TYPES, name + "_vtable", slotCount * 4, types);
+        Address tableAddress = address(spec.get("address").getAsString());
+        int slots = 0;
+        for (int slot = 0; slot < slotCount; slot++) {
             Address target = toAddr(Integer.toUnsignedLong(
                 currentProgram.getMemory().getInt(tableAddress.add(slot * 4L))));
             Function method = typed.get(target);
-            if (method == null || !method.getParentNamespace().equals(getter.getParentNamespace()) ||
+            if (method == null || !method.getParentNamespace().equals(receiver.getParentNamespace()) ||
                     !THISCALL.equals(method.getCallingConventionName()) ||
                     !method.getName().equals(String.format("vfunc_%02d", slot))) {
                 continue;
             }
             FunctionDefinitionDataType definition =
-                new FunctionDefinitionDataType(RECOVERY_TYPES, method.getName(), types);
+                new FunctionDefinitionDataType(RECOVERY_TYPES, name + "_" + method.getName(), types);
             definition.setCallingConvention(THISCALL);
             definition.setReturnType(method.getReturnType());
             definition.setArguments(Arrays.stream(method.getParameters())
@@ -325,51 +400,10 @@ public class ImportRecovery extends GhidraScript {
             slots++;
         }
         if (slots == 0) {
-            throw new IllegalStateException("No verified primary SteamSession vtable slots were recovered");
+            throw new IllegalStateException("No verified vtable slots were recovered for " + name);
         }
-
-        DataType intType = IntegerDataType.dataType;
-        DataType boolType = BooleanDataType.dataType;
-        DataType opaquePointer = types.getPointer(VoidDataType.dataType);
         DataType tableType = types.addDataType(table, DataTypeConflictHandler.KEEP_HANDLER);
-        List<Field> fields = List.of(
-            new Field(0x000, types.getPointer(tableType), "vptr"),
-            new Field(0x028, intType, "m_field28"),
-            new Field(0x070, opaquePointer, "m_field70"),
-            new Field(0xf24, boolType, "m_f24"),
-            new Field(0xf28, intType, "m_f28"),
-            new Field(0xf30, intType, "m_f30"),
-            new Field(0xf34, intType, "m_f34"),
-            new Field(0xf3c, intType, "m_fieldf3c"),
-            new Field(0xf90, opaquePointer, "m_f90"),
-            new Field(0xf98, boolType, "m_f98"),
-            new Field(0xf99, boolType, "m_f99"),
-            new Field(0xf9a, boolType, "m_f9a"),
-            new Field(0xf9c, intType, "m_f9c"),
-            new Field(0xfa8, boolType, "m_fa8"),
-            new Field(0xfa9, boolType, "m_fa9"),
-            new Field(0xfd4, opaquePointer, "m_fd4"),
-            new Field(0xfe4, boolType, "m_fe4"),
-            new Field(0xfe5, boolType, "m_loggedOn"));
-        // Existing Ghidra layouts can already carry facts. Fill only undefined ranges.
-        if (layout.isPackingEnabled()) {
-            throw new IllegalStateException("Cannot overlay offsets onto a packed SteamSession structure");
-        }
-        int length = layout.isNotYetDefined() ? 0 : layout.getLength();
-        if (length < 0xfe6) {
-            layout.growStructure(0xfe6 - length);
-        }
-        for (Field field : fields) {
-            int end = field.offset() + field.type().getLength();
-            boolean occupied = Arrays.stream(layout.getDefinedComponents()).anyMatch(component ->
-                component.getOffset() < end &&
-                component.getOffset() + component.getLength() > field.offset());
-            if (!occupied) {
-                layout.replaceAtOffset(field.offset(), field.type(), field.type().getLength(),
-                    field.name(), "Recovered from SteamSession.h");
-            }
-        }
-        layout.setDescription("Partial retail SteamSession layout from include/rebuild/online/SteamSession.h");
+        fields.add(new Field(spec.get("offset").getAsInt(), types.getPointer(tableType), "vptr"));
         return slots;
     }
 
@@ -393,7 +427,7 @@ public class ImportRecovery extends GhidraScript {
         return randomized.subList(0, Math.min(128, randomized.size()));
     }
 
-    private Map<Address, String> decompile(List<Address> entries) throws Exception {
+    private Map<Address, String> decompile(Collection<Address> entries) throws Exception {
         DecompInterface decompiler = new DecompInterface();
         Map<Address, String> code = new LinkedHashMap<>();
         try {
@@ -422,13 +456,19 @@ public class ImportRecovery extends GhidraScript {
     }
 
     private void verifyPersisted(Path output) throws Exception {
-        List<String> selection = Files.readAllLines(output.resolve("selection.txt"));
-        List<Address> entries = selection.stream().map(this::address).toList();
-        Map<Address, String> saved = decompile(entries);
-        if (!Files.readString(output.resolve("random-caller-after.c")).equals(saved.get(entries.get(0))) ||
-                !Files.readString(output.resolve("steam-session-after.c")).equals(saved.get(entries.get(1)))) {
-            throw new IllegalStateException("Reopened project did not reproduce the annotated output");
+        Map<String, Address> selection = new LinkedHashMap<>();
+        for (String line : Files.readAllLines(output.resolve("selection.txt"))) {
+            String[] entry = line.split("\\t", 2);
+            selection.put(entry[0], address(entry[1]));
         }
-        Files.writeString(output.resolve("persisted.txt"), "Reopened project reproduced both after samples.\n");
+        Map<Address, String> saved = decompile(selection.values());
+        for (var comparison : selection.entrySet()) {
+            String label = comparison.getKey();
+            if (!Files.readString(output.resolve(label + "-after.c")).equals(saved.get(comparison.getValue()))) {
+                throw new IllegalStateException("Reopened project did not reproduce " + label);
+            }
+        }
+        Files.writeString(output.resolve("persisted.txt"),
+            "Reopened project reproduced " + selection.size() + " comparisons.\n");
     }
 }

@@ -165,18 +165,25 @@ with an audit to replace the saved input for existing labels.
 
 The importer uses supported MSVC prototypes for scalar and pointer types,
 preserves Ghidra's protected signatures, and records each import result in
-`import.tsv`. Registry names describe the reconstruction, so a name such as
-`vfunc_25` still denotes a slot label. The SteamSession pilot applies documented
-field offsets and types selected primary vtable slots after checking their
-targets in the retail image. Unknown parts of the layout remain undefined.
+`import.tsv`. Registry names describe the reconstruction, so names such as
+`vfunc_25` denote slot labels.
 
-The report compares a seeded random sample of up to 128 unfinished direct
-callers. It saves the first changed caller in that shuffled sample and a
-separate SteamSession example. A fresh read-only headless process checks that
-the saved project reproduces both outputs. Pass `--seed` to repeat the
-selection. Installed runs save the comparison and provenance under
-`work/ghidra/decompile/report/`. Use `--export` for a standalone export
-under `work/ghidra-feedback-*/export/`.
+[ghidra_layouts.json](config/ghidra_layouts.json) stores the shared class
+layouts. Each entry identifies the class, the address of a verified member
+function with a recoverable receiver, and the source of the layout evidence.
+Fields give a byte offset, name, and type (`bool`, `byte`, `int`, `uint`,
+`float`, or `pointer`). An optional vtable entry provides the retail table
+address, slot count, and offset of its pointer in the object. The importer reads
+the retail slot targets and types only verified methods in the expected class
+and slot. It preserves existing fields and leaves the unknown ranges undefined.
+Pass `--layouts path/to/layouts.json` to try another set in a disposable copy.
+
+The report compares a seeded sample of up to 128 unfinished direct callers and
+saves a comparison for each layout's receiver function. A read-only headless
+process reopens the project and checks that it reproduces the saved comparisons.
+Pass `--seed` to repeat the selection. Installed runs save the report under
+`work/ghidra/decompile/report/`. Use `--export` for a standalone export under
+`work/ghidra-feedback-*/export/`.
 
 ## How it works
 

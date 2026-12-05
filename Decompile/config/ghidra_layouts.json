@@ -1,0 +1,99 @@
+[
+  {
+    "name": "SteamSession",
+    "receiver": "008fa560",
+    "evidence": "include/rebuild/online/steam/SteamSession.h",
+    "vtable": {
+      "address": "00a18534",
+      "slots": 166,
+      "offset": 0
+    },
+    "fields": [
+      {
+        "offset": 40,
+        "type": "int",
+        "name": "m_field28"
+      },
+      {
+        "offset": 112,
+        "type": "pointer",
+        "name": "m_field70"
+      },
+      {
+        "offset": 3876,
+        "type": "bool",
+        "name": "m_f24"
+      },
+      {
+        "offset": 3880,
+        "type": "int",
+        "name": "m_f28"
+      },
+      {
+        "offset": 3888,
+        "type": "int",
+        "name": "m_f30"
+      },
+      {
+        "offset": 3892,
+        "type": "int",
+        "name": "m_f34"
+      },
+      {
+        "offset": 3900,
+        "type": "int",
+        "name": "m_fieldf3c"
+      },
+      {
+        "offset": 3984,
+        "type": "pointer",
+        "name": "m_f90"
+      },
+      {
+        "offset": 3992,
+        "type": "bool",
+        "name": "m_f98"
+      },
+      {
+        "offset": 3993,
+        "type": "bool",
+        "name": "m_f99"
+      },
+      {
+        "offset": 3994,
+        "type": "bool",
+        "name": "m_f9a"
+      },
+      {
+        "offset": 3996,
+        "type": "int",
+        "name": "m_f9c"
+      },
+      {
+        "offset": 4008,
+        "type": "bool",
+        "name": "m_fa8"
+      },
+      {
+        "offset": 4009,
+        "type": "bool",
+        "name": "m_fa9"
+      },
+      {
+        "offset": 4052,
+        "type": "pointer",
+        "name": "m_fd4"
+      },
+      {
+        "offset": 4068,
+        "type": "bool",
+        "name": "m_fe4"
+      },
+      {
+        "offset": 4069,
+        "type": "bool",
+        "name": "m_loggedOn"
+      }
+    ]
+  }
+]

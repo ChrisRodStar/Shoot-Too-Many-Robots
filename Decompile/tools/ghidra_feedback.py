@@ -4,6 +4,7 @@ import argparse
 import csv
 import json
 import os
+import re
 from pathlib import Path
 import secrets
 import shutil
@@ -118,6 +119,8 @@ def main():
     parser.add_argument("--names", type=Path, default=DECOMPILE / "config/ghidra_rpc_names.csv",
                         help="RPC name map or a newer names_applied.csv audit")
     parser.add_argument("--labels", type=Path, help="replace the saved legacy label input with this audit")
+    parser.add_argument("--layouts", type=Path, default=DECOMPILE / "config/ghidra_layouts.json",
+                        help="JSON array of evidence-backed class layouts")
     parser.add_argument("--export", action="store_true", help="also export the full enriched C tree")
     parser.add_argument("--install", action="store_true", help="regenerate and replace the active game export")
     parser.add_argument("--jobs", type=int, default=8, help="parallel jobs for the full export")
@@ -148,6 +151,12 @@ def main():
             for row in csv.DictReader(audit):
                 if row["source"].startswith("vtable:") or row["source"] == "string:suggestion":
                     labels[int(row["address"], 16)] = row
+    layouts = json.loads(args.layouts.read_text())
+    names = [spec["name"] for spec in layouts]
+    if (len(set(names)) != len(names) or any(
+            not re.fullmatch(r"[A-Za-z_][A-Za-z_0-9]*(?:::[A-Za-z_][A-Za-z_0-9]*)*", name)
+            for name in names)):
+        parser.error("layout class names must be unique C++ identifiers or qualified names")
     registry = json.loads((DECOMPILE / "config/matched.json").read_text())
     work = ROOT / "work"
     output = Path(tempfile.mkdtemp(prefix="ghidra-feedback-", dir=work))
@@ -162,6 +171,7 @@ def main():
         "image_base": config["pe"]["image_base"],
         "language": ghidra["language"],
         "seed": args.seed,
+        "layouts": layouts,
         "rpc": rpc,
         "labels": list(labels.values()),
         "functions": [{"address": row["address"], "symbol": row["symbol"]}
