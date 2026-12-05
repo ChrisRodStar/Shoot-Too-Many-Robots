@@ -11,18 +11,7 @@
  *   0x0063c8c0  GBufferedFile::FlushBuffer()         -> BufferMode==2: pFile->Write(vtable+0x24); BufferMode==1: pFile->LSeek(vtable+0x3c)
  */
 
-class GRefCountImplCore {
-public:
-    virtual ~GRefCountImplCore();
-};
-
-class GRefCountImpl : public GRefCountImplCore {
-public:
-    volatile int RefCount; // +0x04
-    GRefCountImpl() : RefCount(1) {}
-    void AddRef();
-    void Release();
-};
+#include "GRefCountImpl.h"
 
 template <class C>
 class GPtr {

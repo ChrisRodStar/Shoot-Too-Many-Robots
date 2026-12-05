@@ -1,6 +1,6 @@
 #include "rebuild/scaleform/GRefCountImpl.h"
 
-extern "C" __declspec(dllimport) long __stdcall InterlockedExchangeAdd(long* count, long delta);
+#include <windows.h>
 
 void GRefCountImpl::Release() {
     const long remaining = InterlockedExchangeAdd(&RefCount, -1) - 1;

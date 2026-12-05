@@ -6,6 +6,5 @@ class GRefCountImplCore {
 public:
     virtual ~GRefCountImplCore();
 
-protected:
-    long RefCount;
+    volatile long RefCount;
 };

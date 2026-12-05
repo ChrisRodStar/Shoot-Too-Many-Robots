@@ -5581,6 +5581,23 @@
       "unit": "game/SomervilleGameApp.cpp"
     },
     {
+      "address": "0x005d4a60",
+      "size": 7,
+      "symbol": "??1GRefCountImplCore@@UAE@XZ",
+      "source": "src/rebuild/scaleform/GRefCountImplCore.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "scaleform/GRefCountImplCore.cpp",
+      "relocations": {
+        "??_7GRefCountImplCore@@6B@": "0x009ce240"
+      }
+    },
+    {
       "address": "0x005d4a90",
       "size": 36,
       "symbol": "?Release@GRefCountImpl@@QAEXXZ",
