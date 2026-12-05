@@ -208,7 +208,8 @@ def brief(stats: dict, targets: list[dict], plan: dict) -> str:
         "THE RULE",
         "  The unit is the work item. Write every body into the unit source above,",
         "  never into a new per-function shard. The unit must compile and verify as",
-        "  one translation unit. No assembly, no magic image addresses, no pragmas.",
+        "  one translation unit. Keep assembly, hard-coded image addresses, and",
+        "  codegen steering out of new matches.",
         "",
     ]
     if "unfinished_external_callers" in t:
@@ -220,7 +221,7 @@ def brief(stats: dict, targets: list[dict], plan: dict) -> str:
             "  No RTTI vtable for this class; use this-offset and callee evidence."
         lines += [
             "TASK 0 — THE HEADER",
-            f"  include/rebuild/{Path(stats['name']).with_suffix('.h').as_posix()} does not exist. Build it",
+            f"  {plan['header']['path']} does not exist. Build it",
             "  first from RTTI, vtable and this-offset evidence; a member function",
             "  cannot be written correctly without its layout. Record provenance in",
             "  the header comment, one line per proving function.",
@@ -245,11 +246,9 @@ def brief(stats: dict, targets: list[dict], plan: dict) -> str:
         lines.append("  (none — this unit is complete)")
     lines += [
         "",
-        "COMMANDS",
-        f"  python3 Decompile/tools/rebuild/decode_loop.py --unit {stats['name']} --limit 8",
-        "  (the model loop handles bodies up to 160 B; larger targets are manual:",
-        "   disasm.py <addr>, a base file + sweep.py, then submit.py)",
-        f"  python3 Decompile/tools/match/submit.py --addr <addr> --source {src} "
+        "COMMANDS (from the repository root)",
+        "  python3 Decompile/tools/disasm.py <addr>",
+        f"  python3 Decompile/tools/match/submit.py --addr <addr> --source Decompile/{src} "
         f"--tag <tag>",
         "  python3 Decompile/tools/match/merge.py --tag <tag>",
         f"  python3 Decompile/tools/rebuild/start.py --unit {stats['name']} --verify",
