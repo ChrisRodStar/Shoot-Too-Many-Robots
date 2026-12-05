@@ -172,7 +172,7 @@ preserves Ghidra's protected signatures, and records each import result in
 layouts. Each entry identifies the class, the address of a verified member
 function with a recoverable receiver, and the source of the layout evidence.
 Fields give a byte offset, name, and type (`bool`, `byte`, `int`, `uint`,
-`float`, or `pointer`). An optional vtable entry provides the retail table
+`long`, `float`, or `pointer`). An optional vtable entry provides the retail table
 address, slot count, and offset of its pointer in the object. The importer reads
 the retail slot targets and types only verified methods in the expected class
 and slot. It preserves existing fields and leaves the unknown ranges undefined.

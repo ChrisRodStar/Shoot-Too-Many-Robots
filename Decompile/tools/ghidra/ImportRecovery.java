@@ -174,7 +174,11 @@ public class ImportRecovery extends GhidraScript {
         for (JsonElement row : input.getAsJsonArray("layouts")) {
             JsonObject spec = row.getAsJsonObject();
             String name = spec.get("name").getAsString();
-            layoutSummary.add(applyLayout(spec, examples.get(name)));
+            Address receiver = examples.get(name);
+            if (!matched.contains(receiver)) {
+                throw new IllegalArgumentException("Layout receiver is missing from the verified registry: " + receiver);
+            }
+            layoutSummary.add(applyLayout(spec, receiver));
         }
         Map<Address, String> after = decompile(samples);
         List<Address> changed = callers.stream()
@@ -311,12 +315,15 @@ public class ImportRecovery extends GhidraScript {
     private String applyLayout(JsonObject spec, Address example) throws Exception {
         String name = spec.get("name").getAsString();
         String evidence = spec.get("evidence").getAsString();
-        Function receiver = typed.get(example);
-        if (receiver == null || !THISCALL.equals(receiver.getCallingConventionName()) ||
-                !(receiver.getParameter(0).getDataType() instanceof Pointer pointer) ||
+        Function receiver = getFunctionAt(example);
+        Parameter self = receiver == null ? null : receiver.getParameter(0);
+        if (receiver == null || receiver.isThunk() || !THISCALL.equals(receiver.getCallingConventionName()) ||
+                self == null || !(self.getDataType() instanceof Pointer pointer) ||
                 !(pointer.getDataType() instanceof Structure layout) ||
-                !receiver.getParentNamespace().getName(true).equals(name)) {
-            throw new IllegalStateException("No verified receiver type for " + name + " at " + example);
+                !receiver.getParentNamespace().getName(true).equals(name) ||
+                !layout.getName().equals(receiver.getParentNamespace().getName())) {
+            throw new IllegalStateException("No verified receiver type for " + name + " at " + example +
+                (receiver == null ? "" : ": " + receiver.getPrototypeString(true, true)));
         }
         if (layout.isPackingEnabled()) {
             throw new IllegalStateException("Cannot overlay offsets onto packed structure " + name);
@@ -331,6 +338,7 @@ public class ImportRecovery extends GhidraScript {
                 case "byte" -> UnsignedCharDataType.dataType;
                 case "int" -> IntegerDataType.dataType;
                 case "uint" -> UnsignedIntegerDataType.dataType;
+                case "long" -> LongDataType.dataType;
                 case "float" -> FloatDataType.dataType;
                 case "pointer" -> types.getPointer(VoidDataType.dataType);
                 default -> throw new IllegalArgumentException("Unsupported layout field type: " + field);

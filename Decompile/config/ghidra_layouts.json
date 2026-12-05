@@ -95,5 +95,29 @@
         "name": "m_loggedOn"
       }
     ]
+  },
+  {
+    "name": "GRefCountImpl",
+    "receiver": "005d4a90",
+    "evidence": "include/rebuild/scaleform/GRefCountImplCore.h",
+    "fields": [
+      {
+        "offset": 4,
+        "type": "long",
+        "name": "RefCount"
+      }
+    ]
+  },
+  {
+    "name": "GRefCountNTSImpl",
+    "receiver": "005d4a70",
+    "evidence": "include/rebuild/scaleform/GRefCountImplCore.h",
+    "fields": [
+      {
+        "offset": 4,
+        "type": "long",
+        "name": "RefCount"
+      }
+    ]
   }
 ]
