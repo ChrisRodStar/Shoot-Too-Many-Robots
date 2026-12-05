@@ -44,26 +44,14 @@
 /* COM view of the object pointed to by D3D9RenderTarget2D::field_50: its
    virtual destructor path releases through vtable slot 2 (Release) and the
    surface-type query is slot 18 (0x48). */
+struct D3D9RenderTarget2DResourceVtbl {
+    void (__stdcall *s00)(void *self);
+    void (__stdcall *AddRef)(void *self);
+    int (__stdcall *Release)(void *self);  /* 0x08 */
+};
+
 struct D3D9RenderTarget2DResource {
-    virtual void s00();
-    virtual void s01();
-    virtual void s02();
-    virtual void Release();
-    virtual void s04();
-    virtual void s05();
-    virtual void s06();
-    virtual void s07();
-    virtual void s08();
-    virtual void s09();
-    virtual void s10();
-    virtual void s11();
-    virtual void s12();
-    virtual void s13();
-    virtual void s14();
-    virtual void s15();
-    virtual void s16();
-    virtual void s17();
-    virtual int GetDesc(unsigned int level, void *pDesc); /* 0x48 */
+    D3D9RenderTarget2DResourceVtbl *lpVtbl;
 };
 
 class D3D9RenderTarget2D {
@@ -80,7 +68,7 @@ public:
     D3D9RenderTarget2DResource *field_54; /* 0x005d16d0, 0x005d18e0, 0x005d1940 */
     D3D9RenderTarget2DResource *field_58; /* 0x005d18e0, 0x005d1940, 0x005d17f0 */
 
-    virtual ~D3D9RenderTarget2D();      /* slot 0: 0x005d18e0 */
+    virtual void vfunc_00();            /* slot 0: 0x005d18e0 */
     virtual void Create();              /* slot 1: 0x005d1940 */
     virtual void vfunc_04(void *out);   /* slot 4: 0x005d1d40 */
     virtual void vfunc_06(int deviceIndex); /* slot 6: 0x005d16d0 */
