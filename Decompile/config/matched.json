@@ -8409,6 +8409,24 @@
       }
     },
     {
+      "address": "0x0078e680",
+      "size": 30,
+      "symbol": "?vfunc_00@BaseListener@@UAEPAXI@Z",
+      "source": "src/rebuild/game/BaseListener.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/BaseListener.cpp",
+      "relocations": {
+        "??1BaseListener@@UAE@XZ": "0x00792300",
+        "opDelete": "0x00821090"
+      }
+    },
+    {
       "address": "0x00792f30",
       "size": 113,
       "symbol": "?vfunc_63@SteamSession@@QAEXXZ",
