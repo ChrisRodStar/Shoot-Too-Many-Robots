@@ -156,23 +156,23 @@ green/cyan cell meters, rust and tape.
 ## Run and verify
 
 ```sh
-npm ci --prefix Decompile/tools/progress
-npm --prefix Decompile/tools/progress run dev
+bun install --cwd Decompile/tools/progress
+bun --cwd Decompile/tools/progress run dev
 ```
 
 The launcher uses `localhost:3000`, falling back to `localhost:3001` if 3000 is
 already serving. Do not kill another project's listener to free 3000; the
 fallback exists for that case. `SMR_PROGRESS_PORT` pins a port.
 
-For phone access on the same network use `npm run dev:lan` or
-`npm run start:lan`. That binds `0.0.0.0` and prints the LAN URLs. The dashboard
+For phone access on the same network use `bun run dev:lan` or
+`bun run start:lan`. That binds `0.0.0.0` and prints the LAN URLs. The dashboard
 has no auth; do not put LAN mode on an untrusted network.
 
 Before handing back:
 
 ```sh
-npm --prefix Decompile/tools/progress run typecheck
-npm --prefix Decompile/tools/progress run build
+bun --cwd Decompile/tools/progress run typecheck
+bun --cwd Decompile/tools/progress run build
 ```
 
 Smoke checks:

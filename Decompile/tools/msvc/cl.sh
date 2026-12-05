@@ -20,8 +20,22 @@ repo="$(cd "$here/../../.." && pwd)"
 home="${SMR_MSVC_HOME:-$repo/work/toolchains/msvc9}"
 flavor="${SMR_MSVC_FLAVOR:-sp1}"
 image="${SMR_MSVC_IMAGE:-smr-msvc9}"
-container="${SMR_MSVC_CONTAINER:-smr-msvc9-cl}"
 root="$home/$flavor"
+
+# The container bind-mounts the checkout at /work, so a container is only valid
+# for the checkout that created it. Linked worktrees share the default container
+# name and would silently compile the primary checkout's files instead of their
+# own, so each non-primary checkout gets a container of its own.
+primary="$(git -C "$repo" worktree list --porcelain 2>/dev/null |
+           sed -n 's/^worktree //p' | head -n1)"
+primary="$(cd "${primary:-/nonexistent}" 2>/dev/null && pwd -P || true)"
+repo_phys="$(cd "$repo" && pwd -P)"
+if [[ -n "$primary" && "$repo_phys" != "$primary" ]]; then
+  suffix="$(printf '%s' "$repo_phys" | shasum -a 1 | cut -c1-8)"
+  container="${SMR_MSVC_CONTAINER:-smr-msvc9-cl-$suffix}"
+else
+  container="${SMR_MSVC_CONTAINER:-smr-msvc9-cl}"
+fi
 
 if [[ ! -f "$root/VC/bin/cl.exe" ]]; then
   echo "error: $root/VC/bin/cl.exe not found; run Decompile/tools/msvc/setup.sh" >&2

@@ -118,8 +118,8 @@ The dashboard reads `config/matched.json` and the generated `build/game/` indexe
 directly, so it always reflects the last verify run:
 
 ```sh
-npm ci --prefix Decompile/tools/progress
-npm --prefix Decompile/tools/progress run dev
+bun install --cwd Decompile/tools/progress
+bun --cwd Decompile/tools/progress run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) (the launcher falls back to

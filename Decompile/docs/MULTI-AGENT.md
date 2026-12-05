@@ -128,7 +128,7 @@ port:
 
 ```sh
 SMR_DECOMPILE_ROOT="../Shoot Too Many Robots-Player/Decompile" \
-SMR_PROGRESS_PORT=3002 npm --prefix Decompile/tools/progress run start:lan
+SMR_PROGRESS_PORT=3002 bun --cwd Decompile/tools/progress run start:lan
 ```
 
 ## What still conflicts, on purpose
