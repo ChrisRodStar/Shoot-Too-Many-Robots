@@ -9577,6 +9577,23 @@
       "unit": "platform/std.cpp"
     },
     {
+      "address": "0x008c8c60",
+      "size": 11,
+      "symbol": "?vfunc_02@NxRevoluteJointDesc@@UAE_NXZ",
+      "source": "src/rebuild/physics/NxRevoluteJointDesc.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "physics/NxRevoluteJointDesc.cpp",
+      "relocations": {
+        "?FUN_008c8580@NxRevoluteJointDesc@@QAEHXZ": "0x008c8580"
+      }
+    },
+    {
       "address": "0x008fa250",
       "size": 113,
       "symbol": "?vfunc_63@PCSession@@QAEXXZ",
