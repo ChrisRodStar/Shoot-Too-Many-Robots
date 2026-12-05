@@ -858,6 +858,24 @@
       "unit": "game/SomervilleGameApp.cpp"
     },
     {
+      "address": "0x00481910",
+      "size": 30,
+      "symbol": "?vfunc_01@DispatchFunc@@UAEXPAUDispatchFuncArg@@@Z",
+      "source": "src/rebuild/game/DispatchFunc.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/DispatchFunc.cpp",
+      "relocations": {
+        "g_dispatchTarget": "0x00af298c",
+        "?FUN_00481890@DispatchTarget@@QAEXIII@Z": "0x00481890"
+      }
+    },
+    {
       "address": "0x004822f0",
       "size": 64,
       "symbol": "?vfunc_01@PlayerActor@@QAE_NXZ",
