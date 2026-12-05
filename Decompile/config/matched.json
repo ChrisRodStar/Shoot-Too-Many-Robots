@@ -4612,6 +4612,24 @@
       }
     },
     {
+      "address": "0x0059e020",
+      "size": 30,
+      "symbol": "?vfunc_00@Objective@@UAEPAXI@Z",
+      "source": "src/rebuild/game/Objective.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/Objective.cpp",
+      "relocations": {
+        "??1Objective@@UAE@XZ": "0x0059d480",
+        "opDelete": "0x00821090"
+      }
+    },
+    {
       "address": "0x005b4600",
       "size": 31,
       "symbol": "??_GComponent@@UAEPAXI@Z",
