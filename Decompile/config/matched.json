@@ -3726,6 +3726,20 @@
       "unit": "game/robots/RobotBehaviorBlimp.cpp"
     },
     {
+      "address": "0x0055ae10",
+      "size": 46,
+      "symbol": "?vfunc_52@RobotBehaviorBlimp@@UAEXPAH0@Z",
+      "source": "src/rebuild/game/robots/RobotBehaviorBlimp.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/robots/RobotBehaviorBlimp.cpp"
+    },
+    {
       "address": "0x0055c090",
       "size": 74,
       "symbol": "?vfunc_125@BrownTown@@QAEXPBD@Z",

@@ -161,3 +161,59 @@ void RobotBehaviorBlimp::vfunc_24() {
         m_robot->LeaveCampfirePrematurely();
     m_flag2c = 1;
 }
+
+namespace {
+
+struct BlimpVec3 {
+    float x;
+    float y;
+    float z;
+    BlimpVec3(const BlimpVec3 &o) : x(o.x), y(o.y), z(o.z) {}
+};
+
+struct BlimpVFuncTarget {
+    virtual void slot_00();
+    virtual void slot_01();
+    virtual void slot_02();
+    virtual void slot_03();
+    virtual void slot_04();
+    virtual void slot_05();
+    virtual void slot_06();
+    virtual void slot_07();
+    virtual void slot_08();
+    virtual void slot_09();
+    virtual void slot_10();
+    virtual void slot_11();
+    virtual void slot_12();
+    virtual void slot_13();
+    virtual void slot_14();
+    virtual void slot_15();
+    virtual void slot_16();
+    virtual void slot_17();
+    virtual void slot_18();
+    virtual void slot_19();
+    virtual void slot_20();
+    virtual void slot_21();
+    virtual void slot_22();
+    virtual void slot_23();
+    virtual void slot_24();
+    virtual void slot_25();
+    virtual void slot_26();
+    virtual void slot_27();
+    virtual void slot_28();
+    virtual void slot_29();
+    virtual void slot_30();
+    virtual void slot_31();
+    virtual void slot_32();
+    virtual void slot_33();
+    virtual void slot_34();
+    virtual void vfunc_35(BlimpVec3 value);
+};
+
+}  // namespace
+
+void RobotBehaviorBlimp::vfunc_52(int *param1, int *param2) {
+    if (!param1)
+        return;
+    ((BlimpVFuncTarget *)param1)->vfunc_35(*(const BlimpVec3 *)param2);
+}
