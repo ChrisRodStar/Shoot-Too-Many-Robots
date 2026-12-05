@@ -10360,6 +10360,23 @@
       "unit": "online/callbacks/CCallback.cpp"
     },
     {
+      "address": "0x00806e40",
+      "size": 29,
+      "symbol": "?vfunc_01@ConvertToPhysicsChooser@@UAEEPAX@Z",
+      "source": "src/rebuild/physics/ConvertToPhysicsChooser.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "physics/ConvertToPhysicsChooser.cpp",
+      "relocations": {
+        "?FUN_007d7060@ConvertToPhysicsLookup@@QAEHPAX@Z": "0x007d7060"
+      }
+    },
+    {
       "address": "0x00836e40",
       "size": 30,
       "symbol": "?vfunc_00@CSVFile@@UAEPAXI@Z",
