@@ -1,0 +1,207 @@
+/* Rebuilt unit: d3d9/D3D9VertexFormat.cpp
+ *
+ * One translation unit per inferred original source file.
+ *
+ * Status: 13 of 36 functions are byte-verified against the retail image
+ * (vfunc_08, vfunc_09, vfunc_10, vfunc_35, vfunc_48, vfunc_50, vfunc_51,
+ * vfunc_57, vfunc_58, vfunc_59, vfunc_60, vfunc_61, vfunc_64) and are the
+ * only entries this file contributes to the registry. Every other body in
+ * this file is a draft: it is NOT byte-exact and must not be counted as
+ * matched.
+ */
+
+#include "rebuild/d3d9/D3D9VertexFormat.h"
+
+D3D9VertexFormat::~D3D9VertexFormat()
+{
+}
+
+D3D9VertexFormat *D3D9VertexFormat::vfunc_00(unsigned int flags)
+{
+    return 0;
+}
+
+int D3D9VertexFormat::vfunc_10()
+{
+    return (int)m_byteTotal;
+}
+
+void D3D9VertexFormat::vfunc_42()
+{
+    m_pIface->V00();
+}
+
+void D3D9VertexFormat::vfunc_43()
+{
+    m_pIface->V04();
+}
+
+void D3D9VertexFormat::vfunc_44()
+{
+    m_pIface->V08();
+}
+
+void D3D9VertexFormat::vfunc_45()
+{
+    m_pIface->V0c();
+}
+
+int D3D9VertexFormat::vfunc_48()
+{
+    return m_pIface->V18();
+}
+
+int D3D9VertexFormat::vfunc_50()
+{
+    return m_pIface->V20();
+}
+
+int D3D9VertexFormat::vfunc_51()
+{
+    return m_pIface->V24();
+}
+
+int D3D9VertexFormat::vfunc_64()
+{
+    return m_pAlloc->M20();
+}
+
+int D3D9VertexFormat::vfunc_66()
+{
+    return m_pAlloc->M28();
+}
+
+int D3D9VertexFormat::vfunc_67()
+{
+    return m_pAlloc->M2c();
+}
+
+void D3D9VertexFormat::vfunc_56(unsigned int *dst)
+{
+    dst[0] = 0;
+    dst[1] = 0;
+    dst[2] = 0;
+    dst[3] = 0;
+    dst[4] = 0;
+    dst[5] = 0;
+    m_pAlloc->M00((unsigned int)dst);
+}
+
+D3D9VertexFormatInfo D3D9VertexFormat::vfunc_02()
+{
+    D3D9VertexFormatInfo info;
+    info.data = (void *)m_pIface->V04();
+    info.field_04 = 0;
+    info.field_08 = 0;
+    info.field_14 = 1;
+    return info;
+}
+
+int D3D9VertexFormat::vfunc_03(unsigned int a, unsigned int b)
+{
+    unsigned int out;
+    return 0;
+}
+
+int D3D9VertexFormat::vfunc_08()
+{
+    unsigned int best = 0xffffffff;
+    for (unsigned int i = 0; i < m_streamCount; i++) {
+        if (m_streams[i].offset < best) {
+            best = m_streams[i].offset;
+        }
+    }
+    return (int)best;
+}
+
+int D3D9VertexFormat::vfunc_09()
+{
+    int sum = 0;
+    for (unsigned int i = 0; i < m_streamCount; i++) {
+        sum += (int)m_streams[i].size;
+    }
+    return sum;
+}
+
+int D3D9VertexFormat::vfunc_11()
+{
+    return (int)(m_byteTotal - (m_streams[0].size << m_pIface->V00()));
+}
+
+int D3D9VertexFormat::vfunc_12(unsigned int a)
+{
+    return 0;
+}
+
+void D3D9VertexFormat::vfunc_35()
+{
+    if (m_pStreamTable) {
+        ((unsigned char *)m_pStreamTable)[0x210] = 0;
+        vfunc_12(0);
+        m_pStreamTable = 0;
+    }
+}
+
+void D3D9VertexFormat::vfunc_54(unsigned char flags)
+{
+}
+
+void D3D9VertexFormat::vfunc_68(unsigned char flags)
+{
+}
+
+int D3D9VertexFormat::vfunc_36()
+{
+    return 0;
+}
+
+void *D3D9VertexFormat::vfunc_37(unsigned int a)
+{
+    return 0;
+}
+
+bool D3D9VertexFormat::vfunc_38(int a)
+{
+    return false;
+}
+
+void *D3D9VertexFormat::vfunc_39(unsigned int a, unsigned int b)
+{
+    return 0;
+}
+
+bool D3D9VertexFormat::vfunc_40(unsigned int a, int b)
+{
+    return false;
+}
+
+void D3D9VertexFormat::vfunc_57(unsigned int a, unsigned int b)
+{
+    m_byteTotal += a;
+    m_pAlloc->M04(a, b);
+}
+
+void D3D9VertexFormat::vfunc_58(unsigned int a, unsigned int b, unsigned int c)
+{
+    m_byteTotal -= b;
+    m_pAlloc->M08(a, b, c);
+}
+
+void D3D9VertexFormat::vfunc_59(unsigned int a, unsigned int b, unsigned int c, void *d)
+{
+    m_byteTotal += c - b;
+    m_pAlloc->M0c(a, b, c, d);
+}
+
+void D3D9VertexFormat::vfunc_60(unsigned int a, unsigned int b, unsigned int c,
+                                unsigned int d)
+{
+    m_byteTotal += a;
+    m_pAlloc->M10(a, b, c, (void *)d);
+}
+
+void D3D9VertexFormat::vfunc_61(unsigned int a, unsigned int b, unsigned int c)
+{
+    m_byteTotal -= b;
+    m_pAlloc->M14(a, b, c);
+}
