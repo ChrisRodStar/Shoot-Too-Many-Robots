@@ -1,0 +1,38 @@
+{
+  "//": "Keep cpptools out of the multi-GB local data trees. Its default browse path is ${workspaceFolder}/**, which made it parse ~9k C/C++ headers in work/ and hold 20+ GB. See AGENTS.md.",
+  "C_Cpp.files.exclude": {
+    "**/.git": true,
+    "**/.svn": true,
+    "**/.hg": true,
+    "**/CVS": true,
+    "**/.DS_Store": true,
+    "**/Thumbs.db": true,
+    "**/node_modules": true,
+    "**/work/**": true,
+    "**/Decompile/build/**": true,
+    "**/Decompile/src/game/**": true
+  },
+  "C_Cpp.default.includePath": [
+    "${workspaceFolder}/Decompile/src/**",
+    "${workspaceFolder}/Decompile/include/**"
+  ],
+  "C_Cpp.default.browse.path": [
+    "${workspaceFolder}/Decompile/src",
+    "${workspaceFolder}/Decompile/include"
+  ],
+  "C_Cpp.default.browse.limitSymbolsToIncludedHeaders": true,
+  "C_Cpp.intelliSenseCacheSize": 512,
+  "search.exclude": {
+    "**/work/**": true,
+    "**/Decompile/build/**": true,
+    "**/Decompile/src/game/**": true,
+    "**/node_modules/**": true,
+    "**/.next/**": true
+  },
+  "files.watcherExclude": {
+    "**/work/**": true,
+    "**/Decompile/build/**": true,
+    "**/node_modules/**": true,
+    "**/.next/**": true
+  }
+}
