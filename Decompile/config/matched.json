@@ -11033,6 +11033,24 @@
       }
     },
     {
+      "address": "0x00900dd0",
+      "size": 30,
+      "symbol": "?vfunc_00@DuckDuck@@UAEPAXI@Z",
+      "source": "src/rebuild/game/robots/DuckDuck.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/robots/DuckDuck.cpp",
+      "relocations": {
+        "??1DuckDuck@@UAE@XZ": "0x00900a30",
+        "opDelete": "0x00821090"
+      }
+    },
+    {
       "address": "0x009c5470",
       "size": 1,
       "symbol": "?FUN_009c5470@@YAXXZ",
