@@ -4487,6 +4487,20 @@
       }
     },
     {
+      "address": "0x005c9fd0",
+      "size": 3,
+      "symbol": "?vfunc_01@XInputDeviceEnumerator@@UAEXH@Z",
+      "source": "src/rebuild/platform/XInputDeviceEnumerator.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "platform/XInputDeviceEnumerator.cpp"
+    },
+    {
       "address": "0x005cd0b0",
       "size": 5,
       "symbol": "?vfunc_07@Component@@UAE_NHH@Z",
