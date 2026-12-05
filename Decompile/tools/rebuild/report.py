@@ -3,6 +3,7 @@
 
     python3 Decompile/tools/rebuild/report.py
     python3 Decompile/tools/rebuild/report.py --json
+    python3 Decompile/tools/rebuild/report.py --daily-json
 
 Headline (functions / bytes matched), what is left by function size band, what
 has been matched by kind, and the daily trend taken from the registry's git
@@ -42,28 +43,39 @@ def registry() -> list[dict]:
     return json.loads((DEC / "config/matched.json").read_text())["functions"]
 
 
-def git_daily() -> list[dict]:
-    """Bytes and functions added per day, from the registry's commit history."""
+def git_daily(repo: Path = REPO, revision: str = "HEAD") -> list[dict]:
+    """Bytes and functions landed per day, in the local timezone."""
+    registry_path = "Decompile/config/matched.json"
     log = subprocess.run(
-        ["git", "-C", str(REPO), "log", "--format=%H %ad", "--date=short",
-         "--", "Decompile/config/matched.json"],
-        capture_output=True, text=True).stdout.strip().splitlines()
+        ["git", "log", "--first-parent", "--format=%H %cd", "--date=short-local",
+         revision, "--", registry_path],
+        cwd=repo, check=True, capture_output=True, text=True).stdout.splitlines()
     per_day: dict[str, dict] = defaultdict(lambda: {"functions": 0, "bytes": 0})
     prev_entries: dict[str, int] = {}
-    for line in reversed(log):
-        commit, day = line.split()
-        try:
-            blob = subprocess.run(
-                ["git", "-C", str(REPO), "show", f"{commit}:Decompile/config/matched.json"],
-                capture_output=True, text=True).stdout
-            entries = json.loads(blob)["functions"]
-        except Exception:
-            continue
-        cur = {e["address"]: e["size"] for e in entries}
-        added = set(cur) - set(prev_entries)
-        per_day[day]["functions"] += len(added)
-        per_day[day]["bytes"] += sum(cur[a] for a in added)
-        prev_entries = cur
+    with subprocess.Popen(["git", "cat-file", "--batch"], cwd=repo,
+                          stdin=subprocess.PIPE, stdout=subprocess.PIPE) as blobs:
+        assert blobs.stdin is not None and blobs.stdout is not None
+        for line in reversed(log):
+            commit, day = line.split()
+            blobs.stdin.write(f"{commit}:{registry_path}\n".encode())
+            blobs.stdin.flush()
+            header = blobs.stdout.readline().split()
+            if header and header[-1] == b"missing":
+                prev_entries = {}
+                continue
+            if len(header) != 3 or header[1] != b"blob":
+                raise ValueError(f"unexpected registry blob response for {commit}: {header!r}")
+            blob = blobs.stdout.read(int(header[2]))
+            blobs.stdout.read(1)  # Batch protocol separator after the blob.
+            try:
+                entries = json.loads(blob)["functions"]
+            except (json.JSONDecodeError, KeyError):
+                continue
+            cur = {e["address"].lower(): e["size"] for e in entries}
+            added = cur.keys() - prev_entries.keys()
+            per_day[day]["functions"] += len(added)
+            per_day[day]["bytes"] += sum(cur[a] for a in added)
+            prev_entries = cur
     return [{"day": d, **v} for d, v in sorted(per_day.items())]
 
 
@@ -149,8 +161,16 @@ def build() -> dict:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--json", action="store_true")
+    output = ap.add_mutually_exclusive_group()
+    output.add_argument("--json", action="store_true")
+    output.add_argument("--daily-json", metavar="REVISION", nargs="?", const="HEAD",
+                        help="print recent daily registry additions as JSON")
+    ap.add_argument("--repo", type=Path, default=REPO,
+                    help="checkout to read with --daily-json")
     args = ap.parse_args()
+    if args.daily_json is not None:
+        print(json.dumps(git_daily(args.repo, args.daily_json)[-10:]))
+        return 0
     data = build()
     if args.json:
         print(json.dumps(data, indent=2))

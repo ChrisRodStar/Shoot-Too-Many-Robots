@@ -109,7 +109,6 @@ export interface ReconstructionReport {
   unitCoverage: { units: number; functions: number; bytes: number; cBytes: number; percent: number };
   bands: Array<{ band: string; functions: number; bytes: number; matchedBytes: number }>;
   attributed: { compilerGeneratedFunctions: number; compilerGeneratedBytes: number; cBytes: number };
-  daily: Array<{ day: string; functions: number; bytes: number }>;
 }
 
 /** One inferred source unit from config/units.json, recomputed live. */
@@ -194,14 +193,13 @@ interface ProgressCache {
   value: ProgressResult;
 }
 
-const PROGRESS_CACHE_VERSION = 5;
+const PROGRESS_CACHE_VERSION = 6;
 
 const globalForCache = globalThis as typeof globalThis & {
   __smrProgressCache?: ProgressCache;
 };
 
-export function findDecompileRoot(): string | null {
-  const override = process.env.SMR_DECOMPILE_ROOT;
+export function findDecompileRoot(override = process.env.SMR_DECOMPILE_ROOT): string | null {
   if (override && existsSync(path.join(override, 'config', 'matched.json'))) {
     return path.resolve(override);
   }
@@ -437,7 +435,6 @@ function readReconstructionReport(root: string): ReconstructionReport | null {
       unit_coverage?: { units: number; functions: number; bytes: number; c_bytes: number; percent: number };
       bands: Array<{ band: string; functions: number; bytes: number; matched_bytes: number }>;
       attributed: { compiler_generated_functions: number; compiler_generated_bytes: number; c_function_bytes: number };
-      daily: Array<{ day: string; functions: number; bytes: number }>;
     };
     return {
       scope: raw.scope,
@@ -462,7 +459,6 @@ function readReconstructionReport(root: string): ReconstructionReport | null {
       bands: (raw.bands ?? []).map((b) => ({
         band: b.band, functions: b.functions, bytes: b.bytes, matchedBytes: b.matched_bytes,
       })),
-      daily: raw.daily ?? [],
     };
   } catch {
     return null;

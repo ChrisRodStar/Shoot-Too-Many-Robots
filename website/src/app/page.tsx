@@ -2,6 +2,7 @@ import type { CSSProperties } from 'react';
 import { Explorer } from './explorer';
 import { IslandNav } from './island-nav';
 import { UnitsBoard } from './units-board';
+import { loadDailyProgress } from '@/lib/daily-progress';
 import {
   formatAge,
   formatBytes,
@@ -292,7 +293,7 @@ python3 Decompile/tools/match/verify.py`}</pre>
 export default async function Page() {
   const data = loadProgress();
   if (!data.ok) return <MissingState data={data} />;
-  const quota = await loadQuota();
+  const [quota, daily] = await Promise.all([loadQuota(), loadDailyProgress()]);
 
   const { totals, game, kinds, units, matchedFunctions, namespaces } = data;
   const maxNamespace = Math.max(1, ...namespaces.map((item) => item.count));
@@ -305,8 +306,8 @@ export default async function Page() {
 
   const now = new Date();
   const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
-  const todayRow = data.report?.daily?.find((d) => d.day === today);
-  const recentDaily = data.report?.daily ? data.report.daily.slice(-7).reverse() : [];
+  const todayRow = daily?.find((d) => d.day === today);
+  const recentDaily = daily?.slice(-7).reverse() ?? [];
   const maxDailyBytes = Math.max(1, ...recentDaily.map((d) => d.bytes));
 
   const bandTiers = (() => {
@@ -472,10 +473,10 @@ export default async function Page() {
                       Matched today
                     </span>
                     <strong className="font-display text-[clamp(22px,2.8vw,32px)] font-bold leading-[1.05] tracking-[-0.03em] sm:text-[clamp(34px,3.6vw,54px)] text-ink">
-                      {todayRow ? `+${formatInt(todayRow.functions)}` : '+0'}
+                      {daily ? `+${formatInt(todayRow?.functions ?? 0)}` : '—'}
                     </strong>
                     <span className="font-mono text-[11px] text-muted sm:text-[14px]">
-                      {todayRow ? `+${formatBytes(todayRow.bytes)}` : 'No cycle yet'}
+                      {daily ? `+${formatBytes(todayRow?.bytes ?? 0)}` : 'History unavailable'}
                     </span>
                   </div>
 
@@ -554,7 +555,7 @@ export default async function Page() {
             }
           />
 
-          {data.report ? (
+          {data.report || recentDaily.length > 0 ? (
             <section className="mt-[52px]" id="report" aria-labelledby="report-title">
               <div className="mb-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
                 <h2
@@ -565,8 +566,10 @@ export default async function Page() {
                 </h2>
               </div>
 
-              <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]">
-                <div className="divide-y divide-black/[0.06] overflow-hidden rounded-xl border border-black/[0.08] bg-surface">
+              <div className={data.report
+                ? 'grid grid-cols-1 items-start gap-4 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]'
+                : 'grid gap-4'}>
+                {data.report && <div className="divide-y divide-black/[0.06] overflow-hidden rounded-xl border border-black/[0.08] bg-surface">
                   {bandTiers.map((tier) => (
                     <div key={tier.label} className="grid gap-1.5 px-4 py-3 sm:gap-2 sm:px-5 sm:py-4">
                       <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -596,7 +599,7 @@ export default async function Page() {
                       </div>
                     </div>
                   ))}
-                </div>
+                </div>}
 
                 <aside
                   className="rounded-xl border border-black/[0.08] bg-surface px-5 py-[18px]"
@@ -628,7 +631,9 @@ export default async function Page() {
                       ))}
                     </ol>
                   ) : (
-                    <p className="mt-2.5 mb-0 text-xs text-muted">No daily history recorded yet.</p>
+                    <p className="mt-2.5 mb-0 text-xs text-muted">
+                      {daily ? 'No daily history recorded yet.' : 'History unavailable'}
+                    </p>
                   )}
                 </aside>
               </div>

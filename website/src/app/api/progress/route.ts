@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { loadDailyProgress } from '@/lib/daily-progress';
 import { loadProgress } from '@/lib/progress';
 import { loadQuota } from '@/lib/quota';
 
@@ -6,7 +7,6 @@ export const dynamic = 'force-dynamic';
 
 export async function GET() {
   const data = loadProgress();
-  const quota = await loadQuota();
 
   if (!data.ok) {
     return NextResponse.json(
@@ -14,6 +14,8 @@ export async function GET() {
       { status: 503 },
     );
   }
+
+  const [quota, daily] = await Promise.all([loadQuota(), loadDailyProgress()]);
 
   return NextResponse.json(
     {
@@ -80,7 +82,8 @@ export async function GET() {
           }
         : null,
       units: data.units,
-      report: data.report,
+      daily,
+      report: data.report ? { ...data.report, daily: daily ?? [] } : null,
       kinds: data.kinds,
       nextUnit: data.units[0] ?? null,
       unitQueue: data.units.filter((u) => !u.name.startsWith('misc/')).slice(0, 6),

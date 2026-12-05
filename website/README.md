@@ -19,6 +19,10 @@ A saved verification result or link report is optional. The dashboard
 refreshes through `GET /api/progress/watch` with polling as a fallback.
 `GET /api/progress` returns the dashboard's progress data as JSON.
 
+**Matched today** counts registry additions committed on the selected branch.
+Daily totals use the dashboard server's local date and refresh when the
+checkout's history changes.
+
 ## Optional OpenRouter quota
 
 Copy [.env.example](.env.example) to `.env.local` in `website/` if you want

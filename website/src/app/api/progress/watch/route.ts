@@ -1,5 +1,6 @@
 import { watch, type FSWatcher } from 'node:fs';
 import path from 'node:path';
+import { gitHeadLogPath } from '@/lib/daily-progress';
 import { agentStatusPath, findDecompileRoot } from '@/lib/progress';
 
 export const dynamic = 'force-dynamic';
@@ -20,6 +21,7 @@ const WATCHED = new Set([
 
 export async function GET(request: Request) {
   const root = findDecompileRoot();
+  const headLog = root ? await gitHeadLogPath(root) : null;
   const encoder = new TextEncoder();
   const watchers: FSWatcher[] = [];
   let controller: ReadableStreamDefaultController<Uint8Array> | null = null;
@@ -87,6 +89,18 @@ export async function GET(request: Request) {
           send('ready', { watching: true });
         } else {
           send('ready', { watching: false, reason: 'watcher-unavailable' });
+        }
+        if (headLog) {
+          try {
+            const watcher = watch(path.dirname(headLog), { persistent: false }, (_event, filename) => {
+              if (filename && filename.toString() !== path.basename(headLog)) return;
+              send('change', { file: 'HEAD', at: Date.now() });
+            });
+            watcher.on('error', () => watcher.close());
+            watchers.push(watcher);
+          } catch {
+            // Checkouts without a reflog still refresh through polling.
+          }
         }
       }
 
