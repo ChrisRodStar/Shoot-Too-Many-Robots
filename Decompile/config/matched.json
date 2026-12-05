@@ -825,6 +825,24 @@
       }
     },
     {
+      "address": "0x00441b60",
+      "size": 30,
+      "symbol": "?vfunc_00@AreaOfEffectDamageSettings@@UAEPAXI@Z",
+      "source": "src/rebuild/game/settings/AreaOfEffectDamageSettings.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/settings/AreaOfEffectDamageSettings.cpp",
+      "relocations": {
+        "??1SettingsBase@@UAE@XZ": "0x0044cc60",
+        "opDelete": "0x00821090"
+      }
+    },
+    {
       "address": "0x00447fe0",
       "size": 7,
       "symbol": "?vfunc_14@SomervilleGameApp@@QAEMXZ",
