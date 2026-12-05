@@ -8472,6 +8472,23 @@
       }
     },
     {
+      "address": "0x0073d7a0",
+      "size": 21,
+      "symbol": "?vfunc_01@NxBoxShapeDesc@@UAEXXZ",
+      "source": "src/rebuild/physics/NxBoxShapeDesc.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "physics/NxBoxShapeDesc.cpp",
+      "relocations": {
+        "?setBaseDefaults@NxBoxShapeDesc@@QAEXXZ": "0x0073d6b0"
+      }
+    },
+    {
       "address": "0x0073d810",
       "size": 15,
       "symbol": "?vfunc_01@NxSphereShapeDesc@@UAEXXZ",

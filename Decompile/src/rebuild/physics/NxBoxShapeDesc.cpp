@@ -6,6 +6,12 @@
 
 #include "rebuild/physics/NxBoxShapeDesc.h"
 
+void NxBoxShapeDesc::vfunc_01()
+{
+    setBaseDefaults();
+    m_dimX = m_dimY = m_dimZ = 0.0f;
+}
+
 int NxBoxShapeDesc::vfunc_02()
 {
     return checkValid() == 0;
