@@ -1,6 +1,12 @@
 {
   "private": true,
   "scripts": {
-    "dev": "bun run --cwd Decompile/tools/progress dev"
+    "setup": "bun install --cwd Decompile/tools/progress",
+    "dev": "bun run --cwd Decompile/tools/progress dev",
+    "dev:lan": "bun run --cwd Decompile/tools/progress dev:lan",
+    "build": "bun run --cwd Decompile/tools/progress build",
+    "start": "bun run --cwd Decompile/tools/progress start",
+    "start:lan": "bun run --cwd Decompile/tools/progress start:lan",
+    "typecheck": "bun run --cwd Decompile/tools/progress typecheck"
   }
 }
