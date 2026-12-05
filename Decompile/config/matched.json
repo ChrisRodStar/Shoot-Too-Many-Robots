@@ -8025,6 +8025,24 @@
       }
     },
     {
+      "address": "0x0072e8a0",
+      "size": 30,
+      "symbol": "?vfunc_00@SceneManager@@UAEPAXI@Z",
+      "source": "src/rebuild/game/SceneManager.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/SceneManager.cpp",
+      "relocations": {
+        "??1SceneManager@@UAE@XZ": "0x0072e220",
+        "opDelete": "0x00821090"
+      }
+    },
+    {
       "address": "0x00738ed0",
       "size": 30,
       "symbol": "?vfunc_00@LeaderboardManager@@QAEPAV1@D@Z",
