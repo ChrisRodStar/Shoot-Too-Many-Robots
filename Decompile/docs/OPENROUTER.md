@@ -3,7 +3,8 @@
 The matching loop can drive free OpenRouter models. Each account has its own
 daily cap, so two accounts double the ceiling: one account with a one-time
 credit purchase currently reports **1,000 free-model requests/day**; an account
-without it reports 50. The counter resets at **00:00 UTC (19:00 US Eastern)**.
+without it reports 50. The counter resets at midnight UTC — **7:00 PM EST**
+(8:00 PM EDT). The dashboard shows that local time, not a 24-hour clock.
 
 Two accounts are only worth it if both are genuinely yours; using extra
 accounts to get around a per-account limit may break OpenRouter's terms.

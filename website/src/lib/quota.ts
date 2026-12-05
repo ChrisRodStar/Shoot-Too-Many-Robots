@@ -83,6 +83,17 @@ function nextReset(now: Date): Date {
   return next;
 }
 
+/** Midnight UTC in US Eastern time, e.g. "7:00 PM EST" or "8:00 PM EDT". */
+function resetLabel(date: Date): string {
+  return new Intl.DateTimeFormat('en-US', {
+    timeZone: 'America/New_York',
+    hour: 'numeric',
+    minute: '2-digit',
+    hour12: true,
+    timeZoneName: 'short',
+  }).format(date);
+}
+
 function emptyStatus(error: string, checkedAt: string): QuotaStatus {
   return {
     ok: false,
@@ -165,7 +176,9 @@ async function fetchQuota(): Promise<QuotaStatus> {
   }
 
   const now = new Date();
-  const resetsAt = nextReset(now).toISOString();
+  const reset = nextReset(now);
+  const resetsAt = reset.toISOString();
+  const resetsAtLabel = resetLabel(reset);
   const accounts = await Promise.all(
     keys.map((entry) => fetchAccount(entry.label, entry.key)),
   );
@@ -180,7 +193,7 @@ async function fetchQuota(): Promise<QuotaStatus> {
         checkedAt,
       ),
       resetsAt,
-      resetsAtLabel: '00:00 UTC',
+      resetsAtLabel,
       accounts,
     };
   }
@@ -196,7 +209,7 @@ async function fetchQuota(): Promise<QuotaStatus> {
     remaining,
     percent: limit > 0 ? Math.round((used / limit) * 1000) / 10 : 0,
     resetsAt,
-    resetsAtLabel: '00:00 UTC',
+    resetsAtLabel,
     checkedAt,
     error: '',
     accounts,

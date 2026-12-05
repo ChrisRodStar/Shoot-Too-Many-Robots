@@ -126,7 +126,7 @@ function QuotaPanel({ quota }: { quota: QuotaStatus | null }) {
             OpenRouter · Free-model pool
           </p>
           <span className="font-mono text-[11px] text-muted">
-            Resets {quota.resetsAtLabel || '00:00 UTC'}
+            Resets {quota.resetsAtLabel || '7:00 PM ET'}
           </span>
         </div>
 
@@ -166,9 +166,14 @@ function QuotaPanel({ quota }: { quota: QuotaStatus | null }) {
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono text-xs font-semibold text-ink">{account.label}</span>
                   <span
-                    className={`font-mono text-[10.5px] font-medium ${
+                    className="min-w-0 flex-1 truncate font-mono text-xs font-semibold text-ink"
+                    title={account.label}
+                  >
+                    {account.label}
+                  </span>
+                  <span
+                    className={`shrink-0 font-mono text-[10.5px] font-medium ${
                       !account.ok || low ? 'text-amber' : 'text-muted'
                     }`}
                   >
