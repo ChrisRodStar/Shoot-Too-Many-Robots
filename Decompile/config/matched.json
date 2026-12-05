@@ -7931,6 +7931,20 @@
       }
     },
     {
+      "address": "0x007760c0",
+      "size": 5,
+      "symbol": "?vfunc_01@PhysXOutputStream@@UAEHHHH@Z",
+      "source": "src/rebuild/physics/PhysXOutputStream.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "physics/PhysXOutputStream.cpp"
+    },
+    {
       "address": "0x00792f30",
       "size": 113,
       "symbol": "?vfunc_63@SteamSession@@QAEXXZ",
