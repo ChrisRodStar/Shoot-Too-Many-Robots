@@ -9653,6 +9653,20 @@
       }
     },
     {
+      "address": "0x008dee40",
+      "size": 6,
+      "symbol": "?vfunc_01@C_InstanceRigidConstraint@@UAEHXZ",
+      "source": "src/rebuild/physics/C_InstanceRigidConstraint.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "physics/C_InstanceRigidConstraint.cpp"
+    },
+    {
       "address": "0x008fa250",
       "size": 113,
       "symbol": "?vfunc_63@PCSession@@QAEXXZ",
