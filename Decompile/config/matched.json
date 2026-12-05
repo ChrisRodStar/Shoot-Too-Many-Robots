@@ -7423,6 +7423,20 @@
       "unit": "game/BrownTown.cpp"
     },
     {
+      "address": "0x00710480",
+      "size": 11,
+      "symbol": "?vfunc_12@GUIManagerD3D9@@UAEXXZ",
+      "source": "src/rebuild/scaleform/GUIManagerD3D9.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "scaleform/GUIManagerD3D9.cpp"
+    },
+    {
       "address": "0x00712fe0",
       "size": 30,
       "symbol": "?vfunc_00@GUIManager@@UAEPAXI@Z",
