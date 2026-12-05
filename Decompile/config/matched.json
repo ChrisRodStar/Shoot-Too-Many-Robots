@@ -8269,6 +8269,24 @@
       "unit": "game/Player.cpp"
     },
     {
+      "address": "0x007579e0",
+      "size": 30,
+      "symbol": "?vfunc_00@DependencyComponent@@UAEPAXI@Z",
+      "source": "src/rebuild/game/DependencyComponent.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/DependencyComponent.cpp",
+      "relocations": {
+        "??1DependencyComponent@@UAE@XZ": "0x00757850",
+        "opDelete": "0x00821090"
+      }
+    },
+    {
       "address": "0x0075e7e0",
       "size": 30,
       "symbol": "?vfunc_00@BaseAchievementSet@@QAEPAV1@D@Z",
