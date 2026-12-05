@@ -7810,6 +7810,40 @@
       }
     },
     {
+      "address": "0x0073d810",
+      "size": 15,
+      "symbol": "?vfunc_01@NxSphereShapeDesc@@UAEXXZ",
+      "source": "src/rebuild/physics/NxSphereShapeDesc.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "physics/NxSphereShapeDesc.cpp",
+      "relocations": {
+        "?vfunc_01@NxShapeDesc@@UAEXXZ": "0x0073d6b0"
+      }
+    },
+    {
+      "address": "0x00740a60",
+      "size": 11,
+      "symbol": "?vfunc_02@NxSphereShapeDesc@@UAEHXZ",
+      "source": "src/rebuild/physics/NxSphereShapeDesc.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "physics/NxSphereShapeDesc.cpp",
+      "relocations": {
+        "?FUN_00740a10@NxSphereShapeDesc@@QAEHXZ": "0x00740a10"
+      }
+    },
+    {
       "address": "0x00742b80",
       "size": 27,
       "symbol": "?vfunc_01@AwardAchievementJob@@QAEHXZ",
