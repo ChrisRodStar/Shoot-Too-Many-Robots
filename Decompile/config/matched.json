@@ -9444,6 +9444,20 @@
       "unit": "online/callbacks/CCallback.cpp"
     },
     {
+      "address": "0x0083dc37",
+      "size": 5,
+      "symbol": "??4_Init_locks@std@@QAEAAV01@ABV01@@Z",
+      "source": "src/rebuild/platform/std.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "platform/std.cpp"
+    },
+    {
       "address": "0x008fa250",
       "size": 113,
       "symbol": "?vfunc_63@PCSession@@QAEXXZ",
