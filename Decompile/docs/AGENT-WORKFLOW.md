@@ -18,8 +18,9 @@ python3 Decompile/tools/rebuild/start.py
 unit file and writes its plan and verification config under
 `work/dev/units/<slug>/`. Follow the brief's order. Use `--unit` when the
 user assigns a specific unit and `--by-callers` when prioritizing shared
-dependencies. The dashboard queue is a progress view. Use `start.py` to
-select and claim work.
+dependencies. For a naming-first session, use `start.py --priority rpc` to
+select smaller unmatched functions with RPC registration evidence and prefer
+units with existing headers. Use `start.py` to select and claim work.
 
 For each target address, read the retail instructions with `disasm.py` and
 inspect `decompile.py explain` and `decompile.py callers` for context.
@@ -29,15 +30,22 @@ Give a function a recovered name only when supported by the evidence.
 `Class::vfunc_N` identifies a vtable slot, and `FUN_<addr>` marks an unknown
 name.
 
+Check evidenced member offsets with the target compiler before matching methods
+that depend on a new layout. The probe prints the expected and compiled values.
+
+```sh
+python3 Decompile/tools/rebuild/layout.py --unit game/ComboInfo.cpp \
+  --header rebuild/game/ComboInfo.h --type ComboInfo --offset m_points=0x34 \
+  --offset m_level=0x38 --size PlayerSound3D=0x20
+```
+
 ## Reconstruct and submit
 
-1. Write the body in the unit source shown in the brief. Use the unit's
-   registered compiler flags and [source standards](STANDARDS.md).
-   Keep scratch shapes in `work/dev/scratch/`. Use
-   [sweep.py](../tools/match/sweep.py) with `{{PLACEHOLDER}}` and
-   `--matrix` or `--variants` to batch experiments across targets.
-   Test up to five shapes per address in a pass, then record the first
-   difference and move to the next target.
+1. Prepare candidates in `work/dev/scratch/` and follow the
+   [source standards](STANDARDS.md). After two or three distinct attempts,
+   record the best result and move to the next target. Use the bounded
+   runner below for a batch, or `submit.py --check` for a single scratch
+   translation unit. Transfer verified bodies to the unit source in the brief.
 2. Run the `submit.py` command in the brief with the full
    `Decompile/src/rebuild/…` source path and a unique tag. Supply
    `--symbol` if the COFF name cannot be inferred from the index.
@@ -57,22 +65,44 @@ name.
    python3 Decompile/tools/match/lint_source.py --registry
    ```
 
-Use `verify.py --force-build` for the full check after changing shared headers.
-The object cache keys on source files and flags, so a header-only edit can
-otherwise reuse old objects.
+The object cache tracks transitive includes. Use `verify.py --force-build`
+when the check explicitly requires a fresh compile of every source.
 
 A registry entry counts when the verifier passes it. Commit the verified unit
 source, its required shared headers, and the registry update together. Stage
 only files from the session. Report live unit coverage plus the first
 difference or missing evidence for blocked targets.
 
+### Bounded trials
+
+Run the `try_unit.py` command from the brief with a JSON manifest. Its keys
+are addresses from the plan, and each value is a list of translation unit
+candidates in trial order. A candidate can supply `relocations` as an object
+or filename, a COFF `symbol`, `kind`, or compiler flag and include overrides.
+
+```json
+{
+  "0x004ed9d0": [
+    {"source": "work/dev/scratch/combo-first.cpp", "relocations": "work/dev/scratch/combo_relocs.json"},
+    {"source": "work/dev/scratch/combo-second.cpp", "relocations": "work/dev/scratch/combo_relocs.json"}
+  ]
+}
+```
+
+The runner tries up to three distinct candidates and gives each address up to
+45 seconds by default. It moves on after a match, exhaustion, or timeout and
+saves the attempted source and comparison report under `work/dev/trials/`.
+The time budget covers tool execution. Time spent preparing candidates is
+separate. Use [sweep.py](../tools/match/sweep.py) for a deliberate matrix of
+expressions at one address.
+
 ### Reading failures
 
 | Result | What to check |
 | --- | --- |
 | Missing object symbol | Read the object symbol list printed on submission failure. Pass the intended decorated name with `--symbol`. |
-| Unresolved relocation | Find the original call or data target and bind the object symbol for that entry. |
-| First differing instruction | Check compiler flags, ABI, declarations, and source shape. Use `verify.py --verbose` for byte details. |
+| Unresolved relocation | Use the reported COFF symbol and offset to corroborate the retail call or data target, then bind it for that entry. |
+| First differing instruction | Read the exact byte offset and both instruction windows from `submit.py --check`. A supported x87 status-word branch includes the jump and fallthrough conditions. |
 | Padding, short range, or compiler table | Keep the indexed size. The verifier reports recognized boundary cases and compares applicable extra bytes against the image. |
 
 Use the normal relocation-aware verifier for registration. The

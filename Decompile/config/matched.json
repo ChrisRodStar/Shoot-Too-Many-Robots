@@ -2011,6 +2011,26 @@
       }
     },
     {
+      "address": "0x004ed9d0",
+      "size": 262,
+      "symbol": "?AddComboPoints@ComboInfo@@QAEXH@Z",
+      "source": "src/rebuild/game/ComboInfo.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/ComboInfo.cpp",
+      "relocations": {
+        "_g_obj_af27a0": "0x00af27a0",
+        "_g_combo_16b_adcbe0": "0x00adcbe0",
+        "_g_combo_str_add088": "0x00add088",
+        "?IncrementComboLevel@ComboInfo@@QAEXXZ": "0x004ed090"
+      }
+    },
+    {
       "address": "0x004ef810",
       "size": 7,
       "symbol": "?vfunc_28@Player@@QAEMXZ",

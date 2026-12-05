@@ -43,6 +43,7 @@ BRANCH = {
     "ja", "jae", "jb", "jbe", "js", "jns", "jo", "jno", "jp", "jnp",
     "jecxz", "loop", "loope", "loopne",
 }
+CONDITIONAL_BRANCH = BRANCH - {"call", "jmp"}
 
 REGISTERS = {
     "eax", "ebx", "ecx", "edx", "esi", "edi", "ebp", "esp",
@@ -109,6 +110,48 @@ def image_instructions(pe: PE, va: int, size: int) -> list[dict]:
     if res.returncode != 0:
         raise SystemExit(f"objdump failed on the image: {res.stderr.strip()}")
     return parse_objdump(res.stdout)
+
+
+def instruction_context(insns: list[dict], offset: int) -> list[dict]:
+    if not insns:
+        return []
+    base = insns[0]["addr"]
+    pivot = next((i for i, insn in enumerate(insns)
+                  if offset < insn["addr"] - base + insn["size"]), len(insns))
+    return [{"offset": insn["addr"] - base, "text": insn["text"],
+             "focus": i == pivot}
+            for i, insn in enumerate(insns)
+            if pivot - 3 <= i <= pivot + 2]
+
+
+def x87_branch(context: list[dict]) -> str | None:
+    """Decode the common x87 status-word test immediately before a branch."""
+    for i, entry in enumerate(context):
+        if i < 3 or not entry["focus"]:
+            continue
+        branch = entry["text"].partition(" ")[0]
+        prior = [re.sub(r"\s*,\s*", ",", row["text"].lower()) for row in context[i-3:i]]
+        mask = re.fullmatch(r"test ah,(0x[0-9a-f]+|\d+)", prior[2])
+        if (branch not in {"je", "jz", "jne", "jnz", "jp", "jpe", "jnp", "jpo"}
+                or mask is None or prior[1] not in {"fnstsw ax", "fstsw ax"}
+                or prior[0].partition(" ")[0] not in {"fcom", "fcomp", "fcompp", "fucom", "fucomp", "fucompp"}):
+            continue
+        bits = int(mask[1], 16 if mask[1].startswith("0x") else 10)
+        if bits == 0 or bits & ~0x45:
+            continue
+        conditions = {"greater": 0x00, "less": 0x01, "equal": 0x40, "unordered": 0x45}
+        taken, fallthrough = [], []
+        for condition, flags in conditions.items():
+            masked = flags & bits
+            if branch in {"je", "jz", "jne", "jnz"}:
+                jumps = (masked == 0) == (branch in {"je", "jz"})
+            else:
+                even = bin(masked).count("1") % 2 == 0
+                jumps = even == (branch in {"jp", "jpe"})
+            (taken if jumps else fallthrough).append(condition)
+        return (f"x87 ST(0) vs operand: jump for {' or '.join(taken) or 'no outcome'}; "
+                f"fall through for {' or '.join(fallthrough) or 'no outcome'}")
+    return None
 
 
 def normalize(text: str) -> str:
@@ -195,6 +238,8 @@ def categorize(a: str, b: str, a_all: list[str], b_all: list[str],
         oa = a[len(ma):].strip()
         ob = b[len(mb):].strip()
         return "regalloc" if _registers_only_diff(oa, ob) else "operand"
+    if ma in CONDITIONAL_BRANCH and mb in CONDITIONAL_BRANCH:
+        return "branch condition"
     # a moved instruction is one the other side has, just at another position
     if b in a_all and a_all.index(b) != i:
         return "reorder"

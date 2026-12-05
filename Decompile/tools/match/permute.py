@@ -52,7 +52,8 @@ from coff import Coff, undecorate  # noqa: E402
 from compare import compare_one  # noqa: E402
 from pe import PE  # noqa: E402
 import score as scoremod  # noqa: E402
-from sweep import find_symbol, load_units, registry_symbol, short  # noqa: E402
+from settings import relocation_map  # noqa: E402
+from sweep import find_symbol, load_units, short, trial_settings  # noqa: E402
 from symbols import Resolver  # noqa: E402
 
 IMAGE = ROOT / "work/inputs/exe/ShootManyRobots.exe"
@@ -189,7 +190,7 @@ def main() -> int:
     ap.add_argument("--source", required=True, help="base source, repo-relative")
     ap.add_argument("--symbol", help="COFF symbol; default: units.json name")
     ap.add_argument("--fn", help="function name substring to scope auto-mutations")
-    ap.add_argument("--flags", help="comma separated; default /O2 + /TC|/TP + /MD")
+    ap.add_argument("--flags", help="comma separated; defaults to the registered unit flags")
     ap.add_argument("--include", action="append", default=[])
     ap.add_argument("--relocations", default="{}", help="JSON object or path")
     ap.add_argument("--iters", type=int, default=20,
@@ -207,8 +208,6 @@ def main() -> int:
     record = units.get(addr)
     if record is None:
         raise SystemExit(f"0x{addr} is not a units.json function")
-    default_symbol = registry_symbol(addr) or record["name"]
-
     base = Path(args.source)
     if not base.is_absolute():
         base = ROOT / base
@@ -216,16 +215,8 @@ def main() -> int:
         raise SystemExit(f"no such source: {base}")
     base_text = base.read_text()
 
-    cpp = base.suffix.lower() == ".cpp"
-    flags = ([f.strip() for f in args.flags.split(",") if f.strip()]
-             if args.flags else ["/O2", "/TP" if cpp else "/TC", "/MD"])
-    if cpp and "/TP" not in flags:
-        raise SystemExit("a .cpp source needs /TP in --flags")
-    flags = [f"/I{p}" for p in args.include] + flags
-
-    relocs = args.relocations
-    relocs = (json.loads(Path(relocs).read_text()) if Path(relocs).is_file()
-              else json.loads(relocs))
+    default_symbol, flags = trial_settings(addr, base, args.flags, args.include)
+    relocs = relocation_map(args.relocations)
 
     pe = PE(str(IMAGE))
     resolver = Resolver(pe, str(DEC / "build/game/units.json"), {}).overlay(relocs)
@@ -251,17 +242,17 @@ def main() -> int:
         try:
             obj, cached = compile_repo(vrel, flags, quiet=True,
                                        obj_name=f"pm_{slug(base.stem)}_{slot:02d}")
-        except SystemExit:
+        except SystemExit as exc:
             return {"status": "COMPILE FAIL", "score": -1.0, "struct": -1.0,
-                    "size": -1, "diff": "compile failed", "text": text,
+                    "size": -1, "diff": str(exc), "text": text,
                     "cached": False}
         coff = Coff.load(obj)
         try:
-            symbol = find_symbol(coff, args.symbol or default_symbol,
+            symbol = find_symbol(coff, args.symbol or default_symbol or record["name"],
                                  record["name"])
-        except SystemExit:
+        except SystemExit as exc:
             return {"status": "NO SYMBOL", "score": -1.0, "struct": -1.0,
-                    "size": -1, "diff": "no symbol", "text": text,
+                    "size": -1, "diff": str(exc), "text": text,
                     "cached": cached}
         sizes = {s.name: sz for s, sz, _ in coff.functions()}
         sz = sizes.get(symbol, -1)
@@ -301,6 +292,13 @@ def main() -> int:
     init_text = PERM_RE.sub(lambda m: m.group(1).split("|")[0].strip(), base_text)
     seen.add(hashlib.sha1(init_text.encode()).hexdigest())
     best = evaluate((0, init_text))
+    if best["status"] in ("COMPILE FAIL", "NO SYMBOL"):
+        if args.json:
+            print(json.dumps({"address": "0x" + addr, "status": best["status"],
+                              "diff": best["diff"], "evaluations": 1}, indent=2))
+        else:
+            print(f"{best['status']} after 1 baseline evaluation: {best['diff']}", file=sys.stderr)
+        return 1
     best_path.write_text(best["text"])
     pool: list[dict] = [best]
 

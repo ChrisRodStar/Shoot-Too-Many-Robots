@@ -48,10 +48,11 @@ DEC = ROOT / "Decompile"
 sys.path.insert(0, str(HERE))
 
 from cache import compile_repo, slug  # noqa: E402
-from coff import Coff, undecorate  # noqa: E402
+from coff import Coff, cpp_scope_name, undecorate  # noqa: E402
 from compare import compare_one, norm_addr  # noqa: E402
 from pe import PE  # noqa: E402
 import score as scoremod  # noqa: E402
+from settings import compiler_flags, relocation_map  # noqa: E402
 from symbols import Resolver  # noqa: E402
 
 IMAGE = ROOT / "work/inputs/exe/ShootManyRobots.exe"
@@ -65,12 +66,15 @@ def load_units() -> dict[str, dict]:
             for u in data["units"] for f in u["functions"]}
 
 
-def registry_symbol(addr: str) -> str | None:
-    """The symbol a registered entry uses, so a sweep of matched source works."""
-    for e in json.loads((DEC / "config/matched.json").read_text())["functions"]:
-        if e["address"].lower().replace("0x", "").zfill(8) == addr:
-            return e.get("symbol")
-    return None
+def trial_settings(addr: str, base: Path, flags: str | None, includes: list[str]) -> tuple[str | None, list[str]]:
+    registry = json.loads((DEC / "config/matched.json").read_text())
+    entry = next((e for e in registry["functions"] if norm_addr(e["address"]) == addr), {})
+    units = json.loads((DEC / "config/units.json").read_text())["units"]
+    unit = next((u for u in units if any(norm_addr(a) == addr for a in u["functions"])), None)
+    unit_source = entry.get("source") or (f"src/rebuild/{unit['name']}" if unit else None)
+    if unit_source and Path(unit_source).suffix.lower() != base.suffix.lower():
+        unit_source = None
+    return entry.get("symbol"), compiler_flags(base, flags, includes, registry, unit_source)
 
 
 def find_symbol(coff: Coff, wanted: str | None, name: str) -> str:
@@ -79,7 +83,7 @@ def find_symbol(coff: Coff, wanted: str | None, name: str) -> str:
         if wanted in names:
             return wanted
         for n in names:
-            if undecorate(n) == undecorate(wanted):
+            if undecorate(n) == undecorate(wanted) or cpp_scope_name(n) == wanted:
                 return n
         # A generated member keeps FUN_<addr> as its method name, so a short
         # `FUN_005de990` request must still find `?FUN_005de990@GMatrix2D@@...`.
@@ -154,7 +158,7 @@ def main() -> int:
                     help="NAME=v1,v2 (repeatable; cartesian product)")
     ap.add_argument("--variants", help="JSON manifest of find/replace patches")
     ap.add_argument("--symbol", help="COFF symbol; default: the units.json name")
-    ap.add_argument("--flags", help="comma separated; default /O2 + /TC|/TP + /MD")
+    ap.add_argument("--flags", help="comma separated; defaults to the registered unit flags")
     ap.add_argument("--include", action="append", default=[],
                     help="/I dir prepended to the flags (repeatable; earlier wins)")
     ap.add_argument("--relocations", default="{}", help="JSON object or path")
@@ -171,14 +175,11 @@ def main() -> int:
     record = units.get(addr)
     if record is None:
         raise SystemExit(f"0x{addr} is not a units.json function")
-    default_symbol = registry_symbol(addr) or record["name"]
-
     base = Path(args.source)
     if not base.is_absolute():
         base = ROOT / base
     if not base.is_file():
         raise SystemExit(f"no such source: {base}")
-    base_rel = base.relative_to(ROOT).as_posix()
     text = base.read_text()
 
     matrix: dict[str, list[str]] = {}
@@ -196,18 +197,8 @@ def main() -> int:
                          "(patch variants apply to the raw base source)")
     variants = build_variants(text, matrix, manifest)
 
-    cpp = base.suffix.lower() == ".cpp"
-    flags = ([f.strip() for f in args.flags.split(",") if f.strip()]
-             if args.flags else ["/O2", "/TP" if cpp else "/TC", "/MD"])
-    if cpp and "/TP" not in flags:
-        raise SystemExit("a .cpp source needs /TP in --flags")
-    # Shadow a rebuild header for this sweep only (a member declaration the
-    # unit header does not carry yet); include order is significant.
-    flags = [f"/I{p}" for p in args.include] + flags
-
-    relocs = args.relocations
-    relocs = (json.loads(Path(relocs).read_text()) if Path(relocs).is_file()
-              else json.loads(relocs))
+    default_symbol, flags = trial_settings(addr, base, args.flags, args.include)
+    relocs = relocation_map(args.relocations)
 
     pe = PE(str(IMAGE))
     resolver = Resolver(pe, str(DEC / "build/game/units.json"), {}).overlay(relocs)
@@ -233,12 +224,12 @@ def main() -> int:
         except SystemExit as exc:
             row.update(status="COMPILE FAIL", size="-", score="-",
                        struct="-", score_num=-1.0, struct_num=-1.0,
-                       diff=short(str(exc), 70))
+                       diff=str(exc))
             return row
         row["cached"] = cached
         coff = Coff.load(obj)
         try:
-            symbol = find_symbol(coff, args.symbol or default_symbol,
+            symbol = find_symbol(coff, args.symbol or default_symbol or record["name"],
                                  record["name"])
         except SystemExit as exc:
             row.update(status="NO SYMBOL", size="-", score="-",
@@ -254,6 +245,7 @@ def main() -> int:
         result = compare_one(pe, rec, obj_map, {addr: symbol}, False, True,
                              resolver)
         row["status"] = result["status"].upper()
+        row["detail"] = result["detail"]
         if row["status"] == "MATCH":
             row.update(score="100.0%", struct="100.0%",
                        score_num=100.0, struct_num=100.0, diff="-")

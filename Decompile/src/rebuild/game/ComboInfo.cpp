@@ -36,7 +36,7 @@ void ComboInfo::AddComboPoints(int points)
     m_field28 = 0.0f;
 
     double v = m_points;
-    if (FUN_004ecf40() > v && m_level < m_levelCap &&
+    if (FUN_004ecf40() <= v && m_level < m_levelCap &&
         ((ComboInfoCallees *)g_obj_af27a0)->FUN_00717710())
         IncrementComboLevel();
 }

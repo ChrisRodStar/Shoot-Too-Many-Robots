@@ -95,14 +95,14 @@ def main() -> int:
     if plan:
         started = time.monotonic()
 
-        def build(item: tuple[str, list[str]]) -> tuple[str, bool]:
+        def build(item: tuple[str, list[str]]) -> tuple[str, Path, bool]:
             source, group_flags = item
-            _, was_cached = compile_source(source, group_flags,
-                                           force=args.force_build)
-            return source, was_cached
+            obj, was_cached = compile_source(source, group_flags, force=args.force_build)
+            return source, obj, was_cached
 
         with ThreadPoolExecutor(max_workers=max(1, args.jobs)) as pool:
-            for source, was_cached in pool.map(build, plan):
+            for source, obj, was_cached in pool.map(build, plan):
+                objects[source] = obj
                 if was_cached:
                     reused += 1
                 else:
@@ -114,12 +114,14 @@ def main() -> int:
             print(f"build: {built} compiled, {reused} cached "
                   f"({elapsed:.1f}s, {max(1, args.jobs)} jobs)")
 
-    obj_map = {}
+    obj_maps = {}
     for source, obj in objects.items():
         co = Coff.load(obj)
+        obj_map = {}
         for sym, size, sec in co.functions():
             obj_map[sym.name] = (sym, size, sec, co)
             obj_map.setdefault(undecorate(sym.name), (sym, size, sec, co))
+        obj_maps[source] = obj_map
 
     pe = PE(args.image)
     # Bindings belong to the entry, not to the whole registry: two entries may
@@ -141,7 +143,7 @@ def main() -> int:
         i = bisect.bisect_right(unit_addrs, va)
         next_va = unit_addrs[i] if i < len(unit_addrs) else None
         entry_resolver = base_resolver.overlay(e.get("relocations", {}))
-        results.append(compare_one(pe, rec, obj_map, symbol_map,
+        results.append(compare_one(pe, rec, obj_maps[e["source"]], symbol_map,
                                    args.strict_relocs, args.verbose,
                                    entry_resolver, next_va))
 

@@ -333,14 +333,18 @@ def compare_one(pe: PE, rec: dict, obj_map: dict, symbol_map: dict,
     # are reported, never silently counted as matched.
     patched = bytearray(got)
     unresolved: set[int] = set()
+    unresolved_relocs = []
     resolved = 0
     for r in relocs:
         off = r.offset - sym.value
+        reloc_sym = coff.symbols[r.symbol_index]
+        unresolved_entry = {"offset": off, "symbol": reloc_sym.name,
+                            "type": r.typ}
         if off < 0 or off + 4 > len(patched):
             unresolved.update(range(max(off, 0), min(off + 4, len(patched))))
+            unresolved_relocs.append(unresolved_entry)
             continue
         addend = struct.unpack_from("<i", got, off)[0]
-        reloc_sym = coff.symbols[r.symbol_index]
         target = _reloc_target(pe, coff, reloc_sym, addend, resolver)
         if target is None and r.typ in (0x06, 0x07):
             target = _data_fallback(pe, coff, reloc_sym, addend, want, off, r.typ)
@@ -348,6 +352,7 @@ def compare_one(pe: PE, rec: dict, obj_map: dict, symbol_map: dict,
             target = _internal_target(pe, coff, reloc_sym, addend, want, off, va, len(got))
         if target is None:
             unresolved.update(range(off, off + 4))
+            unresolved_relocs.append(unresolved_entry)
             continue
         if r.typ == 0x14:          # REL32
             expected = target + addend - (va + off + 4)
@@ -357,6 +362,7 @@ def compare_one(pe: PE, rec: dict, obj_map: dict, symbol_map: dict,
             expected = target + addend - pe.image_base
         else:
             unresolved.update(range(off, off + 4))
+            unresolved_relocs.append(unresolved_entry)
             continue
         struct.pack_into("<I", patched, off, expected & 0xFFFFFFFF)
         resolved += 1
@@ -385,7 +391,8 @@ def compare_one(pe: PE, rec: dict, obj_map: dict, symbol_map: dict,
     if not diffs and (len(want) == len(got) or pad or table or short or chunk):
         if unresolved:
             return {"addr": addr_hex, "name": name, "status": "unresolved",
-                    "detail": f"{len(unresolved)} relocation byte(s) unresolved"}
+                    "detail": f"{len(unresolved)} relocation byte(s) unresolved",
+                    "unresolved_relocations": unresolved_relocs}
         detail = f"{len(got)} bytes"
         if resolved:
             detail += f", {resolved} relocation(s) resolved"
@@ -408,7 +415,10 @@ def compare_one(pe: PE, rec: dict, obj_map: dict, symbol_map: dict,
         detail += f"; {len(unresolved)} unresolved reloc byte(s)"
     if verbose:
         return {"addr": addr_hex, "name": name, "status": "mismatch",
-                "detail": detail, "want": format_bytes(want), "got": format_bytes(got)}
+                "detail": detail, "want": format_bytes(want), "got": format_bytes(got),
+                "first_byte_offset": d, "different_bytes": len(diffs),
+                "retail_size": len(want), "candidate_size": len(got),
+                "unresolved_relocations": unresolved_relocs}
     return {"addr": addr_hex, "name": name, "status": "mismatch", "detail": detail}
 
 

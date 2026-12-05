@@ -10,11 +10,12 @@ the new worktree root.
 ```
 
 The [setup helper](../tools/rebuild/worktree_setup.sh) links `work/` and
-`Decompile/build/` from the primary checkout if they are missing. Treat
-linked inputs and generated indexes as shared. Keep unit source changes in
+the generated index, body, and header trees from the primary checkout if they
+are missing. Treat linked inputs and exports as shared. Keep unit source changes in
 the session's checkout, and use your own tags and scratch paths when the
 worktrees share `work/`. Avoid concurrent verification of different
-versions of the same source when worktrees share `work/match/obj/`.
+versions of the same source with `verify.py --no-build` when worktrees share
+`work/match/obj/`. Normal verification reads content-addressed objects.
 
 ## Shared state
 

@@ -39,6 +39,7 @@ import unitfile  # noqa: E402
 
 FUNCS = DEC / "build/game/functions.jsonl"
 VTABLES = DEC / "build/game/vtables.csv"
+RPC_NAMES = DEC / "config/ghidra_rpc_names.csv"
 OUT = REPO / "work/dev/units"
 STATE = REPO / "work/dev/state"
 VERIFY = DEC / "tools/match/verify.py"
@@ -122,12 +123,13 @@ def dependency_count(stats: dict, callers: dict[str, set[str]]) -> int:
 
 
 def target_rows(stats: dict, rows: dict, reg_by_addr: dict, limit: int,
-                callers: dict[str, set[str]] | None = None) -> list[dict]:
+                callers: dict[str, set[str]] | None = None,
+                rpc: dict[str, dict] | None = None) -> list[dict]:
     out = []
     unit_targets = set(stats["targets"])
     for addr in stats["targets"]:
         r = rows.get(addr)
-        if not r:
+        if not r or (rpc is not None and addr not in rpc):
             continue
         callees = [c for c in r.get("calls", []) if len(c) == 8]
         matched = [c for c in callees if ("0x" + c.lower()) in reg_by_addr]
@@ -143,8 +145,14 @@ def target_rows(stats: dict, rows: dict, reg_by_addr: dict, limit: int,
         }
         if callers is not None:
             target["unfinished_external_callers"] = len(callers.get(addr, set()) - unit_targets)
+        if rpc is not None:
+            target["name"] = rpc[addr]["name"]
+            target["name_evidence"] = rpc[addr]["source"]
         out.append(target)
-    out.sort(key=lambda r: (-r.get("unfinished_external_callers", 0), -r["size"], r["address"]))
+    if rpc is not None:
+        out.sort(key=lambda r: (r["size"], r["unmatched_callees"], r["address"]))
+    else:
+        out.sort(key=lambda r: (-r.get("unfinished_external_callers", 0), -r["size"], r["address"]))
     return out[:limit]
 
 
@@ -175,6 +183,7 @@ def write_unit_artifacts(stats: dict, targets: list[dict], reg: dict) -> dict:
                    "symbol": e.get("symbol", ""), "kind": e.get("kind", "")}
                   for e in stats["seeds"]],
         "targets": targets,
+        "target_order": stats.get("target_order", "largest first"),
         "verify_config": str((d / "matched.json").relative_to(REPO)),
     }
     if "unfinished_external_callers" in stats:
@@ -228,7 +237,7 @@ def brief(stats: dict, targets: list[dict], plan: dict) -> str:
             evidence,
             "",
         ]
-    ordering = "most unfinished external callers first" if "unfinished_external_callers" in t else "largest first"
+    ordering = plan["target_order"]
     lines.append(f"NEXT TARGETS ({len(targets)}, {ordering})")
     for r in targets:
         extra = []
@@ -238,16 +247,20 @@ def brief(stats: dict, targets: list[dict], plan: dict) -> str:
             extra.append(f"{len(r['matched_callees'])} callees matched")
         if r["strings"]:
             extra.append("strings: " + ", ".join(r["strings"][:2]))
+        if r.get("name_evidence"):
+            extra.append(r["name_evidence"])
         tail = ("  [" + "; ".join(extra) + "]") if extra else ""
         lines.append(f"  {r['address']}  {r['size']:>5}B  {r['name']}{tail}")
         if r["signature"]:
             lines.append(f"      {r['signature']}")
     if not targets:
-        lines.append("  (none — this unit is complete)")
+        lines.append("  (no eligible unmatched targets)")
     lines += [
         "",
         "COMMANDS (from the repository root)",
         "  python3 Decompile/tools/disasm.py <addr>",
+        f"  python3 Decompile/tools/rebuild/try_unit.py --plan "
+        f"{Path(cfg).with_name('plan.json')} --manifest <candidates.json>",
         f"  python3 Decompile/tools/match/submit.py --addr <addr> --source Decompile/{src} "
         f"--tag <tag>",
         "  python3 Decompile/tools/match/merge.py --tag <tag>",
@@ -277,6 +290,8 @@ def main() -> int:
     ap.add_argument("--all", action="store_true", help="include misc/unassigned_* units")
     ap.add_argument("--by-callers", action="store_true",
                     help="rank by unique unfinished external callers and include units without seeds")
+    ap.add_argument("--priority", choices=("rpc",),
+                    help="select unmatched RPC names from registration evidence, smallest first")
     ap.add_argument("--cold", action="store_true", help="allow units with no seed")
     ap.add_argument("--no-prefer-header", action="store_true",
                     help="rank by score only, not header-ready units first")
@@ -294,12 +309,18 @@ def main() -> int:
                     help="release the chosen unit's claim and exit")
     ap.add_argument("--verify", action="store_true", help="run the unit verify after writing")
     args = ap.parse_args()
+    if args.priority and args.by_callers:
+        ap.error("choose --priority rpc or --by-callers")
 
     reg = unitfile.registry()
     reg_by_addr = {e["address"].lower(): e for e in reg["functions"]}
     rows = load_functions()
     units = unitfile.load_units()
     callers = unfinished_callers(rows, reg_by_addr) if args.by_callers else None
+    rpc = None
+    if args.priority == "rpc":
+        with RPC_NAMES.open(encoding="utf-8") as csvfile:
+            rpc = {f"0x{int(row['address'], 16):08x}": row for row in csv.DictReader(csvfile)}
 
     ranked = []
     held = claims.claimed_names()
@@ -309,6 +330,12 @@ def main() -> int:
             continue
         if not args.all and s["name"].startswith("misc/"):
             continue
+        if rpc is not None:
+            eligible = [a for a in s["targets"] if a in rpc and a in rows]
+            if not eligible:
+                continue
+            s["rpc_count"] = len(eligible)
+            s["smallest_rpc"] = min(rows[a]["size"] for a in eligible)
         if not (args.cold or args.by_callers) and s["matched_c_functions"] == 0:
             continue
         if not args.allow_dirty and git_dirty(unit_paths(s)):
@@ -317,7 +344,10 @@ def main() -> int:
             continue
         s["score"] = score(s)
         ranked.append(s)
-    if callers is not None:
+    if rpc is not None:
+        ranked.sort(key=lambda s: (-int(s["header_exists"] and not args.no_prefer_header),
+                                  s["smallest_rpc"], -s["rpc_count"], s["name"]))
+    elif callers is not None:
         for s in ranked:
             s["unfinished_external_callers"] = dependency_count(s, callers)
         ranked.sort(key=lambda s: (-s["unfinished_external_callers"], -s["score"], s["name"]))
@@ -349,6 +379,8 @@ def main() -> int:
             return 0
     else:
         if not ranked:
+            if rpc is not None:
+                raise SystemExit("no available unit has unmatched RPC evidence; try --cold to include units without seeds")
             raise SystemExit(
                 "no clean unit has a seed; units with uncommitted changes are "
                 "skipped (--allow-dirty), and --cold starts a header-only unit")
@@ -367,8 +399,14 @@ def main() -> int:
               f"({record['keyLabel'] or 'no key label'})")
     if callers is not None and "unfinished_external_callers" not in chosen:
         chosen["unfinished_external_callers"] = dependency_count(chosen, callers)
-    targets = target_rows(chosen, rows, reg_by_addr, args.limit, callers)
+    targets = target_rows(chosen, rows, reg_by_addr, args.limit, callers, rpc)
+    if rpc is not None:
+        chosen["target_order"] = "smallest evidence-backed RPC first"
+    elif callers is not None:
+        chosen["target_order"] = "most unfinished external callers first"
     chosen["vtables"] = load_vtables().get(Path(chosen["name"]).stem, [])
+    owns_unit = bool(owner and held and held.get("owner") == owner)
+    dirty_lines = git_dirty(unit_paths(chosen)) if not (args.json or owns_unit) else []
     if not args.no_write:
         unitfile.ensure_unit(chosen["name"])
     plan = write_unit_artifacts(chosen, targets, reg)
@@ -376,7 +414,6 @@ def main() -> int:
     if args.json:
         print(json.dumps(plan, indent=2))
     else:
-        dirty_lines = git_dirty(unit_paths(chosen))
         if dirty_lines:
             print("WARNING: this unit has uncommitted changes; another session "
                   "may own it.\n")

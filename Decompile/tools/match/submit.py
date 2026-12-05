@@ -38,6 +38,7 @@ from coff import Coff, cpp_scope_name, undecorate  # noqa: E402
 from lint_source import lint as lint_source  # noqa: E402
 from compare import compare_one, norm_addr  # noqa: E402
 from pe import PE  # noqa: E402
+from settings import compiler_flags, relocation_map  # noqa: E402
 from symbols import Resolver  # noqa: E402
 
 IMAGE = ROOT / "work/inputs/exe/ShootManyRobots.exe"
@@ -72,10 +73,12 @@ def main() -> int:
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--addr", required=True)
     ap.add_argument("--source", required=True, help="source file (repo-relative or absolute)")
-    ap.add_argument("--tag", required=True, help="fragment name in work/dev/fragments")
+    ap.add_argument("--tag", help="fragment name in work/dev/fragments")
     ap.add_argument("--symbol", help="COFF symbol; default: the units.json name")
     ap.add_argument("--kind", default="function")
-    ap.add_argument("--flags", help="comma separated; default /O2 + /TC|/TP + /MD")
+    ap.add_argument("--flags", help="comma separated; defaults to the registered unit flags")
+    ap.add_argument("--include", action="append", default=[],
+                    help="prepend an include directory, repeatable")
     ap.add_argument("--relocations", default="{}",
                     help="JSON object, or a path to a JSON file")
     ap.add_argument("--allow-registered", action="store_true",
@@ -83,12 +86,19 @@ def main() -> int:
     ap.add_argument("--candidate", action="store_true",
                     help="automated-loop mode: compile a scratch candidate; the loop "
                          "must move the body into the unit file before merging")
+    ap.add_argument("--check", action="store_true",
+                    help="compare a unit or scratch source without writing a fragment")
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--force-build", action="store_true",
                     help="ignore the object cache")
     ap.add_argument("--quiet", action="store_true",
                     help="suppress the per-submit cache/compile note")
     args = ap.parse_args()
+    if args.check and args.candidate:
+        ap.error("use --check or --candidate")
+    if not args.check and not args.tag:
+        ap.error("--tag is required when writing a fragment")
+    relocs = relocation_map(args.relocations)
 
     addr = args.addr.lower()
     units = load_units()
@@ -97,25 +107,24 @@ def main() -> int:
         raise SystemExit(f"{addr} is not a units.json function")
 
     registry = json.loads((DEC / "config/matched.json").read_text())
-    if not args.allow_registered and any(
+    if not (args.allow_registered or args.check) and any(
             e["address"].lower() == addr for e in registry["functions"]):
         raise SystemExit(f"{addr} is already registered; nothing to submit")
 
-    source = Path(args.source)
-    if not source.is_absolute():
-        source = ROOT / source
+    source = Path(os.path.abspath(ROOT / args.source))
     if not source.is_file():
         raise SystemExit(f"no such source: {source}")
     try:
-        source_rel = source.relative_to(DEC).as_posix()
+        repo_rel = source.relative_to(ROOT).as_posix()
     except ValueError:
-        raise SystemExit(f"source must live under Decompile/: {source}")
+        raise SystemExit(f"source must live inside the repository: {source}")
+    source_rel = Path(os.path.relpath(source, DEC)).as_posix()
 
     unit = unitfile.unit_for_addr(addr)
     if unit is None:
         raise SystemExit(f"{addr} has no inferred unit in config/units.json")
     expected = unitfile.unit_source(unit["name"])
-    if not args.candidate and source_rel != expected:
+    if not (args.candidate or args.check) and source_rel != expected:
         raise SystemExit(
             f"{addr} belongs to unit {unit['name']}.\n"
             f"  write it into Decompile/{expected}, not {source_rel}.\n"
@@ -126,24 +135,12 @@ def main() -> int:
             f"kind {args.kind!r} is legacy debt (assembly or compiler-generated);\n"
             f"  new work must be C source that the compiler produces.")
 
-    cpp = source.suffix.lower() == ".cpp"
-    if args.flags:
-        flags = [f.strip() for f in args.flags.split(",") if f.strip()]
-    else:
-        flags = ["/O2", "/TP" if cpp else "/TC", "/MD"]
-        if cpp and source_rel.startswith("src/rebuild/"):
-            flags.append("/IDecompile/include")
-    if cpp and "/TP" not in flags:
-        raise SystemExit("a .cpp source needs /TP in --flags")
-
-    # Compile through the content-addressed cache, exactly like verify.py and
-    # sweep.py. A bare cl.sh call pays a full Docker + Wine boot (~28s here,
-    # ~0.1s of real CPU); workers submit 30-100 units from the *same* source
-    # file, so without the cache every unit re-booted the toolchain and a
-    # three-worker wave put 60 containers on 10 cores.
-    obj, cached = compile_repo(f"Decompile/{source_rel}", flags,
-                               force=args.force_build, quiet=True)
-    if cached and not args.quiet:
+    inherited = expected if source.suffix.lower() == Path(expected).suffix.lower() else None
+    flags = compiler_flags(source, args.flags, args.include, registry, inherited)
+    # Use the same spelling as verify.py so both commands reuse the object.
+    compile_path = f"Decompile/{source_rel}" if (source.is_relative_to(DEC) or args.candidate) else repo_rel
+    obj, cached = compile_repo(compile_path, flags, force=args.force_build, quiet=True)
+    if cached and not (args.quiet or args.json):
         print("  compile: cached")
 
     coff = Coff.load(obj)
@@ -154,27 +151,37 @@ def main() -> int:
         obj_map[sym.name] = (sym, size, sec, coff)
         obj_map.setdefault(undecorate(sym.name), (sym, size, sec, coff))
 
-    raw = args.relocations
-    relocs = json.loads(Path(raw).read_text()) if Path(raw).is_file() else json.loads(raw)
     pe = PE(str(IMAGE))
     resolver = Resolver(pe, str(DEC / "build/game/units.json"), {}).overlay(relocs)
     rec = {"address": addr, "name": record["name"], "size": record["size"]}
     result = compare_one(pe, rec, obj_map, symbol_map, False, True, resolver)
 
-    # The score is advisory on a miss and confirmation on a hit.
-    orig = scoremod.image_instructions(pe, int(addr, 16), record["size"])
-    cand = scoremod.symbol_instructions(obj, symbol)
-    scored = scoremod.score(
-        [scoremod.normalize(i["text"]) for i in orig],
-        [scoremod.normalize(i["text"]) for i in cand],
-    ) if orig and cand else None
-
     if result["status"] != "match":
+        orig = scoremod.image_instructions(pe, int(addr, 16), record["size"])
+        cand = scoremod.symbol_instructions(obj, symbol)
+        scored = scoremod.score(
+            [scoremod.normalize(i["text"]) for i in orig],
+            [scoremod.normalize(i["text"]) for i in cand],
+        ) if orig and cand else None
+        offset = result.get("first_byte_offset")
+        context = {"retail": scoremod.instruction_context(orig, offset),
+                   "object": scoremod.instruction_context(cand, offset)} if offset is not None else {}
+        branch = scoremod.x87_branch(context.get("retail", []))
         if args.json:
-            print(json.dumps({"status": result["status"], "detail": result["detail"],
-                              "score": scored}, indent=2))
+            print(json.dumps({**result, "score": scored, "context": context,
+                              "branch": branch, "symbol": symbol, "cached": cached}, indent=2))
             return 1
         print(f"{result['status'].upper()} {addr} {symbol}: {result['detail']}")
+        for reloc in result.get("unresolved_relocations", []):
+            print(f"  unresolved +{reloc['offset']:#x}: {reloc['symbol']} "
+                  f"(COFF type {reloc['type']:#x})")
+        for label, insns in context.items():
+            print(f"  {label} around +{offset:#x}:")
+            for insn in insns:
+                marker = ">" if insn["focus"] else " "
+                print(f"    {marker} +{insn['offset']:04x} {insn['text']}")
+        if branch:
+            print(f"  {branch}")
         if scored:
             print(f"  score {scored['percent']:.2f}% "
                   f"({scored['matched']}/{max(scored['instructions_orig'], scored['instructions_cand'])} insns, "
@@ -188,11 +195,20 @@ def main() -> int:
 
     lint = lint_source(source.read_text(encoding="utf-8", errors="replace"),
                        symbol, addr, args.kind)
+    if args.check and args.json:
+        checked = result if lint["ok"] else {**result, "status": "refused",
+                                             "detail": "; ".join(lint["errors"])}
+        print(json.dumps({**checked, "symbol": symbol, "cached": cached,
+                          "warnings": lint["warnings"]}, indent=2))
+        return 0 if lint["ok"] else 1
     if not lint["ok"]:
         print("REFUSED by lint: " + "; ".join(lint["errors"]))
         return 1
     if lint["warnings"]:
         print("  lint note: " + "; ".join(lint["warnings"]))
+    if args.check:
+        print(f"MATCH {addr} {symbol}: {result['detail']}")
+        return 0
 
     fragment_path = ROOT / "work/dev/fragments" / f"{args.tag}.json"
     fragment_path.parent.mkdir(parents=True, exist_ok=True)
