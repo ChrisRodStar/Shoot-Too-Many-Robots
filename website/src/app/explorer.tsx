@@ -11,11 +11,26 @@ interface ExplorerProps {
   integrity?: ReactNode;
 }
 
-function unitLevelBg(percent: number): string {
-  if (percent >= 100) return 'bg-emerald-700';
-  if (percent >= 15) return 'bg-emerald-500';
-  if (percent > 0) return 'bg-emerald-200';
-  return 'bg-black/[0.06]';
+const UNSTARTED_COLOR = '#efefec';
+const STARTED_COLOR = '#cdeed9';
+const COMPLETE_COLOR = '#16653b';
+
+function unitTileOrder(name: string): number {
+  // Hash the name so the tiles stay put as units gain matches.
+  let hash = 2166136261;
+  for (let i = 0; i < name.length; i += 1) {
+    hash = Math.imul(hash ^ name.charCodeAt(i), 16777619);
+  }
+  return hash >>> 0;
+}
+
+function matchedPercent(unit: UnitProgress): number {
+  return Math.min(100, (100 * unit.matched) / Math.max(1, unit.functions));
+}
+
+function unitColor(percent: number): string {
+  if (percent === 0) return UNSTARTED_COLOR;
+  return `color-mix(in oklab, ${STARTED_COLOR}, ${COMPLETE_COLOR} ${percent}%)`;
 }
 
 function shortUnit(name: string): string {
@@ -26,6 +41,10 @@ export function Explorer({ units, integrity }: ExplorerProps) {
   const [selectedUnit, setSelectedUnit] = useState<string | null>(null);
 
   const unit = selectedUnit ? units.find((item) => item.name === selectedUnit) : null;
+  const gridUnits = useMemo(
+    () => [...units].sort((a, b) => unitTileOrder(a.name) - unitTileOrder(b.name) || a.name.localeCompare(b.name)),
+    [units],
+  );
   const activeUnits = useMemo(
     () =>
       [...units]
@@ -60,20 +79,20 @@ export function Explorer({ units, integrity }: ExplorerProps) {
               role="group"
               aria-label="Inferred source unit map"
             >
-              {units.map((item) => {
+              {gridUnits.map((item) => {
                 const pressed = selectedUnit === item.name;
+                const percent = matchedPercent(item);
                 return (
                   <button
                     key={item.name}
                     type="button"
-                    className={`aspect-square rounded-[3px] transition-transform duration-150 hover:z-[2] hover:scale-125 hover:outline hover:outline-[1.5px] hover:outline-ink ${unitLevelBg(
-                      item.percent,
-                    )} ${
+                    className={`aspect-square rounded-[3px] transition-transform duration-150 hover:z-[2] hover:scale-125 hover:outline hover:outline-[1.5px] hover:outline-ink ${
                       pressed ? 'z-[2] scale-120 outline-2 outline-offset-1 outline-ink' : ''
                     }`}
+                    style={{ backgroundColor: unitColor(percent) }}
                     aria-pressed={pressed}
                     aria-label={`${item.name}: ${item.matched} of ${item.functions} functions matched`}
-                    title={`${item.name} · ${item.matched}/${item.functions} matched (${formatPercent(item.percent, 1)})`}
+                    title={`${item.name} · ${item.matched}/${item.functions} matched (${formatPercent(percent, 1)})`}
                     onClick={() => toggleUnit(item.name)}
                   />
                 );
@@ -85,10 +104,14 @@ export function Explorer({ units, integrity }: ExplorerProps) {
               aria-hidden="true"
             >
               <span>0%</span>
-              <span className="aspect-square w-[11px] rounded-[3px] bg-black/[0.06]" />
-              <span className="aspect-square w-[11px] rounded-[3px] bg-emerald-200" />
-              <span className="aspect-square w-[11px] rounded-[3px] bg-emerald-500" />
-              <span className="aspect-square w-[11px] rounded-[3px] bg-emerald-700" />
+              <span
+                className="aspect-square w-[11px] rounded-[3px]"
+                style={{ backgroundColor: UNSTARTED_COLOR }}
+              />
+              <span
+                className="h-[11px] w-16 rounded-[3px]"
+                style={{ backgroundImage: `linear-gradient(90deg in oklab, ${STARTED_COLOR}, ${COMPLETE_COLOR})` }}
+              />
               <span>100%</span>
             </div>
 
@@ -101,7 +124,7 @@ export function Explorer({ units, integrity }: ExplorerProps) {
                   <span className="font-mono font-semibold text-accent">{unit.name}</span>
                   <span>
                     {formatInt(unit.matched)} / {formatInt(unit.functions)} functions ·{' '}
-                    {formatPercent(unit.percent, 1)}
+                    {formatPercent(matchedPercent(unit), 1)}
                   </span>
                   <span>{formatBytes(unit.matchedBytes)} matched</span>
                   <button
