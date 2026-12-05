@@ -5617,6 +5617,24 @@
       "unit": "d3d9/D3D9EffectStateManager.cpp"
     },
     {
+      "address": "0x005d2730",
+      "size": 30,
+      "symbol": "?vfunc_02@BaseTexture@@UAEPAXI@Z",
+      "source": "src/rebuild/render/BaseTexture.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/BaseTexture.cpp",
+      "relocations": {
+        "??1BaseTexture@@UAE@XZ": "0x005d26d0",
+        "opDelete": "0x00821090"
+      }
+    },
+    {
       "address": "0x005d2a00",
       "size": 37,
       "symbol": "?vfunc_08@D3D9Texture2d@@UAEXI@Z",
