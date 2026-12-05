@@ -6783,6 +6783,20 @@
       "unit": "online/callbacks/CCallback.cpp"
     },
     {
+      "address": "0x0067b860",
+      "size": 6,
+      "symbol": "?vfunc_01@C_Node@@UAEHXZ",
+      "source": "src/rebuild/physics/C_Node.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "physics/C_Node.cpp"
+    },
+    {
       "address": "0x00699d50",
       "size": 5,
       "symbol": "?vfunc_53@Character@@UAEHHH@Z",
