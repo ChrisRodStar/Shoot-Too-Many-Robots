@@ -7057,6 +7057,34 @@
       }
     },
     {
+      "address": "0x00717000",
+      "size": 5,
+      "symbol": "?vfunc_03@GUIScreen@@UAEXXZ",
+      "source": "src/rebuild/game/ui/GUIScreen.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/ui/GUIScreen.cpp"
+    },
+    {
+      "address": "0x00717010",
+      "size": 5,
+      "symbol": "?vfunc_04@GUIScreen@@UAEXXZ",
+      "source": "src/rebuild/game/ui/GUIScreen.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/ui/GUIScreen.cpp"
+    },
+    {
       "address": "0x00722e90",
       "size": 16,
       "symbol": "?vfunc_04@CommerceManager@@QAEPAHH@Z",
