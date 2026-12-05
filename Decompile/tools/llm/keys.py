@@ -5,6 +5,7 @@ The loop needs more than one free-tier account only because each account has
 its own daily cap. Keys are read from, in order:
 
     OPENROUTER_API_KEY_<LABEL>  one variable per account (preferred)
+    OPENROUTER_LABEL_<LABEL>    optional display name for that account
     OPENROUTER_API_KEYS         comma- or newline-separated, labels optional
     OPENROUTER_API_KEY          one key
     work/dev/openrouter.keys    legacy: one per line, `label=key`
@@ -35,6 +36,7 @@ ENV_FILES = [
 ]
 
 PER_ACCOUNT = re.compile(r"^OPENROUTER_API_KEY_(.+)$", re.IGNORECASE)
+LABEL = re.compile(r"^OPENROUTER_LABEL_(.+)$", re.IGNORECASE)
 
 
 def _read_env_file(path: Path) -> dict[str, str]:
@@ -86,8 +88,16 @@ def load_keys() -> list[dict]:
     env = _env()
     env_many = (env.get("OPENROUTER_API_KEYS") or "").strip()
     env_one = (env.get("OPENROUTER_API_KEY") or "").strip()
+    labels = {
+        match.group(1).lower(): value.strip()
+        for name, value in env.items()
+        if (match := LABEL.match(name)) and value.strip()
+    }
     per_account = [
-        {"label": match.group(1).lower(), "key": value.strip()}
+        {
+            "label": labels.get(match.group(1).lower(), match.group(1).lower()),
+            "key": value.strip(),
+        }
         for name, value in env.items()
         if (match := PER_ACCOUNT.match(name)) and value.strip()
     ]

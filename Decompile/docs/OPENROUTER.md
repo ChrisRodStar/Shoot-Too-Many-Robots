@@ -16,6 +16,10 @@ label is whatever follows the last underscore:
 ```sh
 OPENROUTER_API_KEY_ACCT1=sk-or-v1-...
 OPENROUTER_API_KEY_ACCT2=sk-or-v1-...
+
+# Optional: the name shown in the quota panel (env names cannot contain @).
+OPENROUTER_LABEL_ACCT1=you@example.com
+OPENROUTER_LABEL_ACCT2=other@example.com
 ```
 
 Add or remove lines freely. `OPENROUTER_API_KEYS=acct1=...,acct2=...` and a

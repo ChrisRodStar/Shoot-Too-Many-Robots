@@ -5,7 +5,7 @@ import type { QuotaAccount, QuotaStatus } from './progress';
  *
  * Keys come from the environment only, one variable per account:
  *   OPENROUTER_API_KEY_ACCT1=sk-or-v1-...
- *   OPENROUTER_API_KEY_ACCT2=sk-or-v1-...
+ *   OPENROUTER_LABEL_ACCT1=you@example.com        (optional display name)
  *   OPENROUTER_API_KEYS=acct1=sk-or-v1-...,acct2=sk-or-v1-...   (legacy)
  *   OPENROUTER_API_KEY=sk-or-v1-...                             (single)
  *
@@ -26,6 +26,7 @@ let cache: Cache | null = null;
 let inflight: Promise<QuotaStatus> | null = null;
 
 const PER_ACCOUNT = /^OPENROUTER_API_KEY_(.+)$/i;
+const LABEL = /^OPENROUTER_LABEL_(.+)$/i;
 
 function parseKeys(): Array<{ label: string; key: string }> {
   const entries: Array<{ label: string; key: string }> = [];
@@ -38,10 +39,19 @@ function parseKeys(): Array<{ label: string; key: string }> {
     entries.push({ label: label.trim() || `acct${entries.length + 1}`, key });
   };
 
+  // Optional display names: OPENROUTER_LABEL_<SUFFIX>=<label>.
+  const labels = new Map<string, string>();
+  for (const [name, value] of Object.entries(process.env)) {
+    const match = LABEL.exec(name);
+    if (match && value?.trim()) labels.set(match[1].toLowerCase(), value.trim());
+  }
+
   // One variable per account keeps .env.local readable.
   for (const [name, value] of Object.entries(process.env)) {
     const match = PER_ACCOUNT.exec(name);
-    if (match && value) push(match[1].toLowerCase(), value);
+    if (!match || !value) continue;
+    const suffix = match[1].toLowerCase();
+    push(labels.get(suffix) ?? suffix, value);
   }
   if (entries.length > 0) return entries;
 
