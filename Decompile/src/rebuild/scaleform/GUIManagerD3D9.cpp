@@ -6,6 +6,15 @@
 
 #include "rebuild/scaleform/GUIManagerD3D9.h"
 
+/* Queries the client rectangle of m_hWnd (+0xc8) into *out. */
+GUIManagerD3D9Rect *GUIManagerD3D9::vfunc_07(GUIManagerD3D9Rect *out)
+{
+    GUIManagerD3D9Rect rect;
+    GetClientRect(m_hWnd, &rect);
+    *out = rect;
+    return out;
+}
+
 /* Sends WM_DESTROY to the window at +0xc8. */
 void GUIManagerD3D9::vfunc_09()
 {

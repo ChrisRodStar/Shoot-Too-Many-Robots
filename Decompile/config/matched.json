@@ -4872,6 +4872,23 @@
       "unit": "scaleform/GUIManagerD3D9.cpp"
     },
     {
+      "address": "0x005ccf20",
+      "size": 56,
+      "symbol": "?vfunc_07@GUIManagerD3D9@@UAEPAUGUIManagerD3D9Rect@@PAU2@@Z",
+      "source": "src/rebuild/scaleform/GUIManagerD3D9.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "scaleform/GUIManagerD3D9.cpp",
+      "relocations": {
+        "__imp__GetClientRect@8": "0x009cc5a0"
+      }
+    },
+    {
       "address": "0x005cd010",
       "size": 20,
       "symbol": "?vfunc_09@GUIManagerD3D9@@UAEXXZ",
