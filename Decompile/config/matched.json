@@ -4523,6 +4523,23 @@
       "unit": "game/robots/RobotBehaviorBlimp.cpp"
     },
     {
+      "address": "0x0059c850",
+      "size": 16,
+      "symbol": "?vfunc_01@RemoveCallbackVisitor@@UAEXPAX0@Z",
+      "source": "src/rebuild/game/RemoveCallbackVisitor.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/RemoveCallbackVisitor.cpp",
+      "relocations": {
+        "?removeCallback@CallbackProcessor@@QAEXPAX@Z": "0x0059c550"
+      }
+    },
+    {
       "address": "0x005b4600",
       "size": 31,
       "symbol": "??_GComponent@@UAEPAXI@Z",
