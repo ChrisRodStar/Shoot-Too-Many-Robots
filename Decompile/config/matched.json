@@ -9723,6 +9723,20 @@
       "unit": "physics/C_InstancePhysicsScene.cpp"
     },
     {
+      "address": "0x008df960",
+      "size": 6,
+      "symbol": "?vfunc_01@C_InstanceVisualScene@@UAEHXZ",
+      "source": "src/rebuild/physics/C_InstanceVisualScene.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "physics/C_InstanceVisualScene.cpp"
+    },
+    {
       "address": "0x008fa250",
       "size": 113,
       "symbol": "?vfunc_63@PCSession@@QAEXXZ",
