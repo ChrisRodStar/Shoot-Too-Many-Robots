@@ -3238,6 +3238,20 @@
       }
     },
     {
+      "address": "0x0052ffa0",
+      "size": 7,
+      "symbol": "?vfunc_01@FatboyLimbControls@@UAEIXZ",
+      "source": "src/rebuild/game/robots/FatboyLimbControls.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/robots/FatboyLimbControls.cpp"
+    },
+    {
       "address": "0x00530040",
       "size": 3,
       "symbol": "?vfunc_05@RobotBehaviorFatboy@@UAEXHHHHHHH@Z",
