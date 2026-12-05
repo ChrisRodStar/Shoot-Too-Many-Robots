@@ -145,7 +145,7 @@ bun run dev
 
 The quota panel reads `OPENROUTER_API_KEY_<LABEL>` variables from the process
 environment (Next.js loads `.env.local` automatically). It never reads
-`work/dev/openrouter.keys` or writes `work/dev/quota.json`.
+`work/dev/llm/openrouter.keys` or writes `work/dev/state/quota.json`.
 
 `bun run dev` and `bun run start` are plain Next commands; Next binds
 `0.0.0.0:3000` by default, so LAN/phone access needs no extra flags. Pass

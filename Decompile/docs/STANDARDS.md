@@ -95,7 +95,7 @@ refusals below live; it is outside this repository and not verified here:
 | Q4 raw offset (flag) | 133 | 1,091 |
 | Q3 leftovers | 33 | 5,430 |
 
-The full machine-readable report is `work/dev/standards-report.json`
+The full machine-readable report is `work/dev/reports/standards-report.json`
 (git-ignored, regenerate with `--registry`).
 
 ## Debt policy

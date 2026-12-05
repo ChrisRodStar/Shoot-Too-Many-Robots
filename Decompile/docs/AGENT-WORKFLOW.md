@@ -152,7 +152,7 @@ race another worker.
 | --- | --- |
 | New hand-written C/C++ | `Decompile/src/rebuild/<Unit>.cpp` — the address's inferred unit |
 | Legacy worker shard (archived) | `~/Documents/Shoot Many Robots Legacy/src/matched/engine/...` (outside the repo, not in this tree) |
-| Registry fragment (not committed) | `work/dev/match/<tag>.json` |
+| Registry fragment (not committed) | `work/dev/fragments/<tag>.json` |
 | Scratch experiments (not committed) | `work/dev/scratch/<tag>/` |
 
 One worker = one tag = one source file = one fragment. Never edit another
@@ -370,7 +370,7 @@ The pattern that worked for a whole bank:
 2. **One source file per tag.** Object names derive from the source basename, so
    workers never overwrite each other's objects.
 3. **Workers verify their own fragment** with
-   `verify.py --config work/dev/match/<tag>.json`. They never run the full
+   `verify.py --config work/dev/fragments/<tag>.json`. They never run the full
    verifier (it would recompile everyone's sources and race).
 4. **Merge the fragments** with `tools/match/merge.py`, which appends new
    entries, refuses duplicates/conflicts, re-sorts by address, runs the full
@@ -533,7 +533,7 @@ registry entry references — near misses belong in `work/dev/scratch/`.
 | `build/game/units.json` | function range + unit size per bank |
 | `build/game/functions.jsonl` | names, calls, strings per function |
 | `config/project.json` | image fingerprint and toolchain |
-| `work/dev/match/<tag>.json` | worker fragments (ignored, merge before cleanup) |
+| `work/dev/fragments/<tag>.json` | worker fragments (ignored, merge before cleanup) |
 | `work/dev/verify-summary.json` | verifier's last totals, read by the dashboard |
 | `work/dev/agent-status.json` | dashboard heartbeat (`working`/`idle`/`blocked`) |
 | `website/` | the dashboard; see its `AGENTS.md` |

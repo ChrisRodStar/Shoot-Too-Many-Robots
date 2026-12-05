@@ -40,6 +40,7 @@ import unitfile  # noqa: E402
 FUNCS = DEC / "build/game/functions.jsonl"
 VTABLES = DEC / "build/game/vtables.csv"
 OUT = REPO / "work/dev/units"
+STATE = REPO / "work/dev/state"
 VERIFY = DEC / "tools/match/verify.py"
 
 
@@ -179,7 +180,8 @@ def write_unit_artifacts(stats: dict, targets: list[dict], reg: dict) -> dict:
     if "unfinished_external_callers" in stats:
         plan["totals"]["unfinished_external_callers"] = stats["unfinished_external_callers"]
     (d / "plan.json").write_text(json.dumps(plan, indent=2) + "\n", encoding="utf-8")
-    (OUT / "current.json").write_text(json.dumps({
+    STATE.mkdir(parents=True, exist_ok=True)
+    (STATE / "current.json").write_text(json.dumps({
         "generatedAt": plan["generatedAt"],
         "unit": stats["name"],
         "source": src,

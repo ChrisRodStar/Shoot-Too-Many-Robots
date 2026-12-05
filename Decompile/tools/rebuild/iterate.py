@@ -39,7 +39,7 @@ UNITS = DEC / "config/units.json"
 REG = DEC / "config/matched.json"
 FUNCS = DEC / "build/game/functions.jsonl"
 SCRATCH = REPO / "work/dev/scratch/iterate"
-FRAGMENTS = REPO / "work/dev/match"
+FRAGMENTS = REPO / "work/dev/fragments"
 
 BAD = ("int3", "baddata", "lret", "outl", "outb", "arpl", "pushal", "popal",
        "sahf", "lahf", "in_", "ud2", "bound")

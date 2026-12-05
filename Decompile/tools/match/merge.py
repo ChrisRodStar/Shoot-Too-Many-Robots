@@ -6,7 +6,7 @@
     python3 Decompile/tools/match/merge.py --all --dry-run
     python3 Decompile/tools/match/merge.py --all
 
-Each fragment is `work/dev/match/<tag>.json` with the same shape as the real
+Each fragment is `work/dev/fragments/<tag>.json` with the same shape as the real
 registry (see Decompile/docs/AGENT-WORKFLOW.md). The merger:
 
   * appends entries whose address is not already registered,
@@ -35,7 +35,7 @@ sys.path.insert(0, str(ROOT / "Decompile/tools/rebuild"))
 import unitfile  # noqa: E402
 
 REG = ROOT / "Decompile/config/matched.json"
-FRAGMENTS = ROOT / "work/dev/match"
+FRAGMENTS = ROOT / "work/dev/fragments"
 VERIFY = HERE / "verify.py"
 SUMMARY = ROOT / "work/dev/verify-summary.json"
 
@@ -48,7 +48,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--tag", action="append", default=[],
-                    help="fragment name in work/dev/match (repeatable)")
+                    help="fragment name in work/dev/fragments (repeatable)")
     ap.add_argument("--all", action="store_true", help="every *.json fragment")
     ap.add_argument("--dry-run", action="store_true", help="audit, do not write")
     ap.add_argument("--no-verify", action="store_true", help="skip the full verifier")

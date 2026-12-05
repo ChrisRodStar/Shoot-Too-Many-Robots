@@ -48,7 +48,7 @@ progress.
 | --- | --- | --- |
 | one unit's functions | one branch / worktree | `decompile/unit-<name>` |
 | hand-written source | that branch | `Decompile/src/rebuild/<Unit>.cpp` |
-| worker fragments | that checkout only | `work/dev/match/<tag>.json` (ignored) |
+| worker fragments | that checkout only | `work/dev/fragments/<tag>.json` (ignored) |
 | registry entries | the branch, via `merge.py` or `submit.py` | `Decompile/config/matched.json` |
 | integration | `main` | nothing else commits to `main` directly |
 

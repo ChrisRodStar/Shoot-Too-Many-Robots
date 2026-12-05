@@ -46,7 +46,7 @@ output:
 
 ```sh
 python3 Decompile/tools/llm/llm.py --list-free
-echo '{"model": "openrouter/free"}' > work/dev/openrouter.json
+echo '{"model": "openrouter/free"}' > work/dev/llm/openrouter.json
 python3 Decompile/tools/llm/llm.py --check
 ```
 
