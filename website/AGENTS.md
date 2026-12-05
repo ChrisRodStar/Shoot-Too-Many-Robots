@@ -6,16 +6,16 @@ active, and how the progress dashboard gets its numbers.
 
 ## Read first
 
-- [`../../README.md`](../../README.md) — the decompilation project and its limits
-- [`../../docs/STATUS.md`](../../docs/STATUS.md) — current coverage and known gaps
-- [`../../docs/MATCHING.md`](../../docs/MATCHING.md) — the byte-exact workflow
-- [`../../docs/ROADMAP.md`](../../docs/ROADMAP.md) — the next milestones
+- [`../Decompile/README.md`](../Decompile/README.md) — the decompilation project and its limits
+- [`../Decompile/docs/STATUS.md`](../Decompile/docs/STATUS.md) — current coverage and known gaps
+- [`../Decompile/docs/MATCHING.md`](../Decompile/docs/MATCHING.md) — the byte-exact workflow
+- [`../Decompile/docs/ROADMAP.md`](../Decompile/docs/ROADMAP.md) — the next milestones
 
 ## What this app is
 
 A local Next.js 16 dashboard. It reads completed indexes; it is not a compiler
 service and it does not execute or stream matching jobs. The only definition of
-"matched" is an entry in `../../config/matched.json` that passes
+"matched" is an entry in `../Decompile/config/matched.json` that passes
 `tools/match/verify.py`.
 
 The **active goal is derived, never set**. On each cache rebuild the loader reads
@@ -32,14 +32,14 @@ Data paths:
 
 | Path | Meaning |
 | --- | --- |
-| `../../config/matched.json` | Verified registry: address, size, symbol, source, kind, note |
-| `../../build/game/functions.jsonl` | All `.text` functions, names, banks, calls, strings |
-| `../../build/game/vtables.csv` | RTTI vtable/class/slot counts |
-| `../../build/game/names_applied.csv` | Audit log of applied names and provenance |
-| `../../build/game/suggested_names.csv` | Pending name suggestions |
-| `../../config/project.json` | Image and toolchain metadata |
-| `work/inputs/exe/ShootManyRobots.exe` | Original image, read in-process for the body-byte family plan; never copied or served |
-| `work/dev/agent-status.json` (repo root) | Agent presence heartbeat; **git-ignored** |
+| `../Decompile/config/matched.json` | Verified registry: address, size, symbol, source, kind, note |
+| `../Decompile/build/game/functions.jsonl` | All `.text` functions, names, banks, calls, strings |
+| `../Decompile/build/game/vtables.csv` | RTTI vtable/class/slot counts |
+| `../Decompile/build/game/names_applied.csv` | Audit log of applied names and provenance |
+| `../Decompile/build/game/suggested_names.csv` | Pending name suggestions |
+| `../Decompile/config/project.json` | Image and toolchain metadata |
+| `../work/inputs/exe/ShootManyRobots.exe` | Original image, read in-process for the body-byte family plan; never copied or served |
+| `../work/dev/agent-status.json` (repo root) | Agent presence heartbeat; **git-ignored** |
 | `.env.local` (this directory) | OpenRouter keys for the quota panel; **git-ignored** |
 
 Never fabricate progress. If a function is not in the registry and verified, it
@@ -126,42 +126,32 @@ green/cyan cell meters, rust and tape.
 | `src/app/api/progress/route.ts` | Summary JSON (`/api/progress`), including the derived goal |
 | `src/app/api/progress/watch/route.ts` | SSE feed (`/api/progress/watch`) |
 | `src/app/globals.css` | Terminal theme, layout, responsive rules |
-| `scripts/run.mjs` | Port launcher: 3000, then 3001 |
 | `README.md` | Human setup and data contract |
 
 ## Run and verify
 
 ```sh
-bun install --cwd Decompile/tools/progress
-cp Decompile/tools/progress/.env.example Decompile/tools/progress/.env.local
+cd website
+bun install
+cp .env.example .env.local
 # set OPENROUTER_API_KEYS in .env.local, or leave it unset
-bun run --cwd Decompile/tools/progress dev
+bun run dev
 ```
 
 The quota panel reads `OPENROUTER_API_KEYS` / `OPENROUTER_API_KEY` from the
 process environment (Next.js loads `.env.local` automatically). It never reads
 `work/dev/openrouter.keys` or writes `work/dev/quota.json`.
 
-From the repository root, `bun run dev` delegates to this package. The launcher
-uses `localhost:3000`, falling back to `localhost:3001` if 3000 is already
-serving. Do not kill another project's listener to free 3000; the fallback
-exists for that case. `SMR_PROGRESS_PORT` pins a port.
-
-For phone access on the same network, run either:
-
-```sh
-bun run --cwd Decompile/tools/progress dev:lan
-bun run --cwd Decompile/tools/progress start:lan
-```
-
-That binds `0.0.0.0` and prints the LAN URLs. The dashboard has no auth; do not
-put LAN mode on an untrusted network.
+`bun run dev` and `bun run start` are plain Next commands; Next binds
+`0.0.0.0:3000` by default, so LAN/phone access needs no extra flags. Pass
+`--port` to change the port. The dashboard has no auth; keep it on a trusted
+network.
 
 Before handing back:
 
 ```sh
-bun run --cwd Decompile/tools/progress typecheck
-bun run --cwd Decompile/tools/progress build
+bun run typecheck
+bun run build
 ```
 
 Smoke checks:

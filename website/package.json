@@ -3,12 +3,10 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "bun scripts/run.mjs dev",
-    "dev:lan": "bun scripts/run.mjs dev --lan",
-    "build": "bunx --bun next build",
-    "start": "bun scripts/run.mjs start",
-    "start:lan": "bun scripts/run.mjs start --lan",
-    "typecheck": "bunx --bun next typegen && bunx tsc --noEmit"
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "next typegen && tsc --noEmit"
   },
   "dependencies": {
     "next": "^16.4.6",

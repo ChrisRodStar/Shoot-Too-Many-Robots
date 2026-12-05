@@ -10,10 +10,10 @@ its own daily cap. Keys are read from, in order:
     work/dev/openrouter.keys  legacy: one per line, `label=key`
     work/dev/openrouter.key   legacy: one key
 
-The `.env` files are looked up at the repo root and in
-`Decompile/tools/progress/` (the dashboard's own env file). Process env always
-wins. Labels are only for the quota report and for pinning a worker to an
-account; they never leave this machine.
+The `.env` files are looked up at the repo root and in `website/` (the
+dashboard's own env file). Process env always wins. Labels are only for the
+quota report and for pinning a worker to an account; they never leave this
+machine.
 
     python3 Decompile/tools/llm/keys.py          # labels + masked keys
 """
@@ -29,8 +29,8 @@ SINGLE_FILE = REPO / "work/dev/openrouter.key"
 ENV_FILES = [
     REPO / ".env",
     REPO / ".env.local",
-    REPO / "Decompile" / "tools" / "progress" / ".env",
-    REPO / "Decompile" / "tools" / "progress" / ".env.local",
+    REPO / "website" / ".env",
+    REPO / "website" / ".env.local",
 ]
 
 

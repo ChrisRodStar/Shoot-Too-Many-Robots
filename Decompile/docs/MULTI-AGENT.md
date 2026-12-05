@@ -127,8 +127,9 @@ To watch a second checkout live, run a second instance with its own root and
 port:
 
 ```sh
-SMR_DECOMPILE_ROOT="../Shoot Too Many Robots-Player/Decompile" \
-SMR_PROGRESS_PORT=3002 bun --cwd Decompile/tools/progress run start:lan
+cd website
+SMR_DECOMPILE_ROOT="../../Shoot Too Many Robots-Player/Decompile" \
+bun run start --port 3002
 ```
 
 ## What still conflicts, on purpose

@@ -53,7 +53,7 @@ image on every request; the bank triage tool is archived at `~/Documents/Shoot M
 - The strip updates through the same SSE watcher as the registry.
 
 The full agent contract is in [`AGENTS.md`](AGENTS.md). Root
-[`AGENTS.md`](../../../AGENTS.md) points sessions here.
+[`AGENTS.md`](../AGENTS.md) points sessions here.
 
 ## Active goal
 
@@ -77,16 +77,18 @@ bytes, and treats a body that appears at more than one address as one family.
 Generate the tree first if needed (`./Decompile/tools/export.sh game 4`), then:
 
 ```sh
-bun install --cwd Decompile/tools/progress
-cp Decompile/tools/progress/.env.example Decompile/tools/progress/.env.local
+cd website
+bun install
+cp .env.example .env.local
 # edit .env.local and set OPENROUTER_API_KEYS=acct1=...,acct2=...
 bun run dev
 ```
 
-The quota panel reads `OPENROUTER_API_KEYS` from `.env.local` (or the process
-environment) and calls OpenRouter itself. No keys file, no `quota.json`, no
-Python sidecar. Without keys the panel shows a short "set OPENROUTER_API_KEYS"
-message instead of a number.
+Next binds `0.0.0.0:3000` by default, so the dashboard is reachable from the
+same machine and from the LAN without extra flags. The quota panel reads
+`OPENROUTER_API_KEYS` from `.env.local` (or the process environment) and calls
+OpenRouter itself. No keys file, no `quota.json`, no Python sidecar. Without keys
+the panel shows a short "set OPENROUTER_API_KEYS" message instead of a number.
 
 Open [http://localhost:3000](http://localhost:3000). The server watches
 `config/` and `build/game/` and pushes a change event over Server-Sent Events,
@@ -94,23 +96,20 @@ so a registry edit or a rewritten index appears in the dashboard within a
 second. A 30-second poll remains as a fallback if the live connection drops.
 Use **REFRESH** to pull immediately.
 
-The launcher checks ports **3000** and **3001** before starting Next.js and uses
-the first free one. If something is already listening on 3000, the dashboard
-starts at [http://localhost:3001](http://localhost:3001). To force a port:
+To use another port, pass Next's flag:
 
 ```sh
-SMR_PROGRESS_PORT=4000 bun run --cwd Decompile/tools/progress dev
+bun run dev --port 4000
 ```
 
 ### View it on your phone
 
-Both devices need to be on the same network. Use the LAN variants, which bind
-`0.0.0.0` and print every local IPv4 URL:
+Both devices need to be on the same network. `bun run dev` and `bun run start`
+already bind `0.0.0.0`, so open the Mac's LAN address with the port:
 
 ```sh
-bun run --cwd Decompile/tools/progress dev:lan
-# or, for the production build:
-bun run --cwd Decompile/tools/progress start:lan
+bun run dev
+# then: http://<mac-lan-ip>:3000
 ```
 
 The readout is read-only, but there is no authentication. Keep LAN mode on a
@@ -159,7 +158,7 @@ promotion workflow) and the dashboard updates automatically. During a long
 Set `SMR_DECOMPILE_ROOT` to point at another checkout:
 
 ```sh
-SMR_DECOMPILE_ROOT=/path/to/Decompile bun run --cwd Decompile/tools/progress dev
+SMR_DECOMPILE_ROOT=/path/to/Decompile bun run dev
 ```
 
 ## Visual direction
@@ -213,10 +212,6 @@ VT323. The server component loads and mtime-caches the indexes; a client
 `EventSource` refreshes the route when the files change, with a 30-second poll
 as a fallback. The registry table filters locally.
 
-`scripts/run.mjs` is the dev/start launcher. It probes ports 3000 and 3001
-before spawning Next.js, so `bun run dev` and `bun run start` behave the same
-way. Set `SMR_PROGRESS_PORT` to pin a different port.
-
-Use `bun run --cwd Decompile/tools/progress dev:lan` /
-`bun run --cwd Decompile/tools/progress start:lan` to bind `0.0.0.0` and print
-the LAN URLs for phone access. There is no auth; trusted networks only.
+`bun run dev` and `bun run start` are plain Next commands; there is no launcher
+script and no port probing. Next binds `0.0.0.0:3000` by default. Pass `--port`
+to change it. There is no auth, so keep it on a trusted network.

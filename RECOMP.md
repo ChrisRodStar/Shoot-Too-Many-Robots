@@ -127,16 +127,17 @@ With Pillow installed, `python3 recomp/tools/assets/extract_sar.py --previews-on
 
 ### Track Decompilation Progress
 
-The [`Decompile/`](Decompile/) project includes a local Next.js 16 dashboard that reads the unit registry and generated indexes directly:
+The repo includes a local Next.js 16 dashboard in [`website/`](website/) that reads the unit registry and generated indexes directly:
 
 ```sh
-npm ci --prefix Decompile/tools/progress
-npm --prefix Decompile/tools/progress run dev
+cd website
+bun install
+bun run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) (or **3001** automatically if 3000 is taken) for byte-exact function and byte coverage, named/decompiled/verified rails, the verified manifest by kind, a unit map, and the full registry with search and evidence filters. It watches the registry and indexes for changes and exposes the same totals at `/api/progress`.
+Open [http://localhost:3000](http://localhost:3000) for byte-exact function and byte coverage, named/decompiled/verified rails, the verified manifest by kind, a unit map, and the full registry with search and evidence filters. It watches the registry and indexes for changes and exposes the same totals at `/api/progress`.
 
-The dashboard also shows a **DECOMPILATION AGENT** strip from `work/dev/agent-status.json`, so you can see whether a decompilation session is active. Agent handoff and the heartbeat rules are documented in [`AGENTS.md`](AGENTS.md) and [`Decompile/tools/progress/AGENTS.md`](Decompile/tools/progress/AGENTS.md).
+The dashboard also shows a **DECOMPILATION AGENT** strip from `work/dev/agent-status.json`, so you can see whether a decompilation session is active. Agent handoff and the heartbeat rules are documented in [`AGENTS.md`](AGENTS.md) and [`website/AGENTS.md`](website/AGENTS.md).
 
 ### Plan Image Upgrades
 

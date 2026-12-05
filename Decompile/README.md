@@ -64,7 +64,6 @@ to play it, and nothing here is playable.
 | `tools/ghidra/` | Export scripts |
 | `tools/match/` | PE + COFF readers, comparison tools, `verify.py`, fragment `merge.py` |
 | `tools/msvc/` | Dockerfile + Wine wrapper for Visual C++ 2008 |
-| `tools/progress/` | Next.js 16 dashboard: unit coverage, unit map, verified registry, naming stats |
 | `config/project.json` | Image fingerprint, PE facts, toolchain |
 | `docs/` | [Agent workflow](docs/AGENT-WORKFLOW.md), [status](docs/STATUS.md), [findings](docs/FINDINGS.md), [matching](docs/MATCHING.md), [MSVC 2008](docs/MSVC2008.md), [units](docs/UNITS.md), [standards](docs/STANDARDS.md), [rebuild](docs/REBUILD.md), [roadmap](docs/ROADMAP.md), [OpenRouter](docs/OPENROUTER.md) |
 
@@ -119,12 +118,12 @@ The dashboard reads `config/matched.json` and the generated `build/game/` indexe
 directly, so it always reflects the last verify run:
 
 ```sh
-bun install --cwd Decompile/tools/progress
-bun --cwd Decompile/tools/progress run dev
+cd website
+bun install
+bun run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) (the launcher falls back to
-**3001** if 3000 is already in use). It shows overall
+Open [http://localhost:3000](http://localhost:3000). It shows overall
 function and byte coverage, named/decompiled/verified rails, the verified
 manifest by kind, a unit map, and the full registry with unit and kind,
 size, source, and evidence filters. It watches the registry and indexes and
@@ -134,7 +133,7 @@ updates within a second of a write, with a 30-second poll as fallback.
 Agent sessions publish their state in the repo-root
 `work/dev/agent-status.json`; the dashboard shows it as a **DECOMPILATION
 AGENT** strip. The handoff contract is
-[`tools/progress/AGENTS.md`](tools/progress/AGENTS.md).
+[`../website/AGENTS.md`](../website/AGENTS.md).
 
 `explain` prints the metadata and the C body without opening Ghidra:
 

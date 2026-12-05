@@ -10,8 +10,7 @@ accounts to get around a per-account limit may break OpenRouter's terms.
 
 ## Keys
 
-Keys live in `Decompile/tools/progress/.env.local` (git-ignored), one
-`label=key` per entry:
+Keys live in `website/.env.local` (git-ignored), one `label=key` per entry:
 
 ```sh
 OPENROUTER_API_KEYS=acct1=sk-or-v1-...,acct2=sk-or-v1-...
@@ -20,7 +19,7 @@ OPENROUTER_API_KEYS=acct1=sk-or-v1-...,acct2=sk-or-v1-...
 Start from the committed example:
 
 ```sh
-cp Decompile/tools/progress/.env.example Decompile/tools/progress/.env.local
+cp website/.env.example website/.env.local
 # edit .env.local, then:
 python3 Decompile/tools/llm/keys.py      # labels + masked keys
 ```
@@ -62,7 +61,7 @@ through `llm.py`, so they pick up the keys and the model automatically.
 ## Quota
 
 The dashboard fetches OpenRouter's `GET /api/v1/key` itself
-(`Decompile/tools/progress/src/lib/quota.ts`), caches the answer for 60 seconds,
+(`website/src/lib/quota.ts`), caches the answer for 60 seconds,
 and shows the aggregate plus one row per account. Keys are read server-side
 from `.env.local`; the browser only receives counts. There is no `quota.py` and
 no `quota.json` to refresh.

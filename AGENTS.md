@@ -33,7 +33,7 @@ is the test; `lint_source.py` is the standard.
   [`Decompile/docs/MATCHING.md`](Decompile/docs/MATCHING.md).
 - A function is only "matched" if it is in `Decompile/config/matched.json` and
   passes `Decompile/tools/match/verify.py`. Never claim otherwise.
-- Model access: put OpenRouter keys in `Decompile/tools/progress/.env.local`
+- Model access: put OpenRouter keys in `website/.env.local`
   (git-ignored) as `OPENROUTER_API_KEYS=acct1=...,acct2=...`. The Python tools
   read the same file; check with
   `python3 Decompile/tools/llm/llm.py --check`.
@@ -104,8 +104,8 @@ not leave `config/matched.json` dirty across hours — it blocks every merge.
    Never stage `work/`, generated trees (`Decompile/src/game/`,
    `Decompile/build/`, `Decompile/include/game/`), compiler artifacts
    (`*.obj`, `*.pdb`, `*.ilk`, `*.exp`), or unrelated working-tree changes.
-   Leave other agents' untracked work (for example `Decompile/tools/progress/`
-   unless the task is the dashboard) out of the commit.
+   Leave other agents' untracked work (for example scratch files in `work/`
+   or `Decompile/src/rebuild/` unless the task is that unit) out of the commit.
 
 3. Use a descriptive commit message and include the verified result, for
    example:
@@ -122,7 +122,7 @@ not leave `config/matched.json` dirty across hours — it blocks every merge.
 
 ## Tell the user you are active
 
-The decompilation dashboard at `Decompile/tools/progress/` watches
+The decompilation dashboard at `website/` watches
 `work/dev/agent-status.json` (git-ignored) and shows a **DECOMPILATION AGENT**
 strip.
 
@@ -145,6 +145,5 @@ status after 10 minutes, so stale sessions show `LAST SEEN` instead of lying.
 
 ## Dashboard work
 
-Read [`Decompile/tools/progress/AGENTS.md`](Decompile/tools/progress/AGENTS.md)
-before changing the app. It documents the data contract, the SSE watcher, the
-port launcher, and the verification checklist.
+Read [`website/AGENTS.md`](website/AGENTS.md) before changing the app. It
+documents the data contract, the SSE watcher, and the verification checklist.

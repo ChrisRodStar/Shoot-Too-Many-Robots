@@ -536,7 +536,7 @@ registry entry references — near misses belong in `work/dev/scratch/`.
 | `work/dev/match/<tag>.json` | worker fragments (ignored, merge before cleanup) |
 | `work/dev/verify-summary.json` | verifier's last totals, read by the dashboard |
 | `work/dev/agent-status.json` | dashboard heartbeat (`working`/`idle`/`blocked`) |
-| `tools/progress/` | the dashboard; see its `AGENTS.md` |
+| `website/` | the dashboard; see its `AGENTS.md` |
 
 ## 14. Troubleshooting
 
