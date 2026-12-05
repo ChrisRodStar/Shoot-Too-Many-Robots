@@ -6,6 +6,8 @@
 
 #include "rebuild/render/Effect.h"
 
+extern "C" void opDelete(void *p);
+
 void Effect::vfunc_00()
 {
     D3DXEffectResource *effect = m_d3dxEffect;
@@ -18,4 +20,12 @@ void Effect::vfunc_01()
     D3DXEffectResource *effect = m_d3dxEffect;
     if (effect)
         effect->lpVtbl->OnResetDevice(effect);
+}
+
+void *Effect::vfunc_02(unsigned char flags)
+{
+    this->Effect::~Effect();
+    if (flags & 1)
+        opDelete(this);
+    return this;
 }

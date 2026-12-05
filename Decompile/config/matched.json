@@ -6084,6 +6084,24 @@
       "unit": "render/Effect.cpp"
     },
     {
+      "address": "0x005d34b0",
+      "size": 30,
+      "symbol": "?vfunc_02@Effect@@UAEPAXE@Z",
+      "source": "src/rebuild/render/Effect.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Effect.cpp",
+      "relocations": {
+        "??1Effect@@UAE@XZ": "0x005d33f0",
+        "opDelete": "0x00821090"
+      }
+    },
+    {
       "address": "0x005d39a0",
       "size": 34,
       "symbol": "?vfunc_08@D3D9VertexFormat@@UAEHXZ",
