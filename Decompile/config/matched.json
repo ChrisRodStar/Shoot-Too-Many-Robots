@@ -5087,6 +5087,24 @@
       }
     },
     {
+      "address": "0x005ceec0",
+      "size": 50,
+      "symbol": "?vfunc_42@D3D9Device@@UAEXH@Z",
+      "source": "src/rebuild/d3d9/D3D9Device.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/EHs",
+        "/IDecompile/include"
+      ],
+      "unit": "d3d9/D3D9Device.cpp",
+      "relocations": {
+        "?SetModeHelper@D3D9Device@@QAEXUD3D9DeviceMode@@@Z": "0x005ce070"
+      }
+    },
+    {
       "address": "0x005cef00",
       "size": 101,
       "symbol": "?vfunc_43@D3D9Device@@UAEHXZ",

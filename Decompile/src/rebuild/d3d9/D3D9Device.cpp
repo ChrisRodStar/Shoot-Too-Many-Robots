@@ -254,6 +254,13 @@ int D3D9Device::vfunc_41() {
     return 0;
 }
 
+void D3D9Device::vfunc_42(int idx) {
+    D3D9DeviceMode *p = field_d4.first;
+    p += idx;
+    D3D9DeviceMode mode = *p;
+    SetModeHelper(mode);
+}
+
 bool D3D9Device::vfunc_44() {
     return field_100;
 }
