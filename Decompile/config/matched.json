@@ -4469,6 +4469,38 @@
       "unit": "game/robots/RobotBehaviorBlimp.cpp"
     },
     {
+      "address": "0x005b4600",
+      "size": 31,
+      "symbol": "??_GComponent@@UAEPAXI@Z",
+      "source": "src/rebuild/game/Component.cpp",
+      "kind": "scalar_delete",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/Component.cpp",
+      "relocations": {
+        "??_7Component@@6B@": "0x009eba28",
+        "??3@YAXPAX@Z": "0x00821090"
+      }
+    },
+    {
+      "address": "0x005cd0b0",
+      "size": 5,
+      "symbol": "?vfunc_07@Component@@UAE_NHH@Z",
+      "source": "src/rebuild/game/Component.cpp",
+      "kind": "vfunc",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/Component.cpp"
+    },
+    {
       "address": "0x005cd100",
       "size": 5,
       "symbol": "?vfunc_01@D3D9IncludeHandler@@UAGHH@Z",
