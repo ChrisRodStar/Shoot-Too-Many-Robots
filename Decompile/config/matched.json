@@ -7281,6 +7281,24 @@
       "unit": "game/BrownTown.cpp"
     },
     {
+      "address": "0x00712fe0",
+      "size": 30,
+      "symbol": "?vfunc_00@GUIManager@@UAEPAXI@Z",
+      "source": "src/rebuild/scaleform/GUIManager.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "scaleform/GUIManager.cpp",
+      "relocations": {
+        "??1GUIManager@@UAE@XZ": "0x00711700",
+        "opDelete": "0x00821090"
+      }
+    },
+    {
       "address": "0x007153e0",
       "size": 5,
       "symbol": "?vfunc_07@SomervilleGameApp@@QAEXXZ",
