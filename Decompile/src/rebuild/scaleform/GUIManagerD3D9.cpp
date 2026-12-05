@@ -37,6 +37,13 @@ void GUIManagerD3D9::vfunc_10()
     m_pDevice->slot_48();
 }
 
+/* slot 11: forwards m_pDevice to FUN_005ccf60 and tail-calls FUN_00710660. */
+void GUIManagerD3D9::vfunc_11()
+{
+    FUN_005ccf60(m_pDevice);
+    FUN_00710660();
+}
+
 /* slot 12: toggles the byte at +0x45. */
 void GUIManagerD3D9::vfunc_12()
 {

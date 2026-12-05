@@ -119,6 +119,7 @@ struct GUIManagerD3D9Device {
     virtual void slot_47();               /* +0xbc */
     virtual void slot_48();               /* +0xc0, 0x005ccf10 (tail call) */
     virtual void slot_49();               /* +0xc4 */
+    void Release();                       /* 0x005d4a90, GRefCountImpl::Release */
 };
 
 typedef struct HWND__ *GUIManagerD3D9HWND;
@@ -149,6 +150,13 @@ public:
     virtual void vfunc_12();                     /* slot 12: 0x00710480 */
 
 private:
+    void FUN_005ccf60(GUIManagerD3D9Device *device); /* 0x005ccf60 */
+    void FUN_00710660();                             /* 0x00710660 */
+    void FUN_00710740();                             /* 0x00710740 */
+    void FUN_00710770();                             /* 0x00710770 */
+    void FUN_00710f60();                             /* 0x00710f60 */
+    void FUN_00711e30();                             /* 0x00711e30 */
+
     char               pad_004[0x004];       /* +0x004 */
     GUIManagerD3D9Device *m_pDevice;         /* +0x008 */
     char               pad_00c[0x039];       /* +0x00c..+0x044 */

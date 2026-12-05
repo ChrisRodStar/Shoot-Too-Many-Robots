@@ -4924,6 +4924,24 @@
       }
     },
     {
+      "address": "0x005cd090",
+      "size": 21,
+      "symbol": "?vfunc_11@GUIManagerD3D9@@UAEXXZ",
+      "source": "src/rebuild/scaleform/GUIManagerD3D9.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "scaleform/GUIManagerD3D9.cpp",
+      "relocations": {
+        "?FUN_005ccf60@GUIManagerD3D9@@AAEXPAUGUIManagerD3D9Device@@@Z": "0x005ccf60",
+        "?FUN_00710660@GUIManagerD3D9@@AAEXXZ": "0x00710660"
+      }
+    },
+    {
       "address": "0x005cd0b0",
       "size": 5,
       "symbol": "?vfunc_07@Component@@UAE_NHH@Z",
