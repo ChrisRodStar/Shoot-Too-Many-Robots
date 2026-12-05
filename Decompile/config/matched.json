@@ -8043,6 +8043,24 @@
       }
     },
     {
+      "address": "0x0072f670",
+      "size": 30,
+      "symbol": "?vfunc_00@InputDevice@@UAEPAXI@Z",
+      "source": "src/rebuild/game/InputDevice.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/InputDevice.cpp",
+      "relocations": {
+        "??1InputDevice@@UAE@XZ": "0x0072f3b0",
+        "opDelete": "0x00821090"
+      }
+    },
+    {
       "address": "0x00738ed0",
       "size": 30,
       "symbol": "?vfunc_00@LeaderboardManager@@QAEPAV1@D@Z",
