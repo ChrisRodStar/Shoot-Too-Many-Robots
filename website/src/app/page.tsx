@@ -50,8 +50,9 @@ function rowState(state: AgentStatus['state'], updatedAt: string | null) {
 
 function AgentStrip({ agent = UNKNOWN_AGENT }: { agent?: AgentStatus }) {
   const view = rowState(agent.state, agent.updatedAt);
+  const body = [agent.task, agent.detail].filter(Boolean).join(' · ');
   const taskLine =
-    [agent.task, agent.detail].filter(Boolean).join(' · ') ||
+    (body ? `${agent.agent ? `${agent.agent} · ` : ''}${body}` : '') ||
     (agent.attached ? 'Waiting for next task.' : 'No agent has reported activity.');
 
   return (
@@ -525,7 +526,11 @@ export default async function Page() {
               </h2>
             </div>
             <div className="overflow-hidden rounded-xl border border-black/[0.09] bg-surface">
-              <AgentStrip agent={data.agent} />
+              <div className="divide-y divide-black/[0.08]">
+                {(data.agents.length > 0 ? data.agents : [UNKNOWN_AGENT]).map((agent, index) => (
+                  <AgentStrip key={agent.id ?? `agent-${index}`} agent={agent} />
+                ))}
+              </div>
               <QuotaPanel quota={quota} />
             </div>
           </section>

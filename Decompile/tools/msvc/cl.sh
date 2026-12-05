@@ -68,9 +68,35 @@ for a in "$@"; do
   args+=("$a")
 done
 
+# The shared state root (see Decompile/tools/rebuild/state.py). cleanup.sh
+# reads the last-used stamp here to decide which idle containers are stale.
+state="$(
+  if [[ -n "${SMR_STATE_ROOT:-}" ]]; then
+    printf '%s' "$SMR_STATE_ROOT"
+  else
+    common="$(git -C "$repo" rev-parse --path-format=absolute --git-common-dir 2>/dev/null || true)"
+    if [[ -z "$common" ]]; then
+      common="$(git -C "$repo" rev-parse --git-common-dir 2>/dev/null || true)"
+      if [[ -n "$common" && "$common" != /* ]]; then
+        common="$repo/$common"
+      fi
+    fi
+    if [[ -n "$common" ]]; then
+      printf '%s' "$(cd "$common/.." && pwd)/work/dev"
+    else
+      printf '%s' "$repo/work/dev"
+    fi
+  fi
+)"
+mkdir -p "$state/msvc" 2>/dev/null || true
+
 # Boot the compiler container (idempotent) and initialize the prefix once.
 if ! docker container inspect "$container" >/dev/null 2>&1; then
   docker run -d --name "$container" --platform linux/386 \
+    --label smr.role=msvc \
+    --label "smr.checkout=$repo_phys" \
+    --label "smr.image=$image" \
+    --label "smr.created=$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
     -v "$home:/msvc" -v "$repo:/work" -w /work \
     -e WINEPREFIX=/wine -e WINEARCH=win32 -e WINEDEBUG=-all \
     "$image" -lc 'sleep infinity' >/dev/null 2>&1 || true
@@ -99,5 +125,7 @@ if ! docker exec "$container" test -d /wine/drive_c 2>/dev/null; then
   fi
 fi
 
+touch "$state/msvc/$container.last" 2>/dev/null || true
 docker exec -w "$workdir" -e INCLUDE="$INCLUDE" -e LIB="$LIB" "$container" \
   /bin/bash -lc 'wine "'"$win_root"'\\VC\\bin\\cl.exe" "$@"' -- ${args[@]+"${args[@]}"}
+touch "$state/msvc/$container.last" 2>/dev/null || true

@@ -56,6 +56,48 @@ Disjoint function ownership is the only hard requirement: two branches must not
 match the same address. Units are disjoint by construction; a unit is one
 branch, so nobody partitions inside it.
 
+## Shared state
+
+`work/` is git-ignored, so a linked worktree has its **own** copy of it. Anything
+that has to be visible to every session at once therefore cannot live under the
+checkout's `work/`. [`tools/rebuild/state.py`](../tools/rebuild/state.py)
+resolves one shared root once, using `git rev-parse --git-common-dir` (every
+worktree shares the primary checkout's `.git`):
+
+```
+<primary-checkout>/work/dev/
+  claims/                    one JSON per claimed unit
+  agents/<session-id>.json   one heartbeat per session
+  agent-status.json          newest heartbeat, mirrored for old readers
+  verify-summary.json        last full verify
+```
+
+The primary checkout resolves exactly where it always did; a linked worktree
+resolves to the primary's `work/dev` instead of its own. `$SMR_STATE_ROOT`
+overrides the root for unusual layouts.
+
+Two consequences worth knowing:
+
+- **Claims now actually block cross-worktree work.** `start.py` refuses a unit
+  claimed by another session unless `--allow-claimed` is passed. Before this,
+  each worktree only saw its own claims.
+- **The dashboard shows every session.** Each chat keeps its own heartbeat
+  file, so parallel sessions no longer overwrite one row. Write it with:
+
+  ```sh
+  python3 Decompile/tools/rebuild/heartbeat.py set \
+    --agent "OpenCode · model" --task "Matching GMatrix2D"
+  python3 Decompile/tools/rebuild/heartbeat.py touch   # every ~5 minutes
+  python3 Decompile/tools/rebuild/heartbeat.py idle    # when finished
+  ```
+
+  `SMR_AGENT_ID` (or `OPENCODE_SESSION_ID`) selects the session id.
+
+A fresh worktree still needs the *data* side of `work/` (`inputs/`,
+`toolchains/`, `assets/`, `ghidra/`, `Decompile/build/`). Use
+[`tools/rebuild/worktree_setup.sh`](../tools/rebuild/worktree_setup.sh) for
+now; splitting immutable data from per-checkout state is the next step.
+
 ## Working in a second unit
 
 ```sh
@@ -71,7 +113,9 @@ git commit -m "feat(rebuild): match N functions in Player.cpp"
 ```
 
 The worktree has its own registry file and its own `work/`, so it cannot disturb
-the unit being worked on `main`.
+the unit being worked on `main`. Coordination state is the exception: claims
+and heartbeats resolve to the primary checkout's `work/dev` (see
+[Shared state](#shared-state)), so every session sees them.
 
 ## Landing on main
 
@@ -140,6 +184,24 @@ bun run start --port 3002
   land them quickly; they are not auto-merged.
 - **`AGENTS.md`** — same rule: short edits, landed early.
 
+## Reclaiming disk after a session
+
+Each checkout keeps its own MSVC container (~600 MB of Wine prefix, plus the
+OrbStack image growth), and nothing deletes them automatically. When a unit is
+landed and its worktree is gone:
+
+```sh
+git worktree remove ../Shoot\ Too\ Many\ Robots-<Unit>
+python3 Decompile/tools/rebuild/claims.py --release <Unit>.cpp
+Decompile/tools/msvc/cleanup.sh            # dry run: what is stale
+Decompile/tools/msvc/cleanup.sh --apply    # remove it
+```
+
+`cleanup.sh` stops only containers with no compiler running whose last `cl.sh`
+use is older than `--stale-hours` (default 6), removes dangling `smr-msvc9`
+volumes and unused build cache, and prunes week-old `work/ghidra-feedback-*`
+directories. It is safe to run while other sessions are working.
+
 ## Checklist for a parallel session
 
 1. `git worktree add … -b decompile/unit-<name> main`
@@ -148,3 +210,4 @@ bun run start --port 3002
 4. Commit the batch; do not leave the registry dirty.
 5. Merge back to `main`, run `verify.py` on the merged tree, commit the merge.
 6. Remove the worktree when the unit is done: `git worktree remove <dir>`.
+7. Release the claim and run `Decompile/tools/msvc/cleanup.sh --apply`.

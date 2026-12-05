@@ -1,4 +1,4 @@
-import { existsSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import path from 'node:path';
 
 export interface MatchedFunction {
@@ -26,6 +26,8 @@ export type AgentState = 'working' | 'idle' | 'blocked' | 'unknown';
 
 export interface AgentStatus {
   attached: boolean;
+  /** Session id from tools/rebuild/heartbeat.py; absent on the legacy file. */
+  id?: string;
   state: AgentState;
   agent: string;
   task: string;
@@ -79,7 +81,10 @@ export interface ProgressData {
   kinds: KindProgress[];
   matchedFunctions: MatchedFunction[];
   namespaces: NamespaceCount[];
+  /** Freshest session, for the single-strip API field and old readers. */
   agent: AgentStatus;
+  /** Every live session heartbeat, newest first. */
+  agents: AgentStatus[];
   link: LinkReport | null;
   units: UnitProgress[];
   report: ReconstructionReport | null;
@@ -189,7 +194,7 @@ interface ProgressCache {
   value: ProgressResult;
 }
 
-const PROGRESS_CACHE_VERSION = 4;
+const PROGRESS_CACHE_VERSION = 5;
 
 const globalForCache = globalThis as typeof globalThis & {
   __smrProgressCache?: ProgressCache;
@@ -298,42 +303,91 @@ function readVerificationSummary(root: string): VerificationSummary | null {
   }
 }
 
-function readAgentStatus(root: string): AgentStatus {
-  const file = agentStatusPath(root);
-  const empty: AgentStatus = {
-    attached: false,
-    state: 'unknown',
-    agent: '',
-    task: '',
-    detail: '',
-    updatedAt: null,
+/** Per-session heartbeats written by tools/rebuild/heartbeat.py. */
+export function agentsDirPath(root: string): string {
+  return path.join(path.dirname(root), 'work', 'dev', 'agents');
+}
+
+const EMPTY_AGENT: AgentStatus = {
+  attached: false,
+  state: 'unknown',
+  agent: '',
+  task: '',
+  detail: '',
+  updatedAt: null,
+};
+
+function parseAgent(raw: Record<string, unknown>, id?: string): AgentStatus {
+  const stateValue = typeof raw.state === 'string' ? raw.state.toLowerCase() : '';
+  const agentState: AgentState =
+    stateValue === 'working' || stateValue === 'idle' || stateValue === 'blocked'
+      ? stateValue
+      : 'unknown';
+  const updatedValue = typeof raw.updatedAt === 'string' ? Date.parse(raw.updatedAt) : NaN;
+
+  return {
+    attached: true,
+    id: typeof raw.id === 'string' ? raw.id : id,
+    state: agentState,
+    agent: typeof raw.agent === 'string' ? raw.agent : '',
+    task: typeof raw.task === 'string' ? raw.task : '',
+    detail: typeof raw.detail === 'string' ? raw.detail : '',
+    updatedAt: Number.isNaN(updatedValue) ? null : new Date(updatedValue).toISOString(),
   };
+}
 
-  if (!existsSync(file)) return empty;
-
+function readAgentFile(file: string, id?: string): AgentStatus | null {
   try {
     const raw = JSON.parse(readFileSync(file, 'utf8')) as Record<string, unknown>;
-    const stateValue = typeof raw.state === 'string' ? raw.state.toLowerCase() : '';
-    const state: AgentState =
-      stateValue === 'working' || stateValue === 'idle' || stateValue === 'blocked'
-        ? stateValue
-        : 'unknown';
-    const updatedValue = typeof raw.updatedAt === 'string' ? Date.parse(raw.updatedAt) : NaN;
-
-    return {
-      attached: true,
-      state,
-      agent: typeof raw.agent === 'string' ? raw.agent : '',
-      task: typeof raw.task === 'string' ? raw.task : '',
-      detail: typeof raw.detail === 'string' ? raw.detail : '',
-      updatedAt: Number.isNaN(updatedValue) ? null : new Date(updatedValue).toISOString(),
-    };
+    return parseAgent(raw, id);
   } catch {
-    return {
-      ...empty,
-      detail: 'Agent status file is not valid JSON.',
-    };
+    return null;
   }
+}
+
+function agentFiles(root: string): string[] {
+  const dir = agentsDirPath(root);
+  if (!existsSync(dir)) return [];
+  try {
+    return readdirSync(dir)
+      .filter((name) => name.endsWith('.json'))
+      .map((name) => path.join(dir, name));
+  } catch {
+    return [];
+  }
+}
+
+/**
+ * Every session heartbeat, newest first. Falls back to the legacy single
+ * agent-status.json, which heartbeat.py still mirrors the newest session into.
+ */
+function readAgentStatuses(root: string): AgentStatus[] {
+  const files = agentFiles(root);
+  const agents = files
+    .map((file) => readAgentFile(file, path.basename(file, '.json')))
+    .filter((agent): agent is AgentStatus => agent !== null);
+
+  if (agents.length === 0) {
+    const legacy = agentStatusPath(root);
+    if (existsSync(legacy)) {
+      const agent = readAgentFile(legacy);
+      if (agent) agents.push(agent);
+      else {
+        agents.push({
+          ...EMPTY_AGENT,
+          attached: true,
+          detail: 'Agent status file is not valid JSON.',
+        });
+      }
+    }
+  }
+
+  agents.sort((a, b) => {
+    const at = a.updatedAt ? Date.parse(a.updatedAt) : 0;
+    const bt = b.updatedAt ? Date.parse(b.updatedAt) : 0;
+    return bt - at;
+  });
+  return agents;
 }
 
 export function linkReportPath(root: string): string {
@@ -606,6 +660,8 @@ function buildProgress(root: string): ProgressResult {
     statSync(/* turbopackIgnore: true */ required.matched).mtimeMs,
   );
 
+  const agents = readAgentStatuses(root);
+
   return {
     ok: true,
     game: {
@@ -630,7 +686,8 @@ function buildProgress(root: string): ProgressResult {
       .map(([name, count]) => ({ name, count }))
       .sort((a, b) => b.count - a.count)
       .slice(0, 8),
-    agent: readAgentStatus(root),
+    agent: agents[0] ?? EMPTY_AGENT,
+    agents,
     link: readLinkReport(root),
     units,
     report: readReconstructionReport(root),
@@ -662,6 +719,9 @@ export function loadProgress(): ProgressResult {
 
   const statusFile = agentStatusPath(root);
   if (existsSync(statusFile)) watched.push(statusFile);
+  // Per-session heartbeats are the live source; the legacy file above is only
+  // the SSE trigger and the fallback for old readers.
+  watched.push(...agentFiles(root));
 
   const reportFile = reconstructionReportPath(root);
   if (existsSync(reportFile)) watched.push(reportFile);

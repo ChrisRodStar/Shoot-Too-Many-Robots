@@ -3,8 +3,11 @@
 
 The dirty-file guard in `start.py` only sees the current working tree, so two
 sessions in separate checkouts can pick the same unit. A claim is a small JSON
-file under `work/dev/claims/` that names the owner and expires after a few
-hours, so a crashed session does not block a unit forever.
+file in the shared state directory (see `state.py`) that names the owner and
+expires after a few hours, so a crashed session does not block a unit forever.
+
+Claims live next to the primary checkout, not inside this checkout's `work/`,
+so a linked worktree sees the same claims as everyone else.
 
     python3 Decompile/tools/rebuild/claims.py                 # active claims
     python3 Decompile/tools/rebuild/claims.py --release Player.cpp
@@ -17,8 +20,9 @@ import json
 import os
 from pathlib import Path
 
-REPO = Path(__file__).resolve().parents[3]
-CLAIMS = REPO / "work/dev/claims"
+import state
+
+REPO = state.repo_root()
 TTL_HOURS = float(os.environ.get("SMR_CLAIM_TTL_HOURS", "6"))
 
 
@@ -27,7 +31,7 @@ def slug(unit_name: str) -> str:
 
 
 def path(unit_name: str) -> Path:
-    return CLAIMS / f"{slug(unit_name)}.json"
+    return state.claims_dir() / f"{slug(unit_name)}.json"
 
 
 def _now() -> datetime.datetime:
@@ -54,7 +58,7 @@ def load(unit_name: str) -> dict | None:
 
 def claim(unit_name: str, owner: str, key_label: str = "",
           model: str = "") -> dict:
-    CLAIMS.mkdir(parents=True, exist_ok=True)
+    state.claims_dir().mkdir(parents=True, exist_ok=True)
     record = {
         "unit": unit_name,
         "owner": owner,
@@ -79,9 +83,10 @@ def release(unit_name: str) -> bool:
 
 def active() -> list[dict]:
     out = []
-    if not CLAIMS.is_dir():
+    claims_dir = state.claims_dir()
+    if not claims_dir.is_dir():
         return out
-    for p in sorted(CLAIMS.glob("*.json")):
+    for p in sorted(claims_dir.glob("*.json")):
         try:
             record = json.loads(p.read_text())
         except Exception:

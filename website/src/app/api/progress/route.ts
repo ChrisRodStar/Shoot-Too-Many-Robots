@@ -60,6 +60,13 @@ export async function GET() {
         task: data.agent.task,
         updatedAt: data.agent.updatedAt,
       },
+      agents: data.agents.map((agent) => ({
+        id: agent.id ?? null,
+        attached: agent.attached,
+        state: agent.state,
+        task: agent.task,
+        updatedAt: agent.updatedAt,
+      })),
       quota,
       link: data.link
         ? {

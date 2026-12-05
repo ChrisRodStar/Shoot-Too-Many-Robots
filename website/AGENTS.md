@@ -39,7 +39,8 @@ Data paths:
 | `../Decompile/build/game/suggested_names.csv` | Pending name suggestions |
 | `../Decompile/config/project.json` | Image and toolchain metadata |
 | `../work/inputs/exe/ShootManyRobots.exe` | Original image, read in-process for the body-byte family plan; never copied or served |
-| `../work/dev/agent-status.json` (repo root) | Agent presence heartbeat; **git-ignored** |
+| `../work/dev/agents/*.json` (repo root) | One presence heartbeat per session; **git-ignored** |
+| `../work/dev/agent-status.json` (repo root) | Newest heartbeat, mirrored for old readers; **git-ignored** |
 | `.env.local` (this directory) | OpenRouter keys for the quota panel; **git-ignored** |
 
 Never fabricate progress. If a function is not in the registry and verified, it
@@ -47,38 +48,42 @@ is not matched.
 
 ## Agent status heartbeat — required
 
-The dashboard displays `work/dev/agent-status.json` as a
-**DECOMPILATION AGENT** strip, so the user can see whether an agent is working.
-Write it relative to the repository root (not this directory).
+The dashboard renders one **DECOMPILATION AGENT** strip per live session. Each
+session writes its own file under the shared state root:
 
-Start of a session:
-
-```json
-{
-  "state": "working",
-  "agent": "OpenCode · model name",
-  "task": "Matching bank_0088",
-  "detail": "Rebuilding tail thunks and checking relocations.",
-  "startedAt": "2026-11-28T09:16:18Z",
-  "updatedAt": "2026-11-28T09:16:18Z"
-}
+```
+<repo>/work/dev/agents/<session-id>.json     one per session
+<repo>/work/dev/agent-status.json            newest, mirrored for old readers
 ```
 
-The strip is one row from `agent-status.json`. There is no orchestrator file and
-no session bookkeeping to merge.
+Use the helper instead of writing JSON by hand (it resolves the shared root, so
+a linked worktree updates the same directory):
+
+```sh
+python3 Decompile/tools/rebuild/heartbeat.py set \
+  --agent "OpenCode · model name" \
+  --task "Matching bank_0088" \
+  --detail "Rebuilding tail thunks and checking relocations."
+python3 Decompile/tools/rebuild/heartbeat.py touch    # every ~5 minutes
+python3 Decompile/tools/rebuild/heartbeat.py idle     # when finished
+```
+
+The session id comes from `SMR_AGENT_ID`, then `OPENCODE_SESSION_ID`, then
+`default`. Set `SMR_AGENT_ID` so parallel chats get distinct strips.
 
 Rules:
 
 - `state` is `working`, `idle`, or `blocked`.
-- Refresh `updatedAt` at least every 5 minutes during a long run. The dashboard
-  treats a working status as active only for **10 minutes**; after that it shows
+- Refresh at least every 5 minutes during a long run. The dashboard treats a
+  working status as active only for **10 minutes**; after that it shows
   `LAST SEEN`, so a crashed session cannot leave a false "working" badge.
-- When done, set `state: "idle"`, keep the last `task`, and update `updatedAt`.
-- If waiting on the user or a tool, use `"blocked"` and put the reason in
-  `detail`.
+- When done, `idle` keeps the last `task`; `blocked --detail "reason"` explains
+  a wait; `clear` removes the session entirely.
 - Do not claim a task you are not actually running in `task`/`detail`.
 
-This file lives under `work/`, which is git-ignored. Do not commit it.
+These files live under `work/`, which is git-ignored. Do not commit them. The
+dashboard reads the `agents/` directory when it exists and falls back to the
+single legacy file otherwise.
 
 ## How live updates work
 
