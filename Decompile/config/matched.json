@@ -10014,6 +10014,24 @@
       "unit": "platform/std.cpp"
     },
     {
+      "address": "0x0089ac80",
+      "size": 30,
+      "symbol": "?vfunc_00@FxManager@@UAEPAXI@Z",
+      "source": "src/rebuild/render/FxManager.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/FxManager.cpp",
+      "relocations": {
+        "??1FxManager@@UAE@XZ": "0x00899930",
+        "opDelete": "0x00821090"
+      }
+    },
+    {
       "address": "0x008a92a0",
       "size": 6,
       "symbol": "?vfunc_01@NxFixedJointDesc@@UAEXXZ",
