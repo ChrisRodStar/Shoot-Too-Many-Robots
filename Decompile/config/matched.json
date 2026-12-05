@@ -6070,6 +6070,20 @@
       "unit": "render/Effect.cpp"
     },
     {
+      "address": "0x005d3020",
+      "size": 19,
+      "symbol": "?vfunc_01@Effect@@UAEXXZ",
+      "source": "src/rebuild/render/Effect.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Effect.cpp"
+    },
+    {
       "address": "0x005d39a0",
       "size": 34,
       "symbol": "?vfunc_08@D3D9VertexFormat@@UAEHXZ",

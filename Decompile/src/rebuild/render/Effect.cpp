@@ -12,3 +12,10 @@ void Effect::vfunc_00()
     if (effect)
         effect->lpVtbl->OnLostDevice(effect);
 }
+
+void Effect::vfunc_01()
+{
+    D3DXEffectResource *effect = m_d3dxEffect;
+    if (effect)
+        effect->lpVtbl->OnResetDevice(effect);
+}
