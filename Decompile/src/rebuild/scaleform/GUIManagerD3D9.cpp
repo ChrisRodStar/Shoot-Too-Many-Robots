@@ -6,6 +6,20 @@
 
 #include "rebuild/scaleform/GUIManagerD3D9.h"
 
+/* slot 5: releases m_pDevice (+0x08) and tears down base state. */
+void GUIManagerD3D9::vfunc_05()
+{
+    FUN_00711e30();
+
+    GUIManagerD3D9Device *device = m_pDevice;
+    m_pDevice = 0;
+
+    if (device)
+        device->Release();
+
+    FUN_00710740();
+}
+
 /* Queries the client rectangle of m_hWnd (+0xc8) into *out. */
 GUIManagerD3D9Rect *GUIManagerD3D9::vfunc_07(GUIManagerD3D9Rect *out)
 {
