@@ -4766,6 +4766,20 @@
       }
     },
     {
+      "address": "0x005c9c30",
+      "size": 13,
+      "symbol": "?vfunc_04@D3D9DepthStencilSurface@@UAEXPAPAUD3D9DepthStencilResource@@@Z",
+      "source": "src/rebuild/d3d9/D3D9DepthStencilSurface.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "d3d9/D3D9DepthStencilSurface.cpp"
+    },
+    {
       "address": "0x005c9fd0",
       "size": 3,
       "symbol": "?vfunc_01@XInputDeviceEnumerator@@UAEXH@Z",
