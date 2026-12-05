@@ -5598,6 +5598,20 @@
       }
     },
     {
+      "address": "0x005d4a70",
+      "size": 20,
+      "symbol": "?Release@GRefCountNTSImpl@@QAEXXZ",
+      "source": "src/rebuild/scaleform/GRefCountNTSImpl.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "scaleform/GRefCountNTSImpl.cpp"
+    },
+    {
       "address": "0x005d4a90",
       "size": 36,
       "symbol": "?Release@GRefCountImpl@@QAEXXZ",
