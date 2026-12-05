@@ -10,3 +10,7 @@ void D3D9DepthStencilSurface::vfunc_04(D3D9DepthStencilResource **out)
 {
     *out = 0;
 }
+
+void D3D9DepthStencilSurface::vfunc_07()
+{
+}
