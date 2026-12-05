@@ -8007,6 +8007,24 @@
       }
     },
     {
+      "address": "0x00729340",
+      "size": 30,
+      "symbol": "?vfunc_00@SaveGame@@UAEPAXI@Z",
+      "source": "src/rebuild/game/SaveGame.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/SaveGame.cpp",
+      "relocations": {
+        "??1SaveGame@@UAE@XZ": "0x00729040",
+        "opDelete": "0x00821090"
+      }
+    },
+    {
       "address": "0x00738ed0",
       "size": 30,
       "symbol": "?vfunc_00@LeaderboardManager@@QAEPAV1@D@Z",
