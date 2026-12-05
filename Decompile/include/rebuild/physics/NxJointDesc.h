@@ -9,7 +9,9 @@ class NxJointDesc {
 public:
     virtual ~NxJointDesc();
     virtual void vfunc_01();
-    virtual void vfunc_02();
+    virtual int vfunc_02();
+
+    unsigned int checkValid(); /* 0x00747f70 */
 };
 
 /* NxFixedJointDesc: a fixed-joint description.

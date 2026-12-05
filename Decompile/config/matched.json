@@ -8563,6 +8563,23 @@
       }
     },
     {
+      "address": "0x0074a060",
+      "size": 11,
+      "symbol": "?vfunc_02@NxJointDesc@@UAEHXZ",
+      "source": "src/rebuild/physics/NxJointDesc.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "physics/NxJointDesc.cpp",
+      "relocations": {
+        "?checkValid@NxJointDesc@@QAEIXZ": "0x00747f70"
+      }
+    },
+    {
       "address": "0x00751fb0",
       "size": 30,
       "symbol": "?vfunc_00@MovementComponent@@UAEPAXI@Z",
