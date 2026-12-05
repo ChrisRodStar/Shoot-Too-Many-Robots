@@ -6,6 +6,12 @@
 
 #include "rebuild/scaleform/GUIManagerD3D9.h"
 
+/* Sends WM_DESTROY to the window at +0xc8. */
+void GUIManagerD3D9::vfunc_09()
+{
+    SendMessageA(m_hWnd, 2, 0, 0);
+}
+
 /* Tail-calls the render device's slot 48 (+0xc0). */
 void GUIManagerD3D9::vfunc_10()
 {

@@ -123,10 +123,10 @@ struct GUIManagerD3D9Device {
 
 typedef struct HWND__ *GUIManagerD3D9HWND;
 
-extern "C" int __stdcall GetClientRect(GUIManagerD3D9HWND hWnd, GUIManagerD3D9Rect *rect);
-extern "C" int __stdcall GetCursorPos(GUIManagerD3D9Point *point);
-extern "C" int __stdcall ScreenToClient(GUIManagerD3D9HWND hWnd, GUIManagerD3D9Point *point);
-extern "C" long __stdcall SendMessageA(GUIManagerD3D9HWND hWnd, unsigned int msg,
+extern "C" __declspec(dllimport) int __stdcall GetClientRect(GUIManagerD3D9HWND hWnd, GUIManagerD3D9Rect *rect);
+extern "C" __declspec(dllimport) int __stdcall GetCursorPos(GUIManagerD3D9Point *point);
+extern "C" __declspec(dllimport) int __stdcall ScreenToClient(GUIManagerD3D9HWND hWnd, GUIManagerD3D9Point *point);
+extern "C" __declspec(dllimport) long __stdcall SendMessageA(GUIManagerD3D9HWND hWnd, unsigned int msg,
                                        unsigned int wParam, long lParam);
 
 /* Device creation helper (0x00789060). */
