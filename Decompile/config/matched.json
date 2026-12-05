@@ -3467,6 +3467,24 @@
       "unit": "game/robots/RobotBehaviorFatboy.cpp"
     },
     {
+      "address": "0x00539640",
+      "size": 30,
+      "symbol": "?vfunc_00@FatboyLimbControls@@UAEPAXE@Z",
+      "source": "src/rebuild/game/robots/FatboyLimbControls.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/robots/FatboyLimbControls.cpp",
+      "relocations": {
+        "??1FatboyLimbControls@@UAE@XZ": "0x00533820",
+        "opDelete": "0x00821090"
+      }
+    },
+    {
       "address": "0x00539660",
       "size": 30,
       "symbol": "?vfunc_00@RobotBehaviorFatboy@@UAEPAXI@Z",

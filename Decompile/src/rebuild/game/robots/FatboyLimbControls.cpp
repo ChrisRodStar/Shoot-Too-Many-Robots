@@ -6,6 +6,15 @@
 
 #include "rebuild/game/robots/FatboyLimbControls.h"
 
+extern "C" void opDelete(void *p);
+
+void *FatboyLimbControls::vfunc_00(unsigned char flags) {
+    this->FatboyLimbControls::~FatboyLimbControls();
+    if (flags & 1)
+        opDelete(this);
+    return this;
+}
+
 unsigned int FatboyLimbControls::vfunc_01() {
     return m_field_f8;
 }
