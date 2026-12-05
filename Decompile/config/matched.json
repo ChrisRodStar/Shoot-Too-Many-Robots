@@ -9636,6 +9636,23 @@
       "unit": "platform/std.cpp"
     },
     {
+      "address": "0x008a92a0",
+      "size": 6,
+      "symbol": "?vfunc_01@NxFixedJointDesc@@UAEXXZ",
+      "source": "src/rebuild/physics/NxFixedJointDesc.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "physics/NxFixedJointDesc.cpp",
+      "relocations": {
+        "?vfunc_01@NxJointDesc@@UAEXXZ": "0x00747f00"
+      }
+    },
+    {
       "address": "0x008c8c60",
       "size": 11,
       "symbol": "?vfunc_02@NxRevoluteJointDesc@@UAE_NXZ",
