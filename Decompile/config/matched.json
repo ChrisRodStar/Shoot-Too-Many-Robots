@@ -1949,6 +1949,68 @@
       }
     },
     {
+      "address": "0x004ecfb0",
+      "size": 220,
+      "symbol": "?DecrementComboLevel@ComboInfo@@QAEXXZ",
+      "source": "src/rebuild/game/ComboInfo.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/ComboInfo.cpp",
+      "relocations": {
+        "_g_obj_af27a0": "0x00af27a0",
+        "_g_obj_ad9b58": "0x00ad9b58",
+        "_g_combo_16b_adcbe0": "0x00adcbe0",
+        "_g_combo_str_add088": "0x00add088",
+        "_g_combo_str_add08c": "0x00add08c",
+        "_g_combo_str_add090": "0x00add090",
+        "?g_characterDefaultVec@@3PAMA": "0x00c0f124",
+        "?FUN_00717710@ComboInfoCallees@@QAE_NXZ": "0x00717710",
+        "?FUN_00717c90@ComboInfoCallees@@QAEXPBDPADUPlayer16B@@@Z": "0x00717c90",
+        "?FUN_00446c00@ComboInfoCallees@@QAEXPBDPADPAHUPlayer16B@@@Z": "0x00446c00",
+        "?FUN_004a93b0@ComboInfoSoundManager@@QAEXHH@Z": "0x004a93b0",
+        "?FUN_004ecf40@ComboInfo@@QAEMXZ": "0x004ecf40",
+        "?FUN_004ece10@ComboInfo@@QAEXM@Z": "0x004ece10",
+        "?FUN_00722a50@PlayerSound3D@@QAE_NPBUPlayerVec3@@0H@Z": "0x00722a50",
+        "?IncrementComboLevel@ComboInfo@@QAEXXZ": "0x004ed090"
+      }
+    },
+    {
+      "address": "0x004ed090",
+      "size": 213,
+      "symbol": "?IncrementComboLevel@ComboInfo@@QAEXXZ",
+      "source": "src/rebuild/game/ComboInfo.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/ComboInfo.cpp",
+      "relocations": {
+        "_g_obj_af27a0": "0x00af27a0",
+        "_g_obj_ad9b58": "0x00ad9b58",
+        "_g_combo_16b_adcbe0": "0x00adcbe0",
+        "_g_combo_str_add088": "0x00add088",
+        "_g_combo_str_add08c": "0x00add08c",
+        "_g_combo_str_add090": "0x00add090",
+        "?g_characterDefaultVec@@3PAMA": "0x00c0f124",
+        "?FUN_00717710@ComboInfoCallees@@QAE_NXZ": "0x00717710",
+        "?FUN_00717c90@ComboInfoCallees@@QAEXPBDPADUPlayer16B@@@Z": "0x00717c90",
+        "?FUN_00446c00@ComboInfoCallees@@QAEXPBDPADPAHUPlayer16B@@@Z": "0x00446c00",
+        "?FUN_004a93b0@ComboInfoSoundManager@@QAEXHH@Z": "0x004a93b0",
+        "?FUN_004ecf40@ComboInfo@@QAEMXZ": "0x004ecf40",
+        "?FUN_004ece10@ComboInfo@@QAEXM@Z": "0x004ece10",
+        "?FUN_00722a50@PlayerSound3D@@QAE_NPBUPlayerVec3@@0H@Z": "0x00722a50",
+        "?IncrementComboLevel@ComboInfo@@QAEXXZ": "0x004ed090"
+      }
+    },
+    {
       "address": "0x004ef810",
       "size": 7,
       "symbol": "?vfunc_28@Player@@QAEMXZ",
