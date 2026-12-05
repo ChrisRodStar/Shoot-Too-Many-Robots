@@ -33,10 +33,11 @@ from keys import load_keys  # noqa: E402
 from llm import openrouter_model, provider  # noqa: E402
 
 
-def choose(workers: int, include_misc: bool) -> list[dict]:
+def choose(workers: int, include_misc: bool, by_callers: bool = False) -> list[dict]:
     reg = unitfile.registry()
     by_addr = {e["address"].lower(): e for e in reg["functions"]}
     rows = start.load_functions()
+    callers = start.unfinished_callers(rows, by_addr) if by_callers else None
     held = claims.claimed_names()
     stats = []
     for unit in unitfile.load_units():
@@ -48,8 +49,11 @@ def choose(workers: int, include_misc: bool) -> list[dict]:
         if s["name"] in held:
             continue
         s["score"] = start.score(s)
+        if callers is not None:
+            s["unfinished_external_callers"] = start.dependency_count(s, callers)
         stats.append(s)
     stats.sort(key=lambda s: (
+        -s.get("unfinished_external_callers", 0),
         -int(s["header_exists"]),
         -int(s["matched_c_functions"] > 0),
         -s["score"],
@@ -62,6 +66,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--workers", type=int, default=6)
+    ap.add_argument("--by-callers", action="store_true", help="prioritize unfinished external callers")
     ap.add_argument("--all", action="store_true", help="allow misc/unassigned units")
     ap.add_argument("--dry-run", action="store_true", help="print assignments, write no claims")
     ap.add_argument("--release-all", action="store_true", help="release every active claim")
@@ -75,7 +80,7 @@ def main() -> int:
         print(f"released {len(active)} claim(s)")
         return 0
 
-    chosen = choose(args.workers, args.all)
+    chosen = choose(args.workers, args.all, args.by_callers)
     if not chosen:
         raise SystemExit("no unclaimed unit has a seed; use --all or wait for a claim to expire")
 
@@ -98,6 +103,9 @@ def main() -> int:
             "seeds": unit["matched_c_functions"],
         })
 
+        if args.by_callers:
+            assignments[-1]["unfinishedExternalCallers"] = unit["unfinished_external_callers"]
+
     if args.json:
         print(json.dumps(assignments, indent=2))
         return 0
@@ -105,6 +113,7 @@ def main() -> int:
     print(f"{len(assignments)} unit(s), {len(labels)} account(s), model {model or 'local'}")
     if args.dry_run:
         print("dry run: no claims written")
+    rank_arg = " --by-callers" if args.by_callers else ""
     for item in assignments:
         env = [f"SMR_AGENT_ID={item['worker']}"]
         if item["account"]:
@@ -117,7 +126,7 @@ def main() -> int:
               f"· {item['bytesLeft']:,} B left · {header}")
         print(f"  cd {shlex.quote(str(REPO))}")
         print(f"  {env_line} \\\n  python3 Decompile/tools/rebuild/start.py "
-              f"--unit {item['unit']} --claim {item['worker']}")
+              f"--unit {item['unit']} --claim {item['worker']}{rank_arg}")
         print(f"  # follow the brief; when the unit is committed:")
         print(f"  python3 Decompile/tools/rebuild/claims.py --release {item['unit']}")
     return 0

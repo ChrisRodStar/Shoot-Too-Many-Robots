@@ -39,6 +39,12 @@ the header status, the RTTI vtables for a missing header, and the exact
 commands. Units whose source or header has uncommitted changes are skipped, so
 two sessions do not collide; `--allow-dirty` overrides that.
 
+Use `start.py --by-callers` to prioritize shared dependencies. It ranks units
+by unique unfinished functions outside the unit that directly call its
+unfinished targets. The brief uses the same ordering for targets and includes
+units that have no verified seed yet. `orchestrate.py --by-callers` uses the
+same caller counts for worker assignments.
+
 The rules that make this a codebase rather than a registry:
 
 * **Write into the unit file.** `submit.py` refuses a source that is not the

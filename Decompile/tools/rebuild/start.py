@@ -4,6 +4,7 @@
 This is the entry point for the unit-first rebuild (the f3/f4decomp shape):
 
     python3 Decompile/tools/rebuild/start.py
+    python3 Decompile/tools/rebuild/start.py --by-callers
     python3 Decompile/tools/rebuild/start.py --unit Player.cpp
     python3 Decompile/tools/rebuild/start.py --json
     python3 Decompile/tools/rebuild/start.py --verify
@@ -101,15 +102,35 @@ def score(stats: dict) -> float:
     return stats["left_bytes"] * seed_weight * header_weight * bucket
 
 
-def target_rows(stats: dict, rows: dict, reg_by_addr: dict, limit: int) -> list[dict]:
+def unfinished_callers(rows: dict, reg_by_addr: dict) -> dict[str, set[str]]:
+    callers = {}
+    for caller, row in rows.items():
+        if caller in reg_by_addr:
+            continue
+        for call in row.get("calls", []):
+            target = "0x" + call.lower()
+            if target in rows and target not in reg_by_addr:
+                callers.setdefault(target, set()).add(caller)
+    return callers
+
+
+def dependency_count(stats: dict, callers: dict[str, set[str]]) -> int:
+    targets = set(stats["targets"])
+    outside = {caller for target in targets for caller in callers.get(target, ())} - targets
+    return len(outside)
+
+
+def target_rows(stats: dict, rows: dict, reg_by_addr: dict, limit: int,
+                callers: dict[str, set[str]] | None = None) -> list[dict]:
     out = []
+    unit_targets = set(stats["targets"])
     for addr in stats["targets"]:
         r = rows.get(addr)
         if not r:
             continue
         callees = [c for c in r.get("calls", []) if len(c) == 8]
         matched = [c for c in callees if ("0x" + c.lower()) in reg_by_addr]
-        out.append({
+        target = {
             "address": addr,
             "size": r["size"],
             "name": r["name"],
@@ -118,8 +139,11 @@ def target_rows(stats: dict, rows: dict, reg_by_addr: dict, limit: int) -> list[
             "strings": r.get("strings", []),
             "matched_callees": matched,
             "unmatched_callees": len(callees) - len(matched),
-        })
-    out.sort(key=lambda r: (-r["size"], r["address"]))
+        }
+        if callers is not None:
+            target["unfinished_external_callers"] = len(callers.get(addr, set()) - unit_targets)
+        out.append(target)
+    out.sort(key=lambda r: (-r.get("unfinished_external_callers", 0), -r["size"], r["address"]))
     return out[:limit]
 
 
@@ -152,6 +176,8 @@ def write_unit_artifacts(stats: dict, targets: list[dict], reg: dict) -> dict:
         "targets": targets,
         "verify_config": str((d / "matched.json").relative_to(REPO)),
     }
+    if "unfinished_external_callers" in stats:
+        plan["totals"]["unfinished_external_callers"] = stats["unfinished_external_callers"]
     (d / "plan.json").write_text(json.dumps(plan, indent=2) + "\n", encoding="utf-8")
     (OUT / "current.json").write_text(json.dumps({
         "generatedAt": plan["generatedAt"],
@@ -183,6 +209,8 @@ def brief(stats: dict, targets: list[dict], plan: dict) -> str:
         "  one translation unit. No assembly, no magic image addresses, no pragmas.",
         "",
     ]
+    if "unfinished_external_callers" in t:
+        lines.insert(3, f"  callers  {t['unfinished_external_callers']:,} unfinished functions outside this unit")
     if not stats["header_exists"]:
         vt = plan["header_evidence"]["vtables"]
         evidence = ("  RTTI evidence: " + ", ".join(
@@ -197,9 +225,12 @@ def brief(stats: dict, targets: list[dict], plan: dict) -> str:
             evidence,
             "",
         ]
-    lines.append(f"NEXT TARGETS ({len(targets)}, largest first)")
+    ordering = "most unfinished external callers first" if "unfinished_external_callers" in t else "largest first"
+    lines.append(f"NEXT TARGETS ({len(targets)}, {ordering})")
     for r in targets:
         extra = []
+        if "unfinished_external_callers" in r:
+            extra.append(f"{r['unfinished_external_callers']} unfinished external callers")
         if r["matched_callees"]:
             extra.append(f"{len(r['matched_callees'])} callees matched")
         if r["strings"]:
@@ -243,6 +274,8 @@ def main() -> int:
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--unit", help="work this inferred unit instead of ranking")
     ap.add_argument("--all", action="store_true", help="include misc/unassigned_* units")
+    ap.add_argument("--by-callers", action="store_true",
+                    help="rank by unique unfinished external callers and include units without seeds")
     ap.add_argument("--cold", action="store_true", help="allow units with no seed")
     ap.add_argument("--no-prefer-header", action="store_true",
                     help="rank by score only, not header-ready units first")
@@ -265,6 +298,7 @@ def main() -> int:
     reg_by_addr = {e["address"].lower(): e for e in reg["functions"]}
     rows = load_functions()
     units = unitfile.load_units()
+    callers = unfinished_callers(rows, reg_by_addr) if args.by_callers else None
 
     ranked = []
     held = claims.claimed_names()
@@ -274,7 +308,7 @@ def main() -> int:
             continue
         if not args.all and s["name"].startswith("misc/"):
             continue
-        if not args.cold and s["matched_c_functions"] == 0:
+        if not (args.cold or args.by_callers) and s["matched_c_functions"] == 0:
             continue
         if not args.allow_dirty and git_dirty(unit_paths(s)):
             continue
@@ -282,7 +316,11 @@ def main() -> int:
             continue
         s["score"] = score(s)
         ranked.append(s)
-    if args.no_prefer_header:
+    if callers is not None:
+        for s in ranked:
+            s["unfinished_external_callers"] = dependency_count(s, callers)
+        ranked.sort(key=lambda s: (-s["unfinished_external_callers"], -s["score"], s["name"]))
+    elif args.no_prefer_header:
         ranked.sort(key=lambda s: (-s["score"], s["name"]))
     else:
         # A unit with a shared header is the only place member functions can be
@@ -326,7 +364,9 @@ def main() -> int:
             or (held or {}).get("model", ""))
         print(f"claimed {chosen['name']} for {owner} "
               f"({record['keyLabel'] or 'no key label'})")
-    targets = target_rows(chosen, rows, reg_by_addr, args.limit)
+    if callers is not None and "unfinished_external_callers" not in chosen:
+        chosen["unfinished_external_callers"] = dependency_count(chosen, callers)
+    targets = target_rows(chosen, rows, reg_by_addr, args.limit, callers)
     chosen["vtables"] = load_vtables().get(Path(chosen["name"]).stem, [])
     if not args.no_write:
         unitfile.ensure_unit(chosen["name"])
@@ -346,8 +386,10 @@ def main() -> int:
         if not args.unit and len(ranked) > 1:
             print("\nNEXT UNITS")
             for s in ranked[1:args.top]:
+                caller_note = (f"  callers {s['unfinished_external_callers']:,}"
+                               if callers is not None else "")
                 print(f"  {s['name']:42s} {s['left_bytes']:>9,} B left  "
-                      f"{s['percent']:5.1f}%  seeds {s['matched_c_functions']}")
+                      f"{s['percent']:5.1f}%  seeds {s['matched_c_functions']}{caller_note}")
 
     if args.verify:
         cfg = REPO / plan["verify_config"]
