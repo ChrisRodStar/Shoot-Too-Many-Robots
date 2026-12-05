@@ -157,29 +157,36 @@ green/cyan cell meters, rust and tape.
 
 ```sh
 bun install --cwd Decompile/tools/progress
-bun --cwd Decompile/tools/progress run dev
+bun run --cwd Decompile/tools/progress dev
 ```
 
-The launcher uses `localhost:3000`, falling back to `localhost:3001` if 3000 is
-already serving. Do not kill another project's listener to free 3000; the
-fallback exists for that case. `SMR_PROGRESS_PORT` pins a port.
+From the repository root, `bun run dev` delegates to this package. The launcher
+uses `localhost:3000`, falling back to `localhost:3001` if 3000 is already
+serving. Do not kill another project's listener to free 3000; the fallback
+exists for that case. `SMR_PROGRESS_PORT` pins a port.
 
-For phone access on the same network use `bun run dev:lan` or
-`bun run start:lan`. That binds `0.0.0.0` and prints the LAN URLs. The dashboard
-has no auth; do not put LAN mode on an untrusted network.
+For phone access on the same network, run either:
+
+```sh
+bun run --cwd Decompile/tools/progress dev:lan
+bun run --cwd Decompile/tools/progress start:lan
+```
+
+That binds `0.0.0.0` and prints the LAN URLs. The dashboard has no auth; do not
+put LAN mode on an untrusted network.
 
 Before handing back:
 
 ```sh
-bun --cwd Decompile/tools/progress run typecheck
-bun --cwd Decompile/tools/progress run build
+bun run --cwd Decompile/tools/progress typecheck
+bun run --cwd Decompile/tools/progress build
 ```
 
 Smoke checks:
 
 ```sh
-curl -s http://localhost:3001/api/progress
-curl -N http://localhost:3001/api/progress/watch   # should emit ready
+curl -s http://localhost:3000/api/progress
+curl -N http://localhost:3000/api/progress/watch   # should emit ready
 ```
 
 ## Rules

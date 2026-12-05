@@ -82,7 +82,7 @@ Generate the tree first if needed (`./Decompile/tools/export.sh game 4`), then:
 
 ```sh
 bun install --cwd Decompile/tools/progress
-bun --cwd Decompile/tools/progress run dev
+bun run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000). The server watches
@@ -96,7 +96,7 @@ the first free one. If something is already listening on 3000, the dashboard
 starts at [http://localhost:3001](http://localhost:3001). To force a port:
 
 ```sh
-SMR_PROGRESS_PORT=4000 bun --cwd Decompile/tools/progress run dev
+SMR_PROGRESS_PORT=4000 bun run --cwd Decompile/tools/progress dev
 ```
 
 ### View it on your phone
@@ -105,9 +105,9 @@ Both devices need to be on the same network. Use the LAN variants, which bind
 `0.0.0.0` and print every local IPv4 URL:
 
 ```sh
-bun --cwd Decompile/tools/progress run dev:lan
+bun run --cwd Decompile/tools/progress dev:lan
 # or, for the production build:
-bun --cwd Decompile/tools/progress run start:lan
+bun run --cwd Decompile/tools/progress start:lan
 ```
 
 The readout is read-only, but there is no authentication. Keep LAN mode on a
@@ -117,13 +117,15 @@ If both the Mac and the phone are on Tailscale, serve the dashboard over the
 tailnet instead of opening a LAN port:
 
 ```sh
-tailscale serve --bg --https=443 http://127.0.0.1:3001
+tailscale serve --bg --https=8444 3000
 tailscale serve status
 ```
 
-The phone then opens `https://<machine>.<tailnet>.ts.net/` (Tailscale gives the
-name in `tailscale status`), or `http://<tailscale-ip>:3001/` directly. The
-proxy is tailnet-only; turning it off is `tailscale serve --https=443 off`.
+The phone opens `https://<machine>.<tailnet>.ts.net:8444/` (Tailscale gives the
+name in `tailscale status`). Both devices must be connected to the same tailnet.
+This dedicated port keeps the app's root-relative CSS and JavaScript assets
+working without taking over the default HTTPS route. The proxy is tailnet-only;
+turning it off is `tailscale serve --https=8444 off`.
 
 A macOS LaunchAgent cannot read this repo by default: launchd jobs are stopped
 by TCC with `Operation not permitted` on `~/Desktop`, which surfaces as
@@ -154,7 +156,7 @@ promotion workflow) and the dashboard updates automatically. During a long
 Set `SMR_DECOMPILE_ROOT` to point at another checkout:
 
 ```sh
-SMR_DECOMPILE_ROOT=/path/to/Decompile bun --cwd Decompile/tools/progress run dev
+SMR_DECOMPILE_ROOT=/path/to/Decompile bun run --cwd Decompile/tools/progress dev
 ```
 
 ## Visual direction
@@ -212,5 +214,6 @@ as a fallback. The registry table filters locally.
 before spawning Next.js, so `bun run dev` and `bun run start` behave the same
 way. Set `SMR_PROGRESS_PORT` to pin a different port.
 
-Use `bun run dev:lan` / `bun run start:lan` to bind `0.0.0.0` and print the LAN
-URLs for phone access. There is no auth; trusted networks only.
+Use `bun run --cwd Decompile/tools/progress dev:lan` /
+`bun run --cwd Decompile/tools/progress start:lan` to bind `0.0.0.0` and print
+the LAN URLs for phone access. There is no auth; trusted networks only.
