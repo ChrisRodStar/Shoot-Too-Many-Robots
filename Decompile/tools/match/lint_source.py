@@ -32,7 +32,7 @@ DEC = REPO / "Decompile"
 SYMBOLS = DEC / "config/symbols.json"
 REGISTRY = DEC / "config/matched.json"
 HEADERS = DEC / "include/rebuild"
-REPORT = REPO / "work/dev/standards-report.json"
+REPORT = REPO / "work/dev/reports/standards-report.json"
 IMAGE = REPO / "work/inputs/exe/ShootManyRobots.exe"
 
 TOOL_NAMES = re.compile(

@@ -72,7 +72,7 @@ def main() -> int:
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--addr", required=True)
     ap.add_argument("--source", required=True, help="source file (repo-relative or absolute)")
-    ap.add_argument("--tag", required=True, help="fragment name in work/dev/match")
+    ap.add_argument("--tag", required=True, help="fragment name in work/dev/fragments")
     ap.add_argument("--symbol", help="COFF symbol; default: the units.json name")
     ap.add_argument("--kind", default="function")
     ap.add_argument("--flags", help="comma separated; default /O2 + /TC|/TP + /MD")
@@ -194,7 +194,7 @@ def main() -> int:
     if lint["warnings"]:
         print("  lint note: " + "; ".join(lint["warnings"]))
 
-    fragment_path = ROOT / "work/dev/match" / f"{args.tag}.json"
+    fragment_path = ROOT / "work/dev/fragments" / f"{args.tag}.json"
     fragment_path.parent.mkdir(parents=True, exist_ok=True)
     # A worker submits units in parallel batches (30-100 at once), so several
     # copies of this script rewrite the same fragment. Serialise the

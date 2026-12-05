@@ -8,8 +8,8 @@ its own daily cap. Keys are read from, in order:
     OPENROUTER_LABEL_<LABEL>    optional display name for that account
     OPENROUTER_API_KEYS         comma- or newline-separated, labels optional
     OPENROUTER_API_KEY          one key
-    work/dev/openrouter.keys    legacy: one per line, `label=key`
-    work/dev/openrouter.key     legacy: one key
+    work/dev/llm/openrouter.keys legacy: one per line, `label=key`
+    work/dev/llm/openrouter.key  legacy: one key
 
 The `.env` files are looked up at the repo root and in `website/` (the
 dashboard's own env file). Process env always wins. Labels are only for the
@@ -25,8 +25,8 @@ import re
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[3]
-KEYS_FILE = REPO / "work/dev/openrouter.keys"
-SINGLE_FILE = REPO / "work/dev/openrouter.key"
+KEYS_FILE = REPO / "work/dev/llm/openrouter.keys"
+SINGLE_FILE = REPO / "work/dev/llm/openrouter.key"
 
 ENV_FILES = [
     REPO / ".env",

@@ -36,7 +36,7 @@ REG = DEC / "config/matched.json"
 FUNCS = DEC / "build/game/functions.jsonl"
 SCRATCH = REPO / "work/dev/scratch/decode"
 OBJ = REPO / "work/match/obj"
-FRAGMENTS = REPO / "work/dev/match"
+FRAGMENTS = REPO / "work/dev/fragments"
 CL = DEC / "tools/msvc/cl.sh"
 
 BAD = ("int3", "baddata", "lret", "outl", "outb", "arpl", "pushal", "popal",

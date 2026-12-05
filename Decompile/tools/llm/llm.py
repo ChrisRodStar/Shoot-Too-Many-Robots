@@ -9,7 +9,7 @@ OpenRouter free tier (one or more accounts, see keys.py):
 
     .env / .env.local            OPENROUTER_API_KEY_ACCT1=sk-or-v1-...
                                  OPENROUTER_API_KEY_ACCT2=sk-or-v1-...
-    work/dev/openrouter.json     {"model": "openrouter/free"}   (optional)
+    work/dev/llm/openrouter.json {"model": "openrouter/free"}   (optional)
 
 A request rotates to the next account on 401/402/403/429/5xx. Pin a worker to
 one account with SMR_OPENROUTER_KEY_LABEL=acct2, or override the model with
@@ -34,7 +34,7 @@ sys.path.insert(0, str(HERE))
 
 from keys import load_keys  # noqa: E402
 
-CONFIG = REPO / "work/dev/openrouter.json"
+CONFIG = REPO / "work/dev/llm/openrouter.json"
 OPENROUTER_URL = "https://openrouter.ai/api/v1"
 DEFAULT_MODEL = "openrouter/free"
 LOCAL_URL = "http://127.0.0.1:8000/v1"
