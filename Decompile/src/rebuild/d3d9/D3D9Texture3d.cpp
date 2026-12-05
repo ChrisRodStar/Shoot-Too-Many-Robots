@@ -16,6 +16,12 @@ void *D3D9Texture3d::vfunc_02(unsigned char flags) {
     return this;
 }
 
+void **D3D9Texture3d::vfunc_04(void **out)
+{
+    *out = m_field_30;
+    return out;
+}
+
 /* slot 5: writes this+0x34 to *out and returns true. */
 bool D3D9Texture3d::vfunc_05(unsigned int *out) {
     *out = m_field_34;

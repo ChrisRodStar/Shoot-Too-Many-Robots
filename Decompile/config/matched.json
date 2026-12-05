@@ -6020,6 +6020,20 @@
       "unit": "d3d9/D3D9Texture3d.cpp"
     },
     {
+      "address": "0x005d2e60",
+      "size": 12,
+      "symbol": "?vfunc_04@D3D9Texture3d@@UAEPAPAXPAPAX@Z",
+      "source": "src/rebuild/d3d9/D3D9Texture3d.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "d3d9/D3D9Texture3d.cpp"
+    },
+    {
       "address": "0x005d2e70",
       "size": 14,
       "symbol": "?vfunc_05@D3D9Texture2d@@UAE_NPAI@Z",

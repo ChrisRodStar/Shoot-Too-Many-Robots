@@ -12,7 +12,7 @@ class D3D9Texture3d {
 public:
     virtual ~D3D9Texture3d();
     virtual void *vfunc_02(unsigned char flags);
-    virtual void vfunc_04(void **out);
+    virtual void **vfunc_04(void **out);
     virtual bool vfunc_05(unsigned int *out);
 
 private:
