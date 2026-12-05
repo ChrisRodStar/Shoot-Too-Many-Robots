@@ -5581,6 +5581,23 @@
       "unit": "game/SomervilleGameApp.cpp"
     },
     {
+      "address": "0x005d4a90",
+      "size": 36,
+      "symbol": "?Release@GRefCountImpl@@QAEXXZ",
+      "source": "src/rebuild/scaleform/GRefCountImpl.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "scaleform/GRefCountImpl.cpp",
+      "relocations": {
+        "__imp__InterlockedExchangeAdd@8": "0x009cc1a4"
+      }
+    },
+    {
       "address": "0x005d4bf0",
       "size": 38,
       "symbol": "?Init@GSystem@@SAXABUHeapDesc@GMemoryHeap@@PAVGSysAlloc@@@Z",
@@ -5621,6 +5638,23 @@
         "?ReleaseRootHeap@GMemoryHeap@@QAEXXZ": "0x005d3fd0",
         "?GMemoryDestroyRootHeap@@YAXXZ": "0x005d49e0",
         "?GMemoryDestroySysAlloc@@YAXXZ": "0x005d4890"
+      }
+    },
+    {
+      "address": "0x005ddae0",
+      "size": 13,
+      "symbol": "?AddRef@GRefCountImpl@@QAEXXZ",
+      "source": "src/rebuild/scaleform/GRefCountImpl.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "scaleform/GRefCountImpl.cpp",
+      "relocations": {
+        "__imp__InterlockedExchangeAdd@8": "0x009cc1a4"
       }
     },
     {
