@@ -6,6 +6,8 @@
 
 #include "rebuild/d3d9/D3D9DepthStencilSurface.h"
 
+extern "C" void opDelete(void *p);
+
 /* If the surface-valid bit at +0x2c is set, drop the COM view at +0x4c
  * through its Release slot and clear that bit.
  */
@@ -19,6 +21,15 @@ void D3D9DepthStencilSurface::vfunc_00()
         }
         field_2c &= ~1u;
     }
+}
+
+/* Scalar deleting destructor. */
+void *D3D9DepthStencilSurface::vfunc_02(unsigned char flags)
+{
+    D3D9DepthStencilSurface::~D3D9DepthStencilSurface();
+    if (flags & 1)
+        opDelete(this);
+    return this;
 }
 
 void D3D9DepthStencilSurface::vfunc_04(D3D9DepthStencilResource **out)

@@ -4808,6 +4808,24 @@
       "unit": "d3d9/D3D9DepthStencilSurface.cpp"
     },
     {
+      "address": "0x005c9c40",
+      "size": 30,
+      "symbol": "?vfunc_02@D3D9DepthStencilSurface@@UAEPAXE@Z",
+      "source": "src/rebuild/d3d9/D3D9DepthStencilSurface.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "d3d9/D3D9DepthStencilSurface.cpp",
+      "relocations": {
+        "??1D3D9DepthStencilSurface@@QAE@XZ": "0x005c9ba0",
+        "opDelete": "0x00821090"
+      }
+    },
+    {
       "address": "0x005c9fd0",
       "size": 3,
       "symbol": "?vfunc_01@XInputDeviceEnumerator@@UAEXH@Z",

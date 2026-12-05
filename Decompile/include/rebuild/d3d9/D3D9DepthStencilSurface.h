@@ -136,6 +136,8 @@ public:
     D3D9DepthStencilResource *field_4c;     /* 0x005c9960, 0x005c9860, 0x005c9990 */
     char pad_0050[0x0c];
 
+    ~D3D9DepthStencilSurface();             /* 0x005c9ba0 */
+
     virtual void vfunc_00();                /* slot 0: 0x005c9960 */
     virtual void vfunc_01();                /* slot 1: 0x005c9990 */
     virtual void *vfunc_02(unsigned char flags); /* slot 2: 0x005c9c40 */
