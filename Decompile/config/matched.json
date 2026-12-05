@@ -8287,6 +8287,24 @@
       }
     },
     {
+      "address": "0x0075cdd0",
+      "size": 30,
+      "symbol": "?vfunc_02@Mesh@@UAEPAXI@Z",
+      "source": "src/rebuild/game/Mesh.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/Mesh.cpp",
+      "relocations": {
+        "??1Mesh@@UAE@XZ": "0x0075c540",
+        "opDelete": "0x00821090"
+      }
+    },
+    {
       "address": "0x0075e7e0",
       "size": 30,
       "symbol": "?vfunc_00@BaseAchievementSet@@QAEPAV1@D@Z",
