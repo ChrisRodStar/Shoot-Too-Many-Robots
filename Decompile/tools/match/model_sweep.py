@@ -30,7 +30,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[3]
 DEC = REPO / "Decompile"
-sys.path.insert(0, str(DEC / "tools" / "orchestrator"))
+sys.path.insert(0, str(DEC / "tools" / "llm"))
 
 from llm import chat as llm_chat, openrouter_model, provider  # noqa: E402
 

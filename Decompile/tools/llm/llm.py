@@ -7,16 +7,15 @@ Local big model (the old default):
 
 OpenRouter free tier (one or more accounts, see keys.py):
 
-    work/dev/openrouter.keys     acct1=sk-or-v1-...
-                                 acct2=sk-or-v1-...
+    .env / .env.local            OPENROUTER_API_KEYS=acct1=sk-or-v1-...,acct2=...
     work/dev/openrouter.json     {"model": "openrouter/free"}   (optional)
 
 A request rotates to the next account on 401/402/403/429/5xx. Pin a worker to
 one account with SMR_OPENROUTER_KEY_LABEL=acct2, or override the model with
 SMR_OPENROUTER_MODEL. `SMR_LLM_PROVIDER=openrouter|local` forces the provider.
 
-    python3 Decompile/tools/orchestrator/llm.py --list-free
-    python3 Decompile/tools/orchestrator/llm.py --check
+    python3 Decompile/tools/llm/llm.py --list-free
+    python3 Decompile/tools/llm/llm.py --check
 """
 from __future__ import annotations
 
@@ -90,8 +89,8 @@ def _openrouter_chat(messages: list[dict], max_tokens: int,
     keys = load_keys()
     if not keys:
         raise RuntimeError(
-            "no OpenRouter key: write work/dev/openrouter.keys "
-            "(one `label=key` per line) or set OPENROUTER_API_KEYS")
+            "no OpenRouter key: set OPENROUTER_API_KEYS in .env.local or the "
+            "environment")
 
     pinned = os.environ.get("SMR_OPENROUTER_KEY") or ""
     label = os.environ.get("SMR_OPENROUTER_KEY_LABEL", "").strip()

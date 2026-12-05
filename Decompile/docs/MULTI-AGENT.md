@@ -90,7 +90,7 @@ produced different entries for one address, and a human has to pick.
 
 The registry is the shared resource, so it must not sit dirty for hours:
 
-- after every wave: `merge.py` the fragments, run the full verifier, commit;
+- after every batch: `merge.py` the fragments, run the full verifier, commit;
 - a dirty `config/matched.json` blocks every merge into that branch, including
   the automatic one;
 - `work/dev/` is ignored and never travels between worktrees — fragments must be
@@ -114,7 +114,7 @@ than a whole unit.
   state that lets the next session start at 30k instead of re-reading a
   transcript.
 
-Measured: a 40-accessor wave landed in ~4.5 minutes and ~6M tokens;
+Measured: a 40-accessor batch landed in ~4.5 minutes and ~6M tokens;
 the same session shape burned 20M tokens on one hand-matched callback.
 
 ## The dashboard
@@ -144,6 +144,6 @@ SMR_PROGRESS_PORT=3002 bun --cwd Decompile/tools/progress run start:lan
 1. `git worktree add … -b decompile/unit-<name> main`
 2. Work only under that unit's source and header, and one tag's fragment.
 3. `submit.py` (or `merge.py --tag`) then `verify.py`.
-4. Commit the wave; do not leave the registry dirty.
+4. Commit the batch; do not leave the registry dirty.
 5. Merge back to `main`, run `verify.py` on the merged tree, commit the merge.
 6. Remove the worktree when the unit is done: `git worktree remove <dir>`.

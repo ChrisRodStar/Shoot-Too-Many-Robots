@@ -5,14 +5,17 @@ The loop needs more than one free-tier account only because each account has
 its own daily cap. Keys are read from, in order:
 
     $OPENROUTER_API_KEYS      comma- or newline-separated, labels optional
-    work/dev/openrouter.keys  one per line, `label=key` or a bare key
-    work/dev/openrouter.key   one key, the original single-account file
+    .env / .env.local         `OPENROUTER_API_KEYS` or `OPENROUTER_API_KEY`
     $OPENROUTER_API_KEY       one key
+    work/dev/openrouter.keys  legacy: one per line, `label=key`
+    work/dev/openrouter.key   legacy: one key
 
-Labels are only for the quota report and for pinning a worker to an account;
-they never leave this machine. The files live under `work/` and are ignored.
+The `.env` files are looked up at the repo root and in
+`Decompile/tools/progress/` (the dashboard's own env file). Process env always
+wins. Labels are only for the quota report and for pinning a worker to an
+account; they never leave this machine.
 
-    python3 Decompile/tools/orchestrator/keys.py          # labels + masked keys
+    python3 Decompile/tools/llm/keys.py          # labels + masked keys
 """
 from __future__ import annotations
 
@@ -22,6 +25,42 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[3]
 KEYS_FILE = REPO / "work/dev/openrouter.keys"
 SINGLE_FILE = REPO / "work/dev/openrouter.key"
+
+ENV_FILES = [
+    REPO / ".env",
+    REPO / ".env.local",
+    REPO / "Decompile" / "tools" / "progress" / ".env",
+    REPO / "Decompile" / "tools" / "progress" / ".env.local",
+]
+
+
+def _read_env_file(path: Path) -> dict[str, str]:
+    """Parse KEY=VALUE lines; later files override earlier ones."""
+    values: dict[str, str] = {}
+    try:
+        lines = path.read_text().splitlines()
+    except OSError:
+        return values
+    for raw in lines:
+        line = raw.strip()
+        if not line or line.startswith("#"):
+            continue
+        if line.startswith("export "):
+            line = line[len("export "):].strip()
+        name, sep, value = line.partition("=")
+        if not sep:
+            continue
+        value = value.strip().strip('"').strip("'")
+        values[name.strip()] = value
+    return values
+
+
+def _env() -> dict[str, str]:
+    values: dict[str, str] = {}
+    for path in ENV_FILES:
+        values.update(_read_env_file(path))
+    values.update(os.environ)
+    return values
 
 
 def _parse(lines: list[str], prefix: str) -> list[dict]:
@@ -41,15 +80,19 @@ def _parse(lines: list[str], prefix: str) -> list[dict]:
 
 def load_keys() -> list[dict]:
     """Every configured account, deduplicated by key, first label wins."""
-    env_many = os.environ.get("OPENROUTER_API_KEYS", "").strip()
+    env = _env()
+    env_many = (env.get("OPENROUTER_API_KEYS") or "").strip()
+    env_one = (env.get("OPENROUTER_API_KEY") or "").strip()
     if env_many:
         entries = _parse(env_many.replace(",", "\n").splitlines(), "env")
+    elif env_one:
+        entries = _parse([env_one], "env")
     elif KEYS_FILE.is_file():
         entries = _parse(KEYS_FILE.read_text().splitlines(), "acct")
     elif SINGLE_FILE.is_file():
         entries = _parse([SINGLE_FILE.read_text()], "acct")
     else:
-        entries = _parse([os.environ.get("OPENROUTER_API_KEY", "")], "env")
+        entries = []
 
     seen: set[str] = set()
     unique: list[dict] = []
@@ -70,8 +113,8 @@ def mask(key: str) -> str:
 def main() -> int:
     keys = load_keys()
     if not keys:
-        print("no OpenRouter keys: write work/dev/openrouter.keys or set "
-              "OPENROUTER_API_KEYS")
+        print("no OpenRouter keys: set OPENROUTER_API_KEYS in .env or the "
+              "environment")
         return 1
     print(f"{len(keys)} account(s):")
     for entry in keys:

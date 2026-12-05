@@ -1,40 +1,33 @@
-# OpenRouter: two free-tier accounts
+# OpenRouter: free-tier accounts
 
 The matching loop can drive free OpenRouter models. Each account has its own
 daily cap, so two accounts double the ceiling: one account with a one-time
 credit purchase currently reports **1,000 free-model requests/day**; an account
 without it reports 50. The counter resets at **00:00 UTC (19:00 US Eastern)**.
-Verify the real number from the API, not from memory:
-
-```sh
-python3 Decompile/tools/orchestrator/quota.py
-```
 
 Two accounts are only worth it if both are genuinely yours; using extra
 accounts to get around a per-account limit may break OpenRouter's terms.
 
 ## Keys
 
-Keys live under `work/` (git-ignored), never in the repo. The file is one
-`label=key` per line:
+Keys live in `Decompile/tools/progress/.env.local` (git-ignored), one
+`label=key` per entry:
 
 ```sh
-# work/dev/openrouter.keys  (chmod 600)
-acct1=sk-or-v1-...
-acct2=sk-or-v1-...
+OPENROUTER_API_KEYS=acct1=sk-or-v1-...,acct2=sk-or-v1-...
 ```
 
-Seed it with the existing single key, then append the second account:
+Start from the committed example:
 
 ```sh
-printf 'acct1=%s\n' "$(cat work/dev/openrouter.key)" > work/dev/openrouter.keys
-printf 'acct2=%s\n' 'sk-or-v1-...' >> work/dev/openrouter.keys
-chmod 600 work/dev/openrouter.keys
-python3 Decompile/tools/orchestrator/keys.py      # labels + masked keys
+cp Decompile/tools/progress/.env.example Decompile/tools/progress/.env.local
+# edit .env.local, then:
+python3 Decompile/tools/llm/keys.py      # labels + masked keys
 ```
 
-`OPENROUTER_API_KEYS` works too (`acct1=...,acct2=...`), and the old
-`work/dev/openrouter.key` is still accepted for one account.
+`OPENROUTER_API_KEYS` and `OPENROUTER_API_KEY` in the process environment
+override the file. Next.js loads `.env.local` for the dashboard; the Python
+tools parse the same file through `tools/llm/keys.py`.
 
 ## Model
 
@@ -43,37 +36,14 @@ resolves to an available free model; pin a specific one when you want stable
 output:
 
 ```sh
-python3 Decompile/tools/orchestrator/llm.py --list-free
+python3 Decompile/tools/llm/llm.py --list-free
 echo '{"model": "openrouter/free"}' > work/dev/openrouter.json
-python3 Decompile/tools/orchestrator/llm.py --check
+python3 Decompile/tools/llm/llm.py --check
 ```
 
 Override per process with `SMR_OPENROUTER_MODEL`. The old local server still
 works: set `SMR_LLM_PROVIDER=local` (or `SMR_BIGMODEL_URL`) and the loop uses
 `SMR_BIGMODEL_NAME` instead.
-
-## Assigning workers
-
-```sh
-python3 Decompile/tools/rebuild/orchestrate.py --workers 6
-```
-
-It picks six unclaimed units, records them under `work/dev/claims/`, alternates
-`acct1` / `acct2`, and prints one ready-to-paste command per worker with
-`SMR_AGENT_ID`, `SMR_OPENROUTER_KEY_LABEL` and `SMR_OPENROUTER_MODEL`.
-
-When the workers are T3 Code threads, set each thread's model at creation to
-provider `opencode` and model `openrouter/particle-ai/particle-1:free`. OpenCode
-holds both accounts, so the agent turns rotate there. A thread created without
-a target inherits the orchestrator's model; setting `SMR_OPENROUTER_MODEL` only
-covers the tool calls inside the thread, not the agent turns. Run
-`slots.py --rebalance` before a wave so tool calls use an account with quota.
-`--dry-run` prints the plan without claiming. Release a unit when it is
-committed:
-
-```sh
-python3 Decompile/tools/rebuild/claims.py --release Player.cpp
-```
 
 ## Rotation and workers
 
@@ -91,18 +61,10 @@ through `llm.py`, so they pick up the keys and the model automatically.
 
 ## Quota
 
-`quota.py` fetches every account and writes `work/dev/quota.json`:
+The dashboard fetches OpenRouter's `GET /api/v1/key` itself
+(`Decompile/tools/progress/src/lib/quota.ts`), caches the answer for 60 seconds,
+and shows the aggregate plus one row per account. Keys are read server-side
+from `.env.local`; the browser only receives counts. There is no `quota.py` and
+no `quota.json` to refresh.
 
-```json
-{
-  "ok": true,
-  "used": 13, "limit": 2000, "remaining": 1987, "percent": 0.7,
-  "accounts": [
-    {"label": "acct1", "ok": true, "used": 13, "limit": 1000, "remaining": 987, "tier": "credits"},
-    {"label": "acct2", "ok": true, "used": 0, "limit": 1000, "remaining": 1000, "tier": "credits"}
-  ]
-}
-```
-
-The dashboard's OpenRouter panel shows the aggregate and one row per account.
-Run `quota.py` before a wave and again when a worker starts getting 429s.
+`GET /api/progress` exposes the same numbers under `quota`.

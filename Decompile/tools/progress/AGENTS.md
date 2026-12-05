@@ -40,7 +40,7 @@ Data paths:
 | `../../config/project.json` | Image and toolchain metadata |
 | `work/inputs/exe/ShootManyRobots.exe` | Original image, read in-process for the body-byte family plan; never copied or served |
 | `work/dev/agent-status.json` (repo root) | Agent presence heartbeat; **git-ignored** |
-| `work/dev/orchestration.json` (repo root) | Orchestrator row + session line; **git-ignored**, optional |
+| `.env.local` (this directory) | OpenRouter keys for the quota panel; **git-ignored** |
 
 Never fabricate progress. If a function is not in the registry and verified, it
 is not matched.
@@ -64,33 +64,8 @@ Start of a session:
 }
 ```
 
-When an orchestrator is running worker threads, it writes a **second file**,
-`work/dev/orchestration.json`, so a worker heartbeat can never erase it. The
-dashboard merges the two: the orchestrator row comes from this file, the worker
-row from `agent-status.json`, and `session` is orchestrator bookkeeping —
-rotation is a decision, so unlike the derived goal it cannot be computed from
-the registry.
-
-```json
-{
-  "orchestrator": {
-    "label": "ORCHESTRATOR",
-    "state": "working",
-    "task": "Wave 6 · 448 bodies queued",
-    "detail": "Dispatching the next family; worker landed 18 families.",
-    "updatedAt": "2026-11-28T09:34:02Z"
-  },
-  "session": {
-    "thread": "mcp:…",
-    "startedAt": "2026-11-29T03:33:15Z",
-    "waves": 18,
-    "functions": 361
-  }
-}
-```
-
-Both files are optional and both are git-ignored. Without `orchestration.json`
-the strip renders exactly as before — one row from `agent-status.json`.
+The strip is one row from `agent-status.json`. There is no orchestrator file and
+no session bookkeeping to merge.
 
 Rules:
 
@@ -146,6 +121,7 @@ green/cyan cell meters, rust and tape.
 | `src/app/page.tsx` | Server-rendered layout, coverage meters, agent strip, derived goal, naming stats |
 | `src/app/explorer.tsx` | Client bank map, registry filters/search/table |
 | `src/lib/progress.ts` | Filesystem loader, family plan, mtime cache, agent status reader |
+| `src/lib/quota.ts` | OpenRouter quota fetch from env keys, 60-second cache |
 | `src/app/live-refresh.tsx` | SSE client, fallback polling, manual refresh |
 | `src/app/api/progress/route.ts` | Summary JSON (`/api/progress`), including the derived goal |
 | `src/app/api/progress/watch/route.ts` | SSE feed (`/api/progress/watch`) |
@@ -157,8 +133,14 @@ green/cyan cell meters, rust and tape.
 
 ```sh
 bun install --cwd Decompile/tools/progress
+cp Decompile/tools/progress/.env.example Decompile/tools/progress/.env.local
+# set OPENROUTER_API_KEYS in .env.local, or leave it unset
 bun run --cwd Decompile/tools/progress dev
 ```
+
+The quota panel reads `OPENROUTER_API_KEYS` / `OPENROUTER_API_KEY` from the
+process environment (Next.js loads `.env.local` automatically). It never reads
+`work/dev/openrouter.keys` or writes `work/dev/quota.json`.
 
 From the repository root, `bun run dev` delegates to this package. The launcher
 uses `localhost:3000`, falling back to `localhost:3001` if 3000 is already

@@ -27,16 +27,16 @@ is the test; `lint_source.py` is the standard.
 
 - Read [`Decompile/docs/AGENT-WORKFLOW.md`](Decompile/docs/AGENT-WORKFLOW.md) —
   the operational playbook: the loop, fragment format, codegen findings,
-  parallel orchestration and known limits.
+  parallel sessions and known limits.
 - Read [`Decompile/README.md`](Decompile/README.md),
   [`Decompile/docs/STATUS.md`](Decompile/docs/STATUS.md), and
   [`Decompile/docs/MATCHING.md`](Decompile/docs/MATCHING.md).
 - A function is only "matched" if it is in `Decompile/config/matched.json` and
   passes `Decompile/tools/match/verify.py`. Never claim otherwise.
-- Model access: free OpenRouter keys live in `work/dev/openrouter.keys`
-  (git-ignored, one `label=key` per line). Read
-  [`Decompile/docs/OPENROUTER.md`](Decompile/docs/OPENROUTER.md) and run
-  `python3 Decompile/tools/orchestrator/llm.py --check` before a wave.
+- Model access: put OpenRouter keys in `Decompile/tools/progress/.env.local`
+  (git-ignored) as `OPENROUTER_API_KEYS=acct1=...,acct2=...`. The Python tools
+  read the same file; check with
+  `python3 Decompile/tools/llm/llm.py --check`.
 - `Decompile/config/matched.json` is the unit registry and the whole project.
   The old shard matches and sources were moved to `~/Documents/Shoot Many Robots Legacy/`, outside the
   repository and never verified here. `verify.py` checks only
@@ -61,13 +61,10 @@ is the test; `lint_source.py` is the standard.
   shapes per step). Retire an address after 5 failed shapes instead of grinding.
 - Start a session with `python3 Decompile/tools/rebuild/start.py`; its brief is
   the queue. Do not choose addresses by eye and do not open a new shard.
-- Orchestration: read [`Decompile/docs/ORCHESTRATOR.md`](Decompile/docs/ORCHESTRATOR.md).
-  The `Orchestrator SMR` chat owns six slots, assigns one unit per slot, merges
-  and commits; workers never merge.
-- Parallel sessions: `python3 Decompile/tools/rebuild/orchestrate.py --workers 6`
-  assigns one unclaimed unit and one OpenRouter account per worker. Claims live
-  in `work/dev/claims`, expire after `SMR_CLAIM_TTL_HOURS` (6), and are
-  released with `claims.py --release <unit>`.
+- Parallel sessions: work each unit in its own worktree and branch; the registry
+  merges by address. See [`Decompile/docs/MULTI-AGENT.md`](Decompile/docs/MULTI-AGENT.md).
+  Claims live in `work/dev/claims` and are released with
+  `claims.py --release <unit>`.
 - One unit per session. A long session that accumulates units pays for its whole
   context on every step; the budget and session-shape rules are in
   [`Decompile/docs/MULTI-AGENT.md`](Decompile/docs/MULTI-AGENT.md).

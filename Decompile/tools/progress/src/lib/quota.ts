@@ -1,0 +1,201 @@
+import type { QuotaAccount, QuotaStatus } from './progress';
+
+/**
+ * OpenRouter's free-model daily allowance, fetched in-process.
+ *
+ * Keys come from the environment only:
+ *   OPENROUTER_API_KEYS=acct1=sk-or-v1-...,acct2=sk-or-v1-...
+ *   OPENROUTER_API_KEY=sk-or-v1-...
+ *
+ * Next.js loads `.env.local` / `.env` from this package automatically. The
+ * browser never sees a key; it only receives the counts in `QuotaStatus`.
+ */
+
+const OPENROUTER_URL = 'https://openrouter.ai/api/v1/key';
+const CACHE_MS = 60_000;
+const TIMEOUT_MS = 10_000;
+
+interface Cache {
+  at: number;
+  data: QuotaStatus;
+}
+
+let cache: Cache | null = null;
+let inflight: Promise<QuotaStatus> | null = null;
+
+function parseKeys(): Array<{ label: string; key: string }> {
+  const raw = (
+    process.env.OPENROUTER_API_KEYS ||
+    process.env.OPENROUTER_API_KEY ||
+    ''
+  ).trim();
+  if (!raw) return [];
+
+  const entries: Array<{ label: string; key: string }> = [];
+  for (const [index, line] of raw.split(/[\n,]+/).entries()) {
+    const value = line.trim();
+    if (!value || value.startsWith('#')) continue;
+    const eq = value.indexOf('=');
+    if (eq === -1) {
+      entries.push({ label: `acct${index + 1}`, key: value });
+      continue;
+    }
+    const label = value.slice(0, eq).trim() || `acct${index + 1}`;
+    const key = value.slice(eq + 1).trim();
+    if (key) entries.push({ label, key });
+  }
+  return entries;
+}
+
+function nextReset(now: Date): Date {
+  const next = new Date(now);
+  next.setUTCHours(0, 0, 0, 0);
+  next.setUTCDate(next.getUTCDate() + 1);
+  return next;
+}
+
+function emptyStatus(error: string, checkedAt: string): QuotaStatus {
+  return {
+    ok: false,
+    used: 0,
+    limit: 0,
+    remaining: 0,
+    percent: 0,
+    resetsAt: '',
+    resetsAtLabel: '',
+    checkedAt,
+    error,
+    accounts: [],
+  };
+}
+
+async function fetchAccount(
+  label: string,
+  key: string,
+): Promise<QuotaAccount> {
+  const base: QuotaAccount = {
+    label,
+    ok: false,
+    used: 0,
+    limit: 0,
+    remaining: 0,
+    percent: 0,
+    tier: '',
+    error: '',
+  };
+
+  try {
+    const response = await fetch(OPENROUTER_URL, {
+      headers: {
+        Authorization: `Bearer ${key}`,
+        Accept: 'application/json',
+        'User-Agent': 'smr-decomp-progress',
+      },
+      cache: 'no-store',
+      signal: AbortSignal.timeout(TIMEOUT_MS),
+    });
+    if (!response.ok) {
+      return { ...base, error: `HTTP ${response.status}` };
+    }
+    const payload = (await response.json()) as {
+      data?: { free_model_daily_requests?: Record<string, unknown> };
+    };
+    const free = payload.data?.free_model_daily_requests;
+    if (!free || (!('limit' in free) && !('used' in free))) {
+      return { ...base, error: 'response has no data.free_model_daily_requests' };
+    }
+    const used = Number(free.used) || 0;
+    const limit = Number(free.limit) || 0;
+    const remaining = Number.isFinite(Number(free.remaining))
+      ? Number(free.remaining)
+      : Math.max(0, limit - used);
+    return {
+      label,
+      ok: true,
+      used,
+      limit,
+      remaining,
+      percent: limit > 0 ? Math.round((used / limit) * 1000) / 10 : 0,
+      tier: limit <= 50 ? 'free' : 'credits',
+      error: '',
+    };
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    return { ...base, error: message };
+  }
+}
+
+async function fetchQuota(): Promise<QuotaStatus> {
+  const checkedAt = new Date().toISOString();
+  const keys = parseKeys();
+  if (keys.length === 0) {
+    return emptyStatus(
+      'No OpenRouter keys. Set OPENROUTER_API_KEYS in .env.local or the environment.',
+      checkedAt,
+    );
+  }
+
+  const now = new Date();
+  const resetsAt = nextReset(now).toISOString();
+  const accounts = await Promise.all(
+    keys.map((entry) => fetchAccount(entry.label, entry.key)),
+  );
+  const good = accounts.filter((account) => account.ok);
+
+  if (good.length === 0) {
+    return {
+      ...emptyStatus(
+        `All OpenRouter accounts failed: ${accounts
+          .map((account) => `${account.label} ${account.error}`)
+          .join('; ')}`,
+        checkedAt,
+      ),
+      resetsAt,
+      resetsAtLabel: '00:00 UTC',
+      accounts,
+    };
+  }
+
+  const used = good.reduce((sum, account) => sum + account.used, 0);
+  const limit = good.reduce((sum, account) => sum + account.limit, 0);
+  const remaining = good.reduce((sum, account) => sum + account.remaining, 0);
+
+  return {
+    ok: true,
+    used,
+    limit,
+    remaining,
+    percent: limit > 0 ? Math.round((used / limit) * 1000) / 10 : 0,
+    resetsAt,
+    resetsAtLabel: '00:00 UTC',
+    checkedAt,
+    error: '',
+    accounts,
+  };
+}
+
+/** Cached for a minute; concurrent callers share one request. */
+export async function loadQuota(): Promise<QuotaStatus> {
+  const now = Date.now();
+  if (cache && now - cache.at < CACHE_MS) return cache.data;
+  if (inflight) return inflight;
+
+  inflight = fetchQuota()
+    .then((data) => {
+      cache = { at: Date.now(), data };
+      return data;
+    })
+    .catch((error: unknown) => {
+      const data = emptyStatus(
+        error instanceof Error ? error.message : String(error),
+        new Date().toISOString(),
+      );
+      cache = { at: Date.now(), data };
+      return data;
+    })
+    .finally(() => {
+      inflight = null;
+    });
+
+  return inflight;
+}

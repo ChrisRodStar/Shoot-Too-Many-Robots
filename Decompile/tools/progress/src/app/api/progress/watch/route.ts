@@ -14,8 +14,6 @@ const WATCHED = new Set([
   'names_applied.csv',
   'suggested_names.csv',
   'agent-status.json',
-  'orchestration.json',
-  'quota.json',
   'verify-summary.json',
   'link-report.json',
 ]);

@@ -42,8 +42,7 @@ two sessions do not collide; `--allow-dirty` overrides that.
 Use `start.py --by-callers` to prioritize shared dependencies. It ranks units
 by unique unfinished functions outside the unit that directly call its
 unfinished targets. The brief uses the same ordering for targets and includes
-units that have no verified seed yet. `orchestrate.py --by-callers` uses the
-same caller counts for worker assignments.
+units that have no verified seed yet.
 
 The rules that make this a codebase rather than a registry:
 
@@ -118,7 +117,7 @@ python3 Decompile/tools/match/submit.py --addr 0x008a2530 \
     --source work/dev/scratch/<tag>/base.c --tag <tag> --kind <kind> \
     --relocations '{"?sym@@QAEXXZ": "0x00812340"}'
 
-# 5. the orchestrator merges; the full check is cached and takes seconds
+# 5. merge the fragment; the full check is cached and takes seconds
 python3 Decompile/tools/match/merge.py --tag <tag>
 ```
 
@@ -362,7 +361,7 @@ unit per session and the brief is the queue; there are no address partitions.
 A unit lives in `src/rebuild/<Unit>.cpp`, uses `include/rebuild/` headers, has
 no `asm_verified` entries and still passes `verify.py`. See [`UNITS.md`](UNITS.md).
 
-## 9. Parallel orchestration
+## 9. Parallel sessions
 
 The pattern that worked for a whole bank:
 
@@ -373,7 +372,7 @@ The pattern that worked for a whole bank:
 3. **Workers verify their own fragment** with
    `verify.py --config work/dev/match/<tag>.json`. They never run the full
    verifier (it would recompile everyone's sources and race).
-4. **The orchestrator merges** with `tools/match/merge.py`, which appends new
+4. **Merge the fragments** with `tools/match/merge.py`, which appends new
    entries, refuses duplicates/conflicts, re-sorts by address, runs the full
    verifier, and restores the registry if verification fails:
 
@@ -383,9 +382,9 @@ The pattern that worked for a whole bank:
    python3 Decompile/tools/match/merge.py --all --dry-run
    ```
 
-5. **Second wave on near misses.** When a worker reports "byte-exact except one
+5. **Second pass on near misses.** When a worker reports "byte-exact except one
    instruction", that is a separate, narrow job with the exact diff as input.
-6. **Orchestrator commits** when the registry is green (section 12).
+6. **Commit** when the registry is green (section 12).
 
 Hard-won cautions:
 
@@ -405,8 +404,8 @@ attempt, so a stubborn function can cost twenty times what a whole bank of
 accessors costs.
 
 * **One thread per bank.** Do not let a single long session accumulate banks.
-  A fresh session starts at ~30k and stays cheap; the orchestrator spawns
-  workers, collects fragments, merges, commits.
+  A fresh session starts at ~30k and stays cheap; merge and commit after each
+  batch.
 * **Do not drive matching with goal auto-continuation.** An injected "keep
   going" prompt has no stopping condition; a session can spend 25 minutes
   retrying one function's register allocation. Set the budget in the prompt.

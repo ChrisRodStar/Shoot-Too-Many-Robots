@@ -1,10 +1,12 @@
 import { NextResponse } from 'next/server';
 import { loadProgress } from '@/lib/progress';
+import { loadQuota } from '@/lib/quota';
 
 export const dynamic = 'force-dynamic';
 
 export async function GET() {
   const data = loadProgress();
+  const quota = await loadQuota();
 
   if (!data.ok) {
     return NextResponse.json(
@@ -57,23 +59,8 @@ export async function GET() {
         state: data.agent.state,
         task: data.agent.task,
         updatedAt: data.agent.updatedAt,
-        workers: data.agent.workers,
-        session: data.agent.session,
       },
-      quota: data.quota
-        ? {
-            ok: data.quota.ok,
-            used: data.quota.used,
-            limit: data.quota.limit,
-            remaining: data.quota.remaining,
-            percent: data.quota.percent,
-            resetsAt: data.quota.resetsAt,
-            resetsAtLabel: data.quota.resetsAtLabel,
-            checkedAt: data.quota.checkedAt,
-            error: data.quota.error,
-            accounts: data.quota.accounts,
-          }
-        : null,
+      quota,
       link: data.link
         ? {
             objects: data.link.objects,

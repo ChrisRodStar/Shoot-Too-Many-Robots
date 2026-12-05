@@ -17,7 +17,7 @@ A new match is accepted only in its inferred unit file:
   `~/Documents/Shoot Many Robots Legacy/` directory; nothing there is verified here.
 * `start.py` is the entry point: it ranks units, creates the file, writes a
   per-unit verify config and prints the brief to follow. `--claim <owner>`
-  records the claim; `orchestrate.py --workers N` assigns N distinct units.
+  records the claim.
 * `coverage.py` headlines **unit coverage** (bytes in `src/rebuild/`), not raw
   registry length. `report.py` adds the per-unit table.
 

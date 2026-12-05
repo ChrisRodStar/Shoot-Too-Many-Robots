@@ -12,8 +12,8 @@ compares against the original bytes, and writes the worker's fragment only when
 the comparison passes; on a miss it prints the verifier's detail *and* the
 instruction-level score, so the worker gets a direction instead of a boolean.
 
-It never touches `config/matched.json`. The orchestrator merges fragments with
-`merge.py`. That is the sandbox: a worker can only submit source.
+It never touches `config/matched.json`. Fragments are merged with `merge.py`.
+That is the sandbox: a worker can only submit source.
 """
 from __future__ import annotations
 

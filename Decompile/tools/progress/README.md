@@ -26,12 +26,8 @@ The dashboard shows a **DECOMPILATION AGENT** strip so the user can tell whether
 a session is active. It reads `work/dev/agent-status.json` at the repository
 root (git-ignored); the app never invents this state.
 
-When an orchestrator is dispatching worker threads it also writes
-`work/dev/orchestration.json` (same directory, git-ignored). The strip then
-shows one row for the orchestrator and one for the worker, plus a session line
-(elapsed, waves, functions added). The two files are separate on purpose: a
-worker heartbeat cannot erase the orchestrator's state. Without the second file
-the strip renders the single row below, exactly as before.
+The strip is one row: whatever `agent-status.json` says. There is no second
+orchestrator file and no session bookkeeping to merge.
 
 ```json
 {
@@ -82,8 +78,15 @@ Generate the tree first if needed (`./Decompile/tools/export.sh game 4`), then:
 
 ```sh
 bun install --cwd Decompile/tools/progress
+cp Decompile/tools/progress/.env.example Decompile/tools/progress/.env.local
+# edit .env.local and set OPENROUTER_API_KEYS=acct1=...,acct2=...
 bun run dev
 ```
+
+The quota panel reads `OPENROUTER_API_KEYS` from `.env.local` (or the process
+environment) and calls OpenRouter itself. No keys file, no `quota.json`, no
+Python sidecar. Without keys the panel shows a short "set OPENROUTER_API_KEYS"
+message instead of a number.
 
 Open [http://localhost:3000](http://localhost:3000). The server watches
 `config/` and `build/game/` and pushes a change event over Server-Sent Events,
@@ -141,12 +144,12 @@ It moves when these files change:
 - `build/game/functions.jsonl` — totals, names, bank membership
 - `build/game/vtables.csv`, `names_applied.csv`, `suggested_names.csv`
 - `work/dev/agent-status.json` — agent presence strip
-- `work/dev/orchestration.json` — orchestrator row + session line (optional)
-- `work/dev/quota.json` — OpenRouter requests left; `scripts/run.mjs` refreshes
-  it through `tools/orchestrator/quota.py` once a minute while the server runs,
-  so the DAILY QUOTA panel and the feeder read the same numbers
 - `work/inputs/exe/ShootManyRobots.exe` — body bytes for the derived goal
   (only when the image itself is replaced)
+
+The quota panel is not file-backed: `src/lib/quota.ts` fetches OpenRouter on
+request and caches the answer for 60 seconds. Changing `.env.local` needs a
+dev-server restart (or a production rebuild).
 
 Running `verify.py` on its own does **not** modify the registry; it prints
 results to stdout. Add the verified entries to `config/matched.json` (or use the

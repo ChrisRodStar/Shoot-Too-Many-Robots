@@ -5,7 +5,6 @@ import { UnitsBoard } from './units-board';
 import {
   formatAge,
   formatBytes,
-  formatDuration,
   formatInt,
   formatPercent,
   formatTimestamp,
@@ -17,6 +16,7 @@ import {
   type ProgressMissing,
   type QuotaStatus,
 } from '@/lib/progress';
+import { loadQuota } from '@/lib/quota';
 
 export const dynamic = 'force-dynamic';
 
@@ -29,8 +29,6 @@ const UNKNOWN_AGENT: AgentStatus = {
   task: '',
   detail: '',
   updatedAt: null,
-  workers: [],
-  session: null,
 };
 
 function rowState(state: AgentStatus['state'], updatedAt: string | null) {
@@ -51,24 +49,9 @@ function rowState(state: AgentStatus['state'], updatedAt: string | null) {
 }
 
 function AgentStrip({ agent = UNKNOWN_AGENT }: { agent?: AgentStatus }) {
-  const rows =
-    agent.workers.length > 0
-      ? agent.workers
-      : [
-          {
-            label: 'DECOMPILATION AGENT',
-            state: agent.state,
-            task: agent.task,
-            detail: agent.detail,
-            updatedAt: agent.updatedAt,
-          },
-        ];
-  const primary = rows[0];
-  const extraWorkers = rows.slice(1);
-  const session = agent.session;
-  const view = rowState(primary.state, primary.updatedAt);
+  const view = rowState(agent.state, agent.updatedAt);
   const taskLine =
-    [primary.task, primary.detail].filter(Boolean).join(' · ') ||
+    [agent.task, agent.detail].filter(Boolean).join(' · ') ||
     (agent.attached ? 'Waiting for next task.' : 'No agent has reported activity.');
 
   return (
@@ -83,8 +66,8 @@ function AgentStrip({ agent = UNKNOWN_AGENT }: { agent?: AgentStatus }) {
                 : 'bg-black/25'
           }`}
           role="status"
-          aria-label={agent.attached && primary.updatedAt ? view.label : 'No status'}
-          title={agent.attached && primary.updatedAt ? view.label : 'No status'}
+          aria-label={agent.attached && agent.updatedAt ? view.label : 'No status'}
+          title={agent.attached && agent.updatedAt ? view.label : 'No status'}
         />
 
         <p className="m-0 truncate text-sm font-medium text-ink" title={taskLine}>
@@ -93,74 +76,17 @@ function AgentStrip({ agent = UNKNOWN_AGENT }: { agent?: AgentStatus }) {
 
         <div className="col-span-full inline-flex flex-wrap items-center gap-2.5 md:col-span-1 md:flex-nowrap md:whitespace-nowrap">
           <span className="font-mono text-[11px] text-muted">
-            {primary.updatedAt ? `Updated ${formatAge(primary.updatedAt)}` : 'No heartbeat'}
+            {agent.updatedAt ? `Updated ${formatAge(agent.updatedAt)}` : 'No heartbeat'}
           </span>
-          {session ? (
-            <span className="rounded border border-black/10 bg-surface px-2.5 py-0.5 font-mono text-[11px] text-ink-soft">
-              {session.startedAt ? `${formatDuration(session.startedAt)} · ` : ''}
-              {formatInt(session.waves)} waves · {formatInt(session.functions)} matches
-            </span>
-          ) : null}
         </div>
       </div>
-
-      {extraWorkers.length > 0 ? (
-        <details className="border-t border-black/[0.08]">
-          <summary className="cursor-pointer px-[22px] py-2.5 font-mono text-[11px] tracking-[0.04em] text-muted transition-colors hover:bg-black/[0.02] hover:text-ink">
-            Active workers ({extraWorkers.length})
-          </summary>
-          <div className="divide-y divide-black/[0.07] border-t border-black/[0.08]">
-            {extraWorkers.map((row, index) => {
-              const wView = rowState(row.state, row.updatedAt);
-              const wTask = [row.task, row.detail].filter(Boolean).join(' · ') || 'Idle';
-              return (
-                <div
-                  key={`${row.label}-${index}`}
-                  className="grid grid-cols-[8px_auto_auto_minmax(0,1fr)_auto] items-center gap-2.5 px-[22px] py-2.5 text-[12.5px]"
-                >
-                  <span
-                    className={`h-2 w-2 shrink-0 rounded-full ${
-                      wView.working
-                        ? 'bg-emerald-600 animate-[pulse-ring_2.2s_cubic-bezier(0.24,0,0.38,1)_infinite] motion-reduce:animate-none'
-                        : wView.blocked
-                          ? 'bg-amber-600'
-                          : 'bg-black/25'
-                    }`}
-                    aria-hidden="true"
-                  />
-                  <span className="font-mono text-[11px] font-semibold tracking-[0.06em] text-muted">
-                    {row.label}
-                  </span>
-                  <span
-                    className={`inline-flex items-center rounded-full border px-2 py-0.5 font-mono text-[10.5px] font-semibold ${
-                      wView.working
-                        ? 'border-emerald-700/20 bg-emerald-50 text-accent'
-                        : wView.blocked
-                          ? 'border-amber-700/25 bg-amber-50 text-amber'
-                          : 'border-black/10 bg-surface-2 text-muted'
-                    }`}
-                  >
-                    {wView.label}
-                  </span>
-                  <span className="truncate text-ink-soft" title={wTask}>
-                    {wTask}
-                  </span>
-                  <span className="font-mono text-[11px] text-muted">
-                    {row.updatedAt ? formatAge(row.updatedAt) : '—'}
-                  </span>
-                </div>
-              );
-            })}
-          </div>
-        </details>
-      ) : null}
     </div>
   );
 }
 
 /**
- * OpenRouter's free-model allowance, as published by GET /api/v1/key and cached
- * by tools/orchestrator/quota.py.
+ * OpenRouter's free-model allowance, as published by GET /api/v1/key and fetched
+ * in-process by lib/quota.ts.
  */
 function QuotaPanel({ quota }: { quota: QuotaStatus | null }) {
   if (!quota?.ok) {
@@ -357,9 +283,10 @@ python3 Decompile/tools/match/verify.py`}</pre>
   );
 }
 
-export default function Page() {
+export default async function Page() {
   const data = loadProgress();
   if (!data.ok) return <MissingState data={data} />;
+  const quota = await loadQuota();
 
   const { totals, game, kinds, units, matchedFunctions, namespaces } = data;
   const maxNamespace = Math.max(1, ...namespaces.map((item) => item.count));
@@ -594,7 +521,7 @@ export default function Page() {
             </div>
             <div className="overflow-hidden rounded-xl border border-black/[0.09] bg-surface">
               <AgentStrip agent={data.agent} />
-              <QuotaPanel quota={data.quota} />
+              <QuotaPanel quota={quota} />
             </div>
           </section>
 
