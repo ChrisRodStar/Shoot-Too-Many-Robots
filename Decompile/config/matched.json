@@ -8449,6 +8449,20 @@
       "unit": "physics/C_NameArray.cpp"
     },
     {
+      "address": "0x00795cc0",
+      "size": 6,
+      "symbol": "?vfunc_01@C_PhysicsMaterial@@UAEHXZ",
+      "source": "src/rebuild/physics/C_PhysicsMaterial.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "physics/C_PhysicsMaterial.cpp"
+    },
+    {
       "address": "0x00798e40",
       "size": 6,
       "symbol": "?vfunc_02@?$CCallback@VSteamAchievementManager@@UUserAchievementStored_t@@@@QAEHXZ",
