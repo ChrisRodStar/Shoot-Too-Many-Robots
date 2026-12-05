@@ -7336,6 +7336,24 @@
       }
     },
     {
+      "address": "0x00716440",
+      "size": 30,
+      "symbol": "?vfunc_00@LocManager@@UAEPAXI@Z",
+      "source": "src/rebuild/game/LocManager.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/LocManager.cpp",
+      "relocations": {
+        "??1LocManager@@UAE@XZ": "0x00715a10",
+        "opDelete": "0x00821090"
+      }
+    },
+    {
       "address": "0x00717000",
       "size": 5,
       "symbol": "?vfunc_03@GUIScreen@@UAEXXZ",
