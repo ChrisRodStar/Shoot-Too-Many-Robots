@@ -5,9 +5,10 @@ release of **Shoot Many Robots** (Demiurge Studios, Seoul Engine), modelled on
 the [Fallout: New Vegas](https://github.com/momusdigital/fnv_decomp) and Fallout 3
 decompilation projects.
 
-This is the *readable source* half of the project. The parent repo contains a
-separate static-recompilation port that runs the game; nothing here is needed
-to play it, and nothing here is playable.
+This is the *readable source* half of the project. The playable
+static-recompilation port lives in a separate repository at
+`/Users/dev/Desktop/SMR`; nothing here is needed to play it, and nothing here
+is playable.
 
 > **Status: unit-first decompilation. 40 units hold 573 verified functions (43,930 bytes); the verifier covers 573/573.**
 > All 46,458 functions in the game's `.text` block have been exported as C by
@@ -78,8 +79,7 @@ docs; anyone with the game can regenerate the reference tree.
 ## Quick start
 
 Requires the game's unpacked executable at `work/inputs/exe/ShootManyRobots.exe`
-(the parent repo's `./scripts/recomp doctor` prepares it), Ghidra 12.2 and
-OpenJDK 25.
+(the separate SMR repo prepares it), Ghidra 12.2 and OpenJDK 25.
 
 ```sh
 brew install ghidra openjdk@25
@@ -158,7 +158,7 @@ base, and applies the match registry, the
 [RPC registration name map](config/ghidra_rpc_names.csv), and existing exported
 labels. It stages the full game export, checks coverage and the byte-match
 registry, then replaces the active generated files. Open the active annotated
-project at `work/ghidra/decompile/smr.gpr`. The recompilation tools and future
+project at `work/ghidra/decompile/smr.gpr`. The SMR recompilation tools and future
 imports use the baseline at `work/ghidra/game/smr.gpr`.
 Use `--names path/to/names_applied.csv` for newer RPC evidence or `--labels`
 with an audit to replace the saved input for existing labels.

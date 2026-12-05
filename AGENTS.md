@@ -1,12 +1,13 @@
 # Agent notes
 
-This repository has three top-level folders:
+This repository holds the decompilation:
 
-- `recomp/` — the static-recompilation port (host runtime, emitter, scripts,
-  config, patches) that actually runs the game.
 - [`Decompile/`](Decompile/) — the readable decompilation, its unit pipeline
   and dashboard; the source of truth for progress.
 - `work/` (git-ignored) — game inputs, toolchains, caches and generated data.
+
+The playable static-recompilation port lives in a separate repository at
+`/Users/dev/Desktop/SMR`.
 
 ## If the user says "start decompilating"
 
@@ -122,26 +123,31 @@ not leave `config/matched.json` dirty across hours — it blocks every merge.
 
 ## Tell the user you are active
 
-The decompilation dashboard at `website/` watches
-`work/dev/agent-status.json` (git-ignored) and shows a **DECOMPILATION AGENT**
-strip.
+The decompilation dashboard at `website/` shows one **DECOMPILATION AGENT**
+strip per live session. Heartbeats are written with the helper:
 
-At the start of a session, write:
-
-```json
-{
-  "state": "working",
-  "agent": "OpenCode · model name",
-  "task": "Matching bank_0088",
-  "detail": "What you are doing right now.",
-  "startedAt": "2026-11-28T09:16:18Z",
-  "updatedAt": "2026-11-28T09:16:18Z"
-}
+```sh
+python3 Decompile/tools/rebuild/heartbeat.py set \
+  --agent "OpenCode · model name" \
+  --task "Matching bank_0088" \
+  --detail "What you are doing right now."
 ```
 
-Refresh `updatedAt` at least every 5 minutes. On finish, set `state` to `idle`
-(or `blocked` with a reason). The dashboard expires an unrefreshed `working`
-status after 10 minutes, so stale sessions show `LAST SEEN` instead of lying.
+Refresh it at least every 5 minutes with `heartbeat.py touch`. On finish, use
+`heartbeat.py idle` (or `blocked --detail "reason"`, or `clear`). The dashboard
+expires an unrefreshed `working` status after 10 minutes, so stale sessions show
+`LAST SEEN` instead of lying.
+
+Each session gets its own record under the **shared** state root, resolved by
+[`Decompile/tools/rebuild/state.py`](Decompile/tools/rebuild/state.py) as
+`<primary-checkout>/work/dev/agents/<session-id>.json`. Set `SMR_AGENT_ID` (or
+let it pick up `OPENCODE_SESSION_ID`) so two chats never overwrite each other.
+The newest record is also mirrored to `work/dev/agent-status.json` for older
+readers. Both paths are git-ignored; never commit them.
+
+State is shared across worktrees, so a linked worktree does not need its own
+copy of `work/dev/` for claims or heartbeats to work. See
+[MULTI-AGENT.md](Decompile/docs/MULTI-AGENT.md#shared-state).
 
 ## Dashboard work
 
