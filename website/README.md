@@ -80,15 +80,18 @@ Generate the tree first if needed (`./Decompile/tools/export.sh game 4`), then:
 cd website
 bun install
 cp .env.example .env.local
-# edit .env.local and set OPENROUTER_API_KEYS=acct1=...,acct2=...
+# edit .env.local: one line per account, e.g.
+# OPENROUTER_API_KEY_ACCT1=sk-or-v1-...
+# OPENROUTER_API_KEY_ACCT2=sk-or-v1-...
 bun run dev
 ```
 
 Next binds `0.0.0.0:3000` by default, so the dashboard is reachable from the
-same machine and from the LAN without extra flags. The quota panel reads
-`OPENROUTER_API_KEYS` from `.env.local` (or the process environment) and calls
-OpenRouter itself. No keys file, no `quota.json`, no Python sidecar. Without keys
-the panel shows a short "set OPENROUTER_API_KEYS" message instead of a number.
+same machine and from the LAN without extra flags. The quota panel reads the
+`OPENROUTER_API_KEY_<LABEL>` variables from `.env.local` (or the process
+environment) and calls OpenRouter itself. No keys file, no `quota.json`, no
+Python sidecar. Without keys the panel shows a short "set
+OPENROUTER_API_KEY_ACCT1" message instead of a number.
 
 Open [http://localhost:3000](http://localhost:3000). The server watches
 `config/` and `build/game/` and pushes a change event over Server-Sent Events,

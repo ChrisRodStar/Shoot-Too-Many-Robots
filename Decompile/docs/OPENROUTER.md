@@ -10,11 +10,16 @@ accounts to get around a per-account limit may break OpenRouter's terms.
 
 ## Keys
 
-Keys live in `website/.env.local` (git-ignored), one `label=key` per entry:
+Keys live in `website/.env.local` (git-ignored), one line per account. The
+label is whatever follows the last underscore:
 
 ```sh
-OPENROUTER_API_KEYS=acct1=sk-or-v1-...,acct2=sk-or-v1-...
+OPENROUTER_API_KEY_ACCT1=sk-or-v1-...
+OPENROUTER_API_KEY_ACCT2=sk-or-v1-...
 ```
+
+Add or remove lines freely. `OPENROUTER_API_KEYS=acct1=...,acct2=...` and a
+single `OPENROUTER_API_KEY=...` still work as fallbacks.
 
 Start from the committed example:
 
@@ -24,9 +29,9 @@ cp website/.env.example website/.env.local
 python3 Decompile/tools/llm/keys.py      # labels + masked keys
 ```
 
-`OPENROUTER_API_KEYS` and `OPENROUTER_API_KEY` in the process environment
-override the file. Next.js loads `.env.local` for the dashboard; the Python
-tools parse the same file through `tools/llm/keys.py`.
+`OPENROUTER_API_KEY_<LABEL>`, `OPENROUTER_API_KEYS` and `OPENROUTER_API_KEY` in
+the process environment override the file. Next.js loads `.env.local` for the
+dashboard; the Python tools parse the same file through `tools/llm/keys.py`.
 
 ## Model
 

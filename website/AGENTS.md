@@ -134,12 +134,12 @@ green/cyan cell meters, rust and tape.
 cd website
 bun install
 cp .env.example .env.local
-# set OPENROUTER_API_KEYS in .env.local, or leave it unset
+# set OPENROUTER_API_KEY_ACCT1 (and ACCT2, ...) in .env.local, or leave it unset
 bun run dev
 ```
 
-The quota panel reads `OPENROUTER_API_KEYS` / `OPENROUTER_API_KEY` from the
-process environment (Next.js loads `.env.local` automatically). It never reads
+The quota panel reads `OPENROUTER_API_KEY_<LABEL>` variables from the process
+environment (Next.js loads `.env.local` automatically). It never reads
 `work/dev/openrouter.keys` or writes `work/dev/quota.json`.
 
 `bun run dev` and `bun run start` are plain Next commands; Next binds

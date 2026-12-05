@@ -4,11 +4,11 @@
 The loop needs more than one free-tier account only because each account has
 its own daily cap. Keys are read from, in order:
 
-    $OPENROUTER_API_KEYS      comma- or newline-separated, labels optional
-    .env / .env.local         `OPENROUTER_API_KEYS` or `OPENROUTER_API_KEY`
-    $OPENROUTER_API_KEY       one key
-    work/dev/openrouter.keys  legacy: one per line, `label=key`
-    work/dev/openrouter.key   legacy: one key
+    OPENROUTER_API_KEY_<LABEL>  one variable per account (preferred)
+    OPENROUTER_API_KEYS         comma- or newline-separated, labels optional
+    OPENROUTER_API_KEY          one key
+    work/dev/openrouter.keys    legacy: one per line, `label=key`
+    work/dev/openrouter.key     legacy: one key
 
 The `.env` files are looked up at the repo root and in `website/` (the
 dashboard's own env file). Process env always wins. Labels are only for the
@@ -20,6 +20,7 @@ machine.
 from __future__ import annotations
 
 import os
+import re
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[3]
@@ -32,6 +33,8 @@ ENV_FILES = [
     REPO / "website" / ".env",
     REPO / "website" / ".env.local",
 ]
+
+PER_ACCOUNT = re.compile(r"^OPENROUTER_API_KEY_(.+)$", re.IGNORECASE)
 
 
 def _read_env_file(path: Path) -> dict[str, str]:
@@ -83,7 +86,14 @@ def load_keys() -> list[dict]:
     env = _env()
     env_many = (env.get("OPENROUTER_API_KEYS") or "").strip()
     env_one = (env.get("OPENROUTER_API_KEY") or "").strip()
-    if env_many:
+    per_account = [
+        {"label": match.group(1).lower(), "key": value.strip()}
+        for name, value in env.items()
+        if (match := PER_ACCOUNT.match(name)) and value.strip()
+    ]
+    if per_account:
+        entries = per_account
+    elif env_many:
         entries = _parse(env_many.replace(",", "\n").splitlines(), "env")
     elif env_one:
         entries = _parse([env_one], "env")
@@ -113,7 +123,7 @@ def mask(key: str) -> str:
 def main() -> int:
     keys = load_keys()
     if not keys:
-        print("no OpenRouter keys: set OPENROUTER_API_KEYS in .env or the "
+        print("no OpenRouter keys: set OPENROUTER_API_KEY_ACCT1 in .env or the "
               "environment")
         return 1
     print(f"{len(keys)} account(s):")

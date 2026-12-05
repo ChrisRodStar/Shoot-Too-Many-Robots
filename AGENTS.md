@@ -33,10 +33,10 @@ is the test; `lint_source.py` is the standard.
   [`Decompile/docs/MATCHING.md`](Decompile/docs/MATCHING.md).
 - A function is only "matched" if it is in `Decompile/config/matched.json` and
   passes `Decompile/tools/match/verify.py`. Never claim otherwise.
-- Model access: put OpenRouter keys in `website/.env.local`
-  (git-ignored) as `OPENROUTER_API_KEYS=acct1=...,acct2=...`. The Python tools
-  read the same file; check with
-  `python3 Decompile/tools/llm/llm.py --check`.
+- Model access: put OpenRouter keys in `website/.env.local` (git-ignored), one
+  line per account: `OPENROUTER_API_KEY_ACCT1=...`,
+  `OPENROUTER_API_KEY_ACCT2=...`. The Python tools read the same file; check
+  with `python3 Decompile/tools/llm/llm.py --check`.
 - `Decompile/config/matched.json` is the unit registry and the whole project.
   The old shard matches and sources were moved to `~/Documents/Shoot Many Robots Legacy/`, outside the
   repository and never verified here. `verify.py` checks only

@@ -7,7 +7,8 @@ Local big model (the old default):
 
 OpenRouter free tier (one or more accounts, see keys.py):
 
-    .env / .env.local            OPENROUTER_API_KEYS=acct1=sk-or-v1-...,acct2=...
+    .env / .env.local            OPENROUTER_API_KEY_ACCT1=sk-or-v1-...
+                                 OPENROUTER_API_KEY_ACCT2=sk-or-v1-...
     work/dev/openrouter.json     {"model": "openrouter/free"}   (optional)
 
 A request rotates to the next account on 401/402/403/429/5xx. Pin a worker to
@@ -89,8 +90,8 @@ def _openrouter_chat(messages: list[dict], max_tokens: int,
     keys = load_keys()
     if not keys:
         raise RuntimeError(
-            "no OpenRouter key: set OPENROUTER_API_KEYS in .env.local or the "
-            "environment")
+            "no OpenRouter key: set OPENROUTER_API_KEY_ACCT1 in .env.local or "
+            "the environment")
 
     pinned = os.environ.get("SMR_OPENROUTER_KEY") or ""
     label = os.environ.get("SMR_OPENROUTER_KEY_LABEL", "").strip()

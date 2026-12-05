@@ -3,9 +3,11 @@ import type { QuotaAccount, QuotaStatus } from './progress';
 /**
  * OpenRouter's free-model daily allowance, fetched in-process.
  *
- * Keys come from the environment only:
- *   OPENROUTER_API_KEYS=acct1=sk-or-v1-...,acct2=sk-or-v1-...
- *   OPENROUTER_API_KEY=sk-or-v1-...
+ * Keys come from the environment only, one variable per account:
+ *   OPENROUTER_API_KEY_ACCT1=sk-or-v1-...
+ *   OPENROUTER_API_KEY_ACCT2=sk-or-v1-...
+ *   OPENROUTER_API_KEYS=acct1=sk-or-v1-...,acct2=sk-or-v1-...   (legacy)
+ *   OPENROUTER_API_KEY=sk-or-v1-...                             (single)
  *
  * Next.js loads `.env.local` / `.env` from this package automatically. The
  * browser never sees a key; it only receives the counts in `QuotaStatus`.
@@ -23,7 +25,27 @@ interface Cache {
 let cache: Cache | null = null;
 let inflight: Promise<QuotaStatus> | null = null;
 
+const PER_ACCOUNT = /^OPENROUTER_API_KEY_(.+)$/i;
+
 function parseKeys(): Array<{ label: string; key: string }> {
+  const entries: Array<{ label: string; key: string }> = [];
+  const seen = new Set<string>();
+
+  const push = (label: string, rawKey: string) => {
+    const key = rawKey.trim();
+    if (!key || seen.has(key)) return;
+    seen.add(key);
+    entries.push({ label: label.trim() || `acct${entries.length + 1}`, key });
+  };
+
+  // One variable per account keeps .env.local readable.
+  for (const [name, value] of Object.entries(process.env)) {
+    const match = PER_ACCOUNT.exec(name);
+    if (match && value) push(match[1].toLowerCase(), value);
+  }
+  if (entries.length > 0) return entries;
+
+  // Legacy: one comma/newline-separated variable.
   const raw = (
     process.env.OPENROUTER_API_KEYS ||
     process.env.OPENROUTER_API_KEY ||
@@ -31,18 +53,15 @@ function parseKeys(): Array<{ label: string; key: string }> {
   ).trim();
   if (!raw) return [];
 
-  const entries: Array<{ label: string; key: string }> = [];
   for (const [index, line] of raw.split(/[\n,]+/).entries()) {
     const value = line.trim();
     if (!value || value.startsWith('#')) continue;
     const eq = value.indexOf('=');
     if (eq === -1) {
-      entries.push({ label: `acct${index + 1}`, key: value });
+      push(`acct${index + 1}`, value);
       continue;
     }
-    const label = value.slice(0, eq).trim() || `acct${index + 1}`;
-    const key = value.slice(eq + 1).trim();
-    if (key) entries.push({ label, key });
+    push(value.slice(0, eq), value.slice(eq + 1));
   }
   return entries;
 }
@@ -130,7 +149,7 @@ async function fetchQuota(): Promise<QuotaStatus> {
   const keys = parseKeys();
   if (keys.length === 0) {
     return emptyStatus(
-      'No OpenRouter keys. Set OPENROUTER_API_KEYS in .env.local or the environment.',
+      'No OpenRouter keys. Set OPENROUTER_API_KEY_ACCT1 in .env.local or the environment.',
       checkedAt,
     );
   }
