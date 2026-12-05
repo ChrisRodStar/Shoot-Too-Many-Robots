@@ -76,7 +76,7 @@ verified here.
 
 ```
 matched.json — the project
-entries      446     31,333 bytes
+entries      573     43,930 bytes
 clean        290     24,440  78.0%   flagged 156 (6,893 B, Q9/Q4 debt)
 refused        0          0  100%    every entry is a unit member function
 ```

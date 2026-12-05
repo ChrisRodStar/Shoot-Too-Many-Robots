@@ -48,7 +48,6 @@ export function IslandNav({ title }: IslandNavProps) {
   return (
     <header className="pointer-events-none fixed inset-x-0 top-0 z-30 flex justify-center">
       <div className="pointer-events-auto relative -mt-px inline-flex w-[86%] max-w-[400px] items-start drop-shadow-[0_10px_24px_rgba(0,0,0,0.32)] md:w-auto md:max-w-[100vw]">
-        {/* Left top concave ear flare */}
         <svg
           className="pointer-events-none absolute top-0 -left-[17px] z-[2] block h-[18px] w-[18px] md:-left-[20px] md:h-[21px] md:w-[21px]"
           width="18"
@@ -64,8 +63,6 @@ export function IslandNav({ title }: IslandNavProps) {
             strokeWidth="1"
           />
         </svg>
-
-        {/* Center island body */}
         <div className="relative z-[1] flex h-11 w-full items-center justify-between gap-2.5 rounded-b-[22px] border-b border-white/16 bg-black px-3.5 text-[#f6f5ee] md:h-[52px] md:w-[640px] md:gap-6 md:rounded-b-[26px] md:px-6">
           <a
             href="#main-content"
@@ -105,8 +102,6 @@ export function IslandNav({ title }: IslandNavProps) {
             <span>{watching ? 'LIVE' : 'POLL'}</span>
           </span>
         </div>
-
-        {/* Right top concave ear flare */}
         <svg
           className="pointer-events-none absolute top-0 -right-[17px] z-[2] block h-[18px] w-[18px] md:-right-[20px] md:h-[21px] md:w-[21px]"
           width="18"

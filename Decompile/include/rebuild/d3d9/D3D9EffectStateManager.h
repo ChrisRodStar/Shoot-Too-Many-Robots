@@ -42,7 +42,7 @@
 
 #pragma once
 
-// C-style COM vtable for IDirect3DDevice9 (enables tail call optimization)
+// C-style COM vtable for IDirect3DDevice9
 struct IDirect3DDevice9Vtbl
 {
     void (__stdcall *slot_00)(void*);

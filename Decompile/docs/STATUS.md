@@ -23,9 +23,9 @@ export.
 | Functions with string references | **4,314** |
 | Call edges recorded | **81,390** |
 | Medium/high name suggestions | **4,026** |
-| Unit registry (`config/matched.json`) | **446** (31,333 bytes, 26 units) |
+| Unit registry (`config/matched.json`) | **573** (43,930 bytes, 40 units) |
 | Legacy archive (`~/Documents/Shoot Many Robots Legacy/`) | **12,054** (160,822 bytes, not verified here) |
-| Unit coverage (the headline) | **31,333 / 5,601,322 bytes (0.559%)** |
+| Unit coverage (the headline) | **43,930 / 5,601,322 bytes (0.784%)** |
 | Compiler | MSVC 2008 SP1 + RTM, under Wine/Docker |
 | Steam `.bind` packer stubs excluded | 6 |
 
@@ -79,10 +79,10 @@ PhysX imports.
 - `Class::vfunc_N` is a **locator**, not a source method name. Secondary base
   vtables and shared thunks mean 98 names repeat across 405 records (C++
   overloads account for some of that too).
-- **446 functions (31,333 verified bytes)** are in real translation units across
-  26 units, and pass every standard, rebuilt byte-identical with MSVC 2008 under
+- **573 functions (43,930 verified bytes)** are in real translation units across
+  40 units, and pass every standard, rebuilt byte-identical with MSVC 2008 under
   Wine/Docker. `python3 Decompile/tools/match/verify.py` checks exactly that
-  registry (446/446, 31,502 bytes with the original release). The old 12,054
+  registry (573/573, 44,173 bytes with the original release). The old 12,054
   shard entries are archived in external `~/Documents/Shoot Many Robots Legacy/`.
 - Reconstruction is unit-oriented: `config/units.json` infers 524 named source
   units, and `start.py` hands the next one to an agent.

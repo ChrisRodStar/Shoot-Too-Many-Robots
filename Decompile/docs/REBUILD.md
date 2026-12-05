@@ -11,7 +11,7 @@ PDB. We can reproduce the machine code from our own source layout.
 python3 Decompile/tools/match/coverage.py
 ```
 
-At the time of writing: **31,333 / 5,601,322 bytes = 0.559%**, 446 functions
+At the time of writing: **43,930 / 5,601,322 bytes = 0.784%**, 573 functions
 across 26 assembled units. Registry length and thunk counts are not progress;
 the only number that grows the codebase is bytes verified inside `src/rebuild/`.
 
