@@ -4858,6 +4858,20 @@
       }
     },
     {
+      "address": "0x005ccf10",
+      "size": 13,
+      "symbol": "?vfunc_10@GUIManagerD3D9@@UAEXXZ",
+      "source": "src/rebuild/scaleform/GUIManagerD3D9.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "scaleform/GUIManagerD3D9.cpp"
+    },
+    {
       "address": "0x005cd0b0",
       "size": 5,
       "symbol": "?vfunc_07@Component@@UAE_NHH@Z",

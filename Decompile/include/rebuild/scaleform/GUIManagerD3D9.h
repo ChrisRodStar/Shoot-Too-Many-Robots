@@ -84,6 +84,7 @@ struct GUIManagerD3D9Device {
     virtual void slot_12();               /* +0x30 */
     virtual void slot_13();               /* +0x34 */
     virtual void slot_14();               /* +0x38 */
+    virtual void slot_15();               /* +0x3c */
     virtual void slot_16();               /* +0x40 */
     virtual void slot_17();               /* +0x44 */
     virtual void slot_18();               /* +0x48 */
