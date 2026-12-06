@@ -12117,6 +12117,20 @@
       }
     },
     {
+      "address": "0x008f66b0",
+      "size": 3,
+      "symbol": "?vfunc_04@TiXmlDocument@@UAEPAV1@XZ",
+      "source": "src/rebuild/game/TiXmlDocument.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/TiXmlDocument.cpp"
+    },
+    {
       "address": "0x008fa250",
       "size": 113,
       "symbol": "?vfunc_63@PCSession@@QAEXXZ",
