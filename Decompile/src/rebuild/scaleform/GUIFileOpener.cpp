@@ -12,3 +12,10 @@ long long GUIFileOpener::vfunc_02(const char *url)
     (void)url;
     return 0;
 }
+
+/* Forwards open request arguments to virtual slot 1. */
+void *GUIFileOpener::vfunc_03(const char *url, int flags, int mode, int extra)
+{
+    (void)flags;
+    return vfunc_01(url, mode, extra);
+}
