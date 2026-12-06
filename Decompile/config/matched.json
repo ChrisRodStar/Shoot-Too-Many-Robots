@@ -5378,9 +5378,65 @@
       "unit": "render/Campfire_FxCameraController.cpp"
     },
     {
+      "address": "0x005bb1e0",
+      "size": 6,
+      "symbol": "?vfunc_01@Campfire_FxAttachActorToObject@@UAEPBDXZ",
+      "source": "src/rebuild/render/Campfire_FxAttachActorToObject.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Campfire_FxAttachActorToObject.cpp"
+    },
+    {
+      "address": "0x005bb1f0",
+      "size": 5,
+      "symbol": "?vfunc_02@Campfire_FxAttachActorToObject@@UAE_NH@Z",
+      "source": "src/rebuild/render/Campfire_FxAttachActorToObject.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Campfire_FxAttachActorToObject.cpp"
+    },
+    {
       "address": "0x005bb200",
       "size": 3,
       "symbol": "?vfunc_03@Campfire_FxAttachActorToObject@@UAEXH@Z",
+      "source": "src/rebuild/render/Campfire_FxAttachActorToObject.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Campfire_FxAttachActorToObject.cpp"
+    },
+    {
+      "address": "0x005bb210",
+      "size": 3,
+      "symbol": "?vfunc_04@Campfire_FxAttachActorToObject@@UAEXH@Z",
+      "source": "src/rebuild/render/Campfire_FxAttachActorToObject.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Campfire_FxAttachActorToObject.cpp"
+    },
+    {
+      "address": "0x005bb220",
+      "size": 5,
+      "symbol": "?vfunc_07@Campfire_FxAttachActorToObject@@UAE_NHH@Z",
       "source": "src/rebuild/render/Campfire_FxAttachActorToObject.cpp",
       "kind": "function",
       "flags": [

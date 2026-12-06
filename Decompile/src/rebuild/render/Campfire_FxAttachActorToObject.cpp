@@ -6,7 +6,30 @@
 
 #include "rebuild/render/Campfire_FxAttachActorToObject.h"
 
+/* Returns the FX node type name. */
+const char *Campfire_FxAttachActorToObject::vfunc_01()
+{
+    return "AttachActorToObject";
+}
+
+/* Returns false taking 1 int argument. */
+bool Campfire_FxAttachActorToObject::vfunc_02(int)
+{
+    return false;
+}
+
 /* No-op virtual method taking 1 int argument. */
 void Campfire_FxAttachActorToObject::vfunc_03(int)
 {
+}
+
+/* No-op virtual method taking 1 int argument. */
+void Campfire_FxAttachActorToObject::vfunc_04(int)
+{
+}
+
+/* Returns false taking 2 int arguments. */
+bool Campfire_FxAttachActorToObject::vfunc_07(int, int)
+{
+    return false;
 }
