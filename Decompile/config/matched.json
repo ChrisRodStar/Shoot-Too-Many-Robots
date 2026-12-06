@@ -4745,6 +4745,20 @@
       }
     },
     {
+      "address": "0x005818a0",
+      "size": 8,
+      "symbol": "?vfunc_27@NutPickup@@UAEHH@Z",
+      "source": "src/rebuild/game/NutPickup.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/NutPickup.cpp"
+    },
+    {
       "address": "0x005869f0",
       "size": 30,
       "symbol": "?vfunc_00@RobotDeathEffectLoadBalancingComponent@@UAEPAXI@Z",
