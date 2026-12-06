@@ -9806,6 +9806,20 @@
       "unit": "game/NXU_userNotify.cpp"
     },
     {
+      "address": "0x00776a10",
+      "size": 1,
+      "symbol": "?vfunc_02@SimpleUpdateJob@@UAEXXZ",
+      "source": "src/rebuild/game/SimpleUpdateJob.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/SimpleUpdateJob.cpp"
+    },
+    {
       "address": "0x0077f1f0",
       "size": 30,
       "symbol": "?vfunc_00@MemoryAllocator@@UAEPAXI@Z",
