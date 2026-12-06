@@ -4737,6 +4737,20 @@
       "unit": "game/robots/ThrownByRobot.cpp"
     },
     {
+      "address": "0x00589130",
+      "size": 3,
+      "symbol": "?vfunc_02@Melee@@UAEXH@Z",
+      "source": "src/rebuild/game/Melee.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/Melee.cpp"
+    },
+    {
       "address": "0x00589180",
       "size": 28,
       "symbol": "?vfunc_02@BodySlamHang@@UAEXH@Z",
