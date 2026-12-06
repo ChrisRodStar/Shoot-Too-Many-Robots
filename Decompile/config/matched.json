@@ -5378,9 +5378,107 @@
       "unit": "game/robots/Campfire_FxSpawnRobot.cpp"
     },
     {
+      "address": "0x005b67a0",
+      "size": 6,
+      "symbol": "?vfunc_01@Campfire_FxCameraController@@UAEPBDXZ",
+      "source": "src/rebuild/render/Campfire_FxCameraController.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Campfire_FxCameraController.cpp"
+    },
+    {
       "address": "0x005b6a00",
       "size": 3,
       "symbol": "?vfunc_04@Campfire_FxCameraController@@UAEXH@Z",
+      "source": "src/rebuild/render/Campfire_FxCameraController.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Campfire_FxCameraController.cpp"
+    },
+    {
+      "address": "0x005b6a80",
+      "size": 5,
+      "symbol": "?vfunc_07@Campfire_FxCameraController@@UAE_NHH@Z",
+      "source": "src/rebuild/render/Campfire_FxCameraController.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Campfire_FxCameraController.cpp"
+    },
+    {
+      "address": "0x005b6a90",
+      "size": 3,
+      "symbol": "?vfunc_09@Campfire_FxCameraController@@UAEXH@Z",
+      "source": "src/rebuild/render/Campfire_FxCameraController.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Campfire_FxCameraController.cpp"
+    },
+    {
+      "address": "0x005b6aa0",
+      "size": 3,
+      "symbol": "?vfunc_10@Campfire_FxCameraController@@UAEXH@Z",
+      "source": "src/rebuild/render/Campfire_FxCameraController.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Campfire_FxCameraController.cpp"
+    },
+    {
+      "address": "0x005b6ab0",
+      "size": 3,
+      "symbol": "?vfunc_11@Campfire_FxCameraController@@UAEXH@Z",
+      "source": "src/rebuild/render/Campfire_FxCameraController.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Campfire_FxCameraController.cpp"
+    },
+    {
+      "address": "0x005b6ac0",
+      "size": 3,
+      "symbol": "?vfunc_12@Campfire_FxCameraController@@UAEXH@Z",
+      "source": "src/rebuild/render/Campfire_FxCameraController.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Campfire_FxCameraController.cpp"
+    },
+    {
+      "address": "0x005b7870",
+      "size": 7,
+      "symbol": "?vfunc_15@Campfire_FxCameraController@@UAE_NXZ",
       "source": "src/rebuild/render/Campfire_FxCameraController.cpp",
       "kind": "function",
       "flags": [
