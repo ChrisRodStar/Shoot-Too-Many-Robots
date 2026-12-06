@@ -6,10 +6,26 @@
 
 #include "rebuild/render/Campfire_FxColorCorrection.h"
 
+#include <string.h>
+
 /* Returns the FX node type name. */
 const char *Campfire_FxColorCorrection::vfunc_01()
 {
     return "ColorCorrection";
+}
+
+/* Applies the color correction selected by the node's property name. */
+bool Campfire_FxColorCorrection::vfunc_02(const char *name)
+{
+    if (strcmp(m_nameProperty.GetName(), name) == 0) {
+        updateColorCorrection();
+        return true;
+    }
+    if (PropertyNameEquals(&m_valueProperty, name)) {
+        applyColorCorrection();
+        return true;
+    }
+    return false;
 }
 
 /* Applies color correction settings. */
@@ -21,6 +37,12 @@ void Campfire_FxColorCorrection::vfunc_03(int)
 /* No-op virtual method taking 1 int argument. */
 void Campfire_FxColorCorrection::vfunc_04(int)
 {
+}
+
+/* Updates the color correction from the node's property values. */
+void Campfire_FxColorCorrection::vfunc_05()
+{
+    updateColorCorrection();
 }
 
 /* No-op virtual method taking 0 arguments. */

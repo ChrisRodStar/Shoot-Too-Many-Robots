@@ -6073,6 +6073,26 @@
       "unit": "render/Campfire_FxColorCorrection.cpp"
     },
     {
+      "address": "0x005bc3a0",
+      "size": 115,
+      "symbol": "?vfunc_02@Campfire_FxColorCorrection@@UAE_NPBD@Z",
+      "source": "src/rebuild/render/Campfire_FxColorCorrection.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Campfire_FxColorCorrection.cpp",
+      "relocations": {
+        "?updateColorCorrection@Campfire_FxColorCorrection@@QAEXXZ": "0x005bc1c0",
+        "?applyColorCorrection@Campfire_FxColorCorrection@@QAEXXZ": "0x005bc2b0",
+        "?GetName@IntegerProperty@@QAEPBDXZ": "0x0078ce70",
+        "?PropertyNameEquals@@YA_NPAVIntegerProperty@@PBD@Z": "0x005b7820"
+      }
+    },
+    {
       "address": "0x005bc420",
       "size": 8,
       "symbol": "?vfunc_03@Campfire_FxColorCorrection@@UAEXH@Z",
@@ -6087,6 +6107,23 @@
       "unit": "render/Campfire_FxColorCorrection.cpp",
       "relocations": {
         "?applyColorCorrection@Campfire_FxColorCorrection@@QAEXXZ": "0x005bc2b0"
+      }
+    },
+    {
+      "address": "0x005bc430",
+      "size": 6,
+      "symbol": "?vfunc_05@Campfire_FxColorCorrection@@UAEXXZ",
+      "source": "src/rebuild/render/Campfire_FxColorCorrection.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Campfire_FxColorCorrection.cpp",
+      "relocations": {
+        "?updateColorCorrection@Campfire_FxColorCorrection@@QAEXXZ": "0x005bc1c0"
       }
     },
     {

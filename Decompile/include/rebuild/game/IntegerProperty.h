@@ -1,15 +1,28 @@
 #pragma once
 
-/* IntegerProperty: a destructible object.
+/* IntegerProperty: a destructible property object.
  *
  * RTTI evidence: a 1-slot vtable whose slot 0 is IntegerProperty::vfunc_00,
  * the scalar deleting destructor.
  *
  * Proven body: vfunc_00 calls the class destructor, then frees this when
  * flags & 1.
+ *
+ * Layout evidence:
+ *   destructor  0x0078cdf0 unlinks the object and restores its base vtable
+ *   GetName     0x0078ce70 returns the property name string
+ *   size        0x28, from the two adjacent properties at +0x14 and +0x3c
+ *               in Campfire_FxColorCorrection
  */
 class IntegerProperty {
 public:
     virtual ~IntegerProperty();
     virtual void *vfunc_00(unsigned int flags);
+
+    const char *GetName();
+
+    unsigned char m_unknown_004[0x24];         /* +0x004..+0x027 */
 };
+
+/* Compares a property's name against a string (0x005b7820). */
+bool PropertyNameEquals(IntegerProperty *prop, const char *name);
