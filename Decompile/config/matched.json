@@ -8021,6 +8021,20 @@
       }
     },
     {
+      "address": "0x006f1510",
+      "size": 14,
+      "symbol": "?vfunc_01@logic_error@@UAEPBDXZ",
+      "source": "src/rebuild/game/logic_error.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/logic_error.cpp"
+    },
+    {
       "address": "0x006f4cf0",
       "size": 3,
       "symbol": "?vfunc_127@BrownTown@@QAEXHHHHHH@Z",
