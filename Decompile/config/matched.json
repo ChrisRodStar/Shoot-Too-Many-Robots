@@ -4751,6 +4751,20 @@
       "unit": "game/Melee.cpp"
     },
     {
+      "address": "0x00589140",
+      "size": 5,
+      "symbol": "?vfunc_03@Melee@@UAE_NH@Z",
+      "source": "src/rebuild/game/Melee.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/Melee.cpp"
+    },
+    {
       "address": "0x00589180",
       "size": 28,
       "symbol": "?vfunc_02@BodySlamHang@@UAEXH@Z",

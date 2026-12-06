@@ -11,3 +11,10 @@ void Melee::vfunc_02(int param1)
 {
     (void)param1;
 }
+
+/* Melee state remains active. */
+bool Melee::vfunc_03(int param1)
+{
+    (void)param1;
+    return true;
+}
