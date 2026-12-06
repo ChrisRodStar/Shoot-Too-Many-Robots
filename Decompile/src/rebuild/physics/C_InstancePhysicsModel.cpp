@@ -6,6 +6,18 @@
 
 #include "rebuild/physics/C_InstancePhysicsModel.h"
 
+extern "C" void opDelete(void *p);
+
+/* Scalar deleting destructor. */
+void *C_InstancePhysicsModel::vfunc_00(unsigned char flags)
+{
+    this->C_InstancePhysicsModel::~C_InstancePhysicsModel();
+    if (flags & 1) {
+        opDelete(this);
+    }
+    return this;
+}
+
 /* Returns physics model element-type constant. */
 int C_InstancePhysicsModel::vfunc_01()
 {
