@@ -11302,6 +11302,23 @@
       }
     },
     {
+      "address": "0x008c8970",
+      "size": 11,
+      "symbol": "?vfunc_02@NxPulleyJointDesc@@UAEHXZ",
+      "source": "src/rebuild/physics/NxPulleyJointDesc.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "physics/NxPulleyJointDesc.cpp",
+      "relocations": {
+        "?checkValid@NxPulleyJointDesc@@QAEIXZ": "0x008c8900"
+      }
+    },
+    {
       "address": "0x008c8c60",
       "size": 11,
       "symbol": "?vfunc_02@NxRevoluteJointDesc@@UAE_NXZ",
