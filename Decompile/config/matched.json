@@ -9132,6 +9132,23 @@
       }
     },
     {
+      "address": "0x00740c90",
+      "size": 11,
+      "symbol": "?vfunc_02@NxHeightFieldShapeDesc@@UAEHXZ",
+      "source": "src/rebuild/physics/NxHeightFieldShapeDesc.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "physics/NxHeightFieldShapeDesc.cpp",
+      "relocations": {
+        "?checkValid@NxHeightFieldShapeDesc@@QAEIXZ": "0x00740bc0"
+      }
+    },
+    {
       "address": "0x00742b80",
       "size": 27,
       "symbol": "?vfunc_01@AwardAchievementJob@@QAEHXZ",
