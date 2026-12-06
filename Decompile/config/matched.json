@@ -4765,6 +4765,24 @@
       "unit": "game/Incapacitated.cpp"
     },
     {
+      "address": "0x00589ab0",
+      "size": 37,
+      "symbol": "?vfunc_06@ThrownByRobot@@UAEPAXPAXHH@Z",
+      "source": "src/rebuild/game/robots/ThrownByRobot.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/robots/ThrownByRobot.cpp",
+      "relocations": {
+        "g_thrownByRobotEngine": "0x00af2418",
+        "?FUN_007329c0@ThrownByRobotSubsystem@@QAEPAUThrownByRobotQueryResult@@XZ": "0x007329c0"
+      }
+    },
+    {
       "address": "0x0058a530",
       "size": 37,
       "symbol": "?vfunc_06@Incapacitated@@UAEPAXPAXHH@Z",
