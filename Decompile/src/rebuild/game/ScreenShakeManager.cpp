@@ -11,3 +11,9 @@ void ScreenShakeManager::vfunc_01()
 {
     m_enabled = true;
 }
+
+/* Disables screen shake processing. */
+void ScreenShakeManager::vfunc_02()
+{
+    m_enabled = false;
+}
