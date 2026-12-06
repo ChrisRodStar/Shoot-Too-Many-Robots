@@ -6254,6 +6254,40 @@
       }
     },
     {
+      "address": "0x005bd0a0",
+      "size": 6,
+      "symbol": "?vfunc_05@Campfire_FxFog@@UAEXXZ",
+      "source": "src/rebuild/render/Campfire_FxFog.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Campfire_FxFog.cpp",
+      "relocations": {
+        "?applyFog@Campfire_FxFog@@QAEXXZ": "0x005bccf0"
+      }
+    },
+    {
+      "address": "0x005bd0b0",
+      "size": 6,
+      "symbol": "?vfunc_06@Campfire_FxFog@@UAEXXZ",
+      "source": "src/rebuild/render/Campfire_FxFog.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Campfire_FxFog.cpp",
+      "relocations": {
+        "?applyFog@Campfire_FxFog@@QAEXXZ": "0x005bccf0"
+      }
+    },
+    {
       "address": "0x005bf530",
       "size": 6,
       "symbol": "?vfunc_01@Campfire_FxParticulateAccumulation@@UAEPBDXZ",

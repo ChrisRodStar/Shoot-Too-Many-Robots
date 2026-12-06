@@ -30,6 +30,18 @@ void Campfire_FxFog::vfunc_04(int)
 {
 }
 
+/* Applies fog settings. */
+void Campfire_FxFog::vfunc_05()
+{
+    applyFog();
+}
+
+/* Applies fog settings. */
+void Campfire_FxFog::vfunc_06()
+{
+    applyFog();
+}
+
 /* Returns false taking 2 int arguments. */
 bool Campfire_FxFog::vfunc_07(int, int)
 {
