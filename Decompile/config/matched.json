@@ -5191,6 +5191,20 @@
       "unit": "platform/XInputDeviceEnumerator.cpp"
     },
     {
+      "address": "0x005cae20",
+      "size": 1,
+      "symbol": "?vfunc_05@PCPlatformContent@@UAEXXZ",
+      "source": "src/rebuild/game/PCPlatformContent.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/PCPlatformContent.cpp"
+    },
+    {
       "address": "0x005cb2c0",
       "size": 30,
       "symbol": "?vfunc_00@ImplPlatformContent@@UAEPAXI@Z",
