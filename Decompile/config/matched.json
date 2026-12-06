@@ -1985,6 +1985,20 @@
       }
     },
     {
+      "address": "0x004deda0",
+      "size": 5,
+      "symbol": "?vfunc_04@GameComponent@@UAEXXZ",
+      "source": "src/rebuild/game/GameComponent.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/GameComponent.cpp"
+    },
+    {
       "address": "0x004e66b0",
       "size": 30,
       "symbol": "?vfunc_00@ObjectiveType@@UAEPAXI@Z",
@@ -3799,6 +3813,23 @@
       }
     },
     {
+      "address": "0x0055a710",
+      "size": 7,
+      "symbol": "?vfunc_23@GameComponent@@UAEMXZ",
+      "source": "src/rebuild/game/GameComponent.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/GameComponent.cpp",
+      "relocations": {
+        "__real@3dcccccd": "0x009e2300"
+      }
+    },
+    {
       "address": "0x0055abb0",
       "size": 27,
       "symbol": "?vfunc_02@RobotBehaviorBlimp@@UAEXF@Z",
@@ -5022,6 +5053,20 @@
         "??1MovementStateManager@@UAE@XZ": "0x0058a930",
         "opDelete": "0x00821090"
       }
+    },
+    {
+      "address": "0x00591290",
+      "size": 3,
+      "symbol": "?vfunc_16@GameComponent@@UAEXHHHHHHH@Z",
+      "source": "src/rebuild/game/GameComponent.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/GameComponent.cpp"
     },
     {
       "address": "0x0059c850",
