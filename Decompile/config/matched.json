@@ -11335,6 +11335,24 @@
       }
     },
     {
+      "address": "0x008e0de0",
+      "size": 30,
+      "symbol": "?vfunc_00@C_Triangles@@UAEPAXE@Z",
+      "source": "src/rebuild/physics/C_Triangles.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "physics/C_Triangles.cpp",
+      "relocations": {
+        "??1C_Triangles@@UAE@XZ": "0x008e0d00",
+        "opDelete": "0x00821090"
+      }
+    },
+    {
       "address": "0x008e0f90",
       "size": 30,
       "symbol": "?vfunc_00@C_Mesh@@UAEPAXE@Z",
