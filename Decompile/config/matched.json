@@ -4709,6 +4709,20 @@
       }
     },
     {
+      "address": "0x00588ca0",
+      "size": 3,
+      "symbol": "?vfunc_02@ThrownByRobot@@UAEXH@Z",
+      "source": "src/rebuild/game/robots/ThrownByRobot.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/robots/ThrownByRobot.cpp"
+    },
+    {
       "address": "0x00589270",
       "size": 3,
       "symbol": "?vfunc_02@Incapacitated@@UAEXH@Z",
