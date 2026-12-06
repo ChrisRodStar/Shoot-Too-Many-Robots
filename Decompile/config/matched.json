@@ -5364,6 +5364,20 @@
       "unit": "game/robots/Campfire_FxSpawnRobot.cpp"
     },
     {
+      "address": "0x005bb200",
+      "size": 3,
+      "symbol": "?vfunc_03@Campfire_FxAttachActorToObject@@UAEXH@Z",
+      "source": "src/rebuild/render/Campfire_FxAttachActorToObject.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Campfire_FxAttachActorToObject.cpp"
+    },
+    {
       "address": "0x005bb760",
       "size": 3,
       "symbol": "?vfunc_04@Campfire_FxAnimationController@@UAEXH@Z",
