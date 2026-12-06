@@ -4944,6 +4944,23 @@
       "unit": "game/SaveGameLeaderboardData.cpp"
     },
     {
+      "address": "0x0057f0a0",
+      "size": 16,
+      "symbol": "?vfunc_16@ChangeLevelEventComponent@@UAEXXZ",
+      "source": "src/rebuild/game/ChangeLevelEventComponent.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/ChangeLevelEventComponent.cpp",
+      "relocations": {
+        "_g_changeLevelTime": "0x00ae0bc0"
+      }
+    },
+    {
       "address": "0x005818a0",
       "size": 8,
       "symbol": "?vfunc_27@NutPickup@@UAEHH@Z",
