@@ -2023,6 +2023,34 @@
       "unit": "game/SaveGameSlot.cpp"
     },
     {
+      "address": "0x0049edc0",
+      "size": 6,
+      "symbol": "?vfunc_03@SaveGameSlot@@UAEHXZ",
+      "source": "src/rebuild/game/SaveGameSlot.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/SaveGameSlot.cpp"
+    },
+    {
+      "address": "0x0049edd0",
+      "size": 6,
+      "symbol": "?vfunc_04@SaveGameSlot@@UAEHXZ",
+      "source": "src/rebuild/game/SaveGameSlot.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/SaveGameSlot.cpp"
+    },
+    {
       "address": "0x004da2a0",
       "size": 30,
       "symbol": "?vfunc_00@GUIScreen_Settings@@UAEPAXI@Z",
