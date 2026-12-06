@@ -11025,6 +11025,24 @@
       "unit": "physics/C_InstanceVisualScene.cpp"
     },
     {
+      "address": "0x008e0b40",
+      "size": 30,
+      "symbol": "?vfunc_00@C_Accessor@@UAEPAXE@Z",
+      "source": "src/rebuild/physics/C_Accessor.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "physics/C_Accessor.cpp",
+      "relocations": {
+        "??1C_Accessor@@UAE@XZ": "0x008e0a90",
+        "opDelete": "0x00821090"
+      }
+    },
+    {
       "address": "0x008fa250",
       "size": 113,
       "symbol": "?vfunc_63@PCSession@@QAEXXZ",

@@ -6,6 +6,18 @@
 
 #include "rebuild/physics/C_Accessor.h"
 
+extern "C" void opDelete(void *p);
+
+/* Scalar deleting destructor. */
+void *C_Accessor::vfunc_00(unsigned char flags)
+{
+    this->C_Accessor::~C_Accessor();
+    if (flags & 1) {
+        opDelete(this);
+    }
+    return this;
+}
+
 /* Returns accessor element-type constant. */
 int C_Accessor::vfunc_01()
 {
