@@ -11840,6 +11840,76 @@
       }
     },
     {
+      "address": "0x008fa950",
+      "size": 5,
+      "symbol": "?vfunc_05@PCCommerceManager@@UAE_NHHHH@Z",
+      "source": "src/rebuild/game/PCCommerceManager.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/PCCommerceManager.cpp"
+    },
+    {
+      "address": "0x008fa960",
+      "size": 5,
+      "symbol": "?vfunc_07@PCCommerceManager@@UAE_NHH@Z",
+      "source": "src/rebuild/game/PCCommerceManager.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/PCCommerceManager.cpp"
+    },
+    {
+      "address": "0x008fa970",
+      "size": 5,
+      "symbol": "?vfunc_08@PCCommerceManager@@UAE_NHHHHHHHHH@Z",
+      "source": "src/rebuild/game/PCCommerceManager.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/PCCommerceManager.cpp"
+    },
+    {
+      "address": "0x008fa980",
+      "size": 5,
+      "symbol": "?vfunc_13@PCCommerceManager@@UAE_NHHHHHHHHH@Z",
+      "source": "src/rebuild/game/PCCommerceManager.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/PCCommerceManager.cpp"
+    },
+    {
+      "address": "0x008fa990",
+      "size": 5,
+      "symbol": "?vfunc_14@PCCommerceManager@@UAE_NHHHHHHHHH@Z",
+      "source": "src/rebuild/game/PCCommerceManager.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/PCCommerceManager.cpp"
+    },
+    {
       "address": "0x008faa00",
       "size": 1,
       "symbol": "?vfunc_01@SteamProfiles@@UAEXXZ",
