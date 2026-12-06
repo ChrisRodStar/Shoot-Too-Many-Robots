@@ -11302,6 +11302,23 @@
       }
     },
     {
+      "address": "0x008c8c70",
+      "size": 11,
+      "symbol": "?vfunc_02@NxDistanceJointDesc@@UAEHXZ",
+      "source": "src/rebuild/physics/NxDistanceJointDesc.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "physics/NxDistanceJointDesc.cpp",
+      "relocations": {
+        "?checkValid@NxDistanceJointDesc@@QAEIXZ": "0x008c8840"
+      }
+    },
+    {
       "address": "0x008de8f0",
       "size": 6,
       "symbol": "?vfunc_01@C_Base@@UAEHXZ",
