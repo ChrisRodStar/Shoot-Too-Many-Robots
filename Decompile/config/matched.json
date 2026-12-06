@@ -9572,6 +9572,20 @@
       "unit": "game/Player.cpp"
     },
     {
+      "address": "0x00756040",
+      "size": 1,
+      "symbol": "?vfunc_02@SimpleFileReadJob@@UAEXXZ",
+      "source": "src/rebuild/game/SimpleFileReadJob.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/SimpleFileReadJob.cpp"
+    },
+    {
       "address": "0x007579e0",
       "size": 30,
       "symbol": "?vfunc_00@DependencyComponent@@UAEPAXI@Z",
