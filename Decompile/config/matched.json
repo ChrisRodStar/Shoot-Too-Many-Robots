@@ -6406,9 +6406,60 @@
       }
     },
     {
+      "address": "0x005bf7d0",
+      "size": 6,
+      "symbol": "?vfunc_05@Campfire_FxParticulateAccumulation@@UAEXXZ",
+      "source": "src/rebuild/render/Campfire_FxParticulateAccumulation.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Campfire_FxParticulateAccumulation.cpp",
+      "relocations": {
+        "?applyAccumulation@Campfire_FxParticulateAccumulation@@QAEXXZ": "0x005bf660"
+      }
+    },
+    {
+      "address": "0x005bf7e0",
+      "size": 6,
+      "symbol": "?vfunc_06@Campfire_FxParticulateAccumulation@@UAEXXZ",
+      "source": "src/rebuild/render/Campfire_FxParticulateAccumulation.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Campfire_FxParticulateAccumulation.cpp",
+      "relocations": {
+        "?applyAccumulation@Campfire_FxParticulateAccumulation@@QAEXXZ": "0x005bf660"
+      }
+    },
+    {
       "address": "0x005bf7f0",
       "size": 10,
       "symbol": "?vfunc_07@Campfire_FxParticulateAccumulation@@UAE_NHH@Z",
+      "source": "src/rebuild/render/Campfire_FxParticulateAccumulation.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Campfire_FxParticulateAccumulation.cpp",
+      "relocations": {
+        "?applyAccumulation@Campfire_FxParticulateAccumulation@@QAEXXZ": "0x005bf660"
+      }
+    },
+    {
+      "address": "0x005bf800",
+      "size": 6,
+      "symbol": "?vfunc_08@Campfire_FxParticulateAccumulation@@UAEXXZ",
       "source": "src/rebuild/render/Campfire_FxParticulateAccumulation.cpp",
       "kind": "function",
       "flags": [

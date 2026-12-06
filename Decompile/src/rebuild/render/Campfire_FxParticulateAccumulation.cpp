@@ -30,11 +30,29 @@ void Campfire_FxParticulateAccumulation::vfunc_04(int)
 {
 }
 
+/* Applies particulate accumulation settings. */
+void Campfire_FxParticulateAccumulation::vfunc_05()
+{
+    applyAccumulation();
+}
+
+/* Applies particulate accumulation settings. */
+void Campfire_FxParticulateAccumulation::vfunc_06()
+{
+    applyAccumulation();
+}
+
 /* Applies particulate accumulation settings and returns false. */
 bool Campfire_FxParticulateAccumulation::vfunc_07(int, int)
 {
     applyAccumulation();
     return false;
+}
+
+/* Applies particulate accumulation settings. */
+void Campfire_FxParticulateAccumulation::vfunc_08()
+{
+    applyAccumulation();
 }
 
 /* No-op virtual method taking 1 int argument. */
