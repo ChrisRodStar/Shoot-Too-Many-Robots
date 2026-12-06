@@ -10725,6 +10725,23 @@
       }
     },
     {
+      "address": "0x008c8360",
+      "size": 11,
+      "symbol": "?vfunc_02@NxCapsuleForceFieldShapeDesc@@UAEHXZ",
+      "source": "src/rebuild/physics/NxCapsuleForceFieldShapeDesc.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "physics/NxCapsuleForceFieldShapeDesc.cpp",
+      "relocations": {
+        "?checkValid@NxCapsuleForceFieldShapeDesc@@QAEIXZ": "0x008c82d0"
+      }
+    },
+    {
       "address": "0x008c8c60",
       "size": 11,
       "symbol": "?vfunc_02@NxRevoluteJointDesc@@UAE_NXZ",
