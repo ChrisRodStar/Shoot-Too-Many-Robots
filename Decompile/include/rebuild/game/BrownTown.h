@@ -379,6 +379,8 @@ struct BrownTownHud {
 struct BrownTownApp {
     unsigned char m_pad_000[0x29c];
     BrownTownHud *m_29c;                         /* +0x29c */
+    unsigned char m_pad_2a0[0x1c];
+    bool m_combatPaused;                         /* +0x2bc */
 
     void App_42adf0(void *sub, void *body, BrownTownParam4 p);       /* 0x0042adf0 */
     void App_42aee0(void *sub, int a, void *g, BrownTownParam4 p);   /* 0x0042aee0 */

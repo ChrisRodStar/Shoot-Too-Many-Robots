@@ -6389,6 +6389,210 @@
       }
     },
     {
+      "address": "0x005bf900",
+      "size": 6,
+      "symbol": "?vfunc_01@Campfire_FxPauseCombat@@UAEPBDXZ",
+      "source": "src/rebuild/render/Campfire_FxPauseCombat.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Campfire_FxPauseCombat.cpp",
+      "relocations": {
+        "_g_brownTownApp": "0x00ad9b58"
+      }
+    },
+    {
+      "address": "0x005bf910",
+      "size": 5,
+      "symbol": "?vfunc_02@Campfire_FxPauseCombat@@UAE_NH@Z",
+      "source": "src/rebuild/render/Campfire_FxPauseCombat.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Campfire_FxPauseCombat.cpp",
+      "relocations": {
+        "_g_brownTownApp": "0x00ad9b58"
+      }
+    },
+    {
+      "address": "0x005bf920",
+      "size": 21,
+      "symbol": "?vfunc_03@Campfire_FxPauseCombat@@UAEXH@Z",
+      "source": "src/rebuild/render/Campfire_FxPauseCombat.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Campfire_FxPauseCombat.cpp",
+      "relocations": {
+        "_g_brownTownApp": "0x00ad9b58"
+      }
+    },
+    {
+      "address": "0x005bf940",
+      "size": 3,
+      "symbol": "?vfunc_04@Campfire_FxPauseCombat@@UAEXH@Z",
+      "source": "src/rebuild/render/Campfire_FxPauseCombat.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Campfire_FxPauseCombat.cpp",
+      "relocations": {
+        "_g_brownTownApp": "0x00ad9b58"
+      }
+    },
+    {
+      "address": "0x005bf950",
+      "size": 18,
+      "symbol": "?vfunc_05@Campfire_FxPauseCombat@@UAEXXZ",
+      "source": "src/rebuild/render/Campfire_FxPauseCombat.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Campfire_FxPauseCombat.cpp",
+      "relocations": {
+        "_g_brownTownApp": "0x00ad9b58"
+      }
+    },
+    {
+      "address": "0x005bf970",
+      "size": 18,
+      "symbol": "?vfunc_06@Campfire_FxPauseCombat@@UAEXXZ",
+      "source": "src/rebuild/render/Campfire_FxPauseCombat.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Campfire_FxPauseCombat.cpp",
+      "relocations": {
+        "_g_brownTownApp": "0x00ad9b58"
+      }
+    },
+    {
+      "address": "0x005bf990",
+      "size": 5,
+      "symbol": "?vfunc_07@Campfire_FxPauseCombat@@UAE_NHH@Z",
+      "source": "src/rebuild/render/Campfire_FxPauseCombat.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Campfire_FxPauseCombat.cpp",
+      "relocations": {
+        "_g_brownTownApp": "0x00ad9b58"
+      }
+    },
+    {
+      "address": "0x005bf9a0",
+      "size": 1,
+      "symbol": "?vfunc_08@Campfire_FxPauseCombat@@UAEXXZ",
+      "source": "src/rebuild/render/Campfire_FxPauseCombat.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Campfire_FxPauseCombat.cpp",
+      "relocations": {
+        "_g_brownTownApp": "0x00ad9b58"
+      }
+    },
+    {
+      "address": "0x005bf9b0",
+      "size": 3,
+      "symbol": "?vfunc_09@Campfire_FxPauseCombat@@UAEXH@Z",
+      "source": "src/rebuild/render/Campfire_FxPauseCombat.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Campfire_FxPauseCombat.cpp",
+      "relocations": {
+        "_g_brownTownApp": "0x00ad9b58"
+      }
+    },
+    {
+      "address": "0x005bf9c0",
+      "size": 3,
+      "symbol": "?vfunc_10@Campfire_FxPauseCombat@@UAEXH@Z",
+      "source": "src/rebuild/render/Campfire_FxPauseCombat.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Campfire_FxPauseCombat.cpp",
+      "relocations": {
+        "_g_brownTownApp": "0x00ad9b58"
+      }
+    },
+    {
+      "address": "0x005bf9d0",
+      "size": 3,
+      "symbol": "?vfunc_11@Campfire_FxPauseCombat@@UAEXH@Z",
+      "source": "src/rebuild/render/Campfire_FxPauseCombat.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Campfire_FxPauseCombat.cpp",
+      "relocations": {
+        "_g_brownTownApp": "0x00ad9b58"
+      }
+    },
+    {
+      "address": "0x005bf9e0",
+      "size": 3,
+      "symbol": "?vfunc_12@Campfire_FxPauseCombat@@UAEXH@Z",
+      "source": "src/rebuild/render/Campfire_FxPauseCombat.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Campfire_FxPauseCombat.cpp",
+      "relocations": {
+        "_g_brownTownApp": "0x00ad9b58"
+      }
+    },
+    {
       "address": "0x005c5a20",
       "size": 3,
       "symbol": "?vfunc_21@RoomBossBaseComponent@@UAEXH@Z",
