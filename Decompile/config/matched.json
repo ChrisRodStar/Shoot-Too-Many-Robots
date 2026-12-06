@@ -4873,6 +4873,25 @@
       }
     },
     {
+      "address": "0x0058a320",
+      "size": 80,
+      "symbol": "?vfunc_06@Melee@@UAEPAUMeleeVec3@@PAU2@HH@Z",
+      "source": "src/rebuild/game/Melee.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/Melee.cpp",
+      "relocations": {
+        "g_meleeZeroVec": "0x00c0f124",
+        "g_meleeEngine": "0x00af2418",
+        "?FUN_007329c0@MeleeSubsystem@@QAEPAUMeleeQueryResult@@XZ": "0x007329c0"
+      }
+    },
+    {
       "address": "0x0058a530",
       "size": 37,
       "symbol": "?vfunc_06@Incapacitated@@UAEPAXPAXHH@Z",
