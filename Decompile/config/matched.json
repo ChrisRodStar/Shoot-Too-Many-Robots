@@ -9517,6 +9517,20 @@
       }
     },
     {
+      "address": "0x00759b20",
+      "size": 6,
+      "symbol": "?vfunc_01@IndirectMaterialParameter@@UAEHXZ",
+      "source": "src/rebuild/game/IndirectMaterialParameter.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/IndirectMaterialParameter.cpp"
+    },
+    {
       "address": "0x0075cdd0",
       "size": 30,
       "symbol": "?vfunc_02@Mesh@@UAEPAXI@Z",
