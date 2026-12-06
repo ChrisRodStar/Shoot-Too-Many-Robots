@@ -6678,6 +6678,34 @@
       }
     },
     {
+      "address": "0x005c0ca0",
+      "size": 6,
+      "symbol": "?vfunc_01@Campfire_FxSetActorStateBool@@UAEPBDXZ",
+      "source": "src/rebuild/render/Campfire_FxSetActorStateBool.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Campfire_FxSetActorStateBool.cpp"
+    },
+    {
+      "address": "0x005c0d60",
+      "size": 18,
+      "symbol": "?vfunc_17@Campfire_FxSetActorStateBool@@UAEXXZ",
+      "source": "src/rebuild/render/Campfire_FxSetActorStateBool.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Campfire_FxSetActorStateBool.cpp"
+    },
+    {
       "address": "0x005c5a20",
       "size": 3,
       "symbol": "?vfunc_21@RoomBossBaseComponent@@UAEXH@Z",
@@ -6690,6 +6718,132 @@
         "/IDecompile/include"
       ],
       "unit": "game/RoomBossBaseComponent.cpp"
+    },
+    {
+      "address": "0x005c7a70",
+      "size": 5,
+      "symbol": "?vfunc_02@Campfire_FxSetActorStateBool@@UAE_NH@Z",
+      "source": "src/rebuild/render/Campfire_FxSetActorStateBool.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Campfire_FxSetActorStateBool.cpp"
+    },
+    {
+      "address": "0x005c7a80",
+      "size": 3,
+      "symbol": "?vfunc_03@Campfire_FxSetActorStateBool@@UAEXH@Z",
+      "source": "src/rebuild/render/Campfire_FxSetActorStateBool.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Campfire_FxSetActorStateBool.cpp"
+    },
+    {
+      "address": "0x005c7a90",
+      "size": 3,
+      "symbol": "?vfunc_04@Campfire_FxSetActorStateBool@@UAEXH@Z",
+      "source": "src/rebuild/render/Campfire_FxSetActorStateBool.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Campfire_FxSetActorStateBool.cpp"
+    },
+    {
+      "address": "0x005c7b00",
+      "size": 5,
+      "symbol": "?vfunc_07@Campfire_FxSetActorStateBool@@UAE_NHH@Z",
+      "source": "src/rebuild/render/Campfire_FxSetActorStateBool.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Campfire_FxSetActorStateBool.cpp"
+    },
+    {
+      "address": "0x005c7b10",
+      "size": 1,
+      "symbol": "?vfunc_08@Campfire_FxSetActorStateBool@@UAEXXZ",
+      "source": "src/rebuild/render/Campfire_FxSetActorStateBool.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Campfire_FxSetActorStateBool.cpp"
+    },
+    {
+      "address": "0x005c7b20",
+      "size": 3,
+      "symbol": "?vfunc_09@Campfire_FxSetActorStateBool@@UAEXH@Z",
+      "source": "src/rebuild/render/Campfire_FxSetActorStateBool.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Campfire_FxSetActorStateBool.cpp"
+    },
+    {
+      "address": "0x005c7b30",
+      "size": 3,
+      "symbol": "?vfunc_10@Campfire_FxSetActorStateBool@@UAEXH@Z",
+      "source": "src/rebuild/render/Campfire_FxSetActorStateBool.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Campfire_FxSetActorStateBool.cpp"
+    },
+    {
+      "address": "0x005c7b40",
+      "size": 3,
+      "symbol": "?vfunc_11@Campfire_FxSetActorStateBool@@UAEXH@Z",
+      "source": "src/rebuild/render/Campfire_FxSetActorStateBool.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Campfire_FxSetActorStateBool.cpp"
+    },
+    {
+      "address": "0x005c7b50",
+      "size": 3,
+      "symbol": "?vfunc_12@Campfire_FxSetActorStateBool@@UAEXH@Z",
+      "source": "src/rebuild/render/Campfire_FxSetActorStateBool.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Campfire_FxSetActorStateBool.cpp"
     },
     {
       "address": "0x005c7d60",

@@ -1,0 +1,67 @@
+/* Rebuilt unit: render/Campfire_FxSetActorStateBool.cpp
+ *
+ * One translation unit per inferred original source file. Every function
+ * in this file is byte-verified against the retail image.
+ */
+
+#include "rebuild/render/Campfire_FxSetActorStateBool.h"
+
+/* Returns the FX node type name. */
+const char *Campfire_FxSetActorStateBool::vfunc_01()
+{
+    return "SetActorState";
+}
+
+/* Returns false taking 1 int argument. */
+bool Campfire_FxSetActorStateBool::vfunc_02(int)
+{
+    return false;
+}
+
+/* No-op virtual method taking 1 int argument. */
+void Campfire_FxSetActorStateBool::vfunc_03(int)
+{
+}
+
+/* No-op virtual method taking 1 int argument. */
+void Campfire_FxSetActorStateBool::vfunc_04(int)
+{
+}
+
+/* Returns false taking 2 int arguments. */
+bool Campfire_FxSetActorStateBool::vfunc_07(int, int)
+{
+    return false;
+}
+
+/* No-op virtual method taking 0 arguments. */
+void Campfire_FxSetActorStateBool::vfunc_08()
+{
+}
+
+/* No-op virtual method taking 1 int argument. */
+void Campfire_FxSetActorStateBool::vfunc_09(int)
+{
+}
+
+/* No-op virtual method taking 1 int argument. */
+void Campfire_FxSetActorStateBool::vfunc_10(int)
+{
+}
+
+/* No-op virtual method taking 1 int argument. */
+void Campfire_FxSetActorStateBool::vfunc_11(int)
+{
+}
+
+/* No-op virtual method taking 1 int argument. */
+void Campfire_FxSetActorStateBool::vfunc_12(int)
+{
+}
+
+/* Resets the state and clears pending. */
+void Campfire_FxSetActorStateBool::vfunc_17()
+{
+    m_state = 4;
+    m_pending = false;
+}
