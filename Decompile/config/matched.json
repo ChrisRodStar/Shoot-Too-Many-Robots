@@ -3306,6 +3306,20 @@
       }
     },
     {
+      "address": "0x0052aed0",
+      "size": 3,
+      "symbol": "?vfunc_05@RobotBehaviorShooter@@UAEXHHHHHHH@Z",
+      "source": "src/rebuild/game/robots/RobotBehaviorShooter.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/robots/RobotBehaviorShooter.cpp"
+    },
+    {
       "address": "0x0052ffa0",
       "size": 7,
       "symbol": "?vfunc_01@FatboyLimbControls@@UAEIXZ",
