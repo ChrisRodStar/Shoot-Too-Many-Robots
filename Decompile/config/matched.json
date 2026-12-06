@@ -4737,6 +4737,24 @@
       "unit": "game/Incapacitated.cpp"
     },
     {
+      "address": "0x0058a530",
+      "size": 37,
+      "symbol": "?vfunc_06@Incapacitated@@UAEPAXPAXHH@Z",
+      "source": "src/rebuild/game/Incapacitated.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/Incapacitated.cpp",
+      "relocations": {
+        "g_incapacitatedEngine": "0x00af2418",
+        "?FUN_007329c0@IncapacitatedSubsystem@@QAEPAUIncapacitatedQueryResult@@XZ": "0x007329c0"
+      }
+    },
+    {
       "address": "0x0058b590",
       "size": 5,
       "symbol": "?vfunc_10@RobotBehaviorBlimp@@UAE_NH@Z",
