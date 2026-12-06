@@ -12,3 +12,9 @@ float IPoseable::vfunc_08(int param1)
     (void)param1;
     return 0.0f;
 }
+
+/* Returns shared interface descriptor address. */
+void *IPoseable::vfunc_09()
+{
+    return &g_iposeable_acdff0;
+}

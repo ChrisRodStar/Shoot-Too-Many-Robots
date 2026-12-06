@@ -9031,6 +9031,23 @@
       "unit": "game/IPoseable.cpp"
     },
     {
+      "address": "0x00751ff0",
+      "size": 6,
+      "symbol": "?vfunc_09@IPoseable@@UAEPAXXZ",
+      "source": "src/rebuild/game/IPoseable.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/IPoseable.cpp",
+      "relocations": {
+        "g_iposeable_acdff0": "0x00acdff0"
+      }
+    },
+    {
       "address": "0x00752000",
       "size": 33,
       "symbol": "?vfunc_100@Character@@UAE?AUCharacterVec3@@XZ",
