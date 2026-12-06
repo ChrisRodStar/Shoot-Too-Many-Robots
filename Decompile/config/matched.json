@@ -5059,6 +5059,20 @@
       }
     },
     {
+      "address": "0x005a3270",
+      "size": 5,
+      "symbol": "?vfunc_08@ProgrammerLightControlComponent@@UAEXXZ",
+      "source": "src/rebuild/game/ProgrammerLightControlComponent.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/ProgrammerLightControlComponent.cpp"
+    },
+    {
       "address": "0x005a9b20",
       "size": 30,
       "symbol": "?vfunc_00@OilPoolConfig@@UAEPAXI@Z",
