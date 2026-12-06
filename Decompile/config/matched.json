@@ -10887,6 +10887,20 @@
       }
     },
     {
+      "address": "0x008a9050",
+      "size": 9,
+      "symbol": "?vfunc_01@NxEffectorDesc@@UAEXXZ",
+      "source": "src/rebuild/physics/NxEffectorDesc.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "physics/NxEffectorDesc.cpp"
+    },
+    {
       "address": "0x008a92a0",
       "size": 6,
       "symbol": "?vfunc_01@NxFixedJointDesc@@UAEXXZ",
