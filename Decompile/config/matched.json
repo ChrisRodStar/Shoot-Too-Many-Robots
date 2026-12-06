@@ -6855,6 +6855,141 @@
       }
     },
     {
+      "address": "0x005bfa70",
+      "size": 6,
+      "symbol": "?vfunc_01@Campfire_FxPlaySoundEffect@@UAEPBDXZ",
+      "source": "src/rebuild/render/Campfire_FxPlaySoundEffect.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Campfire_FxPlaySoundEffect.cpp"
+    },
+    {
+      "address": "0x005bfa80",
+      "size": 3,
+      "symbol": "?vfunc_04@Campfire_FxPlaySoundEffect@@UAEXH@Z",
+      "source": "src/rebuild/render/Campfire_FxPlaySoundEffect.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Campfire_FxPlaySoundEffect.cpp"
+    },
+    {
+      "address": "0x005bfa90",
+      "size": 5,
+      "symbol": "?vfunc_07@Campfire_FxPlaySoundEffect@@UAE_NHH@Z",
+      "source": "src/rebuild/render/Campfire_FxPlaySoundEffect.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Campfire_FxPlaySoundEffect.cpp"
+    },
+    {
+      "address": "0x005bfaa0",
+      "size": 1,
+      "symbol": "?vfunc_08@Campfire_FxPlaySoundEffect@@UAEXXZ",
+      "source": "src/rebuild/render/Campfire_FxPlaySoundEffect.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Campfire_FxPlaySoundEffect.cpp"
+    },
+    {
+      "address": "0x005bfab0",
+      "size": 3,
+      "symbol": "?vfunc_10@Campfire_FxPlaySoundEffect@@UAEXH@Z",
+      "source": "src/rebuild/render/Campfire_FxPlaySoundEffect.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Campfire_FxPlaySoundEffect.cpp"
+    },
+    {
+      "address": "0x005bfac0",
+      "size": 3,
+      "symbol": "?vfunc_11@Campfire_FxPlaySoundEffect@@UAEXH@Z",
+      "source": "src/rebuild/render/Campfire_FxPlaySoundEffect.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Campfire_FxPlaySoundEffect.cpp"
+    },
+    {
+      "address": "0x005bfad0",
+      "size": 3,
+      "symbol": "?vfunc_12@Campfire_FxPlaySoundEffect@@UAEXH@Z",
+      "source": "src/rebuild/render/Campfire_FxPlaySoundEffect.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Campfire_FxPlaySoundEffect.cpp"
+    },
+    {
+      "address": "0x005bfc30",
+      "size": 35,
+      "symbol": "?vfunc_06@Campfire_FxPlaySoundEffect@@UAEXXZ",
+      "source": "src/rebuild/render/Campfire_FxPlaySoundEffect.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Campfire_FxPlaySoundEffect.cpp",
+      "relocations": {
+        "?GetBool@IntegerProperty@@QAE_N_N@Z": "0x0078d9c0",
+        "?stop@SoundEvent@@QAEX_N@Z": "0x00722840"
+      }
+    },
+    {
+      "address": "0x005c00e0",
+      "size": 95,
+      "symbol": "?vfunc_03@Campfire_FxPlaySoundEffect@@UAEXH@Z",
+      "source": "src/rebuild/render/Campfire_FxPlaySoundEffect.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Campfire_FxPlaySoundEffect.cpp",
+      "relocations": {
+        "?get3DAttributes@Campfire_FxPlaySoundEffect@@QAE_NPAM0@Z": "0x005bff90",
+        "?setMuted@SoundEvent@@QAEX_N@Z": "0x007228f0",
+        "?set3DAttributes@SoundEvent@@QAEXPBM0@Z": "0x00722630"
+      }
+    },
+    {
       "address": "0x005c0310",
       "size": 6,
       "symbol": "?vfunc_01@Campfire_FxPrecipitation@@UAEPBDXZ",

@@ -13,6 +13,8 @@
  *   GetName     0x0078ce70 returns the property name string
  *   IsSet       0x0078ce50 reports whether a value is present
  *   GetInt      0x0078d980 returns the integer value or a fallback
+ *   GetBool     0x0078d9c0 returns whether the integer value is above zero,
+ *               or a fallback when absent
  *   size        0x28, from the two adjacent properties at +0x14 and +0x3c
  *               in Campfire_FxColorCorrection
  */
@@ -24,6 +26,7 @@ public:
     const char *GetName();
     bool IsSet();
     int GetInt(int fallback);
+    bool GetBool(bool fallback);
 
     unsigned char m_unknown_004[0x24];         /* +0x004..+0x027 */
 };
