@@ -4790,6 +4790,20 @@
       }
     },
     {
+      "address": "0x00570440",
+      "size": 3,
+      "symbol": "?vfunc_03@SaveGameLeaderboardData@@UAEHXZ",
+      "source": "src/rebuild/game/SaveGameLeaderboardData.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/SaveGameLeaderboardData.cpp"
+    },
+    {
       "address": "0x005818a0",
       "size": 8,
       "symbol": "?vfunc_27@NutPickup@@UAEHH@Z",
