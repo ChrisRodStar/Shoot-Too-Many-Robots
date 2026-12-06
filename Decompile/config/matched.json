@@ -858,6 +858,24 @@
       "unit": "game/SomervilleGameApp.cpp"
     },
     {
+      "address": "0x0044c340",
+      "size": 30,
+      "symbol": "?vfunc_00@EffectSettings@@UAEPAXE@Z",
+      "source": "src/rebuild/game/settings/EffectSettings.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/settings/EffectSettings.cpp",
+      "relocations": {
+        "??1EffectSettings@@UAE@XZ": "0x0044c2d0",
+        "opDelete": "0x00821090"
+      }
+    },
+    {
       "address": "0x00477080",
       "size": 30,
       "symbol": "?vfunc_00@AttachedLightSettings@@UAEPAXE@Z",
