@@ -11910,6 +11910,23 @@
       }
     },
     {
+      "address": "0x0089b220",
+      "size": 15,
+      "symbol": "?vfunc_21@FxParticleComponent@@UAEXH@Z",
+      "source": "src/rebuild/render/FxParticleComponent.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/FxParticleComponent.cpp",
+      "relocations": {
+        "?fxHelper@FxParticleComponent@@QAEXHH@Z": "0x0089b110"
+      }
+    },
+    {
       "address": "0x008a9050",
       "size": 9,
       "symbol": "?vfunc_01@NxEffectorDesc@@UAEXXZ",
