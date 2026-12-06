@@ -9500,6 +9500,48 @@
       }
     },
     {
+      "address": "0x00763590",
+      "size": 4,
+      "symbol": "?vfunc_09@DirectionalLightComponent@@UAEPAXXZ",
+      "source": "src/rebuild/render/DirectionalLightComponent.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/DirectionalLightComponent.cpp"
+    },
+    {
+      "address": "0x007635a0",
+      "size": 7,
+      "symbol": "?vfunc_10@DirectionalLightComponent@@UAEPAXXZ",
+      "source": "src/rebuild/render/DirectionalLightComponent.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/DirectionalLightComponent.cpp"
+    },
+    {
+      "address": "0x007635b0",
+      "size": 7,
+      "symbol": "?vfunc_11@DirectionalLightComponent@@UAEPAXXZ",
+      "source": "src/rebuild/render/DirectionalLightComponent.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/DirectionalLightComponent.cpp"
+    },
+    {
       "address": "0x00763ef0",
       "size": 39,
       "symbol": "??_GBaseAchievement@@UAEPAXI@Z",
