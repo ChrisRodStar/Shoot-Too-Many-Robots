@@ -7362,6 +7362,20 @@
       }
     },
     {
+      "address": "0x00614900",
+      "size": 6,
+      "symbol": "?vfunc_01@C_Accessor@@UAEHXZ",
+      "source": "src/rebuild/physics/C_Accessor.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "physics/C_Accessor.cpp"
+    },
+    {
       "address": "0x0063c7d0",
       "size": 156,
       "symbol": "?CopyFromStream@GBufferedFile@@UAEHPAVGFile@@H@Z",
