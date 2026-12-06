@@ -4,9 +4,11 @@
  *
  * RTTI evidence: 15 vtable slots.
  * Provenance:
+ *   slot 1   vfunc_01  returns "AnimationController"
  *   slot 2   vfunc_02  returns false taking 1 int argument
  *   slot 4   vfunc_04  no-op taking 1 int argument
  *   slot 7   vfunc_07  returns false taking 2 int arguments
+ *   slot 8   vfunc_08  no-op taking 0 arguments
  *   slot 9   vfunc_09  no-op taking 1 int argument
  *   slot 10  vfunc_10  no-op taking 1 int argument
  *   slot 11  vfunc_11  no-op taking 1 int argument
@@ -15,7 +17,7 @@
 class Campfire_FxAnimationController {
 public:
     virtual ~Campfire_FxAnimationController();
-    virtual void vfunc_01();
+    virtual const char *vfunc_01();
     virtual bool vfunc_02(int param1);
     virtual void vfunc_03();
     virtual void vfunc_04(int param1);

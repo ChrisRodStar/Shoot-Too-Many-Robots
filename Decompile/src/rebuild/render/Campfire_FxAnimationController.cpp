@@ -6,6 +6,12 @@
 
 #include "rebuild/render/Campfire_FxAnimationController.h"
 
+/* Returns the FX node type name. */
+const char *Campfire_FxAnimationController::vfunc_01()
+{
+    return "AnimationController";
+}
+
 /* Returns false taking 1 int argument. */
 bool Campfire_FxAnimationController::vfunc_02(int)
 {
@@ -23,6 +29,11 @@ bool Campfire_FxAnimationController::vfunc_07(int, int)
     return false;
 }
 
+/* No-op virtual method taking 0 arguments. */
+void Campfire_FxAnimationController::vfunc_08()
+{
+}
+
 /* No-op virtual method taking 1 int argument. */
 void Campfire_FxAnimationController::vfunc_09(int)
 {
@@ -30,5 +41,15 @@ void Campfire_FxAnimationController::vfunc_09(int)
 
 /* No-op virtual method taking 1 int argument. */
 void Campfire_FxAnimationController::vfunc_10(int)
+{
+}
+
+/* No-op virtual method taking 1 int argument. */
+void Campfire_FxAnimationController::vfunc_11(int)
+{
+}
+
+/* No-op virtual method taking 1 int argument. */
+void Campfire_FxAnimationController::vfunc_12(int)
 {
 }
