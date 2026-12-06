@@ -4976,6 +4976,20 @@
       }
     },
     {
+      "address": "0x00588b40",
+      "size": 16,
+      "symbol": "?vfunc_05@MovementState@@UAEXPAUMovementStateSource@@@Z",
+      "source": "src/rebuild/game/MovementState.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/MovementState.cpp"
+    },
+    {
       "address": "0x00588ca0",
       "size": 3,
       "symbol": "?vfunc_02@ThrownByRobot@@UAEXH@Z",
