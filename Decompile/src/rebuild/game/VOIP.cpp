@@ -10,3 +10,14 @@
 void VOIP::vfunc_03()
 {
 }
+
+/* Returns 1. */
+int VOIP::vfunc_04(int)
+{
+    return 1;
+}
+
+/* No-op virtual method taking 9 dword arguments. */
+void VOIP::vfunc_13(int, int, int, int, int, int, int, int, int)
+{
+}

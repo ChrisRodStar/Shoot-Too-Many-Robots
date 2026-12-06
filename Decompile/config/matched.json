@@ -8378,6 +8378,20 @@
       "unit": "game/logic_error.cpp"
     },
     {
+      "address": "0x006f2c40",
+      "size": 3,
+      "symbol": "?vfunc_13@VOIP@@UAEXHHHHHHHHH@Z",
+      "source": "src/rebuild/game/VOIP.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/VOIP.cpp"
+    },
+    {
       "address": "0x006f4cf0",
       "size": 3,
       "symbol": "?vfunc_127@BrownTown@@QAEXHHHHHH@Z",
@@ -10028,6 +10042,20 @@
         "/IDecompile/include"
       ],
       "unit": "game/RenderDevice.cpp"
+    },
+    {
+      "address": "0x007699f0",
+      "size": 8,
+      "symbol": "?vfunc_04@VOIP@@UAEHH@Z",
+      "source": "src/rebuild/game/VOIP.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/VOIP.cpp"
     },
     {
       "address": "0x00769c10",
