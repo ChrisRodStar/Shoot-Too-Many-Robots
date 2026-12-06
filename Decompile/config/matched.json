@@ -9778,6 +9778,20 @@
       "unit": "game/RenderDevice.cpp"
     },
     {
+      "address": "0x00769c10",
+      "size": 1,
+      "symbol": "?vfunc_03@VOIP@@UAEXXZ",
+      "source": "src/rebuild/game/VOIP.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/VOIP.cpp"
+    },
+    {
       "address": "0x007760c0",
       "size": 5,
       "symbol": "?vfunc_01@PhysXOutputStream@@UAEHHHH@Z",
