@@ -8437,6 +8437,20 @@
       "unit": "game/ui/GUIScreenBase.cpp"
     },
     {
+      "address": "0x0071a930",
+      "size": 5,
+      "symbol": "?ClientKicked@GameInfo@@QAEXXZ",
+      "source": "src/rebuild/game/GameInfo.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/GameInfo.cpp"
+    },
+    {
       "address": "0x00722db0",
       "size": 5,
       "symbol": "?vfunc_01@ControllerVibrationManager@@UAEXXZ",
