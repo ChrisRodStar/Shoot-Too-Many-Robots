@@ -10,3 +10,9 @@ void ThrownByRobot::vfunc_02(int param1)
 {
     (void)param1;
 }
+
+bool ThrownByRobot::vfunc_03(int param1)
+{
+    (void)param1;
+    return true;
+}
