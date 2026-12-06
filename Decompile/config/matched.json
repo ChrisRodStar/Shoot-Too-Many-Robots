@@ -7121,6 +7121,43 @@
       "unit": "render/Campfire_FxSpawnSolFile.cpp"
     },
     {
+      "address": "0x005c1110",
+      "size": 82,
+      "symbol": "?vfunc_02@Campfire_FxSpawnSolFile@@UAE_NPBD@Z",
+      "source": "src/rebuild/render/Campfire_FxSpawnSolFile.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Campfire_FxSpawnSolFile.cpp",
+      "relocations": {
+        "?GetName@IntegerProperty@@QAEPBDXZ": "0x0078ce70"
+      }
+    },
+    {
+      "address": "0x005c1a60",
+      "size": 85,
+      "symbol": "?vfunc_05@Campfire_FxSpawnSolFile@@UAEXXZ",
+      "source": "src/rebuild/render/Campfire_FxSpawnSolFile.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Campfire_FxSpawnSolFile.cpp",
+      "relocations": {
+        "?spawnSolFile@Campfire_FxSpawnSolFile@@QAEXXZ": "0x005c19a0",
+        "?applySpawn@Campfire_FxSpawnSolFile@@QAEXXZ": "0x005c1520",
+        "?IsSet@IntegerProperty@@QAE_NXZ": "0x0078ce50",
+        "?GetInt@IntegerProperty@@QAEHH@Z": "0x0078d980"
+      }
+    },
+    {
       "address": "0x005c1ac0",
       "size": 6,
       "symbol": "?vfunc_06@Campfire_FxSpawnSolFile@@UAEXXZ",

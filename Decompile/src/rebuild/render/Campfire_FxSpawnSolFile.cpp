@@ -6,10 +6,22 @@
 
 #include "rebuild/render/Campfire_FxSpawnSolFile.h"
 
+#include <string.h>
+
 /* Returns the FX node type name. */
 const char *Campfire_FxSpawnSolFile::vfunc_01()
 {
     return "SpawnSolFile";
+}
+
+/* Applies the spawn when the configured property name matches. */
+bool Campfire_FxSpawnSolFile::vfunc_02(const char *name)
+{
+    if (strcmp(m_valueProperty.GetName(), name) == 0) {
+        vfunc_14(0);
+        return true;
+    }
+    return false;
 }
 
 /* No-op virtual method taking 1 int argument. */
@@ -20,6 +32,28 @@ void Campfire_FxSpawnSolFile::vfunc_03(int)
 /* No-op virtual method taking 1 int argument. */
 void Campfire_FxSpawnSolFile::vfunc_04(int)
 {
+}
+
+/* Validates the target and properties before applying the spawn. */
+void Campfire_FxSpawnSolFile::vfunc_05()
+{
+    spawnSolFile();
+    if (m_unknown_154 == 0) {
+        return;
+    }
+    if (!m_unknown_08cProperty.IsSet()) {
+        return;
+    }
+    if (!m_valueProperty.IsSet()) {
+        return;
+    }
+    if (!m_unknown_064Property.IsSet()) {
+        return;
+    }
+    if (m_unknown_064Property.GetInt(0) > 0xeu) {
+        return;
+    }
+    applySpawn();
 }
 
 /* Spawns the configured Sol file. */
