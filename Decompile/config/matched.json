@@ -6094,6 +6094,141 @@
       }
     },
     {
+      "address": "0x005bf530",
+      "size": 6,
+      "symbol": "?vfunc_01@Campfire_FxParticulateAccumulation@@UAEPBDXZ",
+      "source": "src/rebuild/render/Campfire_FxParticulateAccumulation.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Campfire_FxParticulateAccumulation.cpp"
+    },
+    {
+      "address": "0x005bf540",
+      "size": 3,
+      "symbol": "?vfunc_04@Campfire_FxParticulateAccumulation@@UAEXH@Z",
+      "source": "src/rebuild/render/Campfire_FxParticulateAccumulation.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Campfire_FxParticulateAccumulation.cpp"
+    },
+    {
+      "address": "0x005bf550",
+      "size": 3,
+      "symbol": "?vfunc_09@Campfire_FxParticulateAccumulation@@UAEXH@Z",
+      "source": "src/rebuild/render/Campfire_FxParticulateAccumulation.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Campfire_FxParticulateAccumulation.cpp"
+    },
+    {
+      "address": "0x005bf560",
+      "size": 3,
+      "symbol": "?vfunc_10@Campfire_FxParticulateAccumulation@@UAEXH@Z",
+      "source": "src/rebuild/render/Campfire_FxParticulateAccumulation.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Campfire_FxParticulateAccumulation.cpp"
+    },
+    {
+      "address": "0x005bf570",
+      "size": 3,
+      "symbol": "?vfunc_11@Campfire_FxParticulateAccumulation@@UAEXH@Z",
+      "source": "src/rebuild/render/Campfire_FxParticulateAccumulation.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Campfire_FxParticulateAccumulation.cpp"
+    },
+    {
+      "address": "0x005bf580",
+      "size": 3,
+      "symbol": "?vfunc_12@Campfire_FxParticulateAccumulation@@UAEXH@Z",
+      "source": "src/rebuild/render/Campfire_FxParticulateAccumulation.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Campfire_FxParticulateAccumulation.cpp"
+    },
+    {
+      "address": "0x005bf7b0",
+      "size": 10,
+      "symbol": "?vfunc_02@Campfire_FxParticulateAccumulation@@UAE_NH@Z",
+      "source": "src/rebuild/render/Campfire_FxParticulateAccumulation.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Campfire_FxParticulateAccumulation.cpp",
+      "relocations": {
+        "?applyAccumulation@Campfire_FxParticulateAccumulation@@QAEXXZ": "0x005bf660"
+      }
+    },
+    {
+      "address": "0x005bf7c0",
+      "size": 8,
+      "symbol": "?vfunc_03@Campfire_FxParticulateAccumulation@@UAEXH@Z",
+      "source": "src/rebuild/render/Campfire_FxParticulateAccumulation.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Campfire_FxParticulateAccumulation.cpp",
+      "relocations": {
+        "?applyAccumulation@Campfire_FxParticulateAccumulation@@QAEXXZ": "0x005bf660"
+      }
+    },
+    {
+      "address": "0x005bf7f0",
+      "size": 10,
+      "symbol": "?vfunc_07@Campfire_FxParticulateAccumulation@@UAE_NHH@Z",
+      "source": "src/rebuild/render/Campfire_FxParticulateAccumulation.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Campfire_FxParticulateAccumulation.cpp",
+      "relocations": {
+        "?applyAccumulation@Campfire_FxParticulateAccumulation@@QAEXXZ": "0x005bf660"
+      }
+    },
+    {
       "address": "0x005c5a20",
       "size": 3,
       "symbol": "?vfunc_21@RoomBossBaseComponent@@UAEXH@Z",
