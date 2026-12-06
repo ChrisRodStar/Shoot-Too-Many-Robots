@@ -3557,6 +3557,20 @@
       }
     },
     {
+      "address": "0x005398e0",
+      "size": 3,
+      "symbol": "?vfunc_54@RobotBehaviorSuicideChopper@@UAEXH@Z",
+      "source": "src/rebuild/game/robots/RobotBehaviorSuicideChopper.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/robots/RobotBehaviorSuicideChopper.cpp"
+    },
+    {
       "address": "0x0053fb90",
       "size": 139,
       "symbol": "?vfunc_05@RobotBehaviorSixPack@@UAEXPAUSixPackTargetInfo@@HHHPAUSixPackRangeCheck@@HH@Z",
