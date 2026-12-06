@@ -9548,6 +9548,20 @@
       "unit": "game/ScreenShakeManager.cpp"
     },
     {
+      "address": "0x0074de90",
+      "size": 3,
+      "symbol": "?vfunc_06@AnimationComponent@@UAEXH@Z",
+      "source": "src/rebuild/game/AnimationComponent.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/AnimationComponent.cpp"
+    },
+    {
       "address": "0x00751fb0",
       "size": 30,
       "symbol": "?vfunc_00@MovementComponent@@UAEPAXI@Z",
