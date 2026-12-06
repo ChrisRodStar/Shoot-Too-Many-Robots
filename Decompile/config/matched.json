@@ -11353,6 +11353,24 @@
       }
     },
     {
+      "address": "0x008e16a0",
+      "size": 30,
+      "symbol": "?vfunc_00@C_LibraryPhysicsModels@@UAEPAXE@Z",
+      "source": "src/rebuild/physics/C_LibraryPhysicsModels.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "physics/C_LibraryPhysicsModels.cpp",
+      "relocations": {
+        "??1C_LibraryPhysicsModels@@UAE@XZ": "0x008e15f0",
+        "opDelete": "0x00821090"
+      }
+    },
+    {
       "address": "0x008e1750",
       "size": 6,
       "symbol": "?vfunc_01@C_InstancePhysicsModel@@UAEHXZ",
