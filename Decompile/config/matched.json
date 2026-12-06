@@ -9013,6 +9013,20 @@
       }
     },
     {
+      "address": "0x0074b680",
+      "size": 5,
+      "symbol": "?vfunc_01@ScreenShakeManager@@UAEXXZ",
+      "source": "src/rebuild/game/ScreenShakeManager.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/ScreenShakeManager.cpp"
+    },
+    {
       "address": "0x00751fb0",
       "size": 30,
       "symbol": "?vfunc_00@MovementComponent@@UAEPAXI@Z",
