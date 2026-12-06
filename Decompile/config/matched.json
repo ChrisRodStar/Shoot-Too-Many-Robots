@@ -6307,6 +6307,20 @@
       }
     },
     {
+      "address": "0x005d27b0",
+      "size": 4,
+      "symbol": "?vfunc_06@Texture3d@@UAEHXZ",
+      "source": "src/rebuild/game/Texture3d.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/Texture3d.cpp"
+    },
+    {
       "address": "0x005d2a00",
       "size": 37,
       "symbol": "?vfunc_08@D3D9Texture2d@@UAEXI@Z",
