@@ -17,3 +17,11 @@ void ControllerVibrationManager::vfunc_02()
 {
     m_enabled = false;
 }
+
+/* Clears controller motor rumble pair to zero. */
+void ControllerVibrationManager::vfunc_03(int param1, float *out)
+{
+    (void)param1;
+    out[0] = 0.0f;
+    out[1] = 0.0f;
+}
