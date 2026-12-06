@@ -9451,6 +9451,20 @@
       }
     },
     {
+      "address": "0x007681b0",
+      "size": 15,
+      "symbol": "?vfunc_51@RenderDevice@@UAEMXZ",
+      "source": "src/rebuild/game/RenderDevice.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/RenderDevice.cpp"
+    },
+    {
       "address": "0x007760c0",
       "size": 5,
       "symbol": "?vfunc_01@PhysXOutputStream@@UAEHHHH@Z",
