@@ -9772,6 +9772,23 @@
       "unit": "game/AnimationComponent.cpp"
     },
     {
+      "address": "0x00750720",
+      "size": 15,
+      "symbol": "?vfunc_03@Weapon@@UAEHXZ",
+      "source": "src/rebuild/game/Weapon.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/Weapon.cpp",
+      "relocations": {
+        "checkComponentLimit": "0x0074bdf0"
+      }
+    },
+    {
       "address": "0x00751fb0",
       "size": 30,
       "symbol": "?vfunc_00@MovementComponent@@UAEPAXI@Z",
