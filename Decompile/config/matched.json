@@ -8096,6 +8096,34 @@
       }
     },
     {
+      "address": "0x00716fe0",
+      "size": 1,
+      "symbol": "?vfunc_01@GUIScreenBase@@UAEXXZ",
+      "source": "src/rebuild/game/ui/GUIScreenBase.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/ui/GUIScreenBase.cpp"
+    },
+    {
+      "address": "0x00716ff0",
+      "size": 1,
+      "symbol": "?vfunc_02@GUIScreenBase@@UAEXXZ",
+      "source": "src/rebuild/game/ui/GUIScreenBase.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/ui/GUIScreenBase.cpp"
+    },
+    {
       "address": "0x00717000",
       "size": 5,
       "symbol": "?vfunc_03@GUIScreen@@UAEXXZ",
@@ -8122,6 +8150,76 @@
         "/IDecompile/include"
       ],
       "unit": "game/ui/GUIScreen.cpp"
+    },
+    {
+      "address": "0x00717020",
+      "size": 3,
+      "symbol": "?vfunc_05@GUIScreenBase@@UAEXH@Z",
+      "source": "src/rebuild/game/ui/GUIScreenBase.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/ui/GUIScreenBase.cpp"
+    },
+    {
+      "address": "0x00717030",
+      "size": 3,
+      "symbol": "?vfunc_06@GUIScreenBase@@UAEXH@Z",
+      "source": "src/rebuild/game/ui/GUIScreenBase.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/ui/GUIScreenBase.cpp"
+    },
+    {
+      "address": "0x00717040",
+      "size": 1,
+      "symbol": "?vfunc_07@GUIScreenBase@@UAEXXZ",
+      "source": "src/rebuild/game/ui/GUIScreenBase.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/ui/GUIScreenBase.cpp"
+    },
+    {
+      "address": "0x00717050",
+      "size": 3,
+      "symbol": "?vfunc_08@GUIScreenBase@@UAEXHHH@Z",
+      "source": "src/rebuild/game/ui/GUIScreenBase.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/ui/GUIScreenBase.cpp"
+    },
+    {
+      "address": "0x00717060",
+      "size": 3,
+      "symbol": "?vfunc_09@GUIScreenBase@@UAEXHH@Z",
+      "source": "src/rebuild/game/ui/GUIScreenBase.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/ui/GUIScreenBase.cpp"
     },
     {
       "address": "0x00722db0",
