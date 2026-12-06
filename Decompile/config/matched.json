@@ -10053,6 +10053,20 @@
       "unit": "physics/C_Shape.cpp"
     },
     {
+      "address": "0x007a05b0",
+      "size": 6,
+      "symbol": "?vfunc_01@C_RigidConstraint@@UAEHXZ",
+      "source": "src/rebuild/physics/C_RigidConstraint.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "physics/C_RigidConstraint.cpp"
+    },
+    {
       "address": "0x007a0fa0",
       "size": 6,
       "symbol": "?vfunc_01@C_DisableCollision@@UAEHXZ",
