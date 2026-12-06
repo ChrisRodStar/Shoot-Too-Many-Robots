@@ -6,8 +6,20 @@
 
 #include "rebuild/game/SaveGameLeaderboardData.h"
 
+/* Returns constant 2. */
+int SaveGameLeaderboardData::vfunc_02()
+{
+    return 2;
+}
+
 /* Returns 0. */
 int SaveGameLeaderboardData::vfunc_03()
+{
+    return 0;
+}
+
+/* Returns 0. */
+int SaveGameLeaderboardData::vfunc_04()
 {
     return 0;
 }

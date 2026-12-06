@@ -4832,9 +4832,37 @@
       }
     },
     {
+      "address": "0x00570430",
+      "size": 6,
+      "symbol": "?vfunc_02@SaveGameLeaderboardData@@UAEHXZ",
+      "source": "src/rebuild/game/SaveGameLeaderboardData.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/SaveGameLeaderboardData.cpp"
+    },
+    {
       "address": "0x00570440",
       "size": 3,
       "symbol": "?vfunc_03@SaveGameLeaderboardData@@UAEHXZ",
+      "source": "src/rebuild/game/SaveGameLeaderboardData.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/SaveGameLeaderboardData.cpp"
+    },
+    {
+      "address": "0x00570450",
+      "size": 3,
+      "symbol": "?vfunc_04@SaveGameLeaderboardData@@UAEHXZ",
       "source": "src/rebuild/game/SaveGameLeaderboardData.cpp",
       "kind": "function",
       "flags": [
