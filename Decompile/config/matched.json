@@ -11385,6 +11385,24 @@
       }
     },
     {
+      "address": "0x008e1bc0",
+      "size": 30,
+      "symbol": "?vfunc_00@C_LibraryGeometries@@UAEPAXE@Z",
+      "source": "src/rebuild/physics/C_LibraryGeometries.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "physics/C_LibraryGeometries.cpp",
+      "relocations": {
+        "??1C_LibraryGeometries@@UAE@XZ": "0x008e1b10",
+        "opDelete": "0x00821090"
+      }
+    },
+    {
       "address": "0x008f6690",
       "size": 30,
       "symbol": "?vfunc_00@TiXmlNode@@UAEPAXE@Z",
