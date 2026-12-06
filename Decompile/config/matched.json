@@ -4737,6 +4737,23 @@
       "unit": "game/robots/ThrownByRobot.cpp"
     },
     {
+      "address": "0x00589180",
+      "size": 28,
+      "symbol": "?vfunc_02@BodySlamHang@@UAEXH@Z",
+      "source": "src/rebuild/game/robots/BodySlamHang.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/robots/BodySlamHang.cpp",
+      "relocations": {
+        "?FUN_00484560@BodySlamHangOwner@@QAEXXZ": "0x00484560"
+      }
+    },
+    {
       "address": "0x005891a0",
       "size": 5,
       "symbol": "?vfunc_03@BodySlamHang@@UAE_NH@Z",

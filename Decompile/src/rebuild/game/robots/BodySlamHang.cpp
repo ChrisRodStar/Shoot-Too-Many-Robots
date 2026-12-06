@@ -12,3 +12,11 @@ bool BodySlamHang::vfunc_03(int param1)
     (void)param1;
     return true;
 }
+
+/* Sets timer from owner config and invokes owner hang entry callback. */
+void BodySlamHang::vfunc_02(int param1)
+{
+    (void)param1;
+    m_timer = m_owner->m_config->field_840;
+    m_owner->FUN_00484560();
+}
