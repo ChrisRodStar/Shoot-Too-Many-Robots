@@ -5118,6 +5118,20 @@
       }
     },
     {
+      "address": "0x005a19b0",
+      "size": 3,
+      "symbol": "?vfunc_27@RoomBossOverlordComponent@@UAEXH@Z",
+      "source": "src/rebuild/game/RoomBossOverlordComponent.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/RoomBossOverlordComponent.cpp"
+    },
+    {
       "address": "0x005a3270",
       "size": 5,
       "symbol": "?vfunc_08@ProgrammerLightControlComponent@@UAEXXZ",
