@@ -10039,6 +10039,20 @@
       "unit": "online/callbacks/CCallback.cpp"
     },
     {
+      "address": "0x0079f0b0",
+      "size": 6,
+      "symbol": "?vfunc_01@C_Shape@@UAEHXZ",
+      "source": "src/rebuild/physics/C_Shape.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "physics/C_Shape.cpp"
+    },
+    {
       "address": "0x007a0fa0",
       "size": 6,
       "symbol": "?vfunc_01@C_DisableCollision@@UAEHXZ",
