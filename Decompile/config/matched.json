@@ -11335,6 +11335,24 @@
       }
     },
     {
+      "address": "0x008e0f90",
+      "size": 30,
+      "symbol": "?vfunc_00@C_Mesh@@UAEPAXE@Z",
+      "source": "src/rebuild/physics/C_Mesh.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "physics/C_Mesh.cpp",
+      "relocations": {
+        "??1C_Mesh@@UAE@XZ": "0x008e0e90",
+        "opDelete": "0x00821090"
+      }
+    },
+    {
       "address": "0x008e1090",
       "size": 30,
       "symbol": "?vfunc_00@C_Geometry@@UAEPAXE@Z",
