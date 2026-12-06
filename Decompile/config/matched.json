@@ -9575,6 +9575,20 @@
       }
     },
     {
+      "address": "0x00764030",
+      "size": 1,
+      "symbol": "?vfunc_02@IniFileContentLoader@@UAEXXZ",
+      "source": "src/rebuild/game/IniFileContentLoader.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/IniFileContentLoader.cpp"
+    },
+    {
       "address": "0x00764b70",
       "size": 30,
       "symbol": "?vfunc_02@BaseGraphicsObject@@UAEPAXI@Z",
