@@ -11043,6 +11043,20 @@
       }
     },
     {
+      "address": "0x008e1750",
+      "size": 6,
+      "symbol": "?vfunc_01@C_InstancePhysicsModel@@UAEHXZ",
+      "source": "src/rebuild/physics/C_InstancePhysicsModel.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "physics/C_InstancePhysicsModel.cpp"
+    },
+    {
       "address": "0x008fa250",
       "size": 113,
       "symbol": "?vfunc_63@PCSession@@QAEXXZ",
