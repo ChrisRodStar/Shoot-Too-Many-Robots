@@ -9183,6 +9183,23 @@
       }
     },
     {
+      "address": "0x007413d0",
+      "size": 11,
+      "symbol": "?vfunc_02@NxWheelShapeDesc@@UAEHXZ",
+      "source": "src/rebuild/physics/NxWheelShapeDesc.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "physics/NxWheelShapeDesc.cpp",
+      "relocations": {
+        "?checkValid@NxWheelShapeDesc@@QAEIXZ": "0x00740e80"
+      }
+    },
+    {
       "address": "0x00742b80",
       "size": 27,
       "symbol": "?vfunc_01@AwardAchievementJob@@QAEHXZ",
