@@ -6995,6 +6995,149 @@
       "unit": "render/Campfire_FxSetActorStateBool.cpp"
     },
     {
+      "address": "0x005c0fe0",
+      "size": 6,
+      "symbol": "?vfunc_01@Campfire_FxSpawnSolFile@@UAEPBDXZ",
+      "source": "src/rebuild/render/Campfire_FxSpawnSolFile.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Campfire_FxSpawnSolFile.cpp"
+    },
+    {
+      "address": "0x005c0ff0",
+      "size": 3,
+      "symbol": "?vfunc_03@Campfire_FxSpawnSolFile@@UAEXH@Z",
+      "source": "src/rebuild/render/Campfire_FxSpawnSolFile.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Campfire_FxSpawnSolFile.cpp"
+    },
+    {
+      "address": "0x005c1000",
+      "size": 3,
+      "symbol": "?vfunc_04@Campfire_FxSpawnSolFile@@UAEXH@Z",
+      "source": "src/rebuild/render/Campfire_FxSpawnSolFile.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Campfire_FxSpawnSolFile.cpp"
+    },
+    {
+      "address": "0x005c10b0",
+      "size": 5,
+      "symbol": "?vfunc_07@Campfire_FxSpawnSolFile@@UAE_NHH@Z",
+      "source": "src/rebuild/render/Campfire_FxSpawnSolFile.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Campfire_FxSpawnSolFile.cpp"
+    },
+    {
+      "address": "0x005c10c0",
+      "size": 1,
+      "symbol": "?vfunc_08@Campfire_FxSpawnSolFile@@UAEXXZ",
+      "source": "src/rebuild/render/Campfire_FxSpawnSolFile.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Campfire_FxSpawnSolFile.cpp"
+    },
+    {
+      "address": "0x005c10d0",
+      "size": 3,
+      "symbol": "?vfunc_09@Campfire_FxSpawnSolFile@@UAEXH@Z",
+      "source": "src/rebuild/render/Campfire_FxSpawnSolFile.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Campfire_FxSpawnSolFile.cpp"
+    },
+    {
+      "address": "0x005c10e0",
+      "size": 3,
+      "symbol": "?vfunc_10@Campfire_FxSpawnSolFile@@UAEXH@Z",
+      "source": "src/rebuild/render/Campfire_FxSpawnSolFile.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Campfire_FxSpawnSolFile.cpp"
+    },
+    {
+      "address": "0x005c10f0",
+      "size": 3,
+      "symbol": "?vfunc_11@Campfire_FxSpawnSolFile@@UAEXH@Z",
+      "source": "src/rebuild/render/Campfire_FxSpawnSolFile.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Campfire_FxSpawnSolFile.cpp"
+    },
+    {
+      "address": "0x005c1100",
+      "size": 3,
+      "symbol": "?vfunc_12@Campfire_FxSpawnSolFile@@UAEXH@Z",
+      "source": "src/rebuild/render/Campfire_FxSpawnSolFile.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Campfire_FxSpawnSolFile.cpp"
+    },
+    {
+      "address": "0x005c1ac0",
+      "size": 6,
+      "symbol": "?vfunc_06@Campfire_FxSpawnSolFile@@UAEXXZ",
+      "source": "src/rebuild/render/Campfire_FxSpawnSolFile.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Campfire_FxSpawnSolFile.cpp",
+      "relocations": {
+        "?spawnSolFile@Campfire_FxSpawnSolFile@@QAEXXZ": "0x005c19a0"
+      }
+    },
+    {
       "address": "0x005c5a20",
       "size": 3,
       "symbol": "?vfunc_21@RoomBossBaseComponent@@UAEXH@Z",
