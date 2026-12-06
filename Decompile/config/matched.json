@@ -9447,6 +9447,20 @@
       }
     },
     {
+      "address": "0x007431b0",
+      "size": 1,
+      "symbol": "?vfunc_02@TickQueryJob@@UAEXXZ",
+      "source": "src/rebuild/game/TickQueryJob.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/TickQueryJob.cpp"
+    },
+    {
       "address": "0x0074a060",
       "size": 11,
       "symbol": "?vfunc_02@NxJointDesc@@UAEHXZ",
