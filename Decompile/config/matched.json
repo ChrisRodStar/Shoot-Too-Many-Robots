@@ -11319,6 +11319,23 @@
       }
     },
     {
+      "address": "0x008c87d0",
+      "size": 11,
+      "symbol": "?vfunc_02@NxSphericalJointDesc@@UAEHXZ",
+      "source": "src/rebuild/physics/NxSphericalJointDesc.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "physics/NxSphericalJointDesc.cpp",
+      "relocations": {
+        "?checkValid@NxSphericalJointDesc@@QAEIXZ": "0x008c86e0"
+      }
+    },
+    {
       "address": "0x008c8970",
       "size": 11,
       "symbol": "?vfunc_02@NxPulleyJointDesc@@UAEHXZ",
