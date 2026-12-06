@@ -5392,9 +5392,65 @@
       "unit": "render/Campfire_FxAttachActorToObject.cpp"
     },
     {
+      "address": "0x005bb750",
+      "size": 5,
+      "symbol": "?vfunc_02@Campfire_FxAnimationController@@UAE_NH@Z",
+      "source": "src/rebuild/render/Campfire_FxAnimationController.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Campfire_FxAnimationController.cpp"
+    },
+    {
       "address": "0x005bb760",
       "size": 3,
       "symbol": "?vfunc_04@Campfire_FxAnimationController@@UAEXH@Z",
+      "source": "src/rebuild/render/Campfire_FxAnimationController.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Campfire_FxAnimationController.cpp"
+    },
+    {
+      "address": "0x005bb770",
+      "size": 5,
+      "symbol": "?vfunc_07@Campfire_FxAnimationController@@UAE_NHH@Z",
+      "source": "src/rebuild/render/Campfire_FxAnimationController.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Campfire_FxAnimationController.cpp"
+    },
+    {
+      "address": "0x005bb790",
+      "size": 3,
+      "symbol": "?vfunc_09@Campfire_FxAnimationController@@UAEXH@Z",
+      "source": "src/rebuild/render/Campfire_FxAnimationController.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Campfire_FxAnimationController.cpp"
+    },
+    {
+      "address": "0x005bb7a0",
+      "size": 3,
+      "symbol": "?vfunc_10@Campfire_FxAnimationController@@UAEXH@Z",
       "source": "src/rebuild/render/Campfire_FxAnimationController.cpp",
       "kind": "function",
       "flags": [
