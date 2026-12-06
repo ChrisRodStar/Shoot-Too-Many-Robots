@@ -9256,6 +9256,20 @@
       }
     },
     {
+      "address": "0x007326b0",
+      "size": 15,
+      "symbol": "?vfunc_02@NxUserAllocator@@UAEPAXPAXH@Z",
+      "source": "src/rebuild/physics/NxUserAllocator.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "physics/NxUserAllocator.cpp"
+    },
+    {
       "address": "0x00738ed0",
       "size": 30,
       "symbol": "?vfunc_00@LeaderboardManager@@QAEPAV1@D@Z",
