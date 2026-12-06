@@ -11105,6 +11105,40 @@
       }
     },
     {
+      "address": "0x0083b490",
+      "size": 21,
+      "symbol": "?vfunc_01@HeapAllocator@@UAEPAXII@Z",
+      "source": "src/rebuild/game/HeapAllocator.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/HeapAllocator.cpp",
+      "relocations": {
+        "heapAlloc": "0x0083c200"
+      }
+    },
+    {
+      "address": "0x0083b4b0",
+      "size": 14,
+      "symbol": "?vfunc_02@HeapAllocator@@UAEXPAX@Z",
+      "source": "src/rebuild/game/HeapAllocator.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/HeapAllocator.cpp",
+      "relocations": {
+        "heapFree": "0x0083c220"
+      }
+    },
+    {
       "address": "0x0083dc37",
       "size": 5,
       "symbol": "??4_Init_locks@std@@QAEAAV01@ABV01@@Z",
