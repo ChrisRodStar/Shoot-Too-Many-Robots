@@ -872,6 +872,23 @@
       "unit": "game/SomervilleGameApp.cpp"
     },
     {
+      "address": "0x00448650",
+      "size": 16,
+      "symbol": "?vfunc_06@SomervilleTitleManager@@UAEPAHPAH@Z",
+      "source": "src/rebuild/game/SomervilleTitleManager.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/SomervilleTitleManager.cpp",
+      "relocations": {
+        "_g_titleManagerDataPtr": "0x00ab9ad4"
+      }
+    },
+    {
       "address": "0x00449eb0",
       "size": 3,
       "symbol": "?vfunc_21@GUIScreenModal@@UAEXHH@Z",
