@@ -5982,6 +5982,20 @@
       "unit": "d3d9/D3D9RenderTarget2D.cpp"
     },
     {
+      "address": "0x005d1d40",
+      "size": 12,
+      "symbol": "?vfunc_04@D3D9RenderTarget2D@@UAEPAXPAX@Z",
+      "source": "src/rebuild/d3d9/D3D9RenderTarget2D.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "d3d9/D3D9RenderTarget2D.cpp"
+    },
+    {
       "address": "0x005d1dc0",
       "size": 8,
       "symbol": "?QueryInterface@D3D9EffectStateManager@@UAGHPAX0@Z",

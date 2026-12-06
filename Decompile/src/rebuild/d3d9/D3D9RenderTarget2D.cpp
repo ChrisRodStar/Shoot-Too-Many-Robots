@@ -2,16 +2,17 @@
  *
  * One translation unit per inferred original source file.
  *
- * Status: 1 of 5 functions is byte-verified against the retail image
- * (vfunc_00) and is the only entry this file contributes to the registry.
- * vfunc_04 and vfunc_07 below are drafts and must not be counted as matched.
+ * Status: 2 of 5 functions are byte-verified against the retail image
+ * (vfunc_00, vfunc_04) and are the only entries this file contributes to
+ * the registry. vfunc_07 below is a draft and must not be counted as
+ * matched.
  */
 
 #include "rebuild/d3d9/D3D9RenderTarget2D.h"
 
-void D3D9RenderTarget2D::vfunc_04(void *out) {
-    D3D9RenderTarget2DResource *view = field_50;
-    *(D3D9RenderTarget2DResource **)out = view;
+void *D3D9RenderTarget2D::vfunc_04(void *out) {
+    *(D3D9RenderTarget2DResource **)out = field_50;
+    return out;
 }
 
 void D3D9RenderTarget2D::vfunc_07() {

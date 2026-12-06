@@ -70,7 +70,7 @@ public:
 
     virtual void vfunc_00();            /* slot 0: 0x005d18e0 */
     virtual void Create();              /* slot 1: 0x005d1940 */
-    virtual void vfunc_04(void *out);   /* slot 4: 0x005d1d40 */
+    virtual void *vfunc_04(void *out);  /* slot 4: 0x005d1d40 */
     virtual void vfunc_06(int deviceIndex); /* slot 6: 0x005d16d0 */
     virtual void vfunc_07();            /* slot 7: 0x005d17f0 */
 };
