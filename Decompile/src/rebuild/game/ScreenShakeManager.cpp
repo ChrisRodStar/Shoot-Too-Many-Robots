@@ -17,3 +17,10 @@ void ScreenShakeManager::vfunc_02()
 {
     m_enabled = false;
 }
+
+/* No-op screen shake callback taking two arguments. */
+void ScreenShakeManager::vfunc_06(int param1, int param2)
+{
+    (void)param1;
+    (void)param2;
+}
