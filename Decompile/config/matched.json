@@ -7527,6 +7527,20 @@
       "unit": "scaleform/GMatrix3D.cpp"
     },
     {
+      "address": "0x005f1970",
+      "size": 3,
+      "symbol": "?vfunc_15@GameMode@@UAEXHHHH@Z",
+      "source": "src/rebuild/game/GameMode.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/GameMode.cpp"
+    },
+    {
       "address": "0x005f9410",
       "size": 4,
       "symbol": "?vfunc_08@SomervilleGameApp@@QAEEXZ",
