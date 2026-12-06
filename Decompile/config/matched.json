@@ -7518,6 +7518,20 @@
       "unit": "physics/C_Accessor.cpp"
     },
     {
+      "address": "0x0061b730",
+      "size": 6,
+      "symbol": "?vfunc_03@TextureCube@@UAEHXZ",
+      "source": "src/rebuild/game/TextureCube.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/TextureCube.cpp"
+    },
+    {
       "address": "0x0063c7d0",
       "size": 156,
       "symbol": "?CopyFromStream@GBufferedFile@@UAEHPAVGFile@@H@Z",
