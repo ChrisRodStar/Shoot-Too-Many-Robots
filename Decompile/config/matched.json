@@ -5186,6 +5186,20 @@
       }
     },
     {
+      "address": "0x005c5a20",
+      "size": 3,
+      "symbol": "?vfunc_21@RoomBossBaseComponent@@UAEXH@Z",
+      "source": "src/rebuild/game/RoomBossBaseComponent.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/RoomBossBaseComponent.cpp"
+    },
+    {
       "address": "0x005c7d60",
       "size": 30,
       "symbol": "?vfunc_00@Campfire_FxSetActorStateBase@@UAEPAXE@Z",
