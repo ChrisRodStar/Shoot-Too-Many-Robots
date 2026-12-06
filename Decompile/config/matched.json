@@ -8138,6 +8138,20 @@
       "unit": "platform/ControllerVibrationManager.cpp"
     },
     {
+      "address": "0x00722dc0",
+      "size": 5,
+      "symbol": "?vfunc_02@ControllerVibrationManager@@UAEXXZ",
+      "source": "src/rebuild/platform/ControllerVibrationManager.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "platform/ControllerVibrationManager.cpp"
+    },
+    {
       "address": "0x00722e90",
       "size": 16,
       "symbol": "?vfunc_04@CommerceManager@@QAEPAHH@Z",

@@ -11,3 +11,9 @@ void ControllerVibrationManager::vfunc_01()
 {
     m_enabled = true;
 }
+
+/* Disables controller vibration output. */
+void ControllerVibrationManager::vfunc_02()
+{
+    m_enabled = false;
+}
