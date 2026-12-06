@@ -4054,6 +4054,20 @@
       "unit": "game/BrownTown.cpp"
     },
     {
+      "address": "0x0055d650",
+      "size": 3,
+      "symbol": "?vfunc_63@StationaryRobot@@UAEXHH@Z",
+      "source": "src/rebuild/game/robots/StationaryRobot.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/robots/StationaryRobot.cpp"
+    },
+    {
       "address": "0x005607d0",
       "size": 30,
       "symbol": "?vfunc_01@BrownTown@@QAE_NXZ",
