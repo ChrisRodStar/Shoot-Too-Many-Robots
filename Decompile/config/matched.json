@@ -9215,6 +9215,20 @@
       "unit": "physics/PhysXOutputStream.cpp"
     },
     {
+      "address": "0x007760d0",
+      "size": 5,
+      "symbol": "?vfunc_34@NXU_userNotify@@UAE_NHHHHH@Z",
+      "source": "src/rebuild/game/NXU_userNotify.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/NXU_userNotify.cpp"
+    },
+    {
       "address": "0x0077f1f0",
       "size": 30,
       "symbol": "?vfunc_00@MemoryAllocator@@UAEPAXI@Z",
