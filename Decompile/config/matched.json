@@ -5136,6 +5136,20 @@
       }
     },
     {
+      "address": "0x005afc00",
+      "size": 1,
+      "symbol": "?vfunc_02@WorldWeaponComponent@@UAEXXZ",
+      "source": "src/rebuild/game/WorldWeaponComponent.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/WorldWeaponComponent.cpp"
+    },
+    {
       "address": "0x005b4600",
       "size": 31,
       "symbol": "??_GComponent@@UAEPAXI@Z",
