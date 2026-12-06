@@ -5210,6 +5210,20 @@
       }
     },
     {
+      "address": "0x005b4ae0",
+      "size": 3,
+      "symbol": "?vfunc_03@Campfire_FxSpawnRobot@@UAEXH@Z",
+      "source": "src/rebuild/game/robots/Campfire_FxSpawnRobot.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/robots/Campfire_FxSpawnRobot.cpp"
+    },
+    {
       "address": "0x005bc4f0",
       "size": 30,
       "symbol": "?vfunc_00@IntegerProperty@@UAEPAXI@Z",
