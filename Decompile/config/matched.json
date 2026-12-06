@@ -4723,6 +4723,20 @@
       "unit": "game/Incapacitated.cpp"
     },
     {
+      "address": "0x00589280",
+      "size": 5,
+      "symbol": "?vfunc_03@Incapacitated@@UAE_NH@Z",
+      "source": "src/rebuild/game/Incapacitated.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/Incapacitated.cpp"
+    },
+    {
       "address": "0x0058b590",
       "size": 5,
       "symbol": "?vfunc_10@RobotBehaviorBlimp@@UAE_NH@Z",

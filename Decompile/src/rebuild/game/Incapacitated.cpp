@@ -10,3 +10,9 @@ void Incapacitated::vfunc_02(int param1)
 {
     (void)param1;
 }
+
+bool Incapacitated::vfunc_03(int param1)
+{
+    (void)param1;
+    return true;
+}
