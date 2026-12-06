@@ -6,6 +6,12 @@
 
 #include "rebuild/game/GameMode.h"
 
+/* Returns constant 0x32. */
+int GameMode::vfunc_09()
+{
+    return 0x32;
+}
+
 /* No-op virtual method taking 4 dword arguments. */
 void GameMode::vfunc_15(int, int, int, int)
 {

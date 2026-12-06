@@ -1981,6 +1981,20 @@
       }
     },
     {
+      "address": "0x0049e7d0",
+      "size": 6,
+      "symbol": "?vfunc_09@GameMode@@UAEHXZ",
+      "source": "src/rebuild/game/GameMode.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/GameMode.cpp"
+    },
+    {
       "address": "0x0049edb0",
       "size": 3,
       "symbol": "?vfunc_02@SaveGameSlot@@UAEHXZ",

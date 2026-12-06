@@ -4,6 +4,7 @@
  *
  * RTTI evidence: 19 vtable slots.
  * Provenance:
+ *   slot 9   vfunc_09  returns constant 0x32
  *   slot 15  vfunc_15  no-op taking 4 dword arguments
  */
 class GameMode {
@@ -17,7 +18,7 @@ public:
     virtual void vfunc_06();
     virtual void vfunc_07();
     virtual void vfunc_08();
-    virtual void vfunc_09();
+    virtual int vfunc_09();
     virtual void vfunc_10();
     virtual void vfunc_11();
     virtual void vfunc_12();
