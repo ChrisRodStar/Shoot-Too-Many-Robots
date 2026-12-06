@@ -33,3 +33,28 @@ bool Campfire_FxAttachActorToObject::vfunc_07(int, int)
 {
     return false;
 }
+
+/* No-op virtual method taking 0 arguments. */
+void Campfire_FxAttachActorToObject::vfunc_08()
+{
+}
+
+/* No-op virtual method taking 1 int argument. */
+void Campfire_FxAttachActorToObject::vfunc_09(int)
+{
+}
+
+/* No-op virtual method taking 1 int argument. */
+void Campfire_FxAttachActorToObject::vfunc_10(int)
+{
+}
+
+/* No-op virtual method taking 1 int argument. */
+void Campfire_FxAttachActorToObject::vfunc_11(int)
+{
+}
+
+/* No-op virtual method taking 1 int argument. */
+void Campfire_FxAttachActorToObject::vfunc_12(int)
+{
+}
