@@ -4768,6 +4768,23 @@
       "unit": "game/robots/BodySlamHang.cpp"
     },
     {
+      "address": "0x00589220",
+      "size": 28,
+      "symbol": "?vfunc_02@BodySlamLanded@@UAEXH@Z",
+      "source": "src/rebuild/game/robots/BodySlamLanded.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/robots/BodySlamLanded.cpp",
+      "relocations": {
+        "?FUN_0048ca10@BodySlamLandedOwner@@QAEXXZ": "0x0048ca10"
+      }
+    },
+    {
       "address": "0x00589240",
       "size": 5,
       "symbol": "?vfunc_03@BodySlamLanded@@UAE_NH@Z",

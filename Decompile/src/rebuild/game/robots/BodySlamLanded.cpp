@@ -12,3 +12,11 @@ bool BodySlamLanded::vfunc_03(int param1)
     (void)param1;
     return true;
 }
+
+/* Sets timer from owner config and invokes owner landing callback. */
+void BodySlamLanded::vfunc_02(int param1)
+{
+    (void)param1;
+    m_timer = m_owner->m_config->field_854;
+    m_owner->FUN_0048ca10();
+}
