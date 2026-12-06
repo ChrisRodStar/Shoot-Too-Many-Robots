@@ -2,10 +2,39 @@
 
 #include "rebuild/game/IntegerProperty.h"
 
+/* The target interface reached through the pointer passed to vfunc_15 and
+ * vfunc_16. Only the two virtual slots used by this unit are known: +0x40
+ * receives an int state and +0x44 receives an int state plus a float value.
+ * The intervening slots are named reserved because nothing in the retail
+ * image identifies them.
+ */
+class FxActorStateTarget {
+public:
+    virtual void reserved_00();
+    virtual void reserved_01();
+    virtual void reserved_02();
+    virtual void reserved_03();
+    virtual void reserved_04();
+    virtual void reserved_05();
+    virtual void reserved_06();
+    virtual void reserved_07();
+    virtual void reserved_08();
+    virtual void reserved_09();
+    virtual void reserved_10();
+    virtual void reserved_11();
+    virtual void reserved_12();
+    virtual void reserved_13();
+    virtual void reserved_14();
+    virtual void reserved_15();
+    virtual float setState(int state);                    /* +0x040 */
+    virtual void setStateFloat(int state, float value);   /* +0x044 */
+};
+
 /* Campfire_FxSetActorStateFloat: Campfire FX node that sets a float actor state.
  *
  * RTTI evidence: 0x009ed06c (19 vtable slots).
  * Provenance:
+ *   slot 0   vfunc_00  scalar deleting destructor
  *   slot 1   vfunc_01  returns "SetActorStateFloat"
  *   slot 15  vfunc_15  resolves the state from the node properties
  *   slot 16  vfunc_16  forwards the pending state through a target vtable
@@ -22,6 +51,7 @@
 class Campfire_FxSetActorStateFloat {
 public:
     virtual ~Campfire_FxSetActorStateFloat();
+    virtual void *vfunc_00(unsigned char flags);
     virtual const char *vfunc_01();
     virtual bool vfunc_02(int param1);
     virtual void vfunc_03(int param1);
@@ -36,8 +66,8 @@ public:
     virtual void vfunc_12(int param1);
     virtual void vfunc_13();
     virtual void vfunc_14();
-    virtual void vfunc_15(int *param1);
-    virtual void vfunc_16(int *param1);
+    virtual void vfunc_15(FxActorStateTarget *target);
+    virtual void vfunc_16(FxActorStateTarget *target);
     virtual void vfunc_17();
     virtual bool vfunc_18();
 

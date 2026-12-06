@@ -7144,6 +7144,39 @@
       "unit": "render/Campfire_FxSetActorStateFloat.cpp"
     },
     {
+      "address": "0x005c0ed0",
+      "size": 127,
+      "symbol": "?vfunc_15@Campfire_FxSetActorStateFloat@@UAEXPAVFxActorStateTarget@@@Z",
+      "source": "src/rebuild/render/Campfire_FxSetActorStateFloat.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Campfire_FxSetActorStateFloat.cpp",
+      "relocations": {
+        "?IsSet@IntegerProperty@@QAE_NXZ": "0x0078ce50",
+        "?GetInt@IntegerProperty@@QAEHH@Z": "0x0078d980",
+        "?GetFloat@IntegerProperty@@QAEMM@Z": "0x0078da00"
+      }
+    },
+    {
+      "address": "0x005c0f50",
+      "size": 43,
+      "symbol": "?vfunc_16@Campfire_FxSetActorStateFloat@@UAEXPAVFxActorStateTarget@@@Z",
+      "source": "src/rebuild/render/Campfire_FxSetActorStateFloat.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Campfire_FxSetActorStateFloat.cpp"
+    },
+    {
       "address": "0x005c0f80",
       "size": 19,
       "symbol": "?vfunc_17@Campfire_FxSetActorStateFloat@@UAEXXZ",
@@ -7156,6 +7189,24 @@
         "/IDecompile/include"
       ],
       "unit": "render/Campfire_FxSetActorStateFloat.cpp"
+    },
+    {
+      "address": "0x005c0fc0",
+      "size": 30,
+      "symbol": "?vfunc_00@Campfire_FxSetActorStateFloat@@UAEPAXE@Z",
+      "source": "src/rebuild/render/Campfire_FxSetActorStateFloat.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Campfire_FxSetActorStateFloat.cpp",
+      "relocations": {
+        "??1Campfire_FxSetActorStateFloat@@UAE@XZ": "0x005c0e50",
+        "opDelete": "0x00821090"
+      }
     },
     {
       "address": "0x005c0fe0",

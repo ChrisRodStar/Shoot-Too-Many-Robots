@@ -15,6 +15,7 @@
  *   GetInt      0x0078d980 returns the integer value or a fallback
  *   GetBool     0x0078d9c0 returns whether the integer value is above zero,
  *               or a fallback when absent
+ *   GetFloat    0x0078da00 returns the float value or a fallback
  *   size        0x28, from the two adjacent properties at +0x14 and +0x3c
  *               in Campfire_FxColorCorrection
  */
@@ -27,6 +28,7 @@ public:
     bool IsSet();
     int GetInt(int fallback);
     bool GetBool(bool fallback);
+    float GetFloat(float fallback);
 
     unsigned char m_unknown_004[0x24];         /* +0x004..+0x027 */
 };
