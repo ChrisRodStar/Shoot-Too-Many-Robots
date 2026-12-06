@@ -260,6 +260,20 @@
       }
     },
     {
+      "address": "0x00403720",
+      "size": 3,
+      "symbol": "?vfunc_03@SomervillePC@@UAE_NXZ",
+      "source": "src/rebuild/game/SomervillePC.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/SomervillePC.cpp"
+    },
+    {
       "address": "0x004286e0",
       "size": 51,
       "symbol": "?ClientReceiveQuickmatchListName@SomervilleGameApp@@QAEXI@Z",
