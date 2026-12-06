@@ -11102,6 +11102,23 @@
       "unit": "online/callbacks/CCallback.cpp"
     },
     {
+      "address": "0x007f7c60",
+      "size": 11,
+      "symbol": "?vfunc_02@NxD6JointDesc@@UAEHXZ",
+      "source": "src/rebuild/physics/NxD6JointDesc.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "physics/NxD6JointDesc.cpp",
+      "relocations": {
+        "?checkValid@NxD6JointDesc@@QAEIXZ": "0x007f7ad0"
+      }
+    },
+    {
       "address": "0x00806e40",
       "size": 29,
       "symbol": "?vfunc_01@ConvertToPhysicsChooser@@UAEEPAX@Z",
