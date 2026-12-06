@@ -10955,6 +10955,20 @@
       }
     },
     {
+      "address": "0x008de8f0",
+      "size": 6,
+      "symbol": "?vfunc_01@C_Base@@UAEHXZ",
+      "source": "src/rebuild/physics/C_Base.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "physics/C_Base.cpp"
+    },
+    {
       "address": "0x008dee40",
       "size": 6,
       "symbol": "?vfunc_01@C_InstanceRigidConstraint@@UAEHXZ",
