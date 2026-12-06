@@ -10708,6 +10708,23 @@
       }
     },
     {
+      "address": "0x008c8190",
+      "size": 11,
+      "symbol": "?vfunc_02@NxBoxForceFieldShapeDesc@@UAEHXZ",
+      "source": "src/rebuild/physics/NxBoxForceFieldShapeDesc.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "physics/NxBoxForceFieldShapeDesc.cpp",
+      "relocations": {
+        "?checkValid@NxBoxForceFieldShapeDesc@@QAEIXZ": "0x008c8130"
+      }
+    },
+    {
       "address": "0x008c8c60",
       "size": 11,
       "symbol": "?vfunc_02@NxRevoluteJointDesc@@UAE_NXZ",
