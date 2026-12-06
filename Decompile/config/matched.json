@@ -5948,6 +5948,152 @@
       }
     },
     {
+      "address": "0x005bcc70",
+      "size": 6,
+      "symbol": "?vfunc_01@Campfire_FxFog@@UAEPBDXZ",
+      "source": "src/rebuild/render/Campfire_FxFog.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Campfire_FxFog.cpp"
+    },
+    {
+      "address": "0x005bcc80",
+      "size": 3,
+      "symbol": "?vfunc_04@Campfire_FxFog@@UAEXH@Z",
+      "source": "src/rebuild/render/Campfire_FxFog.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Campfire_FxFog.cpp"
+    },
+    {
+      "address": "0x005bcc90",
+      "size": 5,
+      "symbol": "?vfunc_07@Campfire_FxFog@@UAE_NHH@Z",
+      "source": "src/rebuild/render/Campfire_FxFog.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Campfire_FxFog.cpp"
+    },
+    {
+      "address": "0x005bcca0",
+      "size": 1,
+      "symbol": "?vfunc_08@Campfire_FxFog@@UAEXXZ",
+      "source": "src/rebuild/render/Campfire_FxFog.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Campfire_FxFog.cpp"
+    },
+    {
+      "address": "0x005bccb0",
+      "size": 3,
+      "symbol": "?vfunc_09@Campfire_FxFog@@UAEXH@Z",
+      "source": "src/rebuild/render/Campfire_FxFog.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Campfire_FxFog.cpp"
+    },
+    {
+      "address": "0x005bccc0",
+      "size": 3,
+      "symbol": "?vfunc_10@Campfire_FxFog@@UAEXH@Z",
+      "source": "src/rebuild/render/Campfire_FxFog.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Campfire_FxFog.cpp"
+    },
+    {
+      "address": "0x005bccd0",
+      "size": 3,
+      "symbol": "?vfunc_11@Campfire_FxFog@@UAEXH@Z",
+      "source": "src/rebuild/render/Campfire_FxFog.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Campfire_FxFog.cpp"
+    },
+    {
+      "address": "0x005bcce0",
+      "size": 3,
+      "symbol": "?vfunc_12@Campfire_FxFog@@UAEXH@Z",
+      "source": "src/rebuild/render/Campfire_FxFog.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Campfire_FxFog.cpp"
+    },
+    {
+      "address": "0x005bd080",
+      "size": 10,
+      "symbol": "?vfunc_02@Campfire_FxFog@@UAE_NH@Z",
+      "source": "src/rebuild/render/Campfire_FxFog.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Campfire_FxFog.cpp",
+      "relocations": {
+        "?applyFog@Campfire_FxFog@@QAEXXZ": "0x005bccf0"
+      }
+    },
+    {
+      "address": "0x005bd090",
+      "size": 8,
+      "symbol": "?vfunc_03@Campfire_FxFog@@UAEXH@Z",
+      "source": "src/rebuild/render/Campfire_FxFog.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Campfire_FxFog.cpp",
+      "relocations": {
+        "?applyFog@Campfire_FxFog@@QAEXXZ": "0x005bccf0"
+      }
+    },
+    {
       "address": "0x005c5a20",
       "size": 3,
       "symbol": "?vfunc_21@RoomBossBaseComponent@@UAEXH@Z",
