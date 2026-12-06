@@ -5930,6 +5930,149 @@
       "unit": "render/Campfire_FxAnimationController.cpp"
     },
     {
+      "address": "0x005bbfc0",
+      "size": 6,
+      "symbol": "?vfunc_01@Campfire_FxColorCorrection@@UAEPBDXZ",
+      "source": "src/rebuild/render/Campfire_FxColorCorrection.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Campfire_FxColorCorrection.cpp"
+    },
+    {
+      "address": "0x005bbfd0",
+      "size": 3,
+      "symbol": "?vfunc_04@Campfire_FxColorCorrection@@UAEXH@Z",
+      "source": "src/rebuild/render/Campfire_FxColorCorrection.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Campfire_FxColorCorrection.cpp"
+    },
+    {
+      "address": "0x005bbfe0",
+      "size": 1,
+      "symbol": "?vfunc_06@Campfire_FxColorCorrection@@UAEXXZ",
+      "source": "src/rebuild/render/Campfire_FxColorCorrection.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Campfire_FxColorCorrection.cpp"
+    },
+    {
+      "address": "0x005bbff0",
+      "size": 5,
+      "symbol": "?vfunc_07@Campfire_FxColorCorrection@@UAE_NHH@Z",
+      "source": "src/rebuild/render/Campfire_FxColorCorrection.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Campfire_FxColorCorrection.cpp"
+    },
+    {
+      "address": "0x005bc000",
+      "size": 1,
+      "symbol": "?vfunc_08@Campfire_FxColorCorrection@@UAEXXZ",
+      "source": "src/rebuild/render/Campfire_FxColorCorrection.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Campfire_FxColorCorrection.cpp"
+    },
+    {
+      "address": "0x005bc010",
+      "size": 3,
+      "symbol": "?vfunc_09@Campfire_FxColorCorrection@@UAEXH@Z",
+      "source": "src/rebuild/render/Campfire_FxColorCorrection.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Campfire_FxColorCorrection.cpp"
+    },
+    {
+      "address": "0x005bc020",
+      "size": 3,
+      "symbol": "?vfunc_10@Campfire_FxColorCorrection@@UAEXH@Z",
+      "source": "src/rebuild/render/Campfire_FxColorCorrection.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Campfire_FxColorCorrection.cpp"
+    },
+    {
+      "address": "0x005bc030",
+      "size": 3,
+      "symbol": "?vfunc_11@Campfire_FxColorCorrection@@UAEXH@Z",
+      "source": "src/rebuild/render/Campfire_FxColorCorrection.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Campfire_FxColorCorrection.cpp"
+    },
+    {
+      "address": "0x005bc040",
+      "size": 3,
+      "symbol": "?vfunc_12@Campfire_FxColorCorrection@@UAEXH@Z",
+      "source": "src/rebuild/render/Campfire_FxColorCorrection.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Campfire_FxColorCorrection.cpp"
+    },
+    {
+      "address": "0x005bc420",
+      "size": 8,
+      "symbol": "?vfunc_03@Campfire_FxColorCorrection@@UAEXH@Z",
+      "source": "src/rebuild/render/Campfire_FxColorCorrection.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Campfire_FxColorCorrection.cpp",
+      "relocations": {
+        "?applyColorCorrection@Campfire_FxColorCorrection@@QAEXXZ": "0x005bc2b0"
+      }
+    },
+    {
       "address": "0x005bc4f0",
       "size": 30,
       "symbol": "?vfunc_00@IntegerProperty@@UAEPAXI@Z",
