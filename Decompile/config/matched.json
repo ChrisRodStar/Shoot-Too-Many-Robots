@@ -9710,6 +9710,20 @@
       }
     },
     {
+      "address": "0x00760ac0",
+      "size": 3,
+      "symbol": "?vfunc_15@RoomBossCoordinator@@UAE_NXZ",
+      "source": "src/rebuild/game/RoomBossCoordinator.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/RoomBossCoordinator.cpp"
+    },
+    {
       "address": "0x00763410",
       "size": 7,
       "symbol": "?vfunc_01@Player@@QAEXXZ",
