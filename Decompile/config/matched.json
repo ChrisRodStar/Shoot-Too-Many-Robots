@@ -10109,6 +10109,20 @@
       "unit": "physics/C_PhysicsMaterial.cpp"
     },
     {
+      "address": "0x007975e0",
+      "size": 3,
+      "symbol": "?CanAcquire@GAcquireInterface@@UAE_NXZ",
+      "source": "src/rebuild/scaleform/GAcquireInterface.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "scaleform/GAcquireInterface.cpp"
+    },
+    {
       "address": "0x00798e40",
       "size": 6,
       "symbol": "?vfunc_02@?$CCallback@VSteamAchievementManager@@UUserAchievementStored_t@@@@QAEHXZ",
