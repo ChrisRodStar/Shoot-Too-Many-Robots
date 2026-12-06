@@ -7981,6 +7981,20 @@
       "unit": "scaleform/GUIManagerD3D9.cpp"
     },
     {
+      "address": "0x007125a0",
+      "size": 7,
+      "symbol": "?vfunc_02@GUIFileOpener@@UAE_JPBD@Z",
+      "source": "src/rebuild/scaleform/GUIFileOpener.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "scaleform/GUIFileOpener.cpp"
+    },
+    {
       "address": "0x00712fe0",
       "size": 30,
       "symbol": "?vfunc_00@GUIManager@@UAEPAXI@Z",
