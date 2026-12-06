@@ -2,57 +2,57 @@ export const KIND_META: Record<string, { label: string; short: string; color: st
   tail_thunk: {
     label: 'Tail-call thunk',
     short: 'THUNK',
-    color: '#15803d',
+    color: 'light-dark(#15803d, #72d993)',
   },
   accessor: {
     label: 'Field accessor',
     short: 'ACCESSOR',
-    color: '#b45309',
+    color: 'light-dark(#b45309, #f4be72)',
   },
   reloc: {
     label: 'Relocated function',
     short: 'RELOC',
-    color: '#0369a1',
+    color: 'light-dark(#0369a1, #78c7ee)',
   },
   thiscall: {
     label: 'This-call thunk',
     short: 'THISCALL',
-    color: '#166534',
+    color: 'light-dark(#166534, #53ba7b)',
   },
   setter: {
     label: 'Field setter',
     short: 'SETTER',
-    color: '#a16207',
+    color: 'light-dark(#a16207, #e4cc69)',
   },
   float_copy: {
     label: 'Float copy',
     short: 'FLOAT',
-    color: '#0f766e',
+    color: 'light-dark(#0f766e, #65d5c4)',
   },
   wrapper: {
     label: 'Wrapper',
     short: 'WRAPPER',
-    color: '#be123c',
+    color: 'light-dark(#be123c, #f78ea3)',
   },
   call_copy: {
     label: 'Call copy',
     short: 'CALL COPY',
-    color: '#4d7c0f',
+    color: 'light-dark(#4d7c0f, #afd96b)',
   },
   dtor_wrapper: {
     label: 'Destructor wrapper',
     short: 'DTOR',
-    color: '#c2410c',
+    color: 'light-dark(#c2410c, #f4a276)',
   },
   leaf: {
     label: 'Leaf sanity check',
     short: 'LEAF',
-    color: '#6d28d9',
+    color: 'light-dark(#6d28d9, #bc9af4)',
   },
   unknown: {
     label: 'Unclassified',
     short: 'UNKNOWN',
-    color: '#71717a',
+    color: 'light-dark(#71717a, #a9abb3)',
   },
 };
 
@@ -61,7 +61,7 @@ export function kindMeta(kind: string) {
     KIND_META[kind] ?? {
       label: kind.replaceAll('_', ' '),
       short: kind.replaceAll('_', ' ').toUpperCase(),
-      color: '#8a9c7d',
+      color: 'light-dark(#8a9c7d, #aabf95)',
     }
   );
 }

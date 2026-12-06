@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { ThemeToggle } from './theme-toggle';
 
 interface IslandNavProps {
   title: string;
@@ -66,41 +67,44 @@ export function IslandNav({ title }: IslandNavProps) {
         <div className="relative z-[1] flex h-11 w-full items-center justify-between gap-2.5 rounded-b-[22px] border-b border-white/16 bg-black px-3.5 text-[#f6f5ee] md:h-[52px] md:w-[640px] md:gap-6 md:rounded-b-[26px] md:px-6">
           <a
             href="#main-content"
-            className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap no-underline"
+            className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap no-underline focus-visible:outline-white"
             aria-label={`${title} — back to top`}
           >
             <span
               className="grid grid-cols-2 gap-0.5 rounded-[4px] border border-white/15 bg-white/5 p-[3px] md:gap-[3px] md:rounded-[5px] md:p-[4px]"
               aria-hidden="true"
             >
-              <i className="block h-1 w-1 rounded-[1px] bg-emerald-500 md:h-[5px] md:w-[5px]" />
+              <i className="block h-1 w-1 rounded-[1px] bg-nav-ink md:h-[5px] md:w-[5px]" />
               <i className="block h-1 w-1 rounded-[1px] bg-white/20 md:h-[5px] md:w-[5px]" />
               <i className="block h-1 w-1 rounded-[1px] bg-white/20 md:h-[5px] md:w-[5px]" />
-              <i className="block h-1 w-1 rounded-[1px] bg-emerald-500 md:h-[5px] md:w-[5px]" />
+              <i className="block h-1 w-1 rounded-[1px] bg-nav-ink md:h-[5px] md:w-[5px]" />
             </span>
-            <span className="font-display text-[13px] font-semibold tracking-tight text-white md:text-[16px]">
+            <span className="font-display text-[13px] font-semibold tracking-tight text-nav-ink md:text-[16px]">
               SMR Decomp
             </span>
           </a>
 
-          <span
-            className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2 py-0.5 font-mono text-[9.5px] tracking-[0.05em] whitespace-nowrap md:gap-2 md:px-3 md:py-1 md:text-[11.5px] ${
-              watching
-                ? 'border-emerald-500/35 bg-emerald-500/12 text-emerald-400'
-                : 'border-white/12 bg-white/5 text-[#9ba6b2]'
-            }`}
-            title={watching ? 'Live SSE watch connected' : 'Polling every 30s'}
-          >
+          <div className="flex items-center gap-2.5 md:gap-4">
+            <ThemeToggle />
             <span
-              className={`h-1.5 w-1.5 shrink-0 rounded-full md:h-2 md:w-2 ${
+              className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2 py-0.5 font-mono text-[9.5px] tracking-[0.05em] whitespace-nowrap md:gap-2 md:px-3 md:py-1 md:text-[11.5px] ${
                 watching
-                  ? 'bg-emerald-400 animate-[pulse-ring_2.2s_cubic-bezier(0.24,0,0.38,1)_infinite] motion-reduce:animate-none'
-                  : 'bg-zinc-500'
+                  ? 'border-white/20 bg-white/10 text-nav-ink'
+                  : 'border-white/12 bg-white/5 text-[#9ba6b2]'
               }`}
-              aria-hidden="true"
-            />
-            <span>{watching ? 'LIVE' : 'POLL'}</span>
-          </span>
+              title={watching ? 'Live SSE watch connected' : 'Polling every 30s'}
+            >
+              <span
+                className={`h-1.5 w-1.5 shrink-0 rounded-full md:h-2 md:w-2 ${
+                  watching
+                    ? 'bg-nav-ink animate-[pulse-ring_2.2s_cubic-bezier(0.24,0,0.38,1)_infinite] motion-reduce:animate-none'
+                    : 'bg-zinc-500'
+                }`}
+                aria-hidden="true"
+              />
+              <span>{watching ? 'LIVE' : 'POLL'}</span>
+            </span>
+          </div>
         </div>
         <svg
           className="pointer-events-none absolute top-0 -right-[17px] z-[2] block h-[18px] w-[18px] md:-right-[20px] md:h-[21px] md:w-[21px]"

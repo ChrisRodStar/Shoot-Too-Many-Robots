@@ -4,27 +4,45 @@
   --font-display: var(--font-display), system-ui, sans-serif;
   --font-sans: var(--font-body), system-ui, sans-serif;
   --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+}
 
-  --color-canvas: #f7f6f2;
-  --color-surface: #ffffff;
-  --color-surface-2: #f1f0eb;
-  --color-surface-hover: #eae8e1;
+@theme static {
+  --color-canvas: light-dark(#f7f6f2, #000000);
+  --color-surface: light-dark(#ffffff, #101010);
+  --color-surface-2: light-dark(#f1f0eb, #181818);
+  --color-surface-hover: light-dark(#eae8e1, #242424);
 
-  --color-ink: #141413;
-  --color-ink-soft: #3f3f3c;
-  --color-muted: #6e6d68;
+  --color-ink: light-dark(#141413, #c8c8c8);
+  --color-ink-soft: light-dark(#3f3f3c, #b3b3b3);
+  --color-muted: light-dark(#6e6d68, #969696);
+  --color-ink-fill: light-dark(#141413, #f2f2f2);
+  --color-nav-ink: light-dark(#ffffff, #c8c8c8);
+  --color-edge: light-dark(#000000, #ffffff);
+  --color-track: light-dark(rgb(0 0 0 / 8%), #2d2d2d);
+  --color-action-ink: light-dark(#ffffff, #000000);
+  --color-action-hover: light-dark(#2a2a27, #d9d9d9);
 
-  --color-accent: #15803d;
-  --color-accent-dim: #166534;
-  --color-amber: #b45309;
+  --color-accent: light-dark(#15803d, #72d993);
+  --color-amber: light-dark(#b45309, #f4be72);
+  --color-warning-fill: light-dark(#d97706, #e9a951);
+  --color-warning-edge: light-dark(#b45309, #e9a951);
+  --color-warning-surface: light-dark(#fffbeb, #352b1e);
 }
 
 @layer base {
   html {
-    color-scheme: light;
+    color-scheme: light dark;
     scroll-behavior: smooth;
     scroll-padding-top: 84px;
     background-color: var(--color-canvas);
+  }
+
+  html[data-theme='light'] {
+    color-scheme: light;
+  }
+
+  html[data-theme='dark'] {
+    color-scheme: dark;
   }
 
   body {
@@ -54,15 +72,38 @@
   }
 }
 
+@layer components {
+  .hero-glow {
+    background-image: radial-gradient(
+      ellipse 75% 50% at 50% 0%,
+      light-dark(rgb(20 20 19 / 3.5%), transparent),
+      transparent 70%
+    );
+  }
+
+  .hero-grid {
+    background-image: radial-gradient(
+      light-dark(rgb(20 20 19 / 7%), transparent) 1px,
+      transparent 1px
+    );
+  }
+
+  .registry-heatmap {
+    --unit-unstarted: light-dark(#efefec, #2a2a2a);
+    --unit-started: light-dark(#cdeed9, #326345);
+    --unit-complete: light-dark(#16653b, #82e4a4);
+  }
+}
+
 @keyframes pulse-ring {
   0% {
-    box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.45);
+    box-shadow: 0 0 0 0 rgb(128 128 128 / 45%);
   }
   70% {
-    box-shadow: 0 0 0 6px rgba(22, 163, 74, 0);
+    box-shadow: 0 0 0 6px transparent;
   }
   100% {
-    box-shadow: 0 0 0 0 rgba(22, 163, 74, 0);
+    box-shadow: 0 0 0 0 transparent;
   }
 }
 

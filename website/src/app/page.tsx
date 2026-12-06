@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react';
 import { Explorer } from './explorer';
 import { IslandNav } from './island-nav';
+import { ThemeToggle } from './theme-toggle';
 import { UnitsBoard } from './units-board';
 import { loadDailyProgress } from '@/lib/daily-progress';
 import {
@@ -8,7 +9,6 @@ import {
   formatBytes,
   formatInt,
   formatPercent,
-  formatTimestamp,
   kindMeta,
 } from '@/lib/format';
 import {
@@ -22,54 +22,28 @@ import { loadQuota } from '@/lib/quota';
 export const dynamic = 'force-dynamic';
 
 const AGENT_ACTIVE_MS = 10 * 60 * 1000;
+// Registry recommits inflated the count on this date.
+const DAILY_PACE_EXCLUDED_DAY = '2026-11-29';
 
-const UNKNOWN_AGENT: AgentStatus = {
-  attached: false,
-  state: 'unknown',
-  agent: '',
-  task: '',
-  detail: '',
-  updatedAt: null,
-};
+type LiveAgent = AgentStatus & { updatedAt: string };
 
-function rowState(state: AgentStatus['state'], updatedAt: string | null) {
-  const ageMs = updatedAt ? Date.now() - Date.parse(updatedAt) : null;
-  const fresh = ageMs !== null && Number.isFinite(ageMs) && ageMs >= 0 && ageMs < AGENT_ACTIVE_MS;
-  const working = state === 'working' && fresh;
-  const blocked = state === 'blocked' && fresh;
-  const label = working
-    ? 'Working'
-    : blocked
-      ? 'Blocked'
-      : state === 'idle'
-        ? 'Idle'
-        : fresh
-          ? state.toUpperCase()
-          : 'Last seen';
-  return { fresh, working, blocked, label };
-}
-
-function AgentStrip({ agent = UNKNOWN_AGENT }: { agent?: AgentStatus }) {
-  const view = rowState(agent.state, agent.updatedAt);
-  const body = [agent.task, agent.detail].filter(Boolean).join(' · ');
-  const taskLine =
-    (body ? `${agent.agent ? `${agent.agent} · ` : ''}${body}` : '') ||
-    (agent.attached ? 'Waiting for next task.' : 'No agent has reported activity.');
+function AgentStrip({ agent }: { agent: LiveAgent }) {
+  const blocked = agent.state === 'blocked';
+  const status = blocked ? 'Blocked' : 'Working';
+  const taskLine = [agent.agent, agent.task, agent.detail].filter(Boolean).join(' · ') || 'No task reported.';
 
   return (
     <div className="bg-surface-2/60">
       <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 gap-y-2 px-5 py-4 md:grid-cols-[auto_minmax(0,1fr)_auto] md:gap-x-5 md:gap-y-3 md:px-[22px]">
         <span
           className={`h-2 w-2 shrink-0 rounded-full ${
-            view.working
-              ? 'bg-emerald-600 animate-[pulse-ring_2.2s_cubic-bezier(0.24,0,0.38,1)_infinite] motion-reduce:animate-none'
-              : view.blocked
-                ? 'bg-amber-600'
-                : 'bg-black/25'
+            blocked
+              ? 'bg-warning-fill'
+              : 'bg-muted animate-[pulse-ring_2.2s_cubic-bezier(0.24,0,0.38,1)_infinite] motion-reduce:animate-none'
           }`}
           role="status"
-          aria-label={agent.attached && agent.updatedAt ? view.label : 'No status'}
-          title={agent.attached && agent.updatedAt ? view.label : 'No status'}
+          aria-label={status}
+          title={status}
         />
 
         <p className="m-0 truncate text-sm font-medium text-ink" title={taskLine}>
@@ -78,7 +52,7 @@ function AgentStrip({ agent = UNKNOWN_AGENT }: { agent?: AgentStatus }) {
 
         <div className="col-span-full inline-flex flex-wrap items-center gap-2.5 md:col-span-1 md:flex-nowrap md:whitespace-nowrap">
           <span className="font-mono text-[11px] text-muted">
-            {agent.updatedAt ? `Updated ${formatAge(agent.updatedAt)}` : 'No heartbeat'}
+            Updated {formatAge(agent.updatedAt)}
           </span>
         </div>
       </div>
@@ -94,7 +68,7 @@ function QuotaPanel({ quota }: { quota: QuotaStatus | null }) {
   if (!quota?.ok) {
     return (
       <div
-        className="border-t border-black/[0.08] bg-surface px-[22px] py-5"
+        className="border-t border-edge/[0.08] bg-surface px-[22px] py-5"
         aria-labelledby="quota-title"
       >
         <div className="flex flex-col gap-2">
@@ -116,7 +90,7 @@ function QuotaPanel({ quota }: { quota: QuotaStatus | null }) {
 
   return (
     <div
-      className="grid grid-cols-1 items-center gap-x-7 gap-y-5 border-t border-black/[0.08] bg-surface px-[22px] py-5 md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]"
+      className="grid grid-cols-1 items-center gap-x-7 gap-y-5 border-t border-edge/[0.08] bg-surface px-[22px] py-5 md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]"
       aria-labelledby="quota-title"
     >
       <div className="flex flex-col gap-2.5">
@@ -163,8 +137,8 @@ function QuotaPanel({ quota }: { quota: QuotaStatus | null }) {
                 key={account.label}
                 className={`flex flex-col gap-2 rounded-lg border px-[15px] py-[13px] transition-colors ${
                   !account.ok
-                    ? 'border-amber-700/25 bg-amber-50'
-                    : 'border-black/[0.08] bg-surface-2/60 hover:border-black/15 hover:bg-surface-2'
+                    ? 'border-warning-edge/25 bg-warning-surface'
+                    : 'border-edge/[0.08] bg-surface-2/60 hover:border-edge/15 hover:bg-surface-2'
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
@@ -224,14 +198,14 @@ function Meter({ value, max, label, tone = 'green', size = 'sm', align = 'left' 
   const heightClass = size === 'hero' ? 'h-2.5 sm:h-[18px]' : size === 'md' ? 'h-1.5' : 'h-[5px]';
   const fillClass =
     tone === 'amber'
-      ? 'bg-amber-600'
+      ? 'bg-warning-fill'
       : tone === 'ink'
-        ? 'bg-ink'
+        ? 'bg-ink-fill'
         : 'bg-accent';
 
   return (
     <div
-      className={`flex w-full overflow-hidden rounded-full bg-black/[0.08] justify-start ${
+      className={`flex w-full overflow-hidden rounded-full bg-track justify-start ${
         align === 'right' ? 'md:justify-end' : ''
       } ${heightClass}`}
       role="progressbar"
@@ -255,9 +229,12 @@ function Meter({ value, max, label, tone = 'green', size = 'sm', align = 'left' 
 
 function MissingState({ data }: { data: ProgressMissing }) {
   return (
-    <div className="mx-auto w-full max-w-[1280px] px-[clamp(16px,3.6vw,44px)]">
-      <main className="grid min-h-[100dvh] place-items-center py-8">
-        <div className="w-full max-w-[640px] break-words rounded-xl border border-black/10 bg-surface p-[clamp(22px,4vw,36px)]">
+    <div className="mx-auto flex min-h-[100dvh] w-full max-w-[1280px] flex-col px-[clamp(16px,3.6vw,44px)]">
+      <div className="flex justify-end pt-4">
+        <ThemeToggle />
+      </div>
+      <main className="grid flex-1 place-items-center py-8">
+        <div className="w-full max-w-[640px] break-words rounded-xl border border-edge/10 bg-surface p-[clamp(22px,4vw,36px)]">
           <p className="m-0 text-[11px] font-semibold tracking-[0.09em] uppercase text-muted">
             Index error · {data.reason}
           </p>
@@ -278,7 +255,7 @@ function MissingState({ data }: { data: ProgressMissing }) {
           <p className="m-0 text-[11px] font-semibold tracking-[0.09em] uppercase text-muted">
             Regenerate the indexes
           </p>
-          <pre className="my-2 whitespace-pre-wrap rounded-lg border border-black/10 bg-surface-2 px-3.5 py-3 font-mono text-[12.5px] text-ink">{`./Decompile/tools/export.sh game 4
+          <pre className="my-2 whitespace-pre-wrap rounded-lg border border-edge/10 bg-surface-2 px-3.5 py-3 font-mono text-[12.5px] text-ink">{`./Decompile/tools/export.sh game 4
 python3 Decompile/tools/match/verify.py`}</pre>
           <p className="mt-2.5 mb-0 text-xs text-muted">
             Or point the dashboard at another tree with{' '}
@@ -305,10 +282,15 @@ export default async function Page() {
   const verifiedBytesPct = totals.bytes > 0 ? (verifiedBytes / totals.bytes) * 100 : 0;
 
   const now = new Date();
+  const liveAgents = data.agents.filter((agent): agent is LiveAgent => {
+    if (!agent.updatedAt || (agent.state !== 'working' && agent.state !== 'blocked')) return false;
+    const ageMs = now.getTime() - Date.parse(agent.updatedAt);
+    return ageMs >= 0 && ageMs < AGENT_ACTIVE_MS;
+  });
   const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
   const todayRow = daily?.find((d) => d.day === today);
-  const recentDaily = daily?.slice(-7).reverse() ?? [];
-  const maxDailyBytes = Math.max(1, ...recentDaily.map((d) => d.bytes));
+  const recentDaily = daily?.filter((d) => d.day !== DAILY_PACE_EXCLUDED_DAY).slice(-7).reverse() ?? [];
+  const maxDailyFunctions = Math.max(1, ...recentDaily.map((d) => d.functions));
 
   const bandTiers = (() => {
     if (!data.report) return [];
@@ -345,7 +327,7 @@ export default async function Page() {
   return (
     <>
       <a
-        className="fixed top-3 left-3 z-50 -translate-y-[160%] rounded-lg bg-ink px-3.5 py-2 text-[13px] font-semibold text-white transition-transform focus:translate-y-0"
+        className="fixed top-3 left-3 z-50 -translate-y-[160%] rounded-lg bg-ink-fill px-3.5 py-2 text-[13px] font-semibold text-action-ink transition-transform focus:translate-y-0"
         href="#main-content"
       >
         Skip to content
@@ -363,14 +345,14 @@ export default async function Page() {
             className="pointer-events-none absolute inset-0 z-0 overflow-hidden select-none"
             aria-hidden="true"
           >
-            <div className="absolute inset-0 bg-[radial-gradient(ellipse_75%_50%_at_50%_0%,rgba(20,20,19,0.035),transparent_70%)]" />
-            <div className="absolute inset-0 bg-[radial-gradient(rgba(20,20,19,0.07)_1px,transparent_1px)] bg-[size:28px_28px] [mask-image:radial-gradient(ellipse_62%_52%_at_50%_42%,rgba(0,0,0,0.45)_0%,transparent_75%)]" />
+            <div className="absolute inset-0 hero-glow" />
+            <div className="absolute inset-0 hero-grid bg-[size:28px_28px] [mask-image:radial-gradient(ellipse_62%_52%_at_50%_42%,rgba(0,0,0,0.45)_0%,transparent_75%)]" />
           </div>
 
           <div className="relative z-[1] mx-auto flex w-full max-w-[1720px] flex-1 flex-col justify-between px-[clamp(20px,3.6vw,64px)] pt-[84px] sm:pt-[clamp(88px,10vh,120px)]">
             <div className="flex w-full flex-1 flex-col items-center justify-center">
               <p className="m-0 inline-flex items-center justify-center gap-2.5 font-mono text-[10px] font-semibold tracking-[0.11em] uppercase text-ink-soft sm:gap-4 sm:text-[18px] sm:tracking-[0.18em]">
-                <span className="h-px w-5 bg-ink/40 sm:w-[40px]" aria-hidden="true" />
+                <span className="h-px w-5 bg-ink-fill/40 sm:w-[40px]" aria-hidden="true" />
                 <span>Byte-Exact C++ Rebuild</span>
               </p>
 
@@ -387,13 +369,13 @@ export default async function Page() {
 
               <div className="flex w-full max-w-[440px] flex-wrap justify-center gap-2.5 sm:w-auto sm:max-w-none sm:gap-4">
                 <a
-                  className="inline-flex min-h-[42px] flex-1 items-center justify-center rounded-[10px] bg-ink px-4 py-2.5 text-[12.5px] font-medium tracking-[-0.01em] whitespace-nowrap text-white shadow-[0_1px_2px_rgba(0,0,0,0.08)] transition-all duration-150 hover:-translate-y-px hover:bg-[#2a2a27] active:translate-y-px active:scale-[0.985] sm:min-h-[68px] sm:flex-initial sm:rounded-[13px] sm:px-11 sm:py-4 sm:text-[18px]"
+                  className="inline-flex min-h-[42px] flex-1 items-center justify-center rounded-[10px] bg-ink-fill px-4 py-2.5 text-[12.5px] font-medium tracking-[-0.01em] whitespace-nowrap text-action-ink shadow-[0_1px_2px_rgba(0,0,0,0.08)] transition-all duration-150 hover:-translate-y-px hover:bg-action-hover active:translate-y-px active:scale-[0.985] sm:min-h-[68px] sm:flex-initial sm:rounded-[13px] sm:px-11 sm:py-4 sm:text-[18px]"
                   href="#registry"
                 >
                   Match registry
                 </a>
                 <a
-                  className="inline-flex min-h-[42px] flex-1 items-center justify-center rounded-[10px] border border-black/15 bg-surface px-4 py-2.5 text-[12.5px] font-medium tracking-[-0.01em] whitespace-nowrap text-ink shadow-[0_1px_2px_rgba(0,0,0,0.04)] transition-all duration-150 hover:-translate-y-px hover:border-black/25 hover:bg-surface-2 active:translate-y-px active:scale-[0.985] sm:min-h-[68px] sm:flex-initial sm:rounded-[13px] sm:px-11 sm:py-4 sm:text-[18px]"
+                  className="inline-flex min-h-[42px] flex-1 items-center justify-center rounded-[10px] border border-edge/15 bg-surface px-4 py-2.5 text-[12.5px] font-medium tracking-[-0.01em] whitespace-nowrap text-ink shadow-[0_1px_2px_rgba(0,0,0,0.04)] transition-all duration-150 hover:-translate-y-px hover:border-edge/25 hover:bg-surface-2 active:translate-y-px active:scale-[0.985] sm:min-h-[68px] sm:flex-initial sm:rounded-[13px] sm:px-11 sm:py-4 sm:text-[18px]"
                   href="#units"
                 >
                   Priority units
@@ -401,7 +383,7 @@ export default async function Page() {
               </div>
 
               <div
-                className="mx-auto mt-[clamp(34px,5vh,56px)] w-full max-w-[1180px] rounded-2xl border border-black/[0.08] bg-surface/80 p-4 sm:rounded-none sm:border-0 sm:border-t sm:border-black/10 sm:bg-transparent sm:p-0 sm:pt-12"
+                className="mx-auto mt-[clamp(34px,5vh,56px)] w-full max-w-[1180px] rounded-2xl border border-edge/[0.08] bg-surface/80 p-4 sm:rounded-none sm:border-0 sm:border-t sm:border-edge/10 sm:bg-transparent sm:p-0 sm:pt-12"
                 aria-label="Headline coverage metrics"
               >
                 {/* Primary Progress Bars — full-width and front-and-center */}
@@ -411,7 +393,7 @@ export default async function Page() {
                       <span className="font-mono text-[11px] font-semibold tracking-[0.08em] uppercase text-ink-soft sm:text-[15.5px]">
                         .text bytes
                       </span>
-                      <span className="font-mono text-xs font-bold text-accent sm:text-[17px]">
+                      <span className="font-mono text-xs font-bold text-ink sm:text-[17px]">
                         {formatPercent(verifiedBytesPct, 2)}
                       </span>
                     </div>
@@ -428,7 +410,7 @@ export default async function Page() {
                       <span className="font-mono text-[11px] font-semibold tracking-[0.08em] uppercase text-ink-soft sm:text-[15.5px]">
                         Functions
                       </span>
-                      <span className="font-mono text-xs font-bold text-accent sm:text-[17px]">
+                      <span className="font-mono text-xs font-bold text-ink sm:text-[17px]">
                         {formatPercent(verifiedPct, 2)}
                       </span>
                     </div>
@@ -443,12 +425,12 @@ export default async function Page() {
                 </div>
 
                 {/* Supporting KPI counts */}
-                <div className="mt-4 grid grid-cols-2 gap-3 border-t border-black/[0.08] pt-4 text-center md:mt-6 md:grid-cols-4 md:gap-4 md:pt-8 md:text-left">
+                <div className="mt-4 grid grid-cols-2 gap-3 border-t border-edge/[0.08] pt-4 text-center md:mt-6 md:grid-cols-4 md:gap-4 md:pt-8 md:text-left">
                   <div className="flex flex-col gap-0.5">
                     <span className="font-mono text-[10px] tracking-[0.09em] uppercase text-muted sm:text-[14.5px]">
                       Functions matched
                     </span>
-                    <strong className="font-display text-[clamp(22px,2.8vw,32px)] font-bold leading-[1.05] tracking-[-0.03em] sm:text-[clamp(34px,3.6vw,54px)] text-accent">
+                    <strong className="font-display text-[clamp(22px,2.8vw,32px)] font-bold leading-[1.05] tracking-[-0.03em] sm:text-[clamp(34px,3.6vw,54px)] text-ink">
                       {formatInt(verifiedCount)}
                     </strong>
                     <span className="font-mono text-[11px] text-muted sm:text-[14px]">
@@ -456,7 +438,7 @@ export default async function Page() {
                     </span>
                   </div>
 
-                  <div className="flex flex-col gap-0.5 border-l border-black/[0.08] pl-3 md:pl-4">
+                  <div className="flex flex-col gap-0.5 border-l border-edge/[0.08] pl-3 md:pl-4">
                     <span className="font-mono text-[10px] tracking-[0.09em] uppercase text-muted sm:text-[14.5px]">
                       Bytes matched
                     </span>
@@ -468,7 +450,7 @@ export default async function Page() {
                     </span>
                   </div>
 
-                  <div className="flex flex-col gap-0.5 border-t border-black/[0.08] pt-3 md:border-t-0 md:border-l md:pt-0 md:pl-4">
+                  <div className="flex flex-col gap-0.5 border-t border-edge/[0.08] pt-3 md:border-t-0 md:border-l md:pt-0 md:pl-4">
                     <span className="font-mono text-[10px] tracking-[0.09em] uppercase text-muted sm:text-[14.5px]">
                       Matched today
                     </span>
@@ -480,7 +462,7 @@ export default async function Page() {
                     </span>
                   </div>
 
-                  <div className="flex flex-col gap-0.5 border-t border-l border-black/[0.08] pt-3 pl-3 md:border-t-0 md:pt-0 md:pl-4">
+                  <div className="flex flex-col gap-0.5 border-t border-l border-edge/[0.08] pt-3 pl-3 md:border-t-0 md:pt-0 md:pl-4">
                     <span className="font-mono text-[10px] tracking-[0.09em] uppercase text-muted sm:text-[14.5px]">
                       Active units
                     </span>
@@ -526,34 +508,25 @@ export default async function Page() {
                 Live operations
               </h2>
             </div>
-            <div className="overflow-hidden rounded-xl border border-black/[0.09] bg-surface">
-              <div className="divide-y divide-black/[0.08]">
-                {(data.agents.length > 0 ? data.agents : [UNKNOWN_AGENT]).map((agent, index) => (
-                  <AgentStrip key={agent.id ?? `agent-${index}`} agent={agent} />
-                ))}
+            <div className="overflow-hidden rounded-xl border border-edge/[0.09] bg-surface">
+              <div className="divide-y divide-edge/[0.08]">
+                {liveAgents.length > 0 ? (
+                  liveAgents.map((agent, index) => (
+                    <AgentStrip key={agent.id ?? `agent-${index}`} agent={agent} />
+                  ))
+                ) : (
+                  <p className="m-0 bg-surface-2/60 px-5 py-4 text-sm text-muted md:px-[22px]">
+                    No active sessions.
+                  </p>
+                )}
               </div>
               <QuotaPanel quota={quota} />
             </div>
           </section>
 
-          <UnitsBoard units={units} />
+          <Explorer units={units} />
 
-          <Explorer
-            units={units}
-            integrity={
-              <p
-                className="m-0 inline-flex items-center gap-2 rounded-full border border-emerald-700/20 bg-emerald-50 px-3 py-1 font-mono text-[11px] text-accent"
-                aria-label="Registry integrity"
-              >
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-600" aria-hidden="true" />
-                <span>
-                  {verified
-                    ? `${formatInt(verified.matched)}/${formatInt(verified.functions)} verified · ${formatTimestamp(verified.generatedAt)} UTC`
-                    : 'Verification unavailable'}
-                </span>
-              </p>
-            }
-          />
+          <UnitsBoard units={units} />
 
           {data.report || recentDaily.length > 0 ? (
             <section className="mt-[52px]" id="report" aria-labelledby="report-title">
@@ -569,7 +542,7 @@ export default async function Page() {
               <div className={data.report
                 ? 'grid grid-cols-1 items-start gap-4 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]'
                 : 'grid gap-4'}>
-                {data.report && <div className="divide-y divide-black/[0.06] overflow-hidden rounded-xl border border-black/[0.08] bg-surface">
+                {data.report && <div className="divide-y divide-edge/[0.06] overflow-hidden rounded-xl border border-edge/[0.08] bg-surface">
                   {bandTiers.map((tier) => (
                     <div key={tier.label} className="grid gap-1.5 px-4 py-3 sm:gap-2 sm:px-5 sm:py-4">
                       <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -602,29 +575,32 @@ export default async function Page() {
                 </div>}
 
                 <aside
-                  className="rounded-xl border border-black/[0.08] bg-surface px-5 py-[18px]"
+                  className="rounded-xl border border-edge/[0.08] bg-surface px-5 py-[18px]"
                   aria-label="Recent daily progress"
                 >
-                  <p className="m-0 text-[11px] font-semibold tracking-[0.09em] uppercase text-muted">
-                    Daily pace
-                  </p>
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-3">
+                    <p className="m-0 text-[11px] font-semibold tracking-[0.09em] uppercase text-muted">
+                      Daily pace
+                    </p>
+                    <span className="text-[11px] text-muted">By functions matched</span>
+                  </div>
                   {recentDaily.length > 0 ? (
                     <ol className="mt-3.5 mb-0 grid list-none gap-3 p-0">
                       {recentDaily.map((d) => (
                         <li key={d.day} className="grid gap-1.5">
                           <div className="flex items-baseline justify-between gap-2 font-mono text-xs">
                             <span className="font-medium text-ink">{formatShortDay(d.day)}</span>
-                            <span className="text-accent">
+                            <span className="text-ink">
                               +{formatInt(d.functions)} fn · +{formatBytes(d.bytes)}
                             </span>
                           </div>
                           <span
-                            className="block h-1.5 overflow-hidden rounded-full bg-black/[0.08]"
+                            className="block h-1.5 overflow-hidden rounded-full bg-track"
                             aria-hidden="true"
                           >
                             <span
                               className="block h-full rounded-full bg-accent"
-                              style={{ width: `${Math.max(4, (d.bytes / maxDailyBytes) * 100)}%` }}
+                              style={{ width: `${(d.functions / maxDailyFunctions) * 100}%` }}
                             />
                           </span>
                         </li>
@@ -641,17 +617,17 @@ export default async function Page() {
           ) : null}
 
           <details
-            className="mt-11 overflow-hidden rounded-xl border border-black/[0.08] bg-surface"
+            className="mt-11 overflow-hidden rounded-xl border border-edge/[0.08] bg-surface"
             id="technical"
           >
             <summary className="cursor-pointer bg-surface-2/70 px-5 py-4 font-display text-base font-semibold text-ink transition-colors hover:bg-surface-2">
               Technical details · Export pipeline, match kinds, and recovered symbols
             </summary>
 
-            <div className="grid gap-6 border-t border-black/[0.08] p-5">
+            <div className="grid gap-6 border-t border-edge/[0.08] p-5">
               {/* Top 2-column pipeline & toolchain summary */}
               <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                <div className="flex flex-col justify-between gap-3 rounded-lg border border-black/[0.08] bg-surface-2/40 p-4">
+                <div className="flex flex-col justify-between gap-3 rounded-lg border border-edge/[0.08] bg-surface-2/40 p-4">
                   <div className="flex items-baseline justify-between gap-2">
                     <p className="m-0 text-[11px] font-semibold tracking-[0.09em] uppercase text-muted">
                       Export pipeline
@@ -679,7 +655,7 @@ export default async function Page() {
                   </p>
                 </div>
 
-                <div className="flex flex-col justify-between gap-3 rounded-lg border border-black/[0.08] bg-surface-2/40 p-4">
+                <div className="flex flex-col justify-between gap-3 rounded-lg border border-edge/[0.08] bg-surface-2/40 p-4">
                   <div className="flex items-baseline justify-between gap-2">
                     <p className="m-0 text-[11px] font-semibold tracking-[0.09em] uppercase text-muted">
                       Toolchain &amp; link
@@ -689,7 +665,7 @@ export default async function Page() {
                   <p className="m-0 font-mono text-[13px] font-semibold text-ink">
                     {game.compiler}
                   </p>
-                  <div className="grid grid-cols-3 gap-2 border-t border-black/[0.07] pt-2.5 font-mono">
+                  <div className="grid grid-cols-3 gap-2 border-t border-edge/[0.07] pt-2.5 font-mono">
                     <div>
                       <strong className="block text-sm text-ink">
                         {formatBytes(verifiedBytes)}
@@ -733,7 +709,7 @@ export default async function Page() {
                     return (
                       <article
                         key={item.kind}
-                        className="rounded-lg border border-black/[0.08] bg-surface px-3.5 py-3"
+                        className="rounded-lg border border-edge/[0.08] bg-surface px-3.5 py-3"
                       >
                         <div className="flex items-center justify-between gap-2">
                           <span className="text-xs font-medium text-ink-soft">{meta.label}</span>
@@ -750,7 +726,7 @@ export default async function Page() {
                           </span>
                         </div>
                         <span
-                          className="mt-2 block h-1 overflow-hidden rounded-full bg-black/[0.07]"
+                          className="mt-2 block h-1 overflow-hidden rounded-full bg-track"
                           aria-hidden="true"
                         >
                           <span
@@ -781,7 +757,7 @@ export default async function Page() {
                   </p>
                 </div>
 
-                <div className="grid grid-cols-1 gap-5 rounded-lg border border-black/[0.08] bg-surface-2/40 p-5 md:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]">
+                <div className="grid grid-cols-1 gap-5 rounded-lg border border-edge/[0.08] bg-surface-2/40 p-5 md:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]">
                   <div>
                     <div className="mb-3 flex items-baseline gap-3">
                       <span className="font-display text-3xl font-bold tracking-[-0.04em] text-ink">
@@ -797,7 +773,7 @@ export default async function Page() {
                       size="sm"
                     />
                     <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
-                      <div className="rounded-lg border border-black/[0.08] bg-surface px-3 py-2.5">
+                      <div className="rounded-lg border border-edge/[0.08] bg-surface px-3 py-2.5">
                         <b className="block font-mono text-base text-ink">
                           {formatInt(totals.exportsNamed)}
                         </b>
@@ -805,7 +781,7 @@ export default async function Page() {
                           EXPORT / RTTI
                         </span>
                       </div>
-                      <div className="rounded-lg border border-black/[0.08] bg-surface px-3 py-2.5">
+                      <div className="rounded-lg border border-edge/[0.08] bg-surface px-3 py-2.5">
                         <b className="block font-mono text-base text-ink">
                           {formatInt(totals.labels)}
                         </b>
@@ -813,7 +789,7 @@ export default async function Page() {
                           VTABLE GUESSES
                         </span>
                       </div>
-                      <div className="rounded-lg border border-black/[0.08] bg-surface px-3 py-2.5">
+                      <div className="rounded-lg border border-edge/[0.08] bg-surface px-3 py-2.5">
                         <b className="block font-mono text-base text-ink">
                           {formatInt(totals.vtables)}
                         </b>
@@ -821,7 +797,7 @@ export default async function Page() {
                           VTABLES · {formatInt(totals.classes)} CLS
                         </span>
                       </div>
-                      <div className="rounded-lg border border-black/[0.08] bg-surface px-3 py-2.5">
+                      <div className="rounded-lg border border-edge/[0.08] bg-surface px-3 py-2.5">
                         <b className="block font-mono text-base text-ink">
                           {formatInt(totals.slots)}
                         </b>
@@ -829,7 +805,7 @@ export default async function Page() {
                           VIRTUAL SLOTS
                         </span>
                       </div>
-                      <div className="rounded-lg border border-black/[0.08] bg-surface px-3 py-2.5">
+                      <div className="rounded-lg border border-edge/[0.08] bg-surface px-3 py-2.5">
                         <b className="block font-mono text-base text-ink">
                           {formatInt(totals.suggestions)}
                         </b>
@@ -837,7 +813,7 @@ export default async function Page() {
                           SUGGESTIONS
                         </span>
                       </div>
-                      <div className="rounded-lg border border-black/[0.08] bg-surface px-3 py-2.5">
+                      <div className="rounded-lg border border-edge/[0.08] bg-surface px-3 py-2.5">
                         <b className="block font-mono text-base text-ink">
                           {formatInt(totals.strings)}
                         </b>
@@ -848,7 +824,7 @@ export default async function Page() {
                     </div>
                   </div>
 
-                  <aside className="border-t border-black/[0.08] pt-4 md:border-t-0 md:border-l md:pt-0 md:pl-5">
+                  <aside className="border-t border-edge/[0.08] pt-4 md:border-t-0 md:border-l md:pt-0 md:pl-5">
                     <p className="m-0 text-[11px] font-semibold tracking-[0.09em] uppercase text-muted">
                       Top recovered scopes
                     </p>
@@ -860,11 +836,11 @@ export default async function Page() {
                         >
                           <span className="truncate font-mono text-ink-soft">{item.name}</span>
                           <span
-                            className="block h-1 overflow-hidden rounded-full bg-black/[0.08]"
+                            className="block h-1 overflow-hidden rounded-full bg-track"
                             aria-hidden="true"
                           >
                             <span
-                              className="block h-full rounded-full bg-ink/70"
+                              className="block h-full rounded-full bg-ink-fill/70"
                               style={{ width: `${(item.count / maxNamespace) * 100}%` }}
                             />
                           </span>
@@ -881,14 +857,14 @@ export default async function Page() {
       </main>
 
       <div className="mx-auto w-full max-w-[1280px] px-[clamp(16px,3.6vw,44px)]">
-        <footer className="flex items-center justify-between gap-4 border-t border-black/10 py-7">
+        <footer className="flex items-center justify-between gap-4 border-t border-edge/10 py-7">
           <span className="font-display text-sm font-semibold text-ink">
             {game.title} · Decompilation
           </span>
 
           <a
             href="#main-content"
-            className="text-xs font-medium text-ink transition-colors hover:text-accent"
+            className="text-xs font-medium text-ink transition-colors hover:text-ink-soft"
           >
             Back to top ↑
           </a>

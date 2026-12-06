@@ -6,6 +6,8 @@ import { formatBytes, formatInt, formatPercent } from '@/lib/format';
 
 type Tab = 'active' | 'done' | 'queue';
 
+const PAGE_SIZE = 6;
+
 interface UnitsBoardProps {
   units: UnitProgress[];
 }
@@ -21,7 +23,11 @@ function isInProgress(u: UnitProgress): boolean {
 export function UnitsBoard({ units }: UnitsBoardProps) {
   const [tab, setTab] = useState<Tab>('active');
   const [query, setQuery] = useState('');
-  const [queueLimit, setQueueLimit] = useState(18);
+  const [limits, setLimits] = useState<Record<Tab, number>>({
+    active: PAGE_SIZE,
+    done: PAGE_SIZE,
+    queue: PAGE_SIZE,
+  });
 
   const { done, inProgress, queue } = useMemo(() => {
     const doneList: UnitProgress[] = [];
@@ -46,22 +52,20 @@ export function UnitsBoard({ units }: UnitsBoardProps) {
   }, [units]);
 
   const needle = query.trim().toLowerCase();
-  const filterList = (list: UnitProgress[]) =>
-    needle ? list.filter((u) => u.name.toLowerCase().includes(needle)) : list;
+  const filteredQueue = needle ? queue.filter((u) => u.name.toLowerCase().includes(needle)) : queue;
+  const tabUnits = { active: inProgress, done, queue: filteredQueue }[tab];
+  const visibleUnits = tabUnits.slice(0, limits[tab]);
+  const remaining = tabUnits.length - visibleUnits.length;
 
-  const visibleDone = filterList(done);
-  const visibleProgress = filterList(inProgress);
-  const visibleQueue = filterList(queue);
-
-  const showDoneCards = tab === 'done' && visibleDone.length > 0;
+  const showDoneCards = tab === 'done' && visibleUnits.length > 0;
   const showProgressList = tab === 'active';
   const showQueueList = tab === 'queue';
 
   const tabClass = (active: boolean) =>
     `inline-flex items-center justify-center gap-1 rounded-[7px] px-2 py-1 text-[11.5px] font-medium whitespace-nowrap transition-colors active:scale-[0.98] sm:gap-1.5 sm:px-3 sm:py-1.5 sm:text-[12.5px] ${
       active
-        ? 'bg-surface text-ink shadow-[0_1px_2px_rgba(0,0,0,0.06)] ring-1 ring-inset ring-black/10'
-        : 'text-muted hover:bg-black/[0.04] hover:text-ink'
+        ? 'bg-surface text-ink shadow-[0_1px_2px_rgba(0,0,0,0.06)] ring-1 ring-inset ring-edge/10'
+        : 'text-muted hover:bg-edge/[0.04] hover:text-ink'
     }`;
 
   return (
@@ -75,7 +79,7 @@ export function UnitsBoard({ units }: UnitsBoardProps) {
         </h2>
 
         <div
-          className="inline-flex w-full items-center justify-between gap-0.5 rounded-[10px] border border-black/[0.08] bg-surface-2 p-1 sm:w-auto sm:justify-start sm:gap-1"
+          className="inline-flex w-full items-center justify-between gap-0.5 rounded-[10px] border border-edge/[0.08] bg-surface-2 p-1 sm:w-auto sm:justify-start sm:gap-1"
           role="tablist"
           aria-label="Filter translation units"
         >
@@ -99,7 +103,7 @@ export function UnitsBoard({ units }: UnitsBoardProps) {
             onClick={() => setTab('done')}
           >
             Done{' '}
-            <span className={`font-mono text-[11px] ${tab === 'done' ? 'text-accent' : 'opacity-70'}`}>
+            <span className={`font-mono text-[11px] ${tab === 'done' ? 'text-ink' : 'opacity-70'}`}>
               {formatInt(done.length)}
             </span>
           </button>
@@ -127,11 +131,11 @@ export function UnitsBoard({ units }: UnitsBoardProps) {
               value={query}
               onChange={(e) => {
                 setQuery(e.target.value);
-                setQueueLimit(18);
+                setLimits((current) => ({ ...current, queue: PAGE_SIZE }));
               }}
               placeholder="Search queued .cpp files…"
               spellCheck={false}
-              className="w-full rounded-lg border border-black/15 bg-surface px-3 py-2 text-[13px] text-ink placeholder:text-muted transition-colors focus:border-ink/40 focus:outline-none"
+              className="w-full rounded-lg border border-edge/15 bg-surface px-3 py-2 text-[13px] text-ink placeholder:text-muted transition-colors focus:border-ink/40 focus:outline-none"
             />
           </label>
         </div>
@@ -144,20 +148,20 @@ export function UnitsBoard({ units }: UnitsBoardProps) {
               Completed files
             </p>
             <span className="font-mono text-xs text-muted">
-              {formatInt(visibleDone.length)} finished
+              {formatInt(done.length)} finished
             </span>
           </div>
           <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,260px),1fr))] gap-2.5 sm:gap-3">
-            {visibleDone.map((u) => (
+            {visibleUnits.map((u) => (
               <article
                 key={u.name}
-                className="flex flex-col gap-1.5 rounded-xl border border-emerald-700/20 bg-surface px-3.5 py-2.5 transition-all duration-150 hover:-translate-y-0.5 hover:border-emerald-700/40 sm:gap-2.5 sm:px-4 sm:py-3.5"
+                className="flex flex-col gap-1.5 rounded-xl border border-edge/10 bg-surface px-3.5 py-2.5 transition-all duration-150 hover:-translate-y-0.5 hover:border-edge/25 sm:gap-2.5 sm:px-4 sm:py-3.5"
               >
                 <div className="flex items-center justify-between gap-2.5">
                   <span className="truncate font-mono text-[13px] font-semibold text-ink">
                     {u.name}
                   </span>
-                  <span className="shrink-0 rounded-full border border-emerald-700/20 bg-emerald-50 px-2 py-0.5 font-mono text-[10px] font-bold tracking-[0.05em] text-accent">
+                  <span className="shrink-0 rounded-full border border-edge/10 bg-surface-2 px-2 py-0.5 font-mono text-[10px] font-bold tracking-[0.05em] text-ink">
                     100%
                   </span>
                 </div>
@@ -171,16 +175,16 @@ export function UnitsBoard({ units }: UnitsBoardProps) {
           </div>
         </div>
       ) : tab === 'done' ? (
-        <div className="rounded-xl border border-black/[0.08] bg-surface p-6">
+        <div className="rounded-xl border border-edge/[0.08] bg-surface p-6">
           <p className="m-0 text-center text-[13px] text-muted">No completed files yet.</p>
         </div>
       ) : null}
 
       {showProgressList ? (
         <div>
-          {visibleProgress.length > 0 ? (
-            <div className="divide-y divide-black/[0.06] overflow-hidden rounded-xl border border-black/[0.08] bg-surface">
-              {visibleProgress.map((u) => {
+          {visibleUnits.length > 0 ? (
+            <div className="divide-y divide-edge/[0.06] overflow-hidden rounded-xl border border-edge/[0.08] bg-surface">
+              {visibleUnits.map((u) => {
                 const remainingFns = u.functions - u.matched;
                 return (
                   <div
@@ -199,7 +203,7 @@ export function UnitsBoard({ units }: UnitsBoardProps) {
 
                     <div className="flex items-center gap-3">
                       <div
-                        className="h-1.5 flex-1 overflow-hidden rounded-full bg-black/[0.08]"
+                        className="h-1.5 flex-1 overflow-hidden rounded-full bg-track"
                         role="progressbar"
                         aria-label={`${u.name} completion`}
                         aria-valuemin={0}
@@ -224,7 +228,7 @@ export function UnitsBoard({ units }: UnitsBoardProps) {
               })}
             </div>
           ) : (
-            <div className="rounded-xl border border-black/[0.08] bg-surface p-6">
+            <div className="rounded-xl border border-edge/[0.08] bg-surface p-6">
               <p className="m-0 text-center text-[13px] text-muted">
                 No units currently in progress.
               </p>
@@ -235,19 +239,19 @@ export function UnitsBoard({ units }: UnitsBoardProps) {
 
       {showQueueList ? (
         <div>
-          {visibleQueue.length > 0 ? (
+          {visibleUnits.length > 0 ? (
             <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
-              {visibleQueue.slice(0, queueLimit).map((u) => (
+              {visibleUnits.map((u) => (
                 <div
                   key={u.name}
-                  className="flex flex-col justify-between gap-2 rounded-xl border border-black/[0.08] bg-surface px-4 py-3 transition-colors hover:border-black/15"
+                  className="flex flex-col justify-between gap-2 rounded-xl border border-edge/[0.08] bg-surface px-4 py-3 transition-colors hover:border-edge/15"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span className="truncate font-mono text-[12.5px] font-medium text-ink">
                       {u.name}
                     </span>
                     {u.header ? (
-                      <span className="shrink-0 rounded border border-emerald-700/20 bg-emerald-50 px-1.5 py-0.5 font-mono text-[10px] text-accent">
+                      <span className="shrink-0 rounded border border-edge/10 bg-surface-2 px-1.5 py-0.5 font-mono text-[10px] text-ink">
                         HEADER
                       </span>
                     ) : null}
@@ -260,24 +264,24 @@ export function UnitsBoard({ units }: UnitsBoardProps) {
               ))}
             </div>
           ) : (
-            <div className="rounded-xl border border-black/[0.08] bg-surface p-6">
+            <div className="rounded-xl border border-edge/[0.08] bg-surface p-6">
               <p className="m-0 text-center text-[13px] text-muted">
                 No queued units match &ldquo;{query}&rdquo;.
               </p>
             </div>
           )}
+        </div>
+      ) : null}
 
-          {visibleQueue.length > queueLimit ? (
-            <div className="mt-4 flex justify-center">
-              <button
-                type="button"
-                className="rounded-lg border border-black/15 bg-surface px-3.5 py-2 text-[13px] text-ink transition-colors hover:border-black/25 hover:bg-surface-2 active:scale-[0.98]"
-                onClick={() => setQueueLimit((n) => n + 24)}
-              >
-                Show more ({formatInt(visibleQueue.length - queueLimit)} remaining)
-              </button>
-            </div>
-          ) : null}
+      {remaining > 0 ? (
+        <div className="mt-4 flex justify-center">
+          <button
+            type="button"
+            className="rounded-lg border border-edge/15 bg-surface px-3.5 py-2 text-[13px] text-ink transition-colors hover:border-edge/25 hover:bg-surface-2 active:scale-[0.98]"
+            onClick={() => setLimits((current) => ({ ...current, [tab]: current[tab] + PAGE_SIZE }))}
+          >
+            Show more ({formatInt(remaining)} remaining)
+          </button>
         </div>
       ) : null}
     </section>
