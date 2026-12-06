@@ -5132,6 +5132,20 @@
       "unit": "game/RoomBossOverlordComponent.cpp"
     },
     {
+      "address": "0x005a1ee0",
+      "size": 3,
+      "symbol": "?vfunc_27@RoomBossTurretComponent@@UAEXH@Z",
+      "source": "src/rebuild/game/RoomBossTurretComponent.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/RoomBossTurretComponent.cpp"
+    },
+    {
       "address": "0x005a3270",
       "size": 5,
       "symbol": "?vfunc_08@ProgrammerLightControlComponent@@UAEXXZ",
