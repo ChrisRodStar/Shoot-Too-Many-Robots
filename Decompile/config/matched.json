@@ -9166,6 +9166,23 @@
       }
     },
     {
+      "address": "0x00740ca0",
+      "size": 11,
+      "symbol": "?vfunc_02@NxTireFunctionDesc@@UAEHXZ",
+      "source": "src/rebuild/physics/NxTireFunctionDesc.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "physics/NxTireFunctionDesc.cpp",
+      "relocations": {
+        "?checkValid@NxTireFunctionDesc@@QAEIXZ": "0x0073d910"
+      }
+    },
+    {
       "address": "0x00742b80",
       "size": 27,
       "symbol": "?vfunc_01@AwardAchievementJob@@QAEHXZ",
