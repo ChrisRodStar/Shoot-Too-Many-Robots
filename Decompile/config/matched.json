@@ -4574,6 +4574,42 @@
       }
     },
     {
+      "address": "0x0055d5f0",
+      "size": 27,
+      "symbol": "?vfunc_107@StationaryRobot@@UAEXXZ",
+      "source": "src/rebuild/game/robots/StationaryRobot.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/robots/StationaryRobot.cpp",
+      "relocations": {
+        "_g_stationaryCheckObj": "0x00af27a0",
+        "@StationaryGlobalCheck@4": "0x00717710"
+      }
+    },
+    {
+      "address": "0x0055d610",
+      "size": 27,
+      "symbol": "?vfunc_108@StationaryRobot@@UAEXXZ",
+      "source": "src/rebuild/game/robots/StationaryRobot.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/robots/StationaryRobot.cpp",
+      "relocations": {
+        "_g_stationaryCheckObj": "0x00af27a0",
+        "@StationaryGlobalCheck@4": "0x00717710"
+      }
+    },
+    {
       "address": "0x0055d630",
       "size": 32,
       "symbol": "?vfunc_38@StationaryRobot@@UAEXXZ",

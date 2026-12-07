@@ -43,6 +43,20 @@ void StationaryRobot::vfunc_106()
     }
 }
 
+void StationaryRobot::vfunc_107()
+{
+    if (StationaryGlobalCheck(g_stationaryCheckObj)) {
+        m_unknown_370 = 1;
+    }
+}
+
+void StationaryRobot::vfunc_108()
+{
+    if (StationaryGlobalCheck(g_stationaryCheckObj)) {
+        m_unknown_370 = 1;
+    }
+}
+
 void StationaryRobot::vfunc_133()
 {
     StationaryCallA(this);
