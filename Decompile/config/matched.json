@@ -15369,6 +15369,25 @@
       "unit": "game/SimpleUpdateJob.cpp"
     },
     {
+      "address": "0x00777900",
+      "size": 36,
+      "symbol": "??_GInjectionMesh@@UAEPAXI@Z",
+      "source": "src/rebuild/game/InjectionMesh.cpp",
+      "kind": "scalar_delete",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/InjectionMesh.cpp",
+      "relocations": {
+        "??_7InjectionMesh@@6B@": "0xa069fc",
+        "??1InjectionMeshBase@@UAE@XZ": "0x75c540",
+        "??3@YAXPAX@Z": "0x00821090"
+      }
+    },
+    {
       "address": "0x0077b9f0",
       "size": 31,
       "symbol": "??_GUserEntityReportCallback@@UAEPAXI@Z",
