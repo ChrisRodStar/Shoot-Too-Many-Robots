@@ -133,9 +133,13 @@ extern "C" __declspec(dllimport) long __stdcall SendMessageA(GUIManagerD3D9HWND 
 /* Device creation helper (0x00789060). */
 void *GUIManagerD3D9CreateDevice();
 
-class GUIManagerD3D9 {
+struct GUIManagerD3D9Base {
+    virtual ~GUIManagerD3D9Base();
+};
+
+class GUIManagerD3D9 : public GUIManagerD3D9Base {
 public:
-    virtual void *vfunc_00(unsigned int flags);  /* slot 0: 0x005cd0c0 (deleting dtor) */
+    virtual ~GUIManagerD3D9();                   /* slot 0: 0x005cd0c0 (deleting dtor) */
     virtual void vfunc_01();                     /* slot 1: 0x005cd0b0 (Component) */
     virtual void vfunc_02();                     /* slot 2: 0x005eb5a0 (GThread) */
     virtual int __stdcall vfunc_03();            /* slot 3: 0x00798470 (shared zero) */

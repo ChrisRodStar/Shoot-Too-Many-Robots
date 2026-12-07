@@ -6,6 +6,10 @@
 
 #include "rebuild/scaleform/GUIManagerD3D9.h"
 
+GUIManagerD3D9::~GUIManagerD3D9()
+{
+}
+
 /* slot 4: creates a device, configures it, stores it at +0x08, and completes init. */
 void GUIManagerD3D9::vfunc_04()
 {

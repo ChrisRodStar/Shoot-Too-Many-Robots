@@ -8707,6 +8707,25 @@
       "unit": "game/Component.cpp"
     },
     {
+      "address": "0x005cd0c0",
+      "size": 36,
+      "symbol": "??_GGUIManagerD3D9@@UAEPAXI@Z",
+      "source": "src/rebuild/scaleform/GUIManagerD3D9.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "scaleform/GUIManagerD3D9.cpp",
+      "relocations": {
+        "??_7GUIManagerD3D9@@6B@": "0x009ee348",
+        "??1GUIManagerD3D9Base@@UAE@XZ": "0x00711700",
+        "??3@YAXPAX@Z": "0x00821090"
+      }
+    },
+    {
       "address": "0x005cd100",
       "size": 5,
       "symbol": "?vfunc_01@D3D9IncludeHandler@@UAGHH@Z",
