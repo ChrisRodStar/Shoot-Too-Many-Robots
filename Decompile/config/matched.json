@@ -18892,6 +18892,65 @@
       }
     },
     {
+      "address": "0x008e5a80",
+      "size": 10,
+      "symbol": "?vfunc_01@MemoryReadBuffer@@UAEEXZ",
+      "source": "src/rebuild/game/MemoryReadBuffer.cpp",
+      "kind": "vfunc",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/MemoryReadBuffer.cpp"
+    },
+    {
+      "address": "0x008e5a90",
+      "size": 13,
+      "symbol": "?vfunc_02@MemoryReadBuffer@@UAEGXZ",
+      "source": "src/rebuild/game/MemoryReadBuffer.cpp",
+      "kind": "vfunc",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/MemoryReadBuffer.cpp"
+    },
+    {
+      "address": "0x008e5aa0",
+      "size": 12,
+      "symbol": "?vfunc_03@MemoryReadBuffer@@UAEIXZ",
+      "source": "src/rebuild/game/MemoryReadBuffer.cpp",
+      "kind": "vfunc",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/MemoryReadBuffer.cpp"
+    },
+    {
+      "address": "0x008e5af0",
+      "size": 34,
+      "symbol": "?vfunc_06@MemoryReadBuffer@@UAEXPAXI@Z",
+      "source": "src/rebuild/game/MemoryReadBuffer.cpp",
+      "kind": "vfunc",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/MemoryReadBuffer.cpp",
+      "relocations": {
+        "_memcpy": "0x83e29e"
+      }
+    },
+    {
       "address": "0x008e5da0",
       "size": 3,
       "symbol": "?vfunc_06@GSysAlloc@@UAEHXZ",
@@ -18904,6 +18963,34 @@
         "/IDecompile/include"
       ],
       "unit": "scaleform/GSysAlloc.cpp"
+    },
+    {
+      "address": "0x008e5db0",
+      "size": 5,
+      "symbol": "?vfunc_11@MemoryReadBuffer@@UAEPAV1@HH@Z",
+      "source": "src/rebuild/game/MemoryReadBuffer.cpp",
+      "kind": "vfunc",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/MemoryReadBuffer.cpp"
+    },
+    {
+      "address": "0x008e5dc0",
+      "size": 5,
+      "symbol": "?vfunc_07@MemoryReadBuffer@@UAEPAV1@H@Z",
+      "source": "src/rebuild/game/MemoryReadBuffer.cpp",
+      "kind": "vfunc",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/MemoryReadBuffer.cpp"
     },
     {
       "address": "0x008e5e30",
