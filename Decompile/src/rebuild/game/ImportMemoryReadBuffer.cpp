@@ -27,6 +27,22 @@ unsigned int ImportMemoryReadBuffer::vfunc_03()
     return v;
 }
 
+float ImportMemoryReadBuffer::vfunc_04()
+{
+    float v;
+    memcpy(&v, m_ptr, 4);
+    m_ptr += 4;
+    return v;
+}
+
+double ImportMemoryReadBuffer::vfunc_05()
+{
+    double v;
+    memcpy(&v, m_ptr, 8);
+    m_ptr += 8;
+    return v;
+}
+
 void ImportMemoryReadBuffer::vfunc_06(void *dst, unsigned int size)
 {
     memcpy(dst, m_ptr, size);

@@ -31408,6 +31408,34 @@
       "unit": "game/MemoryReadBuffer.cpp"
     },
     {
+      "address": "0x008e5ab0",
+      "size": 20,
+      "symbol": "?vfunc_04@MemoryReadBuffer@@UAEMXZ",
+      "source": "src/rebuild/game/MemoryReadBuffer.cpp",
+      "kind": "vfunc",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/MemoryReadBuffer.cpp"
+    },
+    {
+      "address": "0x008e5ad0",
+      "size": 31,
+      "symbol": "?vfunc_05@MemoryReadBuffer@@UAENXZ",
+      "source": "src/rebuild/game/MemoryReadBuffer.cpp",
+      "kind": "vfunc",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/MemoryReadBuffer.cpp"
+    },
+    {
       "address": "0x008e5af0",
       "size": 34,
       "symbol": "?vfunc_06@MemoryReadBuffer@@UAEXPAXI@Z",
@@ -31456,6 +31484,34 @@
       "address": "0x008e5d20",
       "size": 12,
       "symbol": "?vfunc_03@ImportMemoryReadBuffer@@UAEIXZ",
+      "source": "src/rebuild/game/ImportMemoryReadBuffer.cpp",
+      "kind": "vfunc",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/ImportMemoryReadBuffer.cpp"
+    },
+    {
+      "address": "0x008e5d30",
+      "size": 20,
+      "symbol": "?vfunc_04@ImportMemoryReadBuffer@@UAEMXZ",
+      "source": "src/rebuild/game/ImportMemoryReadBuffer.cpp",
+      "kind": "vfunc",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/ImportMemoryReadBuffer.cpp"
+    },
+    {
+      "address": "0x008e5d50",
+      "size": 31,
+      "symbol": "?vfunc_05@ImportMemoryReadBuffer@@UAENXZ",
       "source": "src/rebuild/game/ImportMemoryReadBuffer.cpp",
       "kind": "vfunc",
       "flags": [

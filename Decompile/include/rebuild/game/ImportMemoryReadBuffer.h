@@ -16,6 +16,8 @@ public:
     virtual unsigned char vfunc_01();
     virtual unsigned short vfunc_02();
     virtual unsigned int vfunc_03();
+    virtual float vfunc_04();
+    virtual double vfunc_05();
     virtual void vfunc_06(void *dst, unsigned int size);
 
 private:

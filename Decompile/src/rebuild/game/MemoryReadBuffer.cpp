@@ -29,14 +29,16 @@ unsigned int MemoryReadBuffer::vfunc_03()
 
 float MemoryReadBuffer::vfunc_04()
 {
-    float v = *(const float *)m_ptr;
+    float v;
+    memcpy(&v, m_ptr, 4);
     m_ptr += 4;
     return v;
 }
 
 double MemoryReadBuffer::vfunc_05()
 {
-    double v = *(const double *)m_ptr;
+    double v;
+    memcpy(&v, m_ptr, 8);
     m_ptr += 8;
     return v;
 }
