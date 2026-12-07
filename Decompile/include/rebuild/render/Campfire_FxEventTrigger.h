@@ -20,11 +20,15 @@
  *   slot 13  vfunc_13  event trigger body
  *   slot 14  inherited GSysAlloc slot
  */
+struct IntegerProperty {
+    const char *GetName();                      /* 0x0078ce70 */
+};
+
 class Campfire_FxEventTrigger {
 public:
     virtual ~Campfire_FxEventTrigger();
     virtual const char *vfunc_01();
-    virtual void vfunc_02();
+    virtual bool vfunc_02(const char *name);
     virtual void vfunc_03(int param1);
     virtual void vfunc_04(int param1);
     virtual void vfunc_05();
@@ -37,4 +41,7 @@ public:
     virtual void vfunc_12(int param1);
     virtual void vfunc_13();
     virtual void vfunc_14();
+
+    unsigned char m_pad_004[0x10];
+    IntegerProperty m_property;                 /* +0x014 */
 };

@@ -7313,6 +7313,23 @@
       "unit": "render/Campfire_FxEventTrigger.cpp"
     },
     {
+      "address": "0x005bcbd0",
+      "size": 73,
+      "symbol": "?vfunc_02@Campfire_FxEventTrigger@@UAE_NPBD@Z",
+      "source": "src/rebuild/render/Campfire_FxEventTrigger.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Campfire_FxEventTrigger.cpp",
+      "relocations": {
+        "?GetName@IntegerProperty@@QAEPBDXZ": "0x0078ce70"
+      }
+    },
+    {
       "address": "0x005bcc70",
       "size": 6,
       "symbol": "?vfunc_01@Campfire_FxFog@@UAEPBDXZ",

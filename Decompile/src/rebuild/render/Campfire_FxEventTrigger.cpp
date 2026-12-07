@@ -5,11 +5,20 @@
  */
 
 #include "rebuild/render/Campfire_FxEventTrigger.h"
+#include <string.h>
 
 /* Returns the FX node type name. */
 const char *Campfire_FxEventTrigger::vfunc_01()
 {
     return "EventTrigger";
+}
+
+bool Campfire_FxEventTrigger::vfunc_02(const char *name)
+{
+    if (strcmp(m_property.GetName(), name) == 0) {
+        vfunc_13();
+    }
+    return false;
 }
 
 /* No-op virtual method taking 1 int argument. */
