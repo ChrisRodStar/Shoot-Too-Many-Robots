@@ -10,3 +10,22 @@
 void WorldWeaponComponent::vfunc_02()
 {
 }
+
+
+bool WorldWeaponComponent::vfunc_01()
+{
+    return true;
+}
+
+void WorldWeaponComponent::vfunc_06()
+{
+}
+
+bool WorldWeaponComponent::vfunc_07()
+{
+    return true;
+}
+
+void WorldWeaponComponent::vfunc_09()
+{
+}

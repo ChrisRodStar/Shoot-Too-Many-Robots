@@ -6204,11 +6204,67 @@
       }
     },
     {
+      "address": "0x005afbf0",
+      "size": 3,
+      "symbol": "?vfunc_01@WorldWeaponComponent@@UAE_NXZ",
+      "source": "src/rebuild/game/WorldWeaponComponent.cpp",
+      "kind": "match",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/WorldWeaponComponent.cpp"
+    },
+    {
       "address": "0x005afc00",
       "size": 1,
       "symbol": "?vfunc_02@WorldWeaponComponent@@UAEXXZ",
       "source": "src/rebuild/game/WorldWeaponComponent.cpp",
       "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/WorldWeaponComponent.cpp"
+    },
+    {
+      "address": "0x005afd30",
+      "size": 1,
+      "symbol": "?vfunc_06@WorldWeaponComponent@@UAEXXZ",
+      "source": "src/rebuild/game/WorldWeaponComponent.cpp",
+      "kind": "match",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/WorldWeaponComponent.cpp"
+    },
+    {
+      "address": "0x005afd40",
+      "size": 3,
+      "symbol": "?vfunc_07@WorldWeaponComponent@@UAE_NXZ",
+      "source": "src/rebuild/game/WorldWeaponComponent.cpp",
+      "kind": "match",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/WorldWeaponComponent.cpp"
+    },
+    {
+      "address": "0x005afd70",
+      "size": 1,
+      "symbol": "?vfunc_09@WorldWeaponComponent@@UAEXXZ",
+      "source": "src/rebuild/game/WorldWeaponComponent.cpp",
+      "kind": "match",
       "flags": [
         "/O2",
         "/TP",
