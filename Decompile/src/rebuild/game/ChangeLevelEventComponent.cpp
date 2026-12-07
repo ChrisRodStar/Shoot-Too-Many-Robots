@@ -9,6 +9,16 @@
 extern "C" float g_changeLevelTime;
 extern "C" void __fastcall RoomBossCoordinatorVfunc15(ChangeLevelEventComponent *self);
 
+/* Scalar deleting destructor: run the object destructor, then free the
+ * allocation when the low bit of the flags byte is set. */
+ChangeLevelEventComponent *ChangeLevelEventComponent::vfunc_00(unsigned char flags)
+{
+    this->~ChangeLevelEventComponent();
+    if (flags & 1)
+        ::operator delete(this);
+    return this;
+}
+
 void ChangeLevelEventComponent::vfunc_08()
 {
     field_25 = true;

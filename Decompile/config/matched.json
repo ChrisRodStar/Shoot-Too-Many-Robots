@@ -5754,6 +5754,24 @@
       }
     },
     {
+      "address": "0x0057f1e0",
+      "size": 30,
+      "symbol": "?vfunc_00@ChangeLevelEventComponent@@UAEPAV1@E@Z",
+      "source": "src/rebuild/game/ChangeLevelEventComponent.cpp",
+      "kind": "match",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/ChangeLevelEventComponent.cpp",
+      "relocations": {
+        "??1ChangeLevelEventComponent@@QAE@XZ": "0x0057efa0",
+        "??3@YAXPAX@Z": "0x00821090"
+      }
+    },
+    {
       "address": "0x00580b10",
       "size": 6,
       "symbol": "?vfunc_07@NutPickup@@UAEXXZ",

@@ -4,11 +4,13 @@
  *
  * RTTI evidence: 17 vtable slots.
  * Provenance:
+ *   slot 0   vfunc_00  scalar deleting destructor: base dtor then conditional operator delete
  *   slot 16  vfunc_16  copies float +0x58 to +0x5c and stores global timer float into +0x60
  */
 class ChangeLevelEventComponent {
 public:
-    virtual ~ChangeLevelEventComponent();
+    ~ChangeLevelEventComponent();
+    virtual ChangeLevelEventComponent *vfunc_00(unsigned char flags);
     virtual void vfunc_01();
     virtual void vfunc_02();
     virtual void vfunc_03();
