@@ -6,6 +6,10 @@
 
 #include "rebuild/physics/NxEffectorDesc.h"
 
+/* Virtual destructor body; the compiler also emits the scalar deleting
+ * destructor at slot 0 of the retail vtable. */
+NxEffectorDesc::~NxEffectorDesc() {}
+
 /* Clears descriptor user-data and debug name pointers. */
 void NxEffectorDesc::vfunc_01()
 {

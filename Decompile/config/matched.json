@@ -14193,6 +14193,24 @@
       }
     },
     {
+      "address": "0x008c8040",
+      "size": 31,
+      "symbol": "??_GNxEffectorDesc@@UAEPAXI@Z",
+      "source": "src/rebuild/physics/NxEffectorDesc.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "physics/NxEffectorDesc.cpp",
+      "relocations": {
+        "??_7NxEffectorDesc@@6B@": "0x00a41c94",
+        "??3@YAXPAX@Z": "0x00821090"
+      }
+    },
+    {
       "address": "0x008c8190",
       "size": 11,
       "symbol": "?vfunc_02@NxBoxForceFieldShapeDesc@@UAEHXZ",
