@@ -1,0 +1,18 @@
+/* Rebuilt unit: misc/unassigned_0037.cpp
+ *
+ * One translation unit per inferred original source file. Every function
+ * in this file is byte-verified against the retail image.
+ */
+
+struct S_006274d0 { unsigned char p[108]; int v; int get(); };
+int S_006274d0::get() { return v; }
+struct S_006344e0 { unsigned char p[2548]; int v; int get(); };
+int S_006344e0::get() { return v; }
+struct S_006344f0 { unsigned char p[192]; int v; int get(); };
+int S_006344f0::get() { return v; }
+struct S_00634500 { unsigned char p[196]; int v; int get(); };
+int S_00634500::get() { return v; }
+struct S_00634540 { unsigned char p[2552]; int v; int get(); };
+int S_00634540::get() { return v; }
+struct S_00634560 { unsigned char p[20]; int v; int get(); };
+int S_00634560::get() { return v; }
