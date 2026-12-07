@@ -14266,6 +14266,23 @@
       }
     },
     {
+      "address": "0x0073d820",
+      "size": 21,
+      "symbol": "?vfunc_01@NxTriangleMeshShapeDesc@@UAEXXZ",
+      "source": "src/rebuild/physics/NxTriangleMeshShapeDesc.cpp",
+      "kind": "vfunc",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "physics/NxTriangleMeshShapeDesc.cpp",
+      "relocations": {
+        "?vfunc_01@NxShapeDesc@@UAEXXZ": "0x0073d6b0"
+      }
+    },
+    {
       "address": "0x0073d840",
       "size": 18,
       "symbol": "?vfunc_01@NxConvexShapeDesc@@UAEXXZ",
