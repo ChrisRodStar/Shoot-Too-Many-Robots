@@ -18,3 +18,12 @@ bool __stdcall FUN_006f6070(int, int, int, int, int, int) { return false; }
 struct S_006f6270 { unsigned char p[1140]; int v; int get(); };
 int S_006f6270::get() { return v; }
 void __stdcall FUN_006f62d0(int, int, int) {}
+
+struct SDD_006f15c0 { virtual ~SDD_006f15c0(); };
+SDD_006f15c0::~SDD_006f15c0() {}
+struct SDD_006f4a90 { virtual ~SDD_006f4a90(); };
+SDD_006f4a90::~SDD_006f4a90() {}
+struct SDD_006f4d00 { virtual ~SDD_006f4d00(); };
+SDD_006f4d00::~SDD_006f4d00() {}
+struct SDD_006f58a0 { virtual ~SDD_006f58a0(); };
+SDD_006f58a0::~SDD_006f58a0() {}

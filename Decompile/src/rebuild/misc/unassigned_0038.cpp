@@ -19,3 +19,8 @@ struct S_0063f700 { unsigned char p[8]; int v; void set(int x); };
 void S_0063f700::set(int x) { v = x; }
 struct S_00640ac0 { unsigned char p[56]; unsigned char v; void set(); };
 void S_00640ac0::set() { v = 0; }
+
+struct SDD_00637e60 { virtual ~SDD_00637e60(); };
+SDD_00637e60::~SDD_00637e60() {}
+struct SDD_006417f0 { virtual ~SDD_006417f0(); };
+SDD_006417f0::~SDD_006417f0() {}

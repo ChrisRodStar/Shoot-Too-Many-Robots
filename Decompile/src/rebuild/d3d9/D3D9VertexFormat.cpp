@@ -267,3 +267,6 @@ void D3D9VertexFormat::vfunc_61(unsigned int a, unsigned int b, unsigned int c)
     m_byteTotal -= b;
     m_pAlloc->M14(a, b, c);
 }
+
+struct SDD_005d3ae0 { virtual ~SDD_005d3ae0(); };
+SDD_005d3ae0::~SDD_005d3ae0() {}

@@ -59,3 +59,6 @@ int FUN_007968c0() { return 63; }
 int FUN_007968d0() { return 10567804; }
 int FUN_00796990() { return 64; }
 int FUN_007969a0() { return 10567948; }
+
+struct SDD_00792a60 { virtual ~SDD_00792a60(); };
+SDD_00792a60::~SDD_00792a60() {}

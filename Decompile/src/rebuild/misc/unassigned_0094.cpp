@@ -10,3 +10,8 @@ bool FUN_009047c0() { return false; }
 void __stdcall FUN_00904800(int) {}
 int FUN_00904830() { return 11551620; }
 int FUN_00904840() { return 0; }
+
+struct SDD_00903400 { virtual ~SDD_00903400(); };
+SDD_00903400::~SDD_00903400() {}
+struct SDD_009048f0 { virtual ~SDD_009048f0(); };
+SDD_009048f0::~SDD_009048f0() {}

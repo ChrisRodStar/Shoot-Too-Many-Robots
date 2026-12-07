@@ -16,3 +16,8 @@ struct S_00634540 { unsigned char p[2552]; int v; int get(); };
 int S_00634540::get() { return v; }
 struct S_00634560 { unsigned char p[20]; int v; int get(); };
 int S_00634560::get() { return v; }
+
+struct SDD_00626c60 { virtual ~SDD_00626c60(); };
+SDD_00626c60::~SDD_00626c60() {}
+struct SDD_00627ba0 { virtual ~SDD_00627ba0(); };
+SDD_00627ba0::~SDD_00627ba0() {}
