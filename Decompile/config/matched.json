@@ -5976,6 +5976,25 @@
       }
     },
     {
+      "address": "0x005a23c0",
+      "size": 36,
+      "symbol": "??_GRoomBossTurretComponent@@UAEPAXI@Z",
+      "source": "src/rebuild/game/RoomBossTurretComponent.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/RoomBossTurretComponent.cpp",
+      "relocations": {
+        "??_7RoomBossTurretComponent@@6B@": "0x009e98c4",
+        "??1RoomBossTurretBase@@UAE@XZ": "0x005c5c40",
+        "??3@YAXPAX@Z": "0x00821090"
+      }
+    },
+    {
       "address": "0x005a3270",
       "size": 5,
       "symbol": "?vfunc_08@ProgrammerLightControlComponent@@UAEXXZ",

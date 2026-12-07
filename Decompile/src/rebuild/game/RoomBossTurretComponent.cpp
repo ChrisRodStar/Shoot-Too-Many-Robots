@@ -6,6 +6,10 @@
 
 #include "rebuild/game/RoomBossTurretComponent.h"
 
+RoomBossTurretComponent::~RoomBossTurretComponent()
+{
+}
+
 extern "C" void __fastcall RoomBossBaseVfunc07(void *self);
 struct TurretCheckObj {
     char m_pad[4];

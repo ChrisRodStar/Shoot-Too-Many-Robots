@@ -6,7 +6,11 @@
  * Provenance:
  *   slot 27  vfunc_27  no-op taking 1 int parameter
  */
-class RoomBossTurretComponent {
+struct RoomBossTurretBase {
+    virtual ~RoomBossTurretBase();
+};
+
+class RoomBossTurretComponent : public RoomBossTurretBase {
 public:
     virtual ~RoomBossTurretComponent();
     virtual void vfunc_01();
