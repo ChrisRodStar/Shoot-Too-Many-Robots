@@ -128,3 +128,23 @@ void StationaryRobot::vfunc_85(float *out, float)
 void StationaryRobot::vfunc_63(int, int)
 {
 }
+
+
+void StationaryRobot::vfunc_01()
+{
+    sub_005607d0();
+}
+
+void StationaryRobot::vfunc_02()
+{
+    sub_005607f0();
+}
+
+void StationaryRobot::vfunc_32()
+{
+    sub_00568120();
+}
+
+void StationaryRobot::vfunc_88()
+{
+}

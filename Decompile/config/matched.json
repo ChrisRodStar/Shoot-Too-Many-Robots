@@ -4539,6 +4539,40 @@
       "unit": "game/BrownTown.cpp"
     },
     {
+      "address": "0x0055d3c0",
+      "size": 6,
+      "symbol": "?vfunc_01@StationaryRobot@@UAEXXZ",
+      "source": "src/rebuild/game/robots/StationaryRobot.cpp",
+      "kind": "match",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/robots/StationaryRobot.cpp",
+      "relocations": {
+        "?sub_005607d0@StationaryRobot@@QAEXXZ": "0x005607d0"
+      }
+    },
+    {
+      "address": "0x0055d3d0",
+      "size": 6,
+      "symbol": "?vfunc_02@StationaryRobot@@UAEXXZ",
+      "source": "src/rebuild/game/robots/StationaryRobot.cpp",
+      "kind": "match",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/robots/StationaryRobot.cpp",
+      "relocations": {
+        "?sub_005607f0@StationaryRobot@@QAEXXZ": "0x005607f0"
+      }
+    },
+    {
       "address": "0x0055d4a0",
       "size": 27,
       "symbol": "?vfunc_19@StationaryRobot@@UAEXXZ",
@@ -4561,6 +4595,20 @@
       "symbol": "?vfunc_64@StationaryRobot@@UAE_NXZ",
       "source": "src/rebuild/game/robots/StationaryRobot.cpp",
       "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/robots/StationaryRobot.cpp"
+    },
+    {
+      "address": "0x0055d570",
+      "size": 1,
+      "symbol": "?vfunc_88@StationaryRobot@@UAEXXZ",
+      "source": "src/rebuild/game/robots/StationaryRobot.cpp",
+      "kind": "match",
       "flags": [
         "/O2",
         "/TP",
@@ -4687,6 +4735,23 @@
         "_g_stationaryCheckObj": "0x00af27a0",
         "@StationaryGlobalCheck@4": "0x00717710",
         "@StationaryCallA@4": "0x00561650"
+      }
+    },
+    {
+      "address": "0x0055d800",
+      "size": 6,
+      "symbol": "?vfunc_32@StationaryRobot@@UAEXXZ",
+      "source": "src/rebuild/game/robots/StationaryRobot.cpp",
+      "kind": "match",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/robots/StationaryRobot.cpp",
+      "relocations": {
+        "?sub_00568120@StationaryRobot@@QAEXXZ": "0x00568120"
       }
     },
     {

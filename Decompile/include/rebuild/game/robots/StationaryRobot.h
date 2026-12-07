@@ -158,5 +158,8 @@ public:
 
     int sub_00561240();                         /* 0x00561240 */
     float *sub_0055d930(float *out);            /* 0x0055d930 */
-    void sub_00562e90();                        /* 0x00562e90 */
+    void sub_005607d0();
+    void sub_005607f0();
+    void sub_00562e90();
+    void sub_00568120();                        /* 0x00562e90 */
 };
