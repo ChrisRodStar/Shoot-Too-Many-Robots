@@ -4961,6 +4961,39 @@
       "unit": "game/SaveGameLeaderboardData.cpp"
     },
     {
+      "address": "0x00570470",
+      "size": 32,
+      "symbol": "?vfunc_06@SaveGameLeaderboardData@@UAEH_K@Z",
+      "source": "src/rebuild/game/SaveGameLeaderboardData.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/SaveGameLeaderboardData.cpp"
+    },
+    {
+      "address": "0x005709b0",
+      "size": 36,
+      "symbol": "??_GSaveGameLeaderboardData@@UAEPAXI@Z",
+      "source": "src/rebuild/game/SaveGameLeaderboardData.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/SaveGameLeaderboardData.cpp",
+      "relocations": {
+        "??_7SaveGameLeaderboardData@@6B@": "0x009e56c8",
+        "??1SaveGame@@UAE@XZ": "0x00729040",
+        "??3@YAXPAX@Z": "0x00821090"
+      }
+    },
+    {
       "address": "0x0057f0a0",
       "size": 16,
       "symbol": "?vfunc_16@ChangeLevelEventComponent@@UAEXXZ",

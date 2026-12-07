@@ -6,6 +6,8 @@
 
 #include "rebuild/game/SaveGameLeaderboardData.h"
 
+SaveGameLeaderboardData::~SaveGameLeaderboardData() {}
+
 /* Returns constant 2. */
 int SaveGameLeaderboardData::vfunc_02()
 {
@@ -22,4 +24,10 @@ int SaveGameLeaderboardData::vfunc_03()
 int SaveGameLeaderboardData::vfunc_04()
 {
     return 0;
+}
+
+/* Accepts a size up to 0x10000. */
+int SaveGameLeaderboardData::vfunc_06(unsigned long long size)
+{
+    return size <= 0x10000;
 }
