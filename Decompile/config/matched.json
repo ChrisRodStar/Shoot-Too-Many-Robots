@@ -17172,6 +17172,25 @@
       }
     },
     {
+      "address": "0x00835340",
+      "size": 39,
+      "symbol": "??_GCSVTableValue@@UAEPAXI@Z",
+      "source": "src/rebuild/platform/CSVTableValue.cpp",
+      "kind": "scalar_delete",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "platform/CSVTableValue.cpp",
+      "relocations": {
+        "??_7CSVTableValue@@6B@": "0xa1f6f4",
+        "??1SettingsMember@@UAE@XZ": "0x008214a0",
+        "??3@YAXPAX@Z": "0x00821090"
+      }
+    },
+    {
       "address": "0x00836e40",
       "size": 30,
       "symbol": "?vfunc_00@CSVFile@@UAEPAXI@Z",
@@ -17187,6 +17206,25 @@
       "relocations": {
         "??1CSVFile@@UAE@XZ": "0x00835e00",
         "opDelete": "0x00821090"
+      }
+    },
+    {
+      "address": "0x00836fa0",
+      "size": 39,
+      "symbol": "??_GCSVTable@@UAEPAXI@Z",
+      "source": "src/rebuild/platform/CSVTable.cpp",
+      "kind": "scalar_delete",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "platform/CSVTable.cpp",
+      "relocations": {
+        "??_7CSVTable@@6B@": "0xa1f770",
+        "??1CSVTableMember@@UAE@XZ": "0x00836f40",
+        "??3@YAXPAX@Z": "0x00821090"
       }
     },
     {
