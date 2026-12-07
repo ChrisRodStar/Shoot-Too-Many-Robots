@@ -11808,6 +11808,40 @@
       }
     },
     {
+      "address": "0x005d66d0",
+      "size": 8,
+      "symbol": "?Notify@GWaitCondition@@QAEXXZ",
+      "source": "src/rebuild/scaleform/GWaitCondition.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "scaleform/GWaitCondition.cpp",
+      "relocations": {
+        "?Notify@GWaitConditionImpl@@QAEXXZ": "0x5d6610"
+      }
+    },
+    {
+      "address": "0x005d66e0",
+      "size": 8,
+      "symbol": "?NotifyAll@GWaitCondition@@QAEXXZ",
+      "source": "src/rebuild/scaleform/GWaitCondition.cpp",
+      "kind": "method",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "scaleform/GWaitCondition.cpp",
+      "relocations": {
+        "?NotifyAll@GWaitConditionImpl@@QAEXXZ": "0x5d6660"
+      }
+    },
+    {
       "address": "0x005ddae0",
       "size": 13,
       "symbol": "?AddRef@GRefCountImpl@@QAEXXZ",
