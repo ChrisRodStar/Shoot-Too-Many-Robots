@@ -1,0 +1,16 @@
+/* Rebuilt unit: render/FxLightControl.cpp
+ *
+ * One translation unit per inferred original source file. Every function
+ * in this file is byte-verified against the retail image.
+ */
+
+int FUN_0089ca70() { return 10741288; }
+bool __stdcall FUN_0089ca80(int) { return false; }
+void __stdcall FUN_0089ca90(int) {}
+bool __stdcall FUN_0089cab0(int, int) { return false; }
+void FUN_0089cac0() {}
+void __stdcall FUN_0089cae0(int) {}
+void __stdcall FUN_0089caf0(int) {}
+void __stdcall FUN_0089cb00(int) {}
+struct S_0089ce90 { unsigned char p[101]; unsigned char v; unsigned char get(); };
+unsigned char S_0089ce90::get() { return v; }
