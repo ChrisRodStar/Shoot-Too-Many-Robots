@@ -4718,6 +4718,20 @@
       "unit": "game/robots/StationaryRobot.cpp"
     },
     {
+      "address": "0x0055de10",
+      "size": 7,
+      "symbol": "?vfunc_124@StationaryRobot@@UAEEXZ",
+      "source": "src/rebuild/game/robots/StationaryRobot.cpp",
+      "kind": "match",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/robots/StationaryRobot.cpp"
+    },
+    {
       "address": "0x005607d0",
       "size": 30,
       "symbol": "?vfunc_01@BrownTown@@QAE_NXZ",

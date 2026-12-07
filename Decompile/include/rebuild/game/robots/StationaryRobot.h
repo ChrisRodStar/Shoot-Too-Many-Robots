@@ -132,7 +132,7 @@ public:
     virtual void vfunc_121();
     virtual void vfunc_122();
     virtual void vfunc_123();
-    virtual bool vfunc_124();
+    virtual unsigned char vfunc_124();
     virtual void vfunc_125();
     virtual void vfunc_126();
     virtual void vfunc_127();

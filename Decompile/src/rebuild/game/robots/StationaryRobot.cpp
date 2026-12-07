@@ -103,6 +103,11 @@ bool StationaryRobot::vfunc_64()
     return p != 0 && (p->m_flags & 1) != 0;
 }
 
+unsigned char StationaryRobot::vfunc_124()
+{
+    return m_unknown_370;
+}
+
 void StationaryRobot::vfunc_118()
 {
     sub_00562e90();
