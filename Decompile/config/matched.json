@@ -10713,6 +10713,40 @@
       }
     },
     {
+      "address": "0x005d3890",
+      "size": 112,
+      "symbol": "?vfunc_05@D3D9VertexFormat@@UAE_NIIII@Z",
+      "source": "src/rebuild/d3d9/D3D9VertexFormat.cpp",
+      "kind": "match",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "d3d9/D3D9VertexFormat.cpp",
+      "relocations": {
+        "?ResolveStreamEx@D3D9VertexFormatIface@@QAEHPAUD3D9VertexStream@@IIII@Z": "0x005e1500"
+      }
+    },
+    {
+      "address": "0x005d3910",
+      "size": 99,
+      "symbol": "?vfunc_04@D3D9VertexFormat@@UAE_NIII@Z",
+      "source": "src/rebuild/d3d9/D3D9VertexFormat.cpp",
+      "kind": "match",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "d3d9/D3D9VertexFormat.cpp",
+      "relocations": {
+        "?ResolveStream@D3D9VertexFormatIface@@QAEHPAUD3D9VertexStream@@III@Z": "0x005e13a0"
+      }
+    },
+    {
       "address": "0x005d3980",
       "size": 18,
       "symbol": "?vfunc_12@D3D9VertexFormat@@UAEHI@Z",

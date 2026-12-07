@@ -97,6 +97,16 @@ struct D3D9VertexFormatIface
 
     int Compute(unsigned int a, unsigned int b, unsigned int *out);
     int ReleaseRange(unsigned int a, int flag);
+
+    /* Non-virtual helper the stream lookup forwards to (retail 0x005e13a0).
+     * Called with the interface pointer in ecx and the matching stream entry. */
+    int ResolveStream(D3D9VertexStream *entry, unsigned int idx, unsigned int a,
+                      unsigned int b);
+
+    /* Non-virtual helper the second stream lookup forwards to (retail
+     * 0x005e1500). Takes the matching stream entry plus three values. */
+    int ResolveStreamEx(D3D9VertexStream *entry, unsigned int idx, unsigned int a,
+                        unsigned int b, unsigned int c);
 };
 
 /* Allocation interface at this+0xa4: slots 0..11 used by vfunc_56..67. */
@@ -128,18 +138,44 @@ struct D3D9VertexFormatInfo
     unsigned char _pad_15[3];/* +0x15 */
 };
 
+/* Base class of D3D9VertexFormat (RTTI base). Its retail vtable 0x009eed68
+ * holds only the virtual destructor pair, and it owns the stream table
+ * allocation at +0x04 that ~VertexFormat releases with 0x00820e60. */
+class VertexFormat
+{
+public:
+    virtual ~VertexFormat();
+
+    void *m_pStreamTable;            /* +0x004 released with 0x00820e60 */
+};
+
+/* C-style interface for the stream resource released by ~D3D9VertexFormat.
+ * The retail release is vtable slot 2 and takes the resource pointer on the
+ * stack (ecx holds the vtable), so it is modelled as an explicit-self hook. */
+struct D3D9StreamResourceVTable
+{
+    void *slot_00;
+    void *slot_01;
+    void (__cdecl *Release)(void *self);   /* +0x08 */
+};
+
+struct D3D9StreamResource
+{
+    D3D9StreamResourceVTable *vptr;        /* +0x00 */
+};
+
 /* All 70 vtable slots are declared, in retail order, so internal virtual
  * calls get the retail vtable offset. Slots with no body in this unit are
  * declared int and left undefined here. */
-class D3D9VertexFormat
+class D3D9VertexFormat : public VertexFormat
 {
 public:
     virtual ~D3D9VertexFormat();                                  /* slot 0 */
     virtual D3D9VertexFormat * vfunc_00(unsigned int flags);
     virtual D3D9VertexFormatInfo vfunc_02();
     virtual int vfunc_03(unsigned int a, unsigned int b);
-    virtual int vfunc_04(unsigned int idx, unsigned int a, unsigned int b);
-    virtual bool vfunc_05(unsigned int idx, unsigned int a, unsigned int b, unsigned int c, unsigned int d);
+    virtual bool vfunc_04(unsigned int idx, unsigned int a, unsigned int b);
+    virtual bool vfunc_05(unsigned int idx, unsigned int a, unsigned int b, unsigned int c);
     virtual int slot_06();
     virtual int slot_07();
     virtual int vfunc_08();
@@ -206,7 +242,6 @@ public:
     virtual int slot_69();
 
 protected:
-    void *m_pStreamTable;            /* +0x004 released with 0x00820e60 */
     unsigned int m_streamCount;      /* +0x008 */
     D3D9VertexFormatIface *m_pIface; /* +0x00c */
     unsigned int _pad_010[8];        /* +0x010 */

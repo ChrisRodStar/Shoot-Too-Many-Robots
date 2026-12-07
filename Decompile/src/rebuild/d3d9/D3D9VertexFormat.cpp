@@ -2,17 +2,21 @@
  *
  * One translation unit per inferred original source file.
  *
- * Status: 13 of 36 functions are byte-verified against the retail image
- * (vfunc_08, vfunc_09, vfunc_10, vfunc_35, vfunc_48, vfunc_50, vfunc_51,
- * vfunc_57, vfunc_58, vfunc_59, vfunc_60, vfunc_61, vfunc_64) and are the
- * only entries this file contributes to the registry. Every other body in
- * this file is a draft: it is NOT byte-exact and must not be counted as
- * matched.
+ * Status: 23 of 36 functions are byte-verified against the retail image
+ * (vfunc_03, vfunc_04, vfunc_05, vfunc_08, vfunc_09, vfunc_10, vfunc_11,
+ * vfunc_12, vfunc_35, vfunc_36, vfunc_37, vfunc_38, vfunc_39, vfunc_40,
+ * vfunc_48, vfunc_50, vfunc_51, vfunc_57, vfunc_58, vfunc_59, vfunc_60,
+ * vfunc_61, vfunc_64) and are the only entries this file contributes to the
+ * registry. Every other body in this file is a draft: it is NOT byte-exact
+ * and must not be counted as matched.
  */
 
 #include "rebuild/d3d9/D3D9VertexFormat.h"
 
 #include <windows.h>
+
+extern "C" void opDelete(void *p);
+extern "C" void freeMem(void *p);
 
 struct D3D9VertexFormatIfaceRaw
 {
@@ -21,13 +25,29 @@ struct D3D9VertexFormatIfaceRaw
     int field_14;
 };
 
-D3D9VertexFormat::~D3D9VertexFormat()
+VertexFormat::~VertexFormat()
 {
+    if (m_pStreamTable)
+        freeMem(m_pStreamTable);
 }
 
+D3D9VertexFormat::~D3D9VertexFormat()
+{
+    D3D9StreamResource *resource = (D3D9StreamResource *)m_streams[1].resource;
+    m_streams[1].resource = 0;
+    if (resource)
+        resource->vptr->Release(resource);
+}
+
+/* Scalar deleting destructor: run the object destructor, then free the
+ * allocation when the low bit of the flags word is set. */
 D3D9VertexFormat *D3D9VertexFormat::vfunc_00(unsigned int flags)
 {
-    return 0;
+    this->D3D9VertexFormat::~D3D9VertexFormat();
+    if (flags & 1) {
+        opDelete(this);
+    }
+    return this;
 }
 
 int D3D9VertexFormat::vfunc_10()
@@ -109,6 +129,37 @@ D3D9VertexFormatInfo D3D9VertexFormat::vfunc_02()
 int D3D9VertexFormat::vfunc_03(unsigned int a, unsigned int b)
 {
     return m_pIface->Compute(a, b, &b);
+}
+
+/* Resolves idx against the stream table and reports whether an entry's byte
+ * range contains it. The matching entry is resolved through the interface. */
+bool D3D9VertexFormat::vfunc_04(unsigned int idx, unsigned int a, unsigned int b)
+{
+    for (unsigned int i = 0; i < m_streamCount; i++) {
+        D3D9VertexStream &stream = m_streams[i];
+        if (idx < stream.offset)
+            continue;
+        if (idx < stream.offset + stream.size) {
+            m_pIface->ResolveStream(&stream, idx, a, b);
+            return true;
+        }
+    }
+    return false;
+}
+
+/* Resolves idx against the stream table and reports whether the interface's
+ * result is below 2. The matching entry is resolved through the interface. */
+bool D3D9VertexFormat::vfunc_05(unsigned int idx, unsigned int a, unsigned int b,
+                                unsigned int c)
+{
+    for (unsigned int i = 0; i < m_streamCount; i++) {
+        D3D9VertexStream &stream = m_streams[i];
+        if (idx < stream.offset)
+            continue;
+        if (idx < stream.offset + stream.size)
+            return m_pIface->ResolveStreamEx(&stream, idx, a, b, c) < 2;
+    }
+    return false;
 }
 
 int D3D9VertexFormat::vfunc_08()
