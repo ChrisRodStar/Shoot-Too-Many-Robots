@@ -14351,6 +14351,24 @@
       "unit": "physics/C_Input.cpp"
     },
     {
+      "address": "0x008df5e0",
+      "size": 31,
+      "symbol": "??_GC_Base@@UAEPAXI@Z",
+      "source": "src/rebuild/physics/C_Base.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "physics/C_Base.cpp",
+      "relocations": {
+        "??_7C_Base@@6B@": "0x00a47560",
+        "??3@YAXPAX@Z": "0x00821090"
+      }
+    },
+    {
       "address": "0x008df690",
       "size": 6,
       "symbol": "?vfunc_01@C_InstanceRigidBody@@UAEHXZ",
