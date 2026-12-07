@@ -19,10 +19,10 @@ public:
     virtual void vfunc_06();
     virtual bool vfunc_07(int param1, int param2);
     virtual void vfunc_08();
-    virtual void vfunc_09();
-    virtual void vfunc_10();
-    virtual void vfunc_11();
-    virtual void vfunc_12();
+    virtual void vfunc_09(int param1);
+    virtual void vfunc_10(int param1);
+    virtual void vfunc_11(int param1);
+    virtual void vfunc_12(int param1);
     virtual void vfunc_13();
     virtual void vfunc_14();
 

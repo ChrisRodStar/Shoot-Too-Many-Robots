@@ -288,6 +288,90 @@
       "unit": "game/SomervillePC.cpp"
     },
     {
+      "address": "0x00403740",
+      "size": 3,
+      "symbol": "?vfunc_05@SomervillePC@@UAEHXZ",
+      "source": "src/rebuild/game/SomervillePC.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/SomervillePC.cpp"
+    },
+    {
+      "address": "0x00403750",
+      "size": 3,
+      "symbol": "?vfunc_06@SomervillePC@@UAEHXZ",
+      "source": "src/rebuild/game/SomervillePC.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/SomervillePC.cpp"
+    },
+    {
+      "address": "0x00403760",
+      "size": 3,
+      "symbol": "?vfunc_07@SomervillePC@@UAEHXZ",
+      "source": "src/rebuild/game/SomervillePC.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/SomervillePC.cpp"
+    },
+    {
+      "address": "0x00403770",
+      "size": 3,
+      "symbol": "?vfunc_08@SomervillePC@@UAEHXZ",
+      "source": "src/rebuild/game/SomervillePC.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/SomervillePC.cpp"
+    },
+    {
+      "address": "0x00403780",
+      "size": 3,
+      "symbol": "?vfunc_09@SomervillePC@@UAEHXZ",
+      "source": "src/rebuild/game/SomervillePC.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/SomervillePC.cpp"
+    },
+    {
+      "address": "0x00403790",
+      "size": 3,
+      "symbol": "?vfunc_10@SomervillePC@@UAEHXZ",
+      "source": "src/rebuild/game/SomervillePC.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/SomervillePC.cpp"
+    },
+    {
       "address": "0x00403c20",
       "size": 13,
       "symbol": "?vfunc_19@SomervillePC@@UAEXXZ",
@@ -5814,9 +5898,79 @@
       "unit": "game/robots/Campfire_FxSpawnRobot.cpp"
     },
     {
+      "address": "0x005b4b00",
+      "size": 1,
+      "symbol": "?vfunc_06@Campfire_FxSpawnRobot@@UAEXXZ",
+      "source": "src/rebuild/game/robots/Campfire_FxSpawnRobot.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/robots/Campfire_FxSpawnRobot.cpp"
+    },
+    {
       "address": "0x005b4b10",
       "size": 5,
       "symbol": "?vfunc_07@Campfire_FxSpawnRobot@@UAE_NHH@Z",
+      "source": "src/rebuild/game/robots/Campfire_FxSpawnRobot.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/robots/Campfire_FxSpawnRobot.cpp"
+    },
+    {
+      "address": "0x005b4b20",
+      "size": 3,
+      "symbol": "?vfunc_09@Campfire_FxSpawnRobot@@UAEXH@Z",
+      "source": "src/rebuild/game/robots/Campfire_FxSpawnRobot.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/robots/Campfire_FxSpawnRobot.cpp"
+    },
+    {
+      "address": "0x005b4b30",
+      "size": 3,
+      "symbol": "?vfunc_10@Campfire_FxSpawnRobot@@UAEXH@Z",
+      "source": "src/rebuild/game/robots/Campfire_FxSpawnRobot.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/robots/Campfire_FxSpawnRobot.cpp"
+    },
+    {
+      "address": "0x005b4b40",
+      "size": 3,
+      "symbol": "?vfunc_11@Campfire_FxSpawnRobot@@UAEXH@Z",
+      "source": "src/rebuild/game/robots/Campfire_FxSpawnRobot.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/robots/Campfire_FxSpawnRobot.cpp"
+    },
+    {
+      "address": "0x005b4b50",
+      "size": 3,
+      "symbol": "?vfunc_12@Campfire_FxSpawnRobot@@UAEXH@Z",
       "source": "src/rebuild/game/robots/Campfire_FxSpawnRobot.cpp",
       "kind": "function",
       "flags": [
@@ -13264,6 +13418,20 @@
         "/IDecompile/include"
       ],
       "unit": "scaleform/GAcquireInterface.cpp"
+    },
+    {
+      "address": "0x00798470",
+      "size": 3,
+      "symbol": "?vfunc_13@SomervillePC@@UAE_NXZ",
+      "source": "src/rebuild/game/SomervillePC.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/SomervillePC.cpp"
     },
     {
       "address": "0x00798e40",

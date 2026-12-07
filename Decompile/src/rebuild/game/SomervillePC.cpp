@@ -51,6 +51,14 @@ long long SomervillePC::vfunc_16()
     return 0;
 }
 
+int SomervillePC::vfunc_05() { return 0; }
+int SomervillePC::vfunc_06() { return 0; }
+int SomervillePC::vfunc_07() { return 0; }
+int SomervillePC::vfunc_08() { return 0; }
+int SomervillePC::vfunc_09() { return 0; }
+int SomervillePC::vfunc_10() { return 0; }
+bool SomervillePC::vfunc_13() { return false; }
+
 void SomervillePC::vfunc_19() { g_spcApp->s16(); }
 void SomervillePC::vfunc_20() { g_spcApp->s17(); }
 void SomervillePC::vfunc_21() { g_spcApp->s18(); }

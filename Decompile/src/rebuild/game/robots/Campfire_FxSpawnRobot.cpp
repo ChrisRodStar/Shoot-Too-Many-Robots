@@ -49,3 +49,23 @@ void Campfire_FxSpawnRobot::vfunc_08()
         m_unknown_254 = m_property_068.GetInt(0);
     }
 }
+
+void Campfire_FxSpawnRobot::vfunc_06()
+{
+}
+
+void Campfire_FxSpawnRobot::vfunc_09(int)
+{
+}
+
+void Campfire_FxSpawnRobot::vfunc_10(int)
+{
+}
+
+void Campfire_FxSpawnRobot::vfunc_11(int)
+{
+}
+
+void Campfire_FxSpawnRobot::vfunc_12(int)
+{
+}
