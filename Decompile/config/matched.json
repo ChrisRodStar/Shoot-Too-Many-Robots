@@ -1250,6 +1250,25 @@
       }
     },
     {
+      "address": "0x00476610",
+      "size": 39,
+      "symbol": "??_GSettingsBase@@UAEPAXI@Z",
+      "source": "src/rebuild/game/SettingsBase.cpp",
+      "kind": "scalar_delete",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/SettingsBase.cpp",
+      "relocations": {
+        "??_7SettingsBase@@6B@": "0x9d0ef8",
+        "??1SettingsMember@@UAE@XZ": "0x008214a0",
+        "??3@YAXPAX@Z": "0x00821090"
+      }
+    },
+    {
       "address": "0x00477080",
       "size": 30,
       "symbol": "?vfunc_00@AttachedLightSettings@@UAEPAXE@Z",
