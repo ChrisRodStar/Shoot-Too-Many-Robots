@@ -6,6 +6,8 @@
 
 #include "rebuild/game/ui/GUIScreenBase.h"
 
+GUIScreenBase::~GUIScreenBase() {}
+
 /* No-op screen lifecycle hook. */
 void GUIScreenBase::vfunc_01()
 {

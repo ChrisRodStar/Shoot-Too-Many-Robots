@@ -10860,6 +10860,25 @@
       "unit": "game/ui/GUIScreenBase.cpp"
     },
     {
+      "address": "0x007170a0",
+      "size": 39,
+      "symbol": "??_GGUIScreenBase@@UAEPAXI@Z",
+      "source": "src/rebuild/game/ui/GUIScreenBase.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/ui/GUIScreenBase.cpp",
+      "relocations": {
+        "??_7GUIScreenBase@@6B@": "0x009ff68c",
+        "??1AppString@@QAE@XZ": "0x008214a0",
+        "??3@YAXPAX@Z": "0x00821090"
+      }
+    },
+    {
       "address": "0x0071a930",
       "size": 5,
       "symbol": "?ClientKicked@GameInfo@@QAEXXZ",

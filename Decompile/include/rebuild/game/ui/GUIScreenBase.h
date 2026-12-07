@@ -1,5 +1,7 @@
 #pragma once
 
+#include "rebuild/game/SomervilleGameApp.h"
+
 /* GUIScreenBase: base class for Scaleform UI screens.
  *
  * RTTI evidence: 20 vtable slots.
@@ -14,6 +16,7 @@
  */
 class GUIScreenBase {
 public:
+    virtual ~GUIScreenBase();
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
@@ -34,4 +37,6 @@ public:
     virtual void vfunc_17();
     virtual void vfunc_18();
     virtual void vfunc_19();
+
+    AppString m_name; /* +0x04, destroyed by 0x008214a0 */
 };
