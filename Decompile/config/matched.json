@@ -15238,6 +15238,23 @@
       }
     },
     {
+      "address": "0x0082c5a0",
+      "size": 36,
+      "symbol": "?vfunc_09@DiskFileSystem@@UAEXHHHHH@Z",
+      "source": "src/rebuild/platform/DiskFileSystem.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "platform/DiskFileSystem.cpp",
+      "relocations": {
+        "_diskFsHelper5": "0x008389b0"
+      }
+    },
+    {
       "address": "0x0082c8f0",
       "size": 16,
       "symbol": "?vfunc_05@DiskFileSystem@@UAEHPAX@Z",

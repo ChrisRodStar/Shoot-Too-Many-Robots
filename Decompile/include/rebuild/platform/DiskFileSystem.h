@@ -17,5 +17,5 @@ public:
     virtual void vfunc_06();
     virtual void vfunc_07();
     virtual void vfunc_08();
-    virtual void vfunc_09();
+    virtual void vfunc_09(int a, int b, int c, int d, int e);
 };
