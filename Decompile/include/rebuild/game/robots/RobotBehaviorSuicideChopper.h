@@ -6,7 +6,11 @@
  * Provenance:
  *   slot 54  vfunc_54  no-op taking 1 int parameter
  */
-class RobotBehaviorSuicideChopper {
+struct RobotBehaviorSuicideChopperBase {
+    virtual ~RobotBehaviorSuicideChopperBase();
+};
+
+class RobotBehaviorSuicideChopper : public RobotBehaviorSuicideChopperBase {
 public:
     virtual ~RobotBehaviorSuicideChopper();
     virtual void vfunc_01();

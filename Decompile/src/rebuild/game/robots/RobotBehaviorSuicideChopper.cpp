@@ -6,6 +6,10 @@
 
 #include "rebuild/game/robots/RobotBehaviorSuicideChopper.h"
 
+RobotBehaviorSuicideChopper::~RobotBehaviorSuicideChopper()
+{
+}
+
 /* No-op virtual method taking one int parameter. */
 void RobotBehaviorSuicideChopper::vfunc_54(int)
 {
