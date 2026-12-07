@@ -9534,6 +9534,23 @@
       }
     },
     {
+      "address": "0x005d3870",
+      "size": 26,
+      "symbol": "?vfunc_03@D3D9VertexFormat@@UAEHII@Z",
+      "source": "src/rebuild/d3d9/D3D9VertexFormat.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "d3d9/D3D9VertexFormat.cpp",
+      "relocations": {
+        "?Compute@D3D9VertexFormatIface@@QAEHIIPAI@Z": "0x005e19b0"
+      }
+    },
+    {
       "address": "0x005d39a0",
       "size": 34,
       "symbol": "?vfunc_08@D3D9VertexFormat@@UAEHXZ",
@@ -9551,6 +9568,34 @@
       "address": "0x005d39d0",
       "size": 76,
       "symbol": "?vfunc_09@D3D9VertexFormat@@UAEHXZ",
+      "source": "src/rebuild/d3d9/D3D9VertexFormat.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "d3d9/D3D9VertexFormat.cpp"
+    },
+    {
+      "address": "0x005d3b40",
+      "size": 27,
+      "symbol": "?vfunc_38@D3D9VertexFormat@@UAE_NHH@Z",
+      "source": "src/rebuild/d3d9/D3D9VertexFormat.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "d3d9/D3D9VertexFormat.cpp"
+    },
+    {
+      "address": "0x005d3b80",
+      "size": 30,
+      "symbol": "?vfunc_40@D3D9VertexFormat@@UAE_NIH@Z",
       "source": "src/rebuild/d3d9/D3D9VertexFormat.cpp",
       "kind": "function",
       "flags": [

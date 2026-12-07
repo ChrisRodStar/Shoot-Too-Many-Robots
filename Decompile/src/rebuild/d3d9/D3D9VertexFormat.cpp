@@ -12,6 +12,8 @@
 
 #include "rebuild/d3d9/D3D9VertexFormat.h"
 
+#include <windows.h>
+
 D3D9VertexFormat::~D3D9VertexFormat()
 {
 }
@@ -90,7 +92,7 @@ void D3D9VertexFormat::vfunc_56(unsigned int *dst)
 D3D9VertexFormatInfo D3D9VertexFormat::vfunc_02()
 {
     D3D9VertexFormatInfo info;
-    info.data = (void *)m_pIface->V04();
+    info.data = *(void **)((char *)m_pIface + 4);
     info.field_04 = 0;
     info.field_08 = 0;
     info.field_14 = 1;
@@ -99,8 +101,7 @@ D3D9VertexFormatInfo D3D9VertexFormat::vfunc_02()
 
 int D3D9VertexFormat::vfunc_03(unsigned int a, unsigned int b)
 {
-    unsigned int out;
-    return 0;
+    return m_pIface->Compute(a, b, &b);
 }
 
 int D3D9VertexFormat::vfunc_08()
@@ -160,9 +161,9 @@ void *D3D9VertexFormat::vfunc_37(unsigned int a)
     return 0;
 }
 
-bool D3D9VertexFormat::vfunc_38(int a)
+bool D3D9VertexFormat::vfunc_38(int a, int)
 {
-    return false;
+    return VirtualFree((void *)a, 0, MEM_RELEASE) != 0;
 }
 
 void *D3D9VertexFormat::vfunc_39(unsigned int a, unsigned int b)
@@ -172,7 +173,7 @@ void *D3D9VertexFormat::vfunc_39(unsigned int a, unsigned int b)
 
 bool D3D9VertexFormat::vfunc_40(unsigned int a, int b)
 {
-    return false;
+    return VirtualFree((void *)a, b, MEM_DECOMMIT) != 0;
 }
 
 void D3D9VertexFormat::vfunc_57(unsigned int a, unsigned int b)

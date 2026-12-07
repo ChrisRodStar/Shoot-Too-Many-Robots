@@ -94,6 +94,8 @@ struct D3D9VertexFormatIface
     virtual int V24();   /* +0x24 */
     virtual int V28();   /* +0x28 */
     virtual int V2c();   /* +0x2c */
+
+    int Compute(unsigned int a, unsigned int b, unsigned int *out);
 };
 
 /* Allocation interface at this+0xa4: slots 0..11 used by vfunc_56..67. */
@@ -169,7 +171,7 @@ public:
     virtual void vfunc_35();
     virtual int vfunc_36();
     virtual void * vfunc_37(unsigned int a);
-    virtual bool vfunc_38(int a);
+    virtual bool vfunc_38(int a, int b);
     virtual void * vfunc_39(unsigned int a, unsigned int b);
     virtual bool vfunc_40(unsigned int a, int b);
     virtual int slot_41();
