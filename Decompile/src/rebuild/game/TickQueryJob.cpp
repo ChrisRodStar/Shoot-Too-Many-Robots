@@ -6,6 +6,14 @@
 
 #include "rebuild/game/TickQueryJob.h"
 
+extern "C" void TickQueryCallback(int value);
+
+int TickQueryJob::vfunc_01()
+{
+    TickQueryCallback(m_unknown_01c);
+    return 4;
+}
+
 /* No-op virtual method. */
 void TickQueryJob::vfunc_02()
 {

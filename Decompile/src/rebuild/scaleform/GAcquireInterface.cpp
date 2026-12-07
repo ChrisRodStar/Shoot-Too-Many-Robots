@@ -6,6 +6,8 @@
 
 #include "rebuild/scaleform/GAcquireInterface.h"
 
+GAcquireInterface::~GAcquireInterface() {}
+
 /* Resource is always acquirable by default. */
 bool GAcquireInterface::CanAcquire()
 {

@@ -63,6 +63,23 @@
       }
     },
     {
+      "address": "0x004011f0",
+      "size": 7,
+      "symbol": "??1GAcquireInterface@@UAE@XZ",
+      "source": "src/rebuild/scaleform/GAcquireInterface.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "scaleform/GAcquireInterface.cpp",
+      "relocations": {
+        "??_7GAcquireInterface@@6B@": "0x009ce248"
+      }
+    },
+    {
       "address": "0x00401290",
       "size": 31,
       "symbol": "?vfunc_00@SomervilleMatchmaker@@QAEPAV1@D@Z",
@@ -5687,6 +5704,25 @@
         "/IDecompile/include"
       ],
       "unit": "game/RoomBossTurretComponent.cpp"
+    },
+    {
+      "address": "0x005a1ef0",
+      "size": 29,
+      "symbol": "?vfunc_28@RoomBossTurretComponent@@UAEXXZ",
+      "source": "src/rebuild/game/RoomBossTurretComponent.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/RoomBossTurretComponent.cpp",
+      "relocations": {
+        "_g_turretCheckObj": "0x00af27a0",
+        "@TurretCheck@4": "0x00717710",
+        "?Act@TurretAction@@QAEXH@Z": "0x005c5870"
+      }
     },
     {
       "address": "0x005a3270",
@@ -12557,6 +12593,23 @@
         "/IDecompile/include"
       ],
       "unit": "game/TickQueryJob.cpp"
+    },
+    {
+      "address": "0x00744500",
+      "size": 18,
+      "symbol": "?vfunc_01@TickQueryJob@@UAEHXZ",
+      "source": "src/rebuild/game/TickQueryJob.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/TickQueryJob.cpp",
+      "relocations": {
+        "_TickQueryCallback": "0x00744370"
+      }
     },
     {
       "address": "0x0074a060",

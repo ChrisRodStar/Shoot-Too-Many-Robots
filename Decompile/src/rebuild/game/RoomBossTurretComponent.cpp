@@ -7,10 +7,25 @@
 #include "rebuild/game/RoomBossTurretComponent.h"
 
 extern "C" void __fastcall RoomBossBaseVfunc07(void *self);
+struct TurretCheckObj {
+    char m_pad[4];
+};
+extern "C" TurretCheckObj *g_turretCheckObj;              /* 0x00af27a0 */
+extern "C" bool __fastcall TurretCheck(TurretCheckObj *obj);
+struct TurretAction {
+    void Act(int mode);
+};
 
 void RoomBossTurretComponent::vfunc_07()
 {
     RoomBossBaseVfunc07(this);
+}
+
+void RoomBossTurretComponent::vfunc_28()
+{
+    if (TurretCheck(g_turretCheckObj)) {
+        reinterpret_cast<TurretAction *>(this)->Act(0);
+    }
 }
 
 /* No-op virtual method taking one int parameter. */

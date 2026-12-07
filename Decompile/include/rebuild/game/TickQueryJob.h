@@ -9,6 +9,9 @@
 class TickQueryJob {
 public:
     virtual ~TickQueryJob();
-    virtual void vfunc_01();
+    virtual int vfunc_01();
     virtual void vfunc_02();
+
+    unsigned char m_unknown_004[0x18];          /* +0x004..+0x01b */
+    int m_unknown_01c;                          /* +0x01c */
 };
