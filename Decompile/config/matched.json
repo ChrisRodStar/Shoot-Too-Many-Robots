@@ -15648,6 +15648,24 @@
       }
     },
     {
+      "address": "0x008febe0",
+      "size": 48,
+      "symbol": "??_Glogic_error@@UAEPAXI@Z",
+      "source": "src/rebuild/game/logic_error.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/logic_error.cpp",
+      "relocations": {
+        "??_7logic_error@@6B@": "0x00a4a200",
+        "??3@YAXPAX@Z": "0x00821090"
+      }
+    },
+    {
       "address": "0x00900dd0",
       "size": 30,
       "symbol": "?vfunc_00@DuckDuck@@UAEPAXI@Z",

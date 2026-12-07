@@ -6,11 +6,10 @@
 
 #include "rebuild/game/logic_error.h"
 
-/* Returns stored exception message string using SSO threshold 16. */
+logic_error::~logic_error() {}
+
+/* Returns the stored exception message. */
 const char *logic_error::vfunc_01()
 {
-    if (m_res >= 16) {
-        return m_bx.ptr;
-    }
-    return m_bx.buf;
+    return m_message.c_str();
 }
