@@ -2068,6 +2068,56 @@
       "unit": "game/SaveGameSlot.cpp"
     },
     {
+      "address": "0x0049ede0",
+      "size": 18,
+      "symbol": "?vfunc_05@SaveGameSlot@@UAEPBEPAI@Z",
+      "source": "src/rebuild/game/SaveGameSlot.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/SaveGameSlot.cpp",
+      "relocations": {
+        "_g_saveGameSlotKey": "0x009dbe0c"
+      }
+    },
+    {
+      "address": "0x0049ee10",
+      "size": 32,
+      "symbol": "?vfunc_06@SaveGameSlot@@UAEH_K@Z",
+      "source": "src/rebuild/game/SaveGameSlot.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/SaveGameSlot.cpp"
+    },
+    {
+      "address": "0x0049f970",
+      "size": 36,
+      "symbol": "??_GSaveGameSlot@@UAEPAXI@Z",
+      "source": "src/rebuild/game/SaveGameSlot.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/SaveGameSlot.cpp",
+      "relocations": {
+        "??_7SaveGameSlot@@6B@": "0x009dbe30",
+        "??1SaveGame@@UAE@XZ": "0x00729040",
+        "??3@YAXPAX@Z": "0x00821090"
+      }
+    },
+    {
       "address": "0x004da2a0",
       "size": 30,
       "symbol": "?vfunc_00@GUIScreen_Settings@@UAEPAXI@Z",
