@@ -15221,6 +15221,24 @@
       }
     },
     {
+      "address": "0x007f7c70",
+      "size": 31,
+      "symbol": "??_GNxJointDesc@@UAEPAXI@Z",
+      "source": "src/rebuild/physics/NxJointDesc.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "physics/NxJointDesc.cpp",
+      "relocations": {
+        "??_7NxJointDesc@@6B@": "0x00a02ec0",
+        "??3@YAXPAX@Z": "0x00821090"
+      }
+    },
+    {
       "address": "0x00806e40",
       "size": 29,
       "symbol": "?vfunc_01@ConvertToPhysicsChooser@@UAEEPAX@Z",

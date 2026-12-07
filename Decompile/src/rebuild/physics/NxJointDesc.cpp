@@ -6,6 +6,10 @@
 
 #include "rebuild/physics/NxJointDesc.h"
 
+NxJointDesc::~NxJointDesc()
+{
+}
+
 int NxJointDesc::vfunc_02()
 {
     return checkValid() == 0;
