@@ -1232,6 +1232,174 @@
       }
     },
     {
+      "address": "0x0047edf0",
+      "size": 4,
+      "symbol": "?vfunc_02@RPGItem@@UAEHXZ",
+      "source": "src/rebuild/game/RPGItem.cpp",
+      "kind": "match",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/RPGItem.cpp"
+    },
+    {
+      "address": "0x0047ee00",
+      "size": 4,
+      "symbol": "?vfunc_16@RPGItem@@UAEPAHXZ",
+      "source": "src/rebuild/game/RPGItem.cpp",
+      "kind": "match",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/RPGItem.cpp"
+    },
+    {
+      "address": "0x0047ee10",
+      "size": 4,
+      "symbol": "?vfunc_04@RPGItem@@UAEHXZ",
+      "source": "src/rebuild/game/RPGItem.cpp",
+      "kind": "match",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/RPGItem.cpp"
+    },
+    {
+      "address": "0x0047ee20",
+      "size": 7,
+      "symbol": "?vfunc_15@RPGItem@@UAEHXZ",
+      "source": "src/rebuild/game/RPGItem.cpp",
+      "kind": "match",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/RPGItem.cpp"
+    },
+    {
+      "address": "0x0047ee30",
+      "size": 7,
+      "symbol": "?vfunc_14@RPGItem@@UAEPAHXZ",
+      "source": "src/rebuild/game/RPGItem.cpp",
+      "kind": "match",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/RPGItem.cpp"
+    },
+    {
+      "address": "0x0047ee40",
+      "size": 7,
+      "symbol": "?vfunc_07@RPGItem@@UAEPAHXZ",
+      "source": "src/rebuild/game/RPGItem.cpp",
+      "kind": "match",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/RPGItem.cpp"
+    },
+    {
+      "address": "0x0047ee50",
+      "size": 7,
+      "symbol": "?vfunc_08@RPGItem@@UAEPAHXZ",
+      "source": "src/rebuild/game/RPGItem.cpp",
+      "kind": "match",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/RPGItem.cpp"
+    },
+    {
+      "address": "0x0047ee60",
+      "size": 7,
+      "symbol": "?vfunc_09@RPGItem@@UAEPAHXZ",
+      "source": "src/rebuild/game/RPGItem.cpp",
+      "kind": "match",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/RPGItem.cpp"
+    },
+    {
+      "address": "0x0047ee70",
+      "size": 7,
+      "symbol": "?vfunc_10@RPGItem@@UAE_NXZ",
+      "source": "src/rebuild/game/RPGItem.cpp",
+      "kind": "match",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/RPGItem.cpp"
+    },
+    {
+      "address": "0x0047ee80",
+      "size": 7,
+      "symbol": "?vfunc_11@RPGItem@@UAE_NXZ",
+      "source": "src/rebuild/game/RPGItem.cpp",
+      "kind": "match",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/RPGItem.cpp"
+    },
+    {
+      "address": "0x0047ee90",
+      "size": 7,
+      "symbol": "?vfunc_12@RPGItem@@UAE_NXZ",
+      "source": "src/rebuild/game/RPGItem.cpp",
+      "kind": "match",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/RPGItem.cpp"
+    },
+    {
+      "address": "0x0047eea0",
+      "size": 7,
+      "symbol": "?vfunc_13@RPGItem@@UAE_NXZ",
+      "source": "src/rebuild/game/RPGItem.cpp",
+      "kind": "match",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/RPGItem.cpp"
+    },
+    {
       "address": "0x00481910",
       "size": 30,
       "symbol": "?vfunc_01@DispatchFunc@@UAEXPAUDispatchFuncArg@@@Z",
@@ -2496,6 +2664,20 @@
         "??1ObjectiveVerb@@UAE@XZ": "0x0059d1c0",
         "opDelete": "0x00821090"
       }
+    },
+    {
+      "address": "0x004eaba0",
+      "size": 10,
+      "symbol": "?vfunc_05@RPGItem@@UAE_NXZ",
+      "source": "src/rebuild/game/RPGItem.cpp",
+      "kind": "match",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/RPGItem.cpp"
     },
     {
       "address": "0x004ecfb0",
@@ -11692,6 +11874,20 @@
       "unit": "physics/C_Accessor.cpp"
     },
     {
+      "address": "0x0061b700",
+      "size": 7,
+      "symbol": "?vfunc_06@RPGItem@@UAEPAHXZ",
+      "source": "src/rebuild/game/RPGItem.cpp",
+      "kind": "match",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/RPGItem.cpp"
+    },
+    {
       "address": "0x0061b730",
       "size": 6,
       "symbol": "?vfunc_03@TextureCube@@UAEHXZ",
@@ -12100,6 +12296,20 @@
         "/IDecompile/include"
       ],
       "unit": "game/Character.cpp"
+    },
+    {
+      "address": "0x0069cf10",
+      "size": 4,
+      "symbol": "?vfunc_03@RPGItem@@UAEHXZ",
+      "source": "src/rebuild/game/RPGItem.cpp",
+      "kind": "match",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/RPGItem.cpp"
     },
     {
       "address": "0x006a37b0",
