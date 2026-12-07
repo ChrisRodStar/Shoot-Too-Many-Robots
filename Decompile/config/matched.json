@@ -14215,6 +14215,40 @@
       }
     },
     {
+      "address": "0x0073d7c0",
+      "size": 25,
+      "symbol": "?vfunc_01@NxCapsuleShapeDesc@@UAEXXZ",
+      "source": "src/rebuild/physics/NxCapsuleShapeDesc.cpp",
+      "kind": "vfunc",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "physics/NxCapsuleShapeDesc.cpp",
+      "relocations": {
+        "?vfunc_01@NxShapeDesc@@UAEXXZ": "0x0073d6b0"
+      }
+    },
+    {
+      "address": "0x0073d7e0",
+      "size": 26,
+      "symbol": "?vfunc_01@NxPlaneShapeDesc@@UAEXXZ",
+      "source": "src/rebuild/physics/NxPlaneShapeDesc.cpp",
+      "kind": "vfunc",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "physics/NxPlaneShapeDesc.cpp",
+      "relocations": {
+        "?vfunc_01@NxShapeDesc@@UAEXXZ": "0x0073d6b0"
+      }
+    },
+    {
       "address": "0x0073d810",
       "size": 15,
       "symbol": "?vfunc_01@NxSphereShapeDesc@@UAEXXZ",
@@ -14347,6 +14381,40 @@
       "relocations": {
         "??_7NxShapeDesc@@6B@": "0xa0244c",
         "??3@YAXPAX@Z": "0x00821090"
+      }
+    },
+    {
+      "address": "0x007408f0",
+      "size": 11,
+      "symbol": "?vfunc_02@NxCapsuleShapeDesc@@UAEHXZ",
+      "source": "src/rebuild/physics/NxCapsuleShapeDesc.cpp",
+      "kind": "vfunc",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "physics/NxCapsuleShapeDesc.cpp",
+      "relocations": {
+        "?FUN_00740860@NxCapsuleShapeDesc@@QAEHXZ": "0x00740860"
+      }
+    },
+    {
+      "address": "0x007409b0",
+      "size": 11,
+      "symbol": "?vfunc_02@NxPlaneShapeDesc@@UAEHXZ",
+      "source": "src/rebuild/physics/NxPlaneShapeDesc.cpp",
+      "kind": "vfunc",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "physics/NxPlaneShapeDesc.cpp",
+      "relocations": {
+        "?FUN_00740960@NxPlaneShapeDesc@@QAEHXZ": "0x00740960"
       }
     },
     {
