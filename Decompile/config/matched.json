@@ -389,6 +389,24 @@
       "unit": "game/SomervillePC.cpp"
     },
     {
+      "address": "0x00403950",
+      "size": 57,
+      "symbol": "?vfunc_02@SomervillePC@@UAEXXZ",
+      "source": "src/rebuild/game/SomervillePC.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/SomervillePC.cpp",
+      "relocations": {
+        "_g_spcManagedA": "0x00ad9f70",
+        "_g_spcManagedB": "0x00af2614"
+      }
+    },
+    {
       "address": "0x00403c20",
       "size": 13,
       "symbol": "?vfunc_19@SomervillePC@@UAEXXZ",

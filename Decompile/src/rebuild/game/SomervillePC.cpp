@@ -33,6 +33,28 @@ struct SPCAppForward {
 extern "C" SPCAppForward *g_spcApp;
 extern "C" void __fastcall SPCAppResetState(SPCAppForward *app);
 
+struct SPCManagedObject {
+    virtual void Release(bool flag);
+};
+
+extern "C" SPCManagedObject *g_spcManagedA;
+extern "C" SPCManagedObject *g_spcManagedB;
+
+void SomervillePC::vfunc_02()
+{
+    SPCManagedObject *object = g_spcManagedA;
+    g_spcManagedA = 0;
+    if (object) {
+        object->Release(true);
+    }
+
+    object = g_spcManagedB;
+    g_spcManagedB = 0;
+    if (object) {
+        object->Release(true);
+    }
+}
+
 /* Returns false. */
 bool SomervillePC::vfunc_03()
 {
