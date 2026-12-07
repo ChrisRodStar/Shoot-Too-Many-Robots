@@ -27,6 +27,11 @@ struct StationaryState {
     int m_state;                                /* +0x008 */
 };
 
+struct StationaryField27c {
+    unsigned char m_pad[0x14];
+    unsigned char m_flags;                      /* +0x014 */
+};
+
 void StationaryRobot::vfunc_19()
 {
     StationaryBaseCall(this);
@@ -85,6 +90,12 @@ int StationaryRobot::vfunc_82()
         flags &= ~0x20;
     }
     return flags;
+}
+
+bool StationaryRobot::vfunc_64()
+{
+    StationaryField27c *p = (StationaryField27c *)m_unknown_27c;
+    return p != 0 && (p->m_flags & 1) != 0;
 }
 
 void StationaryRobot::vfunc_85(float *out, float)

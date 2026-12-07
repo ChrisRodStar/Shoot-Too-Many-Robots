@@ -72,7 +72,7 @@ public:
     virtual void vfunc_61();
     virtual void vfunc_62();
     virtual void vfunc_63(int param1, int param2);
-    virtual void vfunc_64();
+    virtual bool vfunc_64();
     virtual void vfunc_65();
     virtual void vfunc_66();
     virtual void vfunc_67();
@@ -145,7 +145,8 @@ public:
     virtual void vfunc_134();
 
     void *m_unknown_004;                        /* +0x004 */
-    unsigned char m_pad_008[0x278];             /* +0x008..+0x27f */
+    unsigned char m_pad_008[0x27c - 0x008];     /* +0x008..+0x27b */
+    void *m_unknown_27c;                        /* +0x27c */
     void *m_unknown_280;                        /* +0x280 */
     unsigned char m_pad_284[0x28];              /* +0x284..+0x2ab */
     int m_unknown_2ac;                          /* +0x2ac */
