@@ -6,6 +6,17 @@
  * Provenance:
  *   slot 5  vfunc_05  no-op taking 7 dword arguments
  */
+/* Object reached through this+0x04; vfunc_13 gates on the byte at +0xb8. */
+struct RobotBehaviorShooterField4 {
+    char pad_0000[0xb8];
+    unsigned char byte_b8;               /* +0x0b8 */
+};
+
+/* Object reached through this+0xa4; vfunc_13 calls its helper at 0x0055ebc0. */
+struct RobotBehaviorShooterFieldA4 {
+    void sub_0055ebc0(int a);        /* 0x0055ebc0 */
+};
+
 class RobotBehaviorShooter {
 public:
     virtual ~RobotBehaviorShooter();
@@ -17,7 +28,7 @@ public:
     virtual void vfunc_06();
     virtual void vfunc_07();
     virtual void vfunc_08();
-    virtual void vfunc_09();
+    virtual void vfunc_09(int a, float b);
     virtual void vfunc_10();
     virtual void vfunc_11();
     virtual void vfunc_12();
@@ -25,7 +36,7 @@ public:
     virtual void vfunc_14();
     virtual void vfunc_15();
     virtual void vfunc_16();
-    virtual void vfunc_17();
+    virtual void vfunc_17(int a);
     virtual void vfunc_18();
     virtual void vfunc_19();
     virtual void vfunc_20();
@@ -63,4 +74,14 @@ public:
     virtual void vfunc_52();
     virtual void vfunc_53();
     virtual void vfunc_54();
+
+    /* Non-virtual helpers reached by direct thiscall from the bodies below. */
+    void sub_0052b740(int a, float b); /* 0x0052b740 */
+    void sub_0052c040(float b);              /* 0x0052c040 */
+
+    RobotBehaviorShooterField4 *m_field4;   /* +0x04 */
+    char pad_0008[0x70 - 0x8];
+    float m_field70;                        /* +0x70 */
+    char pad_0074[0xa4 - 0x74];
+    RobotBehaviorShooterFieldA4 *m_fieldA4; /* +0xa4 */
 };
