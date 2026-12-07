@@ -32,6 +32,11 @@ struct StationaryField27c {
     unsigned char m_flags;                      /* +0x014 */
 };
 
+struct StationaryField114 {
+    unsigned char m_pad[0x6c];
+    unsigned char m_field_6c;                   /* +0x06c */
+};
+
 void StationaryRobot::vfunc_19()
 {
     StationaryBaseCall(this);
@@ -96,6 +101,13 @@ bool StationaryRobot::vfunc_64()
 {
     StationaryField27c *p = (StationaryField27c *)m_unknown_27c;
     return p != 0 && (p->m_flags & 1) != 0;
+}
+
+void StationaryRobot::vfunc_118()
+{
+    sub_00562e90();
+    StationaryField114 *p = (StationaryField114 *)m_unknown_114;
+    m_unknown_118 = p->m_field_6c;
 }
 
 void StationaryRobot::vfunc_85(float *out, float)

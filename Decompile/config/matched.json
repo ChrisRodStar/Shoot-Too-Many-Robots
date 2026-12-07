@@ -4690,6 +4690,20 @@
       }
     },
     {
+      "address": "0x0055d810",
+      "size": 25,
+      "symbol": "?vfunc_118@StationaryRobot@@UAEXXZ",
+      "source": "src/rebuild/game/robots/StationaryRobot.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/robots/StationaryRobot.cpp"
+    },
+    {
       "address": "0x0055dc40",
       "size": 38,
       "symbol": "?vfunc_85@StationaryRobot@@UAEXPAMM@Z",

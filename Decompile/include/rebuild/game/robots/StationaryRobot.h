@@ -145,7 +145,10 @@ public:
     virtual void vfunc_134();
 
     void *m_unknown_004;                        /* +0x004 */
-    unsigned char m_pad_008[0x27c - 0x008];     /* +0x008..+0x27b */
+    unsigned char m_pad_008[0x114 - 0x008];     /* +0x008..+0x113 */
+    void *m_unknown_114;                        /* +0x114 */
+    unsigned char m_unknown_118;                /* +0x118 */
+    unsigned char m_pad_119[0x27c - 0x119];     /* +0x119..+0x27b */
     void *m_unknown_27c;                        /* +0x27c */
     void *m_unknown_280;                        /* +0x280 */
     unsigned char m_pad_284[0x28];              /* +0x284..+0x2ab */
@@ -155,4 +158,5 @@ public:
 
     int sub_00561240();                         /* 0x00561240 */
     float *sub_0055d930(float *out);            /* 0x0055d930 */
+    void sub_00562e90();                        /* 0x00562e90 */
 };
