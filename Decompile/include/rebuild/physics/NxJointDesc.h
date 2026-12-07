@@ -12,6 +12,9 @@ public:
     virtual int vfunc_02();
 
     unsigned int checkValid(); /* 0x00747f70 */
+
+private:
+    unsigned char m_layout[0x70]; /* +0x04 .. +0x73, proven by derived resets */
 };
 
 /* NxFixedJointDesc: a fixed-joint description.

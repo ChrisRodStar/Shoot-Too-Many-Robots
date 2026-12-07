@@ -14351,6 +14351,23 @@
       }
     },
     {
+      "address": "0x008a9330",
+      "size": 43,
+      "symbol": "?vfunc_01@NxDistanceJointDesc@@UAEXXZ",
+      "source": "src/rebuild/physics/NxDistanceJointDesc.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "physics/NxDistanceJointDesc.cpp",
+      "relocations": {
+        "?vfunc_01@NxJointDesc@@UAEXXZ": "0x00747f00"
+      }
+    },
+    {
       "address": "0x008c8040",
       "size": 31,
       "symbol": "??_GNxEffectorDesc@@UAEPAXI@Z",
