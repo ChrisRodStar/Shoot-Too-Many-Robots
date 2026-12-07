@@ -1,0 +1,12 @@
+/* Rebuilt unit: misc/unassigned_0094.cpp
+ *
+ * One translation unit per inferred original source file. Every function
+ * in this file is byte-verified against the retail image.
+ */
+
+int FUN_00903960() { return 7; }
+void __stdcall FUN_009047a0(int) {}
+bool FUN_009047c0() { return false; }
+void __stdcall FUN_00904800(int) {}
+int FUN_00904830() { return 11551620; }
+int FUN_00904840() { return 0; }
