@@ -12728,6 +12728,25 @@
       "unit": "game/RPGItem.cpp"
     },
     {
+      "address": "0x006a2cc0",
+      "size": 41,
+      "symbol": "??1GFxLoader@@UAE@XZ",
+      "source": "src/rebuild/scaleform/GFxLoader.cpp",
+      "kind": "destructor",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "scaleform/GFxLoader.cpp",
+      "relocations": {
+        "??_7GFxLoader@@6B@": "0x9fd4d8",
+        "??_7GFxLoaderStates@@6B@": "0x9f4d30",
+        "?Release@GRefCountImpl@@QAEXXZ": "0x5d4a90"
+      }
+    },
+    {
       "address": "0x006a37b0",
       "size": 3,
       "symbol": "?vfunc_61@Player@@QAEXHH@Z",
