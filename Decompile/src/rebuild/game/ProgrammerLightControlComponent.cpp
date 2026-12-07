@@ -6,6 +6,10 @@
 
 #include "rebuild/game/ProgrammerLightControlComponent.h"
 
+ProgrammerLightControlComponent::~ProgrammerLightControlComponent()
+{
+}
+
 /* Enables flag m_field_25 at +0x25. */
 void ProgrammerLightControlComponent::vfunc_08()
 {

@@ -6,7 +6,11 @@
  * Provenance:
  *   slot 8  vfunc_08  sets bool flag m_field_25 at +0x25 to true
  */
-class ProgrammerLightControlComponent {
+struct ProgrammerLightControlComponentBase {
+    virtual ~ProgrammerLightControlComponentBase();
+};
+
+class ProgrammerLightControlComponent : public ProgrammerLightControlComponentBase {
 public:
     virtual ~ProgrammerLightControlComponent();
     virtual void vfunc_01();
