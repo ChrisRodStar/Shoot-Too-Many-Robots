@@ -8,3 +8,6 @@ struct SDD_0078afa0 { virtual ~SDD_0078afa0(); };
 SDD_0078afa0::~SDD_0078afa0() {}
 struct SDD_0078afc0 { virtual ~SDD_0078afc0(); };
 SDD_0078afc0::~SDD_0078afc0() {}
+
+struct S_00784e80 { unsigned char p[404]; int v; int get(); };
+int S_00784e80::get() { return v; }

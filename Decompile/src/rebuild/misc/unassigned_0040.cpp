@@ -6,3 +6,5 @@
 
 struct SDD_00650ef0 { virtual ~SDD_00650ef0(); };
 SDD_00650ef0::~SDD_00650ef0() {}
+
+int FUN_00652a20() { return 33536; }

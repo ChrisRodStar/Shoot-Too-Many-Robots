@@ -6,3 +6,8 @@
 
 struct S_004e0910 { S_004e0910 *get(); };
 S_004e0910 *S_004e0910::get() { return this; }
+
+void FUN_004ec2e0() {}
+void FUN_004ec630() {}
+struct S_004ecce0 { unsigned char p[56]; int v; int get(); };
+int S_004ecce0::get() { return v; }

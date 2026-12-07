@@ -6,3 +6,5 @@
 
 struct S_006ed9f0 { int v; S_006ed9f0(); };
 S_006ed9f0::S_006ed9f0() : v(11299152) {}
+
+int FUN_006ed0f0() { return 0; }

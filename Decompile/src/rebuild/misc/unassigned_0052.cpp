@@ -6,3 +6,9 @@
 
 struct S_007066f0 { S_007066f0 *get(); };
 S_007066f0 *S_007066f0::get() { return this; }
+
+void FUN_00706700() {}
+struct S_00706780 { unsigned char p[8368]; int v; int get(); };
+int S_00706780::get() { return v; }
+struct S_00706960 { unsigned char p[8364]; unsigned char v; unsigned char get(); };
+unsigned char S_00706960::get() { return v; }
