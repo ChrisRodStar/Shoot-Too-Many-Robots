@@ -16467,6 +16467,370 @@
       "unit": "render/FxParticleComponent.cpp"
     },
     {
+      "address": "0x0089c5f0",
+      "size": 6,
+      "symbol": "?vfunc_01@FxScreenShake@@UAEPBDXZ",
+      "source": "src/rebuild/render/FxScreenShake.cpp",
+      "kind": "match",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/FxScreenShake.cpp"
+    },
+    {
+      "address": "0x0089c600",
+      "size": 5,
+      "symbol": "?vfunc_02@FxScreenShake@@UAE_NH@Z",
+      "source": "src/rebuild/render/FxScreenShake.cpp",
+      "kind": "match",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/FxScreenShake.cpp"
+    },
+    {
+      "address": "0x0089c610",
+      "size": 3,
+      "symbol": "?vfunc_03@FxScreenShake@@UAEXH@Z",
+      "source": "src/rebuild/render/FxScreenShake.cpp",
+      "kind": "match",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/FxScreenShake.cpp"
+    },
+    {
+      "address": "0x0089c620",
+      "size": 3,
+      "symbol": "?vfunc_04@FxScreenShake@@UAEXH@Z",
+      "source": "src/rebuild/render/FxScreenShake.cpp",
+      "kind": "match",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/FxScreenShake.cpp"
+    },
+    {
+      "address": "0x0089c630",
+      "size": 8,
+      "symbol": "?vfunc_05@FxScreenShake@@UAEXXZ",
+      "source": "src/rebuild/render/FxScreenShake.cpp",
+      "kind": "match",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/FxScreenShake.cpp"
+    },
+    {
+      "address": "0x0089c640",
+      "size": 8,
+      "symbol": "?vfunc_06@FxScreenShake@@UAEXXZ",
+      "source": "src/rebuild/render/FxScreenShake.cpp",
+      "kind": "match",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/FxScreenShake.cpp"
+    },
+    {
+      "address": "0x0089c650",
+      "size": 5,
+      "symbol": "?vfunc_07@FxScreenShake@@UAE_NHH@Z",
+      "source": "src/rebuild/render/FxScreenShake.cpp",
+      "kind": "match",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/FxScreenShake.cpp"
+    },
+    {
+      "address": "0x0089c660",
+      "size": 1,
+      "symbol": "?vfunc_08@FxScreenShake@@UAEXXZ",
+      "source": "src/rebuild/render/FxScreenShake.cpp",
+      "kind": "match",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/FxScreenShake.cpp"
+    },
+    {
+      "address": "0x0089c670",
+      "size": 13,
+      "symbol": "?vfunc_09@FxScreenShake@@UAEXE@Z",
+      "source": "src/rebuild/render/FxScreenShake.cpp",
+      "kind": "match",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/FxScreenShake.cpp"
+    },
+    {
+      "address": "0x0089c680",
+      "size": 3,
+      "symbol": "?vfunc_10@FxScreenShake@@UAEXH@Z",
+      "source": "src/rebuild/render/FxScreenShake.cpp",
+      "kind": "match",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/FxScreenShake.cpp"
+    },
+    {
+      "address": "0x0089c690",
+      "size": 3,
+      "symbol": "?vfunc_11@FxScreenShake@@UAEXH@Z",
+      "source": "src/rebuild/render/FxScreenShake.cpp",
+      "kind": "match",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/FxScreenShake.cpp"
+    },
+    {
+      "address": "0x0089c6a0",
+      "size": 3,
+      "symbol": "?vfunc_12@FxScreenShake@@UAEXH@Z",
+      "source": "src/rebuild/render/FxScreenShake.cpp",
+      "kind": "match",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/FxScreenShake.cpp"
+    },
+    {
+      "address": "0x0089c890",
+      "size": 7,
+      "symbol": "?vfunc_13@FxScreenShake@@UAE_NXZ",
+      "source": "src/rebuild/render/FxScreenShake.cpp",
+      "kind": "match",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/FxScreenShake.cpp"
+    },
+    {
+      "address": "0x008a1920",
+      "size": 6,
+      "symbol": "?vfunc_01@FxControllerVibration@@UAEPBDXZ",
+      "source": "src/rebuild/render/FxControllerVibration.cpp",
+      "kind": "match",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/FxControllerVibration.cpp"
+    },
+    {
+      "address": "0x008a1930",
+      "size": 5,
+      "symbol": "?vfunc_02@FxControllerVibration@@UAE_NH@Z",
+      "source": "src/rebuild/render/FxControllerVibration.cpp",
+      "kind": "match",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/FxControllerVibration.cpp"
+    },
+    {
+      "address": "0x008a1940",
+      "size": 3,
+      "symbol": "?vfunc_03@FxControllerVibration@@UAEXH@Z",
+      "source": "src/rebuild/render/FxControllerVibration.cpp",
+      "kind": "match",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/FxControllerVibration.cpp"
+    },
+    {
+      "address": "0x008a1950",
+      "size": 3,
+      "symbol": "?vfunc_04@FxControllerVibration@@UAEXH@Z",
+      "source": "src/rebuild/render/FxControllerVibration.cpp",
+      "kind": "match",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/FxControllerVibration.cpp"
+    },
+    {
+      "address": "0x008a1960",
+      "size": 5,
+      "symbol": "?vfunc_05@FxControllerVibration@@UAEXXZ",
+      "source": "src/rebuild/render/FxControllerVibration.cpp",
+      "kind": "match",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/FxControllerVibration.cpp"
+    },
+    {
+      "address": "0x008a1970",
+      "size": 5,
+      "symbol": "?vfunc_06@FxControllerVibration@@UAEXXZ",
+      "source": "src/rebuild/render/FxControllerVibration.cpp",
+      "kind": "match",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/FxControllerVibration.cpp"
+    },
+    {
+      "address": "0x008a1980",
+      "size": 5,
+      "symbol": "?vfunc_07@FxControllerVibration@@UAE_NHH@Z",
+      "source": "src/rebuild/render/FxControllerVibration.cpp",
+      "kind": "match",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/FxControllerVibration.cpp"
+    },
+    {
+      "address": "0x008a1990",
+      "size": 1,
+      "symbol": "?vfunc_08@FxControllerVibration@@UAEXXZ",
+      "source": "src/rebuild/render/FxControllerVibration.cpp",
+      "kind": "match",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/FxControllerVibration.cpp"
+    },
+    {
+      "address": "0x008a19a0",
+      "size": 10,
+      "symbol": "?vfunc_09@FxControllerVibration@@UAEXE@Z",
+      "source": "src/rebuild/render/FxControllerVibration.cpp",
+      "kind": "match",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/FxControllerVibration.cpp"
+    },
+    {
+      "address": "0x008a19b0",
+      "size": 3,
+      "symbol": "?vfunc_10@FxControllerVibration@@UAEXH@Z",
+      "source": "src/rebuild/render/FxControllerVibration.cpp",
+      "kind": "match",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/FxControllerVibration.cpp"
+    },
+    {
+      "address": "0x008a19c0",
+      "size": 3,
+      "symbol": "?vfunc_11@FxControllerVibration@@UAEXH@Z",
+      "source": "src/rebuild/render/FxControllerVibration.cpp",
+      "kind": "match",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/FxControllerVibration.cpp"
+    },
+    {
+      "address": "0x008a19d0",
+      "size": 3,
+      "symbol": "?vfunc_12@FxControllerVibration@@UAEXH@Z",
+      "source": "src/rebuild/render/FxControllerVibration.cpp",
+      "kind": "match",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/FxControllerVibration.cpp"
+    },
+    {
+      "address": "0x008a1af0",
+      "size": 4,
+      "symbol": "?vfunc_13@FxControllerVibration@@UAE_NXZ",
+      "source": "src/rebuild/render/FxControllerVibration.cpp",
+      "kind": "match",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/FxControllerVibration.cpp"
+    },
+    {
       "address": "0x008a9050",
       "size": 9,
       "symbol": "?vfunc_01@NxEffectorDesc@@UAEXXZ",
