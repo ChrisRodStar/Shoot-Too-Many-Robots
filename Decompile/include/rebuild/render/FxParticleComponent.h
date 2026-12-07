@@ -28,7 +28,7 @@ public:
     virtual void vfunc_17();
     virtual void vfunc_18();
     virtual void vfunc_19();
-    virtual void vfunc_20();
+    virtual void vfunc_20(void *param1);
     virtual void vfunc_21(int param1);
     virtual void vfunc_22();
     virtual bool vfunc_23();

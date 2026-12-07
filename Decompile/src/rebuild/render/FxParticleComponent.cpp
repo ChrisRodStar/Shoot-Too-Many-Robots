@@ -6,6 +6,8 @@
 
 #include "rebuild/render/FxParticleComponent.h"
 
+extern "C" void __stdcall sub_0089b110(void *param1, int flag);
+
 /* Invokes fxHelper with flag 1. */
 void FxParticleComponent::vfunc_21(int param1)
 {
@@ -23,4 +25,10 @@ void FxParticleComponent::vfunc_24(unsigned char value)
     if (m_unknown_03a != value) {
         m_unknown_03a = value;
     }
+}
+
+/* Forwards the parameter to the FX helper with flag 0. */
+void FxParticleComponent::vfunc_20(void *param1)
+{
+    sub_0089b110(param1, 0);
 }
