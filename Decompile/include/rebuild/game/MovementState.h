@@ -6,6 +6,12 @@ struct MovementStateSource {
     int value;
 };
 
+struct MovementVec3 {
+    float x;
+    float y;
+    float z;
+};
+
 /* MovementState: character movement state base class.
  *
  * RTTI evidence: 7 vtable slots.
@@ -20,7 +26,7 @@ public:
     virtual void vfunc_03();
     virtual void vfunc_04();
     virtual void vfunc_05(MovementStateSource *source);
-    virtual void vfunc_06();
+    virtual MovementVec3 vfunc_06(int param1, int param2);
 
     MovementStateSource *m_source;
     int m_value;

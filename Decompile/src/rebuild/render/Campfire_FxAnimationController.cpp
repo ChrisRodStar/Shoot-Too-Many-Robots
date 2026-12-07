@@ -6,6 +6,15 @@
 
 #include "rebuild/render/Campfire_FxAnimationController.h"
 
+extern "C" void __fastcall AnimationControllerUpdate(Campfire_FxAnimationController *self);
+
+void Campfire_FxAnimationController::vfunc_03(int)
+{
+    if (m_property_dc.GetBool(false)) {
+        AnimationControllerUpdate(this);
+    }
+}
+
 /* Returns the FX node type name. */
 const char *Campfire_FxAnimationController::vfunc_01()
 {

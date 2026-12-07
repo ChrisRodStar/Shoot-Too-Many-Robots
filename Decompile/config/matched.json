@@ -5667,6 +5667,43 @@
       "unit": "game/robots/RobotBehaviorBlimp.cpp"
     },
     {
+      "address": "0x0058b5a0",
+      "size": 33,
+      "symbol": "?vfunc_06@MovementState@@UAE?AUMovementVec3@@HH@Z",
+      "source": "src/rebuild/game/MovementState.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/MovementState.cpp",
+      "relocations": {
+        "_g_moveX": "0x00c0f124",
+        "_g_moveY": "0x00c0f128",
+        "_g_moveZ": "0x00c0f12c"
+      }
+    },
+    {
+      "address": "0x0058b730",
+      "size": 31,
+      "symbol": "??_GMovementState@@UAEPAXI@Z",
+      "source": "src/rebuild/game/MovementState.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/MovementState.cpp",
+      "relocations": {
+        "??_7MovementState@@6B@": "0x009e8460",
+        "??3@YAXPAX@Z": "0x00821090"
+      }
+    },
+    {
       "address": "0x0058b850",
       "size": 30,
       "symbol": "?vfunc_00@MovementStateManager@@UAEPAXI@Z",
@@ -6576,6 +6613,24 @@
         "/IDecompile/include"
       ],
       "unit": "render/Campfire_FxAnimationController.cpp"
+    },
+    {
+      "address": "0x005bbcc0",
+      "size": 31,
+      "symbol": "?vfunc_03@Campfire_FxAnimationController@@UAEXH@Z",
+      "source": "src/rebuild/render/Campfire_FxAnimationController.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Campfire_FxAnimationController.cpp",
+      "relocations": {
+        "?GetBool@IntegerProperty@@QAE_N_N@Z": "0x0078d9c0",
+        "@AnimationControllerUpdate@4": "0x005bb8e0"
+      }
     },
     {
       "address": "0x005bbfc0",

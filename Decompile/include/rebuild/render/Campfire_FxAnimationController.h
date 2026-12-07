@@ -1,5 +1,7 @@
 #pragma once
 
+#include "rebuild/game/IntegerProperty.h"
+
 /* Campfire_FxAnimationController: Campfire animation controller FX node.
  *
  * RTTI evidence: 15 vtable slots.
@@ -19,7 +21,7 @@ public:
     virtual ~Campfire_FxAnimationController();
     virtual const char *vfunc_01();
     virtual bool vfunc_02(int param1);
-    virtual void vfunc_03();
+    virtual void vfunc_03(int param1);
     virtual void vfunc_04(int param1);
     virtual void vfunc_05();
     virtual void vfunc_06();
@@ -31,4 +33,7 @@ public:
     virtual void vfunc_12(int param1);
     virtual void vfunc_13();
     virtual void vfunc_14();
+
+    unsigned char m_unknown_004[0xd8];         /* +0x004..+0x0db */
+    IntegerProperty m_property_dc;             /* +0x0dc */
 };
