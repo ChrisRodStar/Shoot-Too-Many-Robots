@@ -19493,6 +19493,26 @@
       }
     },
     {
+      "address": "0x008fea70",
+      "size": 51,
+      "symbol": "??_GProfilesInterface@@UAEPAXI@Z",
+      "source": "src/rebuild/game/ProfilesInterface.cpp",
+      "kind": "scalar_delete",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/ProfilesInterface.cpp",
+      "relocations": {
+        "??_7ProfilesInterface@@6B@": "0xa4a094",
+        "?g_profileManager@@3PAVProfileManager@@A": "0xaf298c",
+        "?Unregister@ProfileManager@@QAEXH@Z": "0x71dc20",
+        "??3@YAXPAX@Z": "0x00821090"
+      }
+    },
+    {
       "address": "0x008feb50",
       "size": 36,
       "symbol": "??_GLightControlComponent@@UAEPAXI@Z",
