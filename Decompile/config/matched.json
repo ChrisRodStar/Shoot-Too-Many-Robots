@@ -12763,6 +12763,34 @@
       }
     },
     {
+      "address": "0x006471b0",
+      "size": 6,
+      "symbol": "?vfunc_01@C_VisualScene@@UAEHXZ",
+      "source": "src/rebuild/physics/C_VisualScene.cpp",
+      "kind": "vfunc",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "physics/C_VisualScene.cpp"
+    },
+    {
+      "address": "0x0064d770",
+      "size": 6,
+      "symbol": "?vfunc_01@C_LibraryPhysicsMaterials@@UAEHXZ",
+      "source": "src/rebuild/physics/C_LibraryPhysicsMaterials.cpp",
+      "kind": "vfunc",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "physics/C_LibraryPhysicsMaterials.cpp"
+    },
+    {
       "address": "0x0065b170",
       "size": 7,
       "symbol": "?vfunc_10@D3D9VertexFormat@@UAEHXZ",
@@ -12775,6 +12803,20 @@
         "/IDecompile/include"
       ],
       "unit": "d3d9/D3D9VertexFormat.cpp"
+    },
+    {
+      "address": "0x0066d360",
+      "size": 6,
+      "symbol": "?vfunc_01@C_LibraryVisualScenes@@UAEHXZ",
+      "source": "src/rebuild/physics/C_LibraryVisualScenes.cpp",
+      "kind": "vfunc",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "physics/C_LibraryVisualScenes.cpp"
     },
     {
       "address": "0x00670330",
@@ -16015,6 +16057,34 @@
       "unit": "physics/C_PhysicsMaterial.cpp"
     },
     {
+      "address": "0x00795fc0",
+      "size": 6,
+      "symbol": "?vfunc_01@C_RigidBody@@UAEHXZ",
+      "source": "src/rebuild/physics/C_RigidBody.cpp",
+      "kind": "vfunc",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "physics/C_RigidBody.cpp"
+    },
+    {
+      "address": "0x007962d0",
+      "size": 6,
+      "symbol": "?vfunc_01@C_Scene@@UAEHXZ",
+      "source": "src/rebuild/physics/C_Scene.cpp",
+      "kind": "vfunc",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "physics/C_Scene.cpp"
+    },
+    {
       "address": "0x007975e0",
       "size": 3,
       "symbol": "?CanAcquire@GAcquireInterface@@UAE_NXZ",
@@ -16083,6 +16153,20 @@
         "/IDecompile/include"
       ],
       "unit": "physics/C_Shape.cpp"
+    },
+    {
+      "address": "0x0079f7d0",
+      "size": 6,
+      "symbol": "?vfunc_01@C_PhysicsScene@@UAEHXZ",
+      "source": "src/rebuild/physics/C_PhysicsScene.cpp",
+      "kind": "vfunc",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "physics/C_PhysicsScene.cpp"
     },
     {
       "address": "0x007a05b0",
