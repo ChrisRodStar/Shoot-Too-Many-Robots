@@ -18,3 +18,6 @@ SDD_009048f0::~SDD_009048f0() {}
 
 struct S_00904750 { int v; S_00904750(); };
 S_00904750::S_00904750() : v(10790300) {}
+
+struct S_00903170 { unsigned char p[44]; unsigned char v; void set(unsigned char x); };
+void S_00903170::set(unsigned char x) { v = x; }

@@ -30,3 +30,8 @@ SDD_006f58a0::~SDD_006f58a0() {}
 
 struct S_006f4e70 { int v; S_006f4e70(); };
 S_006f4e70::S_006f4e70() : v(0) {}
+
+struct S_006f4cd0 { unsigned char p[4]; int v; void set(int x); };
+void S_006f4cd0::set(int x) { v = x; }
+struct S_006f5b30 { unsigned char p[12]; unsigned char v; void set(unsigned char x); };
+void S_006f5b30::set(unsigned char x) { v = x; }

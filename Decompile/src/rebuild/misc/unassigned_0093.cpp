@@ -14,3 +14,8 @@ struct S_008fe740 { unsigned char p[16]; int v; int get(); };
 int S_008fe740::get() { return v; }
 struct S_008fe7d0 { unsigned char p[20]; int v; int get(); };
 int S_008fe7d0::get() { return v; }
+
+struct S_008fe730 { unsigned char p[16]; int v; void set(int x); };
+void S_008fe730::set(int x) { v = x; }
+struct S_008fe7c0 { unsigned char p[20]; int v; void set(int x); };
+void S_008fe7c0::set(int x) { v = x; }

@@ -15,3 +15,6 @@ int S_007179e0::get() { return v; }
 struct S_007179f0 { unsigned char p[72]; int v; int get(); };
 int S_007179f0::get() { return v; }
 void FUN_0071a650() {}
+
+struct S_0071e900 { unsigned char p[1]; unsigned char v; void set(); };
+void S_0071e900::set() { v = 1; }

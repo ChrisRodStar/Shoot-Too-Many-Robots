@@ -21,3 +21,6 @@ struct S_0070d9c0 { int v; S_0070d9c0(); };
 S_0070d9c0::S_0070d9c0() : v(0) {}
 struct S_0070e7e0 { S_0070e7e0 *get(); };
 S_0070e7e0 *S_0070e7e0::get() { return this; }
+
+struct S_00715400 { unsigned char p[12]; int v; void set(int x); };
+void S_00715400::set(int x) { v = x; }
