@@ -2756,6 +2756,81 @@
       "unit": "game/GameMode.cpp"
     },
     {
+      "address": "0x0049eb30",
+      "size": 6,
+      "symbol": "?vfunc_02@SaveGameSettings@@UAEHXZ",
+      "source": "src/rebuild/game/settings/SaveGameSettings.cpp",
+      "kind": "vfunc",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/settings/SaveGameSettings.cpp"
+    },
+    {
+      "address": "0x0049eb40",
+      "size": 6,
+      "symbol": "?vfunc_03@SaveGameSettings@@UAEHXZ",
+      "source": "src/rebuild/game/settings/SaveGameSettings.cpp",
+      "kind": "vfunc",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/settings/SaveGameSettings.cpp"
+    },
+    {
+      "address": "0x0049eb50",
+      "size": 6,
+      "symbol": "?vfunc_04@SaveGameSettings@@UAEHXZ",
+      "source": "src/rebuild/game/settings/SaveGameSettings.cpp",
+      "kind": "vfunc",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/settings/SaveGameSettings.cpp"
+    },
+    {
+      "address": "0x0049eb70",
+      "size": 32,
+      "symbol": "?vfunc_06@SaveGameSettings@@UAEH_K@Z",
+      "source": "src/rebuild/game/settings/SaveGameSettings.cpp",
+      "kind": "vfunc",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/settings/SaveGameSettings.cpp"
+    },
+    {
+      "address": "0x0049ecf0",
+      "size": 36,
+      "symbol": "??_GSaveGameSettings@@UAEPAXI@Z",
+      "source": "src/rebuild/game/settings/SaveGameSettings.cpp",
+      "kind": "scalar_delete",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/settings/SaveGameSettings.cpp",
+      "relocations": {
+        "??_7SaveGameSettings@@6B@": "0x9dbd48",
+        "??1SaveGameSettingsBase@@UAE@XZ": "0x729040",
+        "??3@YAXPAX@Z": "0x00821090"
+      }
+    },
+    {
       "address": "0x0049edb0",
       "size": 3,
       "symbol": "?vfunc_02@SaveGameSlot@@UAEHXZ",
@@ -12894,6 +12969,20 @@
         "/IDecompile/include"
       ],
       "unit": "physics/C_LibraryPhysicsMaterials.cpp"
+    },
+    {
+      "address": "0x00651e30",
+      "size": 5,
+      "symbol": "?vfunc_05@SaveGameSettings@@UAEHH@Z",
+      "source": "src/rebuild/game/settings/SaveGameSettings.cpp",
+      "kind": "vfunc",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/settings/SaveGameSettings.cpp"
     },
     {
       "address": "0x0065b170",
