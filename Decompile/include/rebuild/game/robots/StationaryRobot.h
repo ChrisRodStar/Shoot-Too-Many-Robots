@@ -143,4 +143,6 @@ public:
     virtual void vfunc_132();
     virtual void vfunc_133();
     virtual void vfunc_134();
+
+    void *m_unknown_004;                        /* +0x004 */
 };
