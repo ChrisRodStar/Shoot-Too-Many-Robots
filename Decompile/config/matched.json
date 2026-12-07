@@ -7836,6 +7836,23 @@
       "unit": "game/Incapacitated.cpp"
     },
     {
+      "address": "0x00589320",
+      "size": 33,
+      "symbol": "?vfunc_06@AttachedToObject@@UAE?AUVec3@@HH@Z",
+      "source": "src/rebuild/game/AttachedToObject.cpp",
+      "kind": "vfunc",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/AttachedToObject.cpp",
+      "relocations": {
+        "?g_zeroVec3@@3UVec3@@A": "0xc0f124"
+      }
+    },
+    {
       "address": "0x00589ab0",
       "size": 37,
       "symbol": "?vfunc_06@ThrownByRobot@@UAEPAXPAXHH@Z",
