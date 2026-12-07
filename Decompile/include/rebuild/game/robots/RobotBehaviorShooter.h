@@ -8,7 +8,8 @@
  */
 /* Object reached through this+0x04; vfunc_13 gates on the byte at +0xb8. */
 struct RobotBehaviorShooterField4 {
-    char pad_0000[0xb8];
+    void **m_vtable;                     /* +0x00, slot 0xc0 in vfunc_54 */
+    char pad_0004[0xb8 - 0x04];
     unsigned char byte_b8;               /* +0x0b8 */
 };
 
@@ -73,11 +74,12 @@ public:
     virtual void vfunc_51();
     virtual void vfunc_52();
     virtual void vfunc_53();
-    virtual void vfunc_54();
+    virtual void vfunc_54(int param1);
 
     /* Non-virtual helpers reached by direct thiscall from the bodies below. */
     void sub_0052b740(int a, float b); /* 0x0052b740 */
     void sub_0052c040(float b);              /* 0x0052c040 */
+    void sub_0055b410();                     /* 0x0055b410 */
 
     RobotBehaviorShooterField4 *m_field4;   /* +0x04 */
     char pad_0008[0x70 - 0x8];

@@ -5,6 +5,14 @@
  */
 
 #include "rebuild/game/robots/RobotBehaviorShooter.h"
+#include "rebuild/game/robots/RobotBehaviorCharger.h"
+
+struct ShooterApp {
+    char pad_0000[0x2bc];
+    unsigned char field_2bc;
+};
+
+extern "C" ShooterApp *g_brownTownApp;
 
 /* No-op virtual method taking 7 dword arguments. */
 void RobotBehaviorShooter::vfunc_05(int, int, int, int, int, int, int)
@@ -17,6 +25,13 @@ void RobotBehaviorShooter::vfunc_09(int a, float b)
     sub_0052c040(b);
 }
 
+void RobotBehaviorShooter::vfunc_11()
+{
+    sub_0055b410();
+    vfunc_17(0);
+    m_fieldA4->sub_0055ebc0(0);
+}
+
 void RobotBehaviorShooter::vfunc_13()
 {
     m_fieldA4->sub_0055ebc0(0);
@@ -24,4 +39,16 @@ void RobotBehaviorShooter::vfunc_13()
         m_field70 = 0.0f;
         vfunc_17(0);
     }
+}
+
+void RobotBehaviorShooter::vfunc_54(int)
+{
+    if (g_brownTownApp->field_2bc != 0) {
+        return;
+    }
+    if (!g_chargerFlow->IsIdle()) {
+        return;
+    }
+    typedef void (__thiscall *VFn)(RobotBehaviorShooterField4 *, int);
+    ((VFn)m_field4->m_vtable[0xc0 / 4])(m_field4, 0);
 }

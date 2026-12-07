@@ -3732,6 +3732,20 @@
       }
     },
     {
+      "address": "0x0052ad10",
+      "size": 34,
+      "symbol": "?vfunc_11@RobotBehaviorShooter@@UAEXXZ",
+      "source": "src/rebuild/game/robots/RobotBehaviorShooter.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/robots/RobotBehaviorShooter.cpp"
+    },
+    {
       "address": "0x0052ad50",
       "size": 46,
       "symbol": "?vfunc_13@RobotBehaviorShooter@@UAEXXZ",
@@ -3761,6 +3775,25 @@
         "/IDecompile/include"
       ],
       "unit": "game/robots/RobotBehaviorShooter.cpp"
+    },
+    {
+      "address": "0x0052af60",
+      "size": 58,
+      "symbol": "?vfunc_54@RobotBehaviorShooter@@UAEXH@Z",
+      "source": "src/rebuild/game/robots/RobotBehaviorShooter.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/robots/RobotBehaviorShooter.cpp",
+      "relocations": {
+        "_g_brownTownApp": "0xad9b58",
+        "_g_chargerFlow": "0xaf27a0",
+        "?IsIdle@ChargerGameFlow@@QAE_NXZ": "0x717710"
+      }
     },
     {
       "address": "0x0052c130",
