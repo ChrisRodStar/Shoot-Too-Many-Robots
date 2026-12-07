@@ -12640,6 +12640,38 @@
       }
     },
     {
+      "address": "0x0073d8a0",
+      "size": 31,
+      "symbol": "??_GNxTireFunctionDesc@@UAEPAXI@Z",
+      "source": "src/rebuild/physics/NxTireFunctionDesc.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "physics/NxTireFunctionDesc.cpp",
+      "relocations": {
+        "??_7NxTireFunctionDesc@@6B@": "0x00a0245c",
+        "??3@YAXPAX@Z": "0x00821090"
+      }
+    },
+    {
+      "address": "0x0073d8e0",
+      "size": 42,
+      "symbol": "?vfunc_01@NxTireFunctionDesc@@UAEXXZ",
+      "source": "src/rebuild/physics/NxTireFunctionDesc.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "physics/NxTireFunctionDesc.cpp"
+    },
+    {
       "address": "0x007406f0",
       "size": 11,
       "symbol": "?vfunc_02@NxShapeDesc@@UAEHXZ",
