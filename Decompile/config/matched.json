@@ -9,6 +9,55 @@
   ],
   "functions": [
     {
+      "address": "0x00401040",
+      "size": 9,
+      "symbol": "??0GSysAlloc@@QAE@XZ",
+      "source": "src/rebuild/scaleform/GSysAlloc.cpp",
+      "kind": "ctor",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "scaleform/GSysAlloc.cpp",
+      "relocations": {
+        "??_7GSysAlloc@@6B@": "0x9ce204"
+      }
+    },
+    {
+      "address": "0x00401050",
+      "size": 5,
+      "symbol": "?vfunc_04@GSysAlloc@@UAEHHHHH@Z",
+      "source": "src/rebuild/scaleform/GSysAlloc.cpp",
+      "kind": "vfunc",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "scaleform/GSysAlloc.cpp"
+    },
+    {
+      "address": "0x00401060",
+      "size": 31,
+      "symbol": "??_GGSysAlloc@@UAEPAXI@Z",
+      "source": "src/rebuild/scaleform/GSysAlloc.cpp",
+      "kind": "scalar_delete",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "scaleform/GSysAlloc.cpp",
+      "relocations": {
+        "??_7GSysAlloc@@6B@": "0x9ce204",
+        "??3@YAXPAX@Z": "0x00821090"
+      }
+    },
+    {
       "address": "0x00401110",
       "size": 27,
       "symbol": "??0GSystem@@QAE@ABUHeapDesc@GMemoryHeap@@PAVGSysAlloc@@@Z",
@@ -12388,6 +12437,34 @@
       "unit": "game/SomervilleGameApp.cpp"
     },
     {
+      "address": "0x0060a980",
+      "size": 5,
+      "symbol": "?vfunc_03@GSysAlloc@@UAE_NHHHH@Z",
+      "source": "src/rebuild/scaleform/GSysAlloc.cpp",
+      "kind": "vfunc",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "scaleform/GSysAlloc.cpp"
+    },
+    {
+      "address": "0x0060f690",
+      "size": 5,
+      "symbol": "?vfunc_05@GSysAlloc@@UAE_NHHH@Z",
+      "source": "src/rebuild/scaleform/GSysAlloc.cpp",
+      "kind": "vfunc",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "scaleform/GSysAlloc.cpp"
+    },
+    {
       "address": "0x00610330",
       "size": 4,
       "symbol": "?vfunc_48@SessionInterface@@QAEHXZ",
@@ -17255,6 +17332,20 @@
       "unit": "online/steam/SteamProfiles.cpp"
     },
     {
+      "address": "0x007ad640",
+      "size": 3,
+      "symbol": "?vfunc_10@GSysAlloc@@UAEXH@Z",
+      "source": "src/rebuild/scaleform/GSysAlloc.cpp",
+      "kind": "vfunc",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "scaleform/GSysAlloc.cpp"
+    },
+    {
       "address": "0x007ad650",
       "size": 13,
       "symbol": "?vfunc_23@SteamProfiles@@UAEXPAHH@Z",
@@ -17991,6 +18082,20 @@
       "unit": "render/FxScreenShake.cpp"
     },
     {
+      "address": "0x008a07f0",
+      "size": 3,
+      "symbol": "?vfunc_11@GSysAlloc@@UAEXHHH@Z",
+      "source": "src/rebuild/scaleform/GSysAlloc.cpp",
+      "kind": "vfunc",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "scaleform/GSysAlloc.cpp"
+    },
+    {
       "address": "0x008a1210",
       "size": 36,
       "symbol": "??_GFxListener@@UAEPAXI@Z",
@@ -18696,6 +18801,20 @@
         "??1C_LibraryGeometries@@UAE@XZ": "0x008e1b10",
         "opDelete": "0x00821090"
       }
+    },
+    {
+      "address": "0x008e5da0",
+      "size": 3,
+      "symbol": "?vfunc_06@GSysAlloc@@UAEHXZ",
+      "source": "src/rebuild/scaleform/GSysAlloc.cpp",
+      "kind": "vfunc",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "scaleform/GSysAlloc.cpp"
     },
     {
       "address": "0x008e5e30",
