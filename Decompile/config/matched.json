@@ -13355,6 +13355,47 @@
       }
     },
     {
+      "address": "0x00722450",
+      "size": 32,
+      "symbol": "??1Handleable@@UAE@XZ",
+      "source": "src/rebuild/game/Handleable.cpp",
+      "kind": "destructor",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/Handleable.cpp",
+      "relocations": {
+        "??_7Handleable@@6B@": "0xa00b14",
+        "??_7HandleableBase@@6B@": "0xa00ad4",
+        "?g_handleManager@@3PAVHandleManager@@A": "0xc0f190",
+        "?ReleaseHandle@HandleManager@@QAEXH@Z": "0x722400"
+      }
+    },
+    {
+      "address": "0x00722470",
+      "size": 52,
+      "symbol": "??_GHandleable@@UAEPAXI@Z",
+      "source": "src/rebuild/game/Handleable.cpp",
+      "kind": "scalar_delete",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/Handleable.cpp",
+      "relocations": {
+        "??_7Handleable@@6B@": "0xa00b14",
+        "??_7HandleableBase@@6B@": "0xa00ad4",
+        "?g_handleManager@@3PAVHandleManager@@A": "0xc0f190",
+        "?ReleaseHandle@HandleManager@@QAEXH@Z": "0x722400",
+        "??3@YAXPAX@Z": "0x00821090"
+      }
+    },
+    {
       "address": "0x00722db0",
       "size": 5,
       "symbol": "?vfunc_01@ControllerVibrationManager@@UAEXXZ",
