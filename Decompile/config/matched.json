@@ -6506,6 +6506,25 @@
       "unit": "render/Campfire_FxCameraController.cpp"
     },
     {
+      "address": "0x005bb1b0",
+      "size": 36,
+      "symbol": "??_GIniFileContentLoader@@UAEPAXI@Z",
+      "source": "src/rebuild/game/IniFileContentLoader.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/IniFileContentLoader.cpp",
+      "relocations": {
+        "??_7IniFileContentLoader@@6B@": "0x009ec414",
+        "??1IniFileBaseContentLoader@@UAE@XZ": "0x00763f50",
+        "??3@YAXPAX@Z": "0x00821090"
+      }
+    },
+    {
       "address": "0x005bb1e0",
       "size": 6,
       "symbol": "?vfunc_01@Campfire_FxAttachActorToObject@@UAEPBDXZ",

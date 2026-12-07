@@ -6,6 +6,10 @@
 
 #include "rebuild/game/IniFileContentLoader.h"
 
+IniFileContentLoader::~IniFileContentLoader()
+{
+}
+
 /* No-op virtual method. */
 void IniFileContentLoader::vfunc_02()
 {

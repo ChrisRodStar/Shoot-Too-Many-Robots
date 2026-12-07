@@ -6,7 +6,11 @@
  * Provenance:
  *   slot 2  vfunc_02  no-op virtual method
  */
-class IniFileContentLoader {
+struct IniFileBaseContentLoader {
+    virtual ~IniFileBaseContentLoader();
+};
+
+class IniFileContentLoader : public IniFileBaseContentLoader {
 public:
     virtual ~IniFileContentLoader();
     virtual void vfunc_01();
