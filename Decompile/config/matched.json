@@ -6519,6 +6519,40 @@
       "unit": "game/MovementState.cpp"
     },
     {
+      "address": "0x00588b70",
+      "size": 11,
+      "symbol": "?vfunc_02@TacticalStance@@UAEXH@Z",
+      "source": "src/rebuild/game/TacticalStance.cpp",
+      "kind": "vfunc",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/TacticalStance.cpp",
+      "relocations": {
+        "?EnterStance@TacticalStanceOwner@@QAEXXZ": "0x4882c0"
+      }
+    },
+    {
+      "address": "0x00588b80",
+      "size": 13,
+      "symbol": "?vfunc_03@TacticalStance@@UAE_NH@Z",
+      "source": "src/rebuild/game/TacticalStance.cpp",
+      "kind": "vfunc",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/TacticalStance.cpp",
+      "relocations": {
+        "?ExitStance@TacticalStanceOwner@@QAEXXZ": "0x488340"
+      }
+    },
+    {
       "address": "0x00588ca0",
       "size": 3,
       "symbol": "?vfunc_02@ThrownByRobot@@UAEXH@Z",
