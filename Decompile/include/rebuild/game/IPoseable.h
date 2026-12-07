@@ -11,6 +11,7 @@ extern "C" int g_iposeable_acdff0;
 
 class IPoseable {
 public:
+    virtual ~IPoseable();
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();

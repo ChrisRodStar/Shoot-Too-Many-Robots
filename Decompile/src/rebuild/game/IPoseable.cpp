@@ -6,6 +6,10 @@
 
 #include "rebuild/game/IPoseable.h"
 
+/* Virtual destructor body; the compiler also emits the scalar deleting
+ * destructor at slot 0 of the retail vtable. */
+IPoseable::~IPoseable() {}
+
 /* Returns default zero weight for poseable query. */
 float IPoseable::vfunc_08(int param1)
 {

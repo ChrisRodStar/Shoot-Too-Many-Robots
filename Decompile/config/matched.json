@@ -12019,6 +12019,24 @@
       }
     },
     {
+      "address": "0x00752030",
+      "size": 31,
+      "symbol": "??_GIPoseable@@UAEPAXI@Z",
+      "source": "src/rebuild/game/IPoseable.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/IPoseable.cpp",
+      "relocations": {
+        "??_7IPoseable@@6B@": "0x00a034dc",
+        "??3@YAXPAX@Z": "0x00821090"
+      }
+    },
+    {
       "address": "0x00752be0",
       "size": 4,
       "symbol": "?vfunc_10@Player@@QAEPAHXZ",
