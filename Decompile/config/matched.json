@@ -6600,6 +6600,34 @@
       "unit": "game/robots/ThrownByRobot.cpp"
     },
     {
+      "address": "0x00589060",
+      "size": 24,
+      "symbol": "?vfunc_03@Stunned@@UAE_NH@Z",
+      "source": "src/rebuild/game/Stunned.cpp",
+      "kind": "vfunc",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/Stunned.cpp"
+    },
+    {
+      "address": "0x005890f0",
+      "size": 24,
+      "symbol": "?vfunc_03@StunnedPostTeleport@@UAE_NH@Z",
+      "source": "src/rebuild/game/StunnedPostTeleport.cpp",
+      "kind": "vfunc",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/StunnedPostTeleport.cpp"
+    },
+    {
       "address": "0x00589130",
       "size": 3,
       "symbol": "?vfunc_02@Melee@@UAEXH@Z",
