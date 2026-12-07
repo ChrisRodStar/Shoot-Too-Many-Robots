@@ -17393,6 +17393,41 @@
       "unit": "render/FxParticleComponent.cpp"
     },
     {
+      "address": "0x0089ba70",
+      "size": 32,
+      "symbol": "?vfunc_06@FxControllerVibrationManager@@UAEIXZ",
+      "source": "src/rebuild/render/FxControllerVibrationManager.cpp",
+      "kind": "match",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/FxControllerVibrationManager.cpp",
+      "relocations": {
+        "_DAT_00af2618": "0x00af2618"
+      }
+    },
+    {
+      "address": "0x0089bcc0",
+      "size": 26,
+      "symbol": "?vfunc_02@FxControllerVibrationManager@@UAEXXZ",
+      "source": "src/rebuild/render/FxControllerVibrationManager.cpp",
+      "kind": "match",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/FxControllerVibrationManager.cpp",
+      "relocations": {
+        "?vfunc_02@ControllerVibrationManager@@QAEXXZ": "0x00722dc0",
+        "?erase@CvIntVector@@QAEXPAH0@Z": "0x00449340"
+      }
+    },
+    {
       "address": "0x0089c5f0",
       "size": 6,
       "symbol": "?vfunc_01@FxScreenShake@@UAEPBDXZ",
