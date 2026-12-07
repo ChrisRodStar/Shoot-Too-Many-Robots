@@ -3226,6 +3226,20 @@
       "unit": "game/PlayerInteractionComponent.cpp"
     },
     {
+      "address": "0x004e0910",
+      "size": 3,
+      "symbol": "?get@R_004e0910@@QAEPAU1@XZ",
+      "source": "src/rebuild/misc/unassigned_0010.cpp",
+      "kind": "getter",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0010.cpp"
+    },
+    {
       "address": "0x004e66b0",
       "size": 30,
       "symbol": "?vfunc_00@ObjectiveType@@UAEPAXI@Z",
@@ -15487,6 +15501,34 @@
       "unit": "misc/unassigned_0045.cpp"
     },
     {
+      "address": "0x00690f60",
+      "size": 4,
+      "symbol": "?get@F_00690f60@@QAEMXZ",
+      "source": "src/rebuild/misc/unassigned_0045.cpp",
+      "kind": "getter",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0045.cpp"
+    },
+    {
+      "address": "0x006946f0",
+      "size": 4,
+      "symbol": "?get@F_006946f0@@QAEMXZ",
+      "source": "src/rebuild/misc/unassigned_0045.cpp",
+      "kind": "getter",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0045.cpp"
+    },
+    {
       "address": "0x00696cc0",
       "size": 4,
       "symbol": "?get@S_00696cc0@@QAEHXZ",
@@ -16275,6 +16317,20 @@
       "unit": "misc/unassigned_0051.cpp"
     },
     {
+      "address": "0x007066f0",
+      "size": 3,
+      "symbol": "?get@R_007066f0@@QAEPAU1@XZ",
+      "source": "src/rebuild/misc/unassigned_0052.cpp",
+      "kind": "getter",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0052.cpp"
+    },
+    {
       "address": "0x00706700",
       "size": 1,
       "symbol": "?FUN_00706700@@YAXXZ",
@@ -16364,6 +16420,20 @@
       "symbol": "??0S_0070d9c0@@QAE@XZ",
       "source": "src/rebuild/misc/unassigned_0053.cpp",
       "kind": "ctor",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0053.cpp"
+    },
+    {
+      "address": "0x0070e7e0",
+      "size": 3,
+      "symbol": "?get@R_0070e7e0@@QAEPAU1@XZ",
+      "source": "src/rebuild/misc/unassigned_0053.cpp",
+      "kind": "getter",
       "flags": [
         "/O2",
         "/TP",
@@ -17814,6 +17884,20 @@
       }
     },
     {
+      "address": "0x0072ea00",
+      "size": 4,
+      "symbol": "?get@F_0072ea00@@QAEMXZ",
+      "source": "src/rebuild/misc/unassigned_0056.cpp",
+      "kind": "getter",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0056.cpp"
+    },
+    {
       "address": "0x0072eb70",
       "size": 4,
       "symbol": "?get@S_0072eb70@@QAEHXZ",
@@ -18533,6 +18617,62 @@
         "/IDecompile/include"
       ],
       "unit": "misc/unassigned_0058.cpp"
+    },
+    {
+      "address": "0x007481a0",
+      "size": 4,
+      "symbol": "?get@F_007481a0@@QAEMXZ",
+      "source": "src/rebuild/physics/PhysXScene.cpp",
+      "kind": "getter",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "physics/PhysXScene.cpp"
+    },
+    {
+      "address": "0x007481b0",
+      "size": 4,
+      "symbol": "?get@F_007481b0@@QAEMXZ",
+      "source": "src/rebuild/physics/PhysXScene.cpp",
+      "kind": "getter",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "physics/PhysXScene.cpp"
+    },
+    {
+      "address": "0x007481c0",
+      "size": 4,
+      "symbol": "?get@F_007481c0@@QAEMXZ",
+      "source": "src/rebuild/physics/PhysXScene.cpp",
+      "kind": "getter",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "physics/PhysXScene.cpp"
+    },
+    {
+      "address": "0x007481d0",
+      "size": 4,
+      "symbol": "?get@F_007481d0@@QAEMXZ",
+      "source": "src/rebuild/physics/PhysXScene.cpp",
+      "kind": "getter",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "physics/PhysXScene.cpp"
     },
     {
       "address": "0x00748290",
@@ -26824,6 +26964,20 @@
       "unit": "misc/unassigned_0075.cpp"
     },
     {
+      "address": "0x00824010",
+      "size": 3,
+      "symbol": "?get@R_00824010@@QAEPAU1@XZ",
+      "source": "src/rebuild/misc/unassigned_0076.cpp",
+      "kind": "getter",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0076.cpp"
+    },
+    {
       "address": "0x0082a1d0",
       "size": 31,
       "symbol": "??_GIFileSystem@@UAEPAXI@Z",
@@ -26913,6 +27067,20 @@
       "symbol": "?FUN_0082f2a0@@YAXXZ",
       "source": "src/rebuild/misc/unassigned_0077.cpp",
       "kind": "noop",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0077.cpp"
+    },
+    {
+      "address": "0x00831d40",
+      "size": 3,
+      "symbol": "?get@R_00831d40@@QAEPAU1@XZ",
+      "source": "src/rebuild/misc/unassigned_0077.cpp",
+      "kind": "getter",
       "flags": [
         "/O2",
         "/TP",

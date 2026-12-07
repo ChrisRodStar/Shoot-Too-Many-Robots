@@ -24,3 +24,6 @@ S_0070e7e0 *S_0070e7e0::get() { return this; }
 
 struct S_00715400 { unsigned char p[12]; int v; void set(int x); };
 void S_00715400::set(int x) { v = x; }
+
+struct R_0070e7e0 { R_0070e7e0 *get(); };
+R_0070e7e0 *R_0070e7e0::get() { return this; }

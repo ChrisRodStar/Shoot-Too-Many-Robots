@@ -16,3 +16,6 @@ S_00831d40 *S_00831d40::get() { return this; }
 
 struct S_00831d60 { unsigned char p[36]; unsigned char v; void set(unsigned char x); };
 void S_00831d60::set(unsigned char x) { v = x; }
+
+struct R_00831d40 { R_00831d40 *get(); };
+R_00831d40 *R_00831d40::get() { return this; }

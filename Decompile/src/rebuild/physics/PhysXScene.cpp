@@ -6,3 +6,12 @@
 
 struct S_00748290 { unsigned char p[76]; unsigned char v; void set(unsigned char x); };
 void S_00748290::set(unsigned char x) { v = x; }
+
+struct F_007481a0 { unsigned char p[48]; float v; float get(); };
+float F_007481a0::get() { return v; }
+struct F_007481b0 { unsigned char p[52]; float v; float get(); };
+float F_007481b0::get() { return v; }
+struct F_007481c0 { unsigned char p[56]; float v; float get(); };
+float F_007481c0::get() { return v; }
+struct F_007481d0 { unsigned char p[60]; float v; float get(); };
+float F_007481d0::get() { return v; }

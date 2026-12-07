@@ -8,3 +8,6 @@ struct S_0072eb70 { unsigned char p[4]; int v; int get(); };
 int S_0072eb70::get() { return v; }
 struct S_007329c0 { unsigned char p[8]; int v; int get(); };
 int S_007329c0::get() { return v; }
+
+struct F_0072ea00 { unsigned char p[36]; float v; float get(); };
+float F_0072ea00::get() { return v; }

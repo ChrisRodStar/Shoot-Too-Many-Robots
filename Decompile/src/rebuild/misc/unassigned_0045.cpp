@@ -15,3 +15,8 @@ struct S_00698cf0 { unsigned char p[72]; int v; int get(); };
 int S_00698cf0::get() { return v; }
 struct S_00698df0 { unsigned char p[68]; int v; int get(); };
 int S_00698df0::get() { return v; }
+
+struct F_00690f60 { unsigned char p[60]; float v; float get(); };
+float F_00690f60::get() { return v; }
+struct F_006946f0 { unsigned char p[104]; float v; float get(); };
+float F_006946f0::get() { return v; }
