@@ -11922,6 +11922,24 @@
       "unit": "game/ScreenShakeManager.cpp"
     },
     {
+      "address": "0x0074b6b0",
+      "size": 31,
+      "symbol": "??_GScreenShakeManager@@UAEPAXI@Z",
+      "source": "src/rebuild/game/ScreenShakeManager.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/ScreenShakeManager.cpp",
+      "relocations": {
+        "??_7ScreenShakeManager@@6B@": "0x00a02ff4",
+        "??3@YAXPAX@Z": "0x00821090"
+      }
+    },
+    {
       "address": "0x0074de90",
       "size": 3,
       "symbol": "?vfunc_06@AnimationComponent@@UAEXH@Z",

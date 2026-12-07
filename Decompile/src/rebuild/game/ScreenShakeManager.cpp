@@ -6,6 +6,10 @@
 
 #include "rebuild/game/ScreenShakeManager.h"
 
+/* Virtual destructor body; the compiler also emits the scalar deleting
+ * destructor at slot 0 of the retail vtable. */
+ScreenShakeManager::~ScreenShakeManager() {}
+
 /* Enables screen shake processing. */
 void ScreenShakeManager::vfunc_01()
 {

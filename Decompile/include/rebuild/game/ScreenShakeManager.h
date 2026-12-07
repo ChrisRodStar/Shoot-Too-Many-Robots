@@ -10,6 +10,7 @@
  */
 class ScreenShakeManager {
 public:
+    virtual ~ScreenShakeManager();
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
