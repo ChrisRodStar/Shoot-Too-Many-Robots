@@ -2524,6 +2524,25 @@
       }
     },
     {
+      "address": "0x004ef660",
+      "size": 36,
+      "symbol": "??_GGameComponent@@UAEPAXI@Z",
+      "source": "src/rebuild/game/GameComponent.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/GameComponent.cpp",
+      "relocations": {
+        "??_7GameComponent@@6B@": "0x009df984",
+        "??1GameComponentBase@@UAE@XZ": "0x00752ab0",
+        "??3@YAXPAX@Z": "0x00821090"
+      }
+    },
+    {
       "address": "0x004ef810",
       "size": 7,
       "symbol": "?vfunc_28@Player@@QAEMXZ",

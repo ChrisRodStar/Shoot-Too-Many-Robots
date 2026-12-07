@@ -6,6 +6,10 @@
 
 #include "rebuild/game/GameComponent.h"
 
+GameComponent::~GameComponent()
+{
+}
+
 /* Enables flag m_field_24 at +0x24. */
 void GameComponent::vfunc_04()
 {

@@ -8,7 +8,12 @@
  *   slot 16  vfunc_16  no-op virtual method taking 7 dword arguments
  *   slot 23  vfunc_23  returns constant float 0.1f
  */
-class GameComponent {
+struct GameComponentBase {
+    virtual ~GameComponentBase();
+    char m_pad[0x20];
+};
+
+class GameComponent : public GameComponentBase {
 public:
     virtual ~GameComponent();
     virtual void vfunc_01();
@@ -36,6 +41,5 @@ public:
     virtual float vfunc_23();
 
 private:
-    char pad_04[0x20];
     bool m_field_24;
 };
