@@ -12327,6 +12327,24 @@
       "unit": "game/NXU_userNotify.cpp"
     },
     {
+      "address": "0x007760e0",
+      "size": 31,
+      "symbol": "??_GNXU_userNotify@@UAEPAXI@Z",
+      "source": "src/rebuild/game/NXU_userNotify.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/NXU_userNotify.cpp",
+      "relocations": {
+        "??_7NXU_userNotify@@6B@": "0x00a068ac",
+        "??3@YAXPAX@Z": "0x00821090"
+      }
+    },
+    {
       "address": "0x00776a10",
       "size": 1,
       "symbol": "?vfunc_02@SimpleUpdateJob@@UAEXXZ",

@@ -8,6 +8,7 @@
  */
 class NXU_userNotify {
 public:
+    virtual ~NXU_userNotify();
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
