@@ -15194,6 +15194,25 @@
       "unit": "game/PCCommerceManager.cpp"
     },
     {
+      "address": "0x008fa9d0",
+      "size": 36,
+      "symbol": "??_GPCCommerceManager@@UAEPAXI@Z",
+      "source": "src/rebuild/game/PCCommerceManager.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/PCCommerceManager.cpp",
+      "relocations": {
+        "??_7PCCommerceManager@@6B@": "0x00a49ca4",
+        "??1PCCommerceManagerBase@@UAE@XZ": "0x007237d0",
+        "??3@YAXPAX@Z": "0x00821090"
+      }
+    },
+    {
       "address": "0x008faa00",
       "size": 1,
       "symbol": "?vfunc_01@SteamProfiles@@UAEXXZ",

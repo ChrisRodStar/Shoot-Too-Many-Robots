@@ -6,6 +6,10 @@
 
 #include "rebuild/game/PCCommerceManager.h"
 
+/* Virtual destructor body; the compiler also emits the scalar deleting
+ * destructor at slot 0 of the retail vtable. */
+PCCommerceManager::~PCCommerceManager() {}
+
 /* PC commerce does not support purchase checkout. */
 bool PCCommerceManager::vfunc_05(int p1, int p2, int p3, int p4)
 {

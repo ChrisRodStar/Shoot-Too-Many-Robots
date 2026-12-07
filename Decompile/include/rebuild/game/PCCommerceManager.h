@@ -1,5 +1,11 @@
 #pragma once
 
+/* Base class whose destructor (0x007237d0) runs before this one. */
+class PCCommerceManagerBase {
+public:
+    virtual ~PCCommerceManagerBase();
+};
+
 /* PCCommerceManager: PC commerce manager stub implementation.
  *
  * RTTI evidence: 20 vtable slots.
@@ -10,8 +16,9 @@
  *   slot 13  vfunc_13  returns false, taking 9 args
  *   slot 14  vfunc_14  returns false, taking 9 args
  */
-class PCCommerceManager {
+class PCCommerceManager : public PCCommerceManagerBase {
 public:
+    virtual ~PCCommerceManager();
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();
