@@ -39,6 +39,9 @@ public:
     virtual void vfunc_28();
     virtual void vfunc_29();
     virtual void vfunc_30();
-    virtual void vfunc_31();
+    virtual void vfunc_31(bool param1);
     virtual void vfunc_32();
+
+    unsigned char pad_04[0x25];                 /* +0x04..+0x28 */
+    bool field_29;                              /* +0x29 */
 };

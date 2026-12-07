@@ -26,7 +26,9 @@ public:
     virtual void vfunc_15();
     virtual void vfunc_16();
 
-    unsigned char pad_04[0x54];
+    unsigned char pad_04[0x21];                 /* +0x04..+0x24 */
+    bool field_25;                              /* +0x25 */
+    unsigned char pad_26[0x32];                 /* +0x26..+0x57 */
     float field_58;
     float field_5c;
     float field_60;

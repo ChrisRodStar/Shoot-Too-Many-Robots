@@ -10,3 +10,9 @@
 void RoomBossBaseComponent::vfunc_21(int)
 {
 }
+
+void RoomBossBaseComponent::vfunc_31(bool value)
+{
+    field_29 = value;
+}
+

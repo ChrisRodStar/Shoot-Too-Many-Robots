@@ -5265,6 +5265,23 @@
       }
     },
     {
+      "address": "0x0057f090",
+      "size": 6,
+      "symbol": "?vfunc_15@ChangeLevelEventComponent@@UAEXXZ",
+      "source": "src/rebuild/game/ChangeLevelEventComponent.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/ChangeLevelEventComponent.cpp",
+      "relocations": {
+        "@RoomBossCoordinatorVfunc15@4": "0x00760ac0"
+      }
+    },
+    {
       "address": "0x0057f0a0",
       "size": 16,
       "symbol": "?vfunc_16@ChangeLevelEventComponent@@UAEXXZ",
@@ -7841,6 +7858,20 @@
       "relocations": {
         "?spawnSolFile@Campfire_FxSpawnSolFile@@QAEXXZ": "0x005c19a0"
       }
+    },
+    {
+      "address": "0x005c5910",
+      "size": 10,
+      "symbol": "?vfunc_31@RoomBossBaseComponent@@UAEX_N@Z",
+      "source": "src/rebuild/game/RoomBossBaseComponent.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/RoomBossBaseComponent.cpp"
     },
     {
       "address": "0x005c5a20",
@@ -12760,6 +12791,20 @@
         "/IDecompile/include"
       ],
       "unit": "game/RoomBossCoordinator.cpp"
+    },
+    {
+      "address": "0x00760ad0",
+      "size": 5,
+      "symbol": "?vfunc_08@ChangeLevelEventComponent@@UAEXXZ",
+      "source": "src/rebuild/game/ChangeLevelEventComponent.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/ChangeLevelEventComponent.cpp"
     },
     {
       "address": "0x00763410",
