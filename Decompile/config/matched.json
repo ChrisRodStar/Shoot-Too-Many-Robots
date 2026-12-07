@@ -15205,6 +15205,42 @@
       "unit": "game/SimpleUpdateJob.cpp"
     },
     {
+      "address": "0x0077b9f0",
+      "size": 31,
+      "symbol": "??_GUserEntityReportCallback@@UAEPAXI@Z",
+      "source": "src/rebuild/game/UserEntityReportCallback.cpp",
+      "kind": "scalar_delete",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/UserEntityReportCallback.cpp",
+      "relocations": {
+        "??_7UserEntityReportCallback@@6B@": "0xa06ce8",
+        "??3@YAXPAX@Z": "0x00821090"
+      }
+    },
+    {
+      "address": "0x0077ba10",
+      "size": 31,
+      "symbol": "??_GSweepCallback@@UAEPAXI@Z",
+      "source": "src/rebuild/game/SweepCallback.cpp",
+      "kind": "scalar_delete",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/SweepCallback.cpp",
+      "relocations": {
+        "??_7SweepCallback@@6B@": "0xa06cf4",
+        "??3@YAXPAX@Z": "0x00821090"
+      }
+    },
+    {
       "address": "0x0077c100",
       "size": 31,
       "symbol": "??_GNxUserContactReport@@UAEPAXI@Z",
@@ -17188,6 +17224,24 @@
       }
     },
     {
+      "address": "0x0083d710",
+      "size": 31,
+      "symbol": "??_GBasicLogger@@UAEPAXI@Z",
+      "source": "src/rebuild/platform/BasicLogger.cpp",
+      "kind": "scalar_delete",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "platform/BasicLogger.cpp",
+      "relocations": {
+        "??_7BasicLogger@@6B@": "0xa1fbb0",
+        "??3@YAXPAX@Z": "0x00821090"
+      }
+    },
+    {
       "address": "0x0083dc37",
       "size": 5,
       "symbol": "??4_Init_locks@std@@QAEAAV01@ABV01@@Z",
@@ -17745,6 +17799,24 @@
       "unit": "physics/NxBoxForceFieldShapeDesc.cpp",
       "relocations": {
         "?checkValid@NxBoxForceFieldShapeDesc@@QAEIXZ": "0x008c8130"
+      }
+    },
+    {
+      "address": "0x008c81a0",
+      "size": 31,
+      "symbol": "??_GNxForceFieldShapeDesc@@UAEPAXI@Z",
+      "source": "src/rebuild/physics/NxForceFieldShapeDesc.cpp",
+      "kind": "scalar_delete",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "physics/NxForceFieldShapeDesc.cpp",
+      "relocations": {
+        "??_7NxForceFieldShapeDesc@@6B@": "0xa41ca4",
+        "??3@YAXPAX@Z": "0x00821090"
       }
     },
     {
