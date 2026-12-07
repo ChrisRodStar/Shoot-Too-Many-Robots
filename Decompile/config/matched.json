@@ -10818,6 +10818,25 @@
       }
     },
     {
+      "address": "0x005d2760",
+      "size": 36,
+      "symbol": "??_GTexture2d@@UAEPAXI@Z",
+      "source": "src/rebuild/game/Texture2d.cpp",
+      "kind": "scalar_delete",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/Texture2d.cpp",
+      "relocations": {
+        "??_7Texture2d@@6B@": "0x9eec34",
+        "??1Texture2dBase@@UAE@XZ": "0x005d26d0",
+        "??3@YAXPAX@Z": "0x00821090"
+      }
+    },
+    {
       "address": "0x005d27b0",
       "size": 4,
       "symbol": "?vfunc_06@Texture3d@@UAEHXZ",
@@ -14037,6 +14056,25 @@
       }
     },
     {
+      "address": "0x0072f690",
+      "size": 36,
+      "symbol": "??_GMouseDevice@@UAEPAXI@Z",
+      "source": "src/rebuild/game/MouseDevice.cpp",
+      "kind": "scalar_delete",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/MouseDevice.cpp",
+      "relocations": {
+        "??_7MouseDevice@@6B@": "0xa012a0",
+        "??1MouseDeviceBase@@UAE@XZ": "0x0072f3b0",
+        "??3@YAXPAX@Z": "0x00821090"
+      }
+    },
+    {
       "address": "0x00732670",
       "size": 31,
       "symbol": "??_GNxUserOutputStream@@UAEPAXI@Z",
@@ -14977,6 +15015,25 @@
       "unit": "game/IniFileContentLoader.cpp"
     },
     {
+      "address": "0x007648b0",
+      "size": 36,
+      "symbol": "??_GDepthStencilSurface@@UAEPAXI@Z",
+      "source": "src/rebuild/render/DepthStencilSurface.cpp",
+      "kind": "scalar_delete",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/DepthStencilSurface.cpp",
+      "relocations": {
+        "??_7DepthStencilSurface@@6B@": "0xa05784",
+        "??1DepthStencilSurfaceBase@@UAE@XZ": "0x005d26d0",
+        "??3@YAXPAX@Z": "0x00821090"
+      }
+    },
+    {
       "address": "0x00764b70",
       "size": 30,
       "symbol": "?vfunc_02@BaseGraphicsObject@@UAEPAXI@Z",
@@ -15007,6 +15064,25 @@
         "/IDecompile/include"
       ],
       "unit": "game/RenderDevice.cpp"
+    },
+    {
+      "address": "0x007689e0",
+      "size": 36,
+      "symbol": "??_GRenderTarget2D@@UAEPAXI@Z",
+      "source": "src/rebuild/game/RenderTarget2D.cpp",
+      "kind": "scalar_delete",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/RenderTarget2D.cpp",
+      "relocations": {
+        "??_7RenderTarget2D@@6B@": "0xa05df4",
+        "??1RenderTarget2DBase@@UAE@XZ": "0x005d26d0",
+        "??3@YAXPAX@Z": "0x00821090"
+      }
     },
     {
       "address": "0x007699f0",
@@ -17388,6 +17464,25 @@
       "unit": "render/FxScreenShake.cpp"
     },
     {
+      "address": "0x008a1210",
+      "size": 36,
+      "symbol": "??_GFxListener@@UAEPAXI@Z",
+      "source": "src/rebuild/render/FxListener.cpp",
+      "kind": "scalar_delete",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/FxListener.cpp",
+      "relocations": {
+        "??_7FxListener@@6B@": "0xa3f7d0",
+        "??1FxListenerBase@@UAE@XZ": "0x00792300",
+        "??3@YAXPAX@Z": "0x00821090"
+      }
+    },
+    {
       "address": "0x008a1920",
       "size": 6,
       "symbol": "?vfunc_01@FxControllerVibration@@UAEPBDXZ",
@@ -19067,6 +19162,25 @@
       "relocations": {
         "?IsLocal@SteamProfileSlot@@QAE_NXZ": "0x00714d30",
         "?IsAvailable@SteamProfileSlot@@QAE_NXZ": "0x00715160"
+      }
+    },
+    {
+      "address": "0x008feb50",
+      "size": 36,
+      "symbol": "??_GLightControlComponent@@UAEPAXI@Z",
+      "source": "src/rebuild/game/LightControlComponent.cpp",
+      "kind": "scalar_delete",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/LightControlComponent.cpp",
+      "relocations": {
+        "??_7LightControlComponent@@6B@": "0xa4a19c",
+        "??1LightControlComponentBase@@UAE@XZ": "0x00752ab0",
+        "??3@YAXPAX@Z": "0x00821090"
       }
     },
     {
