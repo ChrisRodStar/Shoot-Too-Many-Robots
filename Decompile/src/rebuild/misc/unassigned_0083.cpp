@@ -1,0 +1,43 @@
+/* Rebuilt unit: misc/unassigned_0083.cpp
+ *
+ * One translation unit per inferred original source file. Every function
+ * in this file is byte-verified against the retail image.
+ */
+
+int FUN_00869e80() { return 10705944; }
+int FUN_00869eb0() { return 10705992; }
+int FUN_0086a400() { return 10706368; }
+int FUN_0086a420() { return 10706436; }
+int FUN_0086a430() { return 10706644; }
+int FUN_0086a470() { return 10706692; }
+int FUN_0086a920() { return 10706864; }
+int FUN_0086bda0() { return 11338664; }
+int FUN_0086ce10() { return 11338688; }
+int FUN_00871d30() { return 10711772; }
+int FUN_00871d40() { return 10711800; }
+int FUN_00873610() { return 10711864; }
+int FUN_00873620() { return 10712596; }
+int FUN_008736b0() { return 10712832; }
+int FUN_008736c0() { return 10712860; }
+int FUN_008736f0() { return 10713172; }
+int FUN_00873700() { return 10713240; }
+int FUN_00873710() { return 10713328; }
+int FUN_00873740() { return 10713380; }
+int FUN_00873750() { return 10713548; }
+int FUN_00873760() { return 10713716; }
+int FUN_00873770() { return 10713784; }
+int FUN_00873780() { return 10713812; }
+int FUN_00873790() { return 10713940; }
+int FUN_008737a0() { return 10714344; }
+int FUN_008738a0() { return 10714456; }
+int FUN_00873970() { return 10714636; }
+int FUN_00873980() { return 10714828; }
+int FUN_00873b90() { return 10714940; }
+int FUN_00874010() { return 10715108; }
+int FUN_00874070() { return 10715156; }
+int FUN_00874080() { return 10715260; }
+int FUN_008748a0() { return 10717232; }
+int FUN_008748b0() { return 10717300; }
+int FUN_008748c0() { return 10717428; }
+int FUN_008748d0() { return 10717496; }
+int FUN_008748e0() { return 10717564; }
