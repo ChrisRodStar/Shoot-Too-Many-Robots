@@ -2112,6 +2112,43 @@
       }
     },
     {
+      "address": "0x0049ca20",
+      "size": 12,
+      "symbol": "?vfunc_12@GameMode@@UAEXXZ",
+      "source": "src/rebuild/game/GameMode.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/GameMode.cpp",
+      "relocations": {
+        "_g_game": "0x00ad9b58",
+        "@GameUpdate@4": "0x0043ff90"
+      }
+    },
+    {
+      "address": "0x0049ca30",
+      "size": 28,
+      "symbol": "?vfunc_11@GameMode@@UAEXXZ",
+      "source": "src/rebuild/game/GameMode.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/GameMode.cpp",
+      "relocations": {
+        "_g_gameObj": "0x00af27a0",
+        "@GameObjCheck@4": "0x00717710",
+        "_g_game": "0x00ad9b58"
+      }
+    },
+    {
       "address": "0x0049e7d0",
       "size": 6,
       "symbol": "?vfunc_09@GameMode@@UAEHXZ",
