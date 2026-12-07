@@ -11798,6 +11798,23 @@
       }
     },
     {
+      "address": "0x0073d860",
+      "size": 44,
+      "symbol": "?vfunc_01@NxHeightFieldShapeDesc@@UAEXXZ",
+      "source": "src/rebuild/physics/NxHeightFieldShapeDesc.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "physics/NxHeightFieldShapeDesc.cpp",
+      "relocations": {
+        "?vfunc_01@NxShapeDesc@@UAEXXZ": "0x0073d6b0"
+      }
+    },
+    {
       "address": "0x007406f0",
       "size": 11,
       "symbol": "?vfunc_02@NxShapeDesc@@UAEHXZ",

@@ -13,4 +13,7 @@ public:
     virtual int vfunc_02();
 
     unsigned int checkValid();
+
+private:
+    unsigned char m_layout[0x68]; /* +0x04 .. +0x6b, proven by derived resets */
 };
