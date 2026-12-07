@@ -3058,6 +3058,34 @@
       "unit": "game/GameComponent.cpp"
     },
     {
+      "address": "0x004e0450",
+      "size": 5,
+      "symbol": "?set@S_004e0450@@QAEXXZ",
+      "source": "src/rebuild/game/PlayerInteractionComponent.cpp",
+      "kind": "setter",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/PlayerInteractionComponent.cpp"
+    },
+    {
+      "address": "0x004e0460",
+      "size": 5,
+      "symbol": "?set@S_004e0460@@QAEXXZ",
+      "source": "src/rebuild/game/PlayerInteractionComponent.cpp",
+      "kind": "setter",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/PlayerInteractionComponent.cpp"
+    },
+    {
       "address": "0x004e66b0",
       "size": 30,
       "symbol": "?vfunc_00@ObjectiveType@@UAEPAXI@Z",
@@ -7659,11 +7687,39 @@
       "unit": "misc/unassigned_0023.cpp"
     },
     {
+      "address": "0x0059cc40",
+      "size": 10,
+      "symbol": "?set@S_0059cc40@@QAEXH@Z",
+      "source": "src/rebuild/misc/unassigned_0023.cpp",
+      "kind": "setter",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0023.cpp"
+    },
+    {
       "address": "0x0059d040",
       "size": 4,
       "symbol": "?get@S_0059d040@@QAEHXZ",
       "source": "src/rebuild/misc/unassigned_0023.cpp",
       "kind": "getter",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0023.cpp"
+    },
+    {
+      "address": "0x0059d050",
+      "size": 10,
+      "symbol": "?set@S_0059d050@@QAEXH@Z",
+      "source": "src/rebuild/misc/unassigned_0023.cpp",
+      "kind": "setter",
       "flags": [
         "/O2",
         "/TP",
@@ -7706,6 +7762,34 @@
       "symbol": "?get@S_0059d940@@QAEHXZ",
       "source": "src/rebuild/misc/unassigned_0023.cpp",
       "kind": "getter",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0023.cpp"
+    },
+    {
+      "address": "0x0059d950",
+      "size": 10,
+      "symbol": "?set@S_0059d950@@QAEXH@Z",
+      "source": "src/rebuild/misc/unassigned_0023.cpp",
+      "kind": "setter",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0023.cpp"
+    },
+    {
+      "address": "0x0059d960",
+      "size": 10,
+      "symbol": "?set@S_0059d960@@QAEXH@Z",
+      "source": "src/rebuild/misc/unassigned_0023.cpp",
+      "kind": "setter",
       "flags": [
         "/O2",
         "/TP",
@@ -7882,6 +7966,34 @@
         "??1ProgrammerLightControlComponentBase@@UAE@XZ": "0x00752ab0",
         "??3@YAXPAX@Z": "0x00821090"
       }
+    },
+    {
+      "address": "0x005a4c30",
+      "size": 5,
+      "symbol": "?set@S_005a4c30@@QAEXXZ",
+      "source": "src/rebuild/game/TutorialPopupComponent.cpp",
+      "kind": "setter",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/TutorialPopupComponent.cpp"
+    },
+    {
+      "address": "0x005a4c40",
+      "size": 5,
+      "symbol": "?set@S_005a4c40@@QAEXXZ",
+      "source": "src/rebuild/game/TutorialPopupComponent.cpp",
+      "kind": "setter",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/TutorialPopupComponent.cpp"
     },
     {
       "address": "0x005a9b20",
@@ -13771,6 +13883,20 @@
       "unit": "misc/unassigned_0037.cpp"
     },
     {
+      "address": "0x00637770",
+      "size": 5,
+      "symbol": "?set@S_00637770@@QAEXXZ",
+      "source": "src/rebuild/misc/unassigned_0038.cpp",
+      "kind": "setter",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0038.cpp"
+    },
+    {
       "address": "0x006377a0",
       "size": 4,
       "symbol": "?get@S_006377a0@@QAEHXZ",
@@ -14130,6 +14256,34 @@
       "symbol": "?get@S_0063d310@@QAEEXZ",
       "source": "src/rebuild/misc/unassigned_0038.cpp",
       "kind": "getter",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0038.cpp"
+    },
+    {
+      "address": "0x0063f700",
+      "size": 10,
+      "symbol": "?set@S_0063f700@@QAEXH@Z",
+      "source": "src/rebuild/misc/unassigned_0038.cpp",
+      "kind": "setter",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0038.cpp"
+    },
+    {
+      "address": "0x00640ac0",
+      "size": 5,
+      "symbol": "?set@S_00640ac0@@QAEXXZ",
+      "source": "src/rebuild/misc/unassigned_0038.cpp",
+      "kind": "setter",
       "flags": [
         "/O2",
         "/TP",
@@ -15589,6 +15743,34 @@
         "/IDecompile/include"
       ],
       "unit": "platform/ControllerVibrationManager.cpp"
+    },
+    {
+      "address": "0x00722e00",
+      "size": 5,
+      "symbol": "?set@S_00722e00@@QAEXXZ",
+      "source": "src/rebuild/game/SomervilleFxScreenShakeManager.cpp",
+      "kind": "setter",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/SomervilleFxScreenShakeManager.cpp"
+    },
+    {
+      "address": "0x00722e10",
+      "size": 5,
+      "symbol": "?set@S_00722e10@@QAEXXZ",
+      "source": "src/rebuild/game/SomervilleFxScreenShakeManager.cpp",
+      "kind": "setter",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/SomervilleFxScreenShakeManager.cpp"
     },
     {
       "address": "0x00722e30",
@@ -17629,6 +17811,20 @@
         "??1BaseListener@@UAE@XZ": "0x00792300",
         "opDelete": "0x00821090"
       }
+    },
+    {
+      "address": "0x00791120",
+      "size": 10,
+      "symbol": "?set@S_00791120@@QAEXH@Z",
+      "source": "src/rebuild/game/PlayerInteractionComponent.cpp",
+      "kind": "setter",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/PlayerInteractionComponent.cpp"
     },
     {
       "address": "0x00791a40",
@@ -27921,6 +28117,20 @@
       "unit": "render/FxLightControl.cpp"
     },
     {
+      "address": "0x0089caa0",
+      "size": 5,
+      "symbol": "?set@S_0089caa0@@QAEXXZ",
+      "source": "src/rebuild/render/FxLightControl.cpp",
+      "kind": "setter",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/FxLightControl.cpp"
+    },
+    {
       "address": "0x0089cab0",
       "size": 5,
       "symbol": "?FUN_0089cab0@@YG_NHH@Z",
@@ -27940,6 +28150,20 @@
       "symbol": "?FUN_0089cac0@@YAXXZ",
       "source": "src/rebuild/render/FxLightControl.cpp",
       "kind": "noop",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/FxLightControl.cpp"
+    },
+    {
+      "address": "0x0089cad0",
+      "size": 10,
+      "symbol": "?set@S_0089cad0@@QAEXE@Z",
+      "source": "src/rebuild/render/FxLightControl.cpp",
+      "kind": "setter",
       "flags": [
         "/O2",
         "/TP",

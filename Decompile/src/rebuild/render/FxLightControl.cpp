@@ -14,3 +14,8 @@ void __stdcall FUN_0089caf0(int) {}
 void __stdcall FUN_0089cb00(int) {}
 struct S_0089ce90 { unsigned char p[101]; unsigned char v; unsigned char get(); };
 unsigned char S_0089ce90::get() { return v; }
+
+struct S_0089caa0 { unsigned char p[101]; unsigned char v; void set(); };
+void S_0089caa0::set() { v = 1; }
+struct S_0089cad0 { unsigned char p[100]; unsigned char v; void set(unsigned char x); };
+void S_0089cad0::set(unsigned char x) { v = x; }

@@ -15,3 +15,12 @@ struct S_0059d930 { unsigned char p[100]; unsigned char v; unsigned char get(); 
 unsigned char S_0059d930::get() { return v; }
 struct S_0059d940 { unsigned char p[84]; int v; int get(); };
 int S_0059d940::get() { return v; }
+
+struct S_0059cc40 { unsigned char p[4]; int v; void set(int x); };
+void S_0059cc40::set(int x) { v = x; }
+struct S_0059d050 { unsigned char p[4]; int v; void set(int x); };
+void S_0059d050::set(int x) { v = x; }
+struct S_0059d950 { unsigned char p[76]; int v; void set(int x); };
+void S_0059d950::set(int x) { v = x; }
+struct S_0059d960 { unsigned char p[80]; int v; void set(int x); };
+void S_0059d960::set(int x) { v = x; }

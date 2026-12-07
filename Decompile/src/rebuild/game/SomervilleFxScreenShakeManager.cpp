@@ -1,0 +1,10 @@
+/* Rebuilt unit: game/SomervilleFxScreenShakeManager.cpp
+ *
+ * One translation unit per inferred original source file. Every function
+ * in this file is byte-verified against the retail image.
+ */
+
+struct S_00722e00 { unsigned char p[5]; unsigned char v; void set(); };
+void S_00722e00::set() { v = 0; }
+struct S_00722e10 { unsigned char p[5]; unsigned char v; void set(); };
+void S_00722e10::set() { v = 1; }
