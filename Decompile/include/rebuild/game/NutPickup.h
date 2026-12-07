@@ -36,4 +36,14 @@ public:
     virtual void vfunc_25();
     virtual void vfunc_26();
     virtual int vfunc_27(int param1);
+
+    /* Recovered member: forwards a resolved player pointer to the target-player
+     * handler. Evidence: bank_0021 FUN_00580f20 reads this+0x68 and this+0x4,
+     * matching the NutPickup receiver. */
+    void ClientSetTargetPlayer(int index);
+    void FUN_00580f20(void *player);
+
+    /* First data member, read at this+0x4 by ClientSetTargetPlayer.
+     * Concrete type (PlayerCallees) is local to the unit. */
+    void *m_field4;
 };

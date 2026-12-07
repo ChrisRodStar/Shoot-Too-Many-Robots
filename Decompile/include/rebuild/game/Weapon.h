@@ -20,7 +20,7 @@ public:
     virtual void vfunc_09();
     virtual void vfunc_10();
     virtual void vfunc_11();
-    virtual void vfunc_12();
+    virtual void vfunc_12(short id);
     virtual void vfunc_13();
     virtual void vfunc_14();
     virtual void vfunc_15();
@@ -32,4 +32,6 @@ public:
     virtual void vfunc_21();
     virtual void vfunc_22();
     virtual void vfunc_23();
+
+    void ClientFire(int value, int mode);
 };

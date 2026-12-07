@@ -5441,6 +5441,20 @@
       }
     },
     {
+      "address": "0x00580fa0",
+      "size": 44,
+      "symbol": "?ClientSetTargetPlayer@NutPickup@@QAEXH@Z",
+      "source": "src/rebuild/game/NutPickup.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/NutPickup.cpp"
+    },
+    {
       "address": "0x005818a0",
       "size": 8,
       "symbol": "?vfunc_27@NutPickup@@UAEHH@Z",
@@ -5754,6 +5768,43 @@
       "relocations": {
         "??1MovementStateManager@@UAE@XZ": "0x0058a930",
         "opDelete": "0x00821090"
+      }
+    },
+    {
+      "address": "0x0058ccb0",
+      "size": 38,
+      "symbol": "?vfunc_12@Weapon@@UAEXF@Z",
+      "source": "src/rebuild/game/Weapon.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/Weapon.cpp",
+      "relocations": {
+        "_g_ae1cd0": "0x00ae1cd0",
+        "?FUN_0058c540@WeaponV12Helpers@@QAEPAXXZ": "0x0058c540"
+      }
+    },
+    {
+      "address": "0x00590a20",
+      "size": 39,
+      "symbol": "?ClientFire@Weapon@@QAEXHH@Z",
+      "source": "src/rebuild/game/Weapon.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/Weapon.cpp",
+      "relocations": {
+        "_ToFloat_75e2d0": "0x0075e2d0",
+        "?FUN_0058b8c0@WeaponFireHelpers@@QAEXM@Z": "0x0058b8c0",
+        "?FUN_00590670@WeaponFireHelpers@@QAEXH@Z": "0x00590670"
       }
     },
     {
