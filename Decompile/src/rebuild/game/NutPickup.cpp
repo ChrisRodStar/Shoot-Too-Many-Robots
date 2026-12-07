@@ -6,6 +6,13 @@
 
 #include "rebuild/game/NutPickup.h"
 
+extern "C" void __fastcall PickupVfunc07(void *self);
+
+void NutPickup::vfunc_07()
+{
+    PickupVfunc07(this);
+}
+
 /* Returns constant 0xf. */
 int NutPickup::vfunc_27(int)
 {

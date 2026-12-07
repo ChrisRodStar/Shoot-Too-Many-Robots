@@ -6,6 +6,13 @@
 
 #include "rebuild/game/RoomBossTurretComponent.h"
 
+extern "C" void __fastcall RoomBossBaseVfunc07(void *self);
+
+void RoomBossTurretComponent::vfunc_07()
+{
+    RoomBossBaseVfunc07(this);
+}
+
 /* No-op virtual method taking one int parameter. */
 void RoomBossTurretComponent::vfunc_27(int)
 {

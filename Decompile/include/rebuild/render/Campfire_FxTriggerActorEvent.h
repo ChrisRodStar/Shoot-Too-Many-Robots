@@ -33,4 +33,6 @@ public:
     virtual void vfunc_12(int param1);
     virtual void vfunc_13();
     virtual void vfunc_14();
+
+    void ClientActivate();
 };

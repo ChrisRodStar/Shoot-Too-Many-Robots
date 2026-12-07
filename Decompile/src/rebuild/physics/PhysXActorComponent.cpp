@@ -7,6 +7,12 @@
 #include "rebuild/physics/PhysXActorComponent.h"
 
 extern "C" int checkComponentLimit(void *self, int limit);
+extern "C" void __fastcall PhysXActorComponentInit(void *self);
+
+void PhysXActorComponent::vfunc_01()
+{
+    PhysXActorComponentInit(this);
+}
 
 /* Checks component limit against 0xfa. */
 int PhysXActorComponent::vfunc_03()

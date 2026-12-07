@@ -6,6 +6,13 @@
 
 #include "rebuild/render/Campfire_FxTriggerActorEvent.h"
 
+extern "C" void __fastcall CampfireTriggerActorActivate(void *self);
+
+void Campfire_FxTriggerActorEvent::ClientActivate()
+{
+    CampfireTriggerActorActivate(this);
+}
+
 /* Returns the FX node type name. */
 const char *Campfire_FxTriggerActorEvent::vfunc_01()
 {
