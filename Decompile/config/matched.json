@@ -2817,6 +2817,25 @@
       }
     },
     {
+      "address": "0x004db410",
+      "size": 36,
+      "symbol": "??_GGUIScreen_ModalUpsell@@UAEPAXI@Z",
+      "source": "src/rebuild/game/ui/GUIScreen_ModalUpsell.cpp",
+      "kind": "scalar_delete",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/ui/GUIScreen_ModalUpsell.cpp",
+      "relocations": {
+        "??_7GUIScreen_ModalUpsell@@6B@": "0x9de664",
+        "??1GUIScreenBase@@UAE@XZ": "0x44b750",
+        "??3@YAXPAX@Z": "0x00821090"
+      }
+    },
+    {
       "address": "0x004deda0",
       "size": 5,
       "symbol": "?vfunc_04@GameComponent@@UAEXXZ",
