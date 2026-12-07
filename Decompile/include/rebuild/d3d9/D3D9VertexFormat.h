@@ -96,6 +96,7 @@ struct D3D9VertexFormatIface
     virtual int V2c();   /* +0x2c */
 
     int Compute(unsigned int a, unsigned int b, unsigned int *out);
+    int ReleaseRange(unsigned int a, int flag);
 };
 
 /* Allocation interface at this+0xa4: slots 0..11 used by vfunc_56..67. */

@@ -4432,6 +4432,43 @@
       }
     },
     {
+      "address": "0x0055d5d0",
+      "size": 27,
+      "symbol": "?vfunc_106@StationaryRobot@@UAEXXZ",
+      "source": "src/rebuild/game/robots/StationaryRobot.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/robots/StationaryRobot.cpp",
+      "relocations": {
+        "_g_stationaryCheckObj": "0x00af27a0",
+        "@StationaryGlobalCheck@4": "0x00717710"
+      }
+    },
+    {
+      "address": "0x0055d630",
+      "size": 32,
+      "symbol": "?vfunc_38@StationaryRobot@@UAEXXZ",
+      "source": "src/rebuild/game/robots/StationaryRobot.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/robots/StationaryRobot.cpp",
+      "relocations": {
+        "_g_stationaryCheckObj": "0x00af27a0",
+        "@StationaryGlobalCheck@4": "0x00717710",
+        "@StationaryCallB@4": "0x005691e0"
+      }
+    },
+    {
       "address": "0x0055d650",
       "size": 3,
       "symbol": "?vfunc_63@StationaryRobot@@UAEXHH@Z",
@@ -4444,6 +4481,25 @@
         "/IDecompile/include"
       ],
       "unit": "game/robots/StationaryRobot.cpp"
+    },
+    {
+      "address": "0x0055d7e0",
+      "size": 31,
+      "symbol": "?vfunc_133@StationaryRobot@@UAEXXZ",
+      "source": "src/rebuild/game/robots/StationaryRobot.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/robots/StationaryRobot.cpp",
+      "relocations": {
+        "_g_stationaryCheckObj": "0x00af27a0",
+        "@StationaryGlobalCheck@4": "0x00717710",
+        "@StationaryCallA@4": "0x00561650"
+      }
     },
     {
       "address": "0x005607d0",
@@ -9551,6 +9607,23 @@
       }
     },
     {
+      "address": "0x005d3980",
+      "size": 18,
+      "symbol": "?vfunc_12@D3D9VertexFormat@@UAEHI@Z",
+      "source": "src/rebuild/d3d9/D3D9VertexFormat.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "d3d9/D3D9VertexFormat.cpp",
+      "relocations": {
+        "?ReleaseRange@D3D9VertexFormatIface@@QAEHIH@Z": "0x005e0ce0"
+      }
+    },
+    {
       "address": "0x005d39a0",
       "size": 34,
       "symbol": "?vfunc_08@D3D9VertexFormat@@UAEHXZ",
@@ -9568,6 +9641,20 @@
       "address": "0x005d39d0",
       "size": 76,
       "symbol": "?vfunc_09@D3D9VertexFormat@@UAEHXZ",
+      "source": "src/rebuild/d3d9/D3D9VertexFormat.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "d3d9/D3D9VertexFormat.cpp"
+    },
+    {
+      "address": "0x005d3b00",
+      "size": 21,
+      "symbol": "?vfunc_36@D3D9VertexFormat@@UAEHXZ",
       "source": "src/rebuild/d3d9/D3D9VertexFormat.cpp",
       "kind": "function",
       "flags": [

@@ -131,7 +131,7 @@ int D3D9VertexFormat::vfunc_11()
 
 int D3D9VertexFormat::vfunc_12(unsigned int a)
 {
-    return 0;
+    return m_pIface->ReleaseRange(a, 1);
 }
 
 void D3D9VertexFormat::vfunc_35()
@@ -153,7 +153,9 @@ void D3D9VertexFormat::vfunc_68(unsigned char flags)
 
 int D3D9VertexFormat::vfunc_36()
 {
-    return 0;
+    SYSTEM_INFO info;
+    GetSystemInfo(&info);
+    return (int)info.dwPageSize;
 }
 
 void *D3D9VertexFormat::vfunc_37(unsigned int a)

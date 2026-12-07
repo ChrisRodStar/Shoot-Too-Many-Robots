@@ -17,6 +17,15 @@ struct StationaryOwner {
 };
 
 extern "C" void __fastcall StationaryBaseCall(StationaryRobot *self);
+extern "C" bool __fastcall StationaryGlobalCheck(void *obj);
+extern "C" void *g_stationaryCheckObj;           /* 0x00af27a0 */
+extern "C" void __fastcall StationaryCallA(StationaryRobot *self);
+extern "C" void __fastcall StationaryCallB(StationaryRobot *self);
+
+struct StationaryState {
+    unsigned char m_pad[8];
+    int m_state;                                /* +0x008 */
+};
 
 void StationaryRobot::vfunc_19()
 {
@@ -25,6 +34,34 @@ void StationaryRobot::vfunc_19()
     if (target) {
         target->m_field_60 = 1;
     }
+}
+
+void StationaryRobot::vfunc_106()
+{
+    if (StationaryGlobalCheck(g_stationaryCheckObj)) {
+        m_unknown_370 = 1;
+    }
+}
+
+void StationaryRobot::vfunc_133()
+{
+    StationaryCallA(this);
+    StationaryGlobalCheck(g_stationaryCheckObj);
+    m_unknown_2ac = 0;
+}
+
+void StationaryRobot::vfunc_38()
+{
+    StationaryCallB(this);
+    if (StationaryGlobalCheck(g_stationaryCheckObj)) {
+        m_unknown_370 = 0;
+    }
+}
+
+int StationaryRobot::vfunc_116()
+{
+    int state = ((StationaryState *)m_unknown_280)->m_state;
+    return state == 3 || state == 4 || state == 8;
 }
 
 /* No-op virtual method taking 2 int arguments. */

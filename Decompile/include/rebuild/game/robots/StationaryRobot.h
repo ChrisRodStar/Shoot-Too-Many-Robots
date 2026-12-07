@@ -124,7 +124,7 @@ public:
     virtual void vfunc_113();
     virtual void vfunc_114();
     virtual void vfunc_115();
-    virtual void vfunc_116();
+    virtual int vfunc_116();
     virtual void vfunc_117();
     virtual void vfunc_118();
     virtual void vfunc_119();
@@ -145,4 +145,10 @@ public:
     virtual void vfunc_134();
 
     void *m_unknown_004;                        /* +0x004 */
+    unsigned char m_pad_008[0x278];             /* +0x008..+0x27f */
+    void *m_unknown_280;                        /* +0x280 */
+    unsigned char m_pad_284[0x28];              /* +0x284..+0x2ab */
+    int m_unknown_2ac;                          /* +0x2ac */
+    unsigned char m_pad_2b0[0xc0];              /* +0x2b0..+0x36f */
+    unsigned char m_unknown_370;                /* +0x370 */
 };
