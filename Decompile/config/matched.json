@@ -12955,6 +12955,24 @@
       }
     },
     {
+      "address": "0x007407e0",
+      "size": 31,
+      "symbol": "??_GNxShapeDesc@@UAEPAXI@Z",
+      "source": "src/rebuild/physics/NxShapeDesc.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "physics/NxShapeDesc.cpp",
+      "relocations": {
+        "??_7NxShapeDesc@@6B@": "0xa0244c",
+        "??3@YAXPAX@Z": "0x00821090"
+      }
+    },
+    {
       "address": "0x00740a60",
       "size": 11,
       "symbol": "?vfunc_02@NxSphereShapeDesc@@UAEHXZ",

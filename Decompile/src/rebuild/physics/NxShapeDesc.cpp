@@ -6,6 +6,10 @@
 
 #include "rebuild/physics/NxShapeDesc.h"
 
+NxShapeDesc::~NxShapeDesc()
+{
+}
+
 /* Returns checkValid() == 0. */
 int NxShapeDesc::vfunc_02()
 {
