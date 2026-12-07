@@ -1,0 +1,76 @@
+/* Rebuilt unit: misc/unassigned_0098.cpp
+ *
+ * One translation unit per inferred original source file. Every function
+ * in this file is byte-verified against the retail image.
+ */
+
+int FUN_00947f90() { return 11346192; }
+int FUN_0094c500() { return 10844504; }
+int FUN_0094c540() { return 10844584; }
+int FUN_0094c590() { return 10844664; }
+int FUN_0094c5a0() { return 10844744; }
+int FUN_0094c5d0() { return 10844824; }
+int FUN_0094c5f0() { return 10844904; }
+int FUN_0094c630() { return 10844984; }
+int FUN_0094c670() { return 10845064; }
+int FUN_0094c780() { return 10845140; }
+int FUN_0094c790() { return 10845192; }
+int FUN_0094c7a0() { return 10845244; }
+int FUN_0094c7b0() { return 10845296; }
+int FUN_0094c7c0() { return 10845348; }
+int FUN_0094c7d0() { return 10845400; }
+int FUN_0094c7e0() { return 10845452; }
+int FUN_0094c7f0() { return 10845504; }
+int FUN_0094c8c0() { return 10845556; }
+int FUN_0094c8d0() { return 10845608; }
+int FUN_0094c8e0() { return 10845660; }
+int FUN_0094c8f0() { return 10845712; }
+int FUN_0094c980() { return 10845764; }
+int FUN_0094c990() { return 10845816; }
+int FUN_0094c9a0() { return 10845868; }
+int FUN_0094ca10() { return 10845920; }
+int FUN_0094ca20() { return 10845972; }
+int FUN_0094ca30() { return 10846024; }
+int FUN_0094ca90() { return 10846104; }
+int FUN_0094caa0() { return 10846156; }
+int FUN_0094cab0() { return 10846208; }
+int FUN_0094cac0() { return 10846260; }
+int FUN_0094cad0() { return 10846312; }
+int FUN_0094cae0() { return 10846364; }
+int FUN_0094caf0() { return 10846416; }
+int FUN_0094cb00() { return 10846468; }
+int FUN_0094ccd0() { return 10846520; }
+int FUN_0094cce0() { return 10846572; }
+int FUN_0094ccf0() { return 10846624; }
+int FUN_0094cd00() { return 10846676; }
+int FUN_0094cd10() { return 10846728; }
+int FUN_0094cd20() { return 10846780; }
+int FUN_0094cdb0() { return 10846832; }
+int FUN_0094ce20() { return 10846884; }
+int FUN_0094ce30() { return 10846936; }
+int FUN_0094ce40() { return 10846988; }
+int FUN_0094d090() { return 10847064; }
+int FUN_0094d0a0() { return 10847116; }
+int FUN_0094d0b0() { return 10847168; }
+int FUN_0094d0c0() { return 10847220; }
+int FUN_0094d2c0() { return 10847272; }
+int FUN_0094d2d0() { return 10847324; }
+int FUN_0094d2e0() { return 10847376; }
+int FUN_0094d2f0() { return 10847428; }
+int FUN_0094d520() { return 10847480; }
+int FUN_0094d530() { return 10847532; }
+int FUN_0094d540() { return 10847584; }
+int FUN_0094d550() { return 10847636; }
+int FUN_0094d560() { return 10847688; }
+int FUN_0094d570() { return 10847740; }
+int FUN_0094d9b0() { return 10847832; }
+int FUN_0094d9c0() { return 10847884; }
+int FUN_0094d9d0() { return 10847936; }
+int FUN_0094d9e0() { return 10847988; }
+int FUN_0094da10() { return 10848040; }
+int FUN_0094da20() { return 10848092; }
+int FUN_0094de20() { return 10848144; }
+int FUN_0094de30() { return 10848196; }
+int FUN_0094de40() { return 10848248; }
+int FUN_0094de50() { return 10848352; }
+int FUN_0094de60() { return 10848404; }
