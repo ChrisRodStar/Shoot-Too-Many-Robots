@@ -5835,6 +5835,24 @@
       }
     },
     {
+      "address": "0x005a2390",
+      "size": 44,
+      "symbol": "?vfunc_31@RoomBossTurretComponent@@UAEX_N@Z",
+      "source": "src/rebuild/game/RoomBossTurretComponent.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/RoomBossTurretComponent.cpp",
+      "relocations": {
+        "?Set@TurretBaseFlag@@QAEX_N@Z": "0x005c5910",
+        "?Step@TurretStep@@QAEXH@Z": "0x005a2270"
+      }
+    },
+    {
       "address": "0x005a3270",
       "size": 5,
       "symbol": "?vfunc_08@ProgrammerLightControlComponent@@UAEXXZ",
@@ -13378,6 +13396,20 @@
       "address": "0x00776a10",
       "size": 1,
       "symbol": "?vfunc_02@SimpleUpdateJob@@UAEXXZ",
+      "source": "src/rebuild/game/SimpleUpdateJob.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/SimpleUpdateJob.cpp"
+    },
+    {
+      "address": "0x00776a20",
+      "size": 46,
+      "symbol": "?vfunc_01@SimpleUpdateJob@@UAEHXZ",
       "source": "src/rebuild/game/SimpleUpdateJob.cpp",
       "kind": "function",
       "flags": [

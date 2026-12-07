@@ -10,3 +10,12 @@
 void SimpleUpdateJob::vfunc_02()
 {
 }
+
+int SimpleUpdateJob::vfunc_01()
+{
+    float value = m_field_024;
+    if (m_callback(m_field_020, value)) {
+        return 4;
+    }
+    return m_field_008;
+}

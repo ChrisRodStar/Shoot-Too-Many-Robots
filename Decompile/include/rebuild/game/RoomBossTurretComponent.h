@@ -39,7 +39,7 @@ public:
     virtual void vfunc_28();
     virtual void vfunc_29();
     virtual void vfunc_30();
-    virtual void vfunc_31();
+    virtual void vfunc_31(bool param1);
     virtual void vfunc_32();
     virtual void vfunc_33();
 };

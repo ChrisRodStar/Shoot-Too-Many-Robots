@@ -16,6 +16,14 @@ struct TurretAction {
     void Act(int mode);
 };
 
+struct TurretBaseFlag {
+    void Set(bool value);
+};
+
+struct TurretStep {
+    void Step(int mode);
+};
+
 void RoomBossTurretComponent::vfunc_07()
 {
     RoomBossBaseVfunc07(this);
@@ -25,6 +33,15 @@ void RoomBossTurretComponent::vfunc_28()
 {
     if (TurretCheck(g_turretCheckObj)) {
         reinterpret_cast<TurretAction *>(this)->Act(0);
+    }
+}
+
+void RoomBossTurretComponent::vfunc_31(bool value)
+{
+    reinterpret_cast<TurretBaseFlag *>(this)->Set(value);
+    if (!value) {
+        reinterpret_cast<TurretStep *>(this)->Step(0);
+        vfunc_33();
     }
 }
 
