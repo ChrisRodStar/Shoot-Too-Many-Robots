@@ -38,3 +38,10 @@ void GUIScreenModal::vfunc_24(int value)
 {
     m_value_09c = value;
 }
+
+
+int *GUIScreenModal::vfunc_25(int *out)
+{
+    *out = m_value_09c;
+    return out;
+}

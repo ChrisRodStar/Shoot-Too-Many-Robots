@@ -1164,6 +1164,20 @@
       "unit": "game/ui/GUIScreenModal.cpp"
     },
     {
+      "address": "0x0044a030",
+      "size": 15,
+      "symbol": "?vfunc_25@GUIScreenModal@@UAEPAHPAH@Z",
+      "source": "src/rebuild/game/ui/GUIScreenModal.cpp",
+      "kind": "match",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/ui/GUIScreenModal.cpp"
+    },
+    {
       "address": "0x0044c340",
       "size": 30,
       "symbol": "?vfunc_00@EffectSettings@@UAEPAXE@Z",
@@ -15964,6 +15978,34 @@
       "relocations": {
         "?fxHelper@FxParticleComponent@@QAEXHH@Z": "0x0089b110"
       }
+    },
+    {
+      "address": "0x0089b9b0",
+      "size": 15,
+      "symbol": "?vfunc_24@FxParticleComponent@@UAEXE@Z",
+      "source": "src/rebuild/render/FxParticleComponent.cpp",
+      "kind": "match",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/FxParticleComponent.cpp"
+    },
+    {
+      "address": "0x0089b9e0",
+      "size": 14,
+      "symbol": "?vfunc_23@FxParticleComponent@@UAE_NXZ",
+      "source": "src/rebuild/render/FxParticleComponent.cpp",
+      "kind": "match",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/FxParticleComponent.cpp"
     },
     {
       "address": "0x008a9050",

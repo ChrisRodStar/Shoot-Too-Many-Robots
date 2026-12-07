@@ -11,3 +11,16 @@ void FxParticleComponent::vfunc_21(int param1)
 {
     fxHelper(param1, 1);
 }
+
+
+bool FxParticleComponent::vfunc_23()
+{
+    return m_unknown_03c != m_unknown_040;
+}
+
+void FxParticleComponent::vfunc_24(unsigned char value)
+{
+    if (m_unknown_03a != value) {
+        m_unknown_03a = value;
+    }
+}

@@ -31,8 +31,14 @@ public:
     virtual void vfunc_20();
     virtual void vfunc_21(int param1);
     virtual void vfunc_22();
-    virtual void vfunc_23();
-    virtual void vfunc_24();
+    virtual bool vfunc_23();
+    virtual void vfunc_24(unsigned char value);
 
     void fxHelper(int param1, int flag);
+
+    unsigned char m_pad_004[0x36];   /* +0x004..+0x039 */
+    unsigned char m_unknown_03a;     /* +0x03a */
+    unsigned char m_pad_03b[1];      /* +0x03b */
+    int m_unknown_03c;               /* +0x03c */
+    int m_unknown_040;               /* +0x040 */
 };

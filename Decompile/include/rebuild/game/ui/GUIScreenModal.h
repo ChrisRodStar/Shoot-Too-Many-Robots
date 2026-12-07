@@ -33,7 +33,7 @@ public:
     virtual int *vfunc_22(int *out);
     virtual void vfunc_23();
     virtual void vfunc_24(int value);
-    virtual void vfunc_25();
+    virtual int *vfunc_25(int *out);
     virtual void vfunc_26();
     virtual void vfunc_27();
 
