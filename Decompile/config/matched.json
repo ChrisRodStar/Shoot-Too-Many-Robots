@@ -13980,6 +13980,24 @@
       }
     },
     {
+      "address": "0x00732670",
+      "size": 31,
+      "symbol": "??_GNxUserOutputStream@@UAEPAXI@Z",
+      "source": "src/rebuild/physics/NxUserOutputStream.cpp",
+      "kind": "scalar_delete",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "physics/NxUserOutputStream.cpp",
+      "relocations": {
+        "??_7NxUserOutputStream@@6B@": "0xa013f0",
+        "??3@YAXPAX@Z": "0x00821090"
+      }
+    },
+    {
       "address": "0x007326b0",
       "size": 15,
       "symbol": "?vfunc_02@NxUserAllocator@@UAEPAXPAXH@Z",
@@ -13992,6 +14010,24 @@
         "/IDecompile/include"
       ],
       "unit": "physics/NxUserAllocator.cpp"
+    },
+    {
+      "address": "0x007327b0",
+      "size": 31,
+      "symbol": "??_GNxUserScheduler@@UAEPAXI@Z",
+      "source": "src/rebuild/physics/NxUserScheduler.cpp",
+      "kind": "scalar_delete",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "physics/NxUserScheduler.cpp",
+      "relocations": {
+        "??_7NxUserScheduler@@6B@": "0xa01430",
+        "??3@YAXPAX@Z": "0x00821090"
+      }
     },
     {
       "address": "0x007335e0",
@@ -14438,6 +14474,24 @@
       "unit": "game/TickQueryJob.cpp",
       "relocations": {
         "_TickQueryCallback": "0x00744370"
+      }
+    },
+    {
+      "address": "0x00747eb0",
+      "size": 31,
+      "symbol": "??_GNxUserTriggerReport@@UAEPAXI@Z",
+      "source": "src/rebuild/physics/NxUserTriggerReport.cpp",
+      "kind": "scalar_delete",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "physics/NxUserTriggerReport.cpp",
+      "relocations": {
+        "??_7NxUserTriggerReport@@6B@": "0xa02eb4",
+        "??3@YAXPAX@Z": "0x00821090"
       }
     },
     {
@@ -15016,6 +15070,24 @@
         "/IDecompile/include"
       ],
       "unit": "game/SimpleUpdateJob.cpp"
+    },
+    {
+      "address": "0x0077c100",
+      "size": 31,
+      "symbol": "??_GNxUserContactReport@@UAEPAXI@Z",
+      "source": "src/rebuild/physics/NxUserContactReport.cpp",
+      "kind": "scalar_delete",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "physics/NxUserContactReport.cpp",
+      "relocations": {
+        "??_7NxUserContactReport@@6B@": "0xa06d48",
+        "??3@YAXPAX@Z": "0x00821090"
+      }
     },
     {
       "address": "0x0077f1f0",
@@ -16822,6 +16894,24 @@
       "unit": "physics/NxJointDesc.cpp",
       "relocations": {
         "??_7NxJointDesc@@6B@": "0x00a02ec0",
+        "??3@YAXPAX@Z": "0x00821090"
+      }
+    },
+    {
+      "address": "0x007f9380",
+      "size": 31,
+      "symbol": "??_GNxUserRaycastReport@@UAEPAXI@Z",
+      "source": "src/rebuild/physics/NxUserRaycastReport.cpp",
+      "kind": "scalar_delete",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "physics/NxUserRaycastReport.cpp",
+      "relocations": {
+        "??_7NxUserRaycastReport@@6B@": "0xa02ea8",
         "??3@YAXPAX@Z": "0x00821090"
       }
     },
