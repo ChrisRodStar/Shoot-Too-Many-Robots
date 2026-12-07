@@ -10,3 +10,9 @@
 void RoomBossOverlordComponent::vfunc_27(int)
 {
 }
+
+
+void RoomBossOverlordComponent::vfunc_07()
+{
+    sub_005c5cf0();
+}

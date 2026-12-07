@@ -18,8 +18,8 @@ public:
     virtual void vfunc_07();
     virtual void vfunc_08();
     virtual void vfunc_09();
-    virtual void vfunc_10();
-    virtual void vfunc_11();
+    virtual bool vfunc_10();
+    virtual bool vfunc_11();
     virtual void vfunc_12();
     virtual void vfunc_13();
     virtual void vfunc_14();
@@ -28,7 +28,7 @@ public:
     virtual void vfunc_17();
     virtual void vfunc_18();
     virtual void vfunc_19();
-    virtual void vfunc_20();
+    virtual int vfunc_20();
     virtual void vfunc_21(int param1, int param2);
     virtual void vfunc_22();
     virtual void vfunc_23();
@@ -36,4 +36,10 @@ public:
     virtual void vfunc_25();
     virtual void vfunc_26();
     virtual void vfunc_27();
+
+    unsigned char m_pad_004[0x1c];      /* +0x004..+0x01f */
+    bool m_flag_020;                    /* +0x020 */
+    bool m_flag_021;                    /* +0x021 */
+    unsigned char m_pad_022[0x1e];      /* +0x022..+0x03f */
+    int m_value_040;                    /* +0x040 */
 };

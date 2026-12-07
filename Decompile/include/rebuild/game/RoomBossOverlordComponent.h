@@ -42,4 +42,6 @@ public:
     virtual void vfunc_31();
     virtual void vfunc_32();
     virtual void vfunc_33();
+
+    void sub_005c5cf0();
 };

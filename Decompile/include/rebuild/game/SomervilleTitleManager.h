@@ -24,7 +24,7 @@
 class SomervilleTitleManager {
 public:
     virtual ~SomervilleTitleManager();
-    virtual void vfunc_01();
+    virtual bool vfunc_01(int param1);
     virtual void vfunc_02();
     virtual void vfunc_03();
     virtual void vfunc_04();

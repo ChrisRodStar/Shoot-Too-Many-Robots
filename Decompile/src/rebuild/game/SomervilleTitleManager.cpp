@@ -15,3 +15,9 @@ int *SomervilleTitleManager::vfunc_06(int *outValue)
     *outValue = *g_titleManagerDataPtr;
     return outValue;
 }
+
+
+bool SomervilleTitleManager::vfunc_01(int)
+{
+    return false;
+}
