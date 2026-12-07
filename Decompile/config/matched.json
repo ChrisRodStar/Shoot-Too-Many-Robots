@@ -507,6 +507,20 @@
       "unit": "game/ui/GUIScreenModal.cpp"
     },
     {
+      "address": "0x00405150",
+      "size": 12,
+      "symbol": "?vfunc_22@GUIScreenModal@@UAEPAHPAH@Z",
+      "source": "src/rebuild/game/ui/GUIScreenModal.cpp",
+      "kind": "match",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/ui/GUIScreenModal.cpp"
+    },
+    {
       "address": "0x004286e0",
       "size": 51,
       "symbol": "?ClientReceiveQuickmatchListName@SomervilleGameApp@@QAEXI@Z",
@@ -1127,6 +1141,20 @@
       "symbol": "?vfunc_21@GUIScreenModal@@UAEXHH@Z",
       "source": "src/rebuild/game/ui/GUIScreenModal.cpp",
       "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/ui/GUIScreenModal.cpp"
+    },
+    {
+      "address": "0x0044a020",
+      "size": 13,
+      "symbol": "?vfunc_24@GUIScreenModal@@UAEXH@Z",
+      "source": "src/rebuild/game/ui/GUIScreenModal.cpp",
+      "kind": "match",
       "flags": [
         "/O2",
         "/TP",
@@ -3826,6 +3854,20 @@
         "?sub_0052b740@RobotBehaviorShooter@@QAEXHM@Z": "0x0052b740",
         "?sub_0052c040@RobotBehaviorShooter@@QAEXM@Z": "0x0052c040"
       }
+    },
+    {
+      "address": "0x0052c370",
+      "size": 13,
+      "symbol": "?vfunc_40@RobotBehaviorShooter@@UAEXH@Z",
+      "source": "src/rebuild/game/robots/RobotBehaviorShooter.cpp",
+      "kind": "match",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/robots/RobotBehaviorShooter.cpp"
     },
     {
       "address": "0x0052ffa0",

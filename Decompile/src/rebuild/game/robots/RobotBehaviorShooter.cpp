@@ -52,3 +52,9 @@ void RobotBehaviorShooter::vfunc_54(int)
     typedef void (__thiscall *VFn)(RobotBehaviorShooterField4 *, int);
     ((VFn)m_field4->m_vtable[0xc0 / 4])(m_field4, 0);
 }
+
+
+void RobotBehaviorShooter::vfunc_40(int value)
+{
+    m_fieldA8 = value;
+}

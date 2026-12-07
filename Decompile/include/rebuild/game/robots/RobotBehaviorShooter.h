@@ -60,7 +60,7 @@ public:
     virtual void vfunc_37();
     virtual void vfunc_38();
     virtual void vfunc_39();
-    virtual void vfunc_40();
+    virtual void vfunc_40(int value);
     virtual void vfunc_41();
     virtual void vfunc_42();
     virtual void vfunc_43();
@@ -86,4 +86,5 @@ public:
     float m_field70;                        /* +0x70 */
     char pad_0074[0xa4 - 0x74];
     RobotBehaviorShooterFieldA4 *m_fieldA4; /* +0xa4 */
+    int m_fieldA8;                          /* +0xa8 */
 };

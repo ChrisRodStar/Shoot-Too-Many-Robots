@@ -26,3 +26,15 @@ int GUIScreenModal::vfunc_20()
 {
     return m_value_040;
 }
+
+
+int *GUIScreenModal::vfunc_22(int *out)
+{
+    *out = m_value_060;
+    return out;
+}
+
+void GUIScreenModal::vfunc_24(int value)
+{
+    m_value_09c = value;
+}
