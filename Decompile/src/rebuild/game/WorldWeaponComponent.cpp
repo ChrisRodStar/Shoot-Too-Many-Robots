@@ -29,3 +29,6 @@ bool WorldWeaponComponent::vfunc_07()
 void WorldWeaponComponent::vfunc_09()
 {
 }
+
+struct S_005afd90 { unsigned char p[216]; int v; int get(); };
+int S_005afd90::get() { return v; }

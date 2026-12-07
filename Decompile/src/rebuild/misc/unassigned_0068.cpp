@@ -26,3 +26,6 @@ int FUN_007a4de0() { return 10587756; }
 int FUN_007a4fb0() { return 49; }
 int FUN_007a4fc0() { return 10587868; }
 void FUN_007a7380() {}
+
+void __stdcall FUN_007a6960(int) {}
+void __stdcall FUN_007a8ad0(int) {}

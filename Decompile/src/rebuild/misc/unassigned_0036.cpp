@@ -10,3 +10,7 @@ struct SDD_0061e6f0 { virtual ~SDD_0061e6f0(); };
 SDD_0061e6f0::~SDD_0061e6f0() {}
 struct SDD_0061e7b0 { virtual ~SDD_0061e7b0(); };
 SDD_0061e7b0::~SDD_0061e7b0() {}
+
+int FUN_0061ec50() { return 32768; }
+int FUN_0061f9a0() { return 34048; }
+int FUN_0061fb10() { return 768; }

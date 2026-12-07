@@ -8,3 +8,6 @@ struct S_00722e00 { unsigned char p[5]; unsigned char v; void set(); };
 void S_00722e00::set() { v = 0; }
 struct S_00722e10 { unsigned char p[5]; unsigned char v; void set(); };
 void S_00722e10::set() { v = 1; }
+
+struct S_00722e20 { unsigned char p[5]; unsigned char v; unsigned char get(); };
+unsigned char S_00722e20::get() { return v; }

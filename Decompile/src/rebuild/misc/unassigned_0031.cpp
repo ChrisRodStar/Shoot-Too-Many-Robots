@@ -8,3 +8,5 @@ struct SDD_005e8030 { virtual ~SDD_005e8030(); };
 SDD_005e8030::~SDD_005e8030() {}
 struct SDD_005eb520 { virtual ~SDD_005eb520(); };
 SDD_005eb520::~SDD_005eb520() {}
+
+int FUN_005e5210() { return 4097; }

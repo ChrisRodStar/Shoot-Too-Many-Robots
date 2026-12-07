@@ -6,3 +6,6 @@
 
 struct SDD_00610200 { virtual ~SDD_00610200(); };
 SDD_00610200::~SDD_00610200() {}
+
+struct S_0060e8e0 { unsigned char p[84]; int v; int get(); };
+int S_0060e8e0::get() { return v; }

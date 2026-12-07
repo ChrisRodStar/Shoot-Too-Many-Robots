@@ -62,3 +62,5 @@ int FUN_007969a0() { return 10567948; }
 
 struct SDD_00792a60 { virtual ~SDD_00792a60(); };
 SDD_00792a60::~SDD_00792a60() {}
+
+void __stdcall FUN_00793090(int) {}
