@@ -6,8 +6,53 @@
 
 #include "rebuild/game/SomervillePC.h"
 
+/* Platform app singleton; only the vtable forwarders below are needed. */
+struct SPCAppForward {
+    virtual void s00();
+    virtual void s01();
+    virtual void s02();
+    virtual void s03();
+    virtual void s04();
+    virtual void s05();
+    virtual void s06();
+    virtual void s07();
+    virtual void s08();
+    virtual void s09();
+    virtual void s10();
+    virtual void s11();
+    virtual void s12();
+    virtual void s13();
+    virtual void s14();
+    virtual void s15();
+    virtual void s16();
+    virtual void s17();
+    virtual void s18();
+    virtual void s19();
+};
+
+extern "C" SPCAppForward *g_spcApp;
+extern "C" void __fastcall SPCAppResetState(SPCAppForward *app);
+
 /* Returns false. */
 bool SomervillePC::vfunc_03()
 {
     return false;
 }
+
+/* Returns false. */
+bool SomervillePC::vfunc_04()
+{
+    return false;
+}
+
+/* Returns zero. */
+long long SomervillePC::vfunc_16()
+{
+    return 0;
+}
+
+void SomervillePC::vfunc_19() { g_spcApp->s16(); }
+void SomervillePC::vfunc_20() { g_spcApp->s17(); }
+void SomervillePC::vfunc_21() { g_spcApp->s18(); }
+void SomervillePC::vfunc_22() { g_spcApp->s19(); }
+void SomervillePC::vfunc_23() { SPCAppResetState(g_spcApp); }

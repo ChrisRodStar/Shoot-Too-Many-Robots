@@ -274,6 +274,106 @@
       "unit": "game/SomervillePC.cpp"
     },
     {
+      "address": "0x00403730",
+      "size": 3,
+      "symbol": "?vfunc_04@SomervillePC@@UAE_NXZ",
+      "source": "src/rebuild/game/SomervillePC.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/SomervillePC.cpp"
+    },
+    {
+      "address": "0x00403c20",
+      "size": 13,
+      "symbol": "?vfunc_19@SomervillePC@@UAEXXZ",
+      "source": "src/rebuild/game/SomervillePC.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/SomervillePC.cpp",
+      "relocations": {
+        "_g_spcApp": "0x00af2418"
+      }
+    },
+    {
+      "address": "0x00403c30",
+      "size": 13,
+      "symbol": "?vfunc_20@SomervillePC@@UAEXXZ",
+      "source": "src/rebuild/game/SomervillePC.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/SomervillePC.cpp",
+      "relocations": {
+        "_g_spcApp": "0x00af2418"
+      }
+    },
+    {
+      "address": "0x00403c40",
+      "size": 13,
+      "symbol": "?vfunc_21@SomervillePC@@UAEXXZ",
+      "source": "src/rebuild/game/SomervillePC.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/SomervillePC.cpp",
+      "relocations": {
+        "_g_spcApp": "0x00af2418"
+      }
+    },
+    {
+      "address": "0x00403c50",
+      "size": 13,
+      "symbol": "?vfunc_22@SomervillePC@@UAEXXZ",
+      "source": "src/rebuild/game/SomervillePC.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/SomervillePC.cpp",
+      "relocations": {
+        "_g_spcApp": "0x00af2418"
+      }
+    },
+    {
+      "address": "0x00403c60",
+      "size": 11,
+      "symbol": "?vfunc_23@SomervillePC@@UAEXXZ",
+      "source": "src/rebuild/game/SomervillePC.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/SomervillePC.cpp",
+      "relocations": {
+        "_g_spcApp": "0x00af2418",
+        "@SPCAppResetState@4": "0x007a7880"
+      }
+    },
+    {
       "address": "0x004286e0",
       "size": 51,
       "symbol": "?ClientReceiveQuickmatchListName@SomervilleGameApp@@QAEXI@Z",
@@ -9703,6 +9803,20 @@
       "relocations": {
         "_FormatValues": "0x5df340"
       }
+    },
+    {
+      "address": "0x005e5200",
+      "size": 5,
+      "symbol": "?vfunc_16@SomervillePC@@UAE_JXZ",
+      "source": "src/rebuild/game/SomervillePC.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/SomervillePC.cpp"
     },
     {
       "address": "0x005e56d0",
