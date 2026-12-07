@@ -78,6 +78,24 @@ int StationaryRobot::vfunc_116()
     return state == 3 || state == 4 || state == 8;
 }
 
+int StationaryRobot::vfunc_82()
+{
+    int flags = sub_00561240();
+    if (vfunc_124()) {
+        flags &= ~0x20;
+    }
+    return flags;
+}
+
+void StationaryRobot::vfunc_85(float *out, float)
+{
+    float temp[3];
+    float *src = sub_0055d930(temp);
+    out[0] = src[0];
+    out[1] = src[1];
+    out[2] = src[2];
+}
+
 /* No-op virtual method taking 2 int arguments. */
 void StationaryRobot::vfunc_63(int, int)
 {

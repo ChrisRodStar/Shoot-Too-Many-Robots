@@ -90,10 +90,10 @@ public:
     virtual void vfunc_79();
     virtual void vfunc_80();
     virtual void vfunc_81();
-    virtual void vfunc_82();
+    virtual int vfunc_82();
     virtual void vfunc_83();
     virtual void vfunc_84();
-    virtual void vfunc_85();
+    virtual void vfunc_85(float *out, float param2);
     virtual void vfunc_86();
     virtual void vfunc_87();
     virtual void vfunc_88();
@@ -132,7 +132,7 @@ public:
     virtual void vfunc_121();
     virtual void vfunc_122();
     virtual void vfunc_123();
-    virtual void vfunc_124();
+    virtual bool vfunc_124();
     virtual void vfunc_125();
     virtual void vfunc_126();
     virtual void vfunc_127();
@@ -151,4 +151,7 @@ public:
     int m_unknown_2ac;                          /* +0x2ac */
     unsigned char m_pad_2b0[0xc0];              /* +0x2b0..+0x36f */
     unsigned char m_unknown_370;                /* +0x370 */
+
+    int sub_00561240();                         /* 0x00561240 */
+    float *sub_0055d930(float *out);            /* 0x0055d930 */
 };
