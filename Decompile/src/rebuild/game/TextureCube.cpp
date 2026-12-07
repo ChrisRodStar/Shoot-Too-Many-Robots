@@ -6,6 +6,10 @@
 
 #include "rebuild/game/TextureCube.h"
 
+/* Virtual destructor body; the compiler also emits the scalar deleting
+ * destructor for this class. */
+TextureCube::~TextureCube() {}
+
 /* Returns constant texture type id 2. */
 int TextureCube::vfunc_03()
 {

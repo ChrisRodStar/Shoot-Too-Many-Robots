@@ -8756,6 +8756,25 @@
       }
     },
     {
+      "address": "0x005d2800",
+      "size": 36,
+      "symbol": "??_GTextureCube@@UAEPAXI@Z",
+      "source": "src/rebuild/game/TextureCube.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/TextureCube.cpp",
+      "relocations": {
+        "??_7TextureCube@@6B@": "0x009eec80",
+        "??1TextureCubeBase@@UAE@XZ": "0x005d26d0",
+        "??3@YAXPAX@Z": "0x00821090"
+      }
+    },
+    {
       "address": "0x005d2a00",
       "size": 37,
       "symbol": "?vfunc_08@D3D9Texture2d@@UAEXI@Z",
