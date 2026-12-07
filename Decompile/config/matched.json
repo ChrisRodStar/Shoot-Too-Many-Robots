@@ -1137,6 +1137,25 @@
       "unit": "game/SomervilleGameApp.cpp"
     },
     {
+      "address": "0x00448420",
+      "size": 41,
+      "symbol": "??_GSomerville@@UAEPAXI@Z",
+      "source": "src/rebuild/game/Somerville.cpp",
+      "kind": "scalar_delete",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/Somerville.cpp",
+      "relocations": {
+        "??_7Somerville@@6B@": "0x9d17dc",
+        "?g_somerville@@3PAVSomerville@@A": "0xada020",
+        "??3@YAXPAX@Z": "0x00821090"
+      }
+    },
+    {
       "address": "0x00448650",
       "size": 16,
       "symbol": "?vfunc_06@SomervilleTitleManager@@UAEPAHPAH@Z",
