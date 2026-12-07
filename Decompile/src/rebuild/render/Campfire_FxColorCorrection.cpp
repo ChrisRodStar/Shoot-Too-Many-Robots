@@ -8,6 +8,27 @@
 
 #include <string.h>
 
+extern "C" void opDelete(void *p);
+
+/* Scalar deleting destructor. */
+void *Campfire_FxColorCorrection::vfunc_00(unsigned int flags)
+{
+    this->Campfire_FxColorCorrection::~Campfire_FxColorCorrection();
+    if (flags & 1) {
+        opDelete(this);
+    }
+    return this;
+}
+
+/* Releases the node's color correction when it is still active. */
+Campfire_FxColorCorrection::~Campfire_FxColorCorrection()
+{
+    if (m_pColorCorrection && ((m_pColorCorrection->m_flags >> 3) & 1)) {
+        DAT_00af2418->m_pManager->SetColorCorrection(g_campfire_colorKey,
+                                                      g_campfire_defaultColor);
+    }
+}
+
 /* Returns the FX node type name. */
 const char *Campfire_FxColorCorrection::vfunc_01()
 {

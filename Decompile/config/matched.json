@@ -7431,6 +7431,24 @@
       }
     },
     {
+      "address": "0x005bc870",
+      "size": 30,
+      "symbol": "?vfunc_00@Campfire_FxColorCorrection@@UAEPAXI@Z",
+      "source": "src/rebuild/render/Campfire_FxColorCorrection.cpp",
+      "kind": "match",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Campfire_FxColorCorrection.cpp",
+      "relocations": {
+        "??1Campfire_FxColorCorrection@@UAE@XZ": "0x005bc110",
+        "opDelete": "0x00821090"
+      }
+    },
+    {
       "address": "0x005bc900",
       "size": 6,
       "symbol": "?vfunc_01@Campfire_FxEventTrigger@@UAEPBDXZ",
