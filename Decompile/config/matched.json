@@ -1508,6 +1508,25 @@
       }
     },
     {
+      "address": "0x00481680",
+      "size": 33,
+      "symbol": "??_GGFxFunctionHandler@@UAEPAXI@Z",
+      "source": "src/rebuild/scaleform/GFxFunctionHandler.cpp",
+      "kind": "scalar_delete",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "scaleform/GFxFunctionHandler.cpp",
+      "relocations": {
+        "??_7GFxFunctionHandler@@6B@": "0x9db26c",
+        "??1GRefCountImplCore@@UAE@XZ": "0x005d4a60",
+        "??3GFxFunctionHandler@@SGXPAX@Z": "0x005d4400"
+      }
+    },
+    {
       "address": "0x00481910",
       "size": 30,
       "symbol": "?vfunc_01@DispatchFunc@@UAEXPAUDispatchFuncArg@@@Z",
@@ -6762,6 +6781,25 @@
         "/IDecompile/include"
       ],
       "unit": "game/GameComponent.cpp"
+    },
+    {
+      "address": "0x0059bc60",
+      "size": 33,
+      "symbol": "??_GFxDelegateHandler@@UAEPAXI@Z",
+      "source": "src/rebuild/render/FxDelegateHandler.cpp",
+      "kind": "scalar_delete",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/FxDelegateHandler.cpp",
+      "relocations": {
+        "??_7FxDelegateHandler@@6B@": "0x9e8f24",
+        "??1GRefCountImplCore@@UAE@XZ": "0x005d4a60",
+        "??3FxDelegateHandler@@SGXPAX@Z": "0x005d4400"
+      }
     },
     {
       "address": "0x0059c260",
@@ -12943,6 +12981,25 @@
         "/IDecompile/include"
       ],
       "unit": "scaleform/GUIFileOpener.cpp"
+    },
+    {
+      "address": "0x00712ee0",
+      "size": 33,
+      "symbol": "??_GGFxState@@UAEPAXI@Z",
+      "source": "src/rebuild/scaleform/GFxState.cpp",
+      "kind": "scalar_delete",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "scaleform/GFxState.cpp",
+      "relocations": {
+        "??_7GFxState@@6B@": "0x9d3b08",
+        "??1GRefCountImplCore@@UAE@XZ": "0x005d4a60",
+        "??3GFxState@@SGXPAX@Z": "0x005d4400"
+      }
     },
     {
       "address": "0x00712fe0",
