@@ -1365,6 +1365,20 @@
       }
     },
     {
+      "address": "0x004767c0",
+      "size": 9,
+      "symbol": "??0S_004767c0@@QAE@XZ",
+      "source": "src/rebuild/misc/unassigned_0004.cpp",
+      "kind": "ctor",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0004.cpp"
+    },
+    {
       "address": "0x00477080",
       "size": 30,
       "symbol": "?vfunc_00@AttachedLightSettings@@UAEPAXE@Z",
@@ -15181,6 +15195,20 @@
       }
     },
     {
+      "address": "0x006ed9f0",
+      "size": 9,
+      "symbol": "??0S_006ed9f0@@QAE@XZ",
+      "source": "src/rebuild/misc/unassigned_0050.cpp",
+      "kind": "ctor",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0050.cpp"
+    },
+    {
       "address": "0x006f1510",
       "size": 14,
       "symbol": "?vfunc_01@logic_error@@UAEPBDXZ",
@@ -15361,6 +15389,20 @@
       }
     },
     {
+      "address": "0x006f4e70",
+      "size": 9,
+      "symbol": "??0S_006f4e70@@QAE@XZ",
+      "source": "src/rebuild/misc/unassigned_0051.cpp",
+      "kind": "ctor",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0051.cpp"
+    },
+    {
       "address": "0x006f58a0",
       "size": 31,
       "symbol": "??_GSDD_006f58a0@@UAEPAXI@Z",
@@ -15463,11 +15505,39 @@
       "unit": "misc/unassigned_0051.cpp"
     },
     {
+      "address": "0x0070d930",
+      "size": 9,
+      "symbol": "??0S_0070d930@@QAE@XZ",
+      "source": "src/rebuild/misc/unassigned_0053.cpp",
+      "kind": "ctor",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0053.cpp"
+    },
+    {
       "address": "0x0070d940",
       "size": 1,
       "symbol": "?FUN_0070d940@@YAXXZ",
       "source": "src/rebuild/misc/unassigned_0053.cpp",
       "kind": "noop",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0053.cpp"
+    },
+    {
+      "address": "0x0070d9c0",
+      "size": 9,
+      "symbol": "??0S_0070d9c0@@QAE@XZ",
+      "source": "src/rebuild/misc/unassigned_0053.cpp",
+      "kind": "ctor",
       "flags": [
         "/O2",
         "/TP",
@@ -16830,6 +16900,20 @@
       }
     },
     {
+      "address": "0x0072aa60",
+      "size": 9,
+      "symbol": "??0S_0072aa60@@QAE@XZ",
+      "source": "src/rebuild/misc/unassigned_0055.cpp",
+      "kind": "ctor",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0055.cpp"
+    },
+    {
       "address": "0x0072e8a0",
       "size": 30,
       "symbol": "?vfunc_00@SceneManager@@UAEPAXI@Z",
@@ -18189,6 +18273,20 @@
         "??1MemoryAllocator@@UAE@XZ": "0x0083b480",
         "opDelete": "0x00821090"
       }
+    },
+    {
+      "address": "0x0077f210",
+      "size": 9,
+      "symbol": "??0S_0077f210@@QAE@XZ",
+      "source": "src/rebuild/misc/unassigned_0062.cpp",
+      "kind": "ctor",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0062.cpp"
     },
     {
       "address": "0x0078e680",
@@ -25544,6 +25642,20 @@
       }
     },
     {
+      "address": "0x0082c580",
+      "size": 9,
+      "symbol": "??0S_0082c580@@QAE@XZ",
+      "source": "src/rebuild/misc/unassigned_0076.cpp",
+      "kind": "ctor",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0076.cpp"
+    },
+    {
       "address": "0x0082c5a0",
       "size": 36,
       "symbol": "?vfunc_09@DiskFileSystem@@UAEXHHHHH@Z",
@@ -30928,6 +31040,20 @@
       "symbol": "?FUN_00903960@@YAHXZ",
       "source": "src/rebuild/misc/unassigned_0094.cpp",
       "kind": "const_return",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0094.cpp"
+    },
+    {
+      "address": "0x00904750",
+      "size": 9,
+      "symbol": "??0S_00904750@@QAE@XZ",
+      "source": "src/rebuild/misc/unassigned_0094.cpp",
+      "kind": "ctor",
       "flags": [
         "/O2",
         "/TP",

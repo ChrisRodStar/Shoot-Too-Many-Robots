@@ -10,3 +10,6 @@ int S_00831d50::get() { return v; }
 struct S_00831d70 { unsigned char p[36]; unsigned char v; unsigned char get(); };
 unsigned char S_00831d70::get() { return v; }
 void FUN_00837440() {}
+
+struct S_00831d40 { S_00831d40 *get(); };
+S_00831d40 *S_00831d40::get() { return this; }

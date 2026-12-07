@@ -27,3 +27,6 @@ struct SDD_006f4d00 { virtual ~SDD_006f4d00(); };
 SDD_006f4d00::~SDD_006f4d00() {}
 struct SDD_006f58a0 { virtual ~SDD_006f58a0(); };
 SDD_006f58a0::~SDD_006f58a0() {}
+
+struct S_006f4e70 { int v; S_006f4e70(); };
+S_006f4e70::S_006f4e70() : v(0) {}

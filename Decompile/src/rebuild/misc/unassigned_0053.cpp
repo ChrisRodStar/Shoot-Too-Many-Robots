@@ -14,3 +14,10 @@ void FUN_00715330() {}
 void __stdcall FUN_00715340(int) {}
 struct S_007153f0 { unsigned char p[12]; int v; int get(); };
 int S_007153f0::get() { return v; }
+
+struct S_0070d930 { int v; S_0070d930(); };
+S_0070d930::S_0070d930() : v(-1) {}
+struct S_0070d9c0 { int v; S_0070d9c0(); };
+S_0070d9c0::S_0070d9c0() : v(0) {}
+struct S_0070e7e0 { S_0070e7e0 *get(); };
+S_0070e7e0 *S_0070e7e0::get() { return this; }
