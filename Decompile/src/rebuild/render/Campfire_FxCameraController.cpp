@@ -5,6 +5,22 @@
  */
 
 #include "rebuild/render/Campfire_FxCameraController.h"
+#include <string.h>
+
+bool Campfire_FxCameraController::vfunc_02(const char *name)
+{
+    if (strcmp(m_unknown_014Property.GetName(), name) != 0
+        && !PropertyNameEquals(&m_unknown_064Property, name)
+        && !PropertyNameEquals(&m_unknown_104Property, name)
+        && !PropertyNameEquals(&m_unknown_12cProperty, name)
+        && !PropertyNameEquals(&m_unknown_154Property, name)
+        && !PropertyNameEquals(&m_unknown_17cProperty, name)
+        && !PropertyNameEquals(&m_unknown_1a4Property, name)
+        && !PropertyNameEquals(&m_unknown_0b4Property, name)) {
+        return true;
+    }
+    return false;
+}
 
 /* Returns the FX node type name. */
 const char *Campfire_FxCameraController::vfunc_01()

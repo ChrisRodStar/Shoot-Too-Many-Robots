@@ -6655,6 +6655,24 @@
       "unit": "render/Campfire_FxCameraController.cpp"
     },
     {
+      "address": "0x005b7070",
+      "size": 221,
+      "symbol": "?vfunc_02@Campfire_FxCameraController@@UAE_NPBD@Z",
+      "source": "src/rebuild/render/Campfire_FxCameraController.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Campfire_FxCameraController.cpp",
+      "relocations": {
+        "?GetName@IntegerProperty@@QAEPBDXZ": "0x0078ce70",
+        "?PropertyNameEquals@@YA_NPAVIntegerProperty@@PBD@Z": "0x005b7820"
+      }
+    },
+    {
       "address": "0x005b7870",
       "size": 7,
       "symbol": "?vfunc_15@Campfire_FxCameraController@@UAE_NXZ",
