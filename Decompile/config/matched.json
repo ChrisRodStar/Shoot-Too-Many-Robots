@@ -4417,6 +4417,20 @@
       }
     },
     {
+      "address": "0x00528a40",
+      "size": 1,
+      "symbol": "?FUN_00528a40@@YAXXZ",
+      "source": "src/rebuild/game/robots/RobotBehaviorAerialPatrol.cpp",
+      "kind": "noop",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/robots/RobotBehaviorAerialPatrol.cpp"
+    },
+    {
       "address": "0x0052ad10",
       "size": 34,
       "symbol": "?vfunc_11@RobotBehaviorShooter@@UAEXXZ",
@@ -4851,6 +4865,34 @@
         "??1RobotBehaviorSuicideChopperBase@@UAE@XZ": "0x00526900",
         "??3@YAXPAX@Z": "0x00821090"
       }
+    },
+    {
+      "address": "0x0053a140",
+      "size": 1,
+      "symbol": "?FUN_0053a140@@YAXXZ",
+      "source": "src/rebuild/game/robots/RobotBehaviorGorilla.cpp",
+      "kind": "noop",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/robots/RobotBehaviorGorilla.cpp"
+    },
+    {
+      "address": "0x0053a150",
+      "size": 1,
+      "symbol": "?FUN_0053a150@@YAXXZ",
+      "source": "src/rebuild/game/robots/RobotBehaviorGorilla.cpp",
+      "kind": "noop",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/robots/RobotBehaviorGorilla.cpp"
     },
     {
       "address": "0x0053fb90",
@@ -14675,6 +14717,20 @@
       "unit": "game/logic_error.cpp"
     },
     {
+      "address": "0x006f1880",
+      "size": 3,
+      "symbol": "?FUN_006f1880@@YGXHHHHHH@Z",
+      "source": "src/rebuild/misc/unassigned_0051.cpp",
+      "kind": "noop",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0051.cpp"
+    },
+    {
       "address": "0x006f1890",
       "size": 1,
       "symbol": "?FUN_006f1890@@YAXXZ",
@@ -14773,9 +14829,65 @@
       "unit": "game/BrownTown.cpp"
     },
     {
+      "address": "0x006f58c0",
+      "size": 5,
+      "symbol": "?FUN_006f58c0@@YG_NHHH@Z",
+      "source": "src/rebuild/misc/unassigned_0051.cpp",
+      "kind": "const_return",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0051.cpp"
+    },
+    {
       "address": "0x006f58d0",
       "size": 1,
       "symbol": "?FUN_006f58d0@@YAXXZ",
+      "source": "src/rebuild/misc/unassigned_0051.cpp",
+      "kind": "noop",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0051.cpp"
+    },
+    {
+      "address": "0x006f6070",
+      "size": 5,
+      "symbol": "?FUN_006f6070@@YG_NHHHHHH@Z",
+      "source": "src/rebuild/misc/unassigned_0051.cpp",
+      "kind": "const_return",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0051.cpp"
+    },
+    {
+      "address": "0x006f6270",
+      "size": 7,
+      "symbol": "?get@S_006f6270@@QAEHXZ",
+      "source": "src/rebuild/misc/unassigned_0051.cpp",
+      "kind": "getter",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0051.cpp"
+    },
+    {
+      "address": "0x006f62d0",
+      "size": 3,
+      "symbol": "?FUN_006f62d0@@YGXHHH@Z",
       "source": "src/rebuild/misc/unassigned_0051.cpp",
       "kind": "noop",
       "flags": [

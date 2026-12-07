@@ -11,3 +11,10 @@ int FUN_006f3dc0() { return 0; }
 int FUN_006f3dd0() { return 0; }
 void FUN_006f58d0() {}
 bool FUN_006f62f0() { return false; }
+
+void __stdcall FUN_006f1880(int, int, int, int, int, int) {}
+bool __stdcall FUN_006f58c0(int, int, int) { return false; }
+bool __stdcall FUN_006f6070(int, int, int, int, int, int) { return false; }
+struct S_006f6270 { unsigned char p[1140]; int v; int get(); };
+int S_006f6270::get() { return v; }
+void __stdcall FUN_006f62d0(int, int, int) {}
