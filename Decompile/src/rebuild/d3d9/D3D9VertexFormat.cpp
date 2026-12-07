@@ -14,6 +14,13 @@
 
 #include <windows.h>
 
+struct D3D9VertexFormatIfaceRaw
+{
+    int field_00;
+    unsigned char pad_0004[0x10];
+    int field_14;
+};
+
 D3D9VertexFormat::~D3D9VertexFormat()
 {
 }
@@ -126,7 +133,8 @@ int D3D9VertexFormat::vfunc_09()
 
 int D3D9VertexFormat::vfunc_11()
 {
-    return (int)(m_byteTotal - (m_streams[0].size << m_pIface->V00()));
+    D3D9VertexFormatIfaceRaw *iface = (D3D9VertexFormatIfaceRaw *)m_pIface;
+    return (int)(m_byteTotal - (iface->field_14 << iface->field_00));
 }
 
 int D3D9VertexFormat::vfunc_12(unsigned int a)

@@ -9995,6 +9995,20 @@
       "unit": "d3d9/D3D9VertexFormat.cpp"
     },
     {
+      "address": "0x005d3a20",
+      "size": 21,
+      "symbol": "?vfunc_11@D3D9VertexFormat@@UAEHXZ",
+      "source": "src/rebuild/d3d9/D3D9VertexFormat.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "d3d9/D3D9VertexFormat.cpp"
+    },
+    {
       "address": "0x005d3b00",
       "size": 21,
       "symbol": "?vfunc_36@D3D9VertexFormat@@UAEHXZ",
