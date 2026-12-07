@@ -1,12 +1,19 @@
 #pragma once
 
+/* Base whose virtual destructor (0x005d26d0) runs from this class. */
+class Texture3dBase {
+public:
+    virtual ~Texture3dBase();
+    virtual void vfunc_01();
+};
+
 /* Texture3d: 3D texture resource interface.
  *
  * RTTI evidence: 7 vtable slots.
  * Provenance:
  *   slot 6  vfunc_06  returns 32-bit int member at +0x2c
  */
-class Texture3d {
+class Texture3d : public Texture3dBase {
 public:
     virtual ~Texture3d();
     virtual void vfunc_01();
