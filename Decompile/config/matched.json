@@ -1117,6 +1117,34 @@
       "unit": "game/SomervilleGameApp.cpp"
     },
     {
+      "address": "0x0043fff0",
+      "size": 5,
+      "symbol": "?vfunc_09@GameApp@@UAEXXZ",
+      "source": "src/rebuild/game/GameApp.cpp",
+      "kind": "vfunc",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/GameApp.cpp"
+    },
+    {
+      "address": "0x00440000",
+      "size": 5,
+      "symbol": "?vfunc_10@GameApp@@UAEXXZ",
+      "source": "src/rebuild/game/GameApp.cpp",
+      "kind": "vfunc",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/GameApp.cpp"
+    },
+    {
       "address": "0x004402c0",
       "size": 31,
       "symbol": "??_GStatsEnumerator@@UAEPAXI@Z",
@@ -13449,6 +13477,34 @@
         "/IDecompile/include"
       ],
       "unit": "game/SomervilleGameApp.cpp"
+    },
+    {
+      "address": "0x00715410",
+      "size": 5,
+      "symbol": "?vfunc_23@GameApp@@UAEHH@Z",
+      "source": "src/rebuild/game/GameApp.cpp",
+      "kind": "vfunc",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/GameApp.cpp"
+    },
+    {
+      "address": "0x00715460",
+      "size": 25,
+      "symbol": "?vfunc_03@GameApp@@UAEXXZ",
+      "source": "src/rebuild/game/GameApp.cpp",
+      "kind": "vfunc",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/GameApp.cpp"
     },
     {
       "address": "0x00715480",
