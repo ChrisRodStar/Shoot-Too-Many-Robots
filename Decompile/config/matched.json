@@ -11729,6 +11729,24 @@
       "unit": "physics/NxUserAllocator.cpp"
     },
     {
+      "address": "0x007335e0",
+      "size": 31,
+      "symbol": "??_GNxUserAllocator@@UAEPAXI@Z",
+      "source": "src/rebuild/physics/NxUserAllocator.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "physics/NxUserAllocator.cpp",
+      "relocations": {
+        "??_7NxUserAllocator@@6B@": "0x00a01404",
+        "??3@YAXPAX@Z": "0x00821090"
+      }
+    },
+    {
       "address": "0x00738ed0",
       "size": 30,
       "symbol": "?vfunc_00@LeaderboardManager@@QAEPAV1@D@Z",

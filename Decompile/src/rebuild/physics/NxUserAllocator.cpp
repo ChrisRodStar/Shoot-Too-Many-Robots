@@ -6,6 +6,8 @@
 
 #include "rebuild/physics/NxUserAllocator.h"
 
+NxUserAllocator::~NxUserAllocator() {}
+
 /* Delegates allocation to vfunc_03(p1). */
 void *NxUserAllocator::vfunc_02(void *p1, int)
 {
