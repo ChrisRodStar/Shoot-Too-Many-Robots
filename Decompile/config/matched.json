@@ -18436,6 +18436,20 @@
       }
     },
     {
+      "address": "0x008e0b90",
+      "size": 6,
+      "symbol": "?vfunc_01@C_Vertices@@UAEHXZ",
+      "source": "src/rebuild/physics/C_Vertices.cpp",
+      "kind": "vfunc",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "physics/C_Vertices.cpp"
+    },
+    {
       "address": "0x008e0de0",
       "size": 30,
       "symbol": "?vfunc_00@C_Triangles@@UAEPAXE@Z",
@@ -18538,6 +18552,20 @@
         "??1C_InstancePhysicsModel@@UAE@XZ": "0x008e1760",
         "opDelete": "0x00821090"
       }
+    },
+    {
+      "address": "0x008e1a00",
+      "size": 6,
+      "symbol": "?vfunc_01@C_LibraryPhysicsScenes@@UAEHXZ",
+      "source": "src/rebuild/physics/C_LibraryPhysicsScenes.cpp",
+      "kind": "vfunc",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "physics/C_LibraryPhysicsScenes.cpp"
     },
     {
       "address": "0x008e1bc0",
