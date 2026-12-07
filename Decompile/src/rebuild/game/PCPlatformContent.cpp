@@ -6,6 +6,10 @@
 
 #include "rebuild/game/PCPlatformContent.h"
 
+PCPlatformContent::~PCPlatformContent()
+{
+}
+
 /* No-op virtual method. */
 void PCPlatformContent::vfunc_05()
 {

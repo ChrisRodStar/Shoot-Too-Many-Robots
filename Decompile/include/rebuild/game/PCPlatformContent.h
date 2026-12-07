@@ -6,7 +6,11 @@
  * Provenance:
  *   slot 5  vfunc_05  no-op virtual method
  */
-class PCPlatformContent {
+struct PCPlatformContentBase {
+    virtual ~PCPlatformContentBase();
+};
+
+class PCPlatformContent : public PCPlatformContentBase {
 public:
     virtual ~PCPlatformContent();
     virtual void vfunc_01();

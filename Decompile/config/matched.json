@@ -8532,6 +8532,25 @@
       }
     },
     {
+      "address": "0x005cb320",
+      "size": 36,
+      "symbol": "??_GPCPlatformContent@@UAEPAXI@Z",
+      "source": "src/rebuild/game/PCPlatformContent.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/PCPlatformContent.cpp",
+      "relocations": {
+        "??_7PCPlatformContent@@6B@": "0x009eda3c",
+        "??1PCPlatformContentBase@@UAE@XZ": "0x005cb240",
+        "??3@YAXPAX@Z": "0x00821090"
+      }
+    },
+    {
       "address": "0x005ccf10",
       "size": 13,
       "symbol": "?vfunc_10@GUIManagerD3D9@@UAEXXZ",
