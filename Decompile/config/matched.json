@@ -3640,6 +3640,25 @@
       }
     },
     {
+      "address": "0x004f32f0",
+      "size": 36,
+      "symbol": "??_GPlayerSpawnComponent@@UAEPAXI@Z",
+      "source": "src/rebuild/game/PlayerSpawnComponent.cpp",
+      "kind": "scalar_delete",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/PlayerSpawnComponent.cpp",
+      "relocations": {
+        "??_7PlayerSpawnComponent@@6B@": "0x9e0004",
+        "??1PlayerSpawnComponentBase@@UAE@XZ": "0x752ab0",
+        "??3@YAXPAX@Z": "0x00821090"
+      }
+    },
+    {
       "address": "0x00517580",
       "size": 27,
       "symbol": "?vfunc_01@LeaderboardMenu@@QAEHH@Z",
@@ -9586,6 +9605,20 @@
         "??1Campfire_FxSetActorStateBase@@UAE@XZ": "0x005c79f0",
         "opDelete": "0x00821090"
       }
+    },
+    {
+      "address": "0x005c7db0",
+      "size": 13,
+      "symbol": "?vfunc_08@Engine@@UAEXE@Z",
+      "source": "src/rebuild/game/Engine.cpp",
+      "kind": "vfunc",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/Engine.cpp"
     },
     {
       "address": "0x005c9900",
