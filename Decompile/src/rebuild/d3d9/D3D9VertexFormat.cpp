@@ -158,7 +158,7 @@ int D3D9VertexFormat::vfunc_36()
 
 void *D3D9VertexFormat::vfunc_37(unsigned int a)
 {
-    return 0;
+    return VirtualAlloc(0, a, MEM_RESERVE, PAGE_READWRITE);
 }
 
 bool D3D9VertexFormat::vfunc_38(int a, int)
@@ -168,7 +168,7 @@ bool D3D9VertexFormat::vfunc_38(int a, int)
 
 void *D3D9VertexFormat::vfunc_39(unsigned int a, unsigned int b)
 {
-    return 0;
+    return VirtualAlloc((void *)a, b, MEM_COMMIT, PAGE_READWRITE);
 }
 
 bool D3D9VertexFormat::vfunc_40(unsigned int a, int b)

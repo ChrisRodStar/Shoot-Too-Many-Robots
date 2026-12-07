@@ -9579,9 +9579,37 @@
       "unit": "d3d9/D3D9VertexFormat.cpp"
     },
     {
+      "address": "0x005d3b20",
+      "size": 23,
+      "symbol": "?vfunc_37@D3D9VertexFormat@@UAEPAXI@Z",
+      "source": "src/rebuild/d3d9/D3D9VertexFormat.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "d3d9/D3D9VertexFormat.cpp"
+    },
+    {
       "address": "0x005d3b40",
       "size": 27,
       "symbol": "?vfunc_38@D3D9VertexFormat@@UAE_NHH@Z",
+      "source": "src/rebuild/d3d9/D3D9VertexFormat.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "d3d9/D3D9VertexFormat.cpp"
+    },
+    {
+      "address": "0x005d3b60",
+      "size": 26,
+      "symbol": "?vfunc_39@D3D9VertexFormat@@UAEPAXII@Z",
       "source": "src/rebuild/d3d9/D3D9VertexFormat.cpp",
       "kind": "function",
       "flags": [
