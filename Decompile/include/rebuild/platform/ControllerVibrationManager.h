@@ -10,6 +10,7 @@
  */
 class ControllerVibrationManager {
 public:
+    virtual ~ControllerVibrationManager();
     virtual void vfunc_00();
     virtual void vfunc_01();
     virtual void vfunc_02();

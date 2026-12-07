@@ -6,6 +6,10 @@
 
 #include "rebuild/platform/ControllerVibrationManager.h"
 
+/* Virtual destructor body; the compiler also emits the scalar deleting
+ * destructor at slot 0 of the retail vtable. */
+ControllerVibrationManager::~ControllerVibrationManager() {}
+
 /* Enables controller vibration output. */
 void ControllerVibrationManager::vfunc_01()
 {
