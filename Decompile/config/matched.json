@@ -5635,6 +5635,20 @@
       "unit": "render/Campfire_FxTriggerActorEvent.cpp"
     },
     {
+      "address": "0x005b4ad0",
+      "size": 6,
+      "symbol": "?vfunc_01@Campfire_FxSpawnRobot@@UAEPBDXZ",
+      "source": "src/rebuild/game/robots/Campfire_FxSpawnRobot.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/robots/Campfire_FxSpawnRobot.cpp"
+    },
+    {
       "address": "0x005b4ae0",
       "size": 3,
       "symbol": "?vfunc_03@Campfire_FxSpawnRobot@@UAEXH@Z",
@@ -5647,6 +5661,72 @@
         "/IDecompile/include"
       ],
       "unit": "game/robots/Campfire_FxSpawnRobot.cpp"
+    },
+    {
+      "address": "0x005b4af0",
+      "size": 3,
+      "symbol": "?vfunc_04@Campfire_FxSpawnRobot@@UAEXH@Z",
+      "source": "src/rebuild/game/robots/Campfire_FxSpawnRobot.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/robots/Campfire_FxSpawnRobot.cpp"
+    },
+    {
+      "address": "0x005b4b10",
+      "size": 5,
+      "symbol": "?vfunc_07@Campfire_FxSpawnRobot@@UAE_NHH@Z",
+      "source": "src/rebuild/game/robots/Campfire_FxSpawnRobot.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/robots/Campfire_FxSpawnRobot.cpp"
+    },
+    {
+      "address": "0x005b4cc0",
+      "size": 112,
+      "symbol": "?vfunc_02@Campfire_FxSpawnRobot@@UAE_NPBD@Z",
+      "source": "src/rebuild/game/robots/Campfire_FxSpawnRobot.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/robots/Campfire_FxSpawnRobot.cpp",
+      "relocations": {
+        "?IsSet@IntegerProperty@@QAE_NXZ": "0x0078ce50",
+        "?GetInt@IntegerProperty@@QAEHH@Z": "0x0078d980",
+        "?GetName@IntegerProperty@@QAEPBDXZ": "0x0078ce70"
+      }
+    },
+    {
+      "address": "0x005b4d30",
+      "size": 46,
+      "symbol": "?vfunc_08@Campfire_FxSpawnRobot@@UAEXXZ",
+      "source": "src/rebuild/game/robots/Campfire_FxSpawnRobot.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/robots/Campfire_FxSpawnRobot.cpp",
+      "relocations": {
+        "?IsSet@IntegerProperty@@QAE_NXZ": "0x0078ce50",
+        "?GetInt@IntegerProperty@@QAEHH@Z": "0x0078d980",
+        "?GetName@IntegerProperty@@QAEPBDXZ": "0x0078ce70"
+      }
     },
     {
       "address": "0x005b67a0",
