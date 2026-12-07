@@ -9259,6 +9259,25 @@
       }
     },
     {
+      "address": "0x005d4ac0",
+      "size": 45,
+      "symbol": "??1GRefCountWeakSupportImpl@@UAE@XZ",
+      "source": "src/rebuild/scaleform/GRefCountWeakSupportImpl.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "scaleform/GRefCountWeakSupportImpl.cpp",
+      "relocations": {
+        "??_7GRefCountWeakSupportImpl@@6B@": "0x009eee94",
+        "??_7GRefCountWeakSupportBase@@6B@": "0x009ce240",
+        "_releaseWeakBlock@4": "0x005d4400"
+      }
+    },
+    {
       "address": "0x005d4bf0",
       "size": 38,
       "symbol": "?Init@GSystem@@SAXABUHeapDesc@GMemoryHeap@@PAVGSysAlloc@@@Z",
