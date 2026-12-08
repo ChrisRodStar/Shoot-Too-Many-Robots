@@ -236,3 +236,81 @@ void* Unassigned92TiNode::FUN_008f3430()
     }
     return 0;
 }
+
+extern "C" {
+    __declspec(dllimport) int __cdecl isspace(int c);
+    __declspec(dllimport) void __cdecl _wassert(const wchar_t* expr, const wchar_t* file, unsigned int line);
+}
+
+int __cdecl FUN_008f78a0(unsigned char c)
+{
+    return isspace(c) || c == '\n' || c == '\r';
+}
+
+int __cdecl FUN_008ea480(const int* a, const int* b)
+{
+    for (int i = 0; i < 3; ++i) {
+        if (a[i] != b[i]) {
+            return 0;
+        }
+    }
+    return 1;
+}
+
+class Unassigned92TiClearNode {
+public:
+    virtual ~Unassigned92TiClearNode();
+    unsigned char pad_04[0x14];
+    Unassigned92TiClearNode* m_firstChild18;
+    Unassigned92TiClearNode* m_lastChild1c;
+    unsigned char pad_20[0x08];
+    Unassigned92TiClearNode* m_next28;
+
+    void FUN_008f2d30();
+};
+
+void Unassigned92TiClearNode::FUN_008f2d30()
+{
+    Unassigned92TiClearNode* node = m_firstChild18;
+    while (node) {
+        Unassigned92TiClearNode* temp = node;
+        node = node->m_next28;
+        delete temp;
+    }
+    m_firstChild18 = 0;
+    m_lastChild1c = 0;
+}
+
+extern int __cdecl Helper8EA4D0(const int* a, const int* b);
+
+int __cdecl FUN_008ea570(const int* a, const int* b)
+{
+    int rev[3];
+    rev[0] = b[2];
+    rev[1] = b[1];
+    rev[2] = b[0];
+    return Helper8EA4D0(a, rev);
+}
+
+struct Unassigned92Item16 {
+    unsigned char data[16];
+};
+
+extern const wchar_t g_assertExpr8F1EB0[];
+extern const wchar_t g_assertFile8F1EB0[];
+
+class Unassigned92Array16 {
+public:
+    Unassigned92Item16* m_items0;
+    int m_count4;
+
+    Unassigned92Item16* FUN_008f1eb0(int idx);
+};
+
+Unassigned92Item16* Unassigned92Array16::FUN_008f1eb0(int idx)
+{
+    if (idx < 0 || idx >= m_count4) {
+        _wassert(g_assertExpr8F1EB0, g_assertFile8F1EB0, 0x58);
+    }
+    return &m_items0[idx];
+}

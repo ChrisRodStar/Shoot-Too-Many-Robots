@@ -34434,6 +34434,56 @@
       "unit": "misc/unassigned_0092.cpp"
     },
     {
+      "address": "0x008ea480",
+      "size": 43,
+      "symbol": "?FUN_008ea480@@YAHPBH0@Z",
+      "source": "src/rebuild/misc/unassigned_0092.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0092.cpp"
+    },
+    {
+      "address": "0x008ea570",
+      "size": 44,
+      "symbol": "?FUN_008ea570@@YAHPBH0@Z",
+      "source": "src/rebuild/misc/unassigned_0092.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0092.cpp",
+      "relocations": {
+        "?Helper8EA4D0@@YAHPBH0@Z": "0x008ea4d0"
+      }
+    },
+    {
+      "address": "0x008f1eb0",
+      "size": 50,
+      "symbol": "?FUN_008f1eb0@Unassigned92Array16@@QAEPAUUnassigned92Item16@@H@Z",
+      "source": "src/rebuild/misc/unassigned_0092.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0092.cpp",
+      "relocations": {
+        "__imp___wassert": "0x009cc32c",
+        "?g_assertExpr8F1EB0@@3QB_WB": "0x00a4845c",
+        "?g_assertFile8F1EB0@@3QB_WB": "0x00a48348"
+      }
+    },
+    {
       "address": "0x008f1ef0",
       "size": 41,
       "symbol": "?FUN_008f1ef0@Unassigned92Buf@@QAEXXZ",
@@ -34518,6 +34568,20 @@
       "relocations": {
         "?Helper8F7550@Unassigned92Str@@QAEXPBDI@Z": "0x008f7550"
       }
+    },
+    {
+      "address": "0x008f2d30",
+      "size": 43,
+      "symbol": "?FUN_008f2d30@Unassigned92TiClearNode@@QAEXXZ",
+      "source": "src/rebuild/misc/unassigned_0092.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0092.cpp"
     },
     {
       "address": "0x008f3400",
@@ -34661,6 +34725,23 @@
         "/IDecompile/include"
       ],
       "unit": "game/TiXmlDocument.cpp"
+    },
+    {
+      "address": "0x008f78a0",
+      "size": 41,
+      "symbol": "?FUN_008f78a0@@YAHE@Z",
+      "source": "src/rebuild/misc/unassigned_0092.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0092.cpp",
+      "relocations": {
+        "__imp__isspace": "0x009cc324"
+      }
     },
     {
       "address": "0x008f99e0",
