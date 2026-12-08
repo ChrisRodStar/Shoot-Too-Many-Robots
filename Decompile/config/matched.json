@@ -20343,6 +20343,20 @@
       "unit": "game/Sprite.cpp"
     },
     {
+      "address": "0x007529a0",
+      "size": 44,
+      "symbol": "?vfunc_07@Sprite@@QAE_NAAUSpriteBounds@@@Z",
+      "source": "src/rebuild/game/Sprite.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/Sprite.cpp"
+    },
+    {
       "address": "0x00752be0",
       "size": 4,
       "symbol": "?vfunc_10@Player@@QAEPAHXZ",
@@ -28792,6 +28806,20 @@
       "unit": "platform/DiskSyncFile.cpp"
     },
     {
+      "address": "0x0082d1f0",
+      "size": 7,
+      "symbol": "?vfunc_11@PackageSyncFile@@UAE_NXZ",
+      "source": "src/rebuild/game/PackageSyncFile.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/PackageSyncFile.cpp"
+    },
+    {
       "address": "0x0082d4c0",
       "size": 24,
       "symbol": "?vfunc_09@DiskSyncFile@@UAEHXZ",
@@ -34517,6 +34545,20 @@
       }
     },
     {
+      "address": "0x008faa30",
+      "size": 22,
+      "symbol": "?vfunc_19@PCProfiles@@QAE_NPA_KH@Z",
+      "source": "src/rebuild/game/PCProfiles.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/PCProfiles.cpp"
+    },
+    {
       "address": "0x008faa50",
       "size": 3,
       "symbol": "?vfunc_05@SteamProfiles@@UAEXH@Z",
@@ -34537,6 +34579,20 @@
         "_g_af2418": "0x00af2418",
         "_g_af2990": "0x00af2990"
       }
+    },
+    {
+      "address": "0x008faa60",
+      "size": 8,
+      "symbol": "?vfunc_06@PCProfiles@@QAEHH@Z",
+      "source": "src/rebuild/game/PCProfiles.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/PCProfiles.cpp"
     },
     {
       "address": "0x008faa70",
@@ -34793,6 +34849,23 @@
         "/IDecompile/include"
       ],
       "unit": "online/steam/SteamProfiles.cpp"
+    },
+    {
+      "address": "0x008fb040",
+      "size": 19,
+      "symbol": "?vfunc_45@PCProfiles@@QAE_NHHPAUPCProfileId@@@Z",
+      "source": "src/rebuild/game/PCProfiles.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/PCProfiles.cpp",
+      "relocations": {
+        "?Check@PCProfileId@@QAE_N_K@Z": "0x0040f900"
+      }
     },
     {
       "address": "0x008fdf10",
