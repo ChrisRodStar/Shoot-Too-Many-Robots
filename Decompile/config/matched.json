@@ -33223,6 +33223,76 @@
       }
     },
     {
+      "address": "0x008e5940",
+      "size": 25,
+      "symbol": "?vfunc_07@MemoryWriteBuffer@@UAEAAV1@E@Z",
+      "source": "src/rebuild/platform/MemoryWriteBuffer.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "platform/MemoryWriteBuffer.cpp"
+    },
+    {
+      "address": "0x008e5960",
+      "size": 25,
+      "symbol": "?vfunc_08@MemoryWriteBuffer@@UAEAAV1@G@Z",
+      "source": "src/rebuild/platform/MemoryWriteBuffer.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "platform/MemoryWriteBuffer.cpp"
+    },
+    {
+      "address": "0x008e5980",
+      "size": 25,
+      "symbol": "?vfunc_09@MemoryWriteBuffer@@UAEAAV1@I@Z",
+      "source": "src/rebuild/platform/MemoryWriteBuffer.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "platform/MemoryWriteBuffer.cpp"
+    },
+    {
+      "address": "0x008e59a0",
+      "size": 25,
+      "symbol": "?vfunc_10@MemoryWriteBuffer@@UAEAAV1@M@Z",
+      "source": "src/rebuild/platform/MemoryWriteBuffer.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "platform/MemoryWriteBuffer.cpp"
+    },
+    {
+      "address": "0x008e59c0",
+      "size": 25,
+      "symbol": "?vfunc_11@MemoryWriteBuffer@@UAEAAV1@_K@Z",
+      "source": "src/rebuild/platform/MemoryWriteBuffer.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "platform/MemoryWriteBuffer.cpp"
+    },
+    {
       "address": "0x008e5a80",
       "size": 10,
       "symbol": "?vfunc_01@MemoryReadBuffer@@UAEEXZ",
