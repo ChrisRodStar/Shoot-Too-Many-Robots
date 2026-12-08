@@ -19,3 +19,11 @@ struct S_0089caa0 { unsigned char p[101]; unsigned char v; void set(); };
 void S_0089caa0::set() { v = 1; }
 struct S_0089cad0 { unsigned char p[100]; unsigned char v; void set(unsigned char x); };
 void S_0089cad0::set(unsigned char x) { v = x; }
+
+#include "rebuild/render/FxLightControl.h"
+
+void FxLightControl::vfunc_06()
+{
+    m_flag65 = 0;
+    UpdateLight();
+}
