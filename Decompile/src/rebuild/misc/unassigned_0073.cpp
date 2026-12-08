@@ -269,3 +269,97 @@ bool __cdecl FUN_007e9670(int* obj)
     Helper7C1960(*obj)->fn18(obj);
     return true;
 }
+
+bool __cdecl FUN_007d7b70(Unassigned73Align24* r)
+{
+    Helper7D3AD0(r);
+    r->m_ptr24 += (unsigned int)r;
+    return true;
+}
+
+bool __cdecl FUN_007d7b90(Unassigned73Align24* r)
+{
+    Helper7D3AE0(r);
+    r->m_ptr24 -= (unsigned int)r;
+    return true;
+}
+
+bool __cdecl FUN_007d8050(Unassigned73Align14* r)
+{
+    Helper7D3AD0(r);
+    r->m_ptr14 += (unsigned int)r;
+    return true;
+}
+
+class Unassigned73IntVec {
+public:
+    int* m_data0;
+    int m_count4;
+
+    int FUN_007d7060(int idx);
+};
+
+int Unassigned73IntVec::FUN_007d7060(int idx)
+{
+    if (idx < 0 || idx >= m_count4) {
+        return -1;
+    }
+    return m_data0[idx];
+}
+
+extern void __cdecl Helper7D45A0(unsigned int p);
+
+class Unassigned73Disloc {
+public:
+    unsigned int m_ptr0;
+    unsigned int m_pad4;
+    unsigned int m_ptr8;
+    unsigned int m_padc;
+    unsigned int m_ptr10;
+
+    bool FUN_007d7210();
+};
+
+bool Unassigned73Disloc::FUN_007d7210()
+{
+    m_ptr8 -= (unsigned int)this;
+    m_ptr0 -= (unsigned int)this;
+    Helper7D45A0(m_ptr10);
+    m_ptr10 -= (unsigned int)this;
+    return true;
+}
+
+extern void __cdecl Helper7D4A50(void* p);
+extern void __cdecl Helper7D4A60(void* p);
+
+bool __cdecl FUN_007db320(unsigned char* p)
+{
+    Helper7D3AD0(p);
+    Helper7D4A50(p + 0x10);
+    return true;
+}
+
+bool __cdecl FUN_007db340(unsigned char* p)
+{
+    Helper7D4A60(p + 0x10);
+    Helper7D3AE0(p);
+    return true;
+}
+
+struct Unassigned73Desc10 {
+    unsigned char pad_00[0x10];
+    int m_val10;
+};
+
+struct Unassigned73Rec1C {
+    unsigned char pad_00[0x1c];
+    int m_val1c;
+};
+
+extern Unassigned73Desc10* __cdecl Helper7C1A10(int id);
+
+bool __cdecl FUN_007e75e0(Unassigned73Rec1C* r)
+{
+    r->m_val1c = Helper7C1A10(r->m_val1c)->m_val10;
+    return true;
+}
