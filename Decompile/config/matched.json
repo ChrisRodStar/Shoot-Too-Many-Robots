@@ -5587,6 +5587,74 @@
       "unit": "game/robots/RobotBehaviorOverlord.cpp"
     },
     {
+      "address": "0x0054efe0",
+      "size": 39,
+      "symbol": "?vfunc_19@RobotBehaviorOverlord@@UAEXM@Z",
+      "source": "src/rebuild/game/robots/RobotBehaviorOverlord.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/robots/RobotBehaviorOverlord.cpp",
+      "relocations": {
+        "?g_overlordNetManager@@3PAUOverlordNetManager@@A": "0x00af27a0",
+        "?IsServer@OverlordNetManager@@QAE_NXZ": "0x00717710"
+      }
+    },
+    {
+      "address": "0x0054f020",
+      "size": 44,
+      "symbol": "?vfunc_17@RobotBehaviorOverlord@@UAEXI@Z",
+      "source": "src/rebuild/game/robots/RobotBehaviorOverlord.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/robots/RobotBehaviorOverlord.cpp",
+      "relocations": {
+        "?g_overlordNetManager@@3PAUOverlordNetManager@@A": "0x00af27a0",
+        "?IsServer@OverlordNetManager@@QAE_NXZ": "0x00717710"
+      }
+    },
+    {
+      "address": "0x0054f0f0",
+      "size": 23,
+      "symbol": "?vfunc_49@RobotBehaviorOverlord@@QAEXXZ",
+      "source": "src/rebuild/game/robots/RobotBehaviorOverlord.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/robots/RobotBehaviorOverlord.cpp",
+      "relocations": {
+        "?BaseVfunc49@RobotBehaviorOverlord@@QAEXXZ": "0x0055b3d0",
+        "?Trigger@OverlordSub90@@QAEXH@Z": "0x00722840"
+      }
+    },
+    {
+      "address": "0x0054f1d0",
+      "size": 27,
+      "symbol": "?vfunc_41@RobotBehaviorOverlord@@QAE_NXZ",
+      "source": "src/rebuild/game/robots/RobotBehaviorOverlord.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/robots/RobotBehaviorOverlord.cpp"
+    },
+    {
       "address": "0x00557000",
       "size": 6,
       "symbol": "?FUN_00557000@@YAHXZ",
