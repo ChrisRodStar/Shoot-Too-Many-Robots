@@ -193,3 +193,79 @@ Unassigned73Req* __cdecl FUN_007e83f0(Unassigned73Req* out)
     out->align = 0x04;
     return out;
 }
+
+bool __cdecl FUN_007d8070(Unassigned73Align14* r)
+{
+    Helper7D3AE0(r);
+    r->m_ptr14 -= (unsigned int)r;
+    return true;
+}
+
+bool __cdecl FUN_007d8200(Unassigned73Align48* r)
+{
+    Helper7D3AD0(r);
+    r->m_ptr48 += (unsigned int)r;
+    return true;
+}
+
+bool __cdecl FUN_007d8220(Unassigned73Align48* r)
+{
+    Helper7D3AE0(r);
+    r->m_ptr48 += (unsigned int)r;
+    return true;
+}
+
+struct Unassigned73AlignE0 {
+    unsigned char pad_00[0xe0];
+    unsigned int m_ptrE0;
+};
+
+bool __cdecl FUN_007d7a10(Unassigned73AlignE0* r)
+{
+    r->m_ptrE0 = ((unsigned int)r + 0xf3u) & ~3u;
+    return true;
+}
+
+extern void* __cdecl Helper7C1F90(int id);
+
+class Unassigned73Lookup18 {
+public:
+    unsigned char pad_00[0x18];
+    void* m_ptr18;
+    int m_id1c;
+
+    bool FUN_007e7b70();
+};
+
+bool Unassigned73Lookup18::FUN_007e7b70()
+{
+    m_ptr18 = Helper7C1F90(m_id1c);
+    return true;
+}
+
+bool __cdecl FUN_007d7d10(Unassigned73AlignE0* r)
+{
+    Helper7D3AD0(r);
+    r->m_ptrE0 += (unsigned int)r;
+    return true;
+}
+
+bool __cdecl FUN_007d7d30(Unassigned73AlignE0* r)
+{
+    Helper7D3AE0(r);
+    r->m_ptrE0 -= (unsigned int)r;
+    return true;
+}
+
+struct Unassigned73Desc18 {
+    unsigned char pad_00[0x18];
+    void (__cdecl *fn18)(void* self);
+};
+
+extern Unassigned73Desc18* __cdecl Helper7C1960(int typeId);
+
+bool __cdecl FUN_007e9670(int* obj)
+{
+    Helper7C1960(*obj)->fn18(obj);
+    return true;
+}

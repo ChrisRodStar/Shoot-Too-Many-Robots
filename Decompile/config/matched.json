@@ -28113,6 +28113,20 @@
       "unit": "misc/unassigned_0073.cpp"
     },
     {
+      "address": "0x007d7a10",
+      "size": 22,
+      "symbol": "?FUN_007d7a10@@YA_NPAUUnassigned73AlignE0@@@Z",
+      "source": "src/rebuild/misc/unassigned_0073.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0073.cpp"
+    },
+    {
       "address": "0x007d7a50",
       "size": 16,
       "symbol": "?FUN_007d7a50@@YA_NPAUUnassigned73Align14@@@Z",
@@ -28161,6 +28175,91 @@
       "address": "0x007d7aa0",
       "size": 16,
       "symbol": "?FUN_007d7aa0@@YA_NPAX@Z",
+      "source": "src/rebuild/misc/unassigned_0073.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0073.cpp",
+      "relocations": {
+        "?Helper7D3AE0@@YAXPAX@Z": "0x007d3ae0"
+      }
+    },
+    {
+      "address": "0x007d7d10",
+      "size": 24,
+      "symbol": "?FUN_007d7d10@@YA_NPAUUnassigned73AlignE0@@@Z",
+      "source": "src/rebuild/misc/unassigned_0073.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0073.cpp",
+      "relocations": {
+        "?Helper7D3AD0@@YAXPAX@Z": "0x007d3ad0"
+      }
+    },
+    {
+      "address": "0x007d7d30",
+      "size": 24,
+      "symbol": "?FUN_007d7d30@@YA_NPAUUnassigned73AlignE0@@@Z",
+      "source": "src/rebuild/misc/unassigned_0073.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0073.cpp",
+      "relocations": {
+        "?Helper7D3AE0@@YAXPAX@Z": "0x007d3ae0"
+      }
+    },
+    {
+      "address": "0x007d8070",
+      "size": 21,
+      "symbol": "?FUN_007d8070@@YA_NPAUUnassigned73Align14@@@Z",
+      "source": "src/rebuild/misc/unassigned_0073.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0073.cpp",
+      "relocations": {
+        "?Helper7D3AE0@@YAXPAX@Z": "0x007d3ae0"
+      }
+    },
+    {
+      "address": "0x007d8200",
+      "size": 21,
+      "symbol": "?FUN_007d8200@@YA_NPAUUnassigned73Align48@@@Z",
+      "source": "src/rebuild/misc/unassigned_0073.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0073.cpp",
+      "relocations": {
+        "?Helper7D3AD0@@YAXPAX@Z": "0x007d3ad0"
+      }
+    },
+    {
+      "address": "0x007d8220",
+      "size": 21,
+      "symbol": "?FUN_007d8220@@YA_NPAUUnassigned73Align48@@@Z",
       "source": "src/rebuild/misc/unassigned_0073.cpp",
       "kind": "function",
       "flags": [
@@ -28453,6 +28552,23 @@
         "/IDecompile/include"
       ],
       "unit": "misc/unassigned_0073.cpp"
+    },
+    {
+      "address": "0x007e7b70",
+      "size": 22,
+      "symbol": "?FUN_007e7b70@Unassigned73Lookup18@@QAE_NXZ",
+      "source": "src/rebuild/misc/unassigned_0073.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0073.cpp",
+      "relocations": {
+        "?Helper7C1F90@@YAPAXH@Z": "0x007c1f90"
+      }
     },
     {
       "address": "0x007e7e70",
@@ -29083,6 +29199,23 @@
         "/IDecompile/include"
       ],
       "unit": "misc/unassigned_0073.cpp"
+    },
+    {
+      "address": "0x007e9670",
+      "size": 26,
+      "symbol": "?FUN_007e9670@@YA_NPAH@Z",
+      "source": "src/rebuild/misc/unassigned_0073.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0073.cpp",
+      "relocations": {
+        "?Helper7C1960@@YAPAUUnassigned73Desc18@@H@Z": "0x007c1960"
+      }
     },
     {
       "address": "0x007e96b0",
