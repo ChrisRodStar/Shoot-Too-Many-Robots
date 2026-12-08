@@ -98,3 +98,67 @@ void __cdecl FUN_007e9720(unsigned char* out, const Unassigned73Rec28* r)
 {
     *out = r->m_val28;
 }
+
+class Unassigned73Morpheme {
+public:
+    unsigned char pad_00[0x10];
+    unsigned int m_offset10;
+
+    void BaseLocate();
+    bool FUN_007ea540();
+};
+
+bool Unassigned73Morpheme::FUN_007ea540()
+{
+    BaseLocate();
+    m_offset10 += (unsigned int)this;
+    return true;
+}
+
+struct Unassigned73Align24 {
+    unsigned char pad_00[0x24];
+    unsigned int m_ptr24;
+};
+
+bool __cdecl FUN_007d79e0(Unassigned73Align24* r)
+{
+    r->m_ptr24 = ((unsigned int)r + 0x33u) & ~3u;
+    return true;
+}
+
+struct Unassigned73Align14 {
+    unsigned char pad_00[0x14];
+    unsigned int m_ptr14;
+};
+
+bool __cdecl FUN_007d7a50(Unassigned73Align14* r)
+{
+    r->m_ptr14 = ((unsigned int)r + 0x23u) & ~3u;
+    return true;
+}
+
+struct Unassigned73Align48 {
+    unsigned char pad_00[0x48];
+    unsigned int m_ptr48;
+};
+
+bool __cdecl FUN_007d7a80(Unassigned73Align48* r)
+{
+    r->m_ptr48 = ((unsigned int)r + 0x53u) & ~3u;
+    return true;
+}
+
+extern void __cdecl Helper7D3AD0(void* p);
+extern void __cdecl Helper7D3AE0(void* p);
+
+bool __cdecl FUN_007d7a90(void* p)
+{
+    Helper7D3AD0(p);
+    return true;
+}
+
+bool __cdecl FUN_007d7aa0(void* p)
+{
+    Helper7D3AE0(p);
+    return true;
+}
