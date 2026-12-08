@@ -294,3 +294,78 @@ bool __cdecl FUN_007d37a0(Unassigned72Arr3* r)
     r->m_p1c = p + stride;
     return true;
 }
+
+bool __cdecl FUN_007d5c60(Unassigned72Wrap10* r)
+{
+    Unassigned72Wrap10* sub = (Unassigned72Wrap10*)((unsigned char*)r + 0x80);
+    r->m_sub10 = (unsigned int)sub;
+    Unassigned72Sub* sub2 = (Unassigned72Sub*)((unsigned char*)sub + 0x80);
+    sub->m_sub10 = (unsigned int)sub2;
+    sub2->Init7C0B50();
+    return true;
+}
+
+struct Unassigned72CopyBF {
+    unsigned char pad_00[0x10];
+    unsigned char m_b10;
+    unsigned char m_b11;
+    unsigned short pad_12;
+    float m_f14;
+};
+
+bool __cdecl FUN_007d3550(const Unassigned72CopyBF* src, Unassigned72CopyBF* dst)
+{
+    dst->m_b11 = src->m_b11;
+    dst->m_b10 = src->m_b10;
+    dst->m_f14 = src->m_f14;
+    return true;
+}
+
+struct Unassigned72SubBE0 {
+    void Loc7B6BE0();
+};
+
+struct Unassigned72Wrap430 {
+    unsigned char pad_00[0x04];
+    int m_v04;
+    unsigned char pad_08[0x28];
+    unsigned int m_p30;
+};
+
+bool __cdecl FUN_007d6050(Unassigned72Wrap430* r)
+{
+    r->m_v04 = 0;
+    if (r->m_p30) {
+        r->m_p30 += (unsigned int)r;
+        ((Unassigned72SubBE0*)r->m_p30)->Loc7B6BE0();
+    }
+    return true;
+}
+
+struct Unassigned72Wrap428 {
+    unsigned char pad_00[0x04];
+    int m_v04;
+    unsigned char pad_08[0x20];
+    unsigned int m_p28;
+};
+
+bool __cdecl FUN_007d6120(Unassigned72Wrap428* r)
+{
+    r->m_v04 = 0;
+    if (r->m_p28) {
+        r->m_p28 += (unsigned int)r;
+        ((Unassigned72SubBE0*)r->m_p28)->Loc7B6BE0();
+    }
+    return true;
+}
+
+bool __cdecl FUN_007d6bf0(Unassigned72Wrap410* r)
+{
+    r->m_p10 += (unsigned int)r;
+    r->m_v04 = 0;
+    Unassigned72Wrap410* sub = (Unassigned72Wrap410*)r->m_p10;
+    sub->m_p10 += (unsigned int)sub;
+    sub->m_v04 = 0;
+    ((Unassigned72Sub770*)sub->m_p10)->Loc7BB770();
+    return true;
+}
