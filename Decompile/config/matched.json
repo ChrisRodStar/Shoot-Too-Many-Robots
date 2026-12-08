@@ -7417,6 +7417,23 @@
       "unit": "game/NutPickup.cpp"
     },
     {
+      "address": "0x00581af0",
+      "size": 62,
+      "symbol": "?vfunc_13@SomervilleKdTreeSceneManager@@UAE_NXZ",
+      "source": "src/rebuild/game/SomervilleKdTreeSceneManager.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/SomervilleKdTreeSceneManager.cpp",
+      "relocations": {
+        "?g_kdTreeApp@@3PAUKdApp@@A": "0x00ad9b58"
+      }
+    },
+    {
       "address": "0x00582410",
       "size": 31,
       "symbol": "??_GIMaterialParameter@@UAEPAXI@Z",
@@ -19935,6 +19952,24 @@
       "relocations": {
         "??1AchievementManager@@QAE@XZ": "0x00742cd0",
         "??3@YAXPAX@Z": "0x00821090"
+      }
+    },
+    {
+      "address": "0x00743170",
+      "size": 60,
+      "symbol": "?vfunc_10@SomervilleKdTreeSceneManager@@UAEXXZ",
+      "source": "src/rebuild/game/SomervilleKdTreeSceneManager.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/SomervilleKdTreeSceneManager.cpp",
+      "relocations": {
+        "?g_kdTreeCamMgr@@3PAUKdCamMgr@@A": "0x00af2618",
+        "?SetFlag@KdSub178@@QAEXH@Z": "0x00756270"
       }
     },
     {
