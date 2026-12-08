@@ -34652,6 +34652,20 @@
       }
     },
     {
+      "address": "0x008eaa70",
+      "size": 73,
+      "symbol": "?FUN_008eaa70@@YAMMMMPBUUnassigned92Vec3@@@Z",
+      "source": "src/rebuild/misc/unassigned_0092.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0092.cpp"
+    },
+    {
       "address": "0x008f1eb0",
       "size": 50,
       "symbol": "?FUN_008f1eb0@Unassigned92Array16@@QAEPAUUnassigned92Item16@@H@Z",
