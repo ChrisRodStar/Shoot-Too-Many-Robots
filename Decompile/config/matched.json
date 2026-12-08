@@ -27894,6 +27894,90 @@
       "unit": "misc/unassigned_0072.cpp"
     },
     {
+      "address": "0x007d3570",
+      "size": 18,
+      "symbol": "?FUN_007d3570@@YAPAUUnassigned72Req@@PAU1@@Z",
+      "source": "src/rebuild/misc/unassigned_0072.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0072.cpp"
+    },
+    {
+      "address": "0x007d35c0",
+      "size": 18,
+      "symbol": "?FUN_007d3570@@YAPAUUnassigned72Req@@PAU1@@Z",
+      "source": "src/rebuild/misc/unassigned_0072.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0072.cpp"
+    },
+    {
+      "address": "0x007d3620",
+      "size": 18,
+      "symbol": "?FUN_007d3620@@YAPAUUnassigned72Req@@PAU1@@Z",
+      "source": "src/rebuild/misc/unassigned_0072.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0072.cpp"
+    },
+    {
+      "address": "0x007d3640",
+      "size": 18,
+      "symbol": "?FUN_007d3570@@YAPAUUnassigned72Req@@PAU1@@Z",
+      "source": "src/rebuild/misc/unassigned_0072.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0072.cpp"
+    },
+    {
+      "address": "0x007d3660",
+      "size": 18,
+      "symbol": "?FUN_007d3570@@YAPAUUnassigned72Req@@PAU1@@Z",
+      "source": "src/rebuild/misc/unassigned_0072.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0072.cpp"
+    },
+    {
+      "address": "0x007d3750",
+      "size": 18,
+      "symbol": "?FUN_007d3570@@YAPAUUnassigned72Req@@PAU1@@Z",
+      "source": "src/rebuild/misc/unassigned_0072.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0072.cpp"
+    },
+    {
       "address": "0x007d3820",
       "size": 17,
       "symbol": "?FUN_007d33b0@@YA_NPBUUnassigned72CopyI@@PAU1@@Z",
@@ -27939,6 +28023,20 @@
       "address": "0x007d38c0",
       "size": 18,
       "symbol": "?FUN_007d2a90@@YAPAUUnassigned72Req@@PAU1@@Z",
+      "source": "src/rebuild/misc/unassigned_0072.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0072.cpp"
+    },
+    {
+      "address": "0x007d39d0",
+      "size": 22,
+      "symbol": "?FUN_007d39d0@@YA_NPAUUnassigned72Outer34@@@Z",
       "source": "src/rebuild/misc/unassigned_0072.cpp",
       "kind": "function",
       "flags": [
@@ -28272,6 +28370,23 @@
       "unit": "misc/unassigned_0072.cpp"
     },
     {
+      "address": "0x007d4840",
+      "size": 21,
+      "symbol": "?FUN_007d4840@@YA_NPAUUnassigned72Wrap10@@@Z",
+      "source": "src/rebuild/misc/unassigned_0072.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0072.cpp",
+      "relocations": {
+        "?Init7C0B50@Unassigned72Sub@@QAEXXZ": "0x007c0b50"
+      }
+    },
+    {
       "address": "0x007d49c0",
       "size": 14,
       "symbol": "?FUN_007d3af0@@YA_NPAUUnassigned72Rec04@@@Z",
@@ -28592,6 +28707,23 @@
         "/IDecompile/include"
       ],
       "unit": "misc/unassigned_0072.cpp"
+    },
+    {
+      "address": "0x007d6680",
+      "size": 20,
+      "symbol": "?FUN_007d6680@@YA_NPAUUnassigned72Wrap10@@@Z",
+      "source": "src/rebuild/misc/unassigned_0072.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0072.cpp",
+      "relocations": {
+        "?Disloc7BB7C0@Unassigned72Sub@@QAEXXZ": "0x007bb7c0"
+      }
     },
     {
       "address": "0x007d7020",

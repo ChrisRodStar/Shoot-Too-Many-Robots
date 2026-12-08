@@ -109,3 +109,60 @@ Unassigned72Req* __cdecl FUN_007d2a90(Unassigned72Req* out)
     out->align = 0x10;
     return out;
 }
+
+Unassigned72Req* __cdecl FUN_007d3570(Unassigned72Req* out)
+{
+    out->size = 0x30;
+    out->align = 0x10;
+    return out;
+}
+
+Unassigned72Req* __cdecl FUN_007d3620(Unassigned72Req* out)
+{
+    out->size = 0x40;
+    out->align = 0x10;
+    return out;
+}
+
+struct Unassigned72Sub {
+    void Disloc7BB7C0();
+    void Init7C0B50();
+};
+
+struct Unassigned72Wrap10 {
+    unsigned char pad_00[0x10];
+    unsigned int m_sub10;
+};
+
+bool __cdecl FUN_007d6680(Unassigned72Wrap10* r)
+{
+    ((Unassigned72Sub*)r->m_sub10)->Disloc7BB7C0();
+    r->m_sub10 -= (unsigned int)r;
+    return true;
+}
+
+bool __cdecl FUN_007d4840(Unassigned72Wrap10* r)
+{
+    Unassigned72Sub* sub = (Unassigned72Sub*)((unsigned char*)r + 0x80);
+    r->m_sub10 = (unsigned int)sub;
+    sub->Init7C0B50();
+    return true;
+}
+
+struct Unassigned72Inner14 {
+    unsigned char pad_00[0x14];
+    unsigned int m_ptr14;
+};
+
+struct Unassigned72Outer34 {
+    unsigned char pad_00[0x34];
+    Unassigned72Inner14* m_ptr34;
+};
+
+bool __cdecl FUN_007d39d0(Unassigned72Outer34* r)
+{
+    Unassigned72Inner14* p = (Unassigned72Inner14*)(((unsigned int)r + 0x4fu) & ~0xfu);
+    r->m_ptr34 = p;
+    p->m_ptr14 = (unsigned int)p + 0x20u;
+    return true;
+}
