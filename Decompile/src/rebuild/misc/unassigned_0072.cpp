@@ -35,3 +35,29 @@ bool FUN_007d5aa0() { return true; }
 bool FUN_007d6000() { return true; }
 bool FUN_007d61f0() { return true; }
 bool FUN_007d6300() { return true; }
+
+struct Unassigned72Rec04 {
+    unsigned char pad_00[0x04];
+    int m_val04;
+};
+
+bool __cdecl FUN_007d3af0(Unassigned72Rec04* r)
+{
+    r->m_val04 = 0;
+    return true;
+}
+
+extern void __cdecl U72Helper7D3AD0(void* p);
+extern void __cdecl U72Helper7D3AE0(void* p);
+
+bool __cdecl FUN_007d2a50(void* p)
+{
+    U72Helper7D3AD0(p);
+    return true;
+}
+
+bool __cdecl FUN_007d2a60(void* p)
+{
+    U72Helper7D3AE0(p);
+    return true;
+}
