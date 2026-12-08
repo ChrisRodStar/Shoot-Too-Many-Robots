@@ -345,9 +345,11 @@ void Unassigned92TiCopy::CopyTo(Unassigned92TiCopy* target) const
 class Unassigned92PhysXSDK {
 public:
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05();
+    virtual void v04();
+    virtual bool v05(int a, int b);
     virtual bool v06(int a, int b);
     virtual bool v07(int a, int b);
+    virtual bool v08(int a, int b);
 };
 
 extern Unassigned92PhysXSDK* g_physxSdk;
@@ -431,4 +433,95 @@ void Unassigned92TiAssignA::FUN_008f59b0(const Unassigned92TiAssignA& base)
     m_firstChild18 = 0;
     m_lastChild1c = 0;
     base.CopyToB(this);
+}
+
+bool __cdecl FUN_008e5f00(int a, int b)
+{
+    if (!g_physxSdk) {
+        g_physxSdk = NxCreatePhysicsSDK(0x2080400);
+        if (!g_physxSdk) {
+            return false;
+        }
+    }
+    return g_physxSdk->v08(a, b);
+}
+
+bool __cdecl FUN_008e5f40(int a, int b)
+{
+    if (!g_physxSdk) {
+        g_physxSdk = NxCreatePhysicsSDK(0x2080400);
+        if (!g_physxSdk) {
+            return false;
+        }
+    }
+    return g_physxSdk->v05(a, b);
+}
+
+struct Unassigned92Mesh {
+    unsigned char pad_00[0x08];
+    void* m_ptr08;
+    unsigned char pad_0c[0x08];
+    void* m_ptr14;
+};
+
+int __stdcall FUN_008eaa10(Unassigned92Mesh* m)
+{
+    if (m->m_ptr08) {
+        free(m->m_ptr08);
+        m->m_ptr08 = 0;
+    }
+    if (m->m_ptr14) {
+        free(m->m_ptr14);
+        m->m_ptr14 = 0;
+    }
+    return 0;
+}
+
+extern int __cdecl TiXmlFputc(int ch, void* fp);
+
+class Unassigned92TiDocSave {
+public:
+    virtual void v00();
+    virtual void Print(void* fp, int depth) const;
+
+    unsigned char pad_04[0x40];
+    unsigned char m_useBom44;
+
+    bool FUN_008f3480(void* fp) const;
+};
+
+bool Unassigned92TiDocSave::FUN_008f3480(void* fp) const
+{
+    if (m_useBom44) {
+        TiXmlFputc((char)0xef, fp);
+        TiXmlFputc((char)0xbb, fp);
+        TiXmlFputc((char)0xbf, fp);
+    }
+    Print(fp, 0);
+    return true;
+}
+
+extern const wchar_t g_assertFile8F4EE0[];
+extern const wchar_t g_assertExpr1_8F4EE0[];
+extern const wchar_t g_assertExpr2_8F4EE0[];
+
+class Unassigned92TiAttrSet {
+public:
+    unsigned char pad_00[0x1c];
+    Unassigned92TiAttrSet* m_prev1c;
+    Unassigned92TiAttrSet* m_next20;
+
+    void Helper8F6240();
+    void FUN_008f4ee0();
+};
+
+void Unassigned92TiAttrSet::FUN_008f4ee0()
+{
+    if (m_next20 != this) {
+        _wassert(g_assertExpr1_8F4EE0, g_assertFile8F4EE0, 0x6b9);
+    }
+    if (m_prev1c != this) {
+        _wassert(g_assertExpr2_8F4EE0, g_assertFile8F4EE0, 0x6ba);
+    }
+    Helper8F6240();
 }
