@@ -341,3 +341,94 @@ void Unassigned92TiCopy::CopyTo(Unassigned92TiCopy* target) const
     target->m_str20.Assign(s, (unsigned int)strlen(s));
     target->m_userData0c = m_userData0c;
 }
+
+class Unassigned92PhysXSDK {
+public:
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+    virtual void v04(); virtual void v05();
+    virtual bool v06(int a, int b);
+    virtual bool v07(int a, int b);
+};
+
+extern Unassigned92PhysXSDK* g_physxSdk;
+extern "C" __declspec(dllimport) Unassigned92PhysXSDK* __cdecl NxCreatePhysicsSDK(unsigned int version);
+
+bool __cdecl FUN_008e5e80(int a, int b)
+{
+    if (!g_physxSdk) {
+        g_physxSdk = NxCreatePhysicsSDK(0x2080400);
+        if (!g_physxSdk) {
+            return false;
+        }
+    }
+    return g_physxSdk->v06(a, b);
+}
+
+bool __cdecl FUN_008e5ec0(int a, int b)
+{
+    if (!g_physxSdk) {
+        g_physxSdk = NxCreatePhysicsSDK(0x2080400);
+        if (!g_physxSdk) {
+            return false;
+        }
+    }
+    return g_physxSdk->v07(a, b);
+}
+
+class Unassigned92TiTextCopy : public Unassigned92TiCopy {
+public:
+    unsigned char pad_24[0x08];
+    unsigned char m_cdata2c;
+
+    void CopyTo(Unassigned92TiTextCopy* target) const;
+};
+
+void Unassigned92TiTextCopy::CopyTo(Unassigned92TiTextCopy* target) const
+{
+    const char* s = m_str20.m_rep->str;
+    target->m_str20.Assign(s, (unsigned int)strlen(s));
+    target->m_userData0c = m_userData0c;
+    target->m_cdata2c = m_cdata2c;
+}
+
+Unassigned92Vec3* __cdecl FUN_008e6470(Unassigned92Vec3* out, const Unassigned92Vec3* a, const Unassigned92Vec3* b)
+{
+    out->x = a->y * b->z - a->z * b->y;
+    out->y = a->z * b->x - a->x * b->z;
+    out->z = b->y * a->x - b->x * a->y;
+    return out;
+}
+
+class Unassigned92TiAssignA : public Unassigned92TiClearNode {
+public:
+    void CopyToA(Unassigned92TiAssignA* target) const;
+    void CopyToB(Unassigned92TiAssignA* target) const;
+    void FUN_008f5520(const Unassigned92TiAssignA& base);
+    void FUN_008f59b0(const Unassigned92TiAssignA& base);
+};
+
+void Unassigned92TiAssignA::FUN_008f5520(const Unassigned92TiAssignA& base)
+{
+    Unassigned92TiClearNode* node = m_firstChild18;
+    while (node) {
+        Unassigned92TiClearNode* temp = node;
+        node = node->m_next28;
+        delete temp;
+    }
+    m_firstChild18 = 0;
+    m_lastChild1c = 0;
+    base.CopyToA(this);
+}
+
+void Unassigned92TiAssignA::FUN_008f59b0(const Unassigned92TiAssignA& base)
+{
+    Unassigned92TiClearNode* node = m_firstChild18;
+    while (node) {
+        Unassigned92TiClearNode* temp = node;
+        node = node->m_next28;
+        delete temp;
+    }
+    m_firstChild18 = 0;
+    m_lastChild1c = 0;
+    base.CopyToB(this);
+}
