@@ -20901,6 +20901,74 @@
       "unit": "game/SimpleUpdateJob.cpp"
     },
     {
+      "address": "0x00776ac0",
+      "size": 24,
+      "symbol": "?vfunc_03@PhysXUserAllocator@@QAEPAXI@Z",
+      "source": "src/rebuild/physics/PhysXUserAllocator.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "physics/PhysXUserAllocator.cpp",
+      "relocations": {
+        "?EngineAllocAligned@@YAPAXIIIHH@Z": "0x00820e20"
+      }
+    },
+    {
+      "address": "0x00776ae0",
+      "size": 30,
+      "symbol": "?vfunc_01@PhysXUserAllocator@@QAEPAXIHH@Z",
+      "source": "src/rebuild/physics/PhysXUserAllocator.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "physics/PhysXUserAllocator.cpp",
+      "relocations": {
+        "?EngineAllocAligned@@YAPAXIIIHH@Z": "0x00820e20"
+      }
+    },
+    {
+      "address": "0x00776b00",
+      "size": 29,
+      "symbol": "?vfunc_04@PhysXUserAllocator@@QAEPAXPAXI@Z",
+      "source": "src/rebuild/physics/PhysXUserAllocator.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "physics/PhysXUserAllocator.cpp",
+      "relocations": {
+        "?EngineReallocAligned@@YAPAXPAXIIIHH@Z": "0x00820e40"
+      }
+    },
+    {
+      "address": "0x00776b20",
+      "size": 14,
+      "symbol": "?vfunc_05@PhysXUserAllocator@@QAEXPAX@Z",
+      "source": "src/rebuild/physics/PhysXUserAllocator.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "physics/PhysXUserAllocator.cpp",
+      "relocations": {
+        "?EngineFreeAligned@@YAXPAX@Z": "0x00820e60"
+      }
+    },
+    {
       "address": "0x00777900",
       "size": 36,
       "symbol": "??_GInjectionMesh@@UAEPAXI@Z",
@@ -32366,6 +32434,40 @@
         "/IDecompile/include"
       ],
       "unit": "render/FxParticleEmitterFactory.cpp"
+    },
+    {
+      "address": "0x0089e080",
+      "size": 24,
+      "symbol": "?vfunc_01@FxAllocator@@QAEPAXII@Z",
+      "source": "src/rebuild/render/FxAllocator.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/FxAllocator.cpp",
+      "relocations": {
+        "?FxEngineAlloc@@YAPAXIIIHH@Z": "0x00820e20"
+      }
+    },
+    {
+      "address": "0x0089e0a0",
+      "size": 14,
+      "symbol": "?vfunc_02@FxAllocator@@QAEXPAXI@Z",
+      "source": "src/rebuild/render/FxAllocator.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/FxAllocator.cpp",
+      "relocations": {
+        "?FxEngineFree@@YAXPAX@Z": "0x00820e60"
+      }
     },
     {
       "address": "0x0089e830",
