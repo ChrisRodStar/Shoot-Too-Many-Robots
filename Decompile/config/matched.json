@@ -13719,6 +13719,57 @@
       "unit": "scaleform/GEvent.cpp"
     },
     {
+      "address": "0x005d6530",
+      "size": 24,
+      "symbol": "?Lock@GMutex@@QAEXXZ",
+      "source": "src/rebuild/scaleform/GMutex.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "scaleform/GMutex.cpp",
+      "relocations": {
+        "__imp__WaitForSingleObject@8": "0x009cc14c"
+      }
+    },
+    {
+      "address": "0x005d6550",
+      "size": 33,
+      "symbol": "?TryLock@GMutex@@QAE_NXZ",
+      "source": "src/rebuild/scaleform/GMutex.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "scaleform/GMutex.cpp",
+      "relocations": {
+        "__imp__WaitForSingleObject@8": "0x009cc14c"
+      }
+    },
+    {
+      "address": "0x005d6590",
+      "size": 33,
+      "symbol": "?TryAcquire@GMutex@@UAE_NXZ",
+      "source": "src/rebuild/scaleform/GMutex.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "scaleform/GMutex.cpp",
+      "relocations": {
+        "__imp__WaitForSingleObject@8": "0x009cc14c"
+      }
+    },
+    {
       "address": "0x005d66d0",
       "size": 8,
       "symbol": "?Notify@GWaitCondition@@QAEXXZ",
@@ -13768,6 +13819,40 @@
       "relocations": {
         "??_7SDD_005d67d0@@6B@": "0x9ce248",
         "??3@YAXPAX@Z": "0x00821090"
+      }
+    },
+    {
+      "address": "0x005d7220",
+      "size": 10,
+      "symbol": "?Unlock@GMutex@@QAEXXZ",
+      "source": "src/rebuild/scaleform/GMutex.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "scaleform/GMutex.cpp",
+      "relocations": {
+        "?Unlock@GMutexImpl@@QAEXPAVGMutex@@@Z": "0x005d71b0"
+      }
+    },
+    {
+      "address": "0x005d7300",
+      "size": 15,
+      "symbol": "?TryAcquireCancel@GMutex@@UAE_NXZ",
+      "source": "src/rebuild/scaleform/GMutex.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "scaleform/GMutex.cpp",
+      "relocations": {
+        "?Unlock@GMutexImpl@@QAEXPAVGMutex@@@Z": "0x005d71b0"
       }
     },
     {
