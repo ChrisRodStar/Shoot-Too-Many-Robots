@@ -243,3 +243,55 @@ void __cdecl FUN_0082c4b0(short* first, short* last, int cmp)
 {
     U76Helper82C3C0(first, last, (int)(last - first), cmp);
 }
+
+#include <string.h>
+
+extern "C" __declspec(dllimport) int __cdecl _stricmp(const char* a, const char* b);
+
+class Unassigned76Str3 {
+public:
+    union {
+        char* ptr;
+        char buf[16];
+    } m_u;
+    unsigned int m_len10;
+    unsigned int m_cap14;
+
+    const char* CStr() const { return (m_cap14 > 0x10u) ? m_u.ptr : m_u.buf; }
+    Unassigned76Str3& AssignRaw(const char* s, unsigned int len);
+    Unassigned76Str3& AppendRaw(const char* s, unsigned int len);
+
+    Unassigned76Str3& FUN_00822550(const Unassigned76Str3& other);
+    Unassigned76Str3& FUN_008228e0(const char* s);
+    bool FUN_00822130() const;
+    int FUN_00821540(const Unassigned76Str3& other) const;
+};
+
+Unassigned76Str3& Unassigned76Str3::FUN_00822550(const Unassigned76Str3& other)
+{
+    if (&other == this) {
+        return *this;
+    }
+    return AssignRaw(other.CStr(), other.m_len10);
+}
+
+Unassigned76Str3& Unassigned76Str3::FUN_008228e0(const char* s)
+{
+    return AppendRaw(s, (unsigned int)strlen(s));
+}
+
+bool Unassigned76Str3::FUN_00822130() const
+{
+    const char* s = CStr();
+    for (unsigned int i = 0; i < m_len10; ++i) {
+        if ((unsigned char)s[i] & 0x80) {
+            return false;
+        }
+    }
+    return true;
+}
+
+int Unassigned76Str3::FUN_00821540(const Unassigned76Str3& other) const
+{
+    return _stricmp(CStr(), other.CStr());
+}
