@@ -363,3 +363,89 @@ bool __cdecl FUN_007e75e0(Unassigned73Rec1C* r)
     r->m_val1c = Helper7C1A10(r->m_val1c)->m_val10;
     return true;
 }
+
+extern int __cdecl Helper7C1FC0(int id);
+extern int __cdecl Helper7C1F90Int(int id);
+
+bool __cdecl FUN_007d7190(Unassigned73Rec10* r)
+{
+    if (r->m_val10) {
+        r->m_val10 = Helper7C1FC0(r->m_val10);
+    }
+    return true;
+}
+
+bool __cdecl FUN_007d76f0(Unassigned73Rec10* r)
+{
+    if (r->m_val10) {
+        r->m_val10 = Helper7C1F90Int(r->m_val10);
+    }
+    return true;
+}
+
+struct Unassigned73Src8C {
+    unsigned char pad_00[0x08];
+    int m_val8;
+    int m_valc;
+};
+
+class Unassigned73Bind {
+public:
+    unsigned char pad_00[0x10];
+    Unassigned73Src8C* m_src10;
+    int m_val14;
+    int m_val18;
+
+    bool FUN_007e7510(Unassigned73Src8C* src);
+};
+
+bool Unassigned73Bind::FUN_007e7510(Unassigned73Src8C* src)
+{
+    m_src10 = src;
+    if (src) {
+        m_val14 = src->m_val8;
+        m_val18 = src->m_valc;
+    }
+    return true;
+}
+
+struct Unassigned73Multi5 {
+    unsigned char pad_00[0x18];
+    unsigned int m_p18;
+    unsigned int m_pad1c;
+    unsigned int m_p20;
+    unsigned int m_pad24;
+    unsigned int m_p28;
+    unsigned int m_pad2c;
+    unsigned int m_p30;
+    unsigned int m_p34;
+};
+
+bool __cdecl FUN_007e7360(Unassigned73Multi5* r)
+{
+    r->m_p30 -= (unsigned int)r;
+    r->m_p34 -= (unsigned int)r;
+    r->m_p20 -= (unsigned int)r;
+    r->m_p28 -= (unsigned int)r;
+    r->m_p18 -= (unsigned int)r;
+    Helper7D3AE0(r);
+    return true;
+}
+
+bool __cdecl FUN_007e7330(Unassigned73Multi5* r)
+{
+    Helper7D3AD0(r);
+    r->m_p18 += (unsigned int)r;
+    r->m_p28 += (unsigned int)r;
+    r->m_p20 += (unsigned int)r;
+    r->m_p30 += (unsigned int)r;
+    r->m_p34 += (unsigned int)r;
+    return true;
+}
+
+Unassigned73Req* __cdecl FUN_007ea580(Unassigned73Req* out, unsigned int count)
+{
+    out->align = 4;
+    out->size = ((count * 20u + 3u) & ~3u) + 12u;
+    return out;
+}
