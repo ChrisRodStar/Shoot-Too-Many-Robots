@@ -27451,6 +27451,20 @@
       }
     },
     {
+      "address": "0x0082c570",
+      "size": 9,
+      "symbol": "?vfunc_05@DiskSyncFile@@UAE_NXZ",
+      "source": "src/rebuild/platform/DiskSyncFile.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "platform/DiskSyncFile.cpp"
+    },
+    {
       "address": "0x0082c580",
       "size": 9,
       "symbol": "??0S_0082c580@@QAE@XZ",
@@ -27482,6 +27496,74 @@
       }
     },
     {
+      "address": "0x0082c780",
+      "size": 53,
+      "symbol": "?vfunc_01@DiskSyncFile@@UAEIPAXI@Z",
+      "source": "src/rebuild/platform/DiskSyncFile.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "platform/DiskSyncFile.cpp",
+      "relocations": {
+        "__imp__fread": "0x009cc52c"
+      }
+    },
+    {
+      "address": "0x0082c7c0",
+      "size": 53,
+      "symbol": "?vfunc_03@DiskSyncFile@@UAEIPBXI@Z",
+      "source": "src/rebuild/platform/DiskSyncFile.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "platform/DiskSyncFile.cpp",
+      "relocations": {
+        "__imp__fwrite": "0x009cc534"
+      }
+    },
+    {
+      "address": "0x0082c820",
+      "size": 47,
+      "symbol": "?vfunc_10@DiskSyncFile@@UAAXPBDZZ",
+      "source": "src/rebuild/platform/DiskSyncFile.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "platform/DiskSyncFile.cpp",
+      "relocations": {
+        "__imp__vfprintf": "0x009cc3d8"
+      }
+    },
+    {
+      "address": "0x0082c870",
+      "size": 51,
+      "symbol": "?vfunc_13@DiskSyncFile@@UAE_NHHH@Z",
+      "source": "src/rebuild/platform/DiskSyncFile.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "platform/DiskSyncFile.cpp",
+      "relocations": {
+        "_sub_0082d140": "0x0082d140"
+      }
+    },
+    {
       "address": "0x0082c8f0",
       "size": 16,
       "symbol": "?vfunc_05@DiskFileSystem@@UAEHPAX@Z",
@@ -27496,6 +27578,68 @@
       "unit": "platform/DiskFileSystem.cpp",
       "relocations": {
         "diskFsHelper": "0x0082cfd0"
+      }
+    },
+    {
+      "address": "0x0082cee0",
+      "size": 41,
+      "symbol": "?vfunc_02@DiskSyncFile@@UAE_NPAX@Z",
+      "source": "src/rebuild/platform/DiskSyncFile.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "platform/DiskSyncFile.cpp",
+      "relocations": {
+        "_sub_0082d6b0": "0x0082d6b0"
+      }
+    },
+    {
+      "address": "0x0082d190",
+      "size": 42,
+      "symbol": "?vfunc_06@DiskSyncFile@@UAE_NXZ",
+      "source": "src/rebuild/platform/DiskSyncFile.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "platform/DiskSyncFile.cpp"
+    },
+    {
+      "address": "0x0082d1c0",
+      "size": 48,
+      "symbol": "?vfunc_07@DiskSyncFile@@UAE_NXZ",
+      "source": "src/rebuild/platform/DiskSyncFile.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "platform/DiskSyncFile.cpp"
+    },
+    {
+      "address": "0x0082d4c0",
+      "size": 24,
+      "symbol": "?vfunc_09@DiskSyncFile@@UAEHXZ",
+      "source": "src/rebuild/platform/DiskSyncFile.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "platform/DiskSyncFile.cpp",
+      "relocations": {
+        "_sub_0082d040": "0x0082d040"
       }
     },
     {
