@@ -31295,11 +31295,79 @@
       "unit": "render/FxParticleEmitter.cpp"
     },
     {
+      "address": "0x0089e870",
+      "size": 12,
+      "symbol": "?vfunc_06@FxParticleEmitter@@QAEXXZ",
+      "source": "src/rebuild/render/FxParticleEmitter.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/FxParticleEmitter.cpp"
+    },
+    {
+      "address": "0x0089e880",
+      "size": 41,
+      "symbol": "?vfunc_08@FxParticleEmitter@@QAEXXZ",
+      "source": "src/rebuild/render/FxParticleEmitter.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/FxParticleEmitter.cpp",
+      "relocations": {
+        "?Reset@FxParticleEmitterSubEC@@QAEXXZ": "0x00756230",
+        "?g_fxParticleEmitterManager@@3PAUFxParticleEmitterManager@@A": "0x00c1163c",
+        "?Unregister@FxParticleEmitterManagerSub1C@@QAEXPAX@Z": "0x00729fb0"
+      }
+    },
+    {
+      "address": "0x0089e900",
+      "size": 90,
+      "symbol": "?vfunc_02@FxParticleEmitterDrawable@@QAEXHHHPAUFxParticleDrawCtx@@@Z",
+      "source": "src/rebuild/render/FxParticleEmitter.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/FxParticleEmitter.cpp",
+      "relocations": {
+        "?Reset@FxParticleEmitterSubEC@@QAEXXZ": "0x00756230",
+        "?g_fxParticleEmitterManager@@3PAUFxParticleEmitterManager@@A": "0x00c1163c",
+        "?GetItemA@FxParticleEmitterManagerSub1C@@QAEPAXI@Z": "0x00729c70",
+        "?GetItemB@FxParticleEmitterManagerSub1C@@QAEPAUFxParticleItemB@@I@Z": "0x00729ca0",
+        "?Submit@FxParticleDrawCtx@@QAEXPAXPAUFxParticleItemB@@@Z": "0x00779220"
+      }
+    },
+    {
       "address": "0x008a07c0",
       "size": 4,
       "symbol": "?get@S_008a07c0@@QAEEXZ",
       "source": "src/rebuild/render/FxParticleEmitter.cpp",
       "kind": "getter",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/FxParticleEmitter.cpp"
+    },
+    {
+      "address": "0x008a07d0",
+      "size": 21,
+      "symbol": "?vfunc_04@FxParticleEmitter@@QAEHXZ",
+      "source": "src/rebuild/render/FxParticleEmitter.cpp",
+      "kind": "function",
       "flags": [
         "/O2",
         "/TP",
@@ -31321,6 +31389,20 @@
         "/IDecompile/include"
       ],
       "unit": "scaleform/GSysAlloc.cpp"
+    },
+    {
+      "address": "0x008a0800",
+      "size": 43,
+      "symbol": "?vfunc_17@FxParticleEmitter@@QAEXEABUFxParticleEmitterVec3@@@Z",
+      "source": "src/rebuild/render/FxParticleEmitter.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/FxParticleEmitter.cpp"
     },
     {
       "address": "0x008a1210",
