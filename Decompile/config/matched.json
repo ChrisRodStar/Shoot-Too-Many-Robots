@@ -15927,6 +15927,20 @@
       }
     },
     {
+      "address": "0x0061e8c0",
+      "size": 8,
+      "symbol": "?vfunc_04@Lobby2Client_Steam@@UAEHH@Z",
+      "source": "src/rebuild/game/Lobby2Client_Steam.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/Lobby2Client_Steam.cpp"
+    },
+    {
       "address": "0x0061ec50",
       "size": 6,
       "symbol": "?FUN_0061ec50@@YAHXZ",
@@ -20794,6 +20808,20 @@
         "??1BaseGraphicsObject@@UAE@XZ": "0x00764b10",
         "opDelete": "0x00821090"
       }
+    },
+    {
+      "address": "0x007681a0",
+      "size": 4,
+      "symbol": "?vfunc_16@LightComponent@@QAEHXZ",
+      "source": "src/rebuild/game/LightComponent.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/LightComponent.cpp"
     },
     {
       "address": "0x007681b0",
@@ -27001,6 +27029,42 @@
         "/IDecompile/include"
       ],
       "unit": "online/callbacks/CCallback.cpp"
+    },
+    {
+      "address": "0x007b6480",
+      "size": 34,
+      "symbol": "?vfunc_16@Lobby2Client_Steam@@UAEXPAX@Z",
+      "source": "src/rebuild/game/Lobby2Client_Steam.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/Lobby2Client_Steam.cpp",
+      "relocations": {
+        "?g_lobbyFileStr@@3QBDB": "0x00a1c144",
+        "?Insert@Lobby2CallbackList@@QAEXPAPAXPBDI@Z": "0x0070c350"
+      }
+    },
+    {
+      "address": "0x007b64b0",
+      "size": 41,
+      "symbol": "?vfunc_17@Lobby2Client_Steam@@UAEXPAX@Z",
+      "source": "src/rebuild/game/Lobby2Client_Steam.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/Lobby2Client_Steam.cpp",
+      "relocations": {
+        "?g_lobbyFileStr@@3QBDB": "0x00a1c144",
+        "?Insert@Lobby2CallbackList@@QAEXPAPAXPBDI@Z": "0x0070c350"
+      }
     },
     {
       "address": "0x007b6690",
