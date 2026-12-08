@@ -25182,6 +25182,24 @@
       "unit": "platform/EnginePCSteam.cpp"
     },
     {
+      "address": "0x007a7d50",
+      "size": 102,
+      "symbol": "?vfunc_21@EnginePCSteam@@QAEXXZ",
+      "source": "src/rebuild/platform/EnginePCSteam.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "platform/EnginePCSteam.cpp",
+      "relocations": {
+        "__imp__SteamUser": "0x009cc7b8",
+        "__imp__SteamAPI_Shutdown": "0x009cc7e4"
+      }
+    },
+    {
       "address": "0x007a87d0",
       "size": 27,
       "symbol": "?vfunc_01@?$CCallResult@VSteamLeaderboardManager@@ULeaderboardScoresDownloaded_t@@@@UAEXPAULeaderboardScoresDownloaded_t@@@Z",
