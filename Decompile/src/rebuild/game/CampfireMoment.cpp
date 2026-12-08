@@ -5,3 +5,18 @@
  */
 
 int FUN_00798c50() { return 149; }
+
+#include "rebuild/game/CampfireMoment.h"
+
+void CampfireMoment::ClientActivate()
+{
+    vfunc_16();
+}
+
+bool CampfireMoment::vfunc_15()
+{
+    if (g_cmNetManager->IsServer() && BaseCanActivate()) {
+        return true;
+    }
+    return false;
+}

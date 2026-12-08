@@ -7471,6 +7471,20 @@
       }
     },
     {
+      "address": "0x00582a60",
+      "size": 7,
+      "symbol": "?ClientActivate@CampfireMoment@@QAEXXZ",
+      "source": "src/rebuild/game/CampfireMoment.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/CampfireMoment.cpp"
+    },
+    {
       "address": "0x00584ce0",
       "size": 6,
       "symbol": "?FUN_00584ce0@@YAHXZ",
