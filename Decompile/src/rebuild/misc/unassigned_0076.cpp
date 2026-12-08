@@ -11,3 +11,107 @@ S_0082c580::S_0082c580() : v(10613692) {}
 
 struct R_00824010 { R_00824010 *get(); };
 R_00824010 *R_00824010::get() { return this; }
+
+class Unassigned76Wrap {
+public:
+    void Helper821110();
+    void Helper714B30();
+    Unassigned76Wrap* FUN_008211a0();
+    Unassigned76Wrap* FUN_00824c30();
+};
+
+Unassigned76Wrap* Unassigned76Wrap::FUN_008211a0()
+{
+    Helper821110();
+    return this;
+}
+
+Unassigned76Wrap* Unassigned76Wrap::FUN_00824c30()
+{
+    Helper714B30();
+    return this;
+}
+
+struct Unassigned76Iter {
+    void* owner;
+    int idx;
+};
+
+class Unassigned76Cont {
+public:
+    unsigned char pad_00[0x10];
+    int m_count10;
+
+    Unassigned76Iter FUN_008227a0();
+    Unassigned76Iter FUN_008227b0();
+};
+
+Unassigned76Iter Unassigned76Cont::FUN_008227a0()
+{
+    Unassigned76Iter it;
+    it.owner = this;
+    it.idx = 0;
+    return it;
+}
+
+Unassigned76Iter Unassigned76Cont::FUN_008227b0()
+{
+    Unassigned76Iter it;
+    it.owner = this;
+    it.idx = m_count10;
+    return it;
+}
+
+extern void __cdecl U76Free820E60(void* p);
+extern void __cdecl U76Free8210D0(void* p);
+extern unsigned int __cdecl U76HashStr(const char* s);
+
+class Unassigned76Str {
+public:
+    union {
+        char* ptr;
+        char buf[16];
+    } m_u;
+    unsigned int m_len10;
+    unsigned int m_cap14;
+
+    void FUN_008214a0();
+    unsigned int FUN_00822160();
+};
+
+void Unassigned76Str::FUN_008214a0()
+{
+    if (m_cap14 > 0x10u) {
+        U76Free820E60(m_u.ptr);
+    }
+}
+
+unsigned int Unassigned76Str::FUN_00822160()
+{
+    const char* s = (m_cap14 > 0x10u) ? m_u.ptr : m_u.buf;
+    return U76HashStr(s);
+}
+
+class Unassigned76Ptr {
+public:
+    void* m_ptr0;
+    void FUN_00823880();
+};
+
+void Unassigned76Ptr::FUN_00823880()
+{
+    void* p = m_ptr0;
+    m_ptr0 = 0;
+    U76Free8210D0(p);
+}
+
+class Unassigned76Target {
+public:
+    void Helper8225D0(void* a);
+};
+
+bool __cdecl FUN_00823e60(void* a, Unassigned76Target* b)
+{
+    b->Helper8225D0(a);
+    return true;
+}
