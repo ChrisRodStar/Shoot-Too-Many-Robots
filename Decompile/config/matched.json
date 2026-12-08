@@ -31677,6 +31677,210 @@
       }
     },
     {
+      "address": "0x008e5710",
+      "size": 27,
+      "symbol": "?vfunc_01@UserStream@@UBEEXZ",
+      "source": "src/rebuild/game/UserStream.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/UserStream.cpp",
+      "relocations": {
+        "_stream_fread": "0x008a8ab0"
+      }
+    },
+    {
+      "address": "0x008e5730",
+      "size": 28,
+      "symbol": "?vfunc_02@UserStream@@UBEGXZ",
+      "source": "src/rebuild/game/UserStream.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/UserStream.cpp",
+      "relocations": {
+        "_stream_fread": "0x008a8ab0"
+      }
+    },
+    {
+      "address": "0x008e5750",
+      "size": 27,
+      "symbol": "?vfunc_03@UserStream@@UBEIXZ",
+      "source": "src/rebuild/game/UserStream.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/UserStream.cpp",
+      "relocations": {
+        "_stream_fread": "0x008a8ab0"
+      }
+    },
+    {
+      "address": "0x008e5770",
+      "size": 27,
+      "symbol": "?vfunc_04@UserStream@@UBEMXZ",
+      "source": "src/rebuild/game/UserStream.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/UserStream.cpp",
+      "relocations": {
+        "_stream_fread": "0x008a8ab0"
+      }
+    },
+    {
+      "address": "0x008e5790",
+      "size": 29,
+      "symbol": "?vfunc_05@UserStream@@UBENXZ",
+      "source": "src/rebuild/game/UserStream.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/UserStream.cpp",
+      "relocations": {
+        "_stream_fread": "0x008a8ab0"
+      }
+    },
+    {
+      "address": "0x008e57b0",
+      "size": 27,
+      "symbol": "?vfunc_06@UserStream@@UBEXPAXI@Z",
+      "source": "src/rebuild/game/UserStream.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/UserStream.cpp",
+      "relocations": {
+        "_stream_fread": "0x008a8ab0"
+      }
+    },
+    {
+      "address": "0x008e57d0",
+      "size": 30,
+      "symbol": "?vfunc_07@UserStream@@UAEAAVNxStream@@E@Z",
+      "source": "src/rebuild/game/UserStream.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/UserStream.cpp",
+      "relocations": {
+        "_stream_fwrite": "0x008a8ad0"
+      }
+    },
+    {
+      "address": "0x008e57f0",
+      "size": 30,
+      "symbol": "?vfunc_08@UserStream@@UAEAAVNxStream@@G@Z",
+      "source": "src/rebuild/game/UserStream.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/UserStream.cpp",
+      "relocations": {
+        "_stream_fwrite": "0x008a8ad0"
+      }
+    },
+    {
+      "address": "0x008e5810",
+      "size": 30,
+      "symbol": "?vfunc_09@UserStream@@UAEAAVNxStream@@I@Z",
+      "source": "src/rebuild/game/UserStream.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/UserStream.cpp",
+      "relocations": {
+        "_stream_fwrite": "0x008a8ad0"
+      }
+    },
+    {
+      "address": "0x008e5830",
+      "size": 30,
+      "symbol": "?vfunc_10@UserStream@@UAEAAVNxStream@@M@Z",
+      "source": "src/rebuild/game/UserStream.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/UserStream.cpp",
+      "relocations": {
+        "_stream_fwrite": "0x008a8ad0"
+      }
+    },
+    {
+      "address": "0x008e5850",
+      "size": 30,
+      "symbol": "?vfunc_11@UserStream@@UAEAAVNxStream@@N@Z",
+      "source": "src/rebuild/game/UserStream.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/UserStream.cpp",
+      "relocations": {
+        "_stream_fwrite": "0x008a8ad0"
+      }
+    },
+    {
+      "address": "0x008e5870",
+      "size": 33,
+      "symbol": "?vfunc_12@UserStream@@UAEAAVNxStream@@PBXI@Z",
+      "source": "src/rebuild/game/UserStream.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/UserStream.cpp",
+      "relocations": {
+        "_stream_fwrite": "0x008a8ad0"
+      }
+    },
+    {
       "address": "0x008e5a80",
       "size": 10,
       "symbol": "?vfunc_01@MemoryReadBuffer@@UAEEXZ",
