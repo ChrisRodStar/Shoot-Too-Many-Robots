@@ -6826,6 +6826,41 @@
       }
     },
     {
+      "address": "0x0056aab0",
+      "size": 44,
+      "symbol": "?vfunc_63@AerialPatrolRobot@@UAEXHM@Z",
+      "source": "src/rebuild/game/robots/AerialPatrolRobot.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/robots/AerialPatrolRobot.cpp",
+      "relocations": {
+        "?BaseSetState@AerialPatrolRobot@@QAEXHM@Z": "0x004ef9f0"
+      }
+    },
+    {
+      "address": "0x0056aae0",
+      "size": 47,
+      "symbol": "?vfunc_134@AerialPatrolRobot@@QAEXXZ",
+      "source": "src/rebuild/game/robots/AerialPatrolRobot.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/robots/AerialPatrolRobot.cpp",
+      "relocations": {
+        "?g_aerialNetManager@@3PAUAerialPatrolNetManager@@A": "0x00af27a0",
+        "?IsServer@AerialPatrolNetManager@@QAE_NXZ": "0x00717710"
+      }
+    },
+    {
       "address": "0x0056abc0",
       "size": 3,
       "symbol": "?FUN_0056abc0@@YGXH@Z",
