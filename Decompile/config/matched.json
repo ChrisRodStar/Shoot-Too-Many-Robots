@@ -832,6 +832,23 @@
       }
     },
     {
+      "address": "0x004291a0",
+      "size": 16,
+      "symbol": "?ClientLeaderboardFlushesComplete@TallyScreen@@QAEXXZ",
+      "source": "src/rebuild/game/TallyScreen.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/TallyScreen.cpp",
+      "relocations": {
+        "?OnFlushesComplete@TallySub310@@QAEXXZ": "0x004bb360"
+      }
+    },
+    {
       "address": "0x004293f0",
       "size": 7,
       "symbol": "?get@S_004293f0@@QAEEXZ",
@@ -8374,6 +8391,37 @@
       "unit": "misc/unassigned_0022.cpp"
     },
     {
+      "address": "0x00588fa0",
+      "size": 34,
+      "symbol": "?vfunc_02@OnFire@@QAEXH@Z",
+      "source": "src/rebuild/game/OnFire.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/OnFire.cpp",
+      "relocations": {
+        "?ResetFire@OnFireOwner@@QAEXXZ": "0x00482760"
+      }
+    },
+    {
+      "address": "0x00588fd0",
+      "size": 24,
+      "symbol": "?vfunc_03@OnFire@@QAE_NH@Z",
+      "source": "src/rebuild/game/OnFire.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/OnFire.cpp"
+    },
+    {
       "address": "0x00589060",
       "size": 24,
       "symbol": "?vfunc_03@Stunned@@UAE_NH@Z",
@@ -9253,6 +9301,26 @@
       "relocations": {
         "??1OilPoolConfig@@UAE@XZ": "0x005a7e80",
         "opDelete": "0x00821090"
+      }
+    },
+    {
+      "address": "0x005aa2c0",
+      "size": 51,
+      "symbol": "?vfunc_26@HealthPickup@@QAEXPAUHealthPickupTarget@@@Z",
+      "source": "src/rebuild/game/HealthPickup.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/HealthPickup.cpp",
+      "relocations": {
+        "?g_healthNetManager@@3PAUHealthPickupNetManager@@A": "0x00af27a0",
+        "?IsServer@HealthPickupNetManager@@QAE_NXZ": "0x00717710",
+        "?Heal@HealthPickupTarget@@QAEXH@Z": "0x0048f8a0",
+        "?BaseOnPickup@HealthPickup@@QAEXPAUHealthPickupTarget@@@Z": "0x005b44c0"
       }
     },
     {
