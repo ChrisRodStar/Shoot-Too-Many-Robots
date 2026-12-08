@@ -34403,6 +34403,23 @@
       }
     },
     {
+      "address": "0x008e5fc0",
+      "size": 18,
+      "symbol": "?FUN_008e5fc0@@YAXXZ",
+      "source": "src/rebuild/misc/unassigned_0092.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0092.cpp",
+      "relocations": {
+        "?g_unassigned92Singleton@@3PAVUnassigned92Singleton@@A": "0x00c147c4"
+      }
+    },
+    {
       "address": "0x008f2c50",
       "size": 31,
       "symbol": "??_GTiXmlBase@@UAEPAXI@Z",
@@ -34418,6 +34435,38 @@
       "relocations": {
         "??_7TiXmlBase@@6B@": "0xa48c30",
         "??3@YAXPAX@Z": "0x00821090"
+      }
+    },
+    {
+      "address": "0x008f3560",
+      "size": 22,
+      "symbol": "?FUN_008f3560@Unassigned92Container@@QAEPAUUnassigned92Inner@@XZ",
+      "source": "src/rebuild/misc/unassigned_0092.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0092.cpp"
+    },
+    {
+      "address": "0x008f5ff0",
+      "size": 22,
+      "symbol": "?FUN_008f5ff0@Unassigned92Obj@@QAEXPAVUnassigned92Target@@@Z",
+      "source": "src/rebuild/misc/unassigned_0092.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0092.cpp",
+      "relocations": {
+        "?Init8F4050@Unassigned92Obj@@QAEXXZ": "0x008f4050",
+        "?Attach@Unassigned92Target@@QAEXPAX@Z": "0x008f5d50"
       }
     },
     {
