@@ -21178,6 +21178,40 @@
       "unit": "misc/unassigned_0062.cpp"
     },
     {
+      "address": "0x0077f2b0",
+      "size": 27,
+      "symbol": "?vfunc_01@MorphemePersistentMemoryAllocator@@QAEPAXII@Z",
+      "source": "src/rebuild/game/MorphemePersistentMemoryAllocator.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/MorphemePersistentMemoryAllocator.cpp",
+      "relocations": {
+        "?MorphemeEngineAlloc@@YAPAXIIIHH@Z": "0x00820e20"
+      }
+    },
+    {
+      "address": "0x0077f2d0",
+      "size": 14,
+      "symbol": "?vfunc_02@MorphemePersistentMemoryAllocator@@QAEXPAX@Z",
+      "source": "src/rebuild/game/MorphemePersistentMemoryAllocator.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/MorphemePersistentMemoryAllocator.cpp",
+      "relocations": {
+        "?MorphemeEngineFree@@YAXPAX@Z": "0x00820e60"
+      }
+    },
+    {
       "address": "0x00784e80",
       "size": 7,
       "symbol": "?get@S_00784e80@@QAEHXZ",
