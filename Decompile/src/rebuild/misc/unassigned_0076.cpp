@@ -115,3 +115,61 @@ bool __cdecl FUN_00823e60(void* a, Unassigned76Target* b)
     b->Helper8225D0(a);
     return true;
 }
+
+extern unsigned int __cdecl U76Utf8Decode(const char* s);
+extern void __cdecl U76Helper829DF0(void* out, int dir, const void* str);
+
+class Unassigned76Str2 {
+public:
+    union {
+        char* ptr;
+        char buf[16];
+    } m_u;
+    unsigned int m_len10;
+    unsigned int m_cap14;
+
+    Unassigned76Str2();
+    unsigned int FUN_00822180(unsigned int offset);
+    void FUN_00821c90(unsigned int len);
+};
+
+Unassigned76Str2::Unassigned76Str2()
+{
+    m_len10 = 0;
+    m_cap14 = 0x10;
+    m_u.buf[0] = 0;
+}
+
+unsigned int Unassigned76Str2::FUN_00822180(unsigned int offset)
+{
+    const char* s = (m_cap14 > 0x10u) ? m_u.ptr : m_u.buf;
+    return U76Utf8Decode(s + offset);
+}
+
+void Unassigned76Str2::FUN_00821c90(unsigned int len)
+{
+    if (len < m_len10) {
+        char* s = (m_cap14 > 0x10u) ? m_u.ptr : m_u.buf;
+        s[len] = 0;
+        m_len10 = len;
+    }
+}
+
+class Unassigned76StrIter {
+public:
+    Unassigned76Str2* m_str;
+    unsigned int m_offset;
+
+    unsigned int FUN_008221e0();
+};
+
+unsigned int Unassigned76StrIter::FUN_008221e0()
+{
+    const char* s = (m_str->m_cap14 > 0x10u) ? m_str->m_u.ptr : m_str->m_u.buf;
+    return U76Utf8Decode(s + m_offset);
+}
+
+void* __cdecl FUN_0082a0f0(void* out, const void* str) { U76Helper829DF0(out, 1, str); return out; }
+void* __cdecl FUN_0082a110(void* out, const void* str) { U76Helper829DF0(out, 6, str); return out; }
+void* __cdecl FUN_0082a130(void* out, const void* str) { U76Helper829DF0(out, 2, str); return out; }
+void* __cdecl FUN_0082a170(void* out, const void* str) { U76Helper829DF0(out, 4, str); return out; }
