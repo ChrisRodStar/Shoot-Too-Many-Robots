@@ -152,3 +152,87 @@ void* Unassigned92Disp::FUN_008f3f80(Unassigned92Item* item)
     }
     return Helper8F3E90(p);
 }
+
+struct Unassigned92Vec3 {
+    float x, y, z;
+};
+
+Unassigned92Vec3* __cdecl FUN_008e6320(Unassigned92Vec3* out, const Unassigned92Vec3* a, const Unassigned92Vec3* b)
+{
+    out->x = a->x - b->x;
+    out->y = a->y - b->y;
+    out->z = a->z - b->z;
+    return out;
+}
+
+float __cdecl FUN_008e6410(const Unassigned92Vec3* a, const Unassigned92Vec3* b)
+{
+    return a->y * b->y + a->x * b->x + a->z * b->z;
+}
+
+class Unassigned92Xml {
+public:
+    unsigned char pad_00[0x18];
+    Unassigned92Str m_str18;
+
+    void FUN_008f2c70(const char* s);
+};
+
+void Unassigned92Xml::FUN_008f2c70(const char* s)
+{
+    m_str18.Helper8F7550(s, (unsigned int)strlen(s));
+}
+
+extern "C" __declspec(dllimport) void __cdecl free(void* p);
+
+class Unassigned92Buf {
+public:
+    void* m_ptr0;
+    int m_val4;
+    int m_val8;
+
+    void FUN_008f1ef0();
+};
+
+void Unassigned92Buf::FUN_008f1ef0()
+{
+    if (m_ptr0) {
+        free(m_ptr0);
+    }
+    m_val4 = 0;
+    m_val8 = 0;
+    m_ptr0 = 0;
+}
+
+class Unassigned92TiNode {
+public:
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+    virtual void* ToElement();
+    virtual void* ToDocument();
+
+    unsigned char pad_04[0x0c];
+    Unassigned92TiNode* m_parent10;
+
+    void* FUN_008f3400();
+    void* FUN_008f3430();
+};
+
+void* Unassigned92TiNode::FUN_008f3400()
+{
+    for (Unassigned92TiNode* node = this; node; node = node->m_parent10) {
+        if (node->ToDocument()) {
+            return node->ToDocument();
+        }
+    }
+    return 0;
+}
+
+void* Unassigned92TiNode::FUN_008f3430()
+{
+    for (Unassigned92TiNode* node = this; node; node = node->m_parent10) {
+        if (node->ToElement()) {
+            return node->ToElement();
+        }
+    }
+    return 0;
+}
