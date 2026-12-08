@@ -8461,6 +8461,40 @@
       "unit": "game/robots/BodySlamHang.cpp"
     },
     {
+      "address": "0x005891d0",
+      "size": 11,
+      "symbol": "?vfunc_02@BodySlamFall@@QAEXH@Z",
+      "source": "src/rebuild/game/robots/BodySlamFall.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/robots/BodySlamFall.cpp",
+      "relocations": {
+        "?OnFallEnter@BodySlamOwner@@QAEXXZ": "0x00487170"
+      }
+    },
+    {
+      "address": "0x005891e0",
+      "size": 13,
+      "symbol": "?vfunc_03@BodySlamFall@@QAE_NH@Z",
+      "source": "src/rebuild/game/robots/BodySlamFall.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/robots/BodySlamFall.cpp",
+      "relocations": {
+        "?OnFallUpdate@BodySlamOwner@@QAEXXZ": "0x004845e0"
+      }
+    },
+    {
       "address": "0x00589220",
       "size": 28,
       "symbol": "?vfunc_02@BodySlamLanded@@UAEXH@Z",
@@ -32801,6 +32835,23 @@
         "??_7FxListener@@6B@": "0xa3f7d0",
         "??1FxListenerBase@@UAE@XZ": "0x00792300",
         "??3@YAXPAX@Z": "0x00821090"
+      }
+    },
+    {
+      "address": "0x008a12c0",
+      "size": 16,
+      "symbol": "?vfunc_01@FxEffectListener@@QAEXXZ",
+      "source": "src/rebuild/render/FxEffectListener.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/FxEffectListener.cpp",
+      "relocations": {
+        "?OnListenerNotify@FxEffectOwner@@QAEXPAX@Z": "0x0089b2b0"
       }
     },
     {
