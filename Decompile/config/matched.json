@@ -8595,6 +8595,42 @@
       "unit": "game/WorldWeaponComponent.cpp"
     },
     {
+      "address": "0x005b0290",
+      "size": 77,
+      "symbol": "?vfunc_04@WorldWeaponComponent@@UAEXXZ",
+      "source": "src/rebuild/game/WorldWeaponComponent.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/WorldWeaponComponent.cpp",
+      "relocations": {
+        "?g_worldWeaponHandleTable@@3PAUWorldWeaponHandleEntry@@A": "0x00c0f190",
+        "?OnDetach@WorldWeaponTarget@@QAEXPAX@Z": "0x00582a10"
+      }
+    },
+    {
+      "address": "0x005b02e0",
+      "size": 72,
+      "symbol": "?vfunc_12@WorldWeaponSecondary@@UAEPAUWorldWeaponTarget@@XZ",
+      "source": "src/rebuild/game/WorldWeaponComponent.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/WorldWeaponComponent.cpp",
+      "relocations": {
+        "?g_worldWeaponHandleTable@@3PAUWorldWeaponHandleEntry@@A": "0x00c0f190",
+        "?ResolveTarget@WorldWeaponResolved@@QAEPAXXZ": "0x005b0580"
+      }
+    },
+    {
       "address": "0x005b4600",
       "size": 31,
       "symbol": "??_GComponent@@UAEPAXI@Z",

@@ -32,3 +32,31 @@ void WorldWeaponComponent::vfunc_09()
 
 struct S_005afd90 { unsigned char p[216]; int v; int get(); };
 int S_005afd90::get() { return v; }
+
+static bool IsWorldWeaponHandleValid(unsigned int h)
+{
+    if (h == (unsigned int)-1)
+        return false;
+    unsigned int idx = (unsigned short)h;
+    if (idx >= 0xffffu)
+        return false;
+    if (!g_worldWeaponHandleTable[idx].ptr)
+        return false;
+    return ((h >> 16) & 0x7fff) == g_worldWeaponHandleTable[idx].gen;
+}
+
+WorldWeaponTarget* WorldWeaponSecondary::vfunc_12()
+{
+    if (IsWorldWeaponHandleValid(m_handle)) {
+        return (WorldWeaponTarget*)((WorldWeaponResolved*)g_worldWeaponHandleTable[m_handle & 0xffff].ptr)->ResolveTarget();
+    }
+    return 0;
+}
+
+void WorldWeaponComponent::vfunc_04()
+{
+    m_flag24 = 1;
+    if (IsWorldWeaponHandleValid(m_secondary.m_handle)) {
+        m_secondary.vfunc_12()->OnDetach(&m_secondary);
+    }
+}
