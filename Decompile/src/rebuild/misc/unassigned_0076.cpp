@@ -173,3 +173,73 @@ void* __cdecl FUN_0082a0f0(void* out, const void* str) { U76Helper829DF0(out, 1,
 void* __cdecl FUN_0082a110(void* out, const void* str) { U76Helper829DF0(out, 6, str); return out; }
 void* __cdecl FUN_0082a130(void* out, const void* str) { U76Helper829DF0(out, 2, str); return out; }
 void* __cdecl FUN_0082a170(void* out, const void* str) { U76Helper829DF0(out, 4, str); return out; }
+
+class Unassigned76Get {
+public:
+    void Helper478F00(int key, int* out);
+    int FUN_00824680(int key);
+};
+
+int Unassigned76Get::FUN_00824680(int key)
+{
+    int val = 0;
+    Helper478F00(key, &val);
+    return val;
+}
+
+extern void __cdecl U76Helper826CF0(void* self);
+
+class Unassigned76Exec {
+public:
+    void Helper824D90(int arg, int zero);
+    void FUN_00824fc0(int arg);
+};
+
+void Unassigned76Exec::FUN_00824fc0(int arg)
+{
+    U76Helper826CF0(this);
+    Helper824D90(arg, 0);
+}
+
+class Unassigned76PairCmp {
+public:
+    int a;
+    int b;
+    int FUN_00822400(const Unassigned76PairCmp& other);
+};
+
+int Unassigned76PairCmp::FUN_00822400(const Unassigned76PairCmp& other)
+{
+    if (other.b == b && other.a == a) {
+        return 0;
+    }
+    return 1;
+}
+
+class Unassigned76HString {
+public:
+    unsigned short m_val;
+    Unassigned76HString(const Unassigned76Str2& s);
+    void Helper821270(const char* s);
+};
+
+Unassigned76HString::Unassigned76HString(const Unassigned76Str2& s)
+    : m_val(0)
+{
+    const char* p = (s.m_cap14 > 0x10u) ? s.m_u.ptr : s.m_u.buf;
+    Helper821270(p);
+}
+
+bool __cdecl FUN_00823e40(const Unassigned76Str2& s, unsigned short* out)
+{
+    Unassigned76HString tmp(s);
+    *out = tmp.m_val;
+    return true;
+}
+
+extern void __cdecl U76Helper82C3C0(short* first, short* last, int count, int cmp);
+
+void __cdecl FUN_0082c4b0(short* first, short* last, int cmp)
+{
+    U76Helper82C3C0(first, last, (int)(last - first), cmp);
+}
