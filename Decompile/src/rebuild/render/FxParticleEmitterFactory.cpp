@@ -5,3 +5,10 @@
  */
 
 int FUN_0089de90() { return 10742640; }
+
+#include "rebuild/render/FxParticleEmitterFactory.h"
+
+void FxParticleEmitterFactory::vfunc_03(FxParticleEmitterProduct* obj)
+{
+    delete obj;
+}

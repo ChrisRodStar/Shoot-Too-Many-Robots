@@ -9256,6 +9256,77 @@
       }
     },
     {
+      "address": "0x005aca80",
+      "size": 6,
+      "symbol": "?vfunc_08@CameraEventComponent@@QAEXXZ",
+      "source": "src/rebuild/game/CameraEventComponent.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/CameraEventComponent.cpp",
+      "relocations": {
+        "?BaseVfunc08@CameraEventComponent@@QAEXXZ": "0x00760ad0"
+      }
+    },
+    {
+      "address": "0x005aca90",
+      "size": 6,
+      "symbol": "?vfunc_15@CameraEventComponent@@QAE_NXZ",
+      "source": "src/rebuild/game/CameraEventComponent.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/CameraEventComponent.cpp",
+      "relocations": {
+        "?BaseVfunc15@CameraEventComponent@@QAE_NXZ": "0x00760ac0"
+      }
+    },
+    {
+      "address": "0x005acaa0",
+      "size": 81,
+      "symbol": "?vfunc_16@CameraEventComponent@@QAEXXZ",
+      "source": "src/rebuild/game/CameraEventComponent.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/CameraEventComponent.cpp",
+      "relocations": {
+        "?g_camEventApp@@3PAUCameraEventApp@@A": "0x00ad9b58",
+        "?PopCamera@CameraEventMgr@@QAEXPAX@Z": "0x0051a550",
+        "?PushCamera@CameraEventMgr@@QAEXPAXMH@Z": "0x005185e0",
+        "?LockCamera@CameraEventMgr@@QAEXPAXM@Z": "0x00519fe0"
+      }
+    },
+    {
+      "address": "0x005acc60",
+      "size": 6,
+      "symbol": "?vfunc_15@CheckpointEventComponent@@QAE_NXZ",
+      "source": "src/rebuild/game/CheckpointEventComponent.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/CheckpointEventComponent.cpp",
+      "relocations": {
+        "?BaseVfunc15@CheckpointEventComponent@@QAE_NXZ": "0x00760ac0"
+      }
+    },
+    {
       "address": "0x005ae5a0",
       "size": 31,
       "symbol": "??_GTouchTriggerInterface@@UAEPAXI@Z",
@@ -32662,6 +32733,20 @@
         "/IDecompile/include"
       ],
       "unit": "render/FxUIController.cpp"
+    },
+    {
+      "address": "0x0089ddd0",
+      "size": 25,
+      "symbol": "?vfunc_03@FxParticleEmitterFactory@@QAEXPAVFxParticleEmitterProduct@@@Z",
+      "source": "src/rebuild/render/FxParticleEmitterFactory.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/FxParticleEmitterFactory.cpp"
     },
     {
       "address": "0x0089de90",
