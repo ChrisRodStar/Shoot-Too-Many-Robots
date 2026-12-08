@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import json
 import re
+from collections.abc import Iterable
 from pathlib import Path
 
 from coff import Coff
@@ -22,20 +23,21 @@ from pe import PE
 
 class Resolver:
     def __init__(self, pe: PE, units_path: str | Path | None = None,
-                 extra: dict[str, int] | None = None):
+                 extra: dict[str, int] | None = None, *,
+                 addresses: Iterable[str] = ()):
         self.pe = pe
         self.by_name: dict[str, int] = {}
         self.extra: dict[str, int] = {}
 
         if units_path and Path(units_path).is_file():
             data = json.loads(Path(units_path).read_text(encoding="utf-8"))
-            for unit in data.get("units", []):
-                for f in unit.get("functions", []):
-                    va = int(f["address"], 16)
-                    self._add(f"FUN_{va:08X}", va)
-                    self._add(f"FUN_{va:08x}", va)
-                    self._add(f"sub_{va:08X}", va)
-                    self._add(f"sub_{va:08x}", va)
+            addresses = (f["address"] for unit in data.get("units", [])
+                         for f in unit.get("functions", []))
+        for address in addresses:
+            va = int(address, 16)
+            for form in (f"{va:08X}", f"{va:08x}"):
+                self._add("FUN_" + form, va)
+                self._add("sub_" + form, va)
 
         for name, va in pe.exports():
             self._add(name, va)

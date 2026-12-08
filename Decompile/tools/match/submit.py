@@ -152,7 +152,7 @@ def main() -> int:
         obj_map.setdefault(undecorate(sym.name), (sym, size, sec, coff))
 
     pe = PE(str(IMAGE))
-    resolver = Resolver(pe, str(DEC / "build/game/units.json"), {}).overlay(relocs)
+    resolver = Resolver(pe, addresses=units).overlay(relocs)
     rec = {"address": addr, "name": record["name"], "size": record["size"]}
     result = compare_one(pe, rec, obj_map, symbol_map, False, True, resolver)
 

@@ -19,6 +19,15 @@ A saved verification result or link report is optional. The dashboard
 refreshes through `GET /api/progress/watch` with polling as a fallback.
 `GET /api/progress` returns the dashboard's progress data as JSON.
 
+To refresh the link report, run this from the repository root of the checkout
+the dashboard is reading.
+
+```sh
+mkdir -p work/dev
+python3 Decompile/tools/match/link_report.py --json > work/dev/link-report.json.tmp &&
+  mv work/dev/link-report.json.tmp work/dev/link-report.json
+```
+
 **Matched today** counts registry additions committed on the selected branch.
 Daily totals use the dashboard server's local date and refresh when the
 checkout's history changes.

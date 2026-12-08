@@ -48,6 +48,11 @@ Use these commands to query the checkout you are working in.
 | `python3 Decompile/tools/decompile.py stats` | Generated reference coverage and naming |
 | `python3 Decompile/tools/match/link_report.py` | Unresolved game targets, data references, and imports in the current objects |
 
+The link report reuses cached objects and compiles missing objects in parallel.
+It defaults to up to eight compiler jobs, capped by the available CPU count.
+Use `--jobs 1` to compile one source at a time or `--json` for machine-readable
+output.
+
 The coverage tools count indexed registry sizes. The verifier can report a
 different byte sum because it checks emitted function lengths and handles
 index boundary cases. Use the verifier to establish that the registry passes

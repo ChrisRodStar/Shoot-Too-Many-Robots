@@ -4,6 +4,7 @@ from __future__ import annotations
 import contextlib
 import io
 import json
+import os
 import sys
 import tempfile
 import unittest
@@ -19,6 +20,20 @@ import try_unit  # noqa: E402
 
 
 class ToolingTests(unittest.TestCase):
+    def test_copy_repairs_an_alias_with_matching_metadata(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            cached = Path(tmp) / "cache.obj"
+            alias = Path(tmp) / "alias.obj"
+            cached.write_bytes(b"good")
+            alias.write_bytes(b"bad!")
+            stat = cached.stat()
+            os.utime(alias, ns=(stat.st_atime_ns, stat.st_mtime_ns))
+            cache._atomic_copy(cached, alias)
+            self.assertEqual(alias.read_bytes(), b"good")
+            inode = alias.stat().st_ino
+            cache._atomic_copy(cached, alias)
+            self.assertEqual(alias.stat().st_ino, inode)
+
     def test_header_only_changes_invalidate_the_object(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

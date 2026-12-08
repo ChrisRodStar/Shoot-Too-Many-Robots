@@ -135,8 +135,13 @@ ignored `website/.env.local` or the process environment. Check the configured
 provider with `python3 Decompile/tools/llm/llm.py --check`.
 `SMR_OPENROUTER_MODEL` selects the model for the process.
 
-[decode_loop.py](../tools/rebuild/decode_loop.py) can write candidates into the
-unit and promote matches. Use it only for the claimed unit and still review
-the resulting source, audit it, and verify the full registry.
-[name_suggest.py](../tools/rebuild/name_suggest.py) proposes names that require
-independent corroboration before use.
+- [`decode_loop.py`](../tools/rebuild/decode_loop.py) iterates on candidates for
+  a claimed unit. Pass `--unit "$unit"` and use `--limit` and `--rounds` to
+  bound the run. It can write matching bodies into the unit and merge their
+  fragments. Review the resulting source, audit it, and verify the full registry.
+- [`model_sweep.py`](../tools/match/model_sweep.py) generates independent
+  variants for explicit `--addr` targets. With `--dry-run`, it calls the
+  configured model and writes candidates to scratch without compiling them or
+  writing registry fragments.
+- [`name_suggest.py`](../tools/rebuild/name_suggest.py) proposes names that require
+  independent corroboration before use.

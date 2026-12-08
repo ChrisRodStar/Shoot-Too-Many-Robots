@@ -173,6 +173,8 @@ def main() -> int:
         if len(body) < 2 or any(t in " ".join(body).lower() for t in BAD):
             continue
         targets.append((a, r, header, body))
+        if len(targets) == args.limit:
+            break
     targets = targets[:args.limit]
 
     print(f"{len(targets)} targets, {args.rounds} rounds each", flush=True)

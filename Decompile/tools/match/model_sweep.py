@@ -18,20 +18,20 @@ loop is archived in the external `~/Documents/Shoot Many Robots Legacy/training/
 from __future__ import annotations
 
 import argparse
-import json
 import os
 import re
 import subprocess
 import sys
-import urllib.error
-import urllib.request
 from concurrent.futures import ThreadPoolExecutor
+from functools import lru_cache
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[3]
 DEC = REPO / "Decompile"
 sys.path.insert(0, str(DEC / "tools" / "llm"))
+sys.path.insert(0, str(DEC / "tools"))
 
+from disasm import disasm as disassemble, function_header, index_functions, load_banks, load_names  # noqa: E402
 from llm import chat as llm_chat, openrouter_model, provider  # noqa: E402
 
 SCRATCH = REPO / "work/dev/scratch/modelgen"
@@ -76,15 +76,20 @@ def rename(source: str, name: str) -> str:
     return source
 
 
+@lru_cache(maxsize=1)
+def disassembly_index() -> tuple[dict, dict]:
+    return index_functions(load_banks()), load_names()
+
+
 def disasm(addr: str) -> tuple[str, list[str]]:
-    out = subprocess.run(
-        [sys.executable, str(DEC / "tools/disasm.py"), addr],
-        capture_output=True, text=True, cwd=REPO,
-    ).stdout
-    lines = [l.rstrip() for l in out.splitlines()]
-    body = [l.strip() for l in lines if l.startswith("  ")]
-    header = next((l for l in lines if l.startswith("/*")), "")
-    return header, body
+    units, names = disassembly_index()
+    addr = addr.lower()
+    record = units.get(addr)
+    if record is None:
+        return "", []
+    output = disassemble(int(addr, 16), record["size"], names)
+    return function_header(addr, record), [
+        line.strip() for line in output.splitlines() if line.startswith("  ")]
 
 
 def prompt_for(addr: str, header: str, body: list[str]) -> list[dict]:

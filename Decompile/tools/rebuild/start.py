@@ -72,7 +72,7 @@ def load_vtables() -> dict[str, list[dict]]:
     return out
 
 
-def unit_stats(unit: dict, reg_by_addr: dict, rows: dict) -> dict:
+def unit_stats(unit: dict, reg_by_addr: dict) -> dict:
     addrs = [a.lower() for a in unit["functions"]]
     entries = [reg_by_addr[a] for a in addrs if a in reg_by_addr]
     c_entries = [e for e in entries if e.get("kind") not in unitfile.DEBT_KINDS]
@@ -278,6 +278,23 @@ def git_dirty(paths: list[str]) -> list[str]:
     return [line for line in res.stdout.splitlines() if line.strip()]
 
 
+def dirty_unit_paths() -> set[str]:
+    """Read source and header changes in a single Git status call."""
+    res = subprocess.run(
+        ["git", "-C", str(REPO), "status", "--porcelain", "-z", "--untracked-files=all",
+         "--", "Decompile/src/rebuild", "Decompile/include/rebuild"],
+        capture_output=True)
+    records = iter(res.stdout.split(b"\0")[:-1])
+    paths = set()
+    for record in records:
+        paths.add(os.fsdecode(record[3:]))
+        if b"R" in record[:2]:
+            paths.add(os.fsdecode(next(records)))
+        elif b"C" in record[:2]:
+            next(records)
+    return paths
+
+
 def unit_paths(stats: dict) -> list[str]:
     return [f"Decompile/{unitfile.unit_source(stats['name'])}",
             str(stats["header"].relative_to(REPO))]
@@ -324,8 +341,9 @@ def main() -> int:
 
     ranked = []
     held = claims.claimed_names()
+    dirty = set() if args.allow_dirty else dirty_unit_paths()
     for u in units:
-        s = unit_stats(u, reg_by_addr, rows)
+        s = unit_stats(u, reg_by_addr)
         if s["left_bytes"] <= 0:
             continue
         if not args.all and s["name"].startswith("misc/"):
@@ -338,7 +356,7 @@ def main() -> int:
             s["smallest_rpc"] = min(rows[a]["size"] for a in eligible)
         if not (args.cold or args.by_callers) and s["matched_c_functions"] == 0:
             continue
-        if not args.allow_dirty and git_dirty(unit_paths(s)):
+        if dirty and not dirty.isdisjoint(unit_paths(s)):
             continue
         if not args.allow_claimed and s["name"] in held:
             continue
@@ -361,10 +379,11 @@ def main() -> int:
     if args.unit:
         chosen = next((s for s in ranked if s["name"] == args.unit), None)
         if chosen is None:
-            all_stats = [unit_stats(u, reg_by_addr, rows) for u in units]
-            chosen = next((s for s in all_stats if s["name"] == args.unit), None)
-            if chosen is None:
-                chosen = next((s for s in all_stats if Path(s["name"]).name == args.unit), None)
+            unit = next((u for u in units if u["name"] == args.unit), None)
+            if unit is None:
+                unit = next((u for u in units if Path(u["name"]).name == args.unit), None)
+            if unit is not None:
+                chosen = unit_stats(unit, reg_by_addr)
         if chosen is None:
             raise SystemExit(f"unknown unit {args.unit!r}")
         held = claims.load(chosen["name"])

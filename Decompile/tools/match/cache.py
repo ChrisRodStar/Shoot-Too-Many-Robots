@@ -147,6 +147,15 @@ def object_path(repo_rel: str, obj_name: str | None = None) -> Path:
 
 def _atomic_copy(src: Path, dst: Path) -> None:
     """Copy via a temp file so a concurrent Coff.load never sees a partial obj."""
+    try:
+        source = src.stat()
+        dest = dst.lstat()
+        if (source.st_size, source.st_mtime_ns, source.st_mode) == (
+                dest.st_size, dest.st_mtime_ns, dest.st_mode
+        ) and src.read_bytes() == dst.read_bytes():
+            return
+    except OSError:
+        pass
     with tempfile.NamedTemporaryFile(prefix=dst.name + ".", dir=dst.parent,
                                      delete=False) as handle:
         tmp = Path(handle.name)
@@ -155,6 +164,19 @@ def _atomic_copy(src: Path, dst: Path) -> None:
         os.replace(tmp, dst)
     finally:
         tmp.unlink(missing_ok=True)
+
+
+def reuse_cached(repo_rel: str, flags: list[str]) -> Path | None:
+    """Refresh the object alias on a cache hit without starting the compiler."""
+    key = object_key(repo_rel, flags)
+    if key is None:
+        return None
+    cached = CACHE / f"{key}.obj"
+    if not cached.is_file():
+        return None
+    OBJ.mkdir(parents=True, exist_ok=True)
+    _atomic_copy(cached, object_path(repo_rel))
+    return cached
 
 
 def compile_repo(repo_rel: str, flags: list[str], *, force: bool = False,

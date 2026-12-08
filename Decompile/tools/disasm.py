@@ -23,13 +23,16 @@ REPO = ROOT.parent
 IMAGE = REPO / "work/inputs/exe/ShootManyRobots.exe"
 
 
-def load_units() -> dict[str, dict]:
-    data = json.loads((ROOT / "build/game/units.json").read_text())
-    out: dict[str, dict] = {}
-    for unit in data["units"]:
-        for f in unit["functions"]:
-            out[f["address"].lower()] = f
-    return out
+def load_banks() -> list[dict]:
+    return json.loads((ROOT / "build/game/units.json").read_text())["units"]
+
+
+def index_functions(banks: list[dict]) -> dict[str, dict]:
+    return {f["address"].lower(): f for bank in banks for f in bank["functions"]}
+
+
+def function_header(addr: str, record: dict) -> str:
+    return f"/* {addr}  size {record['size']}  {record['name']} */"
 
 
 def load_names() -> dict[int, str]:
@@ -75,13 +78,10 @@ def main() -> int:
     ap.add_argument("--limit", type=int, default=0)
     args = ap.parse_args()
 
-    units = load_units()
-    names = load_names()
-
+    banks = load_banks()
     wanted = [a.lower() for a in args.addresses]
     if args.bank:
-        data = json.loads((ROOT / "build/game/units.json").read_text())
-        for unit in data["units"]:
+        for unit in banks:
             if unit["name"] == args.bank:
                 wanted += [f["address"].lower() for f in unit["functions"]]
     if not wanted:
@@ -89,12 +89,14 @@ def main() -> int:
     if args.limit:
         wanted = wanted[: args.limit]
 
+    units = index_functions(banks)
+    names = load_names()
     for addr in wanted:
         f = units.get(addr)
         if f is None:
             print(f"{addr}: not a known function", file=sys.stderr)
             continue
-        print(f"/* {addr}  size {f['size']}  {f['name']} */")
+        print(function_header(addr, f))
         print(disasm(int(addr, 16), f["size"], names))
         print()
     return 0
