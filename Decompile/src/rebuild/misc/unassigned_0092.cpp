@@ -80,3 +80,75 @@ void Unassigned92Obj::FUN_008f5ff0(Unassigned92Target* target)
     Init8F4050();
     target->Attach(this);
 }
+
+#include <stdarg.h>
+#include <string.h>
+
+extern "C" {
+    __declspec(dllimport) int __cdecl isalpha(int c);
+    __declspec(dllimport) int __cdecl _vsnprintf_s(char* dst, unsigned int dstSize, unsigned int count, const char* fmt, va_list ap);
+}
+
+int FUN_008f79d0(unsigned char c)
+{
+    if (c < 0x7f) {
+        return isalpha(c);
+    }
+    return 1;
+}
+
+int __cdecl FUN_008f60d0(char* dst, unsigned int count, const char* fmt, ...)
+{
+    va_list ap;
+    va_start(ap, fmt);
+    return _vsnprintf_s(dst, 0x20, count, fmt, ap);
+}
+
+int __cdecl FUN_008f60f0(char* dst, unsigned int count, const char* fmt, ...)
+{
+    va_list ap;
+    va_start(ap, fmt);
+    return _vsnprintf_s(dst, 0x40, count, fmt, ap);
+}
+
+class Unassigned92Str {
+public:
+    void Helper8F7550(const char* s, unsigned int len);
+    void Helper8F7640(const char* s, unsigned int len);
+    void FUN_008f2b90(const char* s);
+    void FUN_008f2bc0(const char* s);
+};
+
+void Unassigned92Str::FUN_008f2b90(const char* s)
+{
+    Helper8F7550(s, (unsigned int)strlen(s));
+}
+
+void Unassigned92Str::FUN_008f2bc0(const char* s)
+{
+    Helper8F7640(s, (unsigned int)strlen(s));
+}
+
+class Unassigned92Item {
+public:
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
+    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void* v16();
+};
+
+class Unassigned92Disp {
+public:
+    void* Helper8F3E90(void* p);
+    void* FUN_008f3f80(Unassigned92Item* item);
+};
+
+void* Unassigned92Disp::FUN_008f3f80(Unassigned92Item* item)
+{
+    void* p = item->v16();
+    if (!p) {
+        return 0;
+    }
+    return Helper8F3E90(p);
+}
