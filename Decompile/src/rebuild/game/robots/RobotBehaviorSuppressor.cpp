@@ -7,3 +7,14 @@
 void FUN_0052c570() {}
 void FUN_0052c5d0() {}
 void FUN_0052c5e0() {}
+
+#include "rebuild/game/robots/RobotBehaviorSuppressor.h"
+
+void RobotBehaviorSuppressor::vfunc_17(unsigned int val)
+{
+    if (g_suppressorNetManager->IsServer()) {
+        m_bits20 = m_bits1c;
+        m_bits1c = val;
+        vfunc_18();
+    }
+}

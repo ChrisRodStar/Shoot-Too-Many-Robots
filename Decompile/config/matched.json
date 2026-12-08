@@ -4198,6 +4198,20 @@
       "unit": "misc/unassigned_0014.cpp"
     },
     {
+      "address": "0x0051ecc0",
+      "size": 7,
+      "symbol": "?vfunc_09@SomervilleCamera@@UAEHXZ",
+      "source": "src/rebuild/game/SomervilleCamera.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/SomervilleCamera.cpp"
+    },
+    {
       "address": "0x00520090",
       "size": 72,
       "symbol": "?vfunc_05@RobotBehaviorBlimp@@UAEXPAUBlimpAttacker@@HHHHHH@Z",
@@ -4697,6 +4711,38 @@
       }
     },
     {
+      "address": "0x00528730",
+      "size": 37,
+      "symbol": "?vfunc_26@RobotBehaviorAerialPatrol@@UAEMXZ",
+      "source": "src/rebuild/game/robots/RobotBehaviorAerialPatrol.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/robots/RobotBehaviorAerialPatrol.cpp"
+    },
+    {
+      "address": "0x005289f0",
+      "size": 39,
+      "symbol": "?vfunc_19@RobotBehaviorAerialPatrol@@UAEXM@Z",
+      "source": "src/rebuild/game/robots/RobotBehaviorAerialPatrol.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/robots/RobotBehaviorAerialPatrol.cpp",
+      "relocations": {
+        "?g_aerialBehaviorNetManager@@3PAUAerialBehaviorNetManager@@A": "0x00af27a0",
+        "?IsServer@AerialBehaviorNetManager@@QAE_NXZ": "0x00717710"
+      }
+    },
+    {
       "address": "0x00528a40",
       "size": 1,
       "symbol": "?FUN_00528a40@@YAXXZ",
@@ -4847,6 +4893,24 @@
         "/IDecompile/include"
       ],
       "unit": "game/robots/RobotBehaviorSuppressor.cpp"
+    },
+    {
+      "address": "0x0052c620",
+      "size": 44,
+      "symbol": "?vfunc_17@RobotBehaviorSuppressor@@UAEXI@Z",
+      "source": "src/rebuild/game/robots/RobotBehaviorSuppressor.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/robots/RobotBehaviorSuppressor.cpp",
+      "relocations": {
+        "?g_suppressorNetManager@@3PAUSuppressorNetManager@@A": "0x00af27a0",
+        "?IsServer@SuppressorNetManager@@QAE_NXZ": "0x00717710"
+      }
     },
     {
       "address": "0x0052ffa0",
@@ -7416,9 +7480,32 @@
         "/O2",
         "/TP",
         "/MD",
+        "/EHsc",
+        "/GS",
         "/IDecompile/include"
       ],
       "unit": "render/FxFactory.cpp"
+    },
+    {
+      "address": "0x00584cf0",
+      "size": 119,
+      "symbol": "?vfunc_02@?$FxFactory@UFxProduct_00584cf0@@@@UAEPAXPAX0@Z",
+      "source": "src/rebuild/render/FxFactory.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/EHsc",
+        "/GS",
+        "/IDecompile/include"
+      ],
+      "unit": "render/FxFactory.cpp",
+      "relocations": {
+        "??2@YAPAXIH@Z": "0x00820e90",
+        "??0FxProduct_00584cf0@@QAE@PAX0@Z": "005bb280",
+        "___security_cookie": "0x00ace428"
+      }
     },
     {
       "address": "0x00584d70",
@@ -7430,9 +7517,32 @@
         "/O2",
         "/TP",
         "/MD",
+        "/EHsc",
+        "/GS",
         "/IDecompile/include"
       ],
       "unit": "render/FxFactory.cpp"
+    },
+    {
+      "address": "0x00584d80",
+      "size": 119,
+      "symbol": "?vfunc_02@?$FxFactory@UFxProduct_00584d80@@@@UAEPAXPAX0@Z",
+      "source": "src/rebuild/render/FxFactory.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/EHsc",
+        "/GS",
+        "/IDecompile/include"
+      ],
+      "unit": "render/FxFactory.cpp",
+      "relocations": {
+        "??2@YAPAXIH@Z": "0x00820e90",
+        "??0FxProduct_00584d80@@QAE@PAX0@Z": "005bbad0",
+        "___security_cookie": "0x00ace428"
+      }
     },
     {
       "address": "0x00584e00",
@@ -7444,9 +7554,32 @@
         "/O2",
         "/TP",
         "/MD",
+        "/EHsc",
+        "/GS",
         "/IDecompile/include"
       ],
       "unit": "render/FxFactory.cpp"
+    },
+    {
+      "address": "0x00584e10",
+      "size": 119,
+      "symbol": "?vfunc_02@?$FxFactory@UFxProduct_00584e10@@@@UAEPAXPAX0@Z",
+      "source": "src/rebuild/render/FxFactory.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/EHsc",
+        "/GS",
+        "/IDecompile/include"
+      ],
+      "unit": "render/FxFactory.cpp",
+      "relocations": {
+        "??2@YAPAXIH@Z": "0x00820e90",
+        "??0FxProduct_00584e10@@QAE@PAX0@Z": "005b6c10",
+        "___security_cookie": "0x00ace428"
+      }
     },
     {
       "address": "0x00584e90",
@@ -7458,9 +7591,32 @@
         "/O2",
         "/TP",
         "/MD",
+        "/EHsc",
+        "/GS",
         "/IDecompile/include"
       ],
       "unit": "render/FxFactory.cpp"
+    },
+    {
+      "address": "0x00584ea0",
+      "size": 116,
+      "symbol": "?vfunc_02@?$FxFactory@UFxProduct_00584ea0@@@@UAEPAXPAX0@Z",
+      "source": "src/rebuild/render/FxFactory.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/EHsc",
+        "/GS",
+        "/IDecompile/include"
+      ],
+      "unit": "render/FxFactory.cpp",
+      "relocations": {
+        "??2@YAPAXIH@Z": "0x00820e90",
+        "??0FxProduct_00584ea0@@QAE@PAX0@Z": "005bc050",
+        "___security_cookie": "0x00ace428"
+      }
     },
     {
       "address": "0x00584f20",
@@ -7472,9 +7628,32 @@
         "/O2",
         "/TP",
         "/MD",
+        "/EHsc",
+        "/GS",
         "/IDecompile/include"
       ],
       "unit": "render/FxFactory.cpp"
+    },
+    {
+      "address": "0x00584f30",
+      "size": 116,
+      "symbol": "?vfunc_02@?$FxFactory@UFxProduct_00584f30@@@@UAEPAXPAX0@Z",
+      "source": "src/rebuild/render/FxFactory.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/EHsc",
+        "/GS",
+        "/IDecompile/include"
+      ],
+      "unit": "render/FxFactory.cpp",
+      "relocations": {
+        "??2@YAPAXIH@Z": "0x00820e90",
+        "??0FxProduct_00584f30@@QAE@PAX0@Z": "005bcb20",
+        "___security_cookie": "0x00ace428"
+      }
     },
     {
       "address": "0x00584fb0",
@@ -7486,9 +7665,32 @@
         "/O2",
         "/TP",
         "/MD",
+        "/EHsc",
+        "/GS",
         "/IDecompile/include"
       ],
       "unit": "render/FxFactory.cpp"
+    },
+    {
+      "address": "0x00584fc0",
+      "size": 116,
+      "symbol": "?vfunc_02@?$FxFactory@UFxProduct_00584fc0@@@@UAEPAXPAX0@Z",
+      "source": "src/rebuild/render/FxFactory.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/EHsc",
+        "/GS",
+        "/IDecompile/include"
+      ],
+      "unit": "render/FxFactory.cpp",
+      "relocations": {
+        "??2@YAPAXIH@Z": "0x00820e90",
+        "??0FxProduct_00584fc0@@QAE@PAX0@Z": "005bcc40",
+        "___security_cookie": "0x00ace428"
+      }
     },
     {
       "address": "0x00585040",
@@ -7500,9 +7702,32 @@
         "/O2",
         "/TP",
         "/MD",
+        "/EHsc",
+        "/GS",
         "/IDecompile/include"
       ],
       "unit": "render/FxFactory.cpp"
+    },
+    {
+      "address": "0x00585050",
+      "size": 119,
+      "symbol": "?vfunc_02@?$FxFactory@UFxProduct_00585050@@@@UAEPAXPAX0@Z",
+      "source": "src/rebuild/render/FxFactory.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/EHsc",
+        "/GS",
+        "/IDecompile/include"
+      ],
+      "unit": "render/FxFactory.cpp",
+      "relocations": {
+        "??2@YAPAXIH@Z": "0x00820e90",
+        "??0FxProduct_00585050@@QAE@PAX0@Z": "005bd230",
+        "___security_cookie": "0x00ace428"
+      }
     },
     {
       "address": "0x005850d0",
@@ -7514,9 +7739,32 @@
         "/O2",
         "/TP",
         "/MD",
+        "/EHsc",
+        "/GS",
         "/IDecompile/include"
       ],
       "unit": "render/FxFactory.cpp"
+    },
+    {
+      "address": "0x005850e0",
+      "size": 119,
+      "symbol": "?vfunc_02@?$FxFactory@UFxProduct_005850e0@@@@UAEPAXPAX0@Z",
+      "source": "src/rebuild/render/FxFactory.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/EHsc",
+        "/GS",
+        "/IDecompile/include"
+      ],
+      "unit": "render/FxFactory.cpp",
+      "relocations": {
+        "??2@YAPAXIH@Z": "0x00820e90",
+        "??0FxProduct_005850e0@@QAE@PAX0@Z": "005be3d0",
+        "___security_cookie": "0x00ace428"
+      }
     },
     {
       "address": "0x00585160",
@@ -7528,9 +7776,32 @@
         "/O2",
         "/TP",
         "/MD",
+        "/EHsc",
+        "/GS",
         "/IDecompile/include"
       ],
       "unit": "render/FxFactory.cpp"
+    },
+    {
+      "address": "0x00585170",
+      "size": 119,
+      "symbol": "?vfunc_02@?$FxFactory@UFxProduct_00585170@@@@UAEPAXPAX0@Z",
+      "source": "src/rebuild/render/FxFactory.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/EHsc",
+        "/GS",
+        "/IDecompile/include"
+      ],
+      "unit": "render/FxFactory.cpp",
+      "relocations": {
+        "??2@YAPAXIH@Z": "0x00820e90",
+        "??0FxProduct_00585170@@QAE@PAX0@Z": "005bed50",
+        "___security_cookie": "0x00ace428"
+      }
     },
     {
       "address": "0x005851f0",
@@ -7542,9 +7813,32 @@
         "/O2",
         "/TP",
         "/MD",
+        "/EHsc",
+        "/GS",
         "/IDecompile/include"
       ],
       "unit": "render/FxFactory.cpp"
+    },
+    {
+      "address": "0x00585200",
+      "size": 116,
+      "symbol": "?vfunc_02@?$FxFactory@UFxProduct_00585200@@@@UAEPAXPAX0@Z",
+      "source": "src/rebuild/render/FxFactory.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/EHsc",
+        "/GS",
+        "/IDecompile/include"
+      ],
+      "unit": "render/FxFactory.cpp",
+      "relocations": {
+        "??2@YAPAXIH@Z": "0x00820e90",
+        "??0FxProduct_00585200@@QAE@PAX0@Z": "005bf500",
+        "___security_cookie": "0x00ace428"
+      }
     },
     {
       "address": "0x00585280",
@@ -7556,9 +7850,32 @@
         "/O2",
         "/TP",
         "/MD",
+        "/EHsc",
+        "/GS",
         "/IDecompile/include"
       ],
       "unit": "render/FxFactory.cpp"
+    },
+    {
+      "address": "0x00585290",
+      "size": 116,
+      "symbol": "?vfunc_02@?$FxFactory@UFxProduct_00585290@@@@UAEPAXPAX0@Z",
+      "source": "src/rebuild/render/FxFactory.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/EHsc",
+        "/GS",
+        "/IDecompile/include"
+      ],
+      "unit": "render/FxFactory.cpp",
+      "relocations": {
+        "??2@YAPAXIH@Z": "0x00820e90",
+        "??0FxProduct_00585290@@QAE@PAX0@Z": "005bf9f0",
+        "___security_cookie": "0x00ace428"
+      }
     },
     {
       "address": "0x00585310",
@@ -7570,9 +7887,32 @@
         "/O2",
         "/TP",
         "/MD",
+        "/EHsc",
+        "/GS",
         "/IDecompile/include"
       ],
       "unit": "render/FxFactory.cpp"
+    },
+    {
+      "address": "0x00585320",
+      "size": 119,
+      "symbol": "?vfunc_02@?$FxFactory@UFxProduct_00585320@@@@UAEPAXPAX0@Z",
+      "source": "src/rebuild/render/FxFactory.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/EHsc",
+        "/GS",
+        "/IDecompile/include"
+      ],
+      "unit": "render/FxFactory.cpp",
+      "relocations": {
+        "??2@YAPAXIH@Z": "0x00820e90",
+        "??0FxProduct_00585320@@QAE@PAX0@Z": "005bfd30",
+        "___security_cookie": "0x00ace428"
+      }
     },
     {
       "address": "0x005853a0",
@@ -7584,9 +7924,32 @@
         "/O2",
         "/TP",
         "/MD",
+        "/EHsc",
+        "/GS",
         "/IDecompile/include"
       ],
       "unit": "render/FxFactory.cpp"
+    },
+    {
+      "address": "0x005853b0",
+      "size": 116,
+      "symbol": "?vfunc_02@?$FxFactory@UFxProduct_005853b0@@@@UAEPAXPAX0@Z",
+      "source": "src/rebuild/render/FxFactory.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/EHsc",
+        "/GS",
+        "/IDecompile/include"
+      ],
+      "unit": "render/FxFactory.cpp",
+      "relocations": {
+        "??2@YAPAXIH@Z": "0x00820e90",
+        "??0FxProduct_005853b0@@QAE@PAX0@Z": "005c08d0",
+        "___security_cookie": "0x00ace428"
+      }
     },
     {
       "address": "0x00585430",
@@ -7598,9 +7961,32 @@
         "/O2",
         "/TP",
         "/MD",
+        "/EHsc",
+        "/GS",
         "/IDecompile/include"
       ],
       "unit": "render/FxFactory.cpp"
+    },
+    {
+      "address": "0x00585440",
+      "size": 119,
+      "symbol": "?vfunc_02@?$FxFactory@UFxProduct_00585440@@@@UAEPAXPAX0@Z",
+      "source": "src/rebuild/render/FxFactory.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/EHsc",
+        "/GS",
+        "/IDecompile/include"
+      ],
+      "unit": "render/FxFactory.cpp",
+      "relocations": {
+        "??2@YAPAXIH@Z": "0x00820e90",
+        "??0FxProduct_00585440@@QAE@PAX0@Z": "005c0ba0",
+        "___security_cookie": "0x00ace428"
+      }
     },
     {
       "address": "0x005854c0",
@@ -7612,6 +7998,45 @@
         "/O2",
         "/TP",
         "/MD",
+        "/EHsc",
+        "/GS",
+        "/IDecompile/include"
+      ],
+      "unit": "render/FxFactory.cpp"
+    },
+    {
+      "address": "0x005854d0",
+      "size": 119,
+      "symbol": "?vfunc_02@?$FxFactory@UFxProduct_005854d0@@@@UAEPAXPAX0@Z",
+      "source": "src/rebuild/render/FxFactory.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/EHsc",
+        "/GS",
+        "/IDecompile/include"
+      ],
+      "unit": "render/FxFactory.cpp",
+      "relocations": {
+        "??2@YAPAXIH@Z": "0x00820e90",
+        "??0FxProduct_005854d0@@QAE@PAX0@Z": "005c0dc0",
+        "___security_cookie": "0x00ace428"
+      }
+    },
+    {
+      "address": "0x00585550",
+      "size": 25,
+      "symbol": "?vfunc_03@?$FxFactory@UFxProduct_00584cf0@@@@UAEXPAVFxObject@@@Z",
+      "source": "src/rebuild/render/FxFactory.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/EHsc",
+        "/GS",
         "/IDecompile/include"
       ],
       "unit": "render/FxFactory.cpp"
@@ -7626,9 +8051,32 @@
         "/O2",
         "/TP",
         "/MD",
+        "/EHsc",
+        "/GS",
         "/IDecompile/include"
       ],
       "unit": "render/FxFactory.cpp"
+    },
+    {
+      "address": "0x00585580",
+      "size": 119,
+      "symbol": "?vfunc_02@?$FxFactory@UFxProduct_00585580@@@@UAEPAXPAX0@Z",
+      "source": "src/rebuild/render/FxFactory.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/EHsc",
+        "/GS",
+        "/IDecompile/include"
+      ],
+      "unit": "render/FxFactory.cpp",
+      "relocations": {
+        "??2@YAPAXIH@Z": "0x00820e90",
+        "??0FxProduct_00585580@@QAE@PAX0@Z": "005b4ec0",
+        "___security_cookie": "0x00ace428"
+      }
     },
     {
       "address": "0x00585600",
@@ -7640,9 +8088,32 @@
         "/O2",
         "/TP",
         "/MD",
+        "/EHsc",
+        "/GS",
         "/IDecompile/include"
       ],
       "unit": "render/FxFactory.cpp"
+    },
+    {
+      "address": "0x00585610",
+      "size": 119,
+      "symbol": "?vfunc_02@?$FxFactory@UFxProduct_00585610@@@@UAEPAXPAX0@Z",
+      "source": "src/rebuild/render/FxFactory.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/EHsc",
+        "/GS",
+        "/IDecompile/include"
+      ],
+      "unit": "render/FxFactory.cpp",
+      "relocations": {
+        "??2@YAPAXIH@Z": "0x00820e90",
+        "??0FxProduct_00585610@@QAE@PAX0@Z": "005c12a0",
+        "___security_cookie": "0x00ace428"
+      }
     },
     {
       "address": "0x00585690",
@@ -7654,9 +8125,32 @@
         "/O2",
         "/TP",
         "/MD",
+        "/EHsc",
+        "/GS",
         "/IDecompile/include"
       ],
       "unit": "render/FxFactory.cpp"
+    },
+    {
+      "address": "0x005856a0",
+      "size": 119,
+      "symbol": "?vfunc_02@?$FxFactory@UFxProduct_005856a0@@@@UAEPAXPAX0@Z",
+      "source": "src/rebuild/render/FxFactory.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/EHsc",
+        "/GS",
+        "/IDecompile/include"
+      ],
+      "unit": "render/FxFactory.cpp",
+      "relocations": {
+        "??2@YAPAXIH@Z": "0x00820e90",
+        "??0FxProduct_005856a0@@QAE@PAX0@Z": "005b4850",
+        "___security_cookie": "0x00ace428"
+      }
     },
     {
       "address": "0x005869f0",
@@ -8384,6 +8878,23 @@
       "relocations": {
         "??1Objective@@UAE@XZ": "0x0059d480",
         "opDelete": "0x00821090"
+      }
+    },
+    {
+      "address": "0x0059fae0",
+      "size": 28,
+      "symbol": "?vfunc_16@NetworkAnimSyncComponent@@UAEXXZ",
+      "source": "src/rebuild/game/NetworkAnimSyncComponent.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/NetworkAnimSyncComponent.cpp",
+      "relocations": {
+        "?SetAnimTime@NetworkAnimSubBC@@QAEXM@Z": "0x0074e400"
       }
     },
     {
@@ -30802,9 +31313,32 @@
         "/O2",
         "/TP",
         "/MD",
+        "/EHsc",
+        "/GS",
         "/IDecompile/include"
       ],
       "unit": "render/FxFactory.cpp"
+    },
+    {
+      "address": "0x008989d0",
+      "size": 119,
+      "symbol": "?vfunc_02@?$FxFactory@UFxProduct_008989d0@@@@UAEPAXPAX0@Z",
+      "source": "src/rebuild/render/FxFactory.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/EHsc",
+        "/GS",
+        "/IDecompile/include"
+      ],
+      "unit": "render/FxFactory.cpp",
+      "relocations": {
+        "??2@YAPAXIH@Z": "0x00820e90",
+        "??0FxProduct_008989d0@@QAE@PAX0@Z": "0089c750",
+        "___security_cookie": "0x00ace428"
+      }
     },
     {
       "address": "0x0089a1c0",
@@ -30816,9 +31350,32 @@
         "/O2",
         "/TP",
         "/MD",
+        "/EHsc",
+        "/GS",
         "/IDecompile/include"
       ],
       "unit": "render/FxFactory.cpp"
+    },
+    {
+      "address": "0x0089a1d0",
+      "size": 116,
+      "symbol": "?vfunc_02@?$FxFactory@UFxProduct_0089a1d0@@@@UAEPAXPAX0@Z",
+      "source": "src/rebuild/render/FxFactory.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/EHsc",
+        "/GS",
+        "/IDecompile/include"
+      ],
+      "unit": "render/FxFactory.cpp",
+      "relocations": {
+        "??2@YAPAXIH@Z": "0x00820e90",
+        "??0FxProduct_0089a1d0@@QAE@PAX0@Z": "0089cb10",
+        "___security_cookie": "0x00ace428"
+      }
     },
     {
       "address": "0x0089a250",
@@ -30830,9 +31387,32 @@
         "/O2",
         "/TP",
         "/MD",
+        "/EHsc",
+        "/GS",
         "/IDecompile/include"
       ],
       "unit": "render/FxFactory.cpp"
+    },
+    {
+      "address": "0x0089a260",
+      "size": 119,
+      "symbol": "?vfunc_02@?$FxFactory@UFxProduct_0089a260@@@@UAEPAXPAX0@Z",
+      "source": "src/rebuild/render/FxFactory.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/EHsc",
+        "/GS",
+        "/IDecompile/include"
+      ],
+      "unit": "render/FxFactory.cpp",
+      "relocations": {
+        "??2@YAPAXIH@Z": "0x00820e90",
+        "??0FxProduct_0089a260@@QAE@PAX0@Z": "0089d430",
+        "___security_cookie": "0x00ace428"
+      }
     },
     {
       "address": "0x0089ac80",
@@ -30947,6 +31527,27 @@
       "relocations": {
         "?vfunc_02@ControllerVibrationManager@@QAEXXZ": "0x00722dc0",
         "?erase@CvIntVector@@QAEXPAH0@Z": "0x00449340"
+      }
+    },
+    {
+      "address": "0x0089bd60",
+      "size": 116,
+      "symbol": "?vfunc_02@?$FxFactory@UFxProduct_0089bd60@@@@UAEPAXPAX0@Z",
+      "source": "src/rebuild/render/FxFactory.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/EHsc",
+        "/GS",
+        "/IDecompile/include"
+      ],
+      "unit": "render/FxFactory.cpp",
+      "relocations": {
+        "??2@YAPAXIH@Z": "0x00820e90",
+        "??0FxProduct_0089bd60@@QAE@PAX0@Z": "008a19e0",
+        "___security_cookie": "0x00ace428"
       }
     },
     {
