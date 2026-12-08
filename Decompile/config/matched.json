@@ -26833,6 +26833,74 @@
       "unit": "misc/unassigned_0070.cpp"
     },
     {
+      "address": "0x007bbc60",
+      "size": 8,
+      "symbol": "?vfunc_01@DispatcherBasic@@QAEXXZ",
+      "source": "src/rebuild/game/DispatcherBasic.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/DispatcherBasic.cpp",
+      "relocations": {
+        "?DestroyDispatcher@@YAXPAX@Z": "0x0083c220"
+      }
+    },
+    {
+      "address": "0x007bbce0",
+      "size": 14,
+      "symbol": "?vfunc_07@DispatcherBasic@@QAEPAXH@Z",
+      "source": "src/rebuild/game/DispatcherBasic.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/DispatcherBasic.cpp",
+      "relocations": {
+        "?g_dispatchTableA@@3PAPAXA": "0x00b04db0"
+      }
+    },
+    {
+      "address": "0x007bbda0",
+      "size": 17,
+      "symbol": "?vfunc_06@DispatcherBasic@@QAEPAXPBUDispatcherKey@@@Z",
+      "source": "src/rebuild/game/DispatcherBasic.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/DispatcherBasic.cpp",
+      "relocations": {
+        "?g_dispatchTableB@@3PAPAXA": "0x00b051b0"
+      }
+    },
+    {
+      "address": "0x007bbde0",
+      "size": 41,
+      "symbol": "?vfunc_03@DispatcherBasic@@QAEXPBUDispatcherMsg@@@Z",
+      "source": "src/rebuild/game/DispatcherBasic.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/DispatcherBasic.cpp",
+      "relocations": {
+        "?Dispatch@DispatcherSub10@@QAEXGGGIG@Z": "0x0074db90"
+      }
+    },
+    {
       "address": "0x007bbec0",
       "size": 31,
       "symbol": "??_GDispatcher@@UAEPAXI@Z",
