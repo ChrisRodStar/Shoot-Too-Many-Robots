@@ -31847,6 +31847,42 @@
       }
     },
     {
+      "address": "0x0082ecd0",
+      "size": 32,
+      "symbol": "?FUN_0082ecd0@@YA_NXZ",
+      "source": "src/rebuild/misc/unassigned_0077.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0077.cpp",
+      "relocations": {
+        "?g_u77MainThreadInit@@3EA": "0x00c0f120",
+        "?g_u77MainThreadId@@3IA": "0x00c0f11c",
+        "__imp__GetCurrentThreadId@0": "0x009cc164"
+      }
+    },
+    {
+      "address": "0x0082ed50",
+      "size": 35,
+      "symbol": "?FUN_0082ed50@Unassigned77Thread@@SGIPAV1@@Z",
+      "source": "src/rebuild/misc/unassigned_0077.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0077.cpp",
+      "relocations": {
+        "__imp___endthreadex": "0x009cc484"
+      }
+    },
+    {
       "address": "0x0082f2a0",
       "size": 1,
       "symbol": "?FUN_0082f2a0@@YAXXZ",
@@ -31859,6 +31895,23 @@
         "/IDecompile/include"
       ],
       "unit": "misc/unassigned_0077.cpp"
+    },
+    {
+      "address": "0x00830640",
+      "size": 33,
+      "symbol": "?FUN_00830640@Unassigned77Lookup@@QAE_NH@Z",
+      "source": "src/rebuild/misc/unassigned_0077.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0077.cpp",
+      "relocations": {
+        "?Helper830590@Unassigned77Lookup@@QAE?AUUnassigned77Res12@@H@Z": "0x00830590"
+      }
     },
     {
       "address": "0x00831d40",
