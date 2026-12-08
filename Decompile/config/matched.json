@@ -19509,6 +19509,23 @@
       }
     },
     {
+      "address": "0x007325e0",
+      "size": 6,
+      "symbol": "?vfunc_01@OnlineComponent@@QAEXXZ",
+      "source": "src/rebuild/game/OnlineComponent.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/OnlineComponent.cpp",
+      "relocations": {
+        "?Helper730110@OnlineComponent@@QAEXXZ": "0x00730110"
+      }
+    },
+    {
       "address": "0x00732670",
       "size": 31,
       "symbol": "??_GNxUserOutputStream@@UAEPAXI@Z",
