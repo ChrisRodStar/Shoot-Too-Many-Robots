@@ -29,6 +29,19 @@
  *   +0x0c0 state word in vfunc_16/vfunc_17/vfunc_18
  *   +0x0ec pending byte in vfunc_16/vfunc_17
  */
+class ActorStateTarget {
+public:
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
+    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14();
+    virtual void SetBool(int stateId, unsigned char val);
+};
+
+struct ActorStateMgr {
+    void *GetActor(unsigned int idx);
+};
+
 class Campfire_FxSetActorStateBool {
 public:
     virtual ~Campfire_FxSetActorStateBool();
@@ -51,7 +64,11 @@ public:
     virtual void vfunc_17();
     virtual int vfunc_18();
 
-    unsigned char m_pad_004[0xbc];
+    unsigned char m_pad_004[0xb0];
+    ActorStateMgr *m_mgrB4;                    /* +0x0b4 */
+    unsigned int m_idxB8;                      /* +0x0b8 */
+    unsigned char m_activeBC;                  /* +0x0bc */
+    unsigned char m_pad_0bd[0x03];
     int m_state;                               /* +0x0c0 */
     unsigned char m_pad_c4[0x28];
     bool m_pending;                            /* +0x0ec */

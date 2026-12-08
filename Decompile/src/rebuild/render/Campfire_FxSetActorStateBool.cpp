@@ -65,3 +65,25 @@ void Campfire_FxSetActorStateBool::vfunc_17()
     m_state = 4;
     m_pending = false;
 }
+
+void Campfire_FxSetActorStateBool::vfunc_06()
+{
+    if (m_mgrB4 && m_idxB8 <= 0xd && m_activeBC && vfunc_18()) {
+        void *target = m_mgrB4->GetActor(m_idxB8);
+        if (target) {
+            vfunc_16(target);
+            m_activeBC = 0;
+        }
+    }
+}
+
+void Campfire_FxSetActorStateBool::vfunc_16(void *target)
+{
+    ((ActorStateTarget *)target)->SetBool(m_state, m_pending);
+    m_pending = false;
+}
+
+int Campfire_FxSetActorStateBool::vfunc_18()
+{
+    return (unsigned int)m_state <= 3;
+}

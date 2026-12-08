@@ -11862,6 +11862,20 @@
       "unit": "render/Campfire_FxSetActorStateBool.cpp"
     },
     {
+      "address": "0x005c0d30",
+      "size": 40,
+      "symbol": "?vfunc_16@Campfire_FxSetActorStateBool@@UAEXPAX@Z",
+      "source": "src/rebuild/render/Campfire_FxSetActorStateBool.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Campfire_FxSetActorStateBool.cpp"
+    },
+    {
       "address": "0x005c0d60",
       "size": 18,
       "symbol": "?vfunc_17@Campfire_FxSetActorStateBool@@UAEXXZ",
