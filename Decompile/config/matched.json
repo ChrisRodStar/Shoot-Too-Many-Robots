@@ -13804,6 +13804,71 @@
       }
     },
     {
+      "address": "0x005d66f0",
+      "size": 21,
+      "symbol": "?Run@GThread@@UAEHXZ",
+      "source": "src/rebuild/scaleform/GThread.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "scaleform/GThread.cpp"
+    },
+    {
+      "address": "0x005d6770",
+      "size": 20,
+      "symbol": "?Sleep@GThread@@SA_NI@Z",
+      "source": "src/rebuild/scaleform/GThread.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "scaleform/GThread.cpp",
+      "relocations": {
+        "__imp__Sleep@4": "0x009cc140"
+      }
+    },
+    {
+      "address": "0x005d6790",
+      "size": 14,
+      "symbol": "?MSleep@GThread@@SA_NI@Z",
+      "source": "src/rebuild/scaleform/GThread.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "scaleform/GThread.cpp",
+      "relocations": {
+        "__imp__Sleep@4": "0x009cc140"
+      }
+    },
+    {
+      "address": "0x005d67a0",
+      "size": 21,
+      "symbol": "?GetCPUCount@GThread@@SAHXZ",
+      "source": "src/rebuild/scaleform/GThread.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "scaleform/GThread.cpp",
+      "relocations": {
+        "__imp__GetSystemInfo@4": "0x009cc178"
+      }
+    },
+    {
       "address": "0x005d67d0",
       "size": 31,
       "symbol": "??_GSDD_005d67d0@@UAEPAXI@Z",
@@ -13819,6 +13884,73 @@
       "relocations": {
         "??_7SDD_005d67d0@@6B@": "0x9ce248",
         "??3@YAXPAX@Z": "0x00821090"
+      }
+    },
+    {
+      "address": "0x005d6ab0",
+      "size": 59,
+      "symbol": "??1GThread@@UAE@XZ",
+      "source": "src/rebuild/scaleform/GThread.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "scaleform/GThread.cpp",
+      "relocations": {
+        "??_7GThread@@6BGWaitable@@@": "0x009eef70",
+        "??_7GThread@@6BGAcquireInterface@@@": "0x009eef5c",
+        "??_7GAcquireInterface@@6B@": "0x009ce248",
+        "__imp__CloseHandle@4": "0x009cc150",
+        "??1GWaitable@@UAE@XZ": "0x005d5730"
+      }
+    },
+    {
+      "address": "0x005d6af0",
+      "size": 10,
+      "symbol": "?GetExitFlag@GThread@@QBE_NXZ",
+      "source": "src/rebuild/scaleform/GThread.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "scaleform/GThread.cpp"
+    },
+    {
+      "address": "0x005d6b00",
+      "size": 9,
+      "symbol": "?IsFinished@GThread@@QBE_NXZ",
+      "source": "src/rebuild/scaleform/GThread.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "scaleform/GThread.cpp"
+    },
+    {
+      "address": "0x005d7150",
+      "size": 37,
+      "symbol": "?SetExitFlag@GThread@@QAEX_N@Z",
+      "source": "src/rebuild/scaleform/GThread.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "scaleform/GThread.cpp",
+      "relocations": {
+        "?Or@GAtomicFlags@@QAEXH@Z": "0x005d7040",
+        "?And@GAtomicFlags@@QAEXH@Z": "0x005d7010"
       }
     },
     {
@@ -13853,6 +13985,46 @@
       "unit": "scaleform/GMutex.cpp",
       "relocations": {
         "?Unlock@GMutexImpl@@QAEXPAVGMutex@@@Z": "0x005d71b0"
+      }
+    },
+    {
+      "address": "0x005d7490",
+      "size": 48,
+      "symbol": "??0GThread@@QAE@ABUCreateParams@0@@Z",
+      "source": "src/rebuild/scaleform/GThread.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "scaleform/GThread.cpp",
+      "relocations": {
+        "??0GWaitable@@QAE@_N@Z": "0x005d5330",
+        "??_7GThread@@6BGWaitable@@@": "0x009eef70",
+        "??_7GThread@@6BGAcquireInterface@@@": "0x009eef5c",
+        "??_7GAcquireInterface@@6B@": "0x009ce248",
+        "?Init@GThread@@QAEXABUCreateParams@1@@Z": "0x005d7310"
+      }
+    },
+    {
+      "address": "0x005d7790",
+      "size": 40,
+      "symbol": "?Exit@GThread@@QAEXH@Z",
+      "source": "src/rebuild/scaleform/GThread.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "scaleform/GThread.cpp",
+      "relocations": {
+        "?FinishAndRelease@GThread@@QAEXXZ": "0x005d7370",
+        "_GThread_RemoveThread": "0x005d7590",
+        "__endthreadex": "0x0083e388"
       }
     },
     {
