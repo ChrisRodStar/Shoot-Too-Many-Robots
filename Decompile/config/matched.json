@@ -34898,6 +34898,25 @@
       }
     },
     {
+      "address": "0x008f3820",
+      "size": 80,
+      "symbol": "?Remove@Unassigned92TiAttrSet@@QAEXPAV1@@Z",
+      "source": "src/rebuild/misc/unassigned_0092.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0092.cpp",
+      "relocations": {
+        "__imp___wassert": "0x009cc32c",
+        "?g_assertFile8F4EE0@@3QB_WB": "0x00a48c78",
+        "?g_assertExpr8F3820@@3QB_WB": "0x00a41c08"
+      }
+    },
+    {
       "address": "0x008f3f80",
       "size": 34,
       "symbol": "?FUN_008f3f80@Unassigned92Disp@@QAEPAXPAVUnassigned92Item@@@Z",

@@ -513,6 +513,7 @@ public:
 
     void Helper8F6240();
     void FUN_008f4ee0();
+    void Remove(Unassigned92TiAttrSet* removeMe);
 };
 
 void Unassigned92TiAttrSet::FUN_008f4ee0()
@@ -524,4 +525,56 @@ void Unassigned92TiAttrSet::FUN_008f4ee0()
         _wassert(g_assertExpr2_8F4EE0, g_assertFile8F4EE0, 0x6ba);
     }
     Helper8F6240();
+}
+
+float __cdecl FUN_008eaa70(float x, float y, float z, const Unassigned92Vec3* p)
+{
+    float dx = x - p->x;
+    float dy = y - p->y;
+    float dz = z - p->z;
+    return dx * dx + dy * dy + dz * dz;
+}
+
+extern "C" __declspec(dllimport) void* __cdecl memcpy(void* dst, const void* src, unsigned int n);
+
+struct Unassigned92TiFullRep {
+    unsigned int size;
+    unsigned int capacity;
+    char str[1];
+};
+
+class Unassigned92TiFullStr {
+public:
+    Unassigned92TiFullRep* m_rep;
+
+    void reserve(unsigned int cap);
+    Unassigned92TiFullStr& FUN_008f7640(const char* str, unsigned int len);
+};
+
+Unassigned92TiFullStr& Unassigned92TiFullStr::FUN_008f7640(const char* str, unsigned int len)
+{
+    unsigned int newsize = m_rep->size + len;
+    if (newsize > m_rep->capacity) {
+        reserve(newsize + m_rep->capacity);
+    }
+    memcpy(m_rep->str + m_rep->size, str, len);
+    m_rep->size = newsize;
+    m_rep->str[newsize] = '\0';
+    return *this;
+}
+
+extern const wchar_t g_assertExpr8F3820[];
+
+void Unassigned92TiAttrSet::Remove(Unassigned92TiAttrSet* removeMe)
+{
+    for (Unassigned92TiAttrSet* node = m_next20; node != this; node = node->m_next20) {
+        if (node == removeMe) {
+            node->m_prev1c->m_next20 = node->m_next20;
+            node->m_next20->m_prev1c = node->m_prev1c;
+            node->m_next20 = 0;
+            node->m_prev1c = 0;
+            return;
+        }
+    }
+    _wassert(g_assertExpr8F3820, g_assertFile8F4EE0, 0x6d8);
 }
