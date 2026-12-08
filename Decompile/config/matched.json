@@ -18254,6 +18254,90 @@
       "unit": "scaleform/GUIFileOpener.cpp"
     },
     {
+      "address": "0x00712800",
+      "size": 42,
+      "symbol": "?Tell@GUIFile@@UAEHXZ",
+      "source": "src/rebuild/scaleform/GUIFile.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "scaleform/GUIFile.cpp"
+    },
+    {
+      "address": "0x00712840",
+      "size": 33,
+      "symbol": "?GetLength@GUIFile@@UAEHXZ",
+      "source": "src/rebuild/scaleform/GUIFile.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "scaleform/GUIFile.cpp"
+    },
+    {
+      "address": "0x007128a0",
+      "size": 27,
+      "symbol": "?IsValid@GUIFile@@UAE_NXZ",
+      "source": "src/rebuild/scaleform/GUIFile.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "scaleform/GUIFile.cpp"
+    },
+    {
+      "address": "0x007128c0",
+      "size": 27,
+      "symbol": "?IsWritable@GUIFile@@UAE_NXZ",
+      "source": "src/rebuild/scaleform/GUIFile.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "scaleform/GUIFile.cpp"
+    },
+    {
+      "address": "0x007129d0",
+      "size": 50,
+      "symbol": "?BytesAvailable@GUIFile@@UAEHXZ",
+      "source": "src/rebuild/scaleform/GUIFile.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "scaleform/GUIFile.cpp"
+    },
+    {
+      "address": "0x00712b70",
+      "size": 36,
+      "symbol": "?Close@GUIFile@@UAE_NXZ",
+      "source": "src/rebuild/scaleform/GUIFile.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "scaleform/GUIFile.cpp"
+    },
+    {
       "address": "0x00712ee0",
       "size": 33,
       "symbol": "??_GGFxState@@UAEPAXI@Z",
