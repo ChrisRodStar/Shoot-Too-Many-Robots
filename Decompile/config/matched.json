@@ -13719,6 +13719,56 @@
       "unit": "scaleform/GEvent.cpp"
     },
     {
+      "address": "0x005d4ea0",
+      "size": 11,
+      "symbol": "?CanAcquire@GEvent@@UAE_NXZ",
+      "source": "src/rebuild/scaleform/GEvent.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "scaleform/GEvent.cpp"
+    },
+    {
+      "address": "0x005d50d0",
+      "size": 11,
+      "symbol": "?GetAcquireInterface@GEvent@@UAEPAVGAcquireInterface@@XZ",
+      "source": "src/rebuild/scaleform/GEvent.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "scaleform/GEvent.cpp"
+    },
+    {
+      "address": "0x005d5780",
+      "size": 70,
+      "symbol": "??0GEvent@@QAE@_N0@Z",
+      "source": "src/rebuild/scaleform/GEvent.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "scaleform/GEvent.cpp",
+      "relocations": {
+        "??0GWaitable@@QAE@_N@Z": "0x005d5330",
+        "??_7GEvent@@6BGWaitable@@@": "0x009eeecc",
+        "??_7GEvent@@6BGAcquireInterface@@@": "0x009eeeb8",
+        "??_7GAcquireInterface@@6B@": "0x009ce248",
+        "??0GMutex@@QAE@_N0@Z": "0x005d67f0",
+        "??0GWaitCondition@@QAE@XZ": "0x005d6a50"
+      }
+    },
+    {
       "address": "0x005d6530",
       "size": 24,
       "symbol": "?Lock@GMutex@@QAEXXZ",
