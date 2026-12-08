@@ -314,3 +314,30 @@ Unassigned92Item16* Unassigned92Array16::FUN_008f1eb0(int idx)
     }
     return &m_items0[idx];
 }
+
+struct Unassigned92TiRep {
+    unsigned char pad_00[8];
+    char str[1];
+};
+
+struct Unassigned92TiStr {
+    Unassigned92TiRep* m_rep;
+    void Assign(const char* s, unsigned int len);
+};
+
+class Unassigned92TiCopy {
+public:
+    unsigned char pad_00[0x0c];
+    void* m_userData0c;
+    unsigned char pad_10[0x10];
+    Unassigned92TiStr m_str20;
+
+    void CopyTo(Unassigned92TiCopy* target) const;
+};
+
+void Unassigned92TiCopy::CopyTo(Unassigned92TiCopy* target) const
+{
+    const char* s = m_str20.m_rep->str;
+    target->m_str20.Assign(s, (unsigned int)strlen(s));
+    target->m_userData0c = m_userData0c;
+}
