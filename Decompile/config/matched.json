@@ -5972,6 +5972,40 @@
       "unit": "game/robots/StationaryRobot.cpp"
     },
     {
+      "address": "0x0055ef50",
+      "size": 79,
+      "symbol": "?vfunc_82@GroundRobot@@UAEIXZ",
+      "source": "src/rebuild/game/robots/GroundRobot.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/robots/GroundRobot.cpp",
+      "relocations": {
+        "?BaseGetFlags@GroundRobot@@QAEIXZ": "0x00561240"
+      }
+    },
+    {
+      "address": "0x0055f220",
+      "size": 68,
+      "symbol": "?vfunc_32@GroundRobot@@UAEXPAUGroundRobotDamageInfo@@@Z",
+      "source": "src/rebuild/game/robots/GroundRobot.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/robots/GroundRobot.cpp",
+      "relocations": {
+        "?BaseOnDamage@GroundRobot@@QAEXPAUGroundRobotDamageInfo@@@Z": "0x00568120"
+      }
+    },
+    {
       "address": "0x005604b0",
       "size": 7,
       "symbol": "?get@S_005604b0@@QAEEXZ",
