@@ -13632,6 +13632,34 @@
       }
     },
     {
+      "address": "0x005d2290",
+      "size": 102,
+      "symbol": "?vfunc_01@D3D9IndexBuffer@@QAEPAXIIE@Z",
+      "source": "src/rebuild/d3d9/D3D9IndexBuffer.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "d3d9/D3D9IndexBuffer.cpp"
+    },
+    {
+      "address": "0x005d2300",
+      "size": 12,
+      "symbol": "?vfunc_02@D3D9IndexBuffer@@QAEXXZ",
+      "source": "src/rebuild/d3d9/D3D9IndexBuffer.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "d3d9/D3D9IndexBuffer.cpp"
+    },
+    {
       "address": "0x005d23c0",
       "size": 31,
       "symbol": "??_GVertexBuffer@@UAEPAXI@Z",
@@ -13647,6 +13675,23 @@
       "relocations": {
         "??_7VertexBuffer@@6B@": "0x9eebd0",
         "??3@YAXPAX@Z": "0x00821090"
+      }
+    },
+    {
+      "address": "0x005d23e0",
+      "size": 32,
+      "symbol": "?vfunc_02@D3D9VertexBuffer@@QAEXXZ",
+      "source": "src/rebuild/d3d9/D3D9VertexBuffer.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "d3d9/D3D9VertexBuffer.cpp",
+      "relocations": {
+        "?Unlock@D3D9VbMutex@@QAEXXZ": "0x008397b0"
       }
     },
     {
