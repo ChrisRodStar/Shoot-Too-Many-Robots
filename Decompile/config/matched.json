@@ -33380,6 +33380,76 @@
       }
     },
     {
+      "address": "0x008e5bc0",
+      "size": 25,
+      "symbol": "?vfunc_07@ImportMemoryWriteBuffer@@UAEAAV1@E@Z",
+      "source": "src/rebuild/platform/ImportMemoryWriteBuffer.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "platform/ImportMemoryWriteBuffer.cpp"
+    },
+    {
+      "address": "0x008e5be0",
+      "size": 25,
+      "symbol": "?vfunc_08@ImportMemoryWriteBuffer@@UAEAAV1@G@Z",
+      "source": "src/rebuild/platform/ImportMemoryWriteBuffer.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "platform/ImportMemoryWriteBuffer.cpp"
+    },
+    {
+      "address": "0x008e5c00",
+      "size": 25,
+      "symbol": "?vfunc_09@ImportMemoryWriteBuffer@@UAEAAV1@I@Z",
+      "source": "src/rebuild/platform/ImportMemoryWriteBuffer.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "platform/ImportMemoryWriteBuffer.cpp"
+    },
+    {
+      "address": "0x008e5c20",
+      "size": 25,
+      "symbol": "?vfunc_10@ImportMemoryWriteBuffer@@UAEAAV1@M@Z",
+      "source": "src/rebuild/platform/ImportMemoryWriteBuffer.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "platform/ImportMemoryWriteBuffer.cpp"
+    },
+    {
+      "address": "0x008e5c40",
+      "size": 25,
+      "symbol": "?vfunc_11@ImportMemoryWriteBuffer@@UAEAAV1@_K@Z",
+      "source": "src/rebuild/platform/ImportMemoryWriteBuffer.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "platform/ImportMemoryWriteBuffer.cpp"
+    },
+    {
       "address": "0x008e5d00",
       "size": 10,
       "symbol": "?vfunc_01@ImportMemoryReadBuffer@@UAEEXZ",
