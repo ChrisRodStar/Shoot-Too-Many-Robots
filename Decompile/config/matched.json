@@ -28877,6 +28877,48 @@
       "unit": "misc/unassigned_0077.cpp"
     },
     {
+      "address": "0x0083a650",
+      "size": 9,
+      "symbol": "?vfunc_05@BufferedSyncFile@@UAE_NXZ",
+      "source": "src/rebuild/platform/BufferedSyncFile.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "platform/BufferedSyncFile.cpp"
+    },
+    {
+      "address": "0x0083a660",
+      "size": 6,
+      "symbol": "?vfunc_09@BufferedSyncFile@@UAE_KXZ",
+      "source": "src/rebuild/platform/BufferedSyncFile.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "platform/BufferedSyncFile.cpp"
+    },
+    {
+      "address": "0x0083a670",
+      "size": 10,
+      "symbol": "?vfunc_12@BufferedSyncFile@@UAE_NXZ",
+      "source": "src/rebuild/platform/BufferedSyncFile.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "platform/BufferedSyncFile.cpp"
+    },
+    {
       "address": "0x0083b490",
       "size": 21,
       "symbol": "?vfunc_01@HeapAllocator@@UAEPAXII@Z",
