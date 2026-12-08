@@ -162,3 +162,34 @@ bool __cdecl FUN_007d7aa0(void* p)
     Helper7D3AE0(p);
     return true;
 }
+
+struct Unassigned73InitF {
+    unsigned char m_flag00;
+    unsigned char pad_01[7];
+    float m_val08;
+};
+
+void __cdecl FUN_007e8480(Unassigned73InitF* r)
+{
+    r->m_val08 = -1.0f;
+    r->m_flag00 = 0;
+}
+
+struct Unassigned73Req {
+    unsigned int size;
+    unsigned int align;
+};
+
+Unassigned73Req* __cdecl FUN_007d7020(Unassigned73Req* out)
+{
+    out->size = 0x20;
+    out->align = 0x10;
+    return out;
+}
+
+Unassigned73Req* __cdecl FUN_007e83f0(Unassigned73Req* out)
+{
+    out->size = 0x0c;
+    out->align = 0x04;
+    return out;
+}
