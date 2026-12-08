@@ -82,10 +82,10 @@ struct D3D9VertexStream
  * order, not IDirect3D9's; V00 is the shift count vfunc_11 uses. */
 struct D3D9VertexFormatIface
 {
-    virtual int V00();   /* +0x00 */
-    virtual int V04();   /* +0x04 */
-    virtual int V08();   /* +0x08 */
-    virtual int V0c();   /* +0x0c */
+    virtual int V00(unsigned int a);   /* +0x00 */
+    virtual int V04(unsigned int a);   /* +0x04 */
+    virtual int V08(unsigned int a);   /* +0x08 */
+    virtual int V0c(unsigned int a);   /* +0x0c */
     virtual int V10();   /* +0x10 */
     virtual int V14();   /* +0x14 */
     virtual int V18();   /* +0x18 */
@@ -122,8 +122,8 @@ struct D3D9VertexFormatAlloc
     virtual int M1c();
     virtual int M20();
     virtual int M24();
-    virtual int M28();
-    virtual int M2c();
+    virtual int M28(unsigned int a);
+    virtual int M2c(unsigned int a);
 };
 
 /* The result filled in by vfunc_02 (returned by value, 0x18 bytes). */
@@ -212,10 +212,10 @@ public:
     virtual void * vfunc_39(unsigned int a, unsigned int b);
     virtual bool vfunc_40(unsigned int a, int b);
     virtual int slot_41();
-    virtual void vfunc_42();
-    virtual void vfunc_43();
-    virtual void vfunc_44();
-    virtual void vfunc_45();
+    virtual int vfunc_42(unsigned int a);
+    virtual int vfunc_43(unsigned int a);
+    virtual int vfunc_44(unsigned int a);
+    virtual int vfunc_45(unsigned int a);
     virtual int slot_46();
     virtual int slot_47();
     virtual int vfunc_48();
@@ -236,8 +236,8 @@ public:
     virtual int slot_63();
     virtual int vfunc_64();
     virtual int slot_65();
-    virtual int vfunc_66();
-    virtual int vfunc_67();
+    virtual int vfunc_66(unsigned int a);
+    virtual int vfunc_67(unsigned int a);
     virtual void vfunc_68(unsigned char flags);
     virtual int slot_69();
 

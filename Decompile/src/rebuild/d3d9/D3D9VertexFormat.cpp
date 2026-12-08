@@ -55,24 +55,24 @@ int D3D9VertexFormat::vfunc_10()
     return (int)m_byteTotal;
 }
 
-void D3D9VertexFormat::vfunc_42()
+int D3D9VertexFormat::vfunc_42(unsigned int a)
 {
-    m_pIface->V00();
+    return m_pIface->V00(a);
 }
 
-void D3D9VertexFormat::vfunc_43()
+int D3D9VertexFormat::vfunc_43(unsigned int a)
 {
-    m_pIface->V04();
+    return m_pIface->V04(a);
 }
 
-void D3D9VertexFormat::vfunc_44()
+int D3D9VertexFormat::vfunc_44(unsigned int a)
 {
-    m_pIface->V08();
+    return m_pIface->V08(a);
 }
 
-void D3D9VertexFormat::vfunc_45()
+int D3D9VertexFormat::vfunc_45(unsigned int a)
 {
-    m_pIface->V0c();
+    return m_pIface->V0c(a);
 }
 
 int D3D9VertexFormat::vfunc_48()
@@ -95,14 +95,14 @@ int D3D9VertexFormat::vfunc_64()
     return m_pAlloc->M20();
 }
 
-int D3D9VertexFormat::vfunc_66()
+int D3D9VertexFormat::vfunc_66(unsigned int a)
 {
-    return m_pAlloc->M28();
+    return m_pAlloc->M28(a);
 }
 
-int D3D9VertexFormat::vfunc_67()
+int D3D9VertexFormat::vfunc_67(unsigned int a)
 {
-    return m_pAlloc->M2c();
+    return m_pAlloc->M2c(a);
 }
 
 void D3D9VertexFormat::vfunc_56(unsigned int *dst)

@@ -13370,6 +13370,48 @@
       "unit": "d3d9/D3D9VertexFormat.cpp"
     },
     {
+      "address": "0x005d3ba0",
+      "size": 9,
+      "symbol": "?vfunc_42@D3D9VertexFormat@@UAEHI@Z",
+      "source": "src/rebuild/d3d9/D3D9VertexFormat.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "d3d9/D3D9VertexFormat.cpp"
+    },
+    {
+      "address": "0x005d3bb0",
+      "size": 10,
+      "symbol": "?vfunc_43@D3D9VertexFormat@@UAEHI@Z",
+      "source": "src/rebuild/d3d9/D3D9VertexFormat.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "d3d9/D3D9VertexFormat.cpp"
+    },
+    {
+      "address": "0x005d3bc0",
+      "size": 10,
+      "symbol": "?vfunc_44@D3D9VertexFormat@@UAEHI@Z",
+      "source": "src/rebuild/d3d9/D3D9VertexFormat.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "d3d9/D3D9VertexFormat.cpp"
+    },
+    {
       "address": "0x005d3bd0",
       "size": 10,
       "symbol": "?vfunc_50@D3D9VertexFormat@@UAEHXZ",
@@ -13485,6 +13527,34 @@
       "address": "0x005d3df0",
       "size": 39,
       "symbol": "?vfunc_61@D3D9VertexFormat@@UAEXIII@Z",
+      "source": "src/rebuild/d3d9/D3D9VertexFormat.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "d3d9/D3D9VertexFormat.cpp"
+    },
+    {
+      "address": "0x005d3e20",
+      "size": 13,
+      "symbol": "?vfunc_66@D3D9VertexFormat@@UAEHI@Z",
+      "source": "src/rebuild/d3d9/D3D9VertexFormat.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "d3d9/D3D9VertexFormat.cpp"
+    },
+    {
+      "address": "0x005d3e30",
+      "size": 13,
+      "symbol": "?vfunc_67@D3D9VertexFormat@@UAEHI@Z",
       "source": "src/rebuild/d3d9/D3D9VertexFormat.cpp",
       "kind": "function",
       "flags": [
@@ -16224,6 +16294,20 @@
       "relocations": {
         "_GColorFormatImpl": "0x006c7730"
       }
+    },
+    {
+      "address": "0x006c7ba0",
+      "size": 10,
+      "symbol": "?vfunc_45@D3D9VertexFormat@@UAEHI@Z",
+      "source": "src/rebuild/d3d9/D3D9VertexFormat.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "d3d9/D3D9VertexFormat.cpp"
     },
     {
       "address": "0x006c7bb0",
