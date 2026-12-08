@@ -28886,6 +28886,20 @@
       "unit": "misc/unassigned_0073.cpp"
     },
     {
+      "address": "0x007e7ee0",
+      "size": 37,
+      "symbol": "?FUN_007e7ee0@@YAHPAEPBUUnassigned73CondA@@PBUUnassigned73CondCtx@@@Z",
+      "source": "src/rebuild/misc/unassigned_0073.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0073.cpp"
+    },
+    {
       "address": "0x007e7f10",
       "size": 3,
       "symbol": "?FUN_007e7f10@@YAHXZ",
