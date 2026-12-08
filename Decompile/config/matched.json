@@ -5487,6 +5487,28 @@
       "unit": "game/robots/RobotBehaviorDriller.cpp"
     },
     {
+      "address": "0x0054e7c0",
+      "size": 89,
+      "symbol": "?vfunc_07@RobotBehaviorDriller@@UAEXM@Z",
+      "source": "src/rebuild/game/robots/RobotBehaviorDriller.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/robots/RobotBehaviorDriller.cpp",
+      "relocations": {
+        "?BaseVfunc07@RobotBehaviorDriller@@QAEXM@Z": "0x0055b4b0",
+        "?g_drillerNetManager@@3PAUDrillerNetManager@@A": "0x00af27a0",
+        "?IsServer@DrillerNetManager@@QAE_NXZ": "0x00717710",
+        "?ServerUpdate@RobotBehaviorDriller@@QAEXM@Z": "0x0054dd70",
+        "?UpdateA@RobotBehaviorDriller@@QAEXM@Z": "0x0054d9e0",
+        "?UpdateB@RobotBehaviorDriller@@QAEXM@Z": "0x0054d060"
+      }
+    },
+    {
       "address": "0x0054eec0",
       "size": 1,
       "symbol": "?FUN_0054eec0@@YAXXZ",
