@@ -8070,6 +8070,20 @@
       "unit": "game/GameComponent.cpp"
     },
     {
+      "address": "0x00594d20",
+      "size": 68,
+      "symbol": "?vfunc_23@Projectile@@QAEMXZ",
+      "source": "src/rebuild/game/Projectile.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/Projectile.cpp"
+    },
+    {
       "address": "0x0059bc60",
       "size": 33,
       "symbol": "??_GFxDelegateHandler@@UAEPAXI@Z",
