@@ -28590,6 +28590,24 @@
       }
     },
     {
+      "address": "0x0082c6a0",
+      "size": 59,
+      "symbol": "?vfunc_09@RestrictedDiskFileSystem@@QAE_NPBURdfsPath@@HHHH@Z",
+      "source": "src/rebuild/game/RestrictedDiskFileSystem.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/RestrictedDiskFileSystem.cpp",
+      "relocations": {
+        "?StartsWith@RdfsPath@@QBE_NPBU1@@Z": "0x00822010",
+        "?RdfsHelper09@@YA_NPBURdfsPath@@HHHH@Z": "0x008389b0"
+      }
+    },
+    {
       "address": "0x0082c780",
       "size": 53,
       "symbol": "?vfunc_01@DiskSyncFile@@UAEIPAXI@Z",
@@ -28672,6 +28690,60 @@
       "unit": "platform/DiskFileSystem.cpp",
       "relocations": {
         "diskFsHelper": "0x0082cfd0"
+      }
+    },
+    {
+      "address": "0x0082c900",
+      "size": 39,
+      "symbol": "?vfunc_05@RestrictedDiskFileSystem@@QAE_NPBURdfsPath@@@Z",
+      "source": "src/rebuild/game/RestrictedDiskFileSystem.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/RestrictedDiskFileSystem.cpp",
+      "relocations": {
+        "?StartsWith@RdfsPath@@QBE_NPBU1@@Z": "0x00822010",
+        "?RdfsHelper05@@YA_NPBURdfsPath@@@Z": "0x0082cfd0"
+      }
+    },
+    {
+      "address": "0x0082ccb0",
+      "size": 48,
+      "symbol": "?vfunc_01@RestrictedDiskFileSystem@@QAE_NPBURdfsPath@@H@Z",
+      "source": "src/rebuild/game/RestrictedDiskFileSystem.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/RestrictedDiskFileSystem.cpp",
+      "relocations": {
+        "?StartsWith@RdfsPath@@QBE_NPBU1@@Z": "0x00822010",
+        "?BaseVfunc01@RestrictedDiskFileSystem@@QAE_NPBURdfsPath@@H@Z": "0x0082d550"
+      }
+    },
+    {
+      "address": "0x0082ce00",
+      "size": 53,
+      "symbol": "?vfunc_07@RestrictedDiskFileSystem@@QAE_NPBURdfsPath@@HH@Z",
+      "source": "src/rebuild/game/RestrictedDiskFileSystem.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/RestrictedDiskFileSystem.cpp",
+      "relocations": {
+        "?StartsWith@RdfsPath@@QBE_NPBU1@@Z": "0x00822010",
+        "?BaseVfunc07@RestrictedDiskFileSystem@@QAE_NPBURdfsPath@@HH@Z": "0x0082cba0"
       }
     },
     {
