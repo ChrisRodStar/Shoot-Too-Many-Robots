@@ -48,3 +48,53 @@ int FUN_007e95f0() { return 0; }
 bool FUN_007e96b0() { return true; }
 bool FUN_007e96c0() { return true; }
 void FUN_007e9740() {}
+
+struct Unassigned73Vtbl {
+    void* f0; void* f4; void* f8; void* fc;
+    void (__cdecl *fn10)(void* self);
+};
+
+class Unassigned73Obj {
+public:
+    unsigned char pad_00[0x04];
+    Unassigned73Vtbl* m_vtbl04;
+
+    void FUN_007e7480();
+};
+
+void Unassigned73Obj::FUN_007e7480()
+{
+    m_vtbl04->fn10(this);
+}
+
+struct Unassigned73Rec10 {
+    unsigned char pad_00[0x10];
+    int m_val10;
+};
+
+bool __cdecl FUN_007d7110(Unassigned73Rec10* r)
+{
+    r->m_val10 = 0;
+    return true;
+}
+
+struct Unassigned73Rec18 {
+    unsigned char pad_00[0x18];
+    int m_val18;
+};
+
+bool __cdecl FUN_007e7e70(Unassigned73Rec18* r)
+{
+    r->m_val18 = 0;
+    return true;
+}
+
+struct Unassigned73Rec28 {
+    unsigned char pad_00[0x28];
+    unsigned char m_val28;
+};
+
+void __cdecl FUN_007e9720(unsigned char* out, const Unassigned73Rec28* r)
+{
+    *out = r->m_val28;
+}
