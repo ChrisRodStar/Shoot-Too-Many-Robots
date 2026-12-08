@@ -27531,6 +27531,27 @@
       }
     },
     {
+      "address": "0x007c1a10",
+      "size": 48,
+      "symbol": "?FUN_007c1a10@@YAPAUUnassigned71Desc36@@I@Z",
+      "source": "src/rebuild/misc/unassigned_0071.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0071.cpp",
+      "relocations": {
+        "?g_u71DescCount@@3IA": "0x00b0e904",
+        "?g_u71Descs@@3PAUUnassigned71Desc36@@A": "0x00b055b8",
+        "?g_u71AssertExpr@@3QBDB": "0x00a1c2d0",
+        "?g_u71AssertFile@@3QBDB": "0x00a1c2e4",
+        "?U71AssertFail@@YAXPBDH0@Z": "0x0083c690"
+      }
+    },
+    {
       "address": "0x007c2020",
       "size": 3,
       "symbol": "?FUN_007c2020@@YA_NXZ",
