@@ -61,3 +61,51 @@ bool __cdecl FUN_007d2a60(void* p)
     U72Helper7D3AE0(p);
     return true;
 }
+
+struct Unassigned72CopyB {
+    unsigned char pad_00[0x10];
+    unsigned char m_b10;
+};
+
+bool __cdecl FUN_007d3370(const Unassigned72CopyB* src, Unassigned72CopyB* dst)
+{
+    dst->m_b10 = src->m_b10;
+    return true;
+}
+
+struct Unassigned72CopyI {
+    unsigned char pad_00[0x10];
+    int m_i10;
+};
+
+bool __cdecl FUN_007d33b0(const Unassigned72CopyI* src, Unassigned72CopyI* dst)
+{
+    dst->m_i10 = src->m_i10;
+    return true;
+}
+
+struct Unassigned72Loc14 {
+    unsigned char pad_00[0x04];
+    int m_v04;
+    unsigned char pad_08[0x0c];
+    unsigned int m_p14;
+};
+
+bool __cdecl FUN_007d4580(Unassigned72Loc14* r)
+{
+    r->m_p14 += (unsigned int)r;
+    r->m_v04 = 0;
+    return true;
+}
+
+struct Unassigned72Req {
+    unsigned int size;
+    unsigned int align;
+};
+
+Unassigned72Req* __cdecl FUN_007d2a90(Unassigned72Req* out)
+{
+    out->size = 0x20;
+    out->align = 0x10;
+    return out;
+}
