@@ -371,3 +371,17 @@ bool __cdecl FUN_007d6bf0(Unassigned72Wrap410* r)
 }
 struct S007d3ad0 { char pad[0x4]; int f; };
 void FUN_007d3ad0(S007d3ad0 *p) { p->f = 0; }
+
+struct C007d3330 { int f0; int FUN_007d3330(int a, int b, int c); };
+int C007d3330::FUN_007d3330(int a, int b, int c) { return f0; }
+struct S007d34f0 { char pad[0x14]; void *f14; };
+bool FUN_007d34f0(S007d34f0 *o) { o->f14 = (char *)o + 0x20; return 1; }
+bool FUN_007d3520(S007d34f0 *o) { o->f14 = (void *)(((int)o + 0x2f) & ~0xf); return 1; }
+struct S007d3680 { int f0; int f4; };
+void FUN_007d3680(S007d3680 *o) { o->f0 = 0xf0; o->f4 = 0x10; }
+
+bool FUN_007d3500(S007d34f0 *o) { o->f14 = (char *)o + 0x20; return 1; }
+bool FUN_007d3510(S007d34f0 *o) { o->f14 = (char *)o + 0x20; return 1; }
+void FUN_007d3450(S007d3680 *o) { o->f0 = 0x20; o->f4 = 0x10; }
+struct S007d3430 { char pad[0x10]; float f10; };
+bool FUN_007d3430(S007d3430 *a, S007d3430 *b) { b->f10 = a->f10; return 1; }
