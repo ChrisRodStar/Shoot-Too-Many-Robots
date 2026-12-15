@@ -28,9 +28,10 @@ python3 Decompile/tools/match/link_report.py --json > work/dev/link-report.json.
   mv work/dev/link-report.json.tmp work/dev/link-report.json
 ```
 
-**Matched today** counts registry additions committed on the selected branch.
-Daily totals use the dashboard server's local date and refresh when the
-checkout's history changes.
+**Matched today** counts registry additions committed on the selected branch,
+plus any uncommitted changes already written to the registry, so it tracks the
+headline total before the next commit. Daily totals use the dashboard server's
+local date and refresh when the registry or the checkout's history changes.
 
 ## Optional OpenRouter quota
 
