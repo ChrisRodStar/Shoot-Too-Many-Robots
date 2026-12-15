@@ -102,3 +102,9 @@ void FUN_007fe580();
 void FUN_007ef9e0() { FUN_007ef800(); }
 void FUN_007ef9f0() { FUN_007ef8f0(); }
 void FUN_007fe7d0() { FUN_007fe580(); }
+struct B007f0f60 { void FUN_007ef710(); };
+struct C007f0f60 { char pad[0x3c]; B007f0f60 *f3c; void FUN_007f0f60(); };
+void C007f0f60::FUN_007f0f60() { f3c->FUN_007ef710(); }
+struct B007f0f70 { void FUN_007ef700(); };
+struct C007f0f70 { char pad[0x3c]; B007f0f70 *f3c; void FUN_007f0f70(); };
+void C007f0f70::FUN_007f0f70() { f3c->FUN_007ef700(); }

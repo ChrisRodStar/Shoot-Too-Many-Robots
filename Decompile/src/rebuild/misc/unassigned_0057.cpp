@@ -23,3 +23,6 @@ int FUN_0073a5e0(int a, unsigned char *b) { *b = 0; return ((int *)((int *)_g_00
 extern "C" { extern char v_007420b0[]; }
 struct C007420b0 { void FUN_007420b0(); };
 void C007420b0::FUN_007420b0() { *(void **)this = (void *)v_007420b0; }
+struct B00742bf0 { void FUN_00756230(); };
+struct C00742bf0 { char pad[0x20]; B00742bf0 *f20; void FUN_00742bf0(); };
+void C00742bf0::FUN_00742bf0() { f20->FUN_00756230(); }

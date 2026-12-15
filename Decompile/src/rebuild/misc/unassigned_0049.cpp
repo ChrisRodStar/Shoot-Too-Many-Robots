@@ -38,3 +38,6 @@ struct C006d25b0 { void FUN_006d2530(); void *FUN_006d25b0(int flags); };
 void *C006d25b0::FUN_006d25b0(int flags) { FUN_006d2530(); if (flags & 1) FUN_005d4400(this); return this; }
 struct C006d5ab0 { void FUN_006d4ee0(); void *FUN_006d5ab0(int flags); };
 void *C006d5ab0::FUN_006d5ab0(int flags) { FUN_006d4ee0(); if (flags & 1) FUN_005d4400(this); return this; }
+struct B006caca0 { void FUN_006c9f40(); };
+struct C006caca0 { char pad[0x4]; B006caca0 *f4; void FUN_006caca0(); };
+void C006caca0::FUN_006caca0() { f4->FUN_006c9f40(); }
