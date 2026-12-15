@@ -40,9 +40,7 @@ struct S_00449650 { void *f0; void *f4; void *f8; void call(); };
 void S_00449650::call() { FUN_004495b0(f0, f4); if (f0) FUN_00820e60(f0); }
 struct S_00449680 { void *f0; void *f4; void *f8; void call(); };
 void S_00449680::call() { FUN_004495b0(f4, f8); if (f4) FUN_00820e60(f4); }
-void FUN_004496b0(void *a, void *b);
 struct S_004496f0 { void *f0; void *f4; void *f8; void call(); };
-void S_004496f0::call() { FUN_004496b0(f0, f4); if (f0) FUN_00820e60(f0); }
 struct S_0044c2a0_Elem { int f0; unsigned char p[12]; };
 extern "C" { extern S_0044c2a0_Elem g_0044c2a0[]; }
 struct S_0044c2a0 { unsigned char b0; unsigned char p[1]; unsigned short w2; unsigned short w4; int call(); };
@@ -50,3 +48,25 @@ int S_0044c2a0::call() { if (b0 && g_0044c2a0[w2].f0 && g_0044c2a0[w4].f0) retur
 void *FUN_0044daa0(int i);
 bool FUN_008215a0(void *p, void *q);
 int FUN_0044dc70(void *p) { for (unsigned int i = 0; i < 4; ++i) { if (FUN_008215a0(p, FUN_0044daa0(i))) return i; } return 4; }
+extern "C" { extern S_0044c2a0_Elem g_0044c620[]; }
+struct S_0044c620 { unsigned char p[28]; unsigned char b1c; unsigned char p2[1]; unsigned short w1e; unsigned short w20; int call(); };
+int S_0044c620::call() { if (b1c && g_0044c620[w1e].f0 && g_0044c620[w20].f0) return 1; return 0; }
+void FUN_0047b610(void *p);
+struct S_0044f890_Sub { unsigned char p[24]; };
+struct S_0044f890 { unsigned char p[272]; S_0044f890_Sub a; S_0044f890_Sub b; void call(); };
+void S_0044f890::call() { FUN_0047b610(&a); FUN_0047b610(&b); }
+struct S_0044f8c0_Sub { bool FUN_00478f00(void *a, void **b); };
+struct S_0044f8c0 { unsigned char p[100]; S_0044f8c0_Sub sub; void *call(void *a); };
+void *S_0044f8c0::call(void *a) { void *out = 0; sub.FUN_00478f00(a, &out); return out; }
+struct S_0044f970_Sub { bool FUN_00478f00(void *a, void **b); };
+struct S_0044f970 { unsigned char p[356]; S_0044f970_Sub sub; void *call(void *a); };
+void *S_0044f970::call(void *a) { void *out = 0; sub.FUN_00478f00(a, &out); return out; }
+struct S_0044faa0_Sub { bool FUN_00478f00(void *a, void **b); };
+struct S_0044faa0 { unsigned char p[380]; S_0044faa0_Sub sub; void *call(void *a); };
+void *S_0044faa0::call(void *a) { void *out = 0; sub.FUN_00478f00(a, &out); return out; }
+extern "C" { extern float *g_0044ddb0_b; extern float *g_0044ddb0_e; }
+float FUN_0044ddb0(unsigned int a, unsigned int b) { if (b < a) { float *begin = g_0044ddb0_b; float *end = g_0044ddb0_e; if (begin != end) { unsigned int n = (unsigned int)(end - begin) - 1; unsigned int idx = a - b; unsigned int m = idx < n ? idx : n; return begin[m]; } } return 1.0f; }
+extern "C" { extern S_0044c2a0_Elem g_0044e5c0[]; }
+extern "C" { extern S_0044c2a0_Elem g_0044e610[]; }
+void FUN_004496b0(void *a, void *b);
+void S_004496f0::call() { FUN_004496b0(f0, f4); if (f0) FUN_00820e60(f0); }
