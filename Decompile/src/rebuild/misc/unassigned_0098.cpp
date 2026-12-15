@@ -140,3 +140,5 @@ struct S00942e80x { unsigned char p[0xc]; int f0c; };
 int FUN_00942e80x(S00942e80x *a) { int v = FUN_009403f0x((void *)0x947010); a->f0c = v; return v ? 0 : 0x1b; }
 int FUN_00947a90x(void *a, void *b);
 int FUN_00947d10x(void *a, void *b, void *c) { if (!b || !c) return 2; return FUN_00947a90x(b, c); }
+extern void (__stdcall *G00943690x)(void *a, int b, int *c);
+void FUN_00943690x(void *a, int b) { b = (b != 0); G00943690x(a, 0x8004667e, &b); }
