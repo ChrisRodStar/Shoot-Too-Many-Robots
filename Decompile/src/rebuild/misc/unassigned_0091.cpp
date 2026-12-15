@@ -16,4 +16,20 @@ void *C008df910::FUN_008df910(void *p) { FUN_008de860(p); *(void **)this = (void
 extern "C" { extern char v_008df940[]; }
 struct C008df940 { void FUN_008de860(void *p); void *FUN_008df940(void *p); };
 void *C008df940::FUN_008df940(void *p) { FUN_008de860(p); *(void **)this = (void *)v_008df940; return this; }
-
+extern "C" { extern char v_008e58a0[]; }
+struct C008e58a0x { int f0; int f4; int f8; int fc; void *FUN_008e58a0(); };
+void *C008e58a0x::FUN_008e58a0() { *(void **)this = (void *)v_008e58a0; f4 = 0; f8 = 0; fc = 0; return this; }
+extern "C" int FUN_008f6dc0(void*, int, void*, void*);
+struct C008df430x { void FUN_008df430(void *p); };
+void C008df430x::FUN_008df430(void *p) { FUN_008f6dc0(p, 3, (void *)0x9fa4ac, (char *)this + 0x60); }
+struct C008df6a0x { void FUN_008df6a0(void *p); };
+void C008df6a0x::FUN_008df6a0(void *p) { FUN_008f6dc0(p, 3, (void *)0x9fa4ac, (char *)this + 0x2c); }
+struct C008df6c0x { void FUN_008df6c0(void *p); };
+void C008df6c0x::FUN_008df6c0(void *p) { FUN_008f6dc0(p, 3, (void *)0x9fa4ac, (char *)this + 0x20); }
+struct C008df6e0x { void FUN_008df6e0(void *p); };
+void C008df6e0x::FUN_008df6e0(void *p) { FUN_008f6dc0(p, 3, (void *)0x9fa4ac, (char *)this + 0x18); }
+struct C008e1240x { void FUN_008e1240(void *p); };
+void C008e1240x::FUN_008e1240(void *p) { FUN_008f6dc0(p, 3, (void *)0x9fa4ac, (char *)this + 0x54); }
+extern "C" { extern char v_008df260[]; }
+struct C008df260x { int f0; int f4; int f8; int fc; int f10; int f14; int f18; int f1c; void FUN_008de860(void *p); void *FUN_008df260(void *p); };
+void *C008df260x::FUN_008df260(void *p) { FUN_008de860(p); f18 = 0; f1c = 0; *(void **)this = (void *)v_008df260; return this; }
