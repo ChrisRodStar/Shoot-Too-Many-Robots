@@ -24,3 +24,11 @@ struct C005f19b0 { char pad[0xa8]; int fa8; int fac; void FUN_005f19b0(int a, in
 void C005f19b0::FUN_005f19b0(int a, int b) { fa8 = a; fac = b; }
 struct C005f1ae0 { char pad[0x9c]; unsigned f9c; void FUN_005f1ae0(bool b); };
 void C005f1ae0::FUN_005f1ae0(bool b) { if (b) f9c |= 1; else f9c &= ~1; }
+
+struct T005f1ae0 { char pad[0xab4]; unsigned fab4; };
+struct C005f1ae0b { char pad[0x98]; unsigned f9c; virtual void* v0(); virtual void* v1(); virtual void* v2(); virtual void* v3(); virtual void* v4(); virtual void* v5(); virtual void* v6(); virtual void* v7(); virtual void* v8(); virtual void* v9(); virtual void* va(); virtual void* vb(); virtual void* vc(); virtual void* vd(); virtual void* ve(); virtual void* vf(); virtual void* vg(); virtual void* vh(); virtual T005f1ae0* vi(); int* FUN_005f1ae0(bool b); };
+int* C005f1ae0b::FUN_005f1ae0(bool b) { if (b) f9c |= 1; else f9c &= ~1; T005f1ae0* t = vi(); t->fab4 |= 0x400; return (int*)&t->fab4; }
+struct C005f55d0 { bool FUN_005f55d0(int a, int b); };
+bool C005f55d0::FUN_005f55d0(int a, int b) { return this == (C005f55d0*)a; }
+struct C005f4f40 { int f0; int f4; void FUN_005f4f40(int* p); };
+void C005f4f40::FUN_005f4f40(int* p) { f0 = p[0]; f4 = p[1]; }

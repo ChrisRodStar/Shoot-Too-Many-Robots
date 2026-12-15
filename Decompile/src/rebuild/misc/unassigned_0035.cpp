@@ -11,3 +11,21 @@ struct S_0061b6f0 { unsigned char p[184]; int v; int get(); };
 int S_0061b6f0::get() { return v; }
 struct S_0061b710 { unsigned char p[208]; int v; int get(); };
 int S_0061b710::get() { return v; }
+
+struct C006122d0 { void FUN_006122d0(float* p); };
+void C006122d0::FUN_006122d0(float* p) { p[0] = 0; p[1] = 0; p[2] = 0; p[3] = 0; }
+struct C006160e0 { int f0; int f4; int f8; int fc; int f10; int f14; int f18; int f1c; int f20; int f24; int f28; int f2c; int f30; C006160e0(int a, int b, int c); };
+C006160e0::C006160e0(int a, int b, int c) { f0 = 0; f4 = 0; fc = 0; f10 = b; f8 = 0x32; f14 = 0; f18 = 0; f1c = 0; f20 = b; f24 = (int)&f24; f28 = (int)&f24; f2c = c; f30 = a; }
+
+struct C0061b130 { void FUN_0061b130(float* p); };
+void C0061b130::FUN_0061b130(float* p) { p[0] = 0; p[1] = 0; p[2] = 1; p[3] = 1; }
+struct C0061b720 { char pad[0x1d8]; unsigned char f1d8; int FUN_0061b720(); };
+int C0061b720::FUN_0061b720() { return (f1d8 >> 1) & 1; }
+struct T0061b0d0 { char pad[0x28]; int f28; };
+struct M0061b0d0 { char pad[0x20]; T0061b0d0* f20; };
+struct C0061b0d0 { char pad[0x10]; M0061b0d0* f10; int FUN_0061b0d0(); };
+int C0061b0d0::FUN_0061b0d0() { return f10->f20->f28; }
+struct T0061b0e0 { char pad[0x24]; int f24; };
+struct M0061b0e0 { char pad[0x20]; T0061b0e0* f20; };
+struct C0061b0e0 { char pad[0x10]; M0061b0e0* f10; int FUN_0061b0e0(); };
+int C0061b0e0::FUN_0061b0e0() { return (f10->f20->f24 & ~3) + 8; }
