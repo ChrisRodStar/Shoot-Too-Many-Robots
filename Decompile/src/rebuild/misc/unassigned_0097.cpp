@@ -30,3 +30,6 @@ void FUN_0092f230x(S0092f230x *a) { a->f478 = 0.0; a->f480 = 0.0; a->f490 = 0.0;
 extern void *(__cdecl *g009403f0x)(int a);
 struct T009403f0x { int f0; int f4; void *f8; int f0c; };
 void *FUN_009403f0x(void *a) { struct T009403f0x *p = (struct T009403f0x *)g009403f0x(0x10); if (!p) return 0; p->f0c = 0; p->f8 = a; p->f0 = 0; p->f4 = 0; return p; }
+int __cdecl FUN_0091d2b0x(void *a, int b, int c);
+struct S0093d770x { unsigned char p[0x1c0]; int f1c0; };
+void FUN_0093d770x(S0093d770x *a, int b) { if (FUN_0091d2b0x(a, 0, b)) a->f1c0 = 1; }
