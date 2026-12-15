@@ -27,8 +27,8 @@ void S_00715400::set(int x) { v = x; }
 
 struct R_0070e7e0 { R_0070e7e0 *get(); };
 R_0070e7e0 *R_0070e7e0::get() { return this; }
-struct C0070dfc0 { char pad[0x9c8]; int f; void FUN_0070dfc0(); };
-void C0070dfc0::FUN_0070dfc0() { f = 4294967295; }
+struct C0070dfc0 { char pad[0x9c8]; int f; C0070dfc0(); };
+C0070dfc0::C0070dfc0() { f = -1; }
 
 struct C0070e4e0 { int f0; int f4; int f8; int fc; C0070e4e0(); };
 C0070e4e0::C0070e4e0() { fc = 0; f8 = 0; f4 = 0; f0 = 0; }
@@ -39,7 +39,7 @@ struct C0070d990 { int f0; void FUN_0070d990(); };
 void C0070d990::FUN_0070d990() { g_0070d990_fp(f0); }
 struct S0070e8b0 { int f0; };
 struct C0070e8b0 { char pad[0x28]; int f28; void FUN_0070e8b0(S0070e8b0 *out); };
-void C0070e8b0::FUN_0070e8b0(S0070e8b0 *out) { int t = f28; out->f0 = t; }
+void C0070e8b0::FUN_0070e8b0(S0070e8b0 *out) { int v = f28; out->f0 = v; }
 
 struct C00710350 { char pad[0x60]; int f60; int *FUN_00710350(); };
 int *C00710350::FUN_00710350() { return &f60; }
@@ -53,3 +53,14 @@ void C007152c0::FUN_007152c0() { f0 = 0x9ff470; }
 
 struct C007164b0 { int f0; int f4; int FUN_007164b0(); };
 int C007164b0::FUN_007164b0() { if ((f0 | f4) == 0) return 0; return 1; }
+
+extern "C" { extern int (__stdcall *g_0070d9a0_fp)(void *, int); extern int (__stdcall *g_0070d9e0_fp)(void *); extern int (__stdcall *g_0070d9f0_fp)(void *); }
+struct C0070d9a0 { void *f0; void FUN_0070d9a0(int a); };
+void C0070d9a0::FUN_0070d9a0(int a) { g_0070d9a0_fp(f0, a); }
+struct C0070d9e0 { void FUN_0070d9e0(); };
+void C0070d9e0::FUN_0070d9e0() { g_0070d9e0_fp(this); }
+struct C0070d9f0 { void FUN_0070d9f0(); };
+void C0070d9f0::FUN_0070d9f0() { g_0070d9f0_fp(this); }
+
+struct C0070e4f0 { int f0; unsigned int f4; unsigned int f8; unsigned int fc; int FUN_0070e4f0(int *out); };
+int C0070e4f0::FUN_0070e4f0(int *out) { unsigned int a = f8; unsigned int b = f4; *out = (a >= b ? a : fc) - b; return b + f0; }

@@ -46,8 +46,8 @@ int C00667640::FUN_00667640(int v) { return 0x9f6604; }
 
 struct C00663200 { char pad[0x16]; unsigned short flags; void FUN_00663200(bool b); };
 void C00663200::FUN_00663200(bool b) { if (b) flags |= 0x8000; else flags &= 0x7fff; flags |= 0x80; }
-struct C00663230 { char pad[0x16]; unsigned short flags; int FUN_00663230(); };
-int C00663230::FUN_00663230() { unsigned short v = flags; if ((v >> 7) & 1) { if (v & 0x8000) return 1; } return 0; }
+struct C00663230 { char pad[0x16]; unsigned short f16; bool FUN_00663230(); };
+bool C00663230::FUN_00663230() { return (f16 & 0x8000) != 0 && (f16 & 0x80) != 0; }
 struct C006631b0 { char pad[0x20]; int f20; char pad2[6]; unsigned short f2a; void FUN_006631b0(unsigned char b); };
 void C006631b0::FUN_006631b0(unsigned char b) { f20 = (b << 24) | (f20 & 0xffffff); f2a |= 0x400; }
 

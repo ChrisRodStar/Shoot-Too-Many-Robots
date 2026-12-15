@@ -58,3 +58,14 @@ struct RC_00681f20 { char pad[8]; unsigned char f8; unsigned char f9; unsigned c
 struct C00681f20 { char pad[7]; unsigned char f7; unsigned char f8; unsigned char f9; unsigned char f10; char pad11[8]; unsigned char f13; unsigned char f14; unsigned char f15; unsigned char f16; char pad17; int f18; unsigned short w1c; unsigned short w1e; void FUN_00681f20(RC_00681f20 *s); };
 void C00681f20::FUN_00681f20(RC_00681f20 *s) { f8 = s->f8; f9 = s->f9; f7 = 0x80; f10 = s->f10; if ((s->f11 & 1) == 0) { f13 = s->f11 & ~1; f14 = s->f12; f15 = s->f13; f16 = s->f14; f18 = s->d18; w1c = s->w14; w1e = s->w16; } }
 
+extern "C" { extern double d_009f8a08; }
+struct C00682020 { char pad0[4]; unsigned short f4; unsigned char f6; float FUN_00682020(); };
+float C00682020::FUN_00682020() { unsigned int v = f4 & 0xfff; if ((f6 & 0x10) == 0) return (float)v; return (float)v * d_009f8a08; }
+
+struct V0067c230 { virtual void vf00(); virtual void vf01(int, const char *, void **); };
+struct M0067c230 { char pad[0xc]; V0067c230 *f12; };
+struct B0067c230 { char pad[0x10]; M0067c230 *f10; };
+void FUN_0067c230(void *a, const char *b, void *c) { B0067c230 *base = a ? (B0067c230 *)((char *)a - 0x14) : (B0067c230 *)0; M0067c230 *m = base->f10; V0067c230 *t = m->f12; if (t) t->vf01(0x10, b, &c); }
+
+
+
