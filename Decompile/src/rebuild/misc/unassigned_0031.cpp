@@ -85,10 +85,10 @@ struct C005eacb0 { char pad[0x9c]; unsigned int flags; void FUN_005eacb0(bool b)
 void C005eacb0::FUN_005eacb0(bool b) { if (b) flags |= 0x60; else flags = (flags & ~0x20) | 0x40; }
 
 struct C005eace0 { char pad[0x9c]; unsigned int flags; void FUN_005eace0(bool b); };
-void C005eace0::FUN_005eace0(bool b) { unsigned int t = flags; if (b) t |= 0x180; else t &= ~0x180; flags = t; }
+void C005eace0::FUN_005eace0(bool b) { if (b) flags |= 0x180; else flags = (flags & ~0x80) | 0x100; }
 
 struct C005ead10 { char pad[0x9c]; unsigned int flags; void FUN_005ead10(bool b); };
-void C005ead10::FUN_005ead10(bool b) { unsigned int t = flags; if (b) t |= 0x600; else t &= ~0x600; flags = t; }
+void C005ead10::FUN_005ead10(bool b) { if (b) flags |= 0x600; else flags = (flags & ~0x200) | 0x400; }
 
 struct V005eb5b0 { virtual void *d0(); virtual void *d1(); virtual void *d2(); virtual void *d3(); virtual void *d4(); virtual void *d5(); virtual void *d6(); virtual void *d7(); virtual void *v8(); };
 struct C005eb5b0 { void *FUN_005eb5b0(); };
