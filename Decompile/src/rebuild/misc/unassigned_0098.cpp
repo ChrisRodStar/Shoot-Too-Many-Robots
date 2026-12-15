@@ -142,3 +142,5 @@ int FUN_00947a90x(void *a, void *b);
 int FUN_00947d10x(void *a, void *b, void *c) { if (!b || !c) return 2; return FUN_00947a90x(b, c); }
 extern void (__stdcall *G00943690x)(void *a, int b, int *c);
 void FUN_00943690x(void *a, int b) { b = (b != 0); G00943690x(a, 0x8004667e, &b); }
+struct S00946740x { int f0; int f4; int f8; int fc; };
+int FUN_00946740x(S00946740x *o, int v) { if (v == 0) return 1; o->f0 = v; o->f4 = 0; o->f8 = 0; o->fc = 0; return 0; }
