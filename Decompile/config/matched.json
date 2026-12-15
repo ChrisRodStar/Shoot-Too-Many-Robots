@@ -41578,6 +41578,23 @@
       }
     },
     {
+      "address": "0x00763ee0",
+      "size": 15,
+      "symbol": "?FUN_00763ee0@C00763ee0@@QAEXXZ",
+      "source": "src/rebuild/misc/unassigned_0060.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0060.cpp",
+      "relocations": {
+        "?FUN_008214a0@D00763ee0@@QAEXXZ": "0x008214a0"
+      }
+    },
+    {
       "address": "0x00763ef0",
       "size": 39,
       "symbol": "??_GBaseAchievement@@UAEPAXI@Z",

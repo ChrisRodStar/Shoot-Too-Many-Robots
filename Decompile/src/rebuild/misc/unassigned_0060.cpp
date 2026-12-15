@@ -70,3 +70,6 @@ void FUN_00760350x() { _g_00b03d00x->FUN_00760170(); G00760350x *p = _g_00b03d00
 struct S00768a10x { unsigned char b0; unsigned char b1; unsigned short w2; unsigned short w4; };
 struct C00768a10x { unsigned char p[0x20]; unsigned char f20; unsigned char f21; unsigned short f22; unsigned short f24; int f28; C00768a10x(S00768a10x *a); void FUN_00763f20(); };
 C00768a10x::C00768a10x(S00768a10x *a) { FUN_00763f20(); *(int *)this = 0xa05e50; f20 = a->b0; f21 = a->b1; f22 = a->w2; f24 = a->w4; f28 = 0; }
+struct D00763ee0 { void FUN_008214a0x(); };
+struct C00763ee0 { void FUN_00763ee0(); };
+void C00763ee0::FUN_00763ee0() { *(int **)this = (int *)0xa05704; ((D00763ee0 *)((char *)this + 0xc))->FUN_008214a0x(); }
