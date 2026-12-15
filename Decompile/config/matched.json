@@ -1532,6 +1532,20 @@
       "unit": "misc/unassigned_0002.cpp"
     },
     {
+      "address": "0x0042b5d0",
+      "size": 28,
+      "symbol": "?FUN_0042b5d0@C0042b5d0@@QAEXIE@Z",
+      "source": "src/rebuild/misc/unassigned_0002.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0002.cpp"
+    },
+    {
       "address": "0x0042b5f0",
       "size": 23,
       "symbol": "?vfunc_29@SomervilleGameApp@@QAEHI@Z",
