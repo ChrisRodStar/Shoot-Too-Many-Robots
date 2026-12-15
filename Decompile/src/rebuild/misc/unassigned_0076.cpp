@@ -295,3 +295,20 @@ int Unassigned76Str3::FUN_00821540(const Unassigned76Str3& other) const
 {
     return _stricmp(CStr(), other.CStr());
 }
+
+struct C008270b0 { char pad[0x1c]; int f1c; int* FUN_008270b0(); };
+int* C008270b0::FUN_008270b0() { return &f1c; }
+struct C008270c0 { char pad[0x34]; int f34; int* FUN_008270c0(); };
+int* C008270c0::FUN_008270c0() { return &f34; }
+struct C008270d0 { char pad[0x4c]; int f4c; int* FUN_008270d0(); };
+int* C008270d0::FUN_008270d0() { return &f4c; }
+struct C008270e0 { char pad[0x64]; int f64; int* FUN_008270e0(); };
+int* C008270e0::FUN_008270e0() { return &f64; }
+struct C008270f0 { char pad[0x7c]; int f7c; int* FUN_008270f0(); };
+int* C008270f0::FUN_008270f0() { return &f7c; }
+struct C00827100 { char pad[0x94]; int f94; int* FUN_00827100(); };
+int* C00827100::FUN_00827100() { return &f94; }
+struct C00827110 { char pad[0xac]; int fac; int* FUN_00827110(); };
+int* C00827110::FUN_00827110() { return &fac; }
+struct C00827120 { char pad[0xdc]; int fdc; int* FUN_00827120(); };
+int* C00827120::FUN_00827120() { return &fdc; }
