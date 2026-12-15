@@ -131,3 +131,6 @@ int FUN_0087d290x(S0087d290x *a, S0087d290x *b) { if (b) { int t = FUN_0083e29ex
 void FUN_00858a10x(void *a, int b, int *c);
 struct S0087d4c0x { int f0; int f4; };
 int FUN_0087d4c0x(void *a, S0087d4c0x *b, int c) { FUN_00858a10x((void *)0xa3aa1c, b->f0, &c); FUN_00858a10x((void *)0xa3aa04, b->f4, &c); return c; }
+void FUN_00858810x(void *a, int b, int *c);
+struct S0087eb00x { int f0; int f4; };
+int FUN_0087eb00x(void *a, S0087eb00x *b, int c) { FUN_00858810x((void *)0xa3b128, b->f0, &c); FUN_00858a10x((void *)0xa3a740, b->f4, &c); return c; }
