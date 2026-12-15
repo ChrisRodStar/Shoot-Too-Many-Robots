@@ -186,3 +186,21 @@ void FUN_006eeae0();
 void FUN_00792b00();
 void FUN_00799910() { FUN_00792b00(); }
 void FUN_00799990() { FUN_006eeae0(); }
+void *FUN_006efba0(void *a, char *s);
+void *FUN_006efba0(void *a, char *s, void *x, void *y);
+struct C007992a0 { char pad[8]; void *f8; void FUN_007992a0(void *a); };
+extern "C" { extern char d_007992a0[]; extern char d2_007992a0[]; }
+void C007992a0::FUN_007992a0(void *a) { if (f8) FUN_006efba0(a, d_007992a0, FUN_007b30b0(f8)); else FUN_006efba0(a, d2_007992a0); }
+struct E00799aa0 { int a; int b; };
+struct C00799aa0 { char pad[4]; E00799aa0 *f4; void FUN_00799aa0(E00799aa0 *a); };
+void C00799aa0::FUN_00799aa0(E00799aa0 *a) { E00799aa0 *end = f4; for (E00799aa0 *p = a + 1; p != end; ++p) *(p - 1) = *p; --f4; }
+struct C0079cae0 { char pad[8]; void *f8; void FUN_0079cae0(void *a); };
+extern "C" { extern char d_0079cae0[]; extern char d2_0079cae0[]; }
+void C0079cae0::FUN_0079cae0(void *a) { if (f8) FUN_006efba0(a, d_0079cae0, FUN_007b30b0(f8)); else FUN_006efba0(a, d2_0079cae0); }
+struct C0079cc30 { char pad[8]; void *f8; char pad2[52]; void *f40; void *f44; void FUN_0079cc30(void *a); };
+extern "C" { extern char d_0079cc30[]; extern char d2_0079cc30[]; }
+void C0079cc30::FUN_0079cc30(void *a) { if (f8) FUN_006efba0(a, d_0079cc30, FUN_007b30b0(f8)); else FUN_006efba0(a, d2_0079cc30, f40, f44); }
+struct I0079d180 { void FUN_006eeaf0(void *x); };
+struct C0079d180 { char pad[8]; void *f8; char pad2[60]; I0079d180 f48; void FUN_0079d180(void *a); };
+extern "C" { extern char d_0079d180[]; }
+void C0079d180::FUN_0079d180(void *a) { if (f8) FUN_006efba0(a, d_0079d180, FUN_007b30b0(f8)); else ((I0079d180*)a)->FUN_006eeaf0(&f48); }

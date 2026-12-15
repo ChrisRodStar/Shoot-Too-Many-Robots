@@ -95,3 +95,8 @@ struct C005fd500 { void FUN_005fae10(); void *FUN_005fd500(int flags); };
 void *C005fd500::FUN_005fd500(int flags) { FUN_005fae10(); if (flags & 1) FUN_005d4400(this); return this; }
 void FUN_005fae10();
 void __stdcall FUN_005d4400(void *p);
+int FUN_005f7b20(void *p, void *q, void *r, void *s);
+extern "C" { extern char d_005f7c40[]; }
+int FUN_005f7c40(void *p, void *q, void *r) { return FUN_005f7b20(p, q, r, d_005f7c40); }
+extern "C" { extern char d_005f7c60[]; }
+int FUN_005f7c60(void *p, void *q, void *r) { return FUN_005f7b20(p, q, r, d_005f7c60); }

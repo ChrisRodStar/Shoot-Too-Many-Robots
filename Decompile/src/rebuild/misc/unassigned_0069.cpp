@@ -12,3 +12,10 @@ bool C007adca0::FUN_007adca0() { if (f44 || f45) return 1; f8 = 0x6a; return 0; 
 
 struct V007b3b20 { virtual void v0(int x); };
 void FUN_007b3b20(V007b3b20 *p) { if (p) p->v0(1); }
+void FUN_00821090(void *p);
+struct C007b3980 { void FUN_007b3790(); void *FUN_007b3980(int flags); };
+void *C007b3980::FUN_007b3980(int flags) { FUN_007b3790(); if (flags & 1) FUN_00821090(this); return this; }
+struct C007b39a0 { void FUN_007b3870(); void *FUN_007b39a0(int flags); };
+void *C007b39a0::FUN_007b39a0(int flags) { FUN_007b3870(); if (flags & 1) FUN_00821090(this); return this; }
+struct C007b39c0 { void FUN_007b3920(); void *FUN_007b39c0(int flags); };
+void *C007b39c0::FUN_007b39c0(int flags) { FUN_007b3920(); if (flags & 1) FUN_00821090(this); return this; }
