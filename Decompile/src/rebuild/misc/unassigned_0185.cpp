@@ -324,3 +324,14 @@ extern "C" { extern G_0185cv g_009cb080; }
 void FUN_009cb080() { g_009cb080.FUN_008214a0(); }
 extern "C" { extern G_0185cv g_009cb090; }
 void FUN_009cb090() { g_009cb090.FUN_008214a0(); }
+struct G_0185cz { void FUN_008a6220(); };
+extern "C" { extern int g_009cb0a0; extern char d_009cb0a0[]; }
+void FUN_009cb0a0() { g_009cb0a0 = (int)d_009cb0a0; }
+extern "C" { extern G_0185cv g_009cb0c0; }
+void FUN_009cb0c0() { g_009cb0c0.FUN_008214a0(); }
+extern "C" { extern G_0185cz g_009cb150; }
+void FUN_009cb150() { g_009cb150.FUN_008a6220(); }
+extern "C" { extern G_0185cv g_009cb220; }
+void FUN_009cb220() { g_009cb220.FUN_008214a0(); }
+extern "C" { extern int g_009cb160_p; extern int g_009cb160_x; extern int g_009cb160_y; extern void (*g_009cb160_fp)(void *); }
+void FUN_009cb160() { if (g_009cb160_p) g_009cb160_fp((void *)g_009cb160_p); g_009cb160_x = 0; g_009cb160_y = 0; g_009cb160_p = 0; }
