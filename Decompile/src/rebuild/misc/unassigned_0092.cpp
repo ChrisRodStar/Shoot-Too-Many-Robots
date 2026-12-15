@@ -828,3 +828,6 @@ void __cdecl FUN_008e6780(S008e6780* out, const S008e6780* p, const S008e6780* q
 extern "C" { extern char v_008e5cf0[]; }
 struct C008e5cf0 { void FUN_008e5cf0(); };
 void C008e5cf0::FUN_008e5cf0() { *(void **)this = (void *)v_008e5cf0; }
+extern void *V008e5cd0x[];
+struct C008e5cd0x { void *vf; int f4; C008e5cd0x(int a); };
+C008e5cd0x::C008e5cd0x(int a) { vf = &V008e5cd0x; f4 = a; }
