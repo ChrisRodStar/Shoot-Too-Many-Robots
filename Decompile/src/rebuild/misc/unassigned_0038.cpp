@@ -139,3 +139,5 @@ struct C00637d70 { int f0; void *f4; unsigned char f8; char pad[3]; const char *
 C00637d70 *C00637d70::FUN_00637d70(void *p, const char *s) { f4 = p; f8 = 0; f0 = 0x9f5620; fC = s; f10 = s ? strlen(s) : 0; return this; }
 struct C0063f560 { char pad[0x675]; unsigned char f675; unsigned char f676; unsigned char f677; unsigned char FUN_0063f560(int v); };
 unsigned char C0063f560::FUN_0063f560(int v) { switch (v) { case 0x14: return f676; case 0x90: return f675; case 0x91: return f677; } return 0; }
+struct C0063f5a0 { char pad[0x675]; unsigned char f675; unsigned char f676; unsigned char f677; void FUN_0063f5a0(int v, unsigned char x); };
+void C0063f5a0::FUN_0063f5a0(int v, unsigned char x) { switch (v) { case 0x14: f676 = x; break; case 0x90: f675 = x; break; case 0x91: f677 = x; break; } }
