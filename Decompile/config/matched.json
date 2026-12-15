@@ -77450,6 +77450,24 @@
       }
     },
     {
+      "address": "0x008d6420",
+      "size": 63,
+      "symbol": "?FUN_008d6420@C008d6420@@QAEXPAUS008d6420d@@PAUS008d6420s@@@Z",
+      "source": "src/rebuild/misc/unassigned_0090.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0090.cpp",
+      "relocations": {
+        "?FUN_008d5870@C008d6420@@QAEXPAX0@Z": "0x008d5870",
+        "?FUN_008d5950@C008d6420@@QAEHH@Z": "0x008d5950"
+      }
+    },
+    {
       "address": "0x008d6460",
       "size": 50,
       "symbol": "?FUN_008d6460@C008d6460@@QAEXPAUS008d6460d@@PAUS008d6460s@@@Z",

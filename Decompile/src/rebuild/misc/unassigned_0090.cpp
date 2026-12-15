@@ -114,3 +114,7 @@ extern char _g_00a46b28[];
 extern void (__cdecl *_g_009cc32c)(char *a, char *b, int c);
 struct C008d7340 { unsigned char p[0x14]; int f14; int f18[32]; void FUN_008d7340(int v); };
 void C008d7340::FUN_008d7340(int v) { if (f14 >= 0x20) (*_g_009cc32c)(_g_00a46b28, _g_00a46a40, 0x772); if (f14 < 0x20) { f18[f14] = v; f14++; } }
+struct S008d6420s { unsigned char p[0x40]; int f40; unsigned char p2[0x148 - 0x44]; int f148; };
+struct S008d6420d { unsigned char p[0x60]; int f60; unsigned char p2[0xf8 - 0x64]; int f158; };
+struct C008d6420 { void FUN_008d5870(void *a, void *b); int FUN_008d5950(int v); void FUN_008d6420(S008d6420d *dst, S008d6420s *src); };
+void C008d6420::FUN_008d6420(S008d6420d *dst, S008d6420s *src) { dst->f60 = src->f40; FUN_008d5870((char *)dst + 0xc, (char *)src + 0xd4); dst->f158 = FUN_008d5950(src->f148); }
