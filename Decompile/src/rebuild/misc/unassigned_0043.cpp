@@ -104,10 +104,15 @@ struct A0067caf0 { char pad[0x10]; H0067caf0 *f10; char pad14[0x314 - 0x14]; voi
 extern "C" { extern char d_009fb68c[]; }
 void __stdcall FUN_0067caf0(A0067caf0 *a, void *b) { TX0067d440 *t = a->f10->f30; if (t) t->vf07(a, b); else { void *p = a->f314 ? a->f314 : (void *)((char *)a + 0x28); FUN_005eb5a0(p, d_009fb68c); } }
 
-struct Y00680240 { char pad[4]; int f4; };
-struct X00680240 { Y00680240 *f0; int f4; };
-struct C00680240 { X00680240 *f0; int f4; bool FUN_00680240(C00680240 *o); };
-bool C00680240::FUN_00680240(C00680240 *o) { if (f0 && f0->f0 && f4 <= f0->f0->f4) { } else if (!o->f0 || !o->f0->f0 || o->f4 > o->f0->f0->f4) return true; return f0 == o->f0 && f4 == o->f4; }
+struct GRefCountImpl { void AddRef(); void Release(); };
+struct C0067fe20 { char pad[0xc]; GRefCountImpl *fC; GRefCountImpl *f10; GRefCountImpl *f14; GRefCountImpl *f18; unsigned char FUN_0067fe20(GRefCountImpl *a, GRefCountImpl *b, GRefCountImpl *c, GRefCountImpl *d); };
+unsigned char C0067fe20::FUN_0067fe20(GRefCountImpl *a, GRefCountImpl *b, GRefCountImpl *c, GRefCountImpl *d) { unsigned char r = 0; if (fC != a) { if (a) a->AddRef(); if (fC) fC->Release(); fC = a; } if (f10 != b) { r |= 1; if (b) b->AddRef(); if (f10) f10->Release(); f10 = b; } if (f14 != c) { r |= 2; if (c) c->AddRef(); if (f14) f14->Release(); f14 = c; } if (f18 != d) { r |= 3; if (d) d->AddRef(); if (f18) f18->Release(); f18 = d; } return r; }
+
+struct V0067fda0 { virtual GRefCountImpl *vf00(int); virtual GRefCountImpl *vf01(int); virtual GRefCountImpl *vf02(int); virtual GRefCountImpl *vf03(int); };
+struct C0067fda0 { char pad[4]; GRefCountImpl *f4; GRefCountImpl *f8; GRefCountImpl *fC; GRefCountImpl *f10; V0067fda0 *f14; GRefCountImpl *FUN_0067fda0(int idx); };
+GRefCountImpl *C0067fda0::FUN_0067fda0(int idx) { if (idx == 0x13) { if (f4) f4->AddRef(); return f4; } if (idx == 0x15) { if (f8) f8->AddRef(); return f8; } if (idx == 0x14) { if (fC) fC->AddRef(); return fC; } if (idx == 3) { if (f10) f10->AddRef(); return f10; } return f14->vf03(idx); }
+
+
 
 
 
