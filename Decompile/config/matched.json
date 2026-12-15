@@ -78713,6 +78713,23 @@
       }
     },
     {
+      "address": "0x008a1110",
+      "size": 18,
+      "symbol": "?FUN_008a1110x@@YAXPAUB008a1110x@@M@Z",
+      "source": "src/rebuild/misc/unassigned_0087.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0087.cpp",
+      "relocations": {
+        "?f@B008a1110x@@QAEXM@Z": "0x008a1020"
+      }
+    },
+    {
       "address": "0x008a1210",
       "size": 36,
       "symbol": "??_GFxListener@@UAEPAXI@Z",

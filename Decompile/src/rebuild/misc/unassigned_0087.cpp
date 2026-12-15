@@ -13,3 +13,5 @@ struct C0089a9e0 { void *f0; void FUN_0089a6b0(); void FUN_0089a9e0(); };
 void C0089a9e0::FUN_0089a9e0() { FUN_0089a6b0(); if (f0) FUN_00820e60(f0); }
 struct C008a1020x { void FUN_0089ed60x(float x); bool f(float x); };
 bool C008a1020x::f(float x) { FUN_0089ed60x(x); return true; }
+struct B008a1110x { void f(float x); };
+void FUN_008a1110x(B008a1110x *a, float x) { a->f(x); }
