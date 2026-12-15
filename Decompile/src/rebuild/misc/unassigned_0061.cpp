@@ -24,5 +24,3 @@ struct C00770b60 { void FUN_00770720(); void *FUN_00770b60(int flags); };
 void *C00770b60::FUN_00770b60(int flags) { FUN_00770720(); if (flags & 1) FUN_00821090(this); return this; }
 struct B00776cf0 { void FUN_007520b0(void *q); };
 void FUN_00776cf0(B00776cf0 *p, void *q) { p->FUN_007520b0(q); }
-struct C00776100 { char pad[0x4]; void *f4; void FUN_008a27f0(void *p); void FUN_00776100(); };
-void C00776100::FUN_00776100() { FUN_008a27f0(f4); }
