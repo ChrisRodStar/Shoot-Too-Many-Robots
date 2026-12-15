@@ -1438,6 +1438,23 @@
       "unit": "misc/unassigned_0002.cpp"
     },
     {
+      "address": "0x004299d0",
+      "size": 21,
+      "symbol": "?FUN_004299d0@C004299d0@@QAEXH@Z",
+      "source": "src/rebuild/misc/unassigned_0002.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0002.cpp",
+      "relocations": {
+        "?FUN_0049f910@T0049f910@@QAEXXZ": "0x0049f910"
+      }
+    },
+    {
       "address": "0x00429fd0",
       "size": 177,
       "symbol": "?vfunc_10@SomervilleGameApp@@QAEXXZ",
@@ -1674,6 +1691,25 @@
         "/IDecompile/include"
       ],
       "unit": "game/SomervilleGameApp.cpp"
+    },
+    {
+      "address": "0x0042d840",
+      "size": 25,
+      "symbol": "?FUN_0042d840@@YAXXZ",
+      "source": "src/rebuild/misc/unassigned_0002.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0002.cpp",
+      "relocations": {
+        "?_g_00adf1d0@@3PAUT0042d840@@A": "0x00adf1d0",
+        "?FUN_004443690@@YAHXZ": "0x00443690",
+        "?FUN_00410b20@T0042d840@@QAEXH@Z": "0x00410b20"
+      }
     },
     {
       "address": "0x0042dcf0",
