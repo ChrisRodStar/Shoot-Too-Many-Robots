@@ -772,6 +772,27 @@ S008f2180* C008f2600::FUN_008f2600(S008f2180 v)
     return &f0[f4 - 1];
 }
 
+struct C008f2680 {
+    S008f22e0* f0;
+    int f4;
+    int f8;
+    S008f22e0* FUN_008f2680(S008f22e0 v);
+};
+
+S008f22e0* C008f2680::FUN_008f2680(S008f22e0 v)
+{
+    if (f4 > f8) {
+        _wassert(g_assertExprD_8F2700, g_assertFile8F1EB0, 0xc9);
+    }
+    if (f4 == f8) {
+        int newcap = f8 ? f8 * 2 : 16;
+        ((C008f22e0*)this)->FUN_008f22e0(newcap);
+    }
+    f0[f4] = v;
+    ++f4;
+    return &f0[f4 - 1];
+}
+
 
 
 

@@ -4481,6 +4481,20 @@
       "unit": "game/settings/SaveGameSettings.cpp"
     },
     {
+      "address": "0x0049eb60",
+      "size": 8,
+      "symbol": "?FUN_0049eb60@C0049eb60@@QAE_JXZ",
+      "source": "src/rebuild/misc/unassigned_0008.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0008.cpp"
+    },
+    {
       "address": "0x0049eb70",
       "size": 32,
       "symbol": "?vfunc_06@SaveGameSettings@@UAEH_K@Z",
@@ -4604,6 +4618,20 @@
         "??1SaveGame@@UAE@XZ": "0x00729040",
         "??3@YAXPAX@Z": "0x00821090"
       }
+    },
+    {
+      "address": "0x0049ff30",
+      "size": 8,
+      "symbol": "?FUN_0049ff30@C0049ff30@@QAEXXZ",
+      "source": "src/rebuild/misc/unassigned_0008.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0008.cpp"
     },
     {
       "address": "0x004da2a0",
@@ -49903,6 +49931,27 @@
         "?g_assertFile8F1EB0@@3QB_WB": "0x00a48348",
         "?g_assertExprD_8F2700@@3QB_WB": "0x00a486f0",
         "?FUN_008f2180@C008f2180@@QAEXH@Z": "0x008f2180"
+      }
+    },
+    {
+      "address": "0x008f2680",
+      "size": 118,
+      "symbol": "?FUN_008f2680@C008f2680@@QAEPAUS008f22e0@@U2@@Z",
+      "source": "src/rebuild/misc/unassigned_0092.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0092.cpp",
+      "relocations": {
+        "__imp___wassert": "0x009cc32c",
+        "?g_assertExpr8F1EB0@@3QB_WB": "0x00a4845c",
+        "?g_assertFile8F1EB0@@3QB_WB": "0x00a48348",
+        "?g_assertExprD_8F2700@@3QB_WB": "0x00a486f0",
+        "?FUN_008f22e0@C008f22e0@@QAEXH@Z": "0x008f22e0"
       }
     },
     {
