@@ -78437,6 +78437,24 @@
       "unit": "misc/unassigned_0087.cpp"
     },
     {
+      "address": "0x0089dda0",
+      "size": 20,
+      "symbol": "??0C0089dda0x@@QAE@XZ",
+      "source": "src/rebuild/misc/unassigned_0087.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0087.cpp",
+      "relocations": {
+        "?init@B0089dda0x@@QAEXH@Z": "0x0078cb10",
+        "?V0089dda0x@@3PAPAXA": "0x00a3eb60"
+      }
+    },
+    {
       "address": "0x0089ddd0",
       "size": 25,
       "symbol": "?vfunc_03@FxParticleEmitterFactory@@QAEXPAVFxParticleEmitterProduct@@@Z",

@@ -15,3 +15,7 @@ struct C008a1020x { void FUN_0089ed60x(float x); bool f(float x); };
 bool C008a1020x::f(float x) { FUN_0089ed60x(x); return true; }
 struct B008a1110x { void f(float x); };
 void FUN_008a1110x(B008a1110x *a, float x) { a->f(x); }
+struct B0089dda0x { void init(int a); };
+extern void *V0089dda0x[];
+struct C0089dda0x { B0089dda0x b; C0089dda0x(); };
+C0089dda0x::C0089dda0x() { ((B0089dda0x *)this)->init(1); *(void **)this = &V0089dda0x; }
