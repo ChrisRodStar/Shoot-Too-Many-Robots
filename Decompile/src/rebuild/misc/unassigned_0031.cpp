@@ -188,3 +188,5 @@ extern int _g_00aee844;
 void FUN_005e4c70() { _g_00ae6840 = 0; int *p = _g_00ae6844; for (int i = 0xfff; i >= 0; i--) { *p = 0; p[1] = 0; p += 2; } _g_00aee844 = (int)&_g_00ae6840; }
 struct C005eafe0 { char pad[0x1c]; C005eafe0 *f20; virtual void v0(); virtual void v1(); virtual void v2(); virtual int v3(); int FUN_005eafe0(); };
 int C005eafe0::FUN_005eafe0() { int r = 0; C005eafe0 *p = this; if (p) { do { r = p->v3(); if (r > 2) break; p = p->f20; } while (p); } return r; }
+struct C005eabc0 { unsigned char f0; char pad[3]; int f4; void FUN_005e83c0(); void FUN_005eabc0(int v); };
+void C005eabc0::FUN_005eabc0(int v) { if (f0 >= 5) FUN_005e83c0(); f4 = v; f0 = 4; }
