@@ -60,3 +60,206 @@ int FUN_007a2330() { return 84; }
 int FUN_007a2340() { return 10585076; }
 int FUN_007a25a0() { return 86; }
 int FUN_007a25b0() { return 10585204; }
+struct Vunassigned0067 {
+    virtual void v00(void *);
+    virtual void v01(void *);
+    virtual void v02(void *);
+    virtual void v03(void *);
+    virtual void v04(void *);
+    virtual void v05(void *);
+    virtual void v06(void *);
+    virtual void v07(void *);
+    virtual void v08(void *);
+    virtual void v09(void *);
+    virtual void v10(void *);
+    virtual void v11(void *);
+    virtual void v12(void *);
+    virtual void v13(void *);
+    virtual void v14(void *);
+    virtual void v15(void *);
+    virtual void v16(void *);
+    virtual void v17(void *);
+    virtual void v18(void *);
+    virtual void v19(void *);
+    virtual void v20(void *);
+    virtual void v21(void *);
+    virtual void v22(void *);
+    virtual void v23(void *);
+    virtual void v24(void *);
+    virtual void v25(void *);
+    virtual void v26(void *);
+    virtual void v27(void *);
+    virtual void v28(void *);
+    virtual void v29(void *);
+    virtual void v30(void *);
+    virtual void v31(void *);
+    virtual void v32(void *);
+    virtual void v33(void *);
+    virtual void v34(void *);
+    virtual void v35(void *);
+    virtual void v36(void *);
+    virtual void v37(void *);
+    virtual void v38(void *);
+    virtual void v39(void *);
+    virtual void v40(void *);
+    virtual void v41(void *);
+    virtual void v42(void *);
+    virtual void v43(void *);
+    virtual void v44(void *);
+    virtual void v45(void *);
+    virtual void v46(void *);
+    virtual void v47(void *);
+    virtual void v48(void *);
+    virtual void v49(void *);
+    virtual void v50(void *);
+    virtual void v51(void *);
+    virtual void v52(void *);
+    virtual void v53(void *);
+    virtual void v54(void *);
+    virtual void v55(void *);
+    virtual void v56(void *);
+    virtual void v57(void *);
+    virtual void v58(void *);
+    virtual void v59(void *);
+    virtual void v60(void *);
+    virtual void v61(void *);
+    virtual void v62(void *);
+    virtual void v63(void *);
+    virtual void v64(void *);
+    virtual void v65(void *);
+    virtual void v66(void *);
+    virtual void v67(void *);
+    virtual void v68(void *);
+    virtual void v69(void *);
+    virtual void v70(void *);
+    virtual void v71(void *);
+    virtual void v72(void *);
+    virtual void v73(void *);
+    virtual void v74(void *);
+    virtual void v75(void *);
+    virtual void v76(void *);
+    virtual void v77(void *);
+    virtual void v78(void *);
+    virtual void v79(void *);
+    virtual void v80(void *);
+    virtual void v81(void *);
+    virtual void v82(void *);
+    virtual void v83(void *);
+    virtual void v84(void *);
+    virtual void v85(void *);
+    virtual void v86(void *);
+    virtual void v87(void *);
+    virtual void v88(void *);
+    virtual void v89(void *);
+    virtual void v90(void *);
+    virtual void v91(void *);
+    virtual void v92(void *);
+    virtual void v93(void *);
+    virtual void v94(void *);
+    virtual void v95(void *);
+    virtual void v96(void *);
+    virtual void v97(void *);
+    virtual void v98(void *);
+    virtual void v99(void *);
+    virtual void v100(void *);
+    virtual void v101(void *);
+    virtual void v102(void *);
+    virtual void v103(void *);
+    virtual void v104(void *);
+    virtual void v105(void *);
+    virtual void v106(void *);
+    virtual void v107(void *);
+    virtual void v108(void *);
+    virtual void v109(void *);
+    virtual void v110(void *);
+    virtual void v111(void *);
+    virtual void v112(void *);
+    virtual void v113(void *);
+    virtual void v114(void *);
+    virtual void v115(void *);
+    virtual void v116(void *);
+    virtual void v117(void *);
+    virtual void v118(void *);
+    virtual void v119(void *);
+    virtual void v120(void *);
+    virtual void v121(void *);
+    virtual void v122(void *);
+    virtual void v123(void *);
+    virtual void v124(void *);
+    virtual void v125(void *);
+    virtual void v126(void *);
+    virtual void v127(void *);
+    virtual void v128(void *);
+    virtual void v129(void *);
+    virtual void v130(void *);
+    virtual void v131(void *);
+    virtual void v132(void *);
+    virtual void v133(void *);
+    virtual void v134(void *);
+    virtual void v135(void *);
+    virtual void v136(void *);
+    virtual void v137(void *);
+    virtual void v138(void *);
+    virtual void v139(void *);
+    virtual void v140(void *);
+    virtual void v141(void *);
+    virtual void v142(void *);
+    virtual void v143(void *);
+    virtual void v144(void *);
+    virtual void v145(void *);
+    virtual void v146(void *);
+    virtual void v147(void *);
+    virtual void v148(void *);
+    virtual void v149(void *);
+    virtual void v150(void *);
+    virtual void v151(void *);
+    virtual void v152(void *);
+    virtual void v153(void *);
+    virtual void v154(void *);
+    virtual void v155(void *);
+    virtual void v156(void *);
+    virtual void v157(void *);
+    virtual void v158(void *);
+    virtual void v159(void *);
+    virtual void v160(void *);
+};
+struct C0079da50 { void FUN_0079da50(Vunassigned0067 *a); };
+void C0079da50::FUN_0079da50(Vunassigned0067 *a) { a->v156(this); }
+struct C0079db50 { void FUN_0079db50(Vunassigned0067 *a); };
+void C0079db50::FUN_0079db50(Vunassigned0067 *a) { a->v153(this); }
+struct C0079dba0 { void FUN_0079dba0(Vunassigned0067 *a); };
+void C0079dba0::FUN_0079dba0(Vunassigned0067 *a) { a->v134(this); }
+struct C0079dc60 { void FUN_0079dc60(Vunassigned0067 *a); };
+void C0079dc60::FUN_0079dc60(Vunassigned0067 *a) { a->v83(this); }
+struct C0079dd30 { void FUN_0079dd30(Vunassigned0067 *a); };
+void C0079dd30::FUN_0079dd30(Vunassigned0067 *a) { a->v82(this); }
+struct C0079dd90 { void FUN_0079dd90(Vunassigned0067 *a); };
+void C0079dd90::FUN_0079dd90(Vunassigned0067 *a) { a->v81(this); }
+struct C0079de50 { void FUN_0079de50(Vunassigned0067 *a); };
+void C0079de50::FUN_0079de50(Vunassigned0067 *a) { a->v75(this); }
+struct C0079e790 { void FUN_0079e790(Vunassigned0067 *a); };
+void C0079e790::FUN_0079e790(Vunassigned0067 *a) { a->v160(this); }
+struct C0079e9c0 { void FUN_0079e9c0(Vunassigned0067 *a); };
+void C0079e9c0::FUN_0079e9c0(Vunassigned0067 *a) { a->v157(this); }
+struct C0079ebe0 { void FUN_0079ebe0(Vunassigned0067 *a); };
+void C0079ebe0::FUN_0079ebe0(Vunassigned0067 *a) { a->v132(this); }
+struct C0079ee20 { void FUN_0079ee20(Vunassigned0067 *a); };
+void C0079ee20::FUN_0079ee20(Vunassigned0067 *a) { a->v129(this); }
+struct C0079f090 { void FUN_0079f090(Vunassigned0067 *a); };
+void C0079f090::FUN_0079f090(Vunassigned0067 *a) { a->v128(this); }
+struct C0079f300 { void FUN_0079f300(Vunassigned0067 *a); };
+void C0079f300::FUN_0079f300(Vunassigned0067 *a) { a->v127(this); }
+struct C0079f550 { void FUN_0079f550(Vunassigned0067 *a); };
+void C0079f550::FUN_0079f550(Vunassigned0067 *a) { a->v124(this); }
+struct C0079f7b0 { void FUN_0079f7b0(Vunassigned0067 *a); };
+void C0079f7b0::FUN_0079f7b0(Vunassigned0067 *a) { a->v120(this); }
+struct C0079fa10 { void FUN_0079fa10(Vunassigned0067 *a); };
+void C0079fa10::FUN_0079fa10(Vunassigned0067 *a) { a->v114(this); }
+struct C0079fc30 { void FUN_0079fc30(Vunassigned0067 *a); };
+void C0079fc30::FUN_0079fc30(Vunassigned0067 *a) { a->v106(this); }
+struct C0079fe80 { void FUN_0079fe80(Vunassigned0067 *a); };
+void C0079fe80::FUN_0079fe80(Vunassigned0067 *a) { a->v105(this); }
+struct C007a00d0 { void FUN_007a00d0(Vunassigned0067 *a); };
+void C007a00d0::FUN_007a00d0(Vunassigned0067 *a) { a->v104(this); }
+struct C007a0320 { void FUN_007a0320(Vunassigned0067 *a); };
+void C007a0320::FUN_007a0320(Vunassigned0067 *a) { a->v103(this); }
