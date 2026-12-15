@@ -6,3 +6,12 @@
 
 int FUN_0076c6c0() { return 7783760; }
 bool FUN_00773220() { return false; }
+
+struct V0076c290 { virtual void v0(int x); };
+struct C0076c290 { V0076c290 *f0; void FUN_0076c290(); };
+void C0076c290::FUN_0076c290() { V0076c290 *p = f0; f0 = 0; if (p) p->v0(1); }
+
+struct C00776a00 { char pad[0x24]; float f24; void FUN_00776a00(float v); };
+void C00776a00::FUN_00776a00(float v) { f24 = v; }
+struct C00776b30 { int f0; int FUN_00776b30(unsigned short i); };
+int C00776b30::FUN_00776b30(unsigned short i) { return i == 0xffff ? 0 : f0 + i * 20; }

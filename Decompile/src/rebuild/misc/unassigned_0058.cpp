@@ -49,3 +49,36 @@ struct E00745760 { int a; int b; };
 E00745760 *FUN_00745760(E00745760 *src, E00745760 *srcEnd, E00745760 *dst) { E00745760 *dstEnd = dst + (srcEnd - src); while (src != srcEnd) { *dst = *src; dst++; src++; } return dstEnd; }
 struct E00745650 { int a; int b; };
 E00745650 *FUN_00745650(E00745650 *src, E00745650 *srcEnd, E00745650 *dst) { E00745650 *dstEnd = dst + (srcEnd - src); E00745650 *p = srcEnd; E00745650 *d = dstEnd; while (p != src) { p--; d--; *d = *p; } return dstEnd; }
+struct E0074db10 { int type; char pad[8]; };
+struct C0074db10 { char pad[0xc]; unsigned int count; E0074db10 *entries; int *table; int FUN_0074db10(int x); };
+int C0074db10::FUN_0074db10(int x) { for (unsigned int i = 0; i < count; i++) if (entries[i].type == 6) return (x << 4) + table[i]; return 0; }
+struct E0074db50 { int type; char pad[8]; };
+struct C0074db50 { char pad[0xc]; unsigned int count; E0074db50 *entries; int *table; int FUN_0074db50(int x); };
+int C0074db50::FUN_0074db50(int x) { for (unsigned int i = 0; i < count; i++) if (entries[i].type == 2) return (x << 4) + table[i]; return 0; }
+struct Unassigned76Str { int v; void FUN_008214a0(); };
+struct E0074d350 { char pad[0x40]; Unassigned76Str sub; char pad2[0x60 - 0x44]; };
+void FUN_0074d350(E0074d350 *begin, E0074d350 *end) { for (E0074d350 *p = begin; p != end; p++) p->sub.FUN_008214a0(); }
+struct E0074a800 { char pad[0x24]; int type; char pad2[0x6c - 0x28]; };
+struct G0074a800 { char pad[0x94]; E0074a800 *base; int count; };
+extern "C" G0074a800 *_g_00b03410;
+E0074a800 *FUN_0074a800() { G0074a800 *g = _g_00b03410; for (int i = 0; i < g->count; i++) if (g->base[i].type == 5) return &g->base[i]; return g->base; }
+struct A0074a690 { char pad[0x10]; int key; };
+struct E0074a690 { char pad[0x28]; int key; char pad2[0x6c - 0x2c]; };
+struct G0074a690 { char pad[0x94]; E0074a690 *base; int count; };
+E0074a690 *FUN_0074a690(A0074a690 *a) { G0074a690 *g = (G0074a690 *)_g_00b03410; for (int i = 0; i < g->count; i++) if (g->base[i].key == a->key) return &g->base[i]; return g->base; }
+struct E00750d80 { int f0; char pad[0x14 - 4]; unsigned int f14; char pad2[0x20 - 0x18]; };
+struct C00750d80 { char pad[0x28]; E00750d80 *begin; E00750d80 *end; bool FUN_00750d80(int *out, unsigned int idx); };
+bool C00750d80::FUN_00750d80(int *out, unsigned int idx) { if (idx >= (unsigned int)((end - begin))) return false; E00750d80 *e = begin + idx; int v = e->f14 <= 0x10 ? (int)e : e->f0; *out = v; return true; }
+struct S_0073e4f0 { unsigned char p[44]; int v; int get(); };
+struct C007487c0 { char pad[8]; S_0073e4f0 **begin; S_0073e4f0 **end; bool FUN_007487c0(int x); };
+bool C007487c0::FUN_007487c0(int x) { for (S_0073e4f0 **p = begin; p != end; p++) if ((*p)->get() == x) return true; return false; }
+struct V0074bdf0 { virtual int v0(); virtual int v1(); virtual int v2(); virtual int v3(); };
+struct Sub0074bdf0 { char pad[0xc0]; V0074bdf0 *obj; };
+struct Mid0074bdf0 { char pad[4]; Sub0074bdf0 *sub; };
+struct Arg0074bdf0 { char pad[4]; Mid0074bdf0 *mid; };
+unsigned int FUN_0074bdf0(Arg0074bdf0 *a, unsigned int limit) { V0074bdf0 *o = a->mid->sub->obj; if (o == 0) return limit; unsigned int r = (unsigned int)o->v3() + 1; return r > limit ? r : limit; }
+struct E00745230 { int a; int b; int c; };
+struct C00745230 { char pad[4]; E00745230 *end; void FUN_00745230(E00745230 *dst, E00745230 *src); };
+void C00745230::FUN_00745230(E00745230 *dst, E00745230 *src) { E00745230 *d = dst; E00745230 *p = src; while (p != end) { *d = *p; d++; p++; } end += (src - dst); }
+struct C00750160 { char pad[4]; unsigned short *end; void FUN_00750160(unsigned short *dst, unsigned short *src); };
+void C00750160::FUN_00750160(unsigned short *dst, unsigned short *src) { unsigned short *d = dst; unsigned short *p = src; while (p != end) { *d = *p; d++; p++; } end += (dst - src); }
