@@ -171,3 +171,27 @@ struct S007fe880 { char pad[0x30]; float f30; float f34; float f38; float f3c; }
 struct T007fe880 { float f0; char pad[4]; float f8; float fc; };
 struct M007fe880 { S007fe880 *f0; O007fe840 *f4; };
 void FUN_007fe880(M007fe880 *m) { char *s = (char *)m->f0; float a = *(float *)(s + 0x34); O007fe840 *o = m->f4; s += 0x30; float b = *(float *)(s + 8); float c = *(float *)(s + 0xc); o->f0 = *(float *)s; o->f4 = a; o->f8 = b; o->fc = c; }
+struct C007f7c90 { float f0; bool FUN_007f7c90(float a); };
+bool C007f7c90::FUN_007f7c90(float a) { return f0 > a; }
+struct P007f8b10 { unsigned int f0; float f4; };
+struct C007f8b10 { unsigned int f0; unsigned int f4; void FUN_007f8b10(P007f8b10 *a, P007f8b10 *o, unsigned int c); };
+void C007f8b10::FUN_007f8b10(P007f8b10 *a, P007f8b10 *o, unsigned int c) { float t = a->f4; o->f0 = (a->f0 + f0 + c) % f4; o->f4 = t; }
+extern "C" void *memcpy(void *, const void *, unsigned int);
+struct C007f8c40 { char pad[4]; unsigned int f4; char data[1]; void FUN_007f8c40(int *o); };
+void C007f8c40::FUN_007f8c40(int *o) { unsigned int n = f4; o[0] = n; if (f4 > 0) memcpy(o + 1, (char *)this + 8, f4 * 12); }
+struct P007f8c80 { int f0; float f4; };
+struct C007f8c80 { void FUN_007f8320(void *src, int *i, float *f); void FUN_007f8c80(void *src, P007f8c80 *o); };
+void C007f8c80::FUN_007f8c80(void *src, P007f8c80 *o) { P007f8c80 t; FUN_007f8320(src, &t.f0, &t.f4); o->f4 = t.f4; o->f0 = t.f0; }
+struct P007f8cf0 { int f0; float f4; };
+struct C007f8cf0 { void FUN_007f8470(void *src, int *i, float *f); void FUN_007f8cf0(void *src, P007f8cf0 *o); };
+void C007f8cf0::FUN_007f8cf0(void *src, P007f8cf0 *o) { P007f8cf0 t; FUN_007f8470(src, &t.f0, &t.f4); o->f4 = t.f4; o->f0 = t.f0; }
+struct P007f8d60 { int f0; float f4; };
+struct C007f8d60 { void FUN_007f85b0(void *src, int *i, float *f); void FUN_007f8d60(void *src, P007f8d60 *o); };
+void C007f8d60::FUN_007f8d60(void *src, P007f8d60 *o) { P007f8d60 t; FUN_007f85b0(src, &t.f0, &t.f4); o->f4 = t.f4; o->f0 = t.f0; }
+struct E007ef1a0 { char pad[8]; int f8; char pad2[4]; };
+struct C007ef1a0 { unsigned int f0; E007ef1a0 *f4; int FUN_007ef1a0(unsigned int start, int key); };
+int C007ef1a0::FUN_007ef1a0(unsigned int start, int key) { unsigned int i; for (i = start; i < f0; i++) if (f4[i].f8 == key) return i; return -1; }
+struct Q007ee290 { int f0; };
+struct E007ee290 { char pad[0x1c]; void FUN_007eb7b0(int a, int b, int c, int d, Q007ee290 q); };
+struct C007ee290 { unsigned int f0; E007ee290 *f4; void FUN_007ee290(int a, int b, int c, int d, Q007ee290 q); };
+void C007ee290::FUN_007ee290(int a, int b, int c, int d, Q007ee290 q) { unsigned int i; for (i = 0; i < f0; i++) f4[i].FUN_007eb7b0(a, b, c, d, q); }
