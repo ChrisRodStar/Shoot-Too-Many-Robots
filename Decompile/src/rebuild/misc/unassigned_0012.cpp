@@ -567,3 +567,4 @@ int FUN_004febe0(void *fn, int x, Obj_004febe0 *o) {
     ((void (__thiscall *)(void *))fn)((void *)(o->f14 + x));
     return 0;
 }
+
