@@ -29,3 +29,6 @@ void C006f00a0::FUN_006f00a0() { f0 = 0; }
 struct S0050b { char pad[0x10]; unsigned short f10; };
 struct C006ed4e0 { char pad[2]; unsigned short f2; char pad2[0xc]; unsigned short f10; void FUN_006ed4e0(S0050b* p); };
 void C006ed4e0::FUN_006ed4e0(S0050b* p) { char* q = (char*)p; *(unsigned short*)((char*)&f2) = *(unsigned short*)(q + 2); f10 = *(unsigned short*)(q + 0x10); }
+
+struct C006f07c0 { int f0; void FUN_006f07c0(int v); };
+void C006f07c0::FUN_006f07c0(int v) { f0 = v; }

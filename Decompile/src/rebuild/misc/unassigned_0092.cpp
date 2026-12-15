@@ -804,6 +804,28 @@ S008f22e0* C008f2680::FUN_008f2680(S008f22e0 v)
     return &f0[f4 - 1];
 }
 
+struct S008e6780 {
+    float x;
+    float y;
+    float z;
+};
+
+void __cdecl FUN_008e6780(S008e6780* out, const S008e6780* p, const S008e6780* q, float s)
+{
+    S008e6780 a;
+    a.x = q->x * s;
+    a.y = q->y * s;
+    a.z = q->z * s;
+    float t = 1.0f - s;
+    S008e6780 b;
+    b.x = p->x * t;
+    b.y = p->y * t;
+    b.z = p->z * t;
+    out->x = b.x + a.x;
+    out->y = b.y + a.y;
+    out->z = b.z + a.z;
+}
+
 
 
 
