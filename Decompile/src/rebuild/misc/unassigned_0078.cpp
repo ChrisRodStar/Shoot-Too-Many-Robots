@@ -182,3 +182,6 @@ struct C00839df0 { void *f0; void FUN_00839df0(); };
 void C00839df0::FUN_00839df0() { ((void (__stdcall *)(void *))pf_00839df0)(f0); }
 struct C0083a7f0 { void *FUN_0082ec40(); void *FUN_0083a7f0(); };
 void *C0083a7f0::FUN_0083a7f0() { void *r = FUN_0082ec40(); *(void **)this = r; return r; }
+extern "C" { extern void *pf_00839e00; }
+struct C00839e00 { void *f0; void FUN_00839e00(); };
+void C00839e00::FUN_00839e00() { ((void (__stdcall *)(void *))pf_00839e00)(f0); }

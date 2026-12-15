@@ -56499,6 +56499,23 @@
       }
     },
     {
+      "address": "0x00839e00",
+      "size": 10,
+      "symbol": "?FUN_00839e00@C00839e00@@QAEXXZ",
+      "source": "src/rebuild/misc/unassigned_0078.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0078.cpp",
+      "relocations": {
+        "_pf_00839e00": "0x009cc0b0"
+      }
+    },
+    {
       "address": "0x0083a650",
       "size": 9,
       "symbol": "?vfunc_05@BufferedSyncFile@@UAE_NXZ",
