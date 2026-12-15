@@ -499,3 +499,7 @@ extern "C" { extern G_009b6470 g_009c12a0; extern char d_009c12a0_a[]; extern ch
 void FUN_009c12a0() { g_009c12a0.FUN_00821270(d_009c12a0_a); FUN_0083de15(d_009c12a0_b); }
 extern "C" { extern G_009b6470 g_009c12c0; extern char d_009c12c0_a[]; extern char d_009c12c0_b[]; }
 void FUN_009c12c0() { g_009c12c0.FUN_00821270(d_009c12c0_a); FUN_0083de15(d_009c12c0_b); }
+struct G009c02b0 { void FUN_00822800(void *p); };
+extern "C" { extern G009c02b0 g_009c02b0; extern char d1_009c02b0[]; extern char d2_009c02b0[]; }
+void FUN_0083de15(void *p);
+void FUN_009c02b0() { g_009c02b0.FUN_00822800(d1_009c02b0); FUN_0083de15(d2_009c02b0); }
