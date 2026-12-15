@@ -79,3 +79,14 @@ int C00697190::FUN_00697190(unsigned int src, unsigned char* dst) { unsigned cha
 struct PG006976b0 { unsigned char p[0xc]; unsigned char** pages; };
 struct C006976b0 { unsigned char p[8]; PG006976b0* pg; unsigned char p2[4]; int off; unsigned char byteAt006976b0(unsigned int a) { return pg->pages[a >> 12][a & 0xfff]; } float FUN_006976b0(int); };
 float C006976b0::FUN_006976b0(int i) { unsigned int base = off + i * 8 + 2; short v = (short)(byteAt006976b0(base + 1) << 8 | byteAt006976b0(base)); return (float)(unsigned int)v; }
+
+extern "C" { extern float d_00698d40; extern double d_00698d40b; }
+struct N00698d40 { unsigned char* data; };
+struct C00698d40 { unsigned char p[0x30]; N00698d40* n; unsigned char p2[4]; int off; unsigned char p3[0x18]; int scale; unsigned char byteAt00698d40(unsigned int a) { return n->data[a]; } float FUN_00698d40(int); };
+float C00698d40::FUN_00698d40(int i) { if (i == -1) return d_00698d40; unsigned int base = off + i * 8 + 2; short v = (short)(byteAt00698d40(base + 1) << 8 | byteAt00698d40(base)); return (float)(unsigned int)v * d_00698d40b / (float)(unsigned int)scale; }
+
+struct E00699a90 { int next; int hash; int f8; unsigned int pad[2]; };
+struct B00699a90 { unsigned char p[8]; E00699a90 entries[1]; };
+struct K00699a90 { int* p; };
+struct C00699a90 { B00699a90* buckets; int FUN_00699a90(K00699a90*, unsigned int); };
+int C00699a90::FUN_00699a90(K00699a90* key, unsigned int idx) { int cur = idx; E00699a90* e = &buckets->entries[cur]; if (e->next != -2 && e->hash == idx) { while (1) { if (e->hash == idx && e->f8 == *key->p) return cur; cur = e->next; if (cur == -1) return -1; e = &buckets->entries[cur]; } } return -1; }
