@@ -78,3 +78,6 @@ bool FUN_007669e0x(void *a, int *out) { int t; if (FUN_008399c0x(a, &t)) { *out 
 bool __cdecl FUN_00839900x(void *a, unsigned char *b);
 struct S0075bda0x { unsigned char p[3]; unsigned char b; };
 bool FUN_0075bda0x(void *a, int *out) { S0075bda0x t; if (FUN_00839900x(a, &t.b)) { *out = t.b; return 1; } return 0; }
+void __cdecl FUN_00820e60x(void *a);
+struct S00766ff0x { int f0; void *f4; unsigned char p[0x10]; };
+void FUN_00766ff0x(S00766ff0x *b, S00766ff0x *e) { while (b != e) { if (b->f4) FUN_00820e60x(b->f4); b++; } }
