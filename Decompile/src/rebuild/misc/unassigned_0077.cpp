@@ -222,3 +222,5 @@ void FUN_00833bb0(float *cur, float *end, const float *v) { while (cur != end) {
 void FUN_00833b80(float *cur, float *end, const float *v) { while (cur != end) { cur[0] = v[0]; cur[1] = v[1]; cur[2] = v[2]; cur[3] = v[3]; cur += 4; } }
 extern "C" { __declspec(dllimport) void __stdcall impq(int *p); }
 int FUN_0082ec80() { int buf[9] = {}; impq(buf); return buf[5]; }
+struct C00835de0 { int f0; int f4; int f8; int fC; int f10; int f14; int f18; C00835de0 *FUN_00835de0(); };
+C00835de0 *C00835de0::FUN_00835de0() { f0 = 0xa1f760; f4 = 0; f8 = 0; fC = 0; f10 = 0; f14 = 0; f18 = 0; return this; }

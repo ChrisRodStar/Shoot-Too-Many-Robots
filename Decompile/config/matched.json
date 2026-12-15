@@ -58795,6 +58795,20 @@
       }
     },
     {
+      "address": "0x00835de0",
+      "size": 29,
+      "symbol": "?FUN_00835de0@C00835de0@@QAEPAU1@XZ",
+      "source": "src/rebuild/misc/unassigned_0077.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0077.cpp"
+    },
+    {
       "address": "0x00836e40",
       "size": 30,
       "symbol": "?vfunc_00@CSVFile@@UAEPAXI@Z",
