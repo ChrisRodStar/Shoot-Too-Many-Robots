@@ -76,3 +76,5 @@ void C0063b050::FUN_0063b050(void *a, void *b, void *c) { ((B0063b050 *)((char *
 struct B0063acf0 { void FUN_005e3220(); };
 struct C0063acf0 { int f0; int f4; C0063acf0 *FUN_0063acf0(int n); };
 C0063acf0 *C0063acf0::FUN_0063acf0(int n) { f0 = n; f4 = (1 << n) - 1; ((B0063acf0 *)((char *)this + 8))->FUN_005e3220(); return this; }
+struct C00637db0 { int f0; void *f4; unsigned char f8; char pad[3]; int fC; int f10; C00637db0 *FUN_00637db0(void *p, const int *q); };
+C00637db0 *C00637db0::FUN_00637db0(void *p, const int *q) { f4 = p; f8 = 0; f0 = 0x9f5620; fC = q[0]; f10 = q[1]; return this; }
