@@ -15,3 +15,7 @@ extern void (__cdecl *g0093d3e0x)(int a, int b);
 void FUN_0093d3e0x(void) { g0093d3e0x(1, 0xc); }
 struct S0092fd00x { unsigned char p[0x240]; int f240; };
 bool FUN_0092fd00x(S0092fd00x *a) { return a->f240 != 2; }
+struct S0093d750x { unsigned char p[0x130]; int f130; };
+int FUN_0093d750x(S0093d750x *a, int *out) { *out = a->f130; return 0x10000; }
+struct S0092f3c0x { unsigned char p[0x438]; int f438; int f43c; };
+void FUN_0092f3c0x(S0092f3c0x *a, int x, int y) { a->f438 = x; a->f43c = y; }
