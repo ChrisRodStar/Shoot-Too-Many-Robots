@@ -58978,6 +58978,23 @@
       }
     },
     {
+      "address": "0x0083db10",
+      "size": 29,
+      "symbol": "?FUN_0083db10@C0083db10@@QAE_KPAX00@Z",
+      "source": "src/rebuild/misc/unassigned_0078.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0078.cpp",
+      "relocations": {
+        "_g_0083db10_fp": "0x009cc534"
+      }
+    },
+    {
       "address": "0x0083dbe0",
       "size": 16,
       "symbol": "?FUN_0083dbe0@C0083dbe0@@QAEPAU1@XZ",
