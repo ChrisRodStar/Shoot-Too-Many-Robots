@@ -219,3 +219,6 @@ void C005e8f20::FUN_005e8f20() { if (f14) f14->FUN_005d4a70(); if (f4 >= 5) ((S0
 struct P005eb500 { void FUN_005de8c0(); };
 struct C005eb500 { void FUN_005eadd0(P005eb500 *p); P005eb500 *FUN_005eb500(P005eb500 *p); };
 P005eb500 *C005eb500::FUN_005eb500(P005eb500 *p) { p->FUN_005de8c0(); FUN_005eadd0(p); return p; }
+struct P005eb4e0 { void FUN_005e5920(); };
+struct C005eb4e0 { void FUN_005eaf60(P005eb4e0 *p); P005eb4e0 *FUN_005eb4e0(P005eb4e0 *p); };
+P005eb4e0 *C005eb4e0::FUN_005eb4e0(P005eb4e0 *p) { p->FUN_005e5920(); FUN_005eaf60(p); return p; }
