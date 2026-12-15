@@ -52,3 +52,8 @@ struct C006413e0 { char pad[0xc]; unsigned fc; int FUN_006413e0(); };
 int C006413e0::FUN_006413e0() { return (fc >> 4) & 1; }
 struct C006413f0 { char pad[0xc]; unsigned fc; int FUN_006413f0(); };
 int C006413f0::FUN_006413f0() { return (fc >> 1) & 1; }
+
+struct C006413a0 { char pad[0x1c]; int f1c[3]; int f28; int FUN_006413a0(); };
+int C006413a0::FUN_006413a0() { return (unsigned)(f28 - 1) <= 2 ? f1c[f28] : 0; }
+struct C006413c0 { char pad[4]; int f4; int FUN_006413c0(); };
+int C006413c0::FUN_006413c0() { return f4; }

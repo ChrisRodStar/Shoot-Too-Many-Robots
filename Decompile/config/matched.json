@@ -22069,6 +22069,20 @@
       }
     },
     {
+      "address": "0x00643820",
+      "size": 8,
+      "symbol": "?FUN_00643820@C00643820@@QAEHH@Z",
+      "source": "src/rebuild/misc/unassigned_0039.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0039.cpp"
+    },
+    {
       "address": "0x006456d0",
       "size": 6,
       "symbol": "?FUN_006456d0@@YAHXZ",
