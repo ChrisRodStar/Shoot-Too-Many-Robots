@@ -89,3 +89,7 @@ void FUN_00820e60y(void *a);
 struct E00767020x { unsigned char p[4]; void *f4; unsigned char p2[0x10]; };
 struct S00767020x { E00767020x *f0; E00767020x *f4; void destroy(); };
 void S00767020x::destroy() { E00767020x *b = f0; E00767020x *e = f4; while (b != e) { if (b->f4) FUN_00820e60y(b->f4); ++b; } if (f0) FUN_00820e60y(f0); }
+struct G0075e2d0x { float f0; unsigned int f4; };
+extern G0075e2d0x G0075e2d0x;
+extern float C0075e2d0x;
+float FUN_0075e2d0x(unsigned short a) { if (!(G0075e2d0x.f4 & 1)) { int one = 1; G0075e2d0x.f4 |= one; G0075e2d0x.f0 = C0075e2d0x; } float r = (float)a; return r * G0075e2d0x.f0; }
