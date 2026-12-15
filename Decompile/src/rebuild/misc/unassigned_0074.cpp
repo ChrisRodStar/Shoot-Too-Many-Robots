@@ -108,3 +108,12 @@ void C007f0f60::FUN_007f0f60() { f3c->FUN_007ef710(); }
 struct B007f0f70 { void FUN_007ef700(); };
 struct C007f0f70 { char pad[0x3c]; B007f0f70 *f3c; void FUN_007f0f70(); };
 void C007f0f70::FUN_007f0f70() { f3c->FUN_007ef700(); }
+struct C007ef2a0 { char pad[0x10]; int f10; void FUN_0080a820(); bool FUN_007ef2a0(); };
+bool C007ef2a0::FUN_007ef2a0() { f10 -= (int)this; FUN_0080a820(); return true; }
+struct C007ef290 { char pad[0x10]; int f10; void FUN_0080a810(); bool FUN_007ef290(); };
+bool C007ef290::FUN_007ef290() { FUN_0080a810(); f10 += (int)this; return true; }
+extern "C" { extern float g_007f0260; }
+struct C007f0260 { char pad[0x90]; float f90; float f94; void FUN_007f0260(); };
+void C007f0260::FUN_007f0260() { f90 = g_007f0260; f94 = f90; }
+struct B007fffa0 { bool FUN_00800900(int a, int b, int c, int d); };
+bool FUN_007fffa0(B007fffa0 *p) { p->FUN_00800900(0, 0xd, 0, 0); return true; }

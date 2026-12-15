@@ -176,3 +176,67 @@ extern "C" { extern void (*g_0083ef22_fp)(); }
 void FUN_0083ef22() { g_0083ef22_fp(); }
 struct S008457b0 { char pad[0x1c]; int f; };
 int FUN_008457b0(S008457b0 *p) { return p->f; }
+struct S00843690 { int f0; int f4; };
+void FUN_00843690(S00843690 *d, S00843690 *s) { d->f0 = s->f0; d->f4 = s->f4; }
+struct S00845c50 { int f0; };
+int FUN_00845c50(S00845c50 *p) { if (!p) return -1; return p->f0; }
+struct S00845ce0 { char pad[8]; int f8; };
+int FUN_00845ce0(S00845ce0 *p) { if (!p) return 1; return p->f8; }
+int FUN_0083ed3e();
+extern "C" { extern int g_00c14e64; }
+int FUN_0083eda0() { g_00c14e64 = FUN_0083ed3e(); return 0; }
+void *FUN_00845a40(int p);
+void *FUN_00845d90() { return FUN_00845a40(0); }
+void FUN_00847620(void *p, int n);
+void FUN_008476b0(void *p) { FUN_00847620(p, 1); }
+void FUN_00848620(void *p, int n);
+extern "C" { extern char g_00c0fd34[]; }
+void FUN_008457a0() { FUN_00848620(g_00c0fd34, 1); }
+__declspec(dllimport) void __stdcall FUN_009cc08c(void *fn);
+void FUN_0083ea20();
+int FUN_0083ea62() { FUN_009cc08c((void *)FUN_0083ea20); return 0; }
+struct S00845bb0 { int f0; };
+void FUN_00845ab0(void *p, void *q, int n);
+void FUN_00845bb0(S00845bb0 *p, void *q) { FUN_00845ab0(p, q, p->f0); }
+int FUN_0085b520(void *p);
+int FUN_00846590(void *p) { return FUN_0085b520(p) * 13; }
+struct S00845c60 { int f0; int *f4; };
+int FUN_00845c60(S00845c60 *p, int i) { if (p && i >= 0 && i < p->f0) return p->f4[i]; return 0; }
+int FUN_00845c80(S00845c60 *p, int i, int v) { if (p && i >= 0 && i < p->f0) return p->f4[i] = v; return 0; }
+struct S00845bf0 { int f0; void *f4; };
+void FUN_0083de2c(void *p, int n, int sz);
+void FUN_00845bf0(S00845bf0 *p) { if (p && p->f0 > 0) { FUN_0083de2c(p->f4, 0, p->f0 * 4); p->f0 = 0; } }
+struct S00845c20 { char pad[4]; void *f4; };
+void FUN_008459e0(S00845c20 *p);
+void FUN_00845c20(S00845c20 *p) { if (p) { if (p->f4) FUN_008459e0((S00845c20 *)p->f4); FUN_008459e0(p); } }
+struct S00845cb0 { int f0; int f4; int f8; int fc; int f10; };
+__declspec(dllimport) void FUN_009cc3b8(int a, int b, int c, int d);
+void FUN_00845cb0(S00845cb0 *p) { if (p && p->f8 == 0) { FUN_009cc3b8(p->f4, p->f0, 4, p->f10); p->f8 = 1; } }
+extern "C" { extern void (*g_00c0fd40_fp)(void *p, int n); }
+extern "C" { extern void (*g_00acff6c_fp)(void *p); }
+void FUN_00845800(void *p) { if (g_00c0fd40_fp) g_00c0fd40_fp(p, 0); g_00acff6c_fp(p); if (g_00c0fd40_fp) g_00c0fd40_fp(0, 1); }
+extern "C" { extern void (*g_00acff60_fp)(void *p); }
+void FUN_008459e0(void *p) { if (g_00c0fd40_fp) g_00c0fd40_fp(p, 0); g_00acff60_fp(p); if (g_00c0fd40_fp) g_00c0fd40_fp(0, 1); }
+void *FUN_00845840(int n, void *s, int line);
+struct S00845ef0 { int f0; int f4; int f8; };
+void FUN_00847160(int a, int b, int c, void *s, int d);
+extern "C" { extern char g_00a2072c[]; }
+S00845ef0 *FUN_00845ef0() { S00845ef0 *p = (S00845ef0 *)FUN_00845840(12, g_00a2072c, 67); if (!p) { FUN_00847160(7, 101, 65, g_00a2072c, 70); return 0; } p->f0 = 0; p->f8 = 0; p->f4 = 0; return p; }
+struct S00845f30 { char pad[4]; void *f4; int f8; };
+void FUN_008459e0(S00845f30 *p);
+void FUN_00845f30(S00845f30 *p) { if (p) { if (p->f4) { FUN_0083de2c(p->f4, 0, p->f8); FUN_008459e0((S00845f30 *)p->f4); } FUN_008459e0(p); } }
+struct S00847600 { char pad[0x48]; int f48[80]; int f188; int f18c; };
+S00847600 *FUN_00846b80();
+int FUN_00847600() { S00847600 *g = FUN_00846b80(); int i = g->f188; if (g->f18c == i) return 0; return g->f48[i]; }
+struct S00846e10 { char pad[8]; int f8[96]; int f188; int f18c; };
+int FUN_00846e10() { S00846e10 *g = (S00846e10 *)FUN_00846b80(); if (g->f18c == g->f188) return 0; g->f8[g->f188] |= 1; return 1; }
+extern "C" { extern char g_00c11130[]; }
+void FUN_008472d0(void *a, void *b, int n);
+char *FUN_00847430(void *a, char *b) { char *s = b; if (!s) s = g_00c11130; FUN_008472d0(a, s, 256); return s; }
+int FUN_008475d0() { S00847600 *g = FUN_00846b80(); if (g->f18c == g->f188) return 0; return g->f48[(g->f18c + 1) % 16]; }
+struct S00844bd0 { char pad[0x38]; int (*f38)(void *p); char pad3c[0x58 - 0x3c]; int f58; int f5c; };
+int FUN_00844bd0(S00844bd0 *p) { int ok = 1; if (p->f5c == 0 && p->f38) ok = p->f38(p); if (ok) { p->f58++; p->f5c++; } return ok; }
+extern "C" int strlen(const char *s);
+int FUN_00846210(char *p, int n);
+int FUN_00846270(char *p) { if (!p) return 0; return FUN_00846210(p, strlen(p)); }
+
