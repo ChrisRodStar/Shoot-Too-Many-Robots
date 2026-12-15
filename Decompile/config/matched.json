@@ -59228,6 +59228,374 @@
       }
     },
     {
+      "address": "0x009be950",
+      "size": 11,
+      "symbol": "?FUN_009be950@@YAXXZ",
+      "source": "src/rebuild/misc/unassigned_0175.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0175.cpp",
+      "relocations": {
+        "_g_009be950": "0xae51ac"
+      }
+    },
+    {
+      "address": "0x009be960",
+      "size": 57,
+      "symbol": "?FUN_009be960@@YAXXZ",
+      "source": "src/rebuild/misc/unassigned_0175.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0175.cpp",
+      "relocations": {
+        "_g_009be960_s": "0xae51ac",
+        "_g_009be960_d": "0xae524c"
+      }
+    },
+    {
+      "address": "0x009be9a0",
+      "size": 45,
+      "symbol": "?FUN_009be9a0@@YAXXZ",
+      "source": "src/rebuild/misc/unassigned_0175.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0175.cpp",
+      "relocations": {
+        "_g_009be9a0_s": "0xac4320",
+        "_g_009be9a0_d": "0xae5268"
+      }
+    },
+    {
+      "address": "0x009be9d0",
+      "size": 27,
+      "symbol": "?FUN_009be9d0@@YAXXZ",
+      "source": "src/rebuild/misc/unassigned_0175.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0175.cpp",
+      "relocations": {
+        "_g_009be9d0": "0xae5264",
+        "_d_009be9d0_a": "0x9ce36c",
+        "_d_009be9d0_b": "0x9c9050"
+      }
+    },
+    {
+      "address": "0x009be9f0",
+      "size": 27,
+      "symbol": "?FUN_009be9f0@@YAXXZ",
+      "source": "src/rebuild/misc/unassigned_0175.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0175.cpp",
+      "relocations": {
+        "_g_009be9f0": "0xae527c",
+        "_d_009be9f0_a": "0x9d0614",
+        "_d_009be9f0_b": "0x9c9060"
+      }
+    },
+    {
+      "address": "0x009bea10",
+      "size": 27,
+      "symbol": "?FUN_009bea10@@YAXXZ",
+      "source": "src/rebuild/misc/unassigned_0175.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0175.cpp",
+      "relocations": {
+        "_g_009bea10": "0xae5244",
+        "_d_009bea10_a": "0x9d0628",
+        "_d_009bea10_b": "0x9c9070"
+      }
+    },
+    {
+      "address": "0x009bea30",
+      "size": 27,
+      "symbol": "?FUN_009bea30@@YAXXZ",
+      "source": "src/rebuild/misc/unassigned_0175.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0175.cpp",
+      "relocations": {
+        "_g_009bea30": "0xae5260",
+        "_d_009bea30_a": "0x9d0634",
+        "_d_009bea30_b": "0x9c9080"
+      }
+    },
+    {
+      "address": "0x009bea50",
+      "size": 27,
+      "symbol": "?FUN_009bea50@@YAXXZ",
+      "source": "src/rebuild/misc/unassigned_0175.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0175.cpp",
+      "relocations": {
+        "_g_009bea50": "0xae5248",
+        "_d_009bea50_a": "0x9d0648",
+        "_d_009bea50_b": "0x9c9090"
+      }
+    },
+    {
+      "address": "0x009bea70",
+      "size": 27,
+      "symbol": "?FUN_009bea70@@YAXXZ",
+      "source": "src/rebuild/misc/unassigned_0175.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0175.cpp",
+      "relocations": {
+        "_g_009bea70": "0xae5278",
+        "_d_009bea70_a": "0x9d0660",
+        "_d_009bea70_b": "0x9c90a0"
+      }
+    },
+    {
+      "address": "0x009bea90",
+      "size": 27,
+      "symbol": "?FUN_009bea90@@YAXXZ",
+      "source": "src/rebuild/misc/unassigned_0175.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0175.cpp",
+      "relocations": {
+        "_g_009bea90": "0xae5288",
+        "_d_009bea90_a": "0x9ce378",
+        "_d_009bea90_b": "0x9c90b0"
+      }
+    },
+    {
+      "address": "0x009beab0",
+      "size": 27,
+      "symbol": "?FUN_009beab0@@YAXXZ",
+      "source": "src/rebuild/misc/unassigned_0175.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0175.cpp",
+      "relocations": {
+        "_g_009beab0": "0xae5284",
+        "_d_009beab0_a": "0x9ce380",
+        "_d_009beab0_b": "0x9c90c0"
+      }
+    },
+    {
+      "address": "0x009bead0",
+      "size": 27,
+      "symbol": "?FUN_009bead0@@YAXXZ",
+      "source": "src/rebuild/misc/unassigned_0175.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0175.cpp",
+      "relocations": {
+        "_g_009bead0": "0xae5280",
+        "_d_009bead0_a": "0x9ce388",
+        "_d_009bead0_b": "0x9c90d0"
+      }
+    },
+    {
+      "address": "0x009beaf0",
+      "size": 11,
+      "symbol": "?FUN_009beaf0@@YAXXZ",
+      "source": "src/rebuild/misc/unassigned_0175.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0175.cpp",
+      "relocations": {
+        "_g_009beaf0": "0xae53ac"
+      }
+    },
+    {
+      "address": "0x009beb00",
+      "size": 57,
+      "symbol": "?FUN_009beb00@@YAXXZ",
+      "source": "src/rebuild/misc/unassigned_0175.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0175.cpp",
+      "relocations": {
+        "_g_009beb00_s": "0xae53ac",
+        "_g_009beb00_d": "0xae5444"
+      }
+    },
+    {
+      "address": "0x009beb40",
+      "size": 45,
+      "symbol": "?FUN_009beb40@@YAXXZ",
+      "source": "src/rebuild/misc/unassigned_0175.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0175.cpp",
+      "relocations": {
+        "_g_009beb40_s": "0xac4368",
+        "_g_009beb40_d": "0xae5460"
+      }
+    },
+    {
+      "address": "0x009beb70",
+      "size": 27,
+      "symbol": "?FUN_009beb70@@YAXXZ",
+      "source": "src/rebuild/misc/unassigned_0175.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0175.cpp",
+      "relocations": {
+        "_g_009beb70": "0xae5458",
+        "_d_009beb70_a": "0x9ce36c",
+        "_d_009beb70_b": "0x9c9190"
+      }
+    },
+    {
+      "address": "0x009beb90",
+      "size": 11,
+      "symbol": "?FUN_009beb90@@YAXXZ",
+      "source": "src/rebuild/misc/unassigned_0175.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0175.cpp",
+      "relocations": {
+        "_g_009beb90": "0xae54a4"
+      }
+    },
+    {
+      "address": "0x009beba0",
+      "size": 57,
+      "symbol": "?FUN_009beba0@@YAXXZ",
+      "source": "src/rebuild/misc/unassigned_0175.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0175.cpp",
+      "relocations": {
+        "_g_009beba0_s": "0xae54a4",
+        "_g_009beba0_d": "0xae553c"
+      }
+    },
+    {
+      "address": "0x009bebe0",
+      "size": 45,
+      "symbol": "?FUN_009bebe0@@YAXXZ",
+      "source": "src/rebuild/misc/unassigned_0175.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0175.cpp",
+      "relocations": {
+        "_g_009bebe0_s": "0xac43e8",
+        "_g_009bebe0_d": "0xae5558"
+      }
+    },
+    {
+      "address": "0x009bec10",
+      "size": 27,
+      "symbol": "?FUN_009bec10@@YAXXZ",
+      "source": "src/rebuild/misc/unassigned_0175.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0175.cpp",
+      "relocations": {
+        "_g_009bec10": "0xae5550",
+        "_d_009bec10_a": "0x9ce36c",
+        "_d_009bec10_b": "0x9c91b0"
+      }
+    },
+    {
       "address": "0x009bf160",
       "size": 57,
       "symbol": "?FUN_009bf160@@YAXXZ",
