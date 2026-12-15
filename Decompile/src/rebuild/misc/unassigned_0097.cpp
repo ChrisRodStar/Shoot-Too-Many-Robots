@@ -19,3 +19,8 @@ struct S0093d750x { unsigned char p[0x130]; int f130; };
 int FUN_0093d750x(S0093d750x *a, int *out) { *out = a->f130; return 0x10000; }
 struct S0092f3c0x { unsigned char p[0x438]; int f438; int f43c; };
 void FUN_0092f3c0x(S0092f3c0x *a, int x, int y) { a->f438 = x; a->f43c = y; }
+struct S0092f3e0x { unsigned char p[0x440]; int f440; int f444; };
+void FUN_0092f3e0x(S0092f3e0x *a, int x, int y) { a->f440 = x; a->f444 = y; }
+void __cdecl FUN_009455e0x(void *a);
+extern void (__cdecl *g009399c0x)(void *);
+void FUN_009399c0x(void *a) { if (!a) return; FUN_009455e0x(a); g009399c0x(a); }
