@@ -197,3 +197,7 @@ struct C005e52d0 { char pad[8]; T005e52d0 *f8; void FUN_005d4a60(); void *FUN_00
 void *C005e52d0::FUN_005e52d0(int flags) { if (f8) f8->FUN_005d4a90(); FUN_005d4a60(); if (flags & 1) FUN_005d4400(this); return this; }
 struct C005e46e0 { char pad[0x220]; unsigned int f220; unsigned int FUN_005e3d30(); void FUN_005e46e0(unsigned int v); };
 void C005e46e0::FUN_005e46e0(unsigned int v) { unsigned int n = FUN_005e3d30(); f220 = ((n + v - 1) / n) * n; }
+struct V005e4bc0 { virtual void v0(); virtual void v1(); virtual void v2(int a, int b, int c); };
+struct T005e4bc0 { V005e4bc0 *f0; };
+struct C005e4bc0 { char pad[4]; T005e4bc0 *f4; char pad2[0x10]; int f18; void FUN_005e4bc0(int a, int b, int c); };
+void C005e4bc0::FUN_005e4bc0(int a, int b, int c) { f18 -= b; f4->f0->v2(a, b, c); }
