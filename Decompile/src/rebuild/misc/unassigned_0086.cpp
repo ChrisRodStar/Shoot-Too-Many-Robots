@@ -38,7 +38,7 @@ void FUN_00895b10(S00895b10 *o) { o->f4 = 0x30; o->f0 = 0; o->f58 = 0; }
 extern "C" signed char _g_00c11548;
 int FUN_008957c0() { return _g_00c11548 ? 0xc11548 : 0; }
 
-extern "C" int *_t_00890790;
+extern "C" int _t_00890790[];
 int FUN_00890790(int x) { if (x == 0x102 || x == 0x10a) x &= ~0x100; if ((unsigned int)x <= 0x1e) return _t_00890790[x]; return 0xa3d984; }
 
 extern "C" int _g_00c115b0;
