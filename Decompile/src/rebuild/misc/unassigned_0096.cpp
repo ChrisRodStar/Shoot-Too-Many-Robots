@@ -19,3 +19,6 @@ void FUN_0091d7d0() { FUN_0092c630(); }
 void FUN_0091d7e0() { FUN_0092ea70(); }
 void FUN_009293c0() { FUN_0091ce70(); }
 void FUN_0092c870() { FUN_00962d50(); }
+struct T0092b1b0x { unsigned char p[0xc]; int f0c; };
+struct S0092b1b0x { unsigned char p[0x270]; T0092b1b0x *f270; };
+void FUN_0092b1b0x(S0092b1b0x *a) { if (a->f270) a->f270->f0c = 0; }
