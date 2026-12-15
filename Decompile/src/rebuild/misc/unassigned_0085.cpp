@@ -189,3 +189,8 @@ int FUN_00888280x(S00888280x *out) { int r = FUN_008476e0x(); if (r == 0) return
 int __cdecl FUN_00845ef0x();
 struct S00888690x { unsigned char p[0xc]; int fc; int f10; unsigned char p2[0x1c - 0x14]; int f1c; int f20; };
 int FUN_00888690x(S00888690x *out) { int r = FUN_00845ef0x(); if (r == 0) return r; int one = 1; out->f10 = one; out->fc = one; out->f20 = r; out->f1c = -1; return one; }
+int __cdecl FUN_008478d0x(void *a, void *b, int *c);
+struct I008885d0x { unsigned char p[8]; int f8; };
+struct M008885d0x { I008885d0x *f0; };
+struct S008885d0x { unsigned char p[0x20]; M008885d0x *f20; };
+int FUN_008885d0x(S008885d0x *a, void *b, int c) { M008885d0x *in = a->f20; if (c < in->f0->f8) return 0; int r = FUN_008478d0x(in, b, (int *)&a); if (r <= 0) return -1; return (int)(long)a; }
