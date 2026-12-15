@@ -13,3 +13,5 @@ void FUN_009354b0();
 void FUN_00935590() { FUN_009354b0(); }
 extern void (__cdecl *g0093d3e0x)(int a, int b);
 void FUN_0093d3e0x(void) { g0093d3e0x(1, 0xc); }
+struct S0092fd00x { unsigned char p[0x240]; int f240; };
+bool FUN_0092fd00x(S0092fd00x *a) { return a->f240 != 2; }
