@@ -24,3 +24,7 @@ void FUN_0089e3e0x(B0089e3e0x *t, float x) { t->g(0, x, 0); }
 int FUN_008a0fa0x(void *a, void *b, int c);
 struct C008a0ff0x { unsigned char p[0x120]; unsigned char sub[4]; unsigned char p2[4]; int f128; int *m(void *a); };
 int *C008a0ff0x::m(void *a) { int old = f128; f128 = old + 1; FUN_008a0fa0x(a, (unsigned char *)this + 0x120, old); return (int *)a; }
+struct B0089bc30x { void *v; void base(); };
+struct S0089bc30x : B0089bc30x { int f4; int f8; int fc; int f10; int f14; S0089bc30x *init(); };
+extern void *V0089bc30x[];
+S0089bc30x *S0089bc30x::init() { ((B0089bc30x *)this)->base(); *(void **)this = &V0089bc30x; unsigned char *p = (unsigned char *)this + 0xc; *(int *)p = 0; *(int *)(p + 4) = 0; *(int *)(p + 8) = 0; return this; }

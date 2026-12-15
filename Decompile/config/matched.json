@@ -78179,6 +78179,24 @@
       }
     },
     {
+      "address": "0x0089bc30",
+      "size": 29,
+      "symbol": "?init@S0089bc30x@@QAEPAU1@XZ",
+      "source": "src/rebuild/misc/unassigned_0087.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0087.cpp",
+      "relocations": {
+        "?base@B0089bc30x@@QAEXXZ": "0x00722d80",
+        "?V0089bc30x@@3PAPAXA": "0x00a3e7b8"
+      }
+    },
+    {
       "address": "0x0089bcc0",
       "size": 26,
       "symbol": "?vfunc_02@FxControllerVibrationManager@@UAEXXZ",
