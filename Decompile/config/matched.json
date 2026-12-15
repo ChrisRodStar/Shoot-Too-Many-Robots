@@ -1615,6 +1615,24 @@
       }
     },
     {
+      "address": "0x0042bf10",
+      "size": 21,
+      "symbol": "?FUN_0042bf10@@YAXPAX@Z",
+      "source": "src/rebuild/misc/unassigned_0002.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0002.cpp",
+      "relocations": {
+        "g_0042bf10": "0x00ad9b58",
+        "?FUN_0042a090@T0042bf10b@@QAEXPAX@Z": "0x0042a090"
+      }
+    },
+    {
       "address": "0x0042c4c0",
       "size": 17,
       "symbol": "?vfunc_09@SomervilleGameApp@@QAEXXZ",

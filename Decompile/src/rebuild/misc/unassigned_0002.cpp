@@ -39,9 +39,9 @@ void C00429150::FUN_00429150() { if (f310) f310->FUN_004b8c50(); }
 struct S00428f50 { char pad[0x14]; void *f14; };
 extern "C" { extern S00428f50 *g_00428f50; }
 void *FUN_00428f50(void *a, unsigned char *b) { *b = 0; return g_00428f50->f14; }
-void FUN_0042a090(void *p);
-extern "C" { extern void *g_0042bf10; }
-void FUN_0042bf10(void *p) { void *t = g_0042bf10; if (t) FUN_0042a090(p); }
+struct T0042bf10b { void FUN_0042a090(void *p); };
+extern "C" { extern T0042bf10b *g_0042bf10; }
+void FUN_0042bf10(void *p) { if (g_0042bf10) g_0042bf10->FUN_0042a090(p); }
 struct C00428160 { char pad[0x100]; unsigned char f100; unsigned char f101; unsigned short f102; void FUN_00428160(unsigned char *out); };
 void C00428160::FUN_00428160(unsigned char *out) { out[0] = f100; out[1] = f101; *(unsigned short *)(out + 2) = f102; }
 struct B0042b5b0 { char pad[0x40]; unsigned char f40; };
