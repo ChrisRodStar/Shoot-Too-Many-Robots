@@ -837,3 +837,6 @@ C008e5b20x::C008e5b20x() { vf = &V008e5b20x; f4 = 0; f8 = 0; fc = 0; }
 extern void *V008f6350x[];
 struct C008f6350x { void *vf; int f4; int f8; int fc; int f10; int f14; int f18; int f1c; int f20; int f24; int f28; C008f6350x(); };
 C008f6350x::C008f6350x() { f8 = -1; f4 = -1; fc = 0; f20 = 0xc14880; f10 = 0; f14 = 2; f18 = 0; f1c = 0; f24 = 0; f28 = 0; vf = &V008f6350x; }
+extern void *V008f6590x[];
+struct C008f6590x { void *vf; int f4; int f8; int fc; int f10; int f14; int f18; int f1c; int f20; int f24; int f28; C008f6590x(); };
+C008f6590x::C008f6590x() { f8 = -1; f4 = -1; fc = 0; f20 = 0xc14880; f10 = 0; f14 = 3; f18 = 0; f1c = 0; f24 = 0; f28 = 0; vf = &V008f6590x; }
