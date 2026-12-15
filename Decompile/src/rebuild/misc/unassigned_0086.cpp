@@ -134,3 +134,6 @@ void FUN_00890760x(void *a, void *b, void *c, void *d) { FUN_00890430x((void *)0
 void __cdecl FUN_0088b980x(void *a);
 void __cdecl FUN_008459e0x(void *a);
 int FUN_0088ae10x(void *a) { if (a) { FUN_0088b980x(a); FUN_008459e0x(a); return 1; } return 0; }
+int __cdecl FUN_00849ab0x(int a);
+struct S0088b710x { int f0; int f4; };
+int FUN_0088b710x(S0088b710x *a) { int x = FUN_00849ab0x(a->f4); int y = FUN_00849ab0x(a->f0); return y * 4 ^ x; }
