@@ -46,3 +46,6 @@ extern short _g_00b03044;
 extern short _g_00b0302c;
 void __stdcall FUN_0072f800(short *o) { *o = _g_00b03044; }
 void __stdcall FUN_0072f820(short *o) { *o = _g_00b0302c; }
+void FUN_005d0fa0(void *p);
+struct C00736bb0 { unsigned char p[8]; void FUN_00736bb0(); };
+void C00736bb0::FUN_00736bb0() { FUN_005d0fa0((char *)this + 8); }

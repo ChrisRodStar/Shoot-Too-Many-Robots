@@ -37625,6 +37625,23 @@
       }
     },
     {
+      "address": "0x00736bb0",
+      "size": 11,
+      "symbol": "?FUN_00736bb0@C00736bb0@@QAEXXZ",
+      "source": "src/rebuild/misc/unassigned_0056.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0056.cpp",
+      "relocations": {
+        "?FUN_005d0fa0@@YAXPAX@Z": "0x005d0fa0"
+      }
+    },
+    {
       "address": "0x007383f0",
       "size": 11,
       "symbol": "?FUN_007383f0@C007383f0@@QAEPAU1@XZ",
