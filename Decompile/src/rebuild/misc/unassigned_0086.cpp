@@ -137,3 +137,6 @@ int FUN_0088ae10x(void *a) { if (a) { FUN_0088b980x(a); FUN_008459e0x(a); return
 int __cdecl FUN_00849ab0x(int a);
 struct S0088b710x { int f0; int f4; };
 int FUN_0088b710x(S0088b710x *a) { int x = FUN_00849ab0x(a->f4); int y = FUN_00849ab0x(a->f0); return y * 4 ^ x; }
+#include <string.h>
+void __cdecl FUN_00896530x(void *a, char *b, int c);
+void FUN_00896700x(void *dst, char *src) { FUN_00896530x(dst, src, (int)strlen(src)); }
