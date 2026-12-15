@@ -282,3 +282,7 @@ int FUN_00869340x(int a, void *b, void *c);
 int FUN_00852660x(void *a, int b, int c);
 void FUN_00847160x(int a, int b, int c, void *d, int e);
 int FUN_00857640x(void *a1, void *a2, void *a3) { int r = FUN_00869340x(0, a2, a3); if (!r) { FUN_00847160x(5, 0x6b, 5, (void *)0xa30328, 0x130); return 0; } FUN_00852660x(a1, 0x1c, r); return 1; }
+int FUN_008693f0x(int a, void *b, void *c);
+int FUN_00852660x(void *a, int b, int c);
+void FUN_00847160x(int a, int b, int c, void *d, int e);
+int FUN_00857c10x(void *a1, void *a2, void *a3) { int r = FUN_008693f0x(0, a2, a3); if (!r) { FUN_00847160x(4, 0x93, 4, (void *)0xa304b8, 0x73); return 0; } FUN_00852660x(a1, 6, r); return 1; }
