@@ -68,3 +68,5 @@ struct C00631b10 { void FUN_00631800(); void *FUN_00631b10(int flags); };
 void *C00631b10::FUN_00631b10(int flags) { FUN_00631800(); if (flags & 1) FUN_00821090(this); return this; }
 struct C00637640 { void FUN_00637050(); void *FUN_00637640(int flags); };
 void *C00637640::FUN_00637640(int flags) { FUN_00637050(); if (flags & 1) FUN_005d4400(this); return this; }
+void __stdcall FUN_006a37b0(void *p, int n);
+void __stdcall FUN_00631880(void *p) { FUN_006a37b0(p, 6); }

@@ -110,3 +110,6 @@ int FUN_009468b0(S009468b0 *a, int *b) { T009468b0 *t = (T009468b0 *)a->f0; if (
 
 extern "C" { extern unsigned char d_009487f0[]; }
 int FUN_009487f0(char *s) { int i = 0; while (i < 8) { unsigned char c = (unsigned char)s[i]; if (c != d_009487f0[c]) return 0; i++; } return 1; }
+void FUN_0094ebc0(void *q, void *f);
+struct S0094c4e0 { char pad[0xc]; void *fc; };
+void FUN_0094c4e0(S0094c4e0 *p, void *q) { FUN_0094ebc0(q, p->fc); }
