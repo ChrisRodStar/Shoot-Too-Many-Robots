@@ -7528,6 +7528,25 @@
       "unit": "game/robots/RobotBehaviorAerialPatrol.cpp"
     },
     {
+      "address": "0x0052aab0",
+      "size": 36,
+      "symbol": "??_GRobotBehaviorAerialPatrol@@UAEPAXI@Z",
+      "source": "src/rebuild/game/robots/RobotBehaviorAerialPatrol.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/robots/RobotBehaviorAerialPatrol.cpp",
+      "relocations": {
+        "??_7RobotBehaviorAerialPatrol@@6B@": "0x009e1efc",
+        "??3@YAXPAX@Z": "0x00821090",
+        "?FUN_0055b650@RobotBehaviorAerialPatrol@@QAEXXZ": "0x0055b650"
+      }
+    },
+    {
       "address": "0x0052ad10",
       "size": 34,
       "symbol": "?vfunc_11@RobotBehaviorShooter@@UAEXXZ",

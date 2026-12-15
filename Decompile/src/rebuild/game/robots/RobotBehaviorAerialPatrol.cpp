@@ -20,3 +20,8 @@ void RobotBehaviorAerialPatrol::vfunc_19(float)
         vfunc_18();
     }
 }
+
+RobotBehaviorAerialPatrol::~RobotBehaviorAerialPatrol()
+{
+    FUN_0055b650();
+}
