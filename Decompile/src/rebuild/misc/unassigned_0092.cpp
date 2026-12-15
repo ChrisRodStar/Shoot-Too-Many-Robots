@@ -579,15 +579,202 @@ void Unassigned92TiAttrSet::Remove(Unassigned92TiAttrSet* removeMe)
     _wassert(g_assertExpr8F3820, g_assertFile8F4EE0, 0x6d8);
 }
 
-bool __cdecl FUN_008e8fb0(const Unassigned92Vec3* a, const Unassigned92Vec3* b, const Unassigned92Vec3* c)
+struct C008eca50 {
+    unsigned char pad_00[0x18];
+    int f18;
+};
+
+extern "C" C008eca50** _g_00c147d8;
+extern "C" int _g_00c147dc;
+extern const wchar_t g_assertExpr2_8ECA50[];
+
+void __cdecl FUN_008eca50(C008eca50* p)
 {
-    if (a->x == b->x) return false;
-    if (a->x > c->x) return false;
-    if (a->y == b->y) return false;
-    if (a->y > c->y) return false;
-    if (a->z == b->z) return false;
-    if (a->z > c->z) return false;
-    return true;
+    int idx = p->f18;
+    if (idx < 0 || idx >= _g_00c147dc) {
+        _wassert(g_assertExpr8F1EB0, g_assertFile8F1EB0, 0x58);
+    }
+    if (_g_00c147d8[idx] != p) {
+        _wassert(g_assertExpr2_8ECA50, g_assertFile8F1EB0, 0x989);
+    }
 }
+
+struct C008f2570 {
+    unsigned char pad_00[0x18];
+    int f18;
+    void FUN_008f2570();
+};
+
+extern const wchar_t g_assertExpr3_8F2570[];
+
+void C008f2570::FUN_008f2570()
+{
+    int idx = f18;
+    if (idx < 0 || idx >= _g_00c147dc) {
+        _wassert(g_assertExpr8F1EB0, g_assertFile8F1EB0, 0x58);
+    }
+    if (_g_00c147d8[idx] != (C008eca50*)this) {
+        _wassert(g_assertExpr3_8F2570, g_assertFile8F1EB0, 0x95a);
+    }
+    idx = f18;
+    if (idx < 0 || idx >= _g_00c147dc) {
+        _wassert(g_assertExpr8F1EB0, g_assertFile8F1EB0, 0x58);
+    }
+    _g_00c147d8[idx] = 0;
+}
+
+extern "C" __declspec(dllimport) void* __cdecl malloc(unsigned int n);
+extern const wchar_t g_assertExprA_8F2240[];
+extern const wchar_t g_assertExprB_8F2240[];
+extern const wchar_t g_assertExprC_8F2240[];
+
+struct C008f2240 {
+    int* f0;
+    int f4;
+    int f8;
+    void FUN_008f2240(int cap);
+};
+
+void C008f2240::FUN_008f2240(int cap)
+{
+    if (cap <= 0) {
+        _wassert(g_assertExprA_8F2240, g_assertFile8F1EB0, 0xa0);
+    }
+    if (cap < f4) {
+        _wassert(g_assertExprB_8F2240, g_assertFile8F1EB0, 0xa1);
+    }
+    int* old = f0;
+    f8 = cap;
+    f0 = (int*)malloc((unsigned int)(cap * 4));
+    if (!f0) {
+        _wassert(g_assertExprC_8F2240, g_assertFile8F1EB0, 0xa5);
+    }
+    for (int i = 0; i < f4; ++i) {
+        f0[i] = old[i];
+    }
+    if (old) {
+        free(old);
+    }
+}
+
+struct S008f2180 {
+    int f0;
+    int f4;
+    int f8;
+};
+
+struct C008f2180 {
+    S008f2180* f0;
+    int f4;
+    int f8;
+    void FUN_008f2180(int cap);
+};
+
+void C008f2180::FUN_008f2180(int cap)
+{
+    if (cap <= 0) {
+        _wassert(g_assertExprA_8F2240, g_assertFile8F1EB0, 0xa0);
+    }
+    if (cap < f4) {
+        _wassert(g_assertExprB_8F2240, g_assertFile8F1EB0, 0xa1);
+    }
+    S008f2180* old = f0;
+    f8 = cap;
+    f0 = (S008f2180*)malloc((unsigned int)(cap * 12));
+    if (!f0) {
+        _wassert(g_assertExprC_8F2240, g_assertFile8F1EB0, 0xa5);
+    }
+    for (int i = 0; i < f4; ++i) {
+        f0[i] = old[i];
+    }
+    if (old) {
+        free(old);
+    }
+}
+
+struct S008f22e0 {
+    int f0;
+    int f4;
+    int f8;
+    int fc;
+};
+
+struct C008f22e0 {
+    S008f22e0* f0;
+    int f4;
+    int f8;
+    void FUN_008f22e0(int cap);
+};
+
+void C008f22e0::FUN_008f22e0(int cap)
+{
+    if (cap <= 0) {
+        _wassert(g_assertExprA_8F2240, g_assertFile8F1EB0, 0xa0);
+    }
+    if (cap < f4) {
+        _wassert(g_assertExprB_8F2240, g_assertFile8F1EB0, 0xa1);
+    }
+    S008f22e0* old = f0;
+    f8 = cap;
+    f0 = (S008f22e0*)malloc((unsigned int)(cap * 16));
+    if (!f0) {
+        _wassert(g_assertExprC_8F2240, g_assertFile8F1EB0, 0xa5);
+    }
+    for (int i = 0; i < f4; ++i) {
+        f0[i] = old[i];
+    }
+    if (old) {
+        free(old);
+    }
+}
+
+extern const wchar_t g_assertExprD_8F2700[];
+
+struct C008f2700 {
+    int* f0;
+    int f4;
+    int f8;
+    int* FUN_008f2700(int v);
+};
+
+int* C008f2700::FUN_008f2700(int v)
+{
+    if (f4 > f8) {
+        _wassert(g_assertExprD_8F2700, g_assertFile8F1EB0, 0xc9);
+    }
+    if (f4 == f8) {
+        int newcap = f8 ? f8 * 2 : 16;
+        ((C008f2240*)this)->FUN_008f2240(newcap);
+    }
+    f0[f4] = v;
+    ++f4;
+    return &f0[f4 - 1];
+}
+
+struct C008f2600 {
+    S008f2180* f0;
+    int f4;
+    int f8;
+    S008f2180* FUN_008f2600(S008f2180 v);
+};
+
+S008f2180* C008f2600::FUN_008f2600(S008f2180 v)
+{
+    if (f4 > f8) {
+        _wassert(g_assertExprD_8F2700, g_assertFile8F1EB0, 0xc9);
+    }
+    if (f4 == f8) {
+        int newcap = f8 ? f8 * 2 : 16;
+        ((C008f2180*)this)->FUN_008f2180(newcap);
+    }
+    f0[f4] = v;
+    ++f4;
+    return &f0[f4 - 1];
+}
+
+
+
+
+
 
 

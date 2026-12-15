@@ -108,3 +108,6 @@ bool Unit0075State::FUN_0080a820() {
     field_0x08 -= (unsigned int)this;
     return true;
 }
+
+extern "C" { extern void* (__cdecl* _g_009cc404_fp)(void*); }
+void* FUN_00820b30(char* p) { if (p == 0) return 0; void* r = _g_009cc404_fp(p - *(int*)(p - 4)); return (char*)r - *(int*)(p - 4); }

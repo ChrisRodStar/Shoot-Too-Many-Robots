@@ -83,3 +83,16 @@ struct C007fe7a0 { char pad[0x38]; int f38; int f3c; void FUN_007fe7a0(); };
 void C007fe7a0::FUN_007fe7a0() { f38 = 0; f3c = 0; }
 struct C007fef20 { char pad[0x4]; int f4; char pad2[0x48 - 0x8]; int f48; int f4c; void FUN_007fef20(); };
 void C007fef20::FUN_007fef20() { f48 = 0; f4c = 0; f4 = 0; }
+
+struct C007efce0 { int f0; int f4; bool FUN_007efce0(); };
+bool C007efce0::FUN_007efce0() { f4 = 0; return 1; }
+struct E007ef720 { char pad[0xec]; int fec; };
+struct C007ef720 { char pad[0x50]; unsigned f50; char pad2[0x60 - 0x54]; E007ef720* f60; int FUN_007ef720(int i); };
+int C007ef720::FUN_007ef720(int i) { if (i < 0 || i >= (int)f50) return 0; return f60[i].fec; }
+
+struct S007f06e0 { float f0; float f4; float f8; float fc; };
+struct C007f06e0 { float f0; float f4; float f8; float fc; S007f06e0 FUN_007f06e0(); };
+S007f06e0 C007f06e0::FUN_007f06e0() { S007f06e0 r; r.f0 = f0; r.f4 = f4; r.f8 = f8; r.fc = fc; return r; }
+
+struct C007f7c90 { float f0; bool FUN_007f7c90(float a); };
+bool C007f7c90::FUN_007f7c90(float a) { return f0 < a; }
