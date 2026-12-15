@@ -130,3 +130,6 @@ struct S0094c650 { char pad[0xc]; void *fc; };
 void FUN_0094c650(S0094c650 *p, void *q) { FUN_00949700(q, p->fc); }
 void FUN_00943bb0x(void *a, void *b, int *c);
 void FUN_00943ce0x(void *a, void *b, int c) { FUN_00943bb0x(a, b, &c); }
+struct S0094d9f0x { unsigned char p[0x60]; void *f60; };
+void FUN_009576b0x(void *a, void *b);
+int FUN_0094d9f0x(S0094d9f0x *a, void *b) { FUN_009576b0x(b, a->f60); return 1; }
