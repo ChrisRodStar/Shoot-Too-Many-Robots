@@ -42,3 +42,7 @@ int C007329a0::FUN_007329a0() { if (f8) return f8->FUN_00748fb0(); return 0; }
 struct T007329b0 { int FUN_00748fd0(); };
 struct C007329b0 { unsigned char p[8]; T007329b0 *f8; int FUN_007329b0(); };
 int C007329b0::FUN_007329b0() { if (f8) return f8->FUN_00748fd0(); return 0; }
+extern short _g_00b03044;
+extern short _g_00b0302c;
+void __stdcall FUN_0072f800(short *o) { *o = _g_00b03044; }
+void __stdcall FUN_0072f820(short *o) { *o = _g_00b0302c; }

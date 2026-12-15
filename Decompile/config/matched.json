@@ -37321,6 +37321,40 @@
       }
     },
     {
+      "address": "0x0072f800",
+      "size": 17,
+      "symbol": "?FUN_0072f800@@YGXPAF@Z",
+      "source": "src/rebuild/misc/unassigned_0056.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0056.cpp",
+      "relocations": {
+        "?_g_00b03044@@3FA": "0x00b03044"
+      }
+    },
+    {
+      "address": "0x0072f820",
+      "size": 17,
+      "symbol": "?FUN_0072f820@@YGXPAF@Z",
+      "source": "src/rebuild/misc/unassigned_0056.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0056.cpp",
+      "relocations": {
+        "?_g_00b0302c@@3FA": "0x00b0302c"
+      }
+    },
+    {
       "address": "0x007325e0",
       "size": 6,
       "symbol": "?vfunc_01@OnlineComponent@@QAEXXZ",
