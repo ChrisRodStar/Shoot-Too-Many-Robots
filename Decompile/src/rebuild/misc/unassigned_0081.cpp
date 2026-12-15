@@ -262,3 +262,7 @@ struct Tx0085c4f0 { char pad[0x1c]; int (__cdecl *f1c)(Tx0085c4f0 *p); Dx0085c4f
 struct Sx0085c4f0 { char pad[0x4]; Tx0085c4f0 *f4; };
 int FUN_0085c4f0(void *a, void *b, void *c) { Tx0085c4f0 *t = ((Sx0085c4f0 *)c)->f4; t->f20->f0 = a; t->f20->f4 = b; return t->f1c(t); }
 void FUN_00859de0(S00859de0 *p) { if (p) { T00859de0 *t = p->f0; if (t->f2c) t->f2c(p); else if (t->f28) t->f28(p); FUN_0083f210(p, (void *)0x44); FUN_008459e0(p); } }
+void *FUN_0085e560x();
+int FUN_00871710x(void *a, void *b, void *c);
+int FUN_00852660x(void *a, int b, void *c);
+int FUN_008558f0x(void *a1, void **a2, void *a3) { void *p = FUN_0085e560x(); if (p) { if (FUN_00871710x(p, *a2, a3)) { FUN_00852660x(a1, 0x357, p); return 1; } } return 0; }
