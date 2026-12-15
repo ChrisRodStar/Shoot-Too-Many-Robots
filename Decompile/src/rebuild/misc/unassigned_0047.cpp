@@ -92,8 +92,3 @@ void C006b0490::FUN_006b0490(float x) { if (x == 1.0f) { f13f &= ~4; f13a = 20; 
 
 
 
-struct E_006b01b0 { unsigned int f0; int f4; int f8; unsigned char p[0x10]; int f1c; };
-struct Arr_006b01b0 { E_006b01b0** elems; unsigned int count; E_006b01b0* get(int i) { return this && (unsigned int)i < count && i >= 0 ? elems[i] : (E_006b01b0*)0; } };
-struct K_006b01b0 { unsigned char p[0x20]; int f20; };
-struct C006b01b0 { unsigned char p[0x24]; Arr_006b01b0 f24; unsigned char p2[0x113]; unsigned char f13f; void FUN_006b01b0(K_006b01b0*); };
-void C006b01b0::FUN_006b01b0(K_006b01b0* key) { Arr_006b01b0* arr = &f24; bool found = false; for (int i = 0; ; ++i) { E_006b01b0* e = arr->get(i); if (!e) { break; } int flag = (e->f0 >> 31) & 1; int v = flag ? e->f4 : e->f1c; if (v == key->f20) { found = true; if (flag) { e->f8 |= 0xffffff; } else { e->f8 = -1; } } else if (found) { break; } } f13f |= 1; }

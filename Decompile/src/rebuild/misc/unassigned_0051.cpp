@@ -74,3 +74,22 @@ struct C006f5b20 { char pad[0x560]; unsigned char f560; void FUN_006f5b20(unsign
 void C006f5b20::FUN_006f5b20(unsigned char v) { f560 = v; }
 struct C006f5a00 { char pad[0xe]; short f0e; short FUN_006f5a00(); };
 short C006f5a00::FUN_006f5a00() { return f0e; }
+
+struct C006f1750 { char pad[0x418]; int f418; int f41c; unsigned char f420; void FUN_006f1750(int a, int b, unsigned char c); };
+void C006f1750::FUN_006f1750(int a, int b, unsigned char c) { f418 = a; f41c = b; f420 = c; }
+
+struct S006f17e0 { int f0; int f4; int f8; int fc; int f10; };
+struct C006f17e0 { char pad[0x560]; int f560; int f564; int f568; int f56c; int f570; void FUN_006f17e0(S006f17e0 *o); };
+void C006f17e0::FUN_006f17e0(S006f17e0 *o) { o->f0 = f560; o->f4 = f564; o->f8 = f568; o->fc = f56c; o->f10 = f570; }
+
+struct U006f34b0 { void *f0; };
+struct T006f34b0 { char pad[0xc]; U006f34b0 *fc; };
+extern "C" { extern T006f34b0 *(__stdcall *g_006f34b0_fp)(void *); extern int (__stdcall *g_006f34b0_fp2)(void *); }
+int FUN_006f34b0(void *a) { T006f34b0 *t = g_006f34b0_fp(a); if (t) { U006f34b0 *u = t->fc; if (u) return g_006f34b0_fp2(u->f0); } return 0; }
+
+struct C006f5990 { char pad[0x5b8]; C006f3bc0 sub; char pad2[0x14]; void *f5d0; void *FUN_006f5990(); };
+void *C006f5990::FUN_006f5990() { C006f3bc0 *s = &sub; s->FUN_006f3bc0(); void *r = f5d0; ((C006f3bd0 *)s)->FUN_006f3bd0(); return r; }
+
+struct S006f5d00 { int f0; int f4; int f8; int fc; };
+struct C006f5d00 { char pad[0x448]; int f448; int f44c; int f450; int f454; void FUN_006f5d00(S006f5d00 *o); };
+void C006f5d00::FUN_006f5d00(S006f5d00 *o) { S006f5d00 *p = o; p->f0 = f448; p->f4 = f44c; p->f8 = f450; p->fc = f454; }

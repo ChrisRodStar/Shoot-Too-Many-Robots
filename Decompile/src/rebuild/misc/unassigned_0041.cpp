@@ -50,3 +50,26 @@ struct C00663230 { char pad[0x16]; unsigned short flags; int FUN_00663230(); };
 int C00663230::FUN_00663230() { unsigned short v = flags; if ((v >> 7) & 1) { if (v & 0x8000) return 1; } return 0; }
 struct C006631b0 { char pad[0x20]; int f20; char pad2[6]; unsigned short f2a; void FUN_006631b0(unsigned char b); };
 void C006631b0::FUN_006631b0(unsigned char b) { f20 = (b << 24) | (f20 & 0xffffff); f2a |= 0x400; }
+
+extern "C" { extern double d_0065adf0; extern double d_0065af70; }
+struct C0065adf0 { char pad[0x121]; unsigned char f121; float FUN_0065adf0(); };
+float C0065adf0::FUN_0065adf0() { return f121 * d_0065adf0; }
+struct C0065af70 { char pad[0x128]; short f128; float FUN_0065af70(); };
+float C0065af70::FUN_0065af70() { return f128 / d_0065af70; }
+struct C0065aef0 { char pad[0x123]; unsigned char f123; void FUN_0065aef0(bool b); };
+void C0065aef0::FUN_0065aef0(bool b) { if (b) f123 |= 0x40; else f123 &= ~0x40; }
+struct C0065b020 { char pad[0xdc]; unsigned short fdc; void FUN_0065b020(bool b); };
+void C0065b020::FUN_0065b020(bool b) { if (b) fdc |= 0x10; else fdc &= ~0x10; }
+struct C0065b3b0 { char pad[0xdc]; unsigned short fdc; void FUN_0065b3b0(); };
+void C0065b3b0::FUN_0065b3b0() { fdc |= 0x2000; }
+
+struct C0065b050 { char pad[0xdc]; unsigned short fdc; void FUN_0065b050(bool b); };
+void C0065b050::FUN_0065b050(bool b) { if (b) fdc |= 0x20; else fdc &= ~0x20; }
+struct C0065b080 { char pad[0xdc]; unsigned short fdc; void FUN_0065b080(bool b); };
+void C0065b080::FUN_0065b080(bool b) { if (b) fdc |= 0x8; else fdc &= ~0x8; }
+struct C0065b0b0 { char pad[0xdc]; unsigned short fdc; void FUN_0065b0b0(bool b); };
+void C0065b0b0::FUN_0065b0b0(bool b) { if (b) fdc |= 0x100; else fdc &= ~0x100; }
+struct C0065b0e0 { char pad[0xdc]; unsigned short fdc; void FUN_0065b0e0(bool b); };
+void C0065b0e0::FUN_0065b0e0(bool b) { if (b) fdc |= 0x200; else fdc &= ~0x200; }
+struct C0065b140 { char pad[0xdc]; unsigned short fdc; void FUN_0065b140(bool b); };
+void C0065b140::FUN_0065b140(bool b) { if (b) fdc |= 0x800; else fdc &= ~0x800; }
