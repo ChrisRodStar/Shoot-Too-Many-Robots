@@ -368,3 +368,12 @@ struct SA008b3030x { char _p0[0x10]; float f10; float f14; float f18; float f1c;
 struct SB008b3030x { void h(SA008b3030x *a, S008b3030x *b); };
 struct S008b3030x { char _p0[8]; int f8; char _p1[0x14 - 0xc]; float f14; float f18; float f1c; float f20; float f24; float f28; float f2c; float f30; float f34; float f38; float f3c; float f40; float f44; float f48; float f4c; float f50; float f54; float f58; float f5c; float f60; float f64; int f68; int f6c; void go(SA008b3030x *a, SB008b3030x *b); };
 void S008b3030x::go(SA008b3030x *a, SB008b3030x *b) { a->f6c = f8; a->f10 = f14; a->f14 = f18; a->f18 = f1c; a->f1c = f20; a->f20 = f24; a->f24 = f28; a->f28 = f2c; a->f2c = f30; a->f30 = f34; a->f34 = f38; a->f38 = f3c; a->f3c = f40; a->f40 = f44; a->f44 = f48; a->f48 = f4c; a->f4c = f50; a->f50 = f54; a->f54 = f58; a->f58 = f5c; a->f5c = f60; a->f60 = f64; a->f64 = f68; a->f70 = f6c; b->h(a, this); }
+
+void *FUN_00820e70(unsigned int);
+void *FUN_0083e29e(void *, void *, unsigned int);
+struct S008a8840x { void *f0; unsigned char *f4; unsigned int f8; unsigned int fc; char _pad10[0x211-0x10]; unsigned char f211; int f(void *a, unsigned int b); };
+int S008a8840x::f(void *a, unsigned int b) {
+if (fc + b >= f8 && f211) { unsigned int nc = f8 + 2000000; if (b > nc) nc = b + 2000000; unsigned char *nb = (unsigned char *)FUN_00820e70(nc); FUN_0083e29e(nb, f4, fc); FUN_00821090(f4); f4 = nb; f8 = nc; }
+if (fc + b <= f8) { FUN_0083e29e(f4 + fc, a, b); fc += b; return 1; }
+return 0;
+}
