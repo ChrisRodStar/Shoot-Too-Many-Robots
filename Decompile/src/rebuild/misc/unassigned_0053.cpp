@@ -149,3 +149,5 @@ void C00715420::FUN_00715420() { f0 = 0x9ff4b4; _g_00af2618 = 0; f4->v2(); V0071
 
 
 
+struct C007152f0 { int f0; V007152f0 *f4; unsigned char f8; unsigned char f9; int fC; int f10; int f14; C007152f0 *FUN_007152f0(V007152f0 *a); };
+C007152f0 *C007152f0::FUN_007152f0(V007152f0 *a) { f0 = 0x9ff4b4; f4 = a; f8 = 0; f9 = 0; fC = 0; f10 = 0; f14 = 0; a->v1(); _g_00af2618 = this; return this; }
