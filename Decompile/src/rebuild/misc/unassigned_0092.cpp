@@ -344,7 +344,7 @@ void Unassigned92TiCopy::CopyTo(Unassigned92TiCopy* target) const
 
 class Unassigned92PhysXSDK {
 public:
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual bool v03(int a, int b);
     virtual void v04();
     virtual bool v05(int a, int b);
     virtual bool v06(int a, int b);
@@ -444,6 +444,17 @@ bool __cdecl FUN_008e5f00(int a, int b)
         }
     }
     return g_physxSdk->v08(a, b);
+}
+
+bool __cdecl FUN_008e5f80()
+{
+    if (!g_physxSdk) {
+        g_physxSdk = NxCreatePhysicsSDK(0x2080400);
+        if (!g_physxSdk) {
+            return false;
+        }
+    }
+    return g_physxSdk->v03(0, 0);
 }
 
 bool __cdecl FUN_008e5f40(int a, int b)
@@ -791,6 +802,37 @@ S008f22e0* C008f2680::FUN_008f2680(S008f22e0 v)
     f0[f4] = v;
     ++f4;
     return &f0[f4 - 1];
+}
+
+struct S008f3880Rep {
+    unsigned int size;
+    unsigned int cap;
+    char str[1];
+};
+
+struct C008f3880Str {
+    S008f3880Rep* f0;
+};
+
+struct C008f3880 {
+    unsigned char pad_00[0x14];
+    S008f3880Rep* f14;
+    unsigned char pad_18[0x08];
+    C008f3880* f20;
+    C008f3880* FUN_008f3880(C008f3880Str* target);
+};
+
+C008f3880* C008f3880::FUN_008f3880(C008f3880Str* target)
+{
+    S008f3880Rep* trep = target->f0;
+    C008f3880* node;
+    for (node = f20; node != this; node = node->f20) {
+        S008f3880Rep* r = node->f14;
+        if (r->size == trep->size && strcmp(r->str, trep->str) == 0) {
+            return node;
+        }
+    }
+    return 0;
 }
 
 
