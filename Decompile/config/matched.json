@@ -78603,6 +78603,20 @@
       "unit": "render/FxParticleEmitter.cpp"
     },
     {
+      "address": "0x0089e840",
+      "size": 47,
+      "symbol": "?FUN_0089e840@C0089e840@@QAEXXZ",
+      "source": "src/rebuild/misc/unassigned_0087.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0087.cpp"
+    },
+    {
       "address": "0x0089e870",
       "size": 12,
       "symbol": "?vfunc_06@FxParticleEmitter@@QAEXXZ",
