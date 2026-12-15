@@ -180,3 +180,5 @@ void C005eb1b0::FUN_005eb1b0(void *q) { ((B005eb1b0*)q)->FUN_00625f10((char*)thi
 struct B005e4bf0 { void FUN_0063b050(void *a, int b, int c); };
 struct C005e4bf0 { char pad[4]; B005e4bf0 *f4; void FUN_005e4bf0(void *a); };
 void C005e4bf0::FUN_005e4bf0(void *a) { f4->FUN_0063b050(a, 0, 1); }
+struct C005e4a60 { int f0; int f4; int f8; char pad[4]; int f10; int f14; int f18; C005e4a60 *FUN_005e4a60(); };
+C005e4a60 *C005e4a60::FUN_005e4a60() { f0 = 0x9f23b4; f4 = 0; f8 = 0; f10 = 0; f14 = 0; f18 = 0; return this; }
