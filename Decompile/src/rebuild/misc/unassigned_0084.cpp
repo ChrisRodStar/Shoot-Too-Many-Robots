@@ -102,3 +102,5 @@ struct S0087ac20x { unsigned char p[0xc]; int f0c; };
 int FUN_0087ac20x(S0087ac20x *a) { return FUN_0088bbe0x(a->f0c); }
 int FUN_00858900x(void *a, void *b);
 int FUN_0087bd60x(void *a, void *b, void *c) { return FUN_00858900x(a, c); }
+struct S0087a8d0x { unsigned char p[4]; int f4; };
+int FUN_0087a8d0x(S0087a8d0x *a) { if (!a) return 0; return a->f4 > 0; }
