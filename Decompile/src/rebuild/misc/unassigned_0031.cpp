@@ -70,7 +70,7 @@ struct V005eb070 { virtual int v0(); virtual int v1(); virtual int v2(); virtual
 struct C005eb070 : V005eb070 { int FUN_005eb070(); };
 int C005eb070::FUN_005eb070() { return v25(); }
 struct C005ead40 { char pad[0x964]; void *FUN_005ead40(unsigned int i); };
-void *C005ead40::FUN_005ead40(unsigned int i) { return i < 4 ? (char *)this + 0x964 + i * 36 : 0; }
+void *C005ead40::FUN_005ead40(unsigned int i) { if (i >= 4) return 0; return (char *)this + 0x964 + i * 36; }
 
 struct C005eac40 { char pad[0x9c]; unsigned int flags; void FUN_005eac40(bool b); };
 void C005eac40::FUN_005eac40(bool b) { if (b) flags |= 0x4; else flags &= ~0x4; }
