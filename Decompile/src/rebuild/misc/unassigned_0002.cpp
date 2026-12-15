@@ -117,3 +117,13 @@ struct L004297a0 { int f0; bool FUN_00714d30(); };
 struct T004297a0 { void FUN_0049f910(); };
 struct C004297a0 { char pad[0x2ec]; T004297a0** f2ec; void FUN_004297a0(); };
 void C004297a0::FUN_004297a0() { L004297a0 t; t.f0 = 0; do { if (t.FUN_00714d30()) f2ec[t.f0]->FUN_0049f910(); t.f0++; } while (t.f0 != 4); }
+struct T00429320x { char pad[0x38]; unsigned char f38; void FUN_00516d80(int v); };
+struct C00429320x { char pad[0x314]; T00429320x* f314; void FUN_00429320(int v); };
+void C00429320x::FUN_00429320(int v) { if (f314 && f314->f38 == 0) f314->FUN_00516d80(v); }
+struct T00429130x { char pad[0x20]; unsigned char f20; unsigned char f21; void FUN_004c1220(); };
+struct C00429130x { char pad[0x310]; T00429130x* f310; void FUN_00429130(); };
+void C00429130x::FUN_00429130() { if (f310 && f310->f20 == 0 && f310->f21 != 0) f310->FUN_004c1220(); }
+bool FUN_00427b50(float a, float b) { a = (float)fabs(a); return a < b; }
+void FUN_0082f5d0(void* a, void* b, void* o);
+struct C00428010x { void* FUN_00428010(void* o, void* b); };
+void* C00428010x::FUN_00428010(void* o, void* b) { __declspec(align(16)) float tmp[3]; tmp[0] = 0; FUN_0082f5d0(this, b, o); return o; }

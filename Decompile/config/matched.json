@@ -937,6 +937,20 @@
       }
     },
     {
+      "address": "0x00427b50",
+      "size": 36,
+      "symbol": "?FUN_00427b50@@YA_NMM@Z",
+      "source": "src/rebuild/misc/unassigned_0002.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0002.cpp"
+    },
+    {
       "address": "0x00427b80",
       "size": 48,
       "symbol": "?FUN_00427b80@@YA_NMMM@Z",
@@ -982,6 +996,20 @@
       "address": "0x00427f60",
       "size": 61,
       "symbol": "??4C00427f60@@QAEAAU0@PAM@Z",
+      "source": "src/rebuild/misc/unassigned_0002.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0002.cpp"
+    },
+    {
+      "address": "0x00428010",
+      "size": 36,
+      "symbol": "?FUN_00428010@C00428010x@@QAEPAXPAX0@Z",
       "source": "src/rebuild/misc/unassigned_0002.cpp",
       "kind": "function",
       "flags": [
@@ -1396,6 +1424,20 @@
       }
     },
     {
+      "address": "0x00429130",
+      "size": 28,
+      "symbol": "?FUN_00429130@C00429130x@@QAEXXZ",
+      "source": "src/rebuild/misc/unassigned_0002.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0002.cpp"
+    },
+    {
       "address": "0x00429150",
       "size": 16,
       "symbol": "?FUN_00429150@C00429150@@QAEXXZ",
@@ -1464,6 +1506,20 @@
       "address": "0x004291c0",
       "size": 25,
       "symbol": "?FUN_004291c0@C004291c0@@QAE_NXZ",
+      "source": "src/rebuild/misc/unassigned_0002.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0002.cpp"
+    },
+    {
+      "address": "0x00429320",
+      "size": 24,
+      "symbol": "?FUN_00429320@C00429320x@@QAEXH@Z",
       "source": "src/rebuild/misc/unassigned_0002.cpp",
       "kind": "function",
       "flags": [
