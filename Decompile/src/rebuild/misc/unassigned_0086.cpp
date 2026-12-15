@@ -237,3 +237,39 @@ int __cdecl FUN_00845bb0x(void *a, void *b);
 void *__cdecl FUN_00849be0x(void *a, void *b);
 void __cdecl FUN_00845da0x(void *a, void *b);
 int FUN_0088b5d0x(Sa0088b5d0x *a, Sb0088b5d0x *b, Sc0088b5d0x *c) { void *f8 = b->f8; c->f0 = b->f0; if (!FUN_00845bb0x(f8, c)) return 0; Sr0088b5d0x *r = (Sr0088b5d0x *)FUN_00849be0x(a->f8, c); if (r) { FUN_00845da0x(f8, r); FUN_008459e0x(r->f4); FUN_008459e0x(r->f8); FUN_008459e0x(r); } return 1; }
+int __cdecl FUN_0084e330x(void *a, void *b);
+struct S0088c970x { unsigned char p[0x9c]; int f9c; };
+int FUN_0088c970x(S0088c970x *dst, S0088c970x *src) { if (!FUN_0084e330x((char *)dst + 0x48, (char *)src + 0x48)) return 0; if (!FUN_0084e330x((char *)dst + 0x74, (char *)src + 0x74)) return 0; if (!FUN_0084e330x((char *)dst + 0x88, (char *)src + 0x88)) return 0; dst->f9c = src->f9c; return 1; }
+int __cdecl FUN_00845c50x(void *a);
+void *__cdecl FUN_00845c60x(void *a, int b);
+int __cdecl FUN_0084d870x(void *a, void *b);
+struct J00893210x { unsigned char p[4]; void *f4; };
+struct I00893210x { J00893210x *f0; int f4; };
+struct S00893210x { unsigned char p[4]; void *f4; };
+I00893210x *FUN_00893210x(S00893210x *a, int key, void *val) { for (int i = 0; i < FUN_00845c50x(a->f4); ++i) { I00893210x *it = (I00893210x *)FUN_00845c60x(a->f4, i); if (it->f4 == key) { if (FUN_0084d870x(it->f0->f4, val) == 0) return it; } } return 0; }
+void __cdecl FUN_0084b050x(int a, void *b, void *c);
+int __cdecl FUN_00898400x();
+extern "C" int _g_00c11598;
+struct S00898390x { int f0; int f4; int f8; void *fc; int f10; int f14; };
+S00898390x *FUN_00898390x() { S00898390x *s = (S00898390x *)FUN_00845840x(0x18, (void *)0xa3e4b4, 0x50); if (!s) { FUN_00847160x(0x28, 0x68, 0x41, (void *)0xa3e4b4, 0x53); return 0; } if (!_g_00c11598) _g_00c11598 = FUN_00898400x(); s->f0 = _g_00c11598; s->f4 = 0; s->f8 = 0; s->f14 = 0; FUN_0084b050x(0xb, s, (char *)s + 0xc); return s; }
+int __cdecl FUN_00845c50x(void *a);
+void *__cdecl FUN_00845c60x(void *a, int b);
+void __cdecl FUN_00845c20x(void *a);
+struct I0088b820x { unsigned char p[4]; void *f4; void *f8; };
+struct S0088b820x { void *f0; int f4; void *f8; };
+void FUN_0088b820x(S0088b820x *a) { if (a->f4) return; void *coll = a->f8; int i = FUN_00845c50x(coll) - 1; if (i >= 0) { do { I0088b820x *it = (I0088b820x *)FUN_00845c60x(coll, i); FUN_008459e0x(it->f8); FUN_008459e0x(it->f4); FUN_008459e0x(it); --i; } while (i >= 0); } if (coll) FUN_00845c20x(coll); FUN_008459e0x(a->f0); FUN_008459e0x(a); }
+extern "C" {
+extern int _g_00c115a0;
+extern int _g_00c115ac;
+extern int _g_00c115a8;
+extern int (__cdecl *g_008984d0_fa)(void *a, void *b);
+extern int (__cdecl *g_008984d0_fb)();
+}
+void __cdecl FUN_00843990x(int a, int b, void *c, int d);
+int FUN_008984d0x() { FUN_00843990x(9, 0x1f, (void *)0xa3e518, 0x1de); int (__cdecl *fa)(void *a, void *b) = g_008984d0_fa; _g_00c115a0 = 1; _g_00c115ac = fa((void *)0xa3e514, (void *)0x9f4678); int (__cdecl *fb)() = g_008984d0_fb; if (!_g_00c115ac) _g_00c115ac = fb(); _g_00c115a8 = fa((void *)0xa3e514, (void *)0x9f4680); if (!_g_00c115a8) _g_00c115a8 = fb() + 0x40; return 1; }
+extern "C" int _t_00b0eab8[];
+struct K0089a3b0x { short f0; short f2; unsigned short f4; int FUN_00410950x(); };
+struct N0089a3b0x { short f0; short f2; unsigned short f4; unsigned char p[2]; N0089a3b0x *f8; };
+struct R0089a3b0x { N0089a3b0x *f0; void *f4; };
+struct C0089a3b0x { N0089a3b0x **f0; unsigned char p[12]; int f10; R0089a3b0x *FUN_0089a3b0x(R0089a3b0x *out, K0089a3b0x *key); };
+R0089a3b0x *C0089a3b0x::FUN_0089a3b0x(R0089a3b0x *out, K0089a3b0x *key) { unsigned int h = (unsigned int)key->FUN_00410950x(); unsigned short bx = key->f4; h -= 0x61c88647; unsigned int x = (unsigned int)_t_00b0eab8[bx * 4] + (h << 6) + (h >> 2) - 0x61c88647; x ^= h; unsigned int idx = x % (unsigned int)f10; N0089a3b0x *node = f0[idx]; if (node) { while (node && (key->f0 != node->f0 || key->f2 != node->f2 || bx != node->f4)) node = node->f8; } out->f4 = this; out->f0 = node; return out; }
