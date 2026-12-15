@@ -74,3 +74,5 @@ int FUN_0094de30() { return 10848196; }
 int FUN_0094de40() { return 10848248; }
 int FUN_0094de50() { return 10848352; }
 int FUN_0094de60() { return 10848404; }
+extern "C" { extern void (*g_00947d32_fp)(); }
+void FUN_00947d32() { g_00947d32_fp(); }

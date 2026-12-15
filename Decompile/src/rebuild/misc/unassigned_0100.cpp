@@ -11,3 +11,5 @@ int FUN_009743d0() { return 11354908; }
 int FUN_00974a50() { return 11354948; }
 int FUN_00974a60() { return 10887784; }
 int FUN_00974aa0() { return 11354980; }
+extern "C" { extern void (*g_009743c8_fp)(); }
+void FUN_009743c8() { g_009743c8_fp(); }

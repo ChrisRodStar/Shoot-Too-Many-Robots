@@ -18,3 +18,5 @@ void S_0078e980::set(unsigned char x) { v = x; }
 struct I_0078e930 { unsigned char p[28]; int v; };
 struct G2_0078e930 { unsigned char p[28]; I_0078e930 *ptr; int get(); };
 int G2_0078e930::get() { return ptr->v; }
+extern "C" { extern void (*g_0078dc20_fp)(); }
+void FUN_0078dc20() { g_0078dc20_fp(); }

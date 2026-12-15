@@ -87,3 +87,5 @@ void* __cdecl FUN_007c16d0(unsigned short id)
     }
     return result;
 }
+extern "C" { extern void (*g_007c1be0_fp)(); }
+void FUN_007c1be0() { g_007c1be0_fp(); }
