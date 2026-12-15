@@ -55,3 +55,13 @@ void *C0060bb90::vfunc_00(int flags) { f0 = (void *)vt1_0060bb90; f10 = (void *)
 extern "C" { extern char vt1_0060d9c0[]; extern char vt2_0060d9c0[]; }
 struct C0060d9c0 { void *f0; char pad[0xc]; void *f10; void FUN_0060c360(); void *vfunc_00(int flags); };
 void *C0060d9c0::vfunc_00(int flags) { f0 = (void *)vt1_0060d9c0; f10 = (void *)vt2_0060d9c0; FUN_0060c360(); if (flags & 1) FUN_005d4400(this); return this; }
+struct S0060d910 { char pad[0x18]; void *f18; };
+void *__stdcall FUN_0060d910(S0060d910 *p, void *q) { return p->f18; }
+struct C00610500 { char pad[0xb4]; void *fb4; void FUN_005ec180(void *p); void FUN_00610500(); };
+void C00610500::FUN_00610500() { FUN_005ec180(fb4); }
+extern "C" { extern char v_0060a970[]; }
+struct C0060a970 { void *f0; void *f4; void *FUN_0060a970(); };
+void *C0060a970::FUN_0060a970() { f0 = (void *)v_0060a970; f4 = 0; return this; }
+struct B0060f6d0 { void FUN_00626e10(); };
+struct C0060f6d0 { char pad[0xb4]; B0060f6d0 *fb4; void FUN_0060f6d0(); };
+void C0060f6d0::FUN_0060f6d0() { fb4->FUN_00626e10(); }

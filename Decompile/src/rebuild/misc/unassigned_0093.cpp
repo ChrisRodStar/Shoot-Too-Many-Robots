@@ -91,3 +91,5 @@ void C008fe6e0::FUN_008fe6e0() { *(void **)this = (void *)v_008fe6e0; FUN_5d4a60
 extern "C" { extern char v_008fa9a0[]; }
 struct C008fa9a0 { void FUN_00723000(); void *FUN_008fa9a0(); };
 void *C008fa9a0::FUN_008fa9a0() { FUN_00723000(); *(void **)this = (void *)v_008fa9a0; return this; }
+struct C008f9e50 { char pad[0x2c]; void *f2c; void FUN_0075b380(void *p); void FUN_008f9e50(); };
+void C008f9e50::FUN_008f9e50() { FUN_0075b380(f2c); }
