@@ -173,3 +173,43 @@ extern "C" { extern G_009b6470 g_009b8ff0; extern char d_009b8ff0_a[]; extern ch
 void FUN_009b8ff0() { g_009b8ff0.FUN_00821270(d_009b8ff0_a); FUN_0083de15(d_009b8ff0_b); }
 extern "C" { extern G_009b6470 g_009b9010; extern char d_009b9010_a[]; extern char d_009b9010_b[]; }
 void FUN_009b9010() { g_009b9010.FUN_00821270(d_009b9010_a); FUN_0083de15(d_009b9010_b); }
+extern "C" { extern G_009b6470 g_009b9030; extern char d_009b9030_a[]; extern char d_009b9030_b[]; }
+void FUN_009b9030() { g_009b9030.FUN_00821270(d_009b9030_a); FUN_0083de15(d_009b9030_b); }
+extern "C" { extern G_009b6470 g_009b9050; extern char d_009b9050_a[]; extern char d_009b9050_b[]; }
+void FUN_009b9050() { g_009b9050.FUN_00821270(d_009b9050_a); FUN_0083de15(d_009b9050_b); }
+extern "C" { extern G_009b6470 g_009b9070; extern char d_009b9070_a[]; extern char d_009b9070_b[]; }
+void FUN_009b9070() { g_009b9070.FUN_00821270(d_009b9070_a); FUN_0083de15(d_009b9070_b); }
+extern "C" { extern G_009b6470 g_009b9110; extern char d_009b9110_a[]; extern char d_009b9110_b[]; }
+void FUN_009b9110() { g_009b9110.FUN_00821270(d_009b9110_a); FUN_0083de15(d_009b9110_b); }
+extern "C" { extern G_009b6470 g_009b9130; extern char d_009b9130_a[]; extern char d_009b9130_b[]; }
+void FUN_009b9130() { g_009b9130.FUN_00821270(d_009b9130_a); FUN_0083de15(d_009b9130_b); }
+extern "C" { extern G_009b6470 g_009b9150; extern char d_009b9150_a[]; extern char d_009b9150_b[]; }
+void FUN_009b9150() { g_009b9150.FUN_00821270(d_009b9150_a); FUN_0083de15(d_009b9150_b); }
+extern "C" { extern G_009b6470 g_009b9170; extern char d_009b9170_a[]; extern char d_009b9170_b[]; }
+void FUN_009b9170() { g_009b9170.FUN_00821270(d_009b9170_a); FUN_0083de15(d_009b9170_b); }
+extern "C" { extern G_009b6470 g_009b9190; extern char d_009b9190_a[]; extern char d_009b9190_b[]; }
+void FUN_009b9190() { g_009b9190.FUN_00821270(d_009b9190_a); FUN_0083de15(d_009b9190_b); }
+extern "C" { extern G_009b6470 g_009b91b0; extern char d_009b91b0_a[]; extern char d_009b91b0_b[]; }
+void FUN_009b91b0() { g_009b91b0.FUN_00821270(d_009b91b0_a); FUN_0083de15(d_009b91b0_b); }
+extern "C" { extern G_009b64d0 g_009b9090; }
+void FUN_009b9090() { g_009b9090.FUN_006ed200(); }
+extern "C" { extern G_009b64d0 g_009b91d0; }
+void FUN_009b91d0() { g_009b91d0.FUN_006ed200(); }
+extern "C" { extern V5_009b64e0 g_009b90a0_s; extern V5_009b64e0 g_009b90a0_d; }
+void FUN_009b90a0() { g_009b90a0_d = g_009b90a0_s; }
+extern "C" { extern V4_009b6520 g_009b90e0_s; extern V4_009b6520 g_009b90e0_d; }
+void FUN_009b90e0() { g_009b90e0_d = g_009b90e0_s; }
+extern "C" { extern G_009b6470 g_009b9250; extern char d_009b9250_a[]; extern char d_009b9250_b[]; }
+void FUN_009b9250() { g_009b9250.FUN_00821270(d_009b9250_a); FUN_0083de15(d_009b9250_b); }
+extern "C" { extern G_009b6470 g_009b9270; extern char d_009b9270_a[]; extern char d_009b9270_b[]; }
+void FUN_009b9270() { g_009b9270.FUN_00821270(d_009b9270_a); FUN_0083de15(d_009b9270_b); }
+extern "C" { extern G_009b6470 g_009b9290; extern char d_009b9290_a[]; extern char d_009b9290_b[]; }
+void FUN_009b9290() { g_009b9290.FUN_00821270(d_009b9290_a); FUN_0083de15(d_009b9290_b); }
+extern "C" { extern G_009b6470 g_009b92b0; extern char d_009b92b0_a[]; extern char d_009b92b0_b[]; }
+void FUN_009b92b0() { g_009b92b0.FUN_00821270(d_009b92b0_a); FUN_0083de15(d_009b92b0_b); }
+extern "C" { extern V5_009b64e0 g_009b91e0_s; extern V5_009b64e0 g_009b91e0_d; }
+void FUN_009b91e0() { g_009b91e0_d = g_009b91e0_s; }
+extern "C" { extern V4_009b6520 g_009b9220_s; extern V4_009b6520 g_009b9220_d; }
+void FUN_009b9220() { g_009b9220_d = g_009b9220_s; }
+extern "C" { extern G_009b64d0 g_009b92d0; }
+void FUN_009b92d0() { g_009b92d0.FUN_006ed200(); }
