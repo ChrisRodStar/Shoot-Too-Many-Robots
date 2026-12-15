@@ -204,3 +204,5 @@ void C005e4bc0::FUN_005e4bc0(int a, int b, int c) { f18 -= b; f4->f0->v2(a, b, c
 __int64 __stdcall FUN_005e5220(int a, int b, int c) { return -1; }
 struct C005eb6f0 { virtual void pad0(); virtual void pad1(); virtual void pad2(); virtual void pad3(); virtual void pad4(); virtual void pad5(); virtual void pad6(); virtual void pad7(); virtual void pad8(); virtual void pad9(); virtual void pad10(); virtual void pad11(); virtual void pad12(); virtual void pad13(); virtual void pad14(); virtual void pad15(); virtual void pad16(); virtual void pad17(); virtual char *v18(); void *FUN_005eb6f0(); };
 void *C005eb6f0::FUN_005eb6f0() { char *r = v18(); *(unsigned int *)(r + 0xab4) |= 0x400; return r + 0xab4; }
+struct C005e8b90 { unsigned char f0; void FUN_005e83c0(); void FUN_005e8b90(); };
+void C005e8b90::FUN_005e8b90() { unsigned char t = f0; if (t != 8 && t >= 5 && t != 6 && t != 9) FUN_005e83c0(); }
