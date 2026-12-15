@@ -170,8 +170,3 @@ void C0083b480::FUN_0083b480() { *(void **)this = (void *)v_0083b480; }
 extern "C" { extern char v_0083cf90[]; }
 struct C0083cf90 { void FUN_0083cf90(); };
 void C0083cf90::FUN_0083cf90() { *(void **)this = (void *)v_0083cf90; }
-void FUN_0083e29e();
-void FUN_0083e29e();
-void FUN_0083c150() { FUN_0083e29e(); }
-void FUN_0083e29e();
-void FUN_0083c160() { FUN_0083e29e(); }
