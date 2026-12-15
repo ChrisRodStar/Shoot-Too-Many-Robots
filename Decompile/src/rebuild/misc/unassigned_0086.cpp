@@ -151,3 +151,7 @@ struct S0088cec0x { unsigned char p[0x40]; int f40; };
 void FUN_0088cec0x(S0088cec0x *a) { FUN_0084e0e0x((char *)a + 4); FUN_0084e0e0x((char *)a + 0x18); FUN_0084e0e0x((char *)a + 0x2c); a->f40 = 0; }
 void __cdecl FUN_0084e180x(void *a);
 int FUN_0088ce80x(S0088cec0x *a) { FUN_0084e180x((char *)a + 4); FUN_0084e180x((char *)a + 0x18); FUN_0084e180x((char *)a + 0x2c); a->f40 = 0; return 1; }
+void *__cdecl FUN_00866da0x(void *a, void *b, void *c, int d);
+void __cdecl FUN_00897c90x(void *a, void *b);
+struct S00897d50x { void *f0; void *f4; };
+void FUN_00897d50x(S00897d50x *a, void *b, void *c) { FUN_00897c90x(a->f0, FUN_00866da0x(b, c, a->f4, 1)); }
