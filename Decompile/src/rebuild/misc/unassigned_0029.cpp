@@ -25,3 +25,10 @@ struct C005d6490 { void FUN_005d5c80(); void *FUN_005d6490(int flags); };
 void *C005d6490::FUN_005d6490(int flags) { FUN_005d5c80(); if (flags & 1) FUN_005d4400(this); return this; }
 void FUN_005d5c80();
 void __stdcall FUN_005d4400(void *p);
+struct T005d67c0 { void *f0; };
+struct C005d67c0 { T005d67c0 *f0; void *FUN_005d67c0(); };
+void *C005d67c0::FUN_005d67c0() { if (!f0) return 0; return f0->f0; }
+struct C005d8e10 { char pad[8]; int f8; void FUN_005e7290(); void FUN_005d8e10(); };
+void C005d8e10::FUN_005d8e10() { if (--f8 == 0) FUN_005e7290(); }
+struct C005d8f20 { unsigned char f0; void FUN_005e83c0(); void FUN_005d8f20(); };
+void C005d8f20::FUN_005d8f20() { FUN_005e83c0(); f0 = 0; }
