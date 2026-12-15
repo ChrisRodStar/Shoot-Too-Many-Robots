@@ -83568,6 +83568,23 @@
       }
     },
     {
+      "address": "0x008f6350",
+      "size": 52,
+      "symbol": "??0C008f6350x@@QAE@XZ",
+      "source": "src/rebuild/misc/unassigned_0092.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0092.cpp",
+      "relocations": {
+        "?V008f6350x@@3PAPAXA": "0x00a48f84"
+      }
+    },
+    {
       "address": "0x008f6390",
       "size": 36,
       "symbol": "??_GC008f6390@@UAEPAXI@Z",
