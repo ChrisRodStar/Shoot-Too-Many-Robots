@@ -27,3 +27,6 @@ void FUN_009399c0x(void *a) { if (!a) return; FUN_009455e0x(a); g009399c0x(a); }
 int FUN_009349c0x(S0093d750x *a, int *out, int flag) { if (!flag) return 0; *out = a->f130; return 1; }
 struct S0092f230x { unsigned char p[0x478]; double f478; double f480; unsigned char p2[8]; double f490; double f498; };
 void FUN_0092f230x(S0092f230x *a) { a->f478 = 0.0; a->f480 = 0.0; a->f490 = 0.0; a->f498 = 0.0; }
+extern void *(__cdecl *g009403f0x)(int a);
+struct T009403f0x { int f0; int f4; void *f8; int f0c; };
+void *FUN_009403f0x(void *a) { struct T009403f0x *p = (struct T009403f0x *)g009403f0x(0x10); if (!p) return 0; p->f0c = 0; p->f8 = a; p->f0 = 0; p->f4 = 0; return p; }
