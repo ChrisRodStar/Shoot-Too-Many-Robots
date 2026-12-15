@@ -12480,6 +12480,25 @@
       }
     },
     {
+      "address": "0x005aa520",
+      "size": 36,
+      "symbol": "??_GC005aa520@@UAEPAXI@Z",
+      "source": "src/rebuild/game/AmmoPickup.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/AmmoPickup.cpp",
+      "relocations": {
+        "??_7C005aa520@@6B@": "0x009ea964",
+        "??3@YAXPAX@Z": "0x00821090",
+        "?FUN_005a9d40@C005aa520@@QAEXXZ": "0x005a9d40"
+      }
+    },
+    {
       "address": "0x005aa550",
       "size": 16,
       "symbol": "?FUN_005aa550@C005aa550@@QAEPAHH@Z",
