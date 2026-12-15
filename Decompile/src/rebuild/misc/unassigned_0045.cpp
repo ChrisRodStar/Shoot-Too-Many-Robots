@@ -68,6 +68,16 @@ C00699af0* C00699af0::FUN_00699af0(S00699af0* s) { a = s->a; b = s->b; c = s->c;
 struct C00699d60 { unsigned char p[0x18]; GRefCountNTSImpl* f18; void FUN_00699d60(GRefCountNTSImpl*); };
 void C00699d60::FUN_00699d60(GRefCountNTSImpl* p) { if (p) { ++p->RefCount; } if (f18) { f18->Release(); } f18 = p; }
 
-struct N00698d10 { unsigned char* data; };
-struct C00698d10 { unsigned char p[0x30]; N00698d10* n; unsigned int cnt; int off; int FUN_00698d10(unsigned int); };
-int C00698d10::FUN_00698d10(unsigned int i) { if (i < cnt) { unsigned char* p = (unsigned char*)((char*)n->data + off + i * 8); return p[1] << 8 | p[0]; } return -1; }
+struct PG00698c10 { unsigned char p[0xc]; unsigned char** pages; };
+struct C00698c10 { unsigned char p[0x34]; PG00698c10* pg; unsigned int cnt; int off; unsigned char byteAt00698c10(unsigned int a) { return pg->pages[a >> 12][a & 0xfff]; } int FUN_00698c10(unsigned int); };
+int C00698c10::FUN_00698c10(unsigned int i) { if (i < cnt) { unsigned int base = off + i * 8; return byteAt00698c10(base + 1) << 8 | byteAt00698c10(base); } return -1; }
+
+struct PG00696d20 { unsigned char p[0xc]; unsigned char** pages; };
+struct C00696d20 { PG00696d20* pg; unsigned char byteAt00696d20(unsigned int a) { return pg->pages[a >> 12][a & 0xfff]; } int FUN_00696d20(unsigned int); };
+int C00696d20::FUN_00696d20(unsigned int a) { unsigned char b3 = byteAt00696d20(a + 3); unsigned char b2 = byteAt00696d20(a + 2); unsigned char b1 = byteAt00696d20(a + 1); unsigned char b0 = byteAt00696d20(a); return b3 << 24 | b2 << 16 | b1 << 8 | b0; }
+struct PG00696da0 { unsigned char p[0xc]; unsigned char** pages; };
+struct C00696da0 { PG00696da0* pg; char byteAt00696da0(unsigned int a) { return (char)pg->pages[a >> 12][a & 0xfff]; } int FUN_00696da0(unsigned int, int*); };
+int C00696da0::FUN_00696da0(unsigned int a, int* out) { unsigned int addr = a; char b = byteAt00696da0(addr); if ((b & 1) == 0) { *out = b >> 1; return 1; } char b2 = byteAt00696da0(++addr); *out = b2 << 7 | (b >> 1 & 0x7f); return 2; }
+struct PG006970f0 { unsigned char p[0xc]; unsigned char** pages; };
+struct C006970f0 { PG006970f0* pg; unsigned char byteAt006970f0(unsigned int a) { return pg->pages[a >> 12][a & 0xfff]; } int FUN_006970f0(unsigned int, int*); };
+int C006970f0::FUN_006970f0(unsigned int a, int* out) { unsigned int addr = a; unsigned char b = byteAt006970f0(addr); if ((b & 1) == 0) { *out = b >> 1; return 1; } unsigned char b2 = byteAt006970f0(++addr); *out = b2 << 7 | (b >> 1); return 2; }
