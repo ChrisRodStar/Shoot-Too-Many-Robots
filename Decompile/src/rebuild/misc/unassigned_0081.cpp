@@ -52,3 +52,6 @@ unsigned int FUN_00854e40(unsigned int hi, unsigned int lo, unsigned int d) { re
 int FUN_00864780(void *p, void *q, void *s);
 extern "C" { extern char d_00853180[]; }
 int FUN_00853180(void *p, void *q) { return FUN_00864780(p, q, d_00853180); }
+int FUN_00863b70(void *p, void *q, void *r, void *s);
+extern "C" { extern char d_00853160[]; }
+int FUN_00853160(void *p, void *q, void *r) { return FUN_00863b70(p, q, r, d_00853160); }

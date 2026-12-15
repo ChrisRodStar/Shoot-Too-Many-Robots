@@ -51838,6 +51838,23 @@
       "unit": "misc/unassigned_0081.cpp"
     },
     {
+      "address": "0x00853160",
+      "size": 29,
+      "symbol": "?FUN_00853160@@YAHPAX00@Z",
+      "source": "src/rebuild/misc/unassigned_0081.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0081.cpp",
+      "relocations": {
+        "_d_00853160": "0x00a2fee0"
+      }
+    },
+    {
       "address": "0x00853180",
       "size": 24,
       "symbol": "?FUN_00853180@@YAHPAX0@Z",
