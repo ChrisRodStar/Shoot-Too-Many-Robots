@@ -80,3 +80,6 @@ struct C0070e570 { char pad[4]; unsigned int f4; char pad2[4]; unsigned int fc; 
 void C0070e570::FUN_0070e570(unsigned int v) { f4 = (f4 + v) % fc; }
 void __stdcall FUN_0070e8e0(void *a, void *b);
 void __stdcall FUN_0070e950(void *a, void *b, void *c) { void *x = a; FUN_0070e8e0(x, b); }
+struct P00716460 { int f0; int f4; };
+struct C00716460 { P00716460 f0; bool FUN_00716460(const P00716460 *a); };
+bool C00716460::FUN_00716460(const P00716460 *a) { return f0.f0 == a->f0 && f0.f4 == a->f4; }

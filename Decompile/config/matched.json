@@ -32435,6 +32435,20 @@
       }
     },
     {
+      "address": "0x00716460",
+      "size": 31,
+      "symbol": "?FUN_00716460@C00716460@@QAE_NPBUP00716460@@@Z",
+      "source": "src/rebuild/misc/unassigned_0053.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0053.cpp"
+    },
+    {
       "address": "0x00716fe0",
       "size": 1,
       "symbol": "?vfunc_01@GUIScreenBase@@UAEXXZ",
