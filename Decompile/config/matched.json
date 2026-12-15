@@ -57720,6 +57720,20 @@
       "unit": "misc/unassigned_0077.cpp"
     },
     {
+      "address": "0x00831cd0",
+      "size": 45,
+      "symbol": "?FUN_00831cd0@@YAXPAMMMM@Z",
+      "source": "src/rebuild/misc/unassigned_0077.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0077.cpp"
+    },
+    {
       "address": "0x00831d30",
       "size": 5,
       "symbol": "?FUN_00831d30@@YAXXZ",
