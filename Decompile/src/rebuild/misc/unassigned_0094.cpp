@@ -43,3 +43,7 @@ extern "C" { extern void (*g_009049ca_fp)(); }
 void FUN_009049ca() { g_009049ca_fp(); }
 void FUN_009092d0();
 void FUN_009078b0() { FUN_009092d0(); }
+extern "C" { extern char v_008ffe70[]; }
+struct C008ffe70 { void FUN_008fee30(void *p); void *FUN_008ffe70(void *p); };
+void *C008ffe70::FUN_008ffe70(void *p) { FUN_008fee30(p); *(void **)this = (void *)v_008ffe70; return this; }
+

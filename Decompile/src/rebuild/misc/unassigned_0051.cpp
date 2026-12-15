@@ -119,3 +119,6 @@ void FUN_006f5220() { FUN_006f5040(); }
 extern "C" { extern char v_006f4b10[]; }
 struct C006f4b10 { void FUN_006f4b10(); };
 void C006f4b10::FUN_006f4b10() { *(void **)this = (void *)v_006f4b10; }
+extern "C" { extern char v_006f24d0[]; }
+struct C006f24d0 { void FUN_006f1550(void *p); void *FUN_006f24d0(void *p); };
+void *C006f24d0::FUN_006f24d0(void *p) { FUN_006f1550(p); *(void **)this = (void *)v_006f24d0; return this; }
