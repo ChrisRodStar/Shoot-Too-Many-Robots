@@ -70385,6 +70385,25 @@
       }
     },
     {
+      "address": "0x00858a10",
+      "size": 67,
+      "symbol": "?FUN_00858a10x@@YAHPAX00@Z",
+      "source": "src/rebuild/misc/unassigned_0081.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0081.cpp",
+      "relocations": {
+        "?FUN_008588a0x@@YAPAXHPAX@Z": "0x008588a0",
+        "?FUN_008586e0x@@YAPAX00@Z": "0x008586e0",
+        "?FUN_008459e0x@@YAXPAX@Z": "0x008459e0"
+      }
+    },
+    {
       "address": "0x008598e0",
       "size": 38,
       "symbol": "?FUN_008598e0@@YAHPAUS008598e0@@PAUT008598e0@@@Z",
