@@ -137,3 +137,33 @@ extern "C" { extern char d_00868230[]; }
 int FUN_00868230(void *p, void *q) { return FUN_00864780(p, q, d_00868230); }
 extern "C" { extern char d_00869360[]; }
 int FUN_00869360(void *p, void *q) { return FUN_00864780(p, q, d_00869360); }
+extern "C" { extern char d_00869410[]; }
+int FUN_00869410(void *p, void *q) { return FUN_00864780(p, q, d_00869410); }
+extern "C" { extern char d_00869450[]; }
+int FUN_00869450(void *p, void *q) { return FUN_00864780(p, q, d_00869450); }
+int FUN_00863b70(void *p, void *q, void *r, void *s);
+extern "C" { extern char d_0085e3f0[]; }
+int FUN_0085e3f0(void *p, void *q, void *r) { return FUN_00863b70(p, q, r, d_0085e3f0); }
+int FUN_00863b70(void *p, void *q, void *r, void *s);
+extern "C" { extern char d_0085e470[]; }
+int FUN_0085e470(void *p, void *q, void *r) { return FUN_00863b70(p, q, r, d_0085e470); }
+extern "C" { extern char d_0085e520[]; }
+int FUN_0085e520(void *p, void *q, void *r) { return FUN_00863b70(p, q, r, d_0085e520); }
+extern "C" { extern char d_0085e610[]; }
+int FUN_0085e610(void *p, void *q, void *r) { return FUN_00863b70(p, q, r, d_0085e610); }
+extern "C" { extern char d_0085e6e0[]; }
+int FUN_0085e6e0(void *p, void *q, void *r) { return FUN_00863b70(p, q, r, d_0085e6e0); }
+extern "C" { extern char d_00866db0[]; }
+int FUN_00866db0(void *p, void *q, void *r) { return FUN_00863b70(p, q, r, d_00866db0); }
+extern "C" { extern char d_008680e0[]; }
+int FUN_008680e0(void *p, void *q, void *r) { return FUN_00863b70(p, q, r, d_008680e0); }
+extern "C" { extern char d_008681a0[]; }
+int FUN_008681a0(void *p, void *q, void *r) { return FUN_00863b70(p, q, r, d_008681a0); }
+extern "C" { extern char d_008681e0[]; }
+int FUN_008681e0(void *p, void *q, void *r) { return FUN_00863b70(p, q, r, d_008681e0); }
+extern "C" { extern char d_00869340[]; }
+int FUN_00869340(void *p, void *q, void *r) { return FUN_00863b70(p, q, r, d_00869340); }
+extern "C" { extern char d_008693f0[]; }
+int FUN_008693f0(void *p, void *q, void *r) { return FUN_00863b70(p, q, r, d_008693f0); }
+extern "C" { extern char d_00869430[]; }
+int FUN_00869430(void *p, void *q, void *r) { return FUN_00863b70(p, q, r, d_00869430); }
