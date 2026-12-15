@@ -108,3 +108,5 @@ int FUN_0084e1a0x();
 int FUN_008784c0x(int *a) { int r = FUN_0084e1a0x(); *a = r; return r != 0; }
 int FUN_00876340x(void *a, int b, void *c, int d);
 int FUN_008767f0x(void *a, void *b) { return FUN_00876340x(a, 0, b, 0); }
+int FUN_0087a390x(int a, void *b, void *c, void *d, int e);
+int FUN_0087a4c0x(void *a, void *b, void *c) { return FUN_0087a390x(0, a, b, c, 0); }
