@@ -144,3 +144,6 @@ void __cdecl FUN_00896ba0x(void *a, char *b, int c);
 void FUN_008971f0x(void *dst, char *src) { FUN_00896ba0x(dst, src, (int)strlen(src)); }
 void __cdecl FUN_00897470x(void *a, char *b, int c);
 void FUN_00897af0x(void *dst, char *src) { FUN_00897470x(dst, src, (int)strlen(src)); }
+void __cdecl FUN_0084e0e0x(void *a);
+struct S0088c940x { unsigned char p[4]; };
+void FUN_0088c940x(S0088c940x *a) { FUN_0084e0e0x((char *)a + 0x48); FUN_0084e0e0x((char *)a + 0x74); FUN_0084e0e0x((char *)a + 0x88); }
