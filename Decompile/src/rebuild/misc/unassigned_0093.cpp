@@ -82,3 +82,9 @@ void *C008fe410::FUN_008fe410(int flags) { FUN_008fe3c0(); if (flags & 1) FUN_00
 extern "C" { extern char v_008feee0[]; }
 struct C008feee0 { void FUN_008fee30(void *p); void *FUN_008feee0(void *p); };
 void *C008feee0::FUN_008feee0(void *p) { FUN_008fee30(p); *(void **)this = (void *)v_008feee0; return this; }
+extern "C" { extern char v_008fa9c0[]; }
+struct C008fa9c0 { void FUN_7237d0(); void FUN_008fa9c0(); };
+void C008fa9c0::FUN_008fa9c0() { *(void **)this = (void *)v_008fa9c0; FUN_7237d0(); }
+extern "C" { extern char v_008fe6e0[]; }
+struct C008fe6e0 { void FUN_5d4a60(); void FUN_008fe6e0(); };
+void C008fe6e0::FUN_008fe6e0() { *(void **)this = (void *)v_008fe6e0; FUN_5d4a60(); }

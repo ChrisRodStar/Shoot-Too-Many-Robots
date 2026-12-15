@@ -18,3 +18,5 @@ void FUN_00820e60(void *p);
 struct C0072e4b0 { void *f0; void FUN_0073cfd0(); void FUN_0072e4b0(); };
 void C0072e4b0::FUN_0072e4b0() { FUN_0073cfd0(); if (f0) FUN_00820e60(f0); }
 void FUN_00820e60(void *p);
+void FUN_00732c50();
+void FUN_00732fb0() { FUN_00732c50(); }

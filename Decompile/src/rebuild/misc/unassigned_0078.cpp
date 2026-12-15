@@ -164,3 +164,10 @@ bool C0083b330::FUN_0083b330() { f8 += (int)this; fc += (int)this; f10 += (int)t
 struct S0083c700 { int f0; int f4; int f8; };
 struct C0083c700 { int f0; int f4; int f8; C0083c700(S0083c700 *o); };
 C0083c700::C0083c700(S0083c700 *o) { f0 = o->f0; f4 = o->f4; f8 = o->f8; }
+extern "C" { extern char v_0083b480[]; }
+struct C0083b480 { void FUN_0083b480(); };
+void C0083b480::FUN_0083b480() { *(void **)this = (void *)v_0083b480; }
+extern "C" { extern char v_0083cf90[]; }
+struct C0083cf90 { void FUN_0083cf90(); };
+void C0083cf90::FUN_0083cf90() { *(void **)this = (void *)v_0083cf90; }
+void FUN_0083e29e();

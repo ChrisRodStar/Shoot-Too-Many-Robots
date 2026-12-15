@@ -222,3 +222,5 @@ void FUN_00850a00(S00850a00 *p) { S00850a00in *o = p->f14; if (o) { if (o->f0) F
 extern "C" { extern char d_0084b860; }
 struct S0084b860 { char pad[0x2c]; int (*f2c)(S0084b860 *, S0084b860 **, int, int); };
 S0084b860 *FUN_0084b860(S0084b860 *p, int a) { int (*cb)(S0084b860 *, S0084b860 **, int, int) = p->f2c; if (cb && cb(p, &p, 0, a)) return p; FUN_00847160(0x26, 0xc0, 0x65, &d_0084b860, 0x7f); return 0; }
+void FUN_00843630();
+void FUN_008493b0() { FUN_00843630(); }

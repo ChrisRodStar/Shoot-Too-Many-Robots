@@ -825,13 +825,6 @@ void __cdecl FUN_008e6780(S008e6780* out, const S008e6780* p, const S008e6780* q
     out->y = b.y + a.y;
     out->z = b.z + a.z;
 }
-
-
-
-
-
-
-
-
-
-
+extern "C" { extern char v_008e5cf0[]; }
+struct C008e5cf0 { void FUN_008e5cf0(); };
+void C008e5cf0::FUN_008e5cf0() { *(void **)this = (void *)v_008e5cf0; }

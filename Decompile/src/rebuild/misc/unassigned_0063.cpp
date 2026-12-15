@@ -81,3 +81,5 @@ struct C0078b240 { void FUN_0078b160(); void *FUN_0078b240(int flags); };
 void *C0078b240::FUN_0078b240(int flags) { FUN_0078b160(); if (flags & 1) FUN_005d4400(this); return this; }
 struct C0078b460 { void FUN_0078b260(); void *FUN_0078b460(int flags); };
 void *C0078b460::FUN_0078b460(int flags) { FUN_0078b260(); if (flags & 1) FUN_005d4400(this); return this; }
+void FUN_00787740();
+void FUN_007877d0() { FUN_00787740(); }
