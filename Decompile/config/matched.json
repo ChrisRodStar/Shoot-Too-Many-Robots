@@ -60516,6 +60516,23 @@
       "unit": "misc/unassigned_0077.cpp"
     },
     {
+      "address": "0x00830d00",
+      "size": 33,
+      "symbol": "?FUN_00830d00@@YAMPBM@Z",
+      "source": "src/rebuild/misc/unassigned_0077.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0077.cpp",
+      "relocations": {
+        "__CIpow": "0x0083e2b6"
+      }
+    },
+    {
       "address": "0x00831cd0",
       "size": 45,
       "symbol": "?FUN_00831cd0@@YAXPAMMMM@Z",

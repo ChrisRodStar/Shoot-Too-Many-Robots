@@ -228,3 +228,5 @@ struct V0082da40 { virtual void v0(); virtual void v1(); virtual void v2(); virt
 struct C0082da40 { V0082da40 **f0; V0082da40 **f4; bool FUN_0082da40(int v); };
 bool C0082da40::FUN_0082da40(int v) { for (int i = (int)(f4 - f0) - 1; i >= 0; i--) if (f0[i]->v5(v)) return true; return false; }
 void FUN_00830570(int *dst, int *end, int *src) { while (dst != end) *dst++ = *src; }
+#include <math.h>
+float FUN_00830d00(const float *v) { double t = powf(v[3], v[0]); return (float)(t + t); }
