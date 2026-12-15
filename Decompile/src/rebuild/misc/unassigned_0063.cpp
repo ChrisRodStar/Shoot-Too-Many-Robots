@@ -59,8 +59,8 @@ unsigned char C0078b8a0::FUN_0078b8a0() { if (fc) return f0->f69; return 0; }
 
 struct C0078e640 { char pad[0xc]; int fc; bool FUN_0078e640(int v); };
 bool C0078e640::FUN_0078e640(int v) { return v == fc; }
-struct C0078e620 { char pad[0xc]; int fc; unsigned char f10; void FUN_0078e620(int v); };
-void C0078e620::FUN_0078e620(int v) { if (v == fc) { unsigned char t = 1; f10 = t; } }
+struct C0078e620 { char pad[0xc]; int fc; unsigned char f10; bool FUN_0078e620(int v); };
+bool C0078e620::FUN_0078e620(int v) { if (v == fc) { f10 = 1; return true; } return false; }
 extern "C" { extern int g_00791a20; }
 void FUN_00791a20(int v) { g_00791a20 = v; }
 
