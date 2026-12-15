@@ -109,3 +109,8 @@ void C008d8270::FUN_008d8270(const void *a, int n) { if (f10 && n) { if (FUN_008
 struct C008d82b0 { unsigned char p[0x10]; void *f10; void FUN_008d82b0(const void *a, int n); };
 void FUN_008d73d0e(C008d82b0 *c, char *s);
 void C008d82b0::FUN_008d82b0(const void *a, int n) { if (f10 && n) { if (FUN_008a8ad0((int *)a, n, 1, f10) == 0) FUN_008d73d0e(this, _g_00a46b7c); } }
+extern char _g_00a46a40[];
+extern char _g_00a46b28[];
+extern void (__cdecl *_g_009cc32c)(char *a, char *b, int c);
+struct C008d7340 { unsigned char p[0x14]; int f14; int f18[32]; void FUN_008d7340(int v); };
+void C008d7340::FUN_008d7340(int v) { if (f14 >= 0x20) (*_g_009cc32c)(_g_00a46b28, _g_00a46a40, 0x772); if (f14 < 0x20) { f18[f14] = v; f14++; } }
