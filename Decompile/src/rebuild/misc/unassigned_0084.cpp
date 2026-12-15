@@ -104,3 +104,5 @@ int FUN_00858900x(void *a, void *b);
 int FUN_0087bd60x(void *a, void *b, void *c) { return FUN_00858900x(a, c); }
 struct S0087a8d0x { unsigned char p[4]; int f4; };
 int FUN_0087a8d0x(S0087a8d0x *a) { if (!a) return 0; return a->f4 > 0; }
+int FUN_0084e1a0x();
+int FUN_008784c0x(int *a) { int r = FUN_0084e1a0x(); *a = r; return r != 0; }
