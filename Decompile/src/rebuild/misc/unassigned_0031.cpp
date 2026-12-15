@@ -190,3 +190,5 @@ struct C005eafe0 { char pad[0x1c]; C005eafe0 *f20; virtual void v0(); virtual vo
 int C005eafe0::FUN_005eafe0() { int r = 0; C005eafe0 *p = this; if (p) { do { r = p->v3(); if (r > 2) break; p = p->f20; } while (p); } return r; }
 struct C005eabc0 { unsigned char f0; char pad[3]; int f4; void FUN_005e83c0(); void FUN_005eabc0(int v); };
 void C005eabc0::FUN_005eabc0(int v) { if (f0 >= 5) FUN_005e83c0(); f4 = v; f0 = 4; }
+struct C005e8c10 { unsigned char f0; char pad[3]; int *f4; void FUN_005e83c0(); void FUN_005e8c10(int *v); };
+void C005e8c10::FUN_005e8c10(int *v) { if (f0 == 7 && f4 == v) return; FUN_005e83c0(); f0 = 7; f4 = v; if (v) (*v)++; }
