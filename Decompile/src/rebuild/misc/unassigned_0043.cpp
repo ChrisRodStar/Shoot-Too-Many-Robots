@@ -27,3 +27,34 @@ struct Sub_0067c5f0 {
 };
 struct C0067c5f0 { char pad[0x10]; Sub_0067c5f0 sub; int FUN_0067c5f0(); };
 int C0067c5f0::FUN_0067c5f0() { return sub.vf15(); }
+
+struct Sub_0067c600 {
+    virtual int vf00(); virtual int vf01(); virtual int vf02(); virtual int vf03();
+    virtual int vf04(); virtual int vf05(); virtual int vf06(); virtual int vf07();
+    virtual int vf08(); virtual int vf09(); virtual int vf10(); virtual int vf11();
+    virtual int vf12(); virtual int vf13(); virtual int vf14(); virtual int vf15();
+    virtual int vf16();
+};
+struct C0067c600 { char pad[0x10]; Sub_0067c600 sub; int FUN_0067c600(); };
+int C0067c600::FUN_0067c600() { return sub.vf16(); }
+
+struct Sub_0067c610 {
+    virtual void vf00(); virtual void vf01(); virtual void vf02(); virtual void vf03();
+    virtual void vf04(); virtual void vf05(); virtual void vf06(); virtual void vf07();
+    virtual void vf08(); virtual void vf09(); virtual void vf10(); virtual void vf11();
+    virtual void vf12(); virtual void vf13(); virtual void vf14(); virtual void vf15();
+    virtual void vf16(); virtual void vf17(void *a, void *b);
+};
+struct C0067c610 { char pad[0x10]; Sub_0067c610 sub; void FUN_0067c610(void *a, void *b); };
+void C0067c610::FUN_0067c610(void *a, void *b) { sub.vf17(a, b); }
+
+struct C0067c620 { char pad[0x10]; Sub_0067c5f0 sub; Sub_0067c5f0 *FUN_0067c620(); };
+Sub_0067c5f0 *C0067c620::FUN_0067c620() { return &sub; }
+
+struct C006801f0 { char pad[0x18]; int *f18; int *FUN_006801f0(); };
+int *C006801f0::FUN_006801f0() { ++*f18; return f18; }
+
+struct RC_00681f20 { char pad[8]; unsigned char f8; unsigned char f9; unsigned char f10; unsigned char f11; unsigned char f12; unsigned char f13; unsigned char f14; char pad15[5]; unsigned short w14; unsigned short w16; int d18; };
+struct C00681f20 { char pad[7]; unsigned char f7; unsigned char f8; unsigned char f9; unsigned char f10; char pad11[8]; unsigned char f13; unsigned char f14; unsigned char f15; unsigned char f16; char pad17; int f18; unsigned short w1c; unsigned short w1e; void FUN_00681f20(RC_00681f20 *s); };
+void C00681f20::FUN_00681f20(RC_00681f20 *s) { f8 = s->f8; f9 = s->f9; f7 = 0x80; f10 = s->f10; if ((s->f11 & 1) == 0) { f13 = s->f11 & ~1; f14 = s->f12; f15 = s->f13; f16 = s->f14; f18 = s->d18; w1c = s->w14; w1e = s->w16; } }
+
