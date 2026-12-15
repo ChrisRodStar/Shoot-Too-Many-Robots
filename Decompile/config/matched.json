@@ -26611,6 +26611,20 @@
       "unit": "misc/unassigned_0038.cpp"
     },
     {
+      "address": "0x0063b050",
+      "size": 21,
+      "symbol": "?FUN_0063b050@C0063b050@@QAEXPAX00@Z",
+      "source": "src/rebuild/misc/unassigned_0038.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0038.cpp"
+    },
+    {
       "address": "0x0063c7d0",
       "size": 156,
       "symbol": "?CopyFromStream@GBufferedFile@@UAEHPAVGFile@@H@Z",

@@ -70,3 +70,6 @@ void __stdcall FUN_006416b0(int n);
 void FUN_006417a0() { FUN_006416b0(1); }
 struct C00639620 { char pad[5]; unsigned char f5; unsigned short f6; void FUN_006395b0(); void FUN_00638fc0(); void FUN_00639620(); };
 void C00639620::FUN_00639620() { if (f6 != 0) { f5 = 0xff; FUN_006395b0(); } else FUN_00638fc0(); }
+struct B0063b050 { void FUN_005e0ce0(void *a, void *c); };
+struct C0063b050 { void FUN_0063b050(void *a, void *b, void *c); };
+void C0063b050::FUN_0063b050(void *a, void *b, void *c) { ((B0063b050 *)((char *)this + 0x4c))->FUN_005e0ce0(a, c); }
