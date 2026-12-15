@@ -506,3 +506,7 @@ extern "C" { extern V5_009b64e0 g_009bcb00_s; extern V5_009b64e0 g_009bcb00_d; }
 void FUN_009bcb00() { g_009bcb00_d = g_009bcb00_s; }
 extern "C" { extern V4_009b6520 g_009bcb40_s; extern V4_009b6520 g_009bcb40_d; }
 void FUN_009bcb40() { g_009bcb40_d = g_009bcb40_s; }
+extern "C" { extern G_009b6470 g_009bcb90; extern char d_009bcb90_a[]; extern char d_009bcb90_b[]; }
+void FUN_009bcb90() { g_009bcb90.FUN_00821270(d_009bcb90_a); FUN_0083de15(d_009bcb90_b); }
+extern "C" { extern G_009b6470 g_009bcbb0; extern char d_009bcbb0_a[]; extern char d_009bcbb0_b[]; }
+void FUN_009bcbb0() { g_009bcbb0.FUN_00821270(d_009bcbb0_a); FUN_0083de15(d_009bcbb0_b); }
