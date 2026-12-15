@@ -105,3 +105,19 @@ void __cdecl FUN_00864780x(void *a, void *b, void *c);
 void FUN_0088bd80x(void *a, void *b) { FUN_00864780x(a, b, (void *)0xa3ce30); }
 void __cdecl FUN_0084daf0x(void *a, void *b, void *c);
 void FUN_00890740x(void *a, void *b, void *c) { FUN_0084daf0x(c, a, b); }
+struct H00898db0x { virtual void d0();
+virtual void d1();
+virtual void d2();
+virtual void d3();
+virtual void d4();
+virtual void d5();
+virtual void d6();
+virtual void d7();
+virtual void d8();
+virtual void d9();
+virtual void s10x(float f); };
+struct C00898db0x { unsigned char p[0xb8]; H00898db0x *f0xb8; void FUN_00898db0x(float f); };
+void C00898db0x::FUN_00898db0x(float f) { this->f0xb8->s10x(f); }
+void __cdecl FUN_00849c70x(void *a, void *b);
+struct S0088b950x { unsigned char p[4]; int f4; };
+void FUN_0088b950x(S0088b950x *a, void *b) { if (a->f4) FUN_00849c70x(b, a); }
