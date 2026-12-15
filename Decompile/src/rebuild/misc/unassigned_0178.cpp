@@ -324,3 +324,6 @@ extern "C" { extern int g_009c41a0; }
 void FUN_009c41a0() { if (g_009c41a0) FUN_00820e60((void *)g_009c41a0); }
 extern "C" { extern int g_009c41c0; }
 void FUN_009c41c0() { if (g_009c41c0) FUN_00820e60((void *)g_009c41c0); }
+struct G_0178h { int v; void FUN_0073cfd0(); };
+extern "C" { extern G_0178h g_009c3f70; }
+void FUN_009c3f70() { g_009c3f70.FUN_0073cfd0(); if (g_009c3f70.v) FUN_00820e60((void *)g_009c3f70.v); }
