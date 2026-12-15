@@ -47,3 +47,9 @@ void C00428160::FUN_00428160(unsigned char *out) { out[0] = f100; out[1] = f101;
 struct B0042b5b0 { char pad[0x40]; unsigned char f40; };
 struct C0042b5b0 { char pad[0x2e0]; B0042b5b0 **f2e0; void FUN_0042b5b0(unsigned i, unsigned char v); };
 void C0042b5b0::FUN_0042b5b0(unsigned i, unsigned char v) { if (i < 4) f2e0[i]->f40 = v; }
+struct C00428190 { char pad[0x104]; unsigned char b0; unsigned char b1; unsigned short w; void FUN_00428190(void *o); };
+void C00428190::FUN_00428190(void *o) { *(unsigned char *)o = b0; *((unsigned char *)o + 1) = b1; *(unsigned short *)((char *)o + 2) = w; }
+struct C004281c0 { char pad[0x118]; unsigned char b0; unsigned char b1; unsigned short w; void FUN_004281c0(void *o); };
+void C004281c0::FUN_004281c0(void *o) { *(unsigned char *)o = b0; *((unsigned char *)o + 1) = b1; *(unsigned short *)((char *)o + 2) = w; }
+struct C004281f0 { char pad[0x11c]; unsigned char b0; unsigned char b1; unsigned short w; void FUN_004281f0(void *o); };
+void C004281f0::FUN_004281f0(void *o) { *(unsigned char *)o = b0; *((unsigned char *)o + 1) = b1; *(unsigned short *)((char *)o + 2) = w; }

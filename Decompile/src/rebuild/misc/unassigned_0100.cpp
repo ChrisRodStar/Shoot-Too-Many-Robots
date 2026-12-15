@@ -23,4 +23,5 @@ int FUN_009718b0(S009718b0 *a) { a->f30 = 3; return 1; }
 extern "C" { extern int d_0096c8e0[]; extern char d_0096d5f0[]; }
 int FUN_0096c8e0(int i) { return (i >= 1 && i <= 0x19) ? d_0096c8e0[i] : 0; }
 char *FUN_0096d5f0(unsigned int i) { return i < 0x59 ? d_0096d5f0 - i * 48 : 0; }
-
+void FUN_008459e0();
+void FUN_00974b00() { FUN_008459e0(); }

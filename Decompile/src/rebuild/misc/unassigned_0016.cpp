@@ -15,3 +15,12 @@ void C0052ceb0::FUN_0052ceb0() { fp->v66((int)fw, 0); }
 struct B0052c6a0 { virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7(); virtual void d8(); virtual void d9(); virtual void d10(); virtual void d11(); virtual void d12(); virtual void d13(); virtual void d14(); virtual void d15(); virtual void d16(); virtual void *v17(int v); };
 struct C0052c6a0 : B0052c6a0 { char pad[0x18]; int f1c; void *FUN_0052c6a0(int v); };
 void *C0052c6a0::FUN_0052c6a0(int v) { return v17((f1c & -0x39) | (v << 3)); }
+struct B0052c6d0 { virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7(); virtual void d8(); virtual void d9(); virtual void d10(); virtual void d11(); virtual void d12(); virtual void d13(); virtual void d14(); virtual void d15(); virtual void d16(); virtual void *v17(int v); };
+struct C0052c6d0 : B0052c6d0 { char pad[0x18]; int f1c; void *FUN_0052c6d0(int v); };
+void *C0052c6d0::FUN_0052c6d0(int v) { return v17((f1c & 0xfffffe3f) | (v << 6)); }
+struct B0053a370 { virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7(); virtual void d8(); virtual void d9(); virtual void d10(); virtual void d11(); virtual void d12(); virtual void d13(); virtual void d14(); virtual void d15(); virtual void d16(); virtual void *v17(int v); };
+struct C0053a370 : B0053a370 { char pad[0x18]; int f1c; void *FUN_0053a370(int v); };
+void *C0053a370::FUN_0053a370(int v) { return v17((f1c & 0xffffff87) | (v << 3)); }
+struct B0053a3a0 { virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7(); virtual void d8(); virtual void d9(); virtual void d10(); virtual void d11(); virtual void d12(); virtual void d13(); virtual void d14(); virtual void d15(); virtual void d16(); virtual void *v17(int v); };
+struct C0053a3a0 : B0053a3a0 { char pad[0x18]; int f1c; void *FUN_0053a3a0(int v); };
+void *C0053a3a0::FUN_0053a3a0(int v) { return v17((f1c & 0xfffffe7f) | (v << 7)); }
