@@ -22,3 +22,5 @@ void FUN_0092c870() { FUN_00962d50(); }
 struct T0092b1b0x { unsigned char p[0xc]; int f0c; };
 struct S0092b1b0x { unsigned char p[0x270]; T0092b1b0x *f270; };
 void FUN_0092b1b0x(S0092b1b0x *a) { if (a->f270) a->f270->f0c = 0; }
+void __cdecl FUN_00927860x(void *a, void *b);
+int FUN_0092c660x(void *a) { FUN_00927860x(a, (void *)0xa513b0); return 0x35; }
