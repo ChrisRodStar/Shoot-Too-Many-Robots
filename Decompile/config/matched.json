@@ -37523,6 +37523,20 @@
       }
     },
     {
+      "address": "0x007383f0",
+      "size": 11,
+      "symbol": "?FUN_007383f0@C007383f0@@QAEPAU1@XZ",
+      "source": "src/rebuild/misc/unassigned_0056.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0056.cpp"
+    },
+    {
       "address": "0x00738680",
       "size": 31,
       "symbol": "??_GDebugRenderable@@UAEPAXI@Z",

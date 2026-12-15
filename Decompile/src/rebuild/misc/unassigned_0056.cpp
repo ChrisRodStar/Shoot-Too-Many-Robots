@@ -28,3 +28,5 @@ struct C0072ea40 { unsigned char p[8]; int f8; int fC; void FUN_0072ea40(int a, 
 void C0072ea40::FUN_0072ea40(int a, int b) { f8 = a; fC = b; }
 struct C0072c4a0 { int f0; int f4; int f8; C0072c4a0 *FUN_0072c4a0(); };
 C0072c4a0 *C0072c4a0::FUN_0072c4a0() { f0 = -1; f4 = 0; f8 = 0; return this; }
+struct C007383f0 { unsigned char p[0xc]; float fC; float f10; C007383f0 *FUN_007383f0(); };
+C007383f0 *C007383f0::FUN_007383f0() { fC = 0.0f; f10 = 0.0f; return this; }
