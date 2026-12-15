@@ -82,7 +82,7 @@ struct C005eac90 { char pad[0x9c]; unsigned int flags; void FUN_005eac90(bool b)
 void C005eac90::FUN_005eac90(bool b) { if (b) flags |= 0x10; else flags &= ~0x10; }
 
 struct C005eacb0 { char pad[0x9c]; unsigned int flags; void FUN_005eacb0(bool b); };
-void C005eacb0::FUN_005eacb0(bool b) { unsigned int t = flags; if (b) t |= 0x60; else t &= ~0x60; flags = t; }
+void C005eacb0::FUN_005eacb0(bool b) { if (b) flags |= 0x60; else flags = (flags & ~0x20) | 0x40; }
 
 struct C005eace0 { char pad[0x9c]; unsigned int flags; void FUN_005eace0(bool b); };
 void C005eace0::FUN_005eace0(bool b) { unsigned int t = flags; if (b) t |= 0x180; else t &= ~0x180; flags = t; }
