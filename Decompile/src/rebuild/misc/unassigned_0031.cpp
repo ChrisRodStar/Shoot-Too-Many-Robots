@@ -222,3 +222,7 @@ P005eb500 *C005eb500::FUN_005eb500(P005eb500 *p) { p->FUN_005de8c0(); FUN_005ead
 struct P005eb4e0 { void FUN_005e5920(); };
 struct C005eb4e0 { void FUN_005eaf60(P005eb4e0 *p); P005eb4e0 *FUN_005eb4e0(P005eb4e0 *p); };
 P005eb4e0 *C005eb4e0::FUN_005eb4e0(P005eb4e0 *p) { p->FUN_005e5920(); FUN_005eaf60(p); return p; }
+struct P005e7f60 { int FUN_005f7eb0(); };
+struct T005e7f60 { int FUN_005eb190(int v); };
+struct C005e7f60 { unsigned char f0; char pad[3]; T005e7f60 *f4; int FUN_005e7f60(P005e7f60 *p); };
+int C005e7f60::FUN_005e7f60(P005e7f60 *p) { if (f0 == 7 && p && f4) return f4->FUN_005eb190(p->FUN_005f7eb0()); return 0; }

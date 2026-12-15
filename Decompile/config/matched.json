@@ -24170,6 +24170,20 @@
       "unit": "misc/unassigned_0031.cpp"
     },
     {
+      "address": "0x005e7f60",
+      "size": 46,
+      "symbol": "?FUN_005e7f60@C005e7f60@@QAEHPAUP005e7f60@@@Z",
+      "source": "src/rebuild/misc/unassigned_0031.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0031.cpp"
+    },
+    {
       "address": "0x005e7fd0",
       "size": 8,
       "symbol": "?FUN_005e7fd0@C005e7fd0@@QAEXXZ",
