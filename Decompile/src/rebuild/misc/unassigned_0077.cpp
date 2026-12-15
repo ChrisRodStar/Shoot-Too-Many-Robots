@@ -231,3 +231,5 @@ void FUN_00830570(int *dst, int *end, int *src) { while (dst != end) *dst++ = *s
 #include <math.h>
 float FUN_00830d00(const float *v) { double t = powf(v[3], v[0]); return (float)(t + t); }
 float FUN_00830cd0(const float *v) { double t = powf(v[2], v[0]); return (float)(t + t); }
+struct C0082f2b0 { int f0; int f4; int f8; int fC; void FUN_0082f2b0(); };
+void C0082f2b0::FUN_0082f2b0() { int buf[2]; impq(buf); f0 = buf[0]; f4 = buf[1]; f8 = buf[0]; fC = buf[1]; }

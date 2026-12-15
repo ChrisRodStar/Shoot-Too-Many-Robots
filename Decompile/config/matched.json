@@ -60422,6 +60422,23 @@
       "unit": "misc/unassigned_0077.cpp"
     },
     {
+      "address": "0x0082f2b0",
+      "size": 41,
+      "symbol": "?FUN_0082f2b0@C0082f2b0@@QAEXXZ",
+      "source": "src/rebuild/misc/unassigned_0077.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0077.cpp",
+      "relocations": {
+        "_imp__impq@4": "0x009cc110"
+      }
+    },
+    {
       "address": "0x0082f2e0",
       "size": 36,
       "symbol": "?FUN_0082f2e0@Unassigned77Timer@@QAEXXZ",
