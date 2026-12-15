@@ -26,3 +26,15 @@ void C006d64a0::FUN_006d64a0() { int z = 0; int m = 0x7fffffff; f3c = m; f40 = m
 int __stdcall FUN_006dc4d0(int* p) { return p[1]; }
 int __stdcall FUN_006dc580(int* p) { return p[2]; }
 void __stdcall FUN_006dc3e0(int unused_arg, float* a, float* b) { *a = 0.0f; *b = 0.0f; }
+void FUN_006d1630();
+void __stdcall FUN_005d4400(void *p);
+struct C006d1750 { void FUN_006d1630(); void *FUN_006d1750(int flags); };
+void *C006d1750::FUN_006d1750(int flags) { FUN_006d1630(); if (flags & 1) FUN_005d4400(this); return this; }
+void FUN_006d1630();
+void FUN_006d2530();
+void FUN_006d4ee0();
+void __stdcall FUN_005d4400(void *p);
+struct C006d25b0 { void FUN_006d2530(); void *FUN_006d25b0(int flags); };
+void *C006d25b0::FUN_006d25b0(int flags) { FUN_006d2530(); if (flags & 1) FUN_005d4400(this); return this; }
+struct C006d5ab0 { void FUN_006d4ee0(); void *FUN_006d5ab0(int flags); };
+void *C006d5ab0::FUN_006d5ab0(int flags) { FUN_006d4ee0(); if (flags & 1) FUN_005d4400(this); return this; }
