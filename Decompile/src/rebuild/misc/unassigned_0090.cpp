@@ -250,3 +250,22 @@ void C008d9de0x::FUN_008d9de0(S008d9de0x *a1, const char *a2, int a3) { char *t 
 struct C008d88c0x { unsigned char p[0x10]; void *f10; unsigned char p2[0x9b-0x14]; unsigned char f9b; void FUN_008d8510(void *a); void FUN_008d88c0(void *a); };
 void FUN_008d73d0i(C008d88c0x *c, char *s);
 void C008d88c0x::FUN_008d88c0(void *a) { if (f9b) { FUN_008d8510(a); FUN_008d8510((char *)a + 4); FUN_008d8510((char *)a + 8); FUN_008d8510((char *)a + 0xc); } else { if (f10) { if (FUN_008a8ab0((int)a, 0x10, 1, f10) == 0) FUN_008d73d0i(this, _g_00a46b48); } } }
+struct C008d8000x { unsigned char p[0x10]; void *f10; unsigned char p2[0x9b-0x14]; unsigned char f9b; void FUN_008d7f00(float f); void FUN_008d8000(P008d9ee0x *p); };
+void FUN_008d73d0k(C008d8000x *c, char *s);
+void C008d8000x::FUN_008d8000(P008d9ee0x *p) { if (f9b) { FUN_008d7f00(p->f0); FUN_008d7f00(p->f4); FUN_008d7f00(p->f8); } else { if (f10) { if (FUN_008a8ad0((int *)p, 0xc, 1, f10) == 0) FUN_008d73d0k(this, _g_00a46b7c); } } }
+struct T008d9ca0x { void FUN_008dce80(P008d9ee0x *a, const char *b, int c); };
+struct C008d9ca0x { T008d9ca0x *f0; unsigned char p[0x98-4]; unsigned char f98; unsigned char p99; unsigned char f9a; void FUN_008d8070(float *d, int n); void FUN_008d9ca0(P008d9ee0x *a1, const char *a2, int a3); };
+void C008d9ca0x::FUN_008d9ca0(P008d9ee0x *a1, const char *a2, int a3) { char *t = FUN_008d7170(a2); if (f9a) { if (f0) { a2 = t; return f0->FUN_008dce80(a1, a2, a3); } if (f98) { float buf[4]; buf[0] = a1->f0; buf[1] = a1->f4; buf[2] = a1->f8; buf[3] = a1->fC; FUN_008d8070(buf, 4); } } }
+struct C008d80f0x { unsigned char p[0x10]; void *f10; unsigned char p2[0x9b-0x14]; unsigned char f9b; void FUN_008d7d00(int v); void FUN_008d80f0(int *a, unsigned int n); };
+void FUN_008d73d0l(C008d80f0x *c, char *s);
+void C008d80f0x::FUN_008d80f0(int *a, unsigned int n) { if (f9b) { for (unsigned int i = 0; i < n; ++i) FUN_008d7d00(a[i]); } else { int sz = n * 4; if (f10 && sz) { if (FUN_008a8ad0(a, sz, 1, f10) == 0) FUN_008d73d0l(this, _g_00a46b7c); } } }
+struct C008d8070x { unsigned char p[0x10]; void *f10; unsigned char p2[0x9b-0x14]; unsigned char f9b; void FUN_008d7f00(float f); void FUN_008d8070(float *a, unsigned int n); };
+void FUN_008d73d0m(C008d8070x *c, char *s);
+void C008d8070x::FUN_008d8070(float *a, unsigned int n) { if (f9b) { for (unsigned int i = 0; i < n; ++i) FUN_008d7f00(a[i]); } else { int sz = n * 4; if (f10 && sz) { if (FUN_008a8ad0((int *)a, sz, 1, f10) == 0) FUN_008d73d0m(this, _g_00a46b7c); } } }
+struct E008d5200x { int f0; int f4; int f8; };
+struct D008d5200x { E008d5200x *f0; E008d5200x *f4; E008d5200x *f8; void FUN_008d6840(int n); };
+void __cdecl FUN_008d5200(D008d5200x *dst, E008d5200x *src, unsigned int count, int step) { dst->f4 = dst->f0; if (src) { if (count > 0) { int n = count; do { E008d5200x v = *src; if ((unsigned int)dst->f8 <= (unsigned int)dst->f4) dst->FUN_008d6840((dst->f4 - dst->f0) * 2 + 2); src = (E008d5200x *)((char *)src + step); *dst->f4 = v; dst->f4++; } while (--n); } } }
+struct Q008d81f0x { float f0; float f4; float f8; };
+struct C008d81f0x { unsigned char p[0x10]; void *f10; unsigned char p2[0x9b-0x14]; unsigned char f9b; void FUN_008d8000(Q008d81f0x *p); void FUN_008d81f0(Q008d81f0x *a, unsigned int n); };
+void FUN_008d73d0n(C008d81f0x *c, char *s);
+void C008d81f0x::FUN_008d81f0(Q008d81f0x *a, unsigned int n) { if (f9b) { for (unsigned int i = 0; i < n; ++i) FUN_008d8000(&a[i]); } else { int sz = n * 12; if (f10 && sz) { if (FUN_008a8ad0((int *)a, sz, 1, f10) == 0) FUN_008d73d0n(this, _g_00a46b7c); } } }
