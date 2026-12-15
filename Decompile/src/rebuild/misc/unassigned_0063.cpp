@@ -83,10 +83,6 @@ struct C0078b460 { void FUN_0078b260(); void *FUN_0078b460(int flags); };
 void *C0078b460::FUN_0078b460(int flags) { FUN_0078b260(); if (flags & 1) FUN_005d4400(this); return this; }
 void FUN_00787740();
 void FUN_007877d0() { FUN_00787740(); }
-struct U0078b4d0 { int FUN_0078e170(void *p); };
-struct T0078b4d0 { char pad[0x18]; U0078b4d0 *f18; };
-struct C0078b4d0 { T0078b4d0 *f0; char pad[0x8]; unsigned char fc; int FUN_0078b4d0(); };
-int C0078b4d0::FUN_0078b4d0() { if (fc) return f0->f18->FUN_0078e170(f0); return 0; }
 struct T0078b640 { bool FUN_007907f0(); };
 struct C0078b640 { T0078b640 *f0; char pad[0x8]; unsigned char fc; bool FUN_0078b640(); };
 bool C0078b640::FUN_0078b640() { if (fc) return f0->FUN_007907f0(); return true; }
