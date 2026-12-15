@@ -68,3 +68,21 @@ void FUN_008623f0(int* o1, int* o2, int* o3, S008623f0* s) { if (o1 != 0) *o1 = 
 
 struct S00867b20 { char pad[0x8]; int f8; int fc; int f10; int f14; int f18; int f1c; int f20; };
 void FUN_00867b20(S00867b20* s, int* a, int* b, int* c, int* d) { if (a) *a = s->f20; if (b) *b = s->f1c; if (c) *c = s->f8; if (d) *d = s->f10; }
+
+extern "C" { extern char d_0085db90[]; }
+int FUN_00864c60(void *p);
+int FUN_0085db90() { return FUN_00864c60(d_0085db90); }
+extern "C" { extern char d_0085e430[]; }
+int FUN_0085e430() { return FUN_00864c60(d_0085e430); }
+extern "C" { extern char d_0085e4e0[]; }
+int FUN_0085e4e0() { return FUN_00864c60(d_0085e4e0); }
+extern "C" { extern char d_0085e560[]; }
+int FUN_0085e560() { return FUN_00864c60(d_0085e560); }
+extern "C" { extern char d_0085e5a0[]; }
+int FUN_0085e5a0() { return FUN_00864c60(d_0085e5a0); }
+extern "C" { extern char d_0085e650[]; }
+int FUN_0085e650() { return FUN_00864c60(d_0085e650); }
+extern "C" { extern char d_00862330[]; }
+int FUN_00862330() { return FUN_00864c60(d_00862330); }
+extern "C" { extern char d_00868120[]; }
+int FUN_00868120() { return FUN_00864c60(d_00868120); }
