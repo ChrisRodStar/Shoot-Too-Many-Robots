@@ -246,3 +246,18 @@ void FUN_008a5c90() { void *p = g_008a5c90x.f0; while (p) { void *next = ((SN008
 char *FUN_008abc60(int a) { char *r = 0; switch (a) { case 1: r = (char *)0x00a43040; break; case 2: r = (char *)0x00a43028; break; case 4: r = (char *)0x00a43018; break; case 8: r = (char *)0x00a42ff8; break; case 16: r = (char *)0x00a42fdc; break; case 32: r = (char *)0x00a42fc0; break; case 64: r = (char *)0x00a42fa0; break; } return r; }
 char *FUN_008ac620(int a) { char *r = 0; switch (a) { case 1: r = (char *)0x00a43474; break; case 2: r = (char *)0x00a43454; break; case 4: r = (char *)0x00a43434; break; case 8: r = (char *)0x00a43414; break; case 16: r = (char *)0x00a433f8; break; case 32: r = (char *)0x00a433dc; break; case 64: r = (char *)0x00a433c4; break; } return r; }
 char *FUN_008abf90(int a) { char *r = 0; switch (a) { case 1: r = (char *)0x00a43198; break; case 2: r = (char *)0x00a4317c; break; case 4: r = (char *)0x00a43164; break; case 8: r = (char *)0x00a4314c; break; case 16: r = (char *)0x00a43134; break; case 32: r = (char *)0x00a4311c; break; case 64: r = (char *)0x00a43100; break; case 128: r = (char *)0x00a430e4; break; } return r; }
+char *FUN_008ad490(int a) { char *r = 0; switch (a) { case 1: r = (char *)0x00a43a6c; break; case 2: r = (char *)0x00a43a54; break; case 4: r = (char *)0x00a43a3c; break; case 8: r = (char *)0x00a43a2c; break; case 16: r = (char *)0x00a43a1c; break; case 32: r = (char *)0x00a43a08; break; case 64: r = (char *)0x00a439f0; break; case 128: r = (char *)0x00a439cc; break; } return r; }
+char *FUN_008aaa30(int a) { char *r = 0; switch (a) { case 1: r = (char *)0x00a428ec; break; case 2: r = (char *)0x00a428d8; break; case 4: r = (char *)0x00a428c0; break; case 8: r = (char *)0x00a428a8; break; } return r; }
+struct S008b20b0x;
+struct SA008b20b0x { void g1(S008b20b0x *a); bool g2(int a, void *b); void g3(int *a, char *b, int c); void g5(); };
+struct S008b20b0x { char _p0[0x70]; int f70; void g4(SA008b20b0x *a, int b); void go(SA008b20b0x *a, void *b); };
+void S008b20b0x::go(SA008b20b0x *a, void *b) { a->g1(this); if (a->g2(0x21, b)) { a->g3(&f70, (char *)0x00a451cc, 1); g4(a, 0); a->g5(); } }
+struct S008b2230x;
+struct SA008b2230x { void g1(S008b2230x *a); bool g2(int a, void *b); void g3(int *a, char *b, int c); void g5(); };
+struct S008b2230x { char _p0[0x70]; int f70; void g4(SA008b2230x *a, int b); void go(SA008b2230x *a, void *b); };
+void S008b2230x::go(SA008b2230x *a, void *b) { a->g1(this); if (a->g2(0x23, b)) { a->g3(&f70, (char *)0x00a451d8, 1); g4(a, 0); a->g5(); } }
+struct SA008b3c50x { char _p0[0x74]; float f74; float f78; float f7c; float f80; float f84; int f88; };
+struct SB008b3c50x { int f0; };
+struct S008b3c50x { char _p0[0x98]; float f98; float f9c; float fa0; float fa4; float fa8; int fac; int fb0; void f(SA008b3c50x *a, SB008b3c50x *b); void copyFrom(SA008b3c50x *a, SB008b3c50x *b); };
+void S008b3c50x::f(SA008b3c50x *a, SB008b3c50x *b) { f98 = a->f74; f9c = a->f78; fa0 = a->f7c; fa4 = a->f80; fa8 = a->f84; fb0 = a->f88; copyFrom(a, b); }
+int FUN_008a6090(int a) { int r = 8; switch (a) { case 52: r = 9; break; case 46: r = 2; break; case 54: r = 6; break; case 55: r = 8; break; case 56: r = 5; break; case 57: r = 4; break; case 58: r = 0; break; case 63: r = 1; break; case 65: r = 3; break; case 67: r = 7; break; } return r; }
