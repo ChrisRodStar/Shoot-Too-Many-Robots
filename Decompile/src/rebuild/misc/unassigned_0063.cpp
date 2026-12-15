@@ -206,3 +206,4 @@ struct C0078d9c0 { char pad[4]; U0078d980 *f4; char pad2[4]; int fc; int f10; in
 bool C0078d9c0::FUN_0078d9c0(bool a) { if (f4) { if (fc) { if (f10 || f14) { int v = f4->f8->f2c; int *r = (int *)FUN_0078d570(0, v, 0); if (r) return *r > 0; } } } return a; }
 struct C0078da00 { char pad[4]; U0078d980 *f4; char pad2[4]; int fc; int f10; int f14; float FUN_0078da00(float a); };
 float C0078da00::FUN_0078da00(float a) { if (f4) { if (fc) { if (f10 || f14) { int v = f4->f8->f2c; float *r = (float *)FUN_0078d570(0, v, 4); if (r) return *r; } } } return a; }
+
