@@ -161,3 +161,6 @@ void FUN_00949f20x(void *a, void *b, void *c, void *d) { FUN_00891770x((void *)0
 void FUN_00949f50x(void *a, void *b, void *c, void *d) { FUN_00891770x((void *)0x873ba0, (void *)0xa578ec, a, b, c, d); }
 void FUN_00892a40x(void *a, void *b, void *c, void *d, void *e, void *f, void *g, void *h, void *i);
 void FUN_009484f0x(void *a, void *b) { FUN_00892a40x((void *)0x8738d0, (void *)0xa3dbf4, a, b, 0, 0, 0, 0, 0); }
+struct B00943b80x { __int64 g(); };
+struct S00943b80x { unsigned char p[8]; int f8; int f0c; int f10; unsigned char p2[0xc]; int f20; int f24; unsigned char p3[4]; int **f2c; };
+void FUN_00943b80x(S00943b80x *a) { int **t = a->f2c; a->f8 = 0; void *v = (char *)*t + 0x544; a->f0c = (int)v; a->f10 = 1; __int64 r = ((B00943b80x *)v)->g(); *(__int64 *)&a->f20 = r; }
