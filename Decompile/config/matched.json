@@ -1305,6 +1305,34 @@
       }
     },
     {
+      "address": "0x00429990",
+      "size": 29,
+      "symbol": "?FUN_00429990@C00429990@@QAEEI@Z",
+      "source": "src/rebuild/misc/unassigned_0002.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0002.cpp"
+    },
+    {
+      "address": "0x004299b0",
+      "size": 29,
+      "symbol": "?FUN_004299b0@C004299b0@@QAEEI@Z",
+      "source": "src/rebuild/misc/unassigned_0002.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0002.cpp"
+    },
+    {
       "address": "0x00429fd0",
       "size": 177,
       "symbol": "?vfunc_10@SomervilleGameApp@@QAEXXZ",
@@ -1397,6 +1425,20 @@
         "?IsActive@GlobalState@@QAE_NXZ": "0x00717710",
         "?DAT_00af27a0@@3PAXA": "0x00af27a0"
       }
+    },
+    {
+      "address": "0x0042b5b0",
+      "size": 28,
+      "symbol": "?FUN_0042b5b0@C0042b5b0@@QAEXIE@Z",
+      "source": "src/rebuild/misc/unassigned_0002.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0002.cpp"
     },
     {
       "address": "0x0042b5f0",
