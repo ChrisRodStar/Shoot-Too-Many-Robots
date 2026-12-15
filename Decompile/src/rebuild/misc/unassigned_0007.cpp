@@ -37,3 +37,5 @@ S_00495910::S_00495910(S_00495910 *src) { a = src->a; b = src->b; c = src->c; d 
 struct S_00494e10_Sub { void FUN_00442640(S_00494e10_Sub *src); };
 struct S_00494e10_Elem { int a; int b; int c; short d; unsigned char e; unsigned char f; unsigned char g; unsigned char pad[3]; float h; double i; S_00494e10_Sub sub; unsigned char pad2[8]; };
 S_00494e10_Elem *FUN_00494e10(S_00494e10_Elem *begin, S_00494e10_Elem *end, S_00494e10_Elem *dst) { while (begin != end) { --end; --dst; dst->a = end->a; dst->b = end->b; dst->c = end->c; dst->d = end->d; dst->e = end->e; dst->f = end->f; dst->g = end->g; dst->h = end->h; dst->i = end->i; dst->sub.FUN_00442640(&end->sub); } return dst; }
+extern "C" { extern short g_0049b390_a; extern short g_0049b390_b; extern short g_0049b390_c; }
+void FUN_0049b390(short *dst, int kind) { switch (kind) { case 1: *dst = g_0049b390_a; return; case 2: *dst = g_0049b390_b; return; default: *dst = g_0049b390_c; } }

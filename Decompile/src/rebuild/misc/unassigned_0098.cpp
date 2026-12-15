@@ -100,3 +100,10 @@ int FUN_00944030(S00944030 *p) { if (p->f0) { g_00944030_fp(p->f0); p->f0 = 0; }
 struct S009455e0 { void *f0; };
 extern "C" { extern void (__cdecl *g_009455e0_fp)(void *); }
 void FUN_009455e0(S009455e0 *p) { if (p->f0) g_009455e0_fp(p->f0); p->f0 = 0; }
+
+struct S00947010 { char pad[0x44]; void *f44; };
+extern "C" { extern void (__cdecl *g_00947010_fp)(void *); }
+void FUN_00947010(int _a, S00947010 *p) { if (!p) return; if (p->f44) { g_00947010_fp(p->f44); p->f44 = 0; } g_00947010_fp(p); }
+struct S009468b0 { void *f0; };
+struct T009468b0 { char pad[0x8]; int f8; int fc; };
+int FUN_009468b0(S009468b0 *a, int *b) { T009468b0 *t = (T009468b0 *)a->f0; if (!t) return 0; int r = t->f8; *b = t->fc; a->f0 = *(void **)a->f0; return r; }
