@@ -183,3 +183,9 @@ int FUN_0088adc0(S0088adc0 *p, void *b) { FUN_00849890(p->f8, (void *)FUN_0088ad
 struct S0088ade0 { char pad[4]; unsigned short *f4; };
 int FUN_0088ade0(S0088ade0 *p, unsigned char c) { return p->f4[c] & 1; }
 int FUN_0088ae00(void *a, char c) { return c - 0x30; }
+int __cdecl FUN_008476e0x();
+struct S00888280x { unsigned char p[0xc]; int fc; unsigned char p2[0x14 - 0x10]; int f14; unsigned char p3[0x20 - 0x18]; int f20; };
+int FUN_00888280x(S00888280x *out) { int r = FUN_008476e0x(); if (r == 0) return 0; out->f20 = r; out->fc = 0; out->f14 = 0; return 1; }
+int __cdecl FUN_00845ef0x();
+struct S00888690x { unsigned char p[0xc]; int fc; int f10; unsigned char p2[0x1c - 0x14]; int f1c; int f20; };
+int FUN_00888690x(S00888690x *out) { int r = FUN_00845ef0x(); if (r == 0) return r; int one = 1; out->f10 = one; out->fc = one; out->f20 = r; out->f1c = -1; return one; }
