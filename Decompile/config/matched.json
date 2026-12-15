@@ -27493,6 +27493,20 @@
       "unit": "misc/unassigned_0038.cpp"
     },
     {
+      "address": "0x0063f560",
+      "size": 51,
+      "symbol": "?FUN_0063f560@C0063f560@@QAEEH@Z",
+      "source": "src/rebuild/misc/unassigned_0038.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0038.cpp"
+    },
+    {
       "address": "0x0063f700",
       "size": 10,
       "symbol": "?set@S_0063f700@@QAEXH@Z",
