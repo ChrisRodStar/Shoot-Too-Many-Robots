@@ -63,3 +63,31 @@ struct S00898120x { unsigned char p[4]; int *f4; };
 int *FUN_00898120x(S00898120x *a) { if (!a) return (int *)a; return a->f4; }
 int __cdecl FUN_00845a40x(void *a);
 int FUN_008931b0x() { return FUN_00845a40x((void *)0x893180); }
+struct H00898dd0x { virtual void d0();
+virtual void d1();
+virtual void d2();
+virtual void d3();
+virtual void d4();
+virtual void d5();
+virtual void d6();
+virtual void d7();
+virtual void d8();
+virtual void d9();
+virtual void d10();
+virtual void d11();
+virtual void d12();
+virtual void d13();
+virtual void d14();
+virtual void d15();
+virtual void d16();
+virtual void d17();
+virtual void d18();
+virtual void s19x(); };
+struct C00898dd0x { unsigned char p[0xb8]; H00898dd0x *f0xb8; void FUN_00898dd0x(); };
+void C00898dd0x::FUN_00898dd0x() { this->f0xb8->s19x(); }
+struct H00898de0x { void FUN_0089db70x(int a); };
+struct C00898de0x { unsigned char p[0x118]; H00898de0x *f118; void FUN_00898de0x(int a); };
+void C00898de0x::FUN_00898de0x(int a) { if (!this->f118) return; this->f118->FUN_0089db70x(a); }
+struct H00898e00x { void FUN_0089d750x(int a); };
+struct C00898e00x { unsigned char p[0x118]; H00898e00x *f118; void FUN_00898e00x(int a); };
+void C00898e00x::FUN_00898e00x(int a) { if (!this->f118) return; this->f118->FUN_0089d750x(a); }
