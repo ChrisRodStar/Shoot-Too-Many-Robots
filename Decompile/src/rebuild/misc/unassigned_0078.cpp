@@ -254,3 +254,5 @@ extern "C" { extern int (__cdecl *g_0083db10_fp)(void *, int, void *, void *); }
 struct C0083db10 { void *f0; unsigned __int64 FUN_0083db10(void *a, void *b, void *c); };
 unsigned __int64 C0083db10::FUN_0083db10(void *a, void *b, void *c) { return (unsigned __int64)(unsigned int)g_0083db10_fp(a, 1, b, f0); }
 
+struct C0083db80x { int f0; int f4; unsigned char FUN_0083db80(); };
+unsigned char C0083db80x::FUN_0083db80() { return f0 != 0 && f4 != 1; }
