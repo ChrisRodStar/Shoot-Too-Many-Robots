@@ -201,3 +201,4 @@ struct V005e4bc0 { virtual void v0(); virtual void v1(); virtual void v2(int a, 
 struct T005e4bc0 { V005e4bc0 *f0; };
 struct C005e4bc0 { char pad[4]; T005e4bc0 *f4; char pad2[0x10]; int f18; void FUN_005e4bc0(int a, int b, int c); };
 void C005e4bc0::FUN_005e4bc0(int a, int b, int c) { f18 -= b; f4->f0->v2(a, b, c); }
+__int64 __stdcall FUN_005e5220(int a, int b, int c) { return -1; }
