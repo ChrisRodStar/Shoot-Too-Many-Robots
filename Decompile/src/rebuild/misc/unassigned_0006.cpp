@@ -128,3 +128,121 @@ struct S_00485220_O { unsigned char p[212]; S_00485220_T *fd4; };
 struct S_00485220_Elem { unsigned char p[4]; S_00485220_O *f4; };
 extern "C" { extern S_00485220_Elem **gb_00485220; extern S_00485220_Elem **ge_00485220; }
 S_00485220_Elem *FUN_00485220(short key) { S_00485220_Elem **p = gb_00485220; while (ge_00485220 != p) { if ((*p)->f4->fd4->FUN_0072f8c0() == key) return *p; ++p; } return 0; }
+struct S_00483c60_G { bool FUN_00717710(); };
+extern "C" { extern S_00483c60_G *g_00483c60; }
+struct S_00483c60 { unsigned char p[2356]; int f934; bool get(int flags); };
+bool S_00483c60::get(int flags) { if (g_00483c60->FUN_00717710()) f934 ^= flags; return (f934 & flags) != 0; }
+struct S_00485110_Elem : S_00482780_Base { };
+extern "C" { extern S_00485110_Elem **gb_00485110; extern S_00485110_Elem **ge_00485110; }
+bool FUN_00485110() { S_00485110_Elem **p = gb_00485110; while (ge_00485110 != p) { if (!(*p)->vfunc_40()) return false; ++p; } return true; }
+struct S_00486d20_Arr { unsigned char p[588]; int f24c; };
+struct S_00486d20_Sub { float FUN_005921b0(int x); };
+struct S_00486d20 { unsigned char p[800]; S_00486d20_Arr *f320; unsigned char p2[1728]; S_00486d20_Sub sub; int get(); };
+int S_00486d20::get() { float f = sub.FUN_005921b0(3); int v = (int)(f + (f >= 0.0f ? 0.5f : -0.5f)) + f320->f24c; return v > 0 ? v : 0; }
+struct S_00483760_Base { virtual void vfunc_00();
+virtual void vfunc_01();
+virtual void vfunc_02();
+virtual void vfunc_03();
+virtual void vfunc_04();
+virtual void vfunc_05();
+virtual void vfunc_06();
+virtual void vfunc_07();
+virtual void vfunc_08();
+virtual void vfunc_09();
+virtual void vfunc_10();
+virtual void vfunc_11();
+virtual void vfunc_12();
+virtual void vfunc_13();
+virtual void vfunc_14();
+virtual void vfunc_15();
+virtual void vfunc_16();
+virtual void vfunc_17();
+virtual void vfunc_18();
+virtual void vfunc_19();
+virtual void vfunc_20();
+virtual void vfunc_21();
+virtual void vfunc_22();
+virtual void vfunc_23();
+virtual void vfunc_24();
+virtual void vfunc_25();
+virtual void vfunc_26();
+virtual void vfunc_27();
+virtual void vfunc_28();
+virtual void vfunc_29();
+virtual void vfunc_30();
+virtual void vfunc_31();
+virtual void vfunc_32();
+virtual void vfunc_33();
+virtual void vfunc_34();
+virtual void vfunc_35();
+virtual void vfunc_36();
+virtual void vfunc_37();
+virtual void vfunc_38();
+virtual void vfunc_39();
+virtual void vfunc_40();
+virtual void vfunc_41();
+virtual void vfunc_42();
+virtual void vfunc_43();
+virtual void vfunc_44();
+virtual void vfunc_45();
+virtual void vfunc_46();
+virtual void vfunc_47();
+virtual void vfunc_48();
+virtual void vfunc_49();
+virtual void vfunc_50();
+virtual void vfunc_51();
+virtual void vfunc_52();
+virtual void vfunc_53();
+virtual void vfunc_54();
+virtual void vfunc_55();
+virtual void vfunc_56();
+virtual void vfunc_57();
+virtual void vfunc_58();
+virtual void vfunc_59();
+virtual void vfunc_60();
+virtual void vfunc_61();
+virtual void vfunc_62();
+virtual void vfunc_63();
+virtual void vfunc_64();
+virtual void vfunc_65();
+virtual void vfunc_66();
+virtual void vfunc_67();
+virtual void vfunc_68();
+virtual void vfunc_69(short a, short b); };
+struct S_00483760 : S_00483760_Base { unsigned char p[1894]; short f76a; short f76c; short f76e; unsigned char p2[18]; short f782; short f784; void call(); };
+void S_00483760::call() { vfunc_69(f76c, f76a); vfunc_69(f782, f76a); vfunc_69(f76e, f76a); vfunc_69(f784, f76a); }
+struct S_004841a0_Obj { int FUN_00588af0(); void FUN_00589360(int x); };
+struct S_004841a0_Arr { unsigned char p[2128]; float f850; };
+struct S_004841a0_G { bool FUN_00717710(); };
+extern "C" { extern S_004841a0_G *g_004841a0; }
+struct S_004841a0 : S_00482780_Base { unsigned char p[796]; S_004841a0_Arr *f320; unsigned char p2[52]; float f358; unsigned char p3[16]; int f36c; float f370; float f374; float f378; unsigned char p4[1040]; S_004841a0_Obj *f78c; unsigned char p5[258]; short w892; void FUN_00484150(); void call(); };
+void S_004841a0::call() { if (f78c->FUN_00588af0() == 8) return; if (!g_004841a0->FUN_00717710() && vfunc_40()) w892 |= 0x40; FUN_00484150(); f358 = 3.402823466e38f; f36c = -1; f378 = f378 - f320->f850; f374 = 0.0f; f370 = 0.0f; f78c->FUN_00589360(8); }
+struct S_004857d0_Ret { unsigned char p[8]; int f8; void FUN_00750ed0(int x); void FUN_00750f90(); };
+struct S_004857d0_Obj { bool FUN_00720980(int x); unsigned int FUN_00720de0(); S_004857d0_Ret *FUN_00720df0(unsigned int i); };
+struct S_004857d0 { unsigned char p[4]; S_004857d0_Obj *f4; void call(bool b); };
+void S_004857d0::call(bool b) { S_004857d0_Obj *o = f4; if (o->FUN_00720980(19)) { S_004857d0_Ret *found = 0; for (unsigned int i = 0; i < o->FUN_00720de0(); ++i) { S_004857d0_Ret *r = o->FUN_00720df0(i); if (r && r->f8 == 19) { found = r; break; } } if (b) found->FUN_00750ed0(22); else found->FUN_00750f90(); } }
+struct S_00486470_Ret { virtual void vfunc_00(); virtual void vfunc_01(); virtual void vfunc_02(); virtual void vfunc_03(float *v); };
+struct S_00486470_O { S_00486470_Ret *FUN_007329c0(); };
+struct S_00486470_G { unsigned char p[128]; S_00486470_O *f80; };
+extern "C" { extern S_00486470_G *g_00486470; }
+struct S_00486470_Sub { float FUN_005921b0(int x); };
+struct S_00486470 { unsigned char p[2532]; S_00486470_Sub sub; float *call(float *v); };
+float *S_00486470::call(float *v) { g_00486470->f80->FUN_007329c0()->vfunc_03(v); float t = sub.FUN_005921b0(33); v[0] *= t; v[1] *= t; v[2] *= t; return v; }
+struct S_00483af0_Ret { unsigned char p[48]; float f30; void FUN_0058b8c0(float x); void FUN_0058ce80(int x); };
+struct S_00483af0_Arr { unsigned char p[1888]; float f760; };
+struct S_00483af0 : S_00483760_Base { unsigned char p[164]; int fa8; unsigned char p2[628]; S_00483af0_Arr *f320; unsigned char p3[1106]; short w776; unsigned char p4[2]; short w77a; short w77c; unsigned char p5[26]; int f798; unsigned char p6[8]; float f7a4; S_00483af0_Ret *FUN_004f1990(int x); void call(); };
+void S_00483af0::call() { f7a4 = f320->f760; vfunc_69(w77a, w776); vfunc_69(w77c, w776); S_00483af0_Ret *a = FUN_004f1990(f798); S_00483af0_Ret *b = FUN_004f1990(fa8); if (a && b) { a->FUN_0058b8c0(b->f30); b->FUN_0058ce80(1); a->FUN_0058ce80(0); fa8 = f798; } }
+struct S_00483380_Sub5e4 { unsigned char p[8]; };
+struct S_00483380_Arr { unsigned char p[1508]; S_00483380_Sub5e4 sub; };
+struct S_00483380_Obj2 { virtual void vfunc_00(); virtual void vfunc_01(); virtual void vfunc_02(); virtual void vfunc_03(); virtual void vfunc_04(); virtual void vfunc_05(); virtual void vfunc_06(); virtual void vfunc_07(); virtual void vfunc_08(); virtual void vfunc_09(); virtual void vfunc_0a(); virtual void vfunc_0b(); virtual void vfunc_0c(); virtual void vfunc_0d(); virtual void vfunc_0e(); virtual void vfunc_0f(); virtual void vfunc_10(); virtual void vfunc_17(void *a); };
+struct S_00483380_O { unsigned char p[216]; S_00483380_Obj2 *fd8; };
+struct S_00483380_Sub { void FUN_00722840(int x); };
+struct S_00483380 { unsigned char p[4]; S_00483380_O *f4; unsigned char p2[792]; S_00483380_Arr *f320; unsigned char p3[920]; S_00483380_Sub sub; unsigned char p4[1311]; unsigned char bbdc; void call(); };
+void S_00483380::call() { sub.FUN_00722840(0); S_00483380_Obj2 *o = f4->fd8; if (o) o->vfunc_17(&f320->sub); bbdc = 0; }
+struct S_004886e0_G { bool FUN_00717710(); };
+extern "C" { extern S_004886e0_G *g_004886e0; }
+struct S_004886e0 { unsigned char p[2068]; int f814; int FUN_00486d20(); bool call(); };
+bool S_004886e0::call() { if (g_004886e0->FUN_00717710() && f814 < FUN_00486d20()) { ++f814; return true; } return false; }
+struct S_00482a20_Obj { int FUN_00588af0(); };
+struct S_00482a20 { unsigned char p[93]; unsigned char b5d; unsigned char p2[90]; unsigned char bb8; unsigned char p3[1643]; float f724; unsigned char p4[100]; S_00482a20_Obj *f78c; int call(); };
+int S_00482a20::call() { int r = f78c->FUN_00588af0(); if (bb8) return 0; if (!(f724 >= 0.0f) && b5d && (r == 0 || r == 1)) return 1; return 0; }
