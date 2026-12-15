@@ -59,3 +59,6 @@ void FUN_006f0cc0();
 void FUN_006f0ce0();
 struct B00428260 { unsigned char f0; };
 void __stdcall FUN_00428260(B00428260 *b) { if (b->f0) FUN_006f0ce0(); else FUN_006f0cc0(); }
+struct T00429400 { bool FUN_00517890(); };
+struct C00429400 { unsigned char p[0x18]; unsigned char f18; unsigned char p2[0x308 - 0x19]; T00429400 *f308; bool FUN_00429400(); };
+bool C00429400::FUN_00429400() { return f18 || f308->FUN_00517890(); }

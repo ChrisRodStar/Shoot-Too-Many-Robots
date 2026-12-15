@@ -1356,6 +1356,23 @@
       "unit": "misc/unassigned_0002.cpp"
     },
     {
+      "address": "0x00429400",
+      "size": 30,
+      "symbol": "?FUN_00429400@C00429400@@QAE_NXZ",
+      "source": "src/rebuild/misc/unassigned_0002.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0002.cpp",
+      "relocations": {
+        "?FUN_00517890@T00429400@@QAE_NXZ": "0x00517890"
+      }
+    },
+    {
       "address": "0x004294a0",
       "size": 162,
       "symbol": "?ServerResendDynamicRobotSpawnInformation@SomervilleGameApp@@QAEX_K@Z",
