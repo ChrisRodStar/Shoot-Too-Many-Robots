@@ -89,3 +89,14 @@ struct S00942a90 { char pad[0x18]; int f18; int f1c; int f20; int f24; };
 void FUN_00942a90(S00942a90 *p) { p->f18 = 0; p->f24 = 0; p->f1c = 1; }
 extern "C" { extern void (__cdecl *g_009455d0_fp)(int, int); }
 void FUN_009455d0() { g_009455d0_fp(1, 0x34); }
+
+extern "C" { extern int (__cdecl *g_00941fc0_fp)(int, int); }
+int FUN_00941fc0(int a, int b) { return g_00941fc0_fp(a, b) == 0; }
+
+struct S00944030 { void *f0; };
+extern "C" { extern void (__cdecl *g_00944030_fp)(void *); }
+int FUN_00944030(S00944030 *p) { if (p->f0) { g_00944030_fp(p->f0); p->f0 = 0; } return 0; }
+
+struct S009455e0 { void *f0; };
+extern "C" { extern void (__cdecl *g_009455e0_fp)(void *); }
+void FUN_009455e0(S009455e0 *p) { if (p->f0) g_009455e0_fp(p->f0); p->f0 = 0; }
