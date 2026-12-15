@@ -58,3 +58,7 @@ int FUN_0092ea70x(S0092ea70x *a, int i) { void *v = *(void **)((char *)a + 0x15c
 extern int (__stdcall *g0092a6e0a)(int a, int b);
 extern void (__stdcall *g0092a6e0b)(int a);
 int FUN_0092a6e0x(int *a) { int r = g0092a6e0a(*a, -1); int ok = r == 0; g0092a6e0b(*a); *a = 0; return ok; }
+void __cdecl FUN_00925ff0x(void *a, void *b, void *c);
+void __cdecl FUN_00926060y(void *a);
+struct S0091dd90x { void *f0; int f4; };
+void FUN_0091dd90x(S0091dd90x *a) { FUN_00925ff0x(a->f0, a, (void *)0x91dd70); FUN_00926060y(a->f0); a->f4 = 0; a->f0 = 0; }
