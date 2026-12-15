@@ -39,3 +39,6 @@ struct B005d77c0 { void FUN_005d3ff0(void *q, int z); };
 void __stdcall FUN_005d77c0(B005d77c0 *p, void *q) { p->FUN_005d3ff0(q, 0); }
 struct C005d8f80 { unsigned char f0; char pad[3]; unsigned char f4; void FUN_005e83c0(); void FUN_005d8f80(unsigned char v); };
 void C005d8f80::FUN_005d8f80(unsigned char v) { FUN_005e83c0(); f0 = 2; f4 = v; }
+struct B005d56c0 { void FUN_005d5540(); };
+struct S005d56c0 { char pad[8]; B005d56c0 *f8; };
+void FUN_005d56c0(S005d56c0 *p) { if (p->f8) p->f8->FUN_005d5540(); }

@@ -21968,6 +21968,20 @@
       "unit": "misc/unassigned_0029.cpp"
     },
     {
+      "address": "0x005d56c0",
+      "size": 17,
+      "symbol": "?FUN_005d56c0@@YAXPAUS005d56c0@@@Z",
+      "source": "src/rebuild/misc/unassigned_0029.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0029.cpp"
+    },
+    {
       "address": "0x005d5780",
       "size": 70,
       "symbol": "??0GEvent@@QAE@_N0@Z",
