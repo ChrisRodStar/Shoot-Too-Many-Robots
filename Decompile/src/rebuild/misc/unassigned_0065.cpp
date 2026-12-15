@@ -253,3 +253,33 @@ struct C00797230 { void FUN_00797230(Vunassigned0065 *a); };
 void C00797230::FUN_00797230(Vunassigned0065 *a) { a->v59(this); }
 struct C00797290 { void FUN_00797290(Vunassigned0065 *a); };
 void C00797290::FUN_00797290(Vunassigned0065 *a) { a->v58(this); }
+struct C00797e40 { void FUN_00797e40(Vunassigned0065 *a); };
+void C00797e40::FUN_00797e40(Vunassigned0065 *a) { a->v37(this); }
+struct C00797f10 { void FUN_00797f10(Vunassigned0065 *a); };
+void C00797f10::FUN_00797f10(Vunassigned0065 *a) { a->v36(this); }
+struct C00797fe0 { void FUN_00797fe0(Vunassigned0065 *a); };
+void C00797fe0::FUN_00797fe0(Vunassigned0065 *a) { a->v35(this); }
+struct C007980b0 { void FUN_007980b0(Vunassigned0065 *a); };
+void C007980b0::FUN_007980b0(Vunassigned0065 *a) { a->v34(this); }
+struct C00798180 { void FUN_00798180(Vunassigned0065 *a); };
+void C00798180::FUN_00798180(Vunassigned0065 *a) { a->v33(this); }
+struct C00798260 { void FUN_00798260(Vunassigned0065 *a); };
+void C00798260::FUN_00798260(Vunassigned0065 *a) { a->v32(this); }
+struct C00798330 { void FUN_00798330(Vunassigned0065 *a); };
+void C00798330::FUN_00798330(Vunassigned0065 *a) { a->v31(this); }
+struct C00798410 { void FUN_00798410(Vunassigned0065 *a); };
+void C00798410::FUN_00798410(Vunassigned0065 *a) { a->v30(this); }
+struct C007984f0 { void FUN_007984f0(Vunassigned0065 *a); };
+void C007984f0::FUN_007984f0(Vunassigned0065 *a) { a->v29(this); }
+struct C007985c0 { void FUN_007985c0(Vunassigned0065 *a); };
+void C007985c0::FUN_007985c0(Vunassigned0065 *a) { a->v28(this); }
+struct C00798680 { void FUN_00798680(Vunassigned0065 *a); };
+void C00798680::FUN_00798680(Vunassigned0065 *a) { a->v25(this); }
+struct C00798740 { void FUN_00798740(Vunassigned0065 *a); };
+void C00798740::FUN_00798740(Vunassigned0065 *a) { a->v24(this); }
+struct C007987a0 { void FUN_007987a0(Vunassigned0065 *a); };
+void C007987a0::FUN_007987a0(Vunassigned0065 *a) { a->v23(this); }
+struct C00798800 { void FUN_00798800(Vunassigned0065 *a); };
+void C00798800::FUN_00798800(Vunassigned0065 *a) { a->v22(this); }
+struct C007988d0 { void FUN_007988d0(Vunassigned0065 *a); };
+void C007988d0::FUN_007988d0(Vunassigned0065 *a) { a->v21(this); }
