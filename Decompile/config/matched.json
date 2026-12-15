@@ -60683,6 +60683,20 @@
       "unit": "misc/unassigned_0077.cpp"
     },
     {
+      "address": "0x00831da0",
+      "size": 39,
+      "symbol": "?FUN_00831da0@Unassigned77Vec4Arr@@QAEXHABUUnassigned77Vec4@@@Z",
+      "source": "src/rebuild/misc/unassigned_0077.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0077.cpp"
+    },
+    {
       "address": "0x00831de0",
       "size": 10,
       "symbol": "?FUN_00831de0@C00831de0@@QAEHXZ",

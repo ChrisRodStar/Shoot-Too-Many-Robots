@@ -169,10 +169,12 @@ public:
 
 void Unassigned77Vec4Arr::FUN_00831da0(int idx, const Unassigned77Vec4& v)
 {
-    m_items28[idx].x = v.x;
-    m_items28[idx].y = v.y;
-    m_items28[idx].z = v.z;
-    m_items28[idx].w = v.w;
+    float *d = (float *)&m_items28[idx];
+    const float *s = (const float *)&v;
+    d[0] = s[0];
+    d[1] = s[1];
+    d[2] = s[2];
+    d[3] = s[3];
 }
 
 extern void* g_u77HandleTable;
