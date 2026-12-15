@@ -73,3 +73,6 @@ void C00639620::FUN_00639620() { if (f6 != 0) { f5 = 0xff; FUN_006395b0(); } els
 struct B0063b050 { void FUN_005e0ce0(void *a, void *c); };
 struct C0063b050 { void FUN_0063b050(void *a, void *b, void *c); };
 void C0063b050::FUN_0063b050(void *a, void *b, void *c) { ((B0063b050 *)((char *)this + 0x4c))->FUN_005e0ce0(a, c); }
+struct B0063acf0 { void FUN_005e3220(); };
+struct C0063acf0 { int f0; int f4; C0063acf0 *FUN_0063acf0(int n); };
+C0063acf0 *C0063acf0::FUN_0063acf0(int n) { f0 = n; f4 = (1 << n) - 1; ((B0063acf0 *)((char *)this + 8))->FUN_005e3220(); return this; }
