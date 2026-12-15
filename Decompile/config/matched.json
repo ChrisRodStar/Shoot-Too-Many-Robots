@@ -42774,6 +42774,20 @@
       "unit": "misc/unassigned_0080.cpp"
     },
     {
+      "address": "0x00848750",
+      "size": 31,
+      "symbol": "?FUN_00848750@@YAHPAUS00848750@@PAUS00848750b@@@Z",
+      "source": "src/rebuild/misc/unassigned_0080.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0080.cpp"
+    },
+    {
       "address": "0x008487b0",
       "size": 30,
       "symbol": "?FUN_008487b0@@YAXH@Z",
@@ -42806,6 +42820,20 @@
       "relocations": {
         "?FUN_0085b520@@YAHPAUS0085b520@@@Z": "0x0085b520"
       }
+    },
+    {
+      "address": "0x00849850",
+      "size": 61,
+      "symbol": "?FUN_00849850@@YAXPAUS00849850@@P6AXPAX@Z@Z",
+      "source": "src/rebuild/misc/unassigned_0080.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0080.cpp"
     },
     {
       "address": "0x00849b00",
@@ -46534,6 +46562,20 @@
       "unit": "render/FxScreenShake.cpp"
     },
     {
+      "address": "0x0089c8c0",
+      "size": 22,
+      "symbol": "??0C0089c8c0@@QAE@XZ",
+      "source": "src/rebuild/misc/unassigned_0087.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0087.cpp"
+    },
+    {
       "address": "0x0089ca70",
       "size": 6,
       "symbol": "?FUN_0089ca70@@YAHXZ",
@@ -47249,6 +47291,20 @@
       "unit": "render/FxControllerVibration.cpp"
     },
     {
+      "address": "0x008a1cc0",
+      "size": 5,
+      "symbol": "?FUN_008a1cc0@@YAMM@Z",
+      "source": "src/rebuild/misc/unassigned_0087.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0087.cpp"
+    },
+    {
       "address": "0x008a9050",
       "size": 9,
       "symbol": "?vfunc_01@NxEffectorDesc@@UAEXXZ",
@@ -47748,6 +47804,20 @@
         "/IDecompile/include"
       ],
       "unit": "misc/unassigned_0090.cpp"
+    },
+    {
+      "address": "0x008da740",
+      "size": 34,
+      "symbol": "?FUN_008da740@C008da740@@QAE_NXZ",
+      "source": "src/rebuild/misc/unassigned_0091.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0091.cpp"
     },
     {
       "address": "0x008de8f0",

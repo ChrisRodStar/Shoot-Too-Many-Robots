@@ -1,0 +1,6 @@
+
+struct C0089c8c0 { unsigned char f0; unsigned char f1; unsigned short f2; int f4; int f8; C0089c8c0(); };
+C0089c8c0::C0089c8c0() { f0 = 0; f1 = 0; f2 = 0; f4 = 0; f8 = 0; }
+struct C0089e840 { char pad[0x34]; float f34; float f38; float f3c; float f40; float f44; float f48; char pad2[0x60 - 0x4c]; float f60; float f64; float f68; float f6c; float f70; float f74; unsigned char f78; void FUN_0089e840(); };
+void C0089e840::FUN_0089e840() { if (f78 == 0) return; f34 = f60; f38 = f64; f3c = f68; f40 = f6c; f44 = f70; f48 = f74; f78 = 0; }
+float FUN_008a1cc0(float a) { return a; }

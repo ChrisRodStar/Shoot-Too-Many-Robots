@@ -12,3 +12,6 @@ C008c0210::C008c0210() { f10 = 0; f14 = 0; f18 = 0; f0 = 0; f4 = 0; f8 = 0; fc =
 
 struct C008baf90 { int f0; int f4; int f8; int fc; int f10; int f14; int f18; float f1c; float f20; float f24; int f28; int f2c; C008baf90(); };
 C008baf90::C008baf90() { f1c = 0; f20 = 0; f10 = 0; f14 = 0; f18 = 0; f0 = 0; f24 = 0; f4 = 0; f8 = 0; fc = 0; f28 = 0; f2c = 0; }
+
+struct C008c8db0 { float f0; float f4; float f8; bool FUN_008c8db0(); };
+bool C008c8db0::FUN_008c8db0() { return f0 < 0 && f4 < 0 && f8 < 0; }
