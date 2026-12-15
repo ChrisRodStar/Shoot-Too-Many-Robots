@@ -261,3 +261,5 @@ int FUN_0084fbe0(void *p) { if (!p) return 0; void *s = FUN_0084fb80(); if (!s) 
 extern "C" { extern char d_00a2f728; }
 struct S0084be60 { char pad[0x28]; int (*f28)(S0084be60 *, S0084be60 **, int, int); };
 S0084be60 *FUN_0084be60(S0084be60 *p, int a) { int (*cb)(S0084be60 *, S0084be60 **, int, int) = p->f28; if (cb && cb(p, &p, 0, a)) return p; FUN_00847160(0x26, 0xba, 0x93, &d_00a2f728, 0x7e); return 0; }
+void FUN_0084ab50x(void *a, void *b, int *c);
+void FUN_0084ac30x(void *a, void *b, int c) { FUN_0084ab50x(a, b, &c); }
