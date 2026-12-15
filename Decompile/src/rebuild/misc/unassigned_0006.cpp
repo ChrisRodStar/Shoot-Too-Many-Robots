@@ -246,3 +246,19 @@ bool S_004886e0::call() { if (g_004886e0->FUN_00717710() && f814 < FUN_00486d20(
 struct S_00482a20_Obj { int FUN_00588af0(); };
 struct S_00482a20 { unsigned char p[93]; unsigned char b5d; unsigned char p2[90]; unsigned char bb8; unsigned char p3[1643]; float f724; unsigned char p4[100]; S_00482a20_Obj *f78c; int call(); };
 int S_00482a20::call() { int r = f78c->FUN_00588af0(); if (bb8) return 0; if (!(f724 >= 0.0f) && b5d && (r == 0 || r == 1)) return 1; return 0; }
+
+struct C00482630 { char pad[0x164]; int f164; int f168; void FUN_00482630(int* o); };
+void C00482630::FUN_00482630(int* o) { o[0] = f164; o[1] = f168; }
+
+struct C00482a00 { char pad[0x724]; float f724; bool FUN_00482a00(); };
+bool C00482a00::FUN_00482a00() { return f724 <= 0; }
+struct C00483c30 { char pad[0x7a4]; float f7a4; float f7a8; bool FUN_00483c30(); };
+bool C00483c30::FUN_00483c30() { return f7a4 > 0 && f7a8 < 0; }
+
+extern "C" { extern float _d_009db394; }
+struct T00487010 { char pad[0x798]; int* f798; int f79c; };
+struct C00487010 { char pad[0x320]; T00487010* f320; char pad2[0x36c - 0x324]; int f36c; int* FUN_00487010(); };
+int* C00487010::FUN_00487010() { int i = f36c; T00487010* v = f320; int n = (v->f79c - (int)v->f798) >> 2; if (i < 0 || i >= n) return 0; return &v->f798[i]; }
+struct T00487040 { char pad[0x7b4]; float f7b4; };
+struct C00487040 { char pad[0x2b8]; float f2b8; char pad2[0x320 - 0x2bc]; T00487040* f320; char pad3[0x378 - 0x324]; float f378; float FUN_00487040(); };
+float C00487040::FUN_00487040() { return f2b8 > _d_009db394 ? f378 : f320->f7b4; }

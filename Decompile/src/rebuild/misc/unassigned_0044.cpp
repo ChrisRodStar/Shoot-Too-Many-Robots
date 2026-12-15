@@ -54,3 +54,6 @@ C0068ddb0::C0068ddb0(unsigned short v) { f0 = 0; f4 = 0; f8 = 0; fa = v; }
 
 struct C0068ee20 { char pad[0x38]; int f38; int f3c; void FUN_0068ee20(int *a, int *b); };
 void C0068ee20::FUN_0068ee20(int *a, int *b) { if (a) *a = f3c; if (b) *b = f38; }
+
+struct GRefCountImpl { void AddRef(); };
+void __stdcall FUN_00685770(GRefCountImpl* p) { p->AddRef(); }

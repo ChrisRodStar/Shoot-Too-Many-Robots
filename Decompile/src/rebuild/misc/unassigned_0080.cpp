@@ -156,7 +156,7 @@ int FUN_0084b5b0(int a) { return FUN_00848620(&g_0084b5b0, a); }
 int FUN_0084b7d0(int a) { return FUN_00848620(&g_0084b7d0, a); }
 int FUN_0084be40(int a) { return FUN_00848620(&g_0084be40, a); }
 
-static int FUN_0084baa0(void *p, int a, int b);
+int __fastcall FUN_0084baa0(void *p, int a, int b);
 int FUN_0084bd20(void *p, int a) { return FUN_0084baa0(p, 0, a); }
 
 void FUN_00847c70(void *p) { FUN_00847950(p); FUN_008459e0(p); }

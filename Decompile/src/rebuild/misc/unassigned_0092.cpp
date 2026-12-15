@@ -578,3 +578,16 @@ void Unassigned92TiAttrSet::Remove(Unassigned92TiAttrSet* removeMe)
     }
     _wassert(g_assertExpr8F3820, g_assertFile8F4EE0, 0x6d8);
 }
+
+bool __cdecl FUN_008e8fb0(const Unassigned92Vec3* a, const Unassigned92Vec3* b, const Unassigned92Vec3* c)
+{
+    if (a->x == b->x) return false;
+    if (a->x > c->x) return false;
+    if (a->y == b->y) return false;
+    if (a->y > c->y) return false;
+    if (a->z == b->z) return false;
+    if (a->z > c->z) return false;
+    return true;
+}
+
+

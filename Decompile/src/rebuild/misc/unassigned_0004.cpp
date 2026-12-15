@@ -70,3 +70,9 @@ extern "C" { extern S_0044c2a0_Elem g_0044e5c0[]; }
 extern "C" { extern S_0044c2a0_Elem g_0044e610[]; }
 void FUN_004496b0(void *a, void *b);
 void S_004496f0::call() { FUN_004496b0(f0, f4); if (f0) FUN_00820e60(f0); }
+
+extern "C" { extern char* _g_00ada39c; }
+struct C0044c1f0 { float f0; float f4; C0044c1f0& operator=(float* p); };
+C0044c1f0& C0044c1f0::operator=(float* p) { f0 = p[0]; f4 = p[1]; return *this; }
+float FUN_0044dd30(int i) { return *(float*)(_g_00ada39c + i * 0x2c - 8); }
+float FUN_0044dd50(int i) { return *(float*)(_g_00ada39c + i * 0x2c - 4); }
