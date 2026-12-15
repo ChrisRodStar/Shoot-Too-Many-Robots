@@ -32,3 +32,5 @@ struct C005d8e10 { char pad[8]; int f8; void FUN_005e7290(); void FUN_005d8e10()
 void C005d8e10::FUN_005d8e10() { if (--f8 == 0) FUN_005e7290(); }
 struct C005d8f20 { unsigned char f0; void FUN_005e83c0(); void FUN_005d8f20(); };
 void C005d8f20::FUN_005d8f20() { FUN_005e83c0(); f0 = 0; }
+struct C005d8f30 { unsigned char f0; void FUN_005e83c0(); void FUN_005d8f30(); };
+void C005d8f30::FUN_005d8f30() { FUN_005e83c0(); f0 = 0; }
