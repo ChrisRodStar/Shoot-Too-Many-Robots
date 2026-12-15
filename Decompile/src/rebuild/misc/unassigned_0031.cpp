@@ -283,3 +283,14 @@ void C005eb460::FUN_005eb460(T005eb460 *a) { bool t = (f9c >> 21) & 1; if (t) { 
 
 
 
+struct T005dacf0 { void FUN_005dacf0(); };
+struct T0060dcd0 { void FUN_0060dcd0(); };
+struct C005e8480 { unsigned char f0; unsigned char p[3]; T005dacf0 *f4; void FUN_005e8480(); };
+void C005e8480::FUN_005e8480() { C005e8480 *me = this; unsigned char t = me->f0; if (t == 8) { ((T0060dcd0 *)((char *)me + 4))->FUN_0060dcd0(); return; } if (t == 6 && me->f4) { me->f4->FUN_005dacf0(); return; } if (t == 9) me->f4->FUN_005dacf0(); }
+struct T005da920 { void FUN_005da920(); };
+struct T0060dcf0 { void FUN_0060dcf0(); };
+struct C005e84b0 { unsigned char f0; unsigned char p[3]; T005da920 *f4; void FUN_005e84b0(); };
+void C005e84b0::FUN_005e84b0() { C005e84b0 *me = this; unsigned char t = me->f0; if (t == 8) { ((T0060dcf0 *)((char *)me + 4))->FUN_0060dcf0(); return; } if (t == 6 && me->f4) { me->f4->FUN_005da920(); return; } if (t == 9) me->f4->FUN_005da920(); }
+struct T005e8050 { unsigned char p[0x90]; int *f90; int *FUN_005ef6c0(); };
+struct C005e8050 { unsigned char f0; unsigned char p[3]; int *f4; C005e8050 *FUN_005e8050(T005e8050 *a); };
+C005e8050 *C005e8050::FUN_005e8050(T005e8050 *a) { f0 = 7; if (!a) { f4 = 0; return this; } int *r = a->f90; if (!r) r = a->FUN_005ef6c0(); f4 = r; if (r) r[0]++; return this; }
