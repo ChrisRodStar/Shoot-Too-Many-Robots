@@ -453,3 +453,21 @@ void FUN_004fd940(void *a, S_004fd940 *b, int c) {
     b->b4 = 0;
     b->b5 = 0;
 }
+
+struct S_004fda00 { int f0; int f4; int f8; };
+bool FUN_00798470(int *p);
+bool __stdcall FUN_004fda00(int a, int b, int c, S_004fda00 *out) {
+    int arr[3];
+    arr[0] = a;
+    arr[1] = b;
+    arr[2] = c;
+    if (!FUN_00798470(arr)) {
+        if (out) {
+            out->f0 = arr[0];
+            out->f4 = arr[1];
+            out->f8 = arr[2];
+        }
+        return true;
+    }
+    return false;
+}
