@@ -89,3 +89,5 @@ void* __cdecl FUN_007c16d0(unsigned short id)
 }
 extern "C" { extern void (*g_007c1be0_fp)(); }
 void FUN_007c1be0() { g_007c1be0_fp(); }
+struct B007cf7d0 { bool FUN_007d0230(int a, int b, int c, int d); };
+bool FUN_007cf7d0(B007cf7d0 *p) { p->FUN_007d0230(0, 0xc, 0, 0); return true; }

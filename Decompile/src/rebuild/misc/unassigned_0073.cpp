@@ -555,3 +555,7 @@ void C007ea3b0::FUN_007ea3b0() { if (f0) f4 = (int)this + 0xc; else f4 = 0; }
 
 struct C007d7080 { char pad[0x8]; int* f8; unsigned fC; int FUN_007d7080(int i); };
 int C007d7080::FUN_007d7080(int i) { if (i < 0 || i >= (int)fC) return -1; return f8[i]; }
+struct C007ea550 { char pad[0x10]; int f10; void FUN_0080a820(); bool FUN_007ea550(); };
+bool C007ea550::FUN_007ea550() { f10 -= (int)this; FUN_0080a820(); return true; }
+struct C007eaba0 { char pad[0x10]; int f10; void FUN_0080a820(); bool FUN_007eaba0(); };
+bool C007eaba0::FUN_007eaba0() { f10 -= (int)this; FUN_0080a820(); return true; }
