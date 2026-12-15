@@ -138,3 +138,5 @@ struct I00931d70x { unsigned char p[0x866c]; struct T00931d70x *f866c; };
 struct S00931d70x { struct I00931d70x *f0; unsigned char p[0x1c0 - 4]; int f1c0; unsigned char p2[0x248 - 0x1c4]; int f248; unsigned char p3[0x418 - 0x24c]; int f418; int f41c; unsigned char p4[0x440 - 0x420]; int f440; };
 struct U00931d70x { unsigned char p[0x48]; int f48; };
 int FUN_00931d70x(struct S00931d70x *a, int a2) { struct S00931d70x *self = a; struct T00931d70x *t = self->f0->f866c; if (!t) return 0; if (a2) { self->f1c0 = 1; t->f0c = 0; return a2; } FUN_00927400x(self, self->f248, (char *)0xa52868, 5, &a); __int64 r64 = FUN_0092bd20x(); *(__int64 *)&self->f418 = r64; self->f440 = 0x10; struct U00931d70x *s = (struct U00931d70x *)((char *)self + 0x3f8); int r = 0; while (s->f48 != r) { r = FUN_00943ac0x(s); if (r) break; } t->f0c = 0; return r; }
+struct S009326a0x { unsigned char p[8]; unsigned int f8; char *f0c; };
+int FUN_009326a0x(struct S009326a0x *a, int *out) { char *s = a->f0c; unsigned int len = a->f8; if ((len >= 3 && s[0] == 43 && s[1] == 79 && s[2] == 75) || (len >= 4 && *(int *)s == 0x5252452d)) { *out = (signed char)s[1]; return 1; } return 0; }
