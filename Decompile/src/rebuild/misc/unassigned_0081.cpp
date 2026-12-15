@@ -47,3 +47,5 @@ extern "C" { extern char d_0085c4f0[]; }
 struct S0085c520 { int f0; int f4; int f8; };
 void FUN_0085c520(S0085c520 *p, int v) { p->f0 = 2; p->f4 = v; p->f8 = (int)d_0085c4f0; }
 
+
+unsigned int FUN_00854e40(unsigned int hi, unsigned int lo, unsigned int d) { return (unsigned int)(((unsigned long long)hi << 32 | lo) / d); }

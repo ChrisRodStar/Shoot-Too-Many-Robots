@@ -67,3 +67,8 @@ struct S00871a60 { char pad[0x4]; char *f4; };
 int FUN_00871a60(int *a, S00871a60 *b) { return *(int *)((char *)b->f4 + *a); }
 struct S00871a80 { char pad[0x4]; char *f4; };
 int FUN_00871a80(int *a, int b, S00871a80 *c) { int *t = (int *)((char *)c->f4 + *a); int r = *t; *t = b; return r; }
+
+struct T0086a820 { char pad[0x18]; int f18; };
+struct S0086a820 { T0086a820 *f0; };
+int FUN_00866bd0(int v);
+int FUN_0086a820(S0086a820 *a) { if (!a) return 0; T0086a820 *t = a->f0; if (!t) return 0; return FUN_00866bd0(t->f18); }

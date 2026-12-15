@@ -43,3 +43,6 @@ struct C00410a00 { char pad[0xfc]; unsigned char ffc; unsigned char ffd; unsigne
 void C00410a00::FUN_00410a00(S00410a00 *out) { out->f0 = ffc; out->f1 = ffd; out->f2 = ffe; }
 struct C004109e0 { unsigned char f0; unsigned char f1; unsigned short f2; unsigned short f4; unsigned short f6; C004109e0(); };
 C004109e0::C004109e0() { f0 = 0; f1 = 0; f2 = 0; f4 = 0; f6 = 0; }
+
+extern "C" { extern int g_00411140; }
+void FUN_00411140() { --g_00411140; }

@@ -27,4 +27,51 @@ struct T005f7da0 { char pad[0x4]; int f4; };
 struct C005f7da0 { T005f7da0 *f0; int f4; C005f7da0(T005f7da0 *a, int b); };
 C005f7da0::C005f7da0(T005f7da0 *a, int b) { f0 = a; if (a) ++a->f4; f4 = b; }
 
+struct T005f9470 { char pad[0x8]; int f8; };
+struct C005f9470 { T005f9470 *f0; int f4; C005f9470(T005f9470 *a, int b); };
+C005f9470::C005f9470(T005f9470 *a, int b) { f0 = a; if (a) a->f8 = (a->f8 + 1) & 0x8fffffff; f4 = b | 0x80000000; }
 
+struct T005f7f40 { char pad[0x14]; int f14; char pad2[0x5e]; unsigned char f76; };
+struct C005f7f40 { char pad[0x74]; T005f7f40 *f74; bool FUN_005f7f40(int a); };
+bool C005f7f40::FUN_005f7f40(int a) { if ((a == 0 || a == 3) && f74->f14 < -1) return true; unsigned char v = (f74->f76 >> 4) & 1; return v; }
+
+struct C005f8e90 { char pad[0xc8]; int *fc8; int fcc; int FUN_005f8e90(int a); };
+int C005f8e90::FUN_005f8e90(int a) { int i = fcc - a; return i ? fc8[i - 1] : 0; }
+
+
+
+
+
+
+
+struct V005f7ea0 { virtual int v0(); virtual int v1(); virtual int v2(); virtual int v3(); virtual int v4(); virtual int v5(); virtual int v6(); virtual int v7(); virtual int v8(); virtual int v9(); virtual int v10(); virtual int v11(); virtual int v12(); virtual int v13(); virtual int v14(); virtual int v15(); virtual int v16(); virtual int v17(); virtual int v18(); virtual int v19(); virtual int v20(); virtual int v21(); virtual int v22(); virtual int v23(); virtual int v24(); virtual int v25(); virtual int v26(); virtual int v27(); virtual int v28(); virtual int v29(); virtual int v30(); virtual int v31(); virtual int v32(); virtual int v33(); virtual int v34(); virtual int v35(); virtual int v36(); virtual int v37(); virtual int v38(); virtual int v39(); };
+struct C005f7ea0 { char pad[0x74]; V005f7ea0 *f74; int FUN_005f7ea0(); };
+int C005f7ea0::FUN_005f7ea0() { return f74->v39(); }
+struct V005f7eb0 { virtual int v0(); virtual int v1(); virtual int v2(); virtual int v3(); virtual int v4(); virtual int v5(); virtual int v6(); virtual int v7(); virtual int v8(); virtual int v9(); virtual int v10(); virtual int v11(); virtual int v12(); virtual int v13(); virtual int v14(); virtual int v15(); virtual int v16(); virtual int v17(); virtual int v18(); };
+struct C005f7eb0 { char pad[0x74]; V005f7eb0 *f74; int FUN_005f7eb0(); };
+int C005f7eb0::FUN_005f7eb0() { return f74->v18(); }
+struct V005f7ec0 { virtual int v0(); virtual int v1(); virtual int v2(); virtual int v3(); virtual int v4(); virtual int v5(); virtual int v6(); virtual int v7(); virtual int v8(); virtual int v9(); virtual int v10(); virtual int v11(); virtual int v12(); virtual int v13(); virtual int v14(); virtual int v15(); virtual int v16(); virtual int v17(); virtual int v18(); };
+struct C005f7ec0 { char pad[0x74]; V005f7ec0 *f74; int FUN_005f7ec0(); };
+int C005f7ec0::FUN_005f7ec0() { return f74 ? f74->v18() + 0x18 : 0; }
+
+
+struct T005f8bc0 { char pad[0xab4]; unsigned int flags; };
+struct V005f8bc0 { virtual int v0(); virtual int v1(); virtual int v2(); virtual int v3(); virtual int v4(); virtual int v5(); virtual int v6(); virtual int v7(); virtual int v8(); virtual int v9(); virtual int v10(); virtual int v11(); virtual int v12(); virtual int v13(); virtual int v14(); virtual int v15(); virtual int v16(); virtual int v17(); virtual T005f8bc0 * v18(); };
+struct C005f8bc0 { char pad[0x74]; V005f8bc0 *f74; bool FUN_005f8bc0(); };
+bool C005f8bc0::FUN_005f8bc0() { return (f74->v18()->flags >> 2) & 1; }
+struct T005f8be0 { char pad[0xab4]; unsigned int flags; };
+struct V005f8be0 { virtual int v0(); virtual int v1(); virtual int v2(); virtual int v3(); virtual int v4(); virtual int v5(); virtual int v6(); virtual int v7(); virtual int v8(); virtual int v9(); virtual int v10(); virtual int v11(); virtual int v12(); virtual int v13(); virtual int v14(); virtual int v15(); virtual int v16(); virtual int v17(); virtual T005f8be0 * v18(); };
+struct C005f8be0 { char pad[0x74]; V005f8be0 *f74; bool FUN_005f8be0(); };
+bool C005f8be0::FUN_005f8be0() { bool r = (f74->v18()->flags >> 6) & 1; return !r; }
+
+struct T005f8c00 { char pad[0xab4]; unsigned int flags; };
+struct V005f8c00 { virtual int v0(); virtual int v1(); virtual int v2(); virtual int v3(); virtual int v4(); virtual int v5(); virtual int v6(); virtual int v7(); virtual int v8(); virtual int v9(); virtual int v10(); virtual int v11(); virtual int v12(); virtual int v13(); virtual int v14(); virtual int v15(); virtual int v16(); virtual int v17(); virtual T005f8c00 * v18(); };
+struct C005f8c00 { char pad[0x74]; V005f8c00 *f74; void FUN_005f8c00(); };
+void C005f8c00::FUN_005f8c00() { if (f74) f74->v18()->flags |= 0x80000; }
+
+struct C005fd120 { int f0; int f4; int f8; int fc; int f10; int f14; unsigned char f18; char pad19[3]; int f1c; int f20; int f24; int f28; int f2c; int f30; int f34; int f38; int f3c; int f40; C005fd120(); };
+C005fd120::C005fd120() { f0 = 0; f4 = 0; f8 = 0; fc = 0; f14 = 0; f18 = 0; f1c = 0; f24 = 0; f28 = 0; f2c = 0; f30 = 0; f34 = 0; f38 = 0; f40 = 0; f10 = -1; f20 = 1000; f3c = 1000; }
+
+struct T005fe0b0 { char pad[0x8]; int f8; };
+struct C005fe0b0 { void *f0; T005fe0b0 *f4; int f8; T005fe0b0 *fc; C005fe0b0(C005fe0b0 *src); };
+C005fe0b0::C005fe0b0(C005fe0b0 *src) { f0 = src->f0; f4 = src->f4; ++src->f4->f8; f8 = src->f8; if (src->fc) src->fc->f8 = (src->fc->f8 + 1) & 0x8fffffff; fc = src->fc; }
