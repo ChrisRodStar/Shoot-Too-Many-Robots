@@ -471,3 +471,29 @@ bool __stdcall FUN_004fda00(int a, int b, int c, S_004fda00 *out) {
     }
     return false;
 }
+
+struct Obj_005016f0 { unsigned char p[20]; int f14; };
+void FUN_00500d80(void *a, void *b, Obj_005016f0 *o, int *arr);
+void FUN_005016f0(void *a, void *b, Obj_005016f0 *o, int c) {
+    int arr[2];
+    arr[0] = c;
+    arr[1] = o->f14;
+    FUN_00500d80(a, b, o, arr);
+}
+
+struct Obj_00501770 { unsigned char p[20]; int f14; };
+void FUN_00500de0(void *a, void *b, Obj_00501770 *o, int *arr);
+void FUN_00501770(void *a, void *b, Obj_00501770 *o, int c) {
+    int arr[2];
+    arr[0] = c;
+    arr[1] = o->f14;
+    FUN_00500de0(a, b, o, arr);
+}
+struct Obj_005017e0 { unsigned char p[20]; int f14; };
+void FUN_00500e40(void *a, void *b, Obj_005017e0 *o, int *arr);
+void FUN_005017e0(void *a, void *b, Obj_005017e0 *o, int c) {
+    int arr[2];
+    arr[0] = c;
+    arr[1] = o->f14;
+    FUN_00500e40(a, b, o, arr);
+}
