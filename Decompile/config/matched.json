@@ -70316,6 +70316,24 @@
       }
     },
     {
+      "address": "0x00857960",
+      "size": 119,
+      "symbol": "?FUN_00857960x@@YAPAXPAUS00857960x@@0@Z",
+      "source": "src/rebuild/misc/unassigned_0081.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0081.cpp",
+      "relocations": {
+        "?FUN_0084e920x@@YAPAXPAX@Z": "0x0084e920",
+        "?FUN_0084e140x@@YAXPAX@Z": "0x0084e140"
+      }
+    },
+    {
       "address": "0x008579e0",
       "size": 28,
       "symbol": "?FUN_008579e0@@YAHPAUS008579e0@@@Z",
