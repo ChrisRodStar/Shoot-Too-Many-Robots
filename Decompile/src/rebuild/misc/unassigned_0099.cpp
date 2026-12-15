@@ -19,3 +19,6 @@ int FUN_0094e400() { return 10848976; }
 int FUN_00963760() { return 10868416; }
 int FUN_00967260() { return 10868536; }
 int FUN_00967d70() { return 10868672; }
+
+extern "C" { extern int g_0096ba10; }
+int FUN_0096ba10() { return g_0096ba10; }

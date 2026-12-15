@@ -64,3 +64,6 @@ struct SDD_00792a60 { virtual ~SDD_00792a60(); };
 SDD_00792a60::~SDD_00792a60() {}
 
 void __stdcall FUN_00793090(int) {}
+
+extern "C" { extern int g_00792250; }
+int FUN_00792250() { return g_00792250; }

@@ -20,3 +20,6 @@ struct G2_0078e930 { unsigned char p[28]; I_0078e930 *ptr; int get(); };
 int G2_0078e930::get() { return ptr->v; }
 extern "C" { extern void (*g_0078dc20_fp)(); }
 void FUN_0078dc20() { g_0078dc20_fp(); }
+
+extern "C" { extern int g_00791a30; }
+int FUN_00791a30() { return g_00791a30; }

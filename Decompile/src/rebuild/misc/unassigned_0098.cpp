@@ -76,3 +76,11 @@ int FUN_0094de50() { return 10848352; }
 int FUN_0094de60() { return 10848404; }
 extern "C" { extern void (*g_00947d32_fp)(); }
 void FUN_00947d32() { g_00947d32_fp(); }
+
+void *FUN_00941900(void *p) { return p; }
+
+char FUN_009418d0(char c) { return c; }
+short FUN_009418e0(short v) { return v; }
+int FUN_009418f0(int x) { return x & 0x7fffffff; }
+struct S00941c40 { char pad[0x530]; int a; int b; };
+void FUN_00941c40(S00941c40 *p) { p->a = 0; p->b = 0; }
