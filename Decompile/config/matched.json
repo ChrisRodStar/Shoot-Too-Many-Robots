@@ -10050,6 +10050,40 @@
       }
     },
     {
+      "address": "0x005715d0",
+      "size": 7,
+      "symbol": "?FUN_005715d0@@YAMXZ",
+      "source": "src/rebuild/misc/unassigned_0020.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0020.cpp",
+      "relocations": {
+        "_g_00ae01c4": "0x00ae01c4"
+      }
+    },
+    {
+      "address": "0x005715e0",
+      "size": 7,
+      "symbol": "?FUN_005715e0@@YAMXZ",
+      "source": "src/rebuild/misc/unassigned_0020.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0020.cpp",
+      "relocations": {
+        "_g_00ac2720": "0x00ac2720"
+      }
+    },
+    {
       "address": "0x00577030",
       "size": 7,
       "symbol": "?vfunc_02@WeaponSettings@@UAEHXZ",
