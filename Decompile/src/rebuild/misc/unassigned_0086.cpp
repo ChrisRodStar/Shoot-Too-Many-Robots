@@ -140,3 +140,7 @@ int FUN_0088b710x(S0088b710x *a) { int x = FUN_00849ab0x(a->f4); int y = FUN_008
 #include <string.h>
 void __cdecl FUN_00896530x(void *a, char *b, int c);
 void FUN_00896700x(void *dst, char *src) { FUN_00896530x(dst, src, (int)strlen(src)); }
+void __cdecl FUN_00896ba0x(void *a, char *b, int c);
+void FUN_008971f0x(void *dst, char *src) { FUN_00896ba0x(dst, src, (int)strlen(src)); }
+void __cdecl FUN_00897470x(void *a, char *b, int c);
+void FUN_00897af0x(void *dst, char *src) { FUN_00897470x(dst, src, (int)strlen(src)); }
