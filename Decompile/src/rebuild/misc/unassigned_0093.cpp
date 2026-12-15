@@ -19,3 +19,36 @@ struct S_008fe730 { unsigned char p[16]; int v; void set(int x); };
 void S_008fe730::set(int x) { v = x; }
 struct S_008fe7c0 { unsigned char p[20]; int v; void set(int x); };
 void S_008fe7c0::set(int x) { v = x; }
+
+struct C008fd2d0 { char pad[0x8]; int f8; bool FUN_008fd2d0(); };
+bool C008fd2d0::FUN_008fd2d0() { return f8 != 0; }
+struct T008fd2e0 { char pad[0x4c]; int f4c; };
+struct C008fd2e0 { char pad[0x8]; T008fd2e0 *f8; int FUN_008fd2e0(); };
+int C008fd2e0::FUN_008fd2e0() { T008fd2e0 *t = f8; return t ? t->f4c : -1; }
+struct C008fb5c0 { int FUN_008fb5c0(int a, int b, int c, unsigned char *d); };
+int C008fb5c0::FUN_008fb5c0(int a, int b, int c, unsigned char *d) { *d = 1; return 0; }
+
+struct T008fd350 { char pad[0x48]; int f48; };
+struct C008fd350 { char pad[0x8]; T008fd350 *f8; int FUN_008fd350(); };
+int C008fd350::FUN_008fd350() { T008fd350 *t = f8; return t ? t->f48 : 0; }
+
+struct C008fe120 { char pad[0x8]; int f8; int *FUN_008fe120(); };
+int *C008fe120::FUN_008fe120() { return &f8; }
+struct C008fe6c0 { int f0; void FUN_008fe6c0(); };
+void C008fe6c0::FUN_008fe6c0() { f0 = 0xa49fd4; }
+struct C008fe6d0 { int f0; void FUN_008fe6d0(); };
+void C008fe6d0::FUN_008fe6d0() { f0 = 0xa4a000; }
+struct T008fdf20 { int f0; int f4; };
+struct C008fdf20 { char pad[0x20]; T008fdf20 *f20; void FUN_008fdf20(); };
+void C008fdf20::FUN_008fdf20() { T008fdf20 *t = f20; if (t) { t->f4 = 0; t->f0 = 0; } }
+struct T008fda40 { char pad[0x20]; unsigned char f20; };
+struct S008fda40 { char pad[0x18]; T008fda40 *f18; };
+void FUN_008fda40(S008fda40 *a) { a->f18->f20 = 1; }
+struct T008fda50 { void *f0; int f4; };
+struct S008fda50 { char pad[0x18]; T008fda50 *f18; };
+void FUN_008fda50(S008fda50 *a) { T008fda50 *t = a->f18; t->f0 = (char *)t + 0x18; t->f4 = 0x800; }
+
+extern "C" { extern void (*g_008fed80_fp)(int, int); }
+void __stdcall FUN_008fed80(int a, int b) { g_008fed80_fp(a, b); }
+struct C008fe6f0 { int f0; int f4; int f8; int fc; int f10; int f14; int f18; C008fe6f0(); };
+C008fe6f0::C008fe6f0() { f8 = -1; fc = -1; f0 = 0xa4a054; f14 = 0; f10 = 0; f18 = 0; }

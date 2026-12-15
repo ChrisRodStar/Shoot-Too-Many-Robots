@@ -52,4 +52,4 @@ struct C007152c0 { int f0; void FUN_007152c0(); };
 void C007152c0::FUN_007152c0() { f0 = 0x9ff470; }
 
 struct C007164b0 { int f0; int f4; int FUN_007164b0(); };
-int C007164b0::FUN_007164b0() { return (f0 | f4) != 0; }
+int C007164b0::FUN_007164b0() { if ((f0 | f4) == 0) return 0; return 1; }
