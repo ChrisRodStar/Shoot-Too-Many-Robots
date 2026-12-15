@@ -212,3 +212,7 @@ void C005e8010::FUN_005e8010(int a, int b, int c) { FUN_005fcbc0(f18, (void *)0x
 struct V005eb010 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void *v4(); virtual void pad5(); virtual void pad6(); virtual void pad7(); virtual void pad8(); virtual void pad9(); virtual void pad10(); virtual void pad11(); virtual void pad12(); virtual void pad13(); virtual void pad14(); virtual void pad15(); virtual void pad16(); virtual void pad17(); virtual void pad18(); virtual void pad19(); virtual V005eb010 *v20(); };
 struct C005eb010 : V005eb010 { void *FUN_005eb010(); };
 void *C005eb010::FUN_005eb010() { return v20()->v4(); }
+struct S005e8f20 { void FUN_005e83c0(); };
+struct T005e8f20 { void FUN_005d4a70(); };
+struct C005e8f20 { char pad[4]; unsigned char f4; char pad2[0x0f]; T005e8f20 *f14; void FUN_005e8f20(); };
+void C005e8f20::FUN_005e8f20() { if (f14) f14->FUN_005d4a70(); if (f4 >= 5) ((S005e8f20 *)((char *)this + 4))->FUN_005e83c0(); }
