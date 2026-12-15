@@ -5,3 +5,6 @@
  */
 
 int FUN_00752980() { return 250; }
+
+struct C005a7670 { void FUN_005a7390(); void *vfunc_00(int flags); };
+void *C005a7670::vfunc_00(int flags) { FUN_005a7390(); if (flags & 1) ::operator delete(this); return this; }

@@ -69,3 +69,6 @@ void Campfire_FxSpawnRobot::vfunc_11(int)
 void Campfire_FxSpawnRobot::vfunc_12(int)
 {
 }
+
+struct C005b65b0 { void FUN_005b51b0(); void *vfunc_00(int flags); };
+void *C005b65b0::vfunc_00(int flags) { FUN_005b51b0(); if (flags & 1) ::operator delete(this); return this; }

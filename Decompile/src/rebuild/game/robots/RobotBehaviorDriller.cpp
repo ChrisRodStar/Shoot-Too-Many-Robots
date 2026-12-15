@@ -41,3 +41,6 @@ void RobotBehaviorDriller::vfunc_02(unsigned short propId)
         m_sub460.Trigger(0);
     }
 }
+
+struct C0054ee00 { void FUN_0054d830(); void *vfunc_00(int flags); };
+void *C0054ee00::vfunc_00(int flags) { FUN_0054d830(); if (flags & 1) ::operator delete(this); return this; }

@@ -270,3 +270,6 @@ void D3D9VertexFormat::vfunc_61(unsigned int a, unsigned int b, unsigned int c)
 
 struct SDD_005d3ae0 { virtual ~SDD_005d3ae0(); };
 SDD_005d3ae0::~SDD_005d3ae0() {}
+
+struct C005d3790 { void FUN_005d3710(); void *vfunc_00(int flags); };
+void *C005d3790::vfunc_00(int flags) { FUN_005d3710(); if (flags & 1) ::operator delete(this); return this; }

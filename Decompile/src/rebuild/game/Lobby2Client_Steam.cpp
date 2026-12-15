@@ -32,3 +32,6 @@ void Lobby2Client_Steam::vfunc_19()
     }
     m_callbacks18.m_count = 0;
 }
+
+struct C007b39e0 { virtual ~C007b39e0(); void FUN_007b6450(); };
+C007b39e0::~C007b39e0() { FUN_007b6450(); }

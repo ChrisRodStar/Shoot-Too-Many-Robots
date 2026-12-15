@@ -25,3 +25,6 @@ unsigned int GroundRobot::vfunc_82()
     }
     return flags & ~0x04000000u;
 }
+
+struct C005604c0 { void FUN_00560420(); void *vfunc_00(int flags); };
+void *C005604c0::vfunc_00(int flags) { FUN_00560420(); if (flags & 1) ::operator delete(this); return this; }

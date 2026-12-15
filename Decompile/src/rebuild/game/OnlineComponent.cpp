@@ -20,3 +20,6 @@ void OnlineComponent::vfunc_12(unsigned short propId)
         m_owner04->SetData(m_data28);
     }
 }
+
+struct C00732650 { void FUN_00730070(); void *vfunc_00(int flags); };
+void *C00732650::vfunc_00(int flags) { FUN_00730070(); if (flags & 1) ::operator delete(this); return this; }

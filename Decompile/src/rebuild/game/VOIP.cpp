@@ -21,3 +21,6 @@ int VOIP::vfunc_04(int)
 void VOIP::vfunc_13(int, int, int, int, int, int, int, int, int)
 {
 }
+
+struct C0076a100 { void FUN_00769e90(); void *vfunc_00(int flags); };
+void *C0076a100::vfunc_00(int flags) { FUN_00769e90(); if (flags & 1) ::operator delete(this); return this; }

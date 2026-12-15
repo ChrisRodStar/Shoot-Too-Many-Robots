@@ -60,3 +60,6 @@ void WorldWeaponComponent::vfunc_04()
         m_secondary.vfunc_12()->OnDetach(&m_secondary);
     }
 }
+
+struct C005afbd0 { void FUN_005af6d0(); void *vfunc_00(int flags); };
+void *C005afbd0::vfunc_00(int flags) { FUN_005af6d0(); if (flags & 1) ::operator delete(this); return this; }

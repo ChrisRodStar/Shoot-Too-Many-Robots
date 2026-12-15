@@ -21,3 +21,6 @@ bool SomervilleTitleManager::vfunc_01(int)
 {
     return false;
 }
+
+struct C00404ff0 { virtual ~C00404ff0(); void FUN_007152c0(); };
+C00404ff0::~C00404ff0() { FUN_007152c0(); }

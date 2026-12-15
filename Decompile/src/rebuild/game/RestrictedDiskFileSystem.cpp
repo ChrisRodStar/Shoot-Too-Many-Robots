@@ -37,3 +37,6 @@ bool RestrictedDiskFileSystem::vfunc_09(const RdfsPath* path, int a, int b, int 
     }
     return false;
 }
+
+struct C0082d200 { void FUN_0082c640(); void *vfunc_00(int flags); };
+void *C0082d200::vfunc_00(int flags) { FUN_0082c640(); if (flags & 1) ::operator delete(this); return this; }

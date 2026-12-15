@@ -122,3 +122,6 @@ void SomervilleCamera::vfunc_16(void)
     this->m_0x528 = this->m_0x108;
     this->m_0x52c = this->m_0x10c;
 }
+
+struct C0051f0f0 { void FUN_00519e10(); void *vfunc_00(int flags); };
+void *C0051f0f0::vfunc_00(int flags) { FUN_00519e10(); if (flags & 1) ::operator delete(this); return this; }

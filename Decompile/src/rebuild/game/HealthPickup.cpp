@@ -15,3 +15,6 @@ void HealthPickup::vfunc_26(HealthPickupTarget* target)
         BaseOnPickup(target);
     }
 }
+
+struct C005aa300 { virtual ~C005aa300(); void FUN_005a9d40(); };
+C005aa300::~C005aa300() { FUN_005a9d40(); }

@@ -13,3 +13,6 @@ void D3D9VertexBuffer::vfunc_02()
     }
     m_mutex1c.Unlock();
 }
+
+struct C005d26b0 { void FUN_005d2400(); void *vfunc_00(int flags); };
+void *C005d26b0::vfunc_00(int flags) { FUN_005d2400(); if (flags & 1) ::operator delete(this); return this; }

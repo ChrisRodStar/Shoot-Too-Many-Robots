@@ -25,3 +25,6 @@ bool PCProfiles::vfunc_45(int, int, PCProfileId* id)
 {
     return id->Check(id->val);
 }
+
+struct C008fb020 { void FUN_008fad80(); void *vfunc_00(int flags); };
+void *C008fb020::vfunc_00(int flags) { FUN_008fad80(); if (flags & 1) ::operator delete(this); return this; }

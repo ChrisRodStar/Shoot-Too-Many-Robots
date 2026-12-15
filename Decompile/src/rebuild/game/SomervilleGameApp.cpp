@@ -248,3 +248,6 @@ void SomervilleGameApp::ClientReceiveHostMigrationTarget(NetPeerId target, HostM
     ((GlobalState *)DAT_00af27a0)->SetHostMigrationTarget(target, data);
     ((GlobalState *)DAT_00af27a0)->SendRPC(DAT_00add0c0, m_260, &target, DAT_00ad9c28);
 }
+
+struct C004480e0 { void FUN_0043fbe0(); void *vfunc_00(int flags); };
+void *C004480e0::vfunc_00(int flags) { FUN_0043fbe0(); if (flags & 1) ::operator delete(this); return this; }

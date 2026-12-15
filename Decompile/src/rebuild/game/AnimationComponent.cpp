@@ -17,3 +17,6 @@ void AnimationComponent::vfunc_01()
 void AnimationComponent::vfunc_06(int)
 {
 }
+
+struct C00750810 { void FUN_0074f0b0(); void *vfunc_00(int flags); };
+void *C00750810::vfunc_00(int flags) { FUN_0074f0b0(); if (flags & 1) ::operator delete(this); return this; }

@@ -28,3 +28,6 @@ void NetworkAnimSyncComponent::vfunc_15(float t)
         m_syncTime28 += (float)(ping / 2000.0);
     }
 }
+
+struct C0059e3a0 { virtual ~C0059e3a0(); void FUN_00752ab0(); };
+C0059e3a0::~C0059e3a0() { FUN_00752ab0(); }

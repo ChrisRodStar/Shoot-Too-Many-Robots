@@ -19,3 +19,6 @@ int SimpleUpdateJob::vfunc_01()
     }
     return m_field_008;
 }
+
+struct C00776aa0 { void FUN_00776990(); void *vfunc_00(int flags); };
+void *C00776aa0::vfunc_00(int flags) { FUN_00776990(); if (flags & 1) ::operator delete(this); return this; }

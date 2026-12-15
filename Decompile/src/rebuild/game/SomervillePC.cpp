@@ -86,3 +86,6 @@ void SomervillePC::vfunc_20() { g_spcApp->s17(); }
 void SomervillePC::vfunc_21() { g_spcApp->s18(); }
 void SomervillePC::vfunc_22() { g_spcApp->s19(); }
 void SomervillePC::vfunc_23() { SPCAppResetState(g_spcApp); }
+
+struct C00404fa0 { void FUN_00404f40(); void *vfunc_00(int flags); };
+void *C00404fa0::vfunc_00(int flags) { FUN_00404f40(); if (flags & 1) ::operator delete(this); return this; }

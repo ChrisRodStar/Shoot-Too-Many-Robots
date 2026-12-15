@@ -12,3 +12,6 @@ void TallyScreen::ClientLeaderboardFlushesComplete()
         m_sub310->OnFlushesComplete();
     }
 }
+
+struct C004c6980 { void FUN_004c24c0(); void *vfunc_00(int flags); };
+void *C004c6980::vfunc_00(int flags) { FUN_004c24c0(); if (flags & 1) ::operator delete(this); return this; }

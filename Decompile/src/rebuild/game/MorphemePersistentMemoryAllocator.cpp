@@ -15,3 +15,6 @@ void MorphemePersistentMemoryAllocator::vfunc_02(void* ptr)
 {
     MorphemeEngineFree(ptr);
 }
+
+struct C0077f370 { virtual ~C0077f370(); void FUN_0083b480(); };
+C0077f370::~C0077f370() { FUN_0083b480(); }

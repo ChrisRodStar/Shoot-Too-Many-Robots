@@ -11,3 +11,6 @@ TiXmlDocument *TiXmlDocument::vfunc_04()
 {
     return this;
 }
+
+struct C008f6670 { void FUN_008f6600(); void *vfunc_00(int flags); };
+void *C008f6670::vfunc_00(int flags) { FUN_008f6600(); if (flags & 1) ::operator delete(this); return this; }

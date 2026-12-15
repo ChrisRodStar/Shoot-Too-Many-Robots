@@ -36,3 +36,6 @@ void Projectile::vfunc_34(ProjectileVec3& out, const ProjectileVec3& pos, float 
     ProjectileVec3 delta = vel * dt;
     out = pos + delta;
 }
+
+struct C00598390 { void FUN_005957f0(); void *vfunc_00(int flags); };
+void *C00598390::vfunc_00(int flags) { FUN_005957f0(); if (flags & 1) ::operator delete(this); return this; }

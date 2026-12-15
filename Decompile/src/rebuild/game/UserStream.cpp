@@ -93,3 +93,6 @@ NxStream& UserStream::vfunc_12(const void* buffer, unsigned int size)
     stream_fwrite(buffer, size, 1, m_fp);
     return *this;
 }
+
+struct C008e5dd0 { void FUN_008e56b0(); void *vfunc_00(int flags); };
+void *C008e5dd0::vfunc_00(int flags) { FUN_008e56b0(); if (flags & 1) ::operator delete(this); return this; }

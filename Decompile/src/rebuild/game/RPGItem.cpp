@@ -80,3 +80,6 @@ int *RPGItem::vfunc_16()
 {
     return &m_field_00c;
 }
+
+struct C0047eeb0 { void FUN_004eae10(); void *vfunc_00(int flags); };
+void *C0047eeb0::vfunc_00(int flags) { FUN_004eae10(); if (flags & 1) ::operator delete(this); return this; }

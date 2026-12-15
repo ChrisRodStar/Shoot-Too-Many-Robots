@@ -19,3 +19,6 @@ bool Sprite::vfunc_07(SpriteBounds& out)
     out.f5 = m_bounds48.f5;
     return true;
 }
+
+struct C00752a40 { void FUN_00752230(); void *vfunc_00(int flags); };
+void *C00752a40::vfunc_00(int flags) { FUN_00752230(); if (flags & 1) ::operator delete(this); return this; }

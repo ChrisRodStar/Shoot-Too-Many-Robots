@@ -10,3 +10,6 @@ bool CheckpointEventComponent::vfunc_15()
 {
     return BaseVfunc15();
 }
+
+struct C005acea0 { void FUN_005acce0(); void *vfunc_00(int flags); };
+void *C005acea0::vfunc_00(int flags) { FUN_005acce0(); if (flags & 1) ::operator delete(this); return this; }

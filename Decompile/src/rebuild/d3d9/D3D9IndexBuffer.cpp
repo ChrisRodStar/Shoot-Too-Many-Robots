@@ -24,3 +24,6 @@ void D3D9IndexBuffer::vfunc_02()
 {
     m_ib->Unlock();
 }
+
+struct C005d2390 { void FUN_005d2330(); void *vfunc_00(int flags); };
+void *C005d2390::vfunc_00(int flags) { FUN_005d2330(); if (flags & 1) ::operator delete(this); return this; }

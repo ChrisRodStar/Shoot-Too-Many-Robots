@@ -16,3 +16,6 @@ void RoomBossOverlordComponent::vfunc_07()
 {
     sub_005c5cf0();
 }
+
+struct C005a1e70 { virtual ~C005a1e70(); void FUN_005c5c40(); };
+C005a1e70::~C005a1e70() { FUN_005c5c40(); }

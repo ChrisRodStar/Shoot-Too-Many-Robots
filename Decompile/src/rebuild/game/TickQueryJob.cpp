@@ -18,3 +18,6 @@ int TickQueryJob::vfunc_01()
 void TickQueryJob::vfunc_02()
 {
 }
+
+struct C00743150 { void FUN_007430f0(); void *vfunc_00(int flags); };
+void *C00743150::vfunc_00(int flags) { FUN_007430f0(); if (flags & 1) ::operator delete(this); return this; }

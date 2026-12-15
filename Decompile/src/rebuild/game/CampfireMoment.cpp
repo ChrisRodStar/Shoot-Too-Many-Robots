@@ -20,3 +20,6 @@ bool CampfireMoment::vfunc_15()
     }
     return false;
 }
+
+struct C00586800 { void FUN_00583dd0(); void *vfunc_00(int flags); };
+void *C00586800::vfunc_00(int flags) { FUN_00583dd0(); if (flags & 1) ::operator delete(this); return this; }
