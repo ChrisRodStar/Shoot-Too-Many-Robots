@@ -196,3 +196,4 @@ struct U0060de70 { void *f0; void FUN_005db100(void *a, void *b); };
 struct C0060de70 { void *f0; char pad[0xc]; U0060de70 f10; char pad2[0x1c]; void *f30; void FUN_0060b410(void *a); C0060de70 *FUN_0060de70(void *a, void *b, void *c); };
 C0060de70 *C0060de70::FUN_0060de70(void *a, void *b, void *c) { FUN_0060b410(a); f0 = (void *)vt1_0060de70; f10.f0 = (void *)vt2_0060de70; f30 = c; f10.FUN_005db100(a, b); return this; }
 
+void *C006095f0::FUN_006095f0() { int r = v2(); if (r >= 6 && r <= 42) return (char *)this - 0x10; return 0; }
