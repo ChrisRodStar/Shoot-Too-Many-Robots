@@ -74710,6 +74710,23 @@
       }
     },
     {
+      "address": "0x00878a10",
+      "size": 33,
+      "symbol": "?FUN_00878a10x@@YAXPAUS00878a10x@@@Z",
+      "source": "src/rebuild/misc/unassigned_0084.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0084.cpp",
+      "relocations": {
+        "?FUN_0084e180x@@YAXPAX@Z": "0x0084e180"
+      }
+    },
+    {
       "address": "0x0087a4c0",
       "size": 28,
       "symbol": "?FUN_0087a4c0x@@YAHPAX00@Z",
