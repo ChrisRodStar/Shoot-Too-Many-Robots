@@ -44,3 +44,12 @@ extern "C" { extern char v_00768210[]; }
 struct C00768210 { void FUN_5d26d0(); void FUN_00768210(); };
 void C00768210::FUN_00768210() { *(void **)this = (void *)v_00768210; FUN_5d26d0(); }
 
+struct C00763fb0x { unsigned char p[0x1c]; int f1c; void FUN_00756270(int v); void FUN_00763fb0(); };
+void C00763fb0x::FUN_00763fb0() { f1c = 3; FUN_00756270(1); }
+struct G00760150x { void FUN_00760070(void *a); };
+extern G00760150x *_g_00b03d00;
+struct C00760150x { int f0; void FUN_00760150(); };
+void C00760150x::FUN_00760150() { if (f0) _g_00b03d00->FUN_00760070(this); }
+void __cdecl FUN_00820e20x(void *a, int b, int c, int d, int e);
+void FUN_0075fa40x(void *a) { FUN_00820e20x(a, 0x10, 0, 0, 0); }
+void FUN_0075fa60x(void *a, void *b) { FUN_00820e20x(a, (int)b, 0, 0, 0); }

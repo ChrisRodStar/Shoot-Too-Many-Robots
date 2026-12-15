@@ -41033,6 +41033,40 @@
       }
     },
     {
+      "address": "0x0075fa40",
+      "size": 22,
+      "symbol": "?FUN_0075fa40x@@YAXPAX@Z",
+      "source": "src/rebuild/misc/unassigned_0060.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0060.cpp",
+      "relocations": {
+        "?FUN_00820e20x@@YAXPAXHHHH@Z": "0x00820e20"
+      }
+    },
+    {
+      "address": "0x0075fa60",
+      "size": 25,
+      "symbol": "?FUN_0075fa60x@@YAXPAX0@Z",
+      "source": "src/rebuild/misc/unassigned_0060.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0060.cpp",
+      "relocations": {
+        "?FUN_00820e20x@@YAXPAXHHHH@Z": "0x00820e20"
+      }
+    },
+    {
       "address": "0x0075fab0",
       "size": 6,
       "symbol": "?FUN_0075fab0@@YAXXZ",
@@ -41099,6 +41133,24 @@
         "/IDecompile/include"
       ],
       "unit": "misc/unassigned_0060.cpp"
+    },
+    {
+      "address": "0x00760150",
+      "size": 18,
+      "symbol": "?FUN_00760150@C00760150x@@QAEXXZ",
+      "source": "src/rebuild/misc/unassigned_0060.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0060.cpp",
+      "relocations": {
+        "?FUN_00760070@G00760150x@@QAEXPAX@Z": "0x00760070",
+        "?_g_00b03d00@@3PAUG00760150x@@A": "0x00b03d00"
+      }
     },
     {
       "address": "0x00760ac0",
@@ -41254,6 +41306,23 @@
         "??_7BaseAchievement@@6B@": "0x00a05704",
         "??1AchievementStr@@QAE@XZ": "0x008214a0",
         "??3@YAXPAX@Z": "0x00821090"
+      }
+    },
+    {
+      "address": "0x00763fb0",
+      "size": 15,
+      "symbol": "?FUN_00763fb0@C00763fb0x@@QAEXXZ",
+      "source": "src/rebuild/misc/unassigned_0060.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0060.cpp",
+      "relocations": {
+        "?FUN_00756270@C00763fb0x@@QAEXH@Z": "0x00756270"
       }
     },
     {
