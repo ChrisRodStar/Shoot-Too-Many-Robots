@@ -145,3 +145,7 @@ int FUN_0087d360x(void *a, void *b, void *c, void *d) { int r = FUN_0084ac30y(c,
 int FUN_0084ac30z(void *a, void *b, void *c, void *d);
 int FUN_0084d300y(void *a, void *b);
 int FUN_0087d240x(void *a, void *b, void *c, void *d) { int r = FUN_0084ac30z(c, (void *)0xa1fbc8, d, (void *)0x9ce2eb); if (r <= 0) return 0; return FUN_0084d300y(c, b) > 0; }
+int FUN_00875680x(void *a, void *b);
+struct U008758d0x { unsigned char p[0x14]; unsigned char f14; };
+struct T008758d0x { unsigned char p[0x14]; U008758d0x *f14; unsigned char p2[0x20 - 0x18]; void *f20; unsigned char p3[0x64 - 0x24]; int f64; void *f68; void *f6c; };
+int FUN_008758d0x(T008758d0x *a, void *b, void *c) { int r = FUN_00875680x(c, b); if (!r) return 1; if (!(a->f14->f14 & 1)) return 0; a->f64 = r; a->f68 = b; a->f6c = c; return ((int (*)(int, T008758d0x *))a->f20)(0, a); }
