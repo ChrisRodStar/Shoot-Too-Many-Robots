@@ -117,3 +117,9 @@ struct C007f0260 { char pad[0x90]; float f90; float f94; void FUN_007f0260(); };
 void C007f0260::FUN_007f0260() { f90 = g_007f0260; f94 = f90; }
 struct B007fffa0 { bool FUN_00800900(int a, int b, int c, int d); };
 bool FUN_007fffa0(B007fffa0 *p) { p->FUN_00800900(0, 0xd, 0, 0); return true; }
+struct B007f1a40 { int FUN_007ef710(); };
+struct C007f1a40 { char pad[0x38]; void *f38; B007f1a40 *f3c; void *FUN_007f1a40(unsigned i); };
+void *C007f1a40::FUN_007f1a40(unsigned i) { if (i < (unsigned)f3c->FUN_007ef710()) return (char *)f38 + i * 36; return 0; }
+struct B007f19e0 { int FUN_007ef700(); };
+struct C007f19e0 { char pad[0x34]; void *f34; char pad2[4]; B007f19e0 *f3c; void *FUN_007f19e0(unsigned i); };
+void *C007f19e0::FUN_007f19e0(unsigned i) { if (i < (unsigned)f3c->FUN_007ef700()) return (char *)f34 + i * 12; return 0; }
