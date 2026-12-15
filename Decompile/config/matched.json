@@ -41780,6 +41780,23 @@
       }
     },
     {
+      "address": "0x00768a10",
+      "size": 58,
+      "symbol": "??0C00768a10x@@QAE@PAUS00768a10x@@@Z",
+      "source": "src/rebuild/misc/unassigned_0060.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0060.cpp",
+      "relocations": {
+        "?FUN_00763f20@C00768a10x@@QAEXXZ": "0x00763f20"
+      }
+    },
+    {
       "address": "0x00768b90",
       "size": 30,
       "symbol": "?FUN_00768b90@C00768b90@@QAEPAXH@Z",
