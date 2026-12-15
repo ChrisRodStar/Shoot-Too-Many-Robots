@@ -55,3 +55,6 @@ int __cdecl FUN_00960450x(void *a);
 struct T0092ea70x { void *f0; void *f8; void *f10; };
 struct S0092ea70x { unsigned char p[0x15c]; struct T0092ea70x arr[1]; };
 int FUN_0092ea70x(S0092ea70x *a, int i) { void *v = *(void **)((char *)a + 0x15c + i * 24); if (v) return FUN_00960450x(v) != 0; return 0; }
+extern int (__stdcall *g0092a6e0a)(int a, int b);
+extern void (__stdcall *g0092a6e0b)(int a);
+int FUN_0092a6e0x(int *a) { int r = g0092a6e0a(*a, -1); int ok = r == 0; g0092a6e0b(*a); *a = 0; return ok; }
