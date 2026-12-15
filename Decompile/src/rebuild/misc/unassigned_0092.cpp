@@ -831,3 +831,6 @@ void C008e5cf0::FUN_008e5cf0() { *(void **)this = (void *)v_008e5cf0; }
 extern void *V008e5cd0x[];
 struct C008e5cd0x { void *vf; int f4; C008e5cd0x(int a); };
 C008e5cd0x::C008e5cd0x(int a) { vf = &V008e5cd0x; f4 = a; }
+extern void *V008e5b20x[];
+struct C008e5b20x { void *vf; int f4; int f8; int fc; C008e5b20x(); };
+C008e5b20x::C008e5b20x() { vf = &V008e5b20x; f4 = 0; f8 = 0; fc = 0; }
