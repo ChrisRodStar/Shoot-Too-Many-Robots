@@ -53283,6 +53283,40 @@
       }
     },
     {
+      "address": "0x0086a950",
+      "size": 24,
+      "symbol": "?FUN_0086a950@@YAHPAX0@Z",
+      "source": "src/rebuild/misc/unassigned_0083.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0083.cpp",
+      "relocations": {
+        "_d_0086a950": "0x00a35fe0"
+      }
+    },
+    {
+      "address": "0x0086bd50",
+      "size": 24,
+      "symbol": "?FUN_0086bd50@@YAHPAX0@Z",
+      "source": "src/rebuild/misc/unassigned_0083.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0083.cpp",
+      "relocations": {
+        "_d_0086bd50": "0x00a36048"
+      }
+    },
+    {
       "address": "0x0086bd70",
       "size": 14,
       "symbol": "?FUN_0086bd70@@YAHXZ",
@@ -53709,6 +53743,23 @@
       "unit": "misc/unassigned_0083.cpp"
     },
     {
+      "address": "0x008738d0",
+      "size": 24,
+      "symbol": "?FUN_008738d0@@YAHPAX0@Z",
+      "source": "src/rebuild/misc/unassigned_0083.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0083.cpp",
+      "relocations": {
+        "_d_008738d0": "0x00a37d58"
+      }
+    },
+    {
       "address": "0x008738f0",
       "size": 19,
       "symbol": "?FUN_008738f0@@YAHPAX@Z",
@@ -53859,6 +53910,23 @@
         "/IDecompile/include"
       ],
       "unit": "misc/unassigned_0083.cpp"
+    },
+    {
+      "address": "0x008740b0",
+      "size": 24,
+      "symbol": "?FUN_008740b0@@YAHPAX0@Z",
+      "source": "src/rebuild/misc/unassigned_0083.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0083.cpp",
+      "relocations": {
+        "_d_008740b0": "0x00a3807c"
+      }
     },
     {
       "address": "0x008740d0",

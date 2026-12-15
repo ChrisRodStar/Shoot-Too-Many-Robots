@@ -109,3 +109,12 @@ int FUN_008740e0(void *p) { return FUN_00865010(p, d_008740e0); }
 extern "C" { extern char d_00874210[]; }
 int FUN_00845ea0(void *p, void *q);
 int FUN_00874210(void *p) { return FUN_00845ea0(p, d_00874210); }
+extern "C" { extern char d_0086a950[]; }
+int FUN_00864780(void *p, void *q, void *s);
+int FUN_0086a950(void *p, void *q) { return FUN_00864780(p, q, d_0086a950); }
+extern "C" { extern char d_0086bd50[]; }
+int FUN_0086bd50(void *p, void *q) { return FUN_00864780(p, q, d_0086bd50); }
+extern "C" { extern char d_008738d0[]; }
+int FUN_008738d0(void *p, void *q) { return FUN_00864780(p, q, d_008738d0); }
+extern "C" { extern char d_008740b0[]; }
+int FUN_008740b0(void *p, void *q) { return FUN_00864780(p, q, d_008740b0); }
