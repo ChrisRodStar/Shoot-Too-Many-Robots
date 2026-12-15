@@ -303,3 +303,18 @@ void S008b1030x::go(SA008b1030x *a, void *b) { if (a->g2(0x11, b)) { a->g3(this,
 struct SA008b3110x { bool g2(int a, void *b); void g3(void *a, char *b, int c); void g5(); };
 struct S008b3110x { int f0; int f4; int f8; int fc; void go(SA008b3110x *a, void *b); };
 void S008b3110x::go(SA008b3110x *a, void *b) { if (a->g2(0x2f, b)) { a->g3(this, (char *)0x009ceb10, 0); a->g3(&f4, (char *)0x009e6724, 0); a->g3(&f8, (char *)0x00a44f1c, 0); a->g3(&fc, (char *)0x00a45318, 0); a->g5(); } }
+struct SB008a7970x { char _p0[0xfc]; int *ffc; int *f100; };
+struct S008a7970x { void g(int, int); void f(int, SB008a7970x *, int); };
+int FUN_008a8af0(void *, char *, ...);
+void S008a7970x::f(int a, SB008a7970x *b, int c) { FUN_008a8af0((void *)a, (char *)0x00a40fb8, c, c); int count = b->f100 - b->ffc; int i; for (i = 0; i < count; ++i) g(a, b->ffc[i]); FUN_008a8af0((void *)a, (char *)0x00a40fa0); }
+char *FUN_008aae20(int a) { char *r = 0; switch (a) { case 1: r = (char *)0x00a42ae0; break; case 2: r = (char *)0x00a42ac8; break; case 4: r = (char *)0x00a42ab0; break; case 8: r = (char *)0x00a42a98; break; case 16: r = (char *)0x00a42a80; break; case 32: r = (char *)0x00a42a68; break; case 64: r = (char *)0x00a42a38; break; case 128: r = (char *)0x00a42a50; break; case 256: r = (char *)0x00a42a20; break; case 512: r = (char *)0x00a42a04; break; } return r; }
+char *FUN_008ab5b0(int a) { char *r = 0; switch (a) { case 1: r = (char *)0x00a42de4; break; case 2: r = (char *)0x00a42dc8; break; case 4: r = (char *)0x00a42da8; break; case 8: r = (char *)0x00a42d8c; break; case 16: r = (char *)0x00a42d6c; break; case 32: r = (char *)0x00a42d54; break; case 64: r = (char *)0x00a42d1c; break; case 128: r = (char *)0x00a42d38; break; case 256: r = (char *)0x00a42d00; break; case 512: r = (char *)0x00a42ce0; break; } return r; }
+struct SA008b0b60x { bool g2(int a, void *b); void g3(void *a, char *b, int c); void g3b(void *a, char *b, int c); void g3c(void *a, char *b, int c); void g5(); };
+struct S008b0b60x { int f0; int f4; int f8; int fc; int f10; void f(SA008b0b60x *a, void *b); };
+void S008b0b60x::f(SA008b0b60x *a, void *b) { if (a->g2(0xc, b)) { a->g3(this, (char *)0x00a44e04, 1); a->g3b(&f4, (char *)0x00a44df0, 1); a->g3c(&f8, (char *)0x00a44de8, 1); a->g3c(&fc, (char *)0x00a44ddc, 1); a->g3c(&f10, (char *)0x00a44dd4, 0); a->g5(); } }
+struct SA008b1490x { bool g2(int a, void *b); void g3(void *a, char *b, int c); void g5(); };
+struct S008b1490x { int f0; int f4; int f8; int fc; int f10; void f(SA008b1490x *a, void *b); };
+void S008b1490x::f(SA008b1490x *a, void *b) { if (a->g2(0x13, b)) { a->g3(this, (char *)0x00a44efc, 0); a->g3(&f4, (char *)0x00a44ef0, 0); a->g3(&f8, (char *)0x00a44edc, 0); a->g3(&fc, (char *)0x00a44ec8, 0); a->g3(&f10, (char *)0x00a44ebc, 0); a->g5(); } }
+struct SA008b1c90x { bool g2(int a, void *b); void g3(void *a, char *b, int c); void g5(); };
+struct S008b1c90x { int f0; int f4; int f8; int fc; int f10; void f(SA008b1c90x *a, void *b); };
+void S008b1c90x::f(SA008b1c90x *a, void *b) { if (a->g2(0x1e, b)) { a->g3(this, (char *)0x00a45128, 0); a->g3(&f4, (char *)0x00a45118, 0); a->g3(&f8, (char *)0x00a45108, 0); a->g3(&fc, (char *)0x00a450f8, 0); a->g3(&f10, (char *)0x00a450e8, 0); a->g5(); } }
