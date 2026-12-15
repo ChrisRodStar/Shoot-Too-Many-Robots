@@ -24,10 +24,10 @@ struct C004291c0 { char pad[0x314]; T004291c0* f314; bool FUN_004291c0(); };
 bool C004291c0::FUN_004291c0() { return f314 != 0 && f314->f38 == 0; }
 struct T00429990 { char pad[0x40]; unsigned char f40; };
 struct C00429990 { char pad[0x2e0]; T00429990** f2e0; unsigned char FUN_00429990(unsigned i); };
-unsigned char C00429990::FUN_00429990(unsigned i) { if (i >= 4) return 0; return f2e0[i]->f40; }
+unsigned char C00429990::FUN_00429990(unsigned i) { if (i < 4) return f2e0[i]->f40; return 0; }
 
 struct C004299b0 { char pad[0x2ec]; T00429990** f2ec; unsigned char FUN_004299b0(unsigned i); };
-unsigned char C004299b0::FUN_004299b0(unsigned i) { if (i >= 4) return 0; return f2ec[i]->f40; }
+unsigned char C004299b0::FUN_004299b0(unsigned i) { if (i < 4) return f2ec[i]->f40; return 0; }
 
 struct C0042a320 { char pad[0x2ec]; void** f2ec; void* FUN_0042a320(unsigned i); };
 void* C0042a320::FUN_0042a320(unsigned i) { return i < 4 ? f2ec[i] : 0; }
@@ -44,3 +44,6 @@ extern "C" { extern void *g_0042bf10; }
 void FUN_0042bf10(void *p) { void *t = g_0042bf10; if (t) FUN_0042a090(p); }
 struct C00428160 { char pad[0x100]; unsigned char f100; unsigned char f101; unsigned short f102; void FUN_00428160(unsigned char *out); };
 void C00428160::FUN_00428160(unsigned char *out) { out[0] = f100; out[1] = f101; *(unsigned short *)(out + 2) = f102; }
+struct B0042b5b0 { char pad[0x40]; unsigned char f40; };
+struct C0042b5b0 { char pad[0x2e0]; B0042b5b0 **f2e0; void FUN_0042b5b0(unsigned i, unsigned char v); };
+void C0042b5b0::FUN_0042b5b0(unsigned i, unsigned char v) { if (i < 4) f2e0[i]->f40 = v; }
