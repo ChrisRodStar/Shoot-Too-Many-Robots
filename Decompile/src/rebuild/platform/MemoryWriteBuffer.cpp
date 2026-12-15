@@ -35,3 +35,6 @@ MemoryWriteBuffer& MemoryWriteBuffer::vfunc_11(unsigned __int64 v)
     vfunc_12(&v, 8);
     return *this;
 }
+
+struct C008e5df0 { void FUN_008e58c0(); void *vfunc_00(int flags); };
+void *C008e5df0::vfunc_00(int flags) { FUN_008e58c0(); if (flags & 1) ::operator delete(this); return this; }

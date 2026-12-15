@@ -34,3 +34,6 @@ bool BufferedSyncFile::vfunc_12()
 {
     return m_pos >= m_size;
 }
+
+struct C0083a680 { void FUN_0083a430(); void *vfunc_00(int flags); };
+void *C0083a680::vfunc_00(int flags) { FUN_0083a430(); if (flags & 1) ::operator delete(this); return this; }

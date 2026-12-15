@@ -148,3 +148,6 @@ void StationaryRobot::vfunc_32()
 void StationaryRobot::vfunc_88()
 {
 }
+
+struct C0055de20 { void FUN_0055dd90(); void *vfunc_00(int flags); };
+void *C0055de20::vfunc_00(int flags) { FUN_0055dd90(); if (flags & 1) ::operator delete(this); return this; }

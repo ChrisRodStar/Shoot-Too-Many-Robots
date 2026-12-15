@@ -127,3 +127,7 @@ void GUIFile::vfunc_00(unsigned char flags) {
         operator delete(this);
     }
 }
+
+void __stdcall FUN_005d4400(void *p);
+struct C00712ba0 { void FUN_00712af0(); void *vfunc_00(int flags); };
+void *C00712ba0::vfunc_00(int flags) { FUN_00712af0(); if (flags & 1) FUN_005d4400(this); return this; }

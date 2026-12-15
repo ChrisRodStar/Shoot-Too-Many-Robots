@@ -10,3 +10,6 @@ int C_VisualScene::vfunc_01()
 {
     return 0x15;
 }
+
+struct C008e1cc0 { void FUN_008e1c10(); void *vfunc_00(int flags); };
+void *C008e1cc0::vfunc_00(int flags) { FUN_008e1c10(); if (flags & 1) ::operator delete(this); return this; }

@@ -64,3 +64,6 @@ bool FxScreenShake::vfunc_13()
 {
     return m_flag_b5;
 }
+
+struct C0089c8a0 { void FUN_0089c6b0(); void *vfunc_00(int flags); };
+void *C0089c8a0::vfunc_00(int flags) { FUN_0089c6b0(); if (flags & 1) ::operator delete(this); return this; }

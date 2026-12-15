@@ -14,3 +14,6 @@ void __stdcall FUN_0089d0d0(int) {}
 void __stdcall FUN_0089d0e0(int) {}
 void __stdcall FUN_0089d0f0(int) {}
 void __stdcall FUN_0089d100(int) {}
+
+struct C0089d5f0 { void FUN_0089cec0(); void *vfunc_00(int flags); };
+void *C0089d5f0::vfunc_00(int flags) { FUN_0089cec0(); if (flags & 1) ::operator delete(this); return this; }

@@ -64,3 +64,6 @@ bool Campfire_FxCameraController::vfunc_15()
 {
     return m_flag_278;
 }
+
+struct C005b7880 { void FUN_005b6f20(); void *vfunc_00(int flags); };
+void *C005b7880::vfunc_00(int flags) { FUN_005b6f20(); if (flags & 1) ::operator delete(this); return this; }

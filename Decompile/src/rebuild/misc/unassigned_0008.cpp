@@ -18,3 +18,5 @@ struct C0049eb60 { long long FUN_0049eb60(); };
 long long C0049eb60::FUN_0049eb60() { return 0x10000; }
 struct C0049ff30 { char pad[0x1ba]; unsigned char f1ba; void FUN_0049ff30(); };
 void C0049ff30::FUN_0049ff30() { f1ba = 1; }
+struct B0049e9c0 { void FUN_0049d260(void *q); };
+void FUN_0049e9c0(B0049e9c0 *p, void *q) { p->FUN_0049d260(q); }

@@ -66,3 +66,6 @@ void Campfire_FxEventTrigger::vfunc_11(int)
 void Campfire_FxEventTrigger::vfunc_12(int)
 {
 }
+
+struct C005bcc20 { void FUN_005bc890(); void *vfunc_00(int flags); };
+void *C005bcc20::vfunc_00(int flags) { FUN_005bc890(); if (flags & 1) ::operator delete(this); return this; }

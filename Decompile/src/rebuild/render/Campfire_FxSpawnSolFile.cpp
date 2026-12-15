@@ -92,3 +92,6 @@ void Campfire_FxSpawnSolFile::vfunc_11(int)
 void Campfire_FxSpawnSolFile::vfunc_12(int)
 {
 }
+
+struct C005c1b80 { void FUN_005c1440(); void *vfunc_00(int flags); };
+void *C005c1b80::vfunc_00(int flags) { FUN_005c1440(); if (flags & 1) ::operator delete(this); return this; }

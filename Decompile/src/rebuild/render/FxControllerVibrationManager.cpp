@@ -21,3 +21,6 @@ unsigned int FxControllerVibrationManager::vfunc_06()
     }
     return 0;
 }
+
+struct C0089be10 { void FUN_0089bc50(); void *vfunc_00(int flags); };
+void *C0089be10::vfunc_00(int flags) { FUN_0089bc50(); if (flags & 1) ::operator delete(this); return this; }

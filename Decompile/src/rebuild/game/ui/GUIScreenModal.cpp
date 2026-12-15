@@ -45,3 +45,6 @@ int *GUIScreenModal::vfunc_25(int *out)
     *out = m_value_09c;
     return out;
 }
+
+struct C0044c110 { void FUN_0044b750(); void *vfunc_00(int flags); };
+void *C0044c110::vfunc_00(int flags) { FUN_0044b750(); if (flags & 1) ::operator delete(this); return this; }

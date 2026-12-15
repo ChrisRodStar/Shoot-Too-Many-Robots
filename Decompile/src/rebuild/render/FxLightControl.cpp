@@ -27,3 +27,6 @@ void FxLightControl::vfunc_06()
     m_flag65 = 0;
     UpdateLight();
 }
+
+struct C0089cea0 { void FUN_0089cdf0(); void *vfunc_00(int flags); };
+void *C0089cea0::vfunc_00(int flags) { FUN_0089cdf0(); if (flags & 1) ::operator delete(this); return this; }

@@ -50,3 +50,5 @@ void FUN_004039f0();
 void FUN_00408d60();
 void FUN_00404730() { FUN_004039f0(); }
 void FUN_004092a0() { FUN_00408d60(); }
+struct B00402080 { void FUN_004012f0(void *q); };
+void FUN_00402080(B00402080 *p, void *q) { p->FUN_004012f0(q); }

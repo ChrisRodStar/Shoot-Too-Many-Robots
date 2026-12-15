@@ -64,3 +64,6 @@ bool FxControllerVibration::vfunc_13()
 {
     return m_flag_6c;
 }
+
+struct C008a1b00 { void FUN_008a1820(); void *vfunc_00(int flags); };
+void *C008a1b00::vfunc_00(int flags) { FUN_008a1820(); if (flags & 1) ::operator delete(this); return this; }

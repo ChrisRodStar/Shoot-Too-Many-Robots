@@ -58,3 +58,6 @@ void Campfire_FxAttachActorToObject::vfunc_11(int)
 void Campfire_FxAttachActorToObject::vfunc_12(int)
 {
 }
+
+struct C005bb660 { void FUN_005bb3d0(); void *vfunc_00(int flags); };
+void *C005bb660::vfunc_00(int flags) { FUN_005bb3d0(); if (flags & 1) ::operator delete(this); return this; }

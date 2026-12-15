@@ -6,3 +6,6 @@
 
 void FUN_0053a140() {}
 void FUN_0053a150() {}
+
+struct C0053fb70 { void FUN_0053b260(); void *vfunc_00(int flags); };
+void *C0053fb70::vfunc_00(int flags) { FUN_0053b260(); if (flags & 1) ::operator delete(this); return this; }

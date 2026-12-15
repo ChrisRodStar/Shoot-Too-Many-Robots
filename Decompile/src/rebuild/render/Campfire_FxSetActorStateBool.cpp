@@ -87,3 +87,6 @@ int Campfire_FxSetActorStateBool::vfunc_18()
 {
     return (unsigned int)m_state <= 3;
 }
+
+struct C005c0da0 { void FUN_005c0c30(); void *vfunc_00(int flags); };
+void *C005c0da0::vfunc_00(int flags) { FUN_005c0c30(); if (flags & 1) ::operator delete(this); return this; }

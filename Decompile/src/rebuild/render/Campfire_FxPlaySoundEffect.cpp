@@ -66,3 +66,6 @@ void Campfire_FxPlaySoundEffect::vfunc_11(int)
 void Campfire_FxPlaySoundEffect::vfunc_12(int)
 {
 }
+
+struct C005c02e0 { void FUN_005bfb50(); void *vfunc_00(int flags); };
+void *C005c02e0::vfunc_00(int flags) { FUN_005bfb50(); if (flags & 1) ::operator delete(this); return this; }

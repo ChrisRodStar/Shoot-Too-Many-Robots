@@ -75,3 +75,6 @@ int WeaponSettings::vfunc_15()
 {
     return m_field_20c;
 }
+
+struct C005771a0 { void FUN_005749d0(); void *vfunc_00(int flags); };
+void *C005771a0::vfunc_00(int flags) { FUN_005749d0(); if (flags & 1) ::operator delete(this); return this; }

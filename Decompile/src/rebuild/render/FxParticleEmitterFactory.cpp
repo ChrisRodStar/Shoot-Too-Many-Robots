@@ -12,3 +12,6 @@ void FxParticleEmitterFactory::vfunc_03(FxParticleEmitterProduct* obj)
 {
     delete obj;
 }
+
+struct C0089dea0 { virtual ~C0089dea0(); void FUN_0078c8b0(); };
+C0089dea0::~C0089dea0() { FUN_0078c8b0(); }

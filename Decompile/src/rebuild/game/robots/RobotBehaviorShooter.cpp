@@ -58,3 +58,6 @@ void RobotBehaviorShooter::vfunc_40(int value)
 {
     m_fieldA8 = value;
 }
+
+struct C0052c380 { void FUN_0052b9e0(); void *vfunc_00(int flags); };
+void *C0052c380::vfunc_00(int flags) { FUN_0052b9e0(); if (flags & 1) ::operator delete(this); return this; }

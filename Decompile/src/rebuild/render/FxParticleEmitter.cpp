@@ -51,3 +51,6 @@ void FxParticleEmitterDrawable::vfunc_02(int, int, int, FxParticleDrawCtx* ctx) 
         ctx->Submit(itemA, itemB);
     }
 }
+
+struct C008a0af0 { void FUN_0089e760(); void *vfunc_00(int flags); };
+void *C008a0af0::vfunc_00(int flags) { FUN_0089e760(); if (flags & 1) ::operator delete(this); return this; }

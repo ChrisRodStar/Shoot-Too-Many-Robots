@@ -19,3 +19,6 @@ int PhysXActorComponent::vfunc_03()
 {
     return checkComponentLimit(this, 0xfa);
 }
+
+struct C007414b0 { void FUN_00740650(); void *vfunc_00(int flags); };
+void *C007414b0::vfunc_00(int flags) { FUN_00740650(); if (flags & 1) ::operator delete(this); return this; }

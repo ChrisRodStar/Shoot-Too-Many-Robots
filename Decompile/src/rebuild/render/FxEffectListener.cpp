@@ -12,3 +12,6 @@ void FxEffectListener::vfunc_01()
         m_owner28->OnListenerNotify(this);
     }
 }
+
+struct C008a1380 { void FUN_008a1240(); void *vfunc_00(int flags); };
+void *C008a1380::vfunc_00(int flags) { FUN_008a1240(); if (flags & 1) ::operator delete(this); return this; }

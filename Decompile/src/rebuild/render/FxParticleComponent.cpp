@@ -32,3 +32,6 @@ void FxParticleComponent::vfunc_20(void *param1)
 {
     sub_0089b110(param1, 0);
 }
+
+struct C0089ba50 { void FUN_0089b730(); void *vfunc_00(int flags); };
+void *C0089ba50::vfunc_00(int flags) { FUN_0089b730(); if (flags & 1) ::operator delete(this); return this; }

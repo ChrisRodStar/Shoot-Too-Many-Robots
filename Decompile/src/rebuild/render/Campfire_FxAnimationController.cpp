@@ -62,3 +62,6 @@ void Campfire_FxAnimationController::vfunc_11(int)
 void Campfire_FxAnimationController::vfunc_12(int)
 {
 }
+
+struct C005bbef0 { void FUN_005bb680(); void *vfunc_00(int flags); };
+void *C005bbef0::vfunc_00(int flags) { FUN_005bb680(); if (flags & 1) ::operator delete(this); return this; }

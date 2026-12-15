@@ -13,3 +13,6 @@ int PhysXSimulatorInternalJob::vfunc_01()
     task->Execute();
     return 4;
 }
+
+struct C00732890 { void FUN_00732810(); void *vfunc_00(int flags); };
+void *C00732890::vfunc_00(int flags) { FUN_00732810(); if (flags & 1) ::operator delete(this); return this; }

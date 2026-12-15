@@ -13,3 +13,6 @@ void PhysXSimulatorJobManager::vfunc_02()
     }
     m_activeCount504 = 0;
 }
+
+struct C007335c0 { void FUN_00733540(); void *vfunc_00(int flags); };
+void *C007335c0::vfunc_00(int flags) { FUN_00733540(); if (flags & 1) ::operator delete(this); return this; }

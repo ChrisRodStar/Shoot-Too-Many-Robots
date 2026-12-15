@@ -18,3 +18,6 @@ void RobotBehaviorSuppressor::vfunc_17(unsigned int val)
         vfunc_18();
     }
 }
+
+struct C0052fde0 { void FUN_0052c3a0(); void *vfunc_00(int flags); };
+void *C0052fde0::vfunc_00(int flags) { FUN_0052c3a0(); if (flags & 1) ::operator delete(this); return this; }

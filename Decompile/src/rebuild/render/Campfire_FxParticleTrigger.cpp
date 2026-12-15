@@ -12,3 +12,6 @@ void __stdcall FUN_005beca0(int) {}
 void __stdcall FUN_005becb0(int) {}
 void __stdcall FUN_005becc0(int) {}
 void __stdcall FUN_005becd0(int) {}
+
+struct C005bf4d0 { void FUN_005bea90(); void *vfunc_00(int flags); };
+void *C005bf4d0::vfunc_00(int flags) { FUN_005bea90(); if (flags & 1) ::operator delete(this); return this; }

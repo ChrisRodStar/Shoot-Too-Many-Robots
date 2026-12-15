@@ -45,3 +45,6 @@ void RobotBehaviorOverlord::vfunc_49()
     BaseVfunc49();
     m_sub90.Trigger(0);
 }
+
+struct C0054fcd0 { void FUN_0054fb00(); void *vfunc_00(int flags); };
+void *C0054fcd0::vfunc_00(int flags) { FUN_0054fb00(); if (flags & 1) ::operator delete(this); return this; }

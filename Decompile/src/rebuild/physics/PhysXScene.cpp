@@ -15,3 +15,6 @@ struct F_007481c0 { unsigned char p[56]; float v; float get(); };
 float F_007481c0::get() { return v; }
 struct F_007481d0 { unsigned char p[60]; float v; float get(); };
 float F_007481d0::get() { return v; }
+
+struct C0074a160 { void FUN_00748ff0(); void *vfunc_00(int flags); };
+void *C0074a160::vfunc_00(int flags) { FUN_00748ff0(); if (flags & 1) ::operator delete(this); return this; }
