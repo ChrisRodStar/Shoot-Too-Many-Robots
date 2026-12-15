@@ -8742,6 +8742,24 @@
       "unit": "game/BrownTown.cpp"
     },
     {
+      "address": "0x0055d370",
+      "size": 30,
+      "symbol": "?vfunc_00@BrownTownBase@@QAEPAXH@Z",
+      "source": "src/rebuild/game/BrownTown.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/BrownTown.cpp",
+      "relocations": {
+        "??3@YAXPAX@Z": "0x00821090",
+        "?FUN_0055cfe0@BrownTownBase@@QAEXXZ": "0x0055cfe0"
+      }
+    },
+    {
       "address": "0x0055d3c0",
       "size": 6,
       "symbol": "?vfunc_01@StationaryRobot@@UAEXXZ",

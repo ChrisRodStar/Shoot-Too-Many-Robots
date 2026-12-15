@@ -517,3 +517,11 @@ void BrownTownActor::vfunc_17(int mode, float val)
         break;
     }
 }
+
+void *BrownTownBase::vfunc_00(int flags)
+{
+    FUN_0055cfe0();
+    if (flags & 1)
+        ::operator delete(this);
+    return this;
+}

@@ -555,6 +555,8 @@ struct BrownTownBase {
     virtual void b131();
     virtual void b132();
     virtual void b133();
+    void *vfunc_00(int flags);
+    void FUN_0055cfe0();
 };
 
 /* The second vtable (0x009e42b4, 19 slots) is an interface subobject stored at
