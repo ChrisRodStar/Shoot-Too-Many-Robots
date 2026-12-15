@@ -75,3 +75,8 @@ void FUN_00920130x(S00920130x **pp) { S00920130x *p = *pp; if (p->f866c && p->f8
 int __cdecl FUN_0092be90x(int a, void *b, int *c);
 int __cdecl FUN_009291d0x(int a, int *b, void *c, void *d);
 int FUN_00929290x(void *a1, void *a2) { int t; if (FUN_0092be90x(2, a1, &t) > 0) return FUN_009291d0x(2, &t, a1, a2); return 0; }
+extern void *g0092a690x;
+void __cdecl FUN_00929bd0x(void *a, void *b, void *c, void *d);
+void FUN_0092a690x(void *a1, void *a2, void *a3) { FUN_00929bd0x(a1, g0092a690x, a2, &a3); }
+int __cdecl FUN_0091dad0x(void *a, void *b, void *c, int *d);
+int FUN_0091dc90x(void *a1, void *a2, void *a3, int *a4, int a5) { *a4 = 0; if (a5 < 0) return -2; return FUN_0091dad0x(a1, a2, a3, a4); }

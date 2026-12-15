@@ -88320,6 +88320,20 @@
       "unit": "misc/unassigned_0096.cpp"
     },
     {
+      "address": "0x0091dc90",
+      "size": 48,
+      "symbol": "?FUN_0091dc90x@@YAHPAX00PAHH@Z",
+      "source": "src/rebuild/misc/unassigned_0096.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0096.cpp"
+    },
+    {
       "address": "0x0091dd20",
       "size": 38,
       "symbol": "?FUN_0091dd20x@@YAXPAUS0091dd20x@@@Z",
@@ -88546,6 +88560,23 @@
         "/IDecompile/include"
       ],
       "unit": "misc/unassigned_0096.cpp"
+    },
+    {
+      "address": "0x0092a690",
+      "size": 31,
+      "symbol": "?FUN_0092a690x@@YAXPAX00@Z",
+      "source": "src/rebuild/misc/unassigned_0096.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0096.cpp",
+      "relocations": {
+        "?g0092a690x@@3PAXA": "0x9cc31c"
+      }
     },
     {
       "address": "0x0092a6b0",
