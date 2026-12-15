@@ -41196,6 +41196,23 @@
       }
     },
     {
+      "address": "0x0075bda0",
+      "size": 42,
+      "symbol": "?FUN_0075bda0x@@YA_NPAXPAH@Z",
+      "source": "src/rebuild/misc/unassigned_0060.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0060.cpp",
+      "relocations": {
+        "?FUN_00839900x@@YA_NPAXPAE@Z": "0x00839900"
+      }
+    },
+    {
       "address": "0x0075cdd0",
       "size": 30,
       "symbol": "?vfunc_02@Mesh@@UAEPAXI@Z",
