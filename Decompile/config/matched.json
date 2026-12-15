@@ -37408,6 +37408,20 @@
       }
     },
     {
+      "address": "0x0072f8c0",
+      "size": 8,
+      "symbol": "?FUN_0072f8c0@C0072f8c0@@QAEFXZ",
+      "source": "src/rebuild/misc/unassigned_0056.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0056.cpp"
+    },
+    {
       "address": "0x007325e0",
       "size": 6,
       "symbol": "?vfunc_01@OnlineComponent@@QAEXXZ",
