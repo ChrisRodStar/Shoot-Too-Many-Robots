@@ -60439,6 +60439,20 @@
       }
     },
     {
+      "address": "0x00830570",
+      "size": 30,
+      "symbol": "?FUN_00830570@@YAXPAH00@Z",
+      "source": "src/rebuild/misc/unassigned_0077.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0077.cpp"
+    },
+    {
       "address": "0x00830610",
       "size": 35,
       "symbol": "?FUN_00830610@@YAXPAPAVUnassigned77DelA@@@Z",

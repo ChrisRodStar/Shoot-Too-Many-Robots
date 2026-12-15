@@ -227,3 +227,4 @@ C00835de0 *C00835de0::FUN_00835de0() { f0 = 0xa1f760; f4 = 0; f8 = 0; fC = 0; f1
 struct V0082da40 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual bool v5(int v); };
 struct C0082da40 { V0082da40 **f0; V0082da40 **f4; bool FUN_0082da40(int v); };
 bool C0082da40::FUN_0082da40(int v) { for (int i = (int)(f4 - f0) - 1; i >= 0; i--) if (f0[i]->v5(v)) return true; return false; }
+void FUN_00830570(int *dst, int *end, int *src) { while (dst != end) *dst++ = *src; }
