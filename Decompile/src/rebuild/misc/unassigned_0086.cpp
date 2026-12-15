@@ -99,3 +99,5 @@ void *FUN_00896260x(S00896260x *a) { void *v = a->f24; if (!v) return v; return 
 void *__cdecl FUN_0084dc60x(void *a);
 struct S00896280x { unsigned char p[0x24]; void *f24; };
 void *FUN_00896280x(S00896280x *a) { void *v = a->f24; if (!v) return v; return FUN_0084dc60x(v); }
+struct S008933e0x { unsigned char p[0xc]; void *f0c; void *f10; unsigned char f14; };
+void *FUN_008933e0x(S008933e0x *a) { if (!a) return a; if (a->f14 & 2) return a->f0c; return a->f10; }
