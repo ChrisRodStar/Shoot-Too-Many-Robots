@@ -268,3 +268,6 @@ extern "C" float f_009d3e40x;
 void *FUN_008f9ad0() { G008f9e60x *g = g_008f9e60_ptr; R008f9ad0x *r = (R008f9ad0x *)g->v->s[4](g); X008f9ad0x *x = (X008f9ad0x *)r->v->s[27](r, 0x10, 4); float *p = x->v->s1(x, 0); p[0] = 0.0f; p[1] = 1.0f; p[2] = f_009d49a8x; p[3] = f_009d3e40x; x->v->s2(x); return x; }
 struct C008fef50x { char pad[0x18]; H008fef00x *f18; void FUN_008fef50(N008fef00x *a); };
 void C008fef50x::FUN_008fef50(N008fef00x *a) { N008fef00x *b = a->f0; N008fef00x *n = b->f8; a->f0 = n; if (b->f8->b2d == 0) b->f8->f4 = a; b->f4 = a->f4; if (a == f18->f4) { f18->f4 = b; b->f8 = a; a->f4 = b; return; } if (a == a->f4->f8) { a->f4->f8 = b; b->f8 = a; a->f4 = b; return; } a->f4->f0 = b; b->f8 = a; a->f4 = b; }
+struct G008fdce0x { void AddRef(); void Release(); };
+struct T008fdce0x { void *v; int f4; void *f8; void *fc; void *f10; G008fdce0x *f14; unsigned char p[4]; T008fdce0x *m(G008fdce0x *a); };
+T008fdce0x *T008fdce0x::m(G008fdce0x *a) { unsigned char *p = (unsigned char *)this; f14 = 0; if (a) a->AddRef(); if (f14) f14->Release(); unsigned char *q = p + 0x18; *(G008fdce0x **)(q - 4) = a; *(void **)p = q; f8 = (void *)0x8fda50; fc = (void *)0x8fdbc0; f10 = (void *)0x8fdc70; f4 = 0x800; return this; }
