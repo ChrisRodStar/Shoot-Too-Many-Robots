@@ -346,3 +346,6 @@ struct C007a21e0 { void FUN_007a2100(); void *FUN_007a21e0(int flags); };
 void *C007a21e0::FUN_007a21e0(int flags) { FUN_007a2100(); if (flags & 1) FUN_00821090(this); return this; }
 struct C007a2440 { void FUN_007a2370(); void *FUN_007a2440(int flags); };
 void *C007a2440::FUN_007a2440(int flags) { FUN_007a2370(); if (flags & 1) FUN_00821090(this); return this; }
+void FUN_00821090(void *p);
+struct C007a26c0 { void FUN_007a25e0(); void *FUN_007a26c0(int flags); };
+void *C007a26c0::FUN_007a26c0(int flags) { FUN_007a25e0(); if (flags & 1) FUN_00821090(this); return this; }
