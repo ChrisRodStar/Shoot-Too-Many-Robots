@@ -21,3 +21,13 @@ struct C005ce530 { char pad[0x48]; int f48; void FUN_005ce530(); };
 void C005ce530::FUN_005ce530() { _g_009cc5d8_fp(0); if (f48) { _g_009cc5dc_fp(f48); f48 = 0; } }
 struct S005d16b0 { int f0; int f4; int f8; int fc; };
 void FUN_005d16b0(S005d16b0 *a, S005d16b0 *b) { a->f0 = b->f0; a->f8 = b->f8; a->f4 = b->f4; a->fc = b->fc; }
+extern "C" { extern int _g_00af2418; extern int _g_00ac4c30; extern int _g_00ac4c14; extern int _g_00a1fc38; }
+int FUN_0083dd6a(int a, int b, int c, int d, int e);
+int __stdcall FUN_0083edde(int a, int b, int c, int d, int e);
+struct R005cb3c0 { char pad[0xa8]; int fa8; };
+struct C005cb3c0 { void *FUN_005cb3c0(); };
+void *C005cb3c0::FUN_005cb3c0() { R005cb3c0 *r = (R005cb3c0 *)FUN_0083dd6a(_g_00af2418, 0, (int)&_g_00ac4c14, (int)&_g_00ac4c30, 0); FUN_0083edde(r->fa8, 0x800, (int)&_g_00a1fc38, (int)this, 0); return this; }
+extern "C" { extern int (__stdcall *_g_009cc5e0_fp)(int, int, int); extern int (__stdcall *_g_009cc5d0_fp)(int, int, int, int, int, int, int, int); }
+struct S005ce3d0 { int f0; int f4; int f8; int fc; };
+struct C005ce3d0 { char pad[0x1c]; int f1c; int f20; int f24; int f28; char pad2[0x48 - 0x2c]; int f48; void FUN_005ce3d0(); };
+void C005ce3d0::FUN_005ce3d0() { S005ce3d0 rc; rc.f0 = f1c; rc.f4 = f20; rc.f8 = f24 + f1c; rc.fc = f28 + f20; _g_009cc5e0_fp((int)&rc, 0xca0000, 0); _g_009cc5d0_fp(f48, -2, rc.f0, f48, rc.f4, rc.f8 - rc.f0, rc.fc - rc.f4, 0x100); }

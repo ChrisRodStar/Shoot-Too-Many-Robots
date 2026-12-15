@@ -21,3 +21,18 @@ void C004401f0::FUN_004401f0(unsigned char* o) { o[0] = f1f0; o[1] = f1f0x; *(un
 
 struct C00440220 { char pad[500]; unsigned char f1f4; unsigned char f1f4x; unsigned short f1f6; void FUN_00440220(unsigned char* o); };
 void C00440220::FUN_00440220(unsigned char* o) { o[0] = f1f4; o[1] = f1f4x; *(unsigned short*)(o + 2) = f1f6; }
+
+struct C00441b80 { char pad[4]; int f4; void FUN_00441b80(int* o); };
+void C00441b80::FUN_00441b80(int* o) { *o = f4; }
+typedef int (__stdcall *F00441540)(int);
+struct C00441540 { char pad[4]; F00441540 f4; int FUN_00441540(int v); };
+int C00441540::FUN_00441540(int v) { return f4(v); }
+
+struct C00448160 { char pad[4]; int f4; bool FUN_00448160(); };
+bool C00448160::FUN_00448160() { return f4 == 4; }
+struct C00448140 { char pad[4]; int f4; bool FUN_00448140(); };
+bool C00448140::FUN_00448140() { return f4 == 1 || f4 == 2; }
+struct C00448120 { char pad[4]; int f4; bool FUN_00448120(); };
+bool C00448120::FUN_00448120() { return f4 != 0 && f4 != 5; }
+struct C00448100 { int f0; int f4; unsigned short f8; C00448100(); };
+C00448100::C00448100() { f0 = (int)0x9ce260; f4 = 0; f8 = 0; }
