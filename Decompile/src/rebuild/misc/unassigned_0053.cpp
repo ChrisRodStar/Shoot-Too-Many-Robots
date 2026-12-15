@@ -52,7 +52,7 @@ struct C007152c0 { int f0; void FUN_007152c0(); };
 void C007152c0::FUN_007152c0() { f0 = 0x9ff470; }
 
 struct C007164b0 { int f0; int f4; int FUN_007164b0(); };
-int C007164b0::FUN_007164b0() { if ((f0 | f4) == 0) return 0; return 1; }
+int C007164b0::FUN_007164b0() { int t = f0; if ((t | f4) == 0) return 0; return 1; }
 
 extern "C" { extern int (__stdcall *g_0070d9a0_fp)(void *, int); extern int (__stdcall *g_0070d9e0_fp)(void *); extern int (__stdcall *g_0070d9f0_fp)(void *); }
 struct C0070d9a0 { void *f0; void FUN_0070d9a0(int a); };
@@ -70,3 +70,13 @@ struct C0070eda0 { char pad[0x4]; unsigned int f4; unsigned int f8; unsigned int
 void C0070eda0::FUN_0070eda0() { f4 = 0x67452301; f8 = 0xefcdab89; fc = 0x98badcfe; f10 = 0x10325476; f14 = 0xc3d2e1f0; f18 = 0; f1c = 0; }
 void FUN_00713380();
 void FUN_007134c0() { FUN_00713380(); }
+struct C0070ea30 { void *f0; void *FUN_0070ea30(); };
+void *C0070ea30::FUN_0070ea30() { return f0; }
+struct C0070ea70 { __int64 FUN_0070ea70(); };
+__int64 C0070ea70::FUN_0070ea70() { return 0; }
+void *__stdcall FUN_0070e860(void *a, void *b, void *c, void *d, void *e, void *f) { return e; }
+void __stdcall FUN_0070e990(void *a, void *b, unsigned char *p, void *d, void *e) { *p = 0; }
+struct C0070e570 { char pad[4]; unsigned int f4; char pad2[4]; unsigned int fc; void FUN_0070e570(unsigned int v); };
+void C0070e570::FUN_0070e570(unsigned int v) { f4 = (f4 + v) % fc; }
+void __stdcall FUN_0070e8e0(void *a, void *b);
+void __stdcall FUN_0070e950(void *a, void *b, void *c) { void *x = a; FUN_0070e8e0(x, b); }
