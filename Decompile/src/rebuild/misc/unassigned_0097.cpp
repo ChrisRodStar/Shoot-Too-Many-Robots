@@ -25,3 +25,5 @@ void __cdecl FUN_009455e0x(void *a);
 extern void (__cdecl *g009399c0x)(void *);
 void FUN_009399c0x(void *a) { if (!a) return; FUN_009455e0x(a); g009399c0x(a); }
 int FUN_009349c0x(S0093d750x *a, int *out, int flag) { if (!flag) return 0; *out = a->f130; return 1; }
+struct S0092f230x { unsigned char p[0x478]; double f478; double f480; unsigned char p2[8]; double f490; double f498; };
+void FUN_0092f230x(S0092f230x *a) { a->f478 = 0.0; a->f480 = 0.0; a->f490 = 0.0; a->f498 = 0.0; }
