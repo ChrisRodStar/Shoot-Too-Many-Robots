@@ -35,3 +35,9 @@ struct S_006f4cd0 { unsigned char p[4]; int v; void set(int x); };
 void S_006f4cd0::set(int x) { v = x; }
 struct S_006f5b30 { unsigned char p[12]; unsigned char v; void set(unsigned char x); };
 void S_006f5b30::set(unsigned char x) { v = x; }
+extern "C" { extern void (*g_006f3d40_fp)(); }
+void FUN_006f3d40() { g_006f3d40_fp(); }
+extern "C" { extern void (*g_006f3d50_fp)(); }
+void FUN_006f3d50() { g_006f3d50_fp(); }
+extern "C" { extern void (*g_006f3d60_fp)(); }
+void FUN_006f3d60() { g_006f3d60_fp(); }
