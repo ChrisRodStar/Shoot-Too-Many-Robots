@@ -91,3 +91,11 @@ void C00898de0x::FUN_00898de0x(int a) { if (!this->f118) return; this->f118->FUN
 struct H00898e00x { void FUN_0089d750x(int a); };
 struct C00898e00x { unsigned char p[0x118]; H00898e00x *f118; void FUN_00898e00x(int a); };
 void C00898e00x::FUN_00898e00x(int a) { if (!this->f118) return; this->f118->FUN_0089d750x(a); }
+struct S00895c20x { int f0; int f4; unsigned char p[0x50]; int f58; int f5c; };
+void FUN_00895c20x(S00895c20x *a) { a->f4 = 0x1e; a->f0 = 0; a->f58 = 0; a->f5c = 0; }
+void *__cdecl FUN_0084da30x(void *a);
+struct S00896260x { unsigned char p[0x24]; void *f24; };
+void *FUN_00896260x(S00896260x *a) { void *v = a->f24; if (!v) return v; return FUN_0084da30x(v); }
+void *__cdecl FUN_0084dc60x(void *a);
+struct S00896280x { unsigned char p[0x24]; void *f24; };
+void *FUN_00896280x(S00896280x *a) { void *v = a->f24; if (!v) return v; return FUN_0084dc60x(v); }
