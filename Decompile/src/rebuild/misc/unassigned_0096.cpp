@@ -35,3 +35,6 @@ void __cdecl FUN_00962bd0x(void);
 int __cdecl FUN_00962a50x(void);
 void __cdecl FUN_00947f80x(void);
 int FUN_0092c610x(void) { FUN_00962bd0x(); if (FUN_00962a50x() == 0) return 0; FUN_00947f80x(); return 1; }
+void __cdecl FUN_00925f90x(void *a);
+extern void ( __cdecl *g00926060x)(void *);
+void FUN_00926060x(void *a) { if (!a) return; FUN_00925f90x(a); g00926060x(a); }
