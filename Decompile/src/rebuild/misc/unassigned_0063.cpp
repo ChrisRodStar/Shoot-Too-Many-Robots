@@ -278,3 +278,6 @@ void C0078e8e0::FUN_0078e8e0(void *a) { if (a) ((C00792330 *)((char *)this + 0x5
 struct T0078e100 { unsigned char p[4]; int f4; };
 struct C0078e100 { unsigned char p[0xc]; int fC; T0078e100 *FUN_0078e0b0(void *a); void *FUN_0078e100(void *a); };
 void *C0078e100::FUN_0078e100(void *a) { T0078e100 *p = FUN_0078e0b0(a); if (!p) return 0; return (void *)(p->f4 + fC); }
+struct U0078eff0b { unsigned char p[0xc]; int f1c; };
+struct C0078eff0 { unsigned char p[0x18]; T0078eff0 *f18; U0078eff0b *f1c; void *FUN_0078eff0(); };
+void *C0078eff0::FUN_0078eff0() { int t = f1c->f1c; if (t == -1) return 0; return *(void **)((char *)f18->fc + t + 4); }
