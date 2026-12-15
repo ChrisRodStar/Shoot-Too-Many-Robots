@@ -88203,6 +88203,23 @@
       "unit": "misc/unassigned_0097.cpp"
     },
     {
+      "address": "0x0092f390",
+      "size": 44,
+      "symbol": "?FUN_0092f390x@@YAXPAUS0092f390x@@@Z",
+      "source": "src/rebuild/misc/unassigned_0097.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0097.cpp",
+      "relocations": {
+        "?FUN_0092bd20x@@YA_JXZ": "0x0092bd20"
+      }
+    },
+    {
       "address": "0x0092f3c0",
       "size": 25,
       "symbol": "?FUN_0092f3c0x@@YAXPAUS0092f3c0x@@HH@Z",

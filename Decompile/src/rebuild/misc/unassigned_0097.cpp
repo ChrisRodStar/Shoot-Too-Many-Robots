@@ -37,3 +37,6 @@ void __cdecl FUN_009404b0x(void *a, void *b, int c);
 extern void (__cdecl *g00940530x)(void *);
 struct S00940530x { unsigned char p[4]; void *f4; unsigned char p2[4]; unsigned int f0c; };
 void FUN_00940530x(S00940530x *a, int v) { if (a) { if (a->f0c > 0) { do { FUN_009404b0x(a, a->f4, v); } while (a->f0c > 0); } g00940530x(a); } }
+__int64 FUN_0092bd20x();
+struct S0092f390x { unsigned char p[0x458]; int f458; unsigned char p2[0x4a8 - 0x45c]; int f4a8; unsigned char p3[0x520 - 0x4ac]; int f520; };
+void FUN_0092f390x(S0092f390x *a) { a->f520 = 0; __int64 r = FUN_0092bd20x(); a->f458 &= 0x90; *(__int64 *)&a->f4a8 = r; }
