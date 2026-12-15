@@ -53,3 +53,5 @@ struct C004281c0 { char pad[0x118]; unsigned char b0; unsigned char b1; unsigned
 void C004281c0::FUN_004281c0(void *o) { *(unsigned char *)o = b0; *((unsigned char *)o + 1) = b1; *(unsigned short *)((char *)o + 2) = w; }
 struct C004281f0 { char pad[0x11c]; unsigned char b0; unsigned char b1; unsigned short w; void FUN_004281f0(void *o); };
 void C004281f0::FUN_004281f0(void *o) { *(unsigned char *)o = b0; *((unsigned char *)o + 1) = b1; *(unsigned short *)((char *)o + 2) = w; }
+#include <math.h>
+bool FUN_00427b80(float a, float b, float c) { float d = (float)fabs(a - b); return d <= c; }
