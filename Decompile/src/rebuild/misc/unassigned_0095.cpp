@@ -62,3 +62,32 @@ extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo();
 struct S_0091a7e0b { unsigned char p[16]; unsigned int f16; };
 struct S_0091a7e0 { S_0091a7e0b **f0; unsigned int f4; unsigned int FUN_0091a7e0(); };
 unsigned int S_0091a7e0::FUN_0091a7e0() { if (f0 == 0) _invalid_parameter_noinfo(); S_0091a7e0b *r = f0 ? *f0 : 0; if (f4 >= r->f16) _invalid_parameter_noinfo(); return f4; }
+int FUN_00921470(int a);
+void FUN_0091c850(int a) { if (a) FUN_00921470(a); }
+struct S00912fb0a;
+struct S00912fb0b { int (__cdecl *fn)(S00912fb0a *); unsigned char p[16]; int f20; };
+struct S00912fb0a { S00912fb0b *f0; };
+int FUN_00912fb0(S00912fb0a *a) { a->f0->f20 = 0x2e; return a->f0->fn(a); }
+extern "C" unsigned int g_0091c8c0;
+unsigned int FUN_0091c8c0() { g_0091c8c0 = g_0091c8c0 * 0x41c64e6d + 0x3039; unsigned int v = g_0091c8c0; return (v << 16) | (v >> 16); }
+int FUN_009217d0(int a, int b, int *c);
+int FUN_0091c770(int a, int b, int c) { if (a == 0) return 0x2b; return FUN_009217d0(a, b, &c); }
+struct S009111e0x { unsigned char p[24]; int f24; unsigned char q[4]; };
+S009111e0x *__fastcall FUN_009111e0(S009111e0x *a, int n) { int best = 0; S009111e0x *r = 0; for (int i = 0; i < n; i++) { if (a[i].f24 > best) { r = &a[i]; best = a[i].f24; } } return r; }
+struct S0090f630a;
+struct S0090f630b { void *f0; void (__cdecl *fn)(S0090f630a *, int, int, int, int, int, int); };
+struct S0090f630a { unsigned char p[0x18c]; S0090f630b *f18c; };
+void FUN_0090f630(S0090f630a *a, int b, int c, int d) { a->f18c->fn(a, 0, 0, 0, b, c, d); }
+struct S0090ef70a;
+struct S0090ef70b { unsigned char p[12]; unsigned char f12; };
+struct S0090ef70c { void *f0; void (__cdecl *fn1)(S0090ef70a *); void (__cdecl *fn2)(S0090ef70a *); };
+struct S0090ef70a { unsigned char p[0x13c]; S0090ef70b *f13c; unsigned char q[12]; S0090ef70c *f14c; };
+void FUN_0090ef70(S0090ef70a *a) { a->f13c->f12 = 0; a->f14c->fn1(a); a->f14c->fn2(a); }
+struct S009111b0x { unsigned char p[24]; int f24; int f28; };
+S009111b0x *__fastcall FUN_009111b0(S009111b0x *a, int n) { int best = 0; S009111b0x *r = 0; for (int i = 0; i < n; i++) { if (a[i].f28 > best && a[i].f24 > 0) { r = &a[i]; best = a[i].f28; } } return r; }
+struct S00910d00a;
+struct S00910d00b { void *f0; void *f4; void *f8; void (__cdecl *fn)(S00910d00a *, int, int, int *); };
+struct S00910d00a { unsigned char p[0x1a0]; S00910d00b *f1a0; };
+void FUN_00910d00(S00910d00a *a, int b, int *c, int d, int *e, int *f) { a->f1a0->fn(a, b, *c, e + *f); (*f)++; (*c)++; }
+extern int (__cdecl *G0091c8e0)(int);
+unsigned int FUN_0091c8e0() { unsigned int v = G0091c8e0(0); v = v * 0x41c64e6d + 0x3039; v = v * 0x41c64e6d + 0x3039; v = v * 0x41c64e6d + 0x3039; g_0091c8c0 = v; return v; }
