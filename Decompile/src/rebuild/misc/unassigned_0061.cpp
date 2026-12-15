@@ -15,3 +15,10 @@ struct C00776a00 { char pad[0x24]; float f24; void FUN_00776a00(float v); };
 void C00776a00::FUN_00776a00(float v) { f24 = v; }
 struct C00776b30 { int f0; int FUN_00776b30(unsigned short i); };
 int C00776b30::FUN_00776b30(unsigned short i) { return i == 0xffff ? 0 : f0 + i * 20; }
+void FUN_0076bea0();
+void FUN_00770720();
+void FUN_00821090(void *p);
+struct C0076c230 { void FUN_0076bea0(); void *FUN_0076c230(int flags); };
+void *C0076c230::FUN_0076c230(int flags) { FUN_0076bea0(); if (flags & 1) FUN_00821090(this); return this; }
+struct C00770b60 { void FUN_00770720(); void *FUN_00770b60(int flags); };
+void *C00770b60::FUN_00770b60(int flags) { FUN_00770720(); if (flags & 1) FUN_00821090(this); return this; }

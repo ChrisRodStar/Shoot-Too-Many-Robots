@@ -71,3 +71,13 @@ C00791270::C00791270() { f0 = -1; f4 = -1; f8 = 0; fc = 0; f10 = 0; f14 = 0; f18
 struct W0078e6a0 { char pad[0x24]; int f24; };
 struct C0078e6a0 { char pad[0x1c]; W0078e6a0 *f1c; char pad2[0x38]; int f58; int FUN_0078e6a0(); };
 int C0078e6a0::FUN_0078e6a0() { return f58 ? f58 + 8 * f1c->f24 : 0; }
+void FUN_00788c60();
+void FUN_0078b160();
+void FUN_0078b260();
+void __stdcall FUN_005d4400(void *p);
+struct C00789040 { void FUN_00788c60(); void *FUN_00789040(int flags); };
+void *C00789040::FUN_00789040(int flags) { FUN_00788c60(); if (flags & 1) FUN_005d4400(this); return this; }
+struct C0078b240 { void FUN_0078b160(); void *FUN_0078b240(int flags); };
+void *C0078b240::FUN_0078b240(int flags) { FUN_0078b160(); if (flags & 1) FUN_005d4400(this); return this; }
+struct C0078b460 { void FUN_0078b260(); void *FUN_0078b460(int flags); };
+void *C0078b460::FUN_0078b460(int flags) { FUN_0078b260(); if (flags & 1) FUN_005d4400(this); return this; }

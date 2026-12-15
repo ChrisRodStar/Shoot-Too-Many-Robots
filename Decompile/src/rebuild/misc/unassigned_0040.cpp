@@ -47,3 +47,13 @@ struct C00652a50 { char pad[0xb0]; W00652a50 *fb0; U00652a50 *fb4; bool FUN_0065
 bool C00652a50::FUN_00652a50() { T00652a50 *t = fb4->f114; if (t) return t->f68 & 1; return (fb0->f50 >> 3) & 1; }
 struct C00652b80 { char pad[0xe4]; int *fe4; int FUN_00652b80(); };
 int C00652b80::FUN_00652b80() { int *t = fe4; return t && *t != 0; }
+void FUN_00651e60();
+void FUN_006529c0();
+void FUN_00655200();
+void __stdcall FUN_005d4400(void *p);
+struct C00651eb0 { void FUN_00651e60(); void *FUN_00651eb0(int flags); };
+void *C00651eb0::FUN_00651eb0(int flags) { FUN_00651e60(); if (flags & 1) FUN_005d4400(this); return this; }
+struct C00654400 { void FUN_006529c0(); void *FUN_00654400(int flags); };
+void *C00654400::FUN_00654400(int flags) { FUN_006529c0(); if (flags & 1) FUN_005d4400(this); return this; }
+struct C00659310 { void FUN_00655200(); void *FUN_00659310(int flags); };
+void *C00659310::FUN_00659310(int flags) { FUN_00655200(); if (flags & 1) FUN_005d4400(this); return this; }

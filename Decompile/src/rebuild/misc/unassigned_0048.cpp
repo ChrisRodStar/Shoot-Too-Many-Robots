@@ -24,3 +24,14 @@ void C006c7bc0::FUN_006c7bc0(int* o) { o[0] = f10; o[1] = f14; o[2] = f18; o[3] 
 struct S006c87d0 { int s0; int s4; int s8; int sc; int s10; };
 struct C006c87d0 { int f0; int f4; int f8; int fc; int f10; C006c87d0& operator=(const S006c87d0& p); };
 C006c87d0& C006c87d0::operator=(const S006c87d0& p) { f0 = p.s0; f4 = p.s4; f8 = p.s8; fc = p.sc; f10 = p.s10; return *this; }
+void FUN_005d4a60();
+void FUN_006c3dc0();
+void FUN_006c7d40();
+void __stdcall FUN_005d4400(void *p);
+extern "C" { extern char v_006c04b0[]; }
+struct C006c04b0 { void FUN_005d4a60(); void *FUN_006c04b0(int flags); };
+void *C006c04b0::FUN_006c04b0(int flags) { *(void **)this = (void *)v_006c04b0; FUN_005d4a60(); if (flags & 1) FUN_005d4400(this); return this; }
+struct C006c4020 { void FUN_006c3dc0(); void *FUN_006c4020(int flags); };
+void *C006c4020::FUN_006c4020(int flags) { FUN_006c3dc0(); if (flags & 1) FUN_005d4400(this); return this; }
+struct C006c8150 { void FUN_006c7d40(); void *FUN_006c8150(int flags); };
+void *C006c8150::FUN_006c8150(int flags) { FUN_006c7d40(); if (flags & 1) FUN_005d4400(this); return this; }

@@ -179,3 +179,13 @@ struct C00702240 { char pad[4]; int f4; bool FUN_00702240(); };
 bool C00702240::FUN_00702240() { return f4 == 0; }
 struct C00707400 { char pad[0x206c]; unsigned f206c; char pad2[0x110]; int f2180; bool FUN_00707400(); };
 bool C00707400::FUN_00707400() { return f206c > 0 || f2180 != 0; }
+void FUN_00700570();
+void FUN_00702a50();
+void FUN_00705cc0();
+void FUN_00821090(void *p);
+struct C007024b0 { void FUN_00700570(); void *FUN_007024b0(int flags); };
+void *C007024b0::FUN_007024b0(int flags) { FUN_00700570(); if (flags & 1) FUN_00821090(this); return this; }
+struct C00703c90 { void FUN_00702a50(); void *FUN_00703c90(int flags); };
+void *C00703c90::FUN_00703c90(int flags) { FUN_00702a50(); if (flags & 1) FUN_00821090(this); return this; }
+struct C00706640 { void FUN_00705cc0(); void *FUN_00706640(int flags); };
+void *C00706640::FUN_00706640(int flags) { FUN_00705cc0(); if (flags & 1) FUN_00821090(this); return this; }

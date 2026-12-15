@@ -30,3 +30,10 @@ int* FUN_006481d0(int* p) { return p ? (int*)((char*)p - 0x14) : 0; }
 
 struct C0064b820 { int f0; int f4; int f8; int fc; int f10; int f14; int f18; int f1c; int f20; int f24; C0064b820(); };
 C0064b820::C0064b820() { f0 = (int)0x9f44f0; f4 = 1; f8 = 0; fc = 0x40000; f0 = (int)0x9f711c; f10 = 0; f18 = 0; f1c = 0; f20 = 0; f24 = 0; }
+void FUN_00643640();
+void FUN_0064ae40();
+void __stdcall FUN_005d4400(void *p);
+struct C006436a0 { void FUN_00643640(); void *FUN_006436a0(int flags); };
+void *C006436a0::FUN_006436a0(int flags) { FUN_00643640(); if (flags & 1) FUN_005d4400(this); return this; }
+struct C0064aec0 { void FUN_0064ae40(); void *FUN_0064aec0(int flags); };
+void *C0064aec0::FUN_0064aec0(int flags) { FUN_0064ae40(); if (flags & 1) FUN_005d4400(this); return this; }

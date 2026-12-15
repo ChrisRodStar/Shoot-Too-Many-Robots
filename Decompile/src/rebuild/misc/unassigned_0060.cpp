@@ -26,3 +26,7 @@ C0075e4d0x::C0075e4d0x() { f0 = (int)0xa05300; f8 = 0; fc = 0; f10 = 0; f18 = 0;
 
 struct C00766d20 { unsigned char b0; unsigned char b1; unsigned short w2; int f4; int f8; int fc; int f10; int f14; C00766d20(); };
 C00766d20::C00766d20() { b0 = 0; b1 = 0; w2 = 0; f4 = 0; f8 = 0; fc = 0; f10 = 0; f14 = 0; }
+void FUN_00768a50();
+void FUN_00821090(void *p);
+struct C00768b90 { void FUN_00768a50(); void *FUN_00768b90(int flags); };
+void *C00768b90::FUN_00768b90(int flags) { FUN_00768a50(); if (flags & 1) FUN_00821090(this); return this; }

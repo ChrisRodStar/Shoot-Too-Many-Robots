@@ -451,3 +451,7 @@ void C00796810::FUN_00796810(void *a) { FUN_006efba0(a, d_00796810, FUN_007b30b0
 struct C007968e0 { char pad[8]; void *f8; void FUN_007968e0(void *a); };
 extern "C" { extern char d_007968e0[]; }
 void C007968e0::FUN_007968e0(void *a) { FUN_006efba0(a, d_007968e0, FUN_007b30b0(f8)); }
+void FUN_00792c70();
+void FUN_00821090(void *p);
+struct C00792d30 { void FUN_00792c70(); void *FUN_00792d30(int flags); };
+void *C00792d30::FUN_00792d30(int flags) { FUN_00792c70(); if (flags & 1) FUN_00821090(this); return this; }

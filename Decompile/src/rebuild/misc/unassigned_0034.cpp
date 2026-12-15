@@ -42,3 +42,10 @@ int C0060f770::FUN_0060f770() { T0060f770 *t = f1c0; return t ? t->f0 : 100; }
 struct T0060f820 { char pad[0x4]; int f4; };
 struct C0060f820 { char pad[0x1c0]; T0060f820 *f1c0; int FUN_0060f820(); };
 int C0060f820::FUN_0060f820() { T0060f820 *t = f1c0; return t ? t->f4 : 0; }
+void FUN_00602730();
+void FUN_0060e8f0();
+void __stdcall FUN_005d4400(void *p);
+struct C00608020 { void FUN_00602730(); void *FUN_00608020(int flags); };
+void *C00608020::FUN_00608020(int flags) { FUN_00602730(); if (flags & 1) FUN_005d4400(this); return this; }
+struct C0060e960 { void FUN_0060e8f0(); void *FUN_0060e960(int flags); };
+void *C0060e960::FUN_0060e960(int flags) { FUN_0060e8f0(); if (flags & 1) FUN_005d4400(this); return this; }

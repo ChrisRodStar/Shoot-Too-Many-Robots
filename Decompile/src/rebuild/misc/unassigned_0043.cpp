@@ -111,8 +111,12 @@ unsigned char C0067fe20::FUN_0067fe20(GRefCountImpl *a, GRefCountImpl *b, GRefCo
 struct V0067fda0 { virtual GRefCountImpl *vf00(int); virtual GRefCountImpl *vf01(int); virtual GRefCountImpl *vf02(int); virtual GRefCountImpl *vf03(int); };
 struct C0067fda0 { char pad[4]; GRefCountImpl *f4; GRefCountImpl *f8; GRefCountImpl *fC; GRefCountImpl *f10; V0067fda0 *f14; GRefCountImpl *FUN_0067fda0(int idx); };
 GRefCountImpl *C0067fda0::FUN_0067fda0(int idx) { if (idx == 0x13) { if (f4) f4->AddRef(); return f4; } if (idx == 0x15) { if (f8) f8->AddRef(); return f8; } if (idx == 0x14) { if (fC) fC->AddRef(); return fC; } if (idx == 3) { if (f10) f10->AddRef(); return f10; } return f14->vf03(idx); }
-
-
-
-
-
+void FUN_006780c0();
+void FUN_00678700() { FUN_006780c0(); }
+void FUN_0067f010();
+void FUN_00681170();
+void __stdcall FUN_005d4400(void *p);
+struct C0067f930 { void FUN_0067f010(); void *FUN_0067f930(int flags); };
+void *C0067f930::FUN_0067f930(int flags) { FUN_0067f010(); if (flags & 1) FUN_005d4400(this); return this; }
+struct C00681e20 { void FUN_00681170(); void *FUN_00681e20(int flags); };
+void *C00681e20::FUN_00681e20(int flags) { FUN_00681170(); if (flags & 1) FUN_005d4400(this); return this; }

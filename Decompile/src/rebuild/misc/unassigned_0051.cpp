@@ -102,3 +102,7 @@ void C006f6300::FUN_006f6300(int a, int b) { f554 = a; f558 = b; }
 struct S006f7110 { int f0; int f4; };
 struct C006f7110 { char pad[0x41c]; S006f7110* f41c; unsigned f420; int FUN_006f7110(int a); };
 int C006f7110::FUN_006f7110(int a) { int r = -1; for (unsigned i = 0; i < f420; i++) { if (f41c[i].f4 == a) { r = i; break; } } return r; }
+void FUN_006f2340();
+void FUN_00821090(void *p);
+struct C006f2e50 { void FUN_006f2340(); void *FUN_006f2e50(int flags); };
+void *C006f2e50::FUN_006f2e50(int flags) { FUN_006f2340(); if (flags & 1) FUN_00821090(this); return this; }

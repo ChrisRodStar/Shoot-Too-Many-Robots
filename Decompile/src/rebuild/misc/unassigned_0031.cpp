@@ -134,3 +134,11 @@ bool C005e7ff0::FUN_005e7ff0(int a) { return f8 != 0 && f8->v2() == a; }
 
 struct C005eab90 { int f0; int f4; unsigned short f8; unsigned char fa; unsigned char fb; unsigned char fc; unsigned char fd; C005eab90(int a); };
 C005eab90::C005eab90(int a) { f0 = a; f4 = 0; f8 = 0; fa = 0; fb = -1; fc = 0; fd = 0; }
+void FUN_005d4a60();
+void FUN_005e8610();
+void __stdcall FUN_005d4400(void *p);
+extern "C" { extern char v_005e5240[]; }
+struct C005e5240 { void FUN_005d4a60(); void *FUN_005e5240(int flags); };
+void *C005e5240::FUN_005e5240(int flags) { *(void **)this = (void *)v_005e5240; FUN_005d4a60(); if (flags & 1) FUN_005d4400(this); return this; }
+struct C005e8f40 { void FUN_005e8610(); void *FUN_005e8f40(int flags); };
+void *C005e8f40::FUN_005e8f40(int flags) { FUN_005e8610(); if (flags & 1) FUN_005d4400(this); return this; }

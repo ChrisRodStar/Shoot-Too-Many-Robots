@@ -86,9 +86,15 @@ void C006b7270::FUN_006b7270(C006b7270* a) { if (a->f50 & 1) { f50 |= 1; subs[0]
 extern "C" { extern double d_009ced18; }
 struct C006b0490 { unsigned char p[0x13a]; unsigned short f13a; unsigned char p2[3]; unsigned char f13f; void FUN_006b0490(float); };
 void C006b0490::FUN_006b0490(float x) { if (x == 1.0f) { f13f &= ~4; f13a = 20; } else { f13f |= 4; f13a = (unsigned short)(x * d_009ced18); } }
-
-
-
-
-
-
+void FUN_006adef0();
+void FUN_006af8e0() { FUN_006adef0(); }
+void FUN_006af780();
+void FUN_006b3070();
+void FUN_006b9b70();
+void __stdcall FUN_005d4400(void *p);
+struct C006af7e0 { void FUN_006af780(); void *FUN_006af7e0(int flags); };
+void *C006af7e0::FUN_006af7e0(int flags) { FUN_006af780(); if (flags & 1) FUN_005d4400(this); return this; }
+struct C006b3620 { void FUN_006b3070(); void *FUN_006b3620(int flags); };
+void *C006b3620::FUN_006b3620(int flags) { FUN_006b3070(); if (flags & 1) FUN_005d4400(this); return this; }
+struct C006b9c80 { void FUN_006b9b70(); void *FUN_006b9c80(int flags); };
+void *C006b9c80::FUN_006b9c80(int flags) { FUN_006b9b70(); if (flags & 1) FUN_005d4400(this); return this; }
