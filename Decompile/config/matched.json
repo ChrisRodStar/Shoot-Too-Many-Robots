@@ -86119,6 +86119,24 @@
       "unit": "misc/unassigned_0096.cpp"
     },
     {
+      "address": "0x009274b0",
+      "size": 59,
+      "symbol": "?FUN_009274b0x@@YAHPAX00PAH@Z",
+      "source": "src/rebuild/misc/unassigned_0096.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0096.cpp",
+      "relocations": {
+        "?g009274b0a@@3P6GHPAX00H@ZA": "0x009cc654",
+        "?g009274b0b@@3P6AHXZA": "0x009cc65c"
+      }
+    },
+    {
       "address": "0x009293c0",
       "size": 5,
       "symbol": "?FUN_009293c0@@YAXXZ",
