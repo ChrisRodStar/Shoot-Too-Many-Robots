@@ -26852,6 +26852,48 @@
       "unit": "physics/PhysXScene.cpp"
     },
     {
+      "address": "0x007481e0",
+      "size": 10,
+      "symbol": "?FUN_007481e0@C007481e0@@QAEXM@Z",
+      "source": "src/rebuild/misc/unassigned_0058.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0058.cpp"
+    },
+    {
+      "address": "0x007481f0",
+      "size": 10,
+      "symbol": "?FUN_007481f0@C007481f0@@QAEXM@Z",
+      "source": "src/rebuild/misc/unassigned_0058.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0058.cpp"
+    },
+    {
+      "address": "0x00748200",
+      "size": 10,
+      "symbol": "?FUN_00748200@C00748200@@QAEXM@Z",
+      "source": "src/rebuild/misc/unassigned_0058.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0058.cpp"
+    },
+    {
       "address": "0x00748290",
       "size": 10,
       "symbol": "?set@S_00748290@@QAEXE@Z",
@@ -26943,6 +26985,34 @@
       }
     },
     {
+      "address": "0x0074bcc0",
+      "size": 4,
+      "symbol": "?FUN_0074bcc0@C0074bcc0@@QAEPAHXZ",
+      "source": "src/rebuild/misc/unassigned_0058.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0058.cpp"
+    },
+    {
+      "address": "0x0074bcd0",
+      "size": 4,
+      "symbol": "?FUN_0074bcd0@C0074bcd0@@QAEPAHXZ",
+      "source": "src/rebuild/misc/unassigned_0058.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0058.cpp"
+    },
+    {
       "address": "0x0074de90",
       "size": 3,
       "symbol": "?vfunc_06@AnimationComponent@@UAEXH@Z",
@@ -26955,6 +27025,62 @@
         "/IDecompile/include"
       ],
       "unit": "game/AnimationComponent.cpp"
+    },
+    {
+      "address": "0x0074e3d0",
+      "size": 13,
+      "symbol": "?FUN_0074e3d0@C0074e3d0@@QAEXM@Z",
+      "source": "src/rebuild/misc/unassigned_0058.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0058.cpp"
+    },
+    {
+      "address": "0x0074e3e0",
+      "size": 13,
+      "symbol": "?FUN_0074e3e0@C0074e3e0@@QAEXE@Z",
+      "source": "src/rebuild/misc/unassigned_0058.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0058.cpp"
+    },
+    {
+      "address": "0x0074e3f0",
+      "size": 13,
+      "symbol": "?FUN_0074e3f0@C0074e3f0@@QAEXE@Z",
+      "source": "src/rebuild/misc/unassigned_0058.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0058.cpp"
+    },
+    {
+      "address": "0x0074e400",
+      "size": 13,
+      "symbol": "?FUN_0074e400@C0074e400@@QAEXM@Z",
+      "source": "src/rebuild/misc/unassigned_0058.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0058.cpp"
     },
     {
       "address": "0x00750720",
@@ -27520,6 +27646,20 @@
       }
     },
     {
+      "address": "0x007648e0",
+      "size": 11,
+      "symbol": "??0C007648e0@@QAE@H@Z",
+      "source": "src/rebuild/misc/unassigned_0060.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0060.cpp"
+    },
+    {
       "address": "0x00764b70",
       "size": 30,
       "symbol": "?vfunc_02@BaseGraphicsObject@@UAEPAXI@Z",
@@ -27818,6 +27958,20 @@
         "??1InjectionMeshBase@@UAE@XZ": "0x75c540",
         "??3@YAXPAX@Z": "0x00821090"
       }
+    },
+    {
+      "address": "0x007791b0",
+      "size": 17,
+      "symbol": "??0C007791b0@@QAE@XZ",
+      "source": "src/rebuild/misc/unassigned_0062.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0062.cpp"
     },
     {
       "address": "0x0077b9f0",
