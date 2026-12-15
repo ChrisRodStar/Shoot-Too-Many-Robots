@@ -115,3 +115,6 @@ struct S00878a10x { unsigned char p[0x14]; int f14; unsigned char p2[0x10]; int 
 void FUN_00878a10x(S00878a10x *a) { FUN_0084e180x(a); FUN_0084e180x(&a->f14); a->f28 = 0; a->f30 = 0; }
 int FUN_0084aff0x(int a, void *b, void *c, void *d, void *e, void *f);
 int FUN_008764e0x(void *a, void *b, void *c, void *d, void *e) { return FUN_0084aff0x(5, a, b, c, d, e); }
+int FUN_00885b10x(void *a); int FUN_00885da0x(void *a);
+struct S00875800x { unsigned char p[4]; int f4; };
+int FUN_00875800x(S00875800x *a) { int t = a->f4; if (t == 0x18) return FUN_00885b10x(a); if (t == 0x17) return FUN_00885da0x(a); return 0; }
