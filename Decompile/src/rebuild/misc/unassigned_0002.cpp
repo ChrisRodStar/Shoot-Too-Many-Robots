@@ -31,3 +31,5 @@ unsigned char C004299b0::FUN_004299b0(unsigned i) { if (i >= 4) return 0; return
 
 struct C0042a320 { char pad[0x2ec]; void** f2ec; void* FUN_0042a320(unsigned i); };
 void* C0042a320::FUN_0042a320(unsigned i) { return i < 4 ? f2ec[i] : 0; }
+struct C00428130 { char pad[0xf4]; unsigned char b0; unsigned char b1; unsigned short w; void FUN_00428130(void *o); };
+void C00428130::FUN_00428130(void *o) { *(unsigned char *)o = b0; *((unsigned char *)o + 1) = b1; *(unsigned short *)((char *)o + 2) = w; }

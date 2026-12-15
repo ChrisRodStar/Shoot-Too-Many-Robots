@@ -930,6 +930,20 @@
       "unit": "misc/unassigned_0002.cpp"
     },
     {
+      "address": "0x00428130",
+      "size": 37,
+      "symbol": "?FUN_00428130@C00428130@@QAEXPAX@Z",
+      "source": "src/rebuild/misc/unassigned_0002.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0002.cpp"
+    },
+    {
       "address": "0x004286e0",
       "size": 51,
       "symbol": "?ClientReceiveQuickmatchListName@SomervilleGameApp@@QAEXI@Z",

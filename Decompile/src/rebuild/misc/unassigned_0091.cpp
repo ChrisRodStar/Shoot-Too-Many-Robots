@@ -16,3 +16,4 @@ void *C008df910::FUN_008df910(void *p) { FUN_008de860(p); *(void **)this = (void
 extern "C" { extern char v_008df940[]; }
 struct C008df940 { void FUN_008de860(void *p); void *FUN_008df940(void *p); };
 void *C008df940::FUN_008df940(void *p) { FUN_008de860(p); *(void **)this = (void *)v_008df940; return this; }
+
