@@ -98,3 +98,13 @@ struct C006b3620 { void FUN_006b3070(); void *FUN_006b3620(int flags); };
 void *C006b3620::FUN_006b3620(int flags) { FUN_006b3070(); if (flags & 1) FUN_005d4400(this); return this; }
 struct C006b9c80 { void FUN_006b9b70(); void *FUN_006b9c80(int flags); };
 void *C006b9c80::FUN_006b9c80(int flags) { FUN_006b9b70(); if (flags & 1) FUN_005d4400(this); return this; }
+struct C006b7a50 { char pad[0x30]; void *f30; void FUN_006b7990(); void FUN_006b7a50(void *p); };
+void C006b7a50::FUN_006b7a50(void *p) { f30 = p; FUN_006b7990(); }
+struct C006b9ca0 { void *f0; char pad[4]; void *f8; void FUN_006b9ca0(); };
+void C006b9ca0::FUN_006b9ca0() { if (f0 != f8 && f0) FUN_005d4400(f0); }
+struct B006afef0 { void FUN_006a7f10(int v); };
+struct C006afef0 { char pad[8]; B006afef0 *f8; int FUN_006afef0(int v); };
+int C006afef0::FUN_006afef0(int v) { f8->FUN_006a7f10(v); return v; }
+void __stdcall FUN_006b8570(void *p, int n);
+struct C006b8d70 { char pad[0x68]; unsigned char b68; void FUN_006b8d70(void *p); };
+void C006b8d70::FUN_006b8d70(void *p) { unsigned char t = (b68 >> 1) & 1; FUN_006b8570(p, t); }
