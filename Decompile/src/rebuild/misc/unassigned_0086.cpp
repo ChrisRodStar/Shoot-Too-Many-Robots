@@ -57,3 +57,9 @@ extern "C" { extern char d_008902a0[]; }
 int FUN_008902a0(void *p) { return FUN_00848620(d_008902a0, p); }
 void FUN_0088b820();
 void FUN_0088b970() { FUN_0088b820(); }
+struct S00898110x { unsigned char p[8]; int *f8; };
+int *FUN_00898110x(S00898110x *a) { if (!a) return (int *)a; return a->f8; }
+struct S00898120x { unsigned char p[4]; int *f4; };
+int *FUN_00898120x(S00898120x *a) { if (!a) return (int *)a; return a->f4; }
+int __cdecl FUN_00845a40x(void *a);
+int FUN_008931b0x() { return FUN_00845a40x((void *)0x893180); }
