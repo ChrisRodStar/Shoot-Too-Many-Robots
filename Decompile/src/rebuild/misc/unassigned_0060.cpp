@@ -50,6 +50,11 @@ struct G00760150x { void FUN_00760070(void *a); };
 extern G00760150x *_g_00b03d00;
 struct C00760150x { int f0; void FUN_00760150(); };
 void C00760150x::FUN_00760150() { if (f0) _g_00b03d00->FUN_00760070(this); }
-void __cdecl FUN_00820e20x(void *a, int b, int c, int d, int e);
+void *__cdecl FUN_00820e20x(void *a, int b, int c, int d, int e);
 void FUN_0075fa40x(void *a) { FUN_00820e20x(a, 0x10, 0, 0, 0); }
 void FUN_0075fa60x(void *a, void *b) { FUN_00820e20x(a, (int)b, 0, 0, 0); }
+struct S00768bb0x { void FUN_008225d0(void *a); };
+struct C00768bb0x { unsigned char p[0x20]; int f20; int f24; int f28; void FUN_00768bb0(void *a); };
+void C00768bb0x::FUN_00768bb0(void *a) { ((S00768bb0x *)((char *)this + 0x10))->FUN_008225d0(a); f28 = f20; }
+void __cdecl FUN_0083de2cx(void *a, int b, void *c);
+void *FUN_0075fa80x(void *a) { void *r = FUN_00820e20x(a, 0x10, 0, 0, 0); if (r) FUN_0083de2cx(r, 0, a); return r; }
