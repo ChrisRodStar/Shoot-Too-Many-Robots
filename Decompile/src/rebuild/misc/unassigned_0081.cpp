@@ -49,3 +49,6 @@ void FUN_0085c520(S0085c520 *p, int v) { p->f0 = 2; p->f4 = v; p->f8 = (int)d_00
 
 
 unsigned int FUN_00854e40(unsigned int hi, unsigned int lo, unsigned int d) { return (unsigned int)(((unsigned long long)hi << 32 | lo) / d); }
+int FUN_00864780(void *p, void *q, void *s);
+extern "C" { extern char d_00853180[]; }
+int FUN_00853180(void *p, void *q) { return FUN_00864780(p, q, d_00853180); }
