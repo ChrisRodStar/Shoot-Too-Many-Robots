@@ -497,3 +497,33 @@ void FUN_005017e0(void *a, void *b, Obj_005017e0 *o, int c) {
     arr[1] = o->f14;
     FUN_00500e40(a, b, o, arr);
 }
+
+struct Ft_00501880 { void FUN_006f0150(void *p, int sz, int one); };
+struct Obj_00501880 { Ft_00501880 *f0; unsigned char p[16]; int f14; };
+int FUN_00501880(void *fn, Obj_00501880 *o) {
+    int f14 = o->f14;
+    int v;
+    o->f0->FUN_006f0150(&v, 8, 1);
+    ((void (__thiscall *)(void *, int))fn)((void *)f14, v);
+    return 0;
+}
+
+struct Ft_005018e0 { void FUN_006f0150(void *p, int sz, int one); };
+struct Obj_005018e0 { Ft_005018e0 *f0; unsigned char p[16]; int f14; };
+int FUN_005018e0(void *fn, Obj_005018e0 *o) {
+    int f14 = o->f14;
+    int v;
+    o->f0->FUN_006f0150(&v, 0x20, 1);
+    ((void (__thiscall *)(void *, int))fn)((void *)f14, v);
+    return 0;
+}
+
+struct Ft_005018b0 { void FUN_006f0150(void *p, int sz, int one); };
+struct Obj_005018b0 { Ft_005018b0 *f0; unsigned char p[16]; int f14; };
+int FUN_005018b0(void *fn, Obj_005018b0 *o) {
+    int f14 = o->f14;
+    int v[2];
+    o->f0->FUN_006f0150(&v, 0x40, 1);
+    ((void (__thiscall *)(void *, int *))fn)((void *)f14, v);
+    return 0;
+}
