@@ -36,3 +36,6 @@ struct C00448120 { char pad[4]; int f4; bool FUN_00448120(); };
 bool C00448120::FUN_00448120() { return f4 != 0 && f4 != 5; }
 struct C00448100 { int f0; int f4; unsigned short f8; C00448100(); };
 C00448100::C00448100() { f0 = (int)0x9ce260; f4 = 0; f8 = 0; }
+void FUN_00820e60(void *p);
+struct C00445fc0 { void *f0; void FUN_007231b0(); void FUN_00445fc0(); };
+void C00445fc0::FUN_00445fc0() { FUN_007231b0(); if (f0) FUN_00820e60(f0); }

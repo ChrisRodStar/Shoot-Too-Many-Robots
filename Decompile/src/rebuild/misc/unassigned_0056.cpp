@@ -14,4 +14,7 @@ float F_0072ea00::get() { return v; }
 extern "C" { extern char v_0072f470[]; }
 struct C0072f470 { void FUN_72f3b0(); void FUN_0072f470(); };
 void C0072f470::FUN_0072f470() { *(void **)this = (void *)v_0072f470; FUN_72f3b0(); }
-
+void FUN_00820e60(void *p);
+struct C0072e4b0 { void *f0; void FUN_0073cfd0(); void FUN_0072e4b0(); };
+void C0072e4b0::FUN_0072e4b0() { FUN_0073cfd0(); if (f0) FUN_00820e60(f0); }
+void FUN_00820e60(void *p);

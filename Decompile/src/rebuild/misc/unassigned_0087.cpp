@@ -8,3 +8,6 @@ void FUN_00821090(void *p);
 void FUN_0089dc20();
 struct C0089dd80 { void FUN_0089dc20(); void *FUN_0089dd80(int flags); };
 void *C0089dd80::FUN_0089dd80(int flags) { FUN_0089dc20(); if (flags & 1) FUN_00821090(this); return this; }
+void FUN_00820e60(void *p);
+struct C0089a9e0 { void *f0; void FUN_0089a6b0(); void FUN_0089a9e0(); };
+void C0089a9e0::FUN_0089a9e0() { FUN_0089a6b0(); if (f0) FUN_00820e60(f0); }

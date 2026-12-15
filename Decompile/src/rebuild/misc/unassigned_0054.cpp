@@ -72,3 +72,8 @@ void FUN_0071cb20();
 void FUN_0071c740() { FUN_0071c470(); }
 void FUN_0071cc10() { FUN_0071c750(); }
 void FUN_0071cc20() { FUN_0071cb20(); }
+void FUN_00820e60(void *p);
+struct C0071a4f0 { void *f0; void FUN_0071a3c0(); void FUN_0071a4f0(); };
+void C0071a4f0::FUN_0071a4f0() { FUN_0071a3c0(); if (f0) FUN_00820e60(f0); }
+struct C0071d720 { void *f0; void FUN_00569720(); void FUN_0071d720(); };
+void C0071d720::FUN_0071d720() { FUN_00569720(); if (f0) FUN_00820e60(f0); }
