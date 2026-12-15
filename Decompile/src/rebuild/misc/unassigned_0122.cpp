@@ -26,5 +26,3 @@ extern "C" { extern G_0122cv g_00986e16; }
 void FUN_00986e16() { g_00986e16.FUN_008214a0(); }
 extern "C" { extern G_0122cv g_00986e20; }
 void FUN_00986e20() { g_00986e20.FUN_008214a0(); }
-extern "C" { extern int g_00986dae; }
-void FUN_00986dae() { g_00986dae &= -3; }
