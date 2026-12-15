@@ -1,5 +1,7 @@
 #pragma once
 
+class GameApp;
+
 /* Engine: core engine singleton.
  *
  * Proven bodies
@@ -9,7 +11,9 @@
 class Engine {
 public:
     virtual ~Engine();
+    virtual Engine *vfunc_00(unsigned char delete_flag);
     virtual void vfunc_08(unsigned char val);
+    virtual int vfunc_13(GameApp *app);
 
 private:
     unsigned char m_pad04[0xa1];  // offsets 0x04..0xa4

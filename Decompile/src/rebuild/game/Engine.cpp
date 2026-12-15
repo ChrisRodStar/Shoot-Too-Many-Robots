@@ -5,8 +5,24 @@
  */
 
 #include "rebuild/game/Engine.h"
+#include "rebuild/game/GameApp.h"
 
 void Engine::vfunc_08(unsigned char val)
 {
     m_fieldA5 = val;
+}
+
+Engine *Engine::vfunc_00(unsigned char delete_flag)
+{
+    this->Engine::~Engine();
+    if (delete_flag & 1) {
+        ::operator delete(this);
+    }
+    return this;
+}
+
+int Engine::vfunc_13(GameApp *app)
+{
+    app->sub_822800("English");
+    return (int)app;
 }

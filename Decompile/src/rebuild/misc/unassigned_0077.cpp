@@ -83,3 +83,109 @@ int Unassigned77Thread::FUN_0082ede0()
     }
     return m_ret14;
 }
+
+class Unassigned77DelA {
+public:
+    ~Unassigned77DelA();
+};
+
+void __cdecl FUN_00830610(Unassigned77DelA** pp)
+{
+    Unassigned77DelA* p = *pp;
+    *pp = 0;
+    if (p) {
+        delete p;
+    }
+}
+
+unsigned char __cdecl FUN_00834820(int cp)
+{
+    if (cp < 0x80) {
+        return 1;
+    }
+    if (cp < 0x800) {
+        return 2;
+    }
+    return (cp < 0x10000) ? 3 : 4;
+}
+
+extern "C" __declspec(dllimport) int __stdcall QueryPerformanceCounter(__int64* lpPerformanceCount);
+
+class Unassigned77Timer {
+public:
+    unsigned char pad_00[0x08];
+    __int64 m_start08;
+
+    void FUN_0082f2e0();
+};
+
+void Unassigned77Timer::FUN_0082f2e0()
+{
+    __int64 li;
+    QueryPerformanceCounter(&li);
+    m_start08 = li;
+}
+
+class Unassigned77Item12 {
+public:
+    unsigned char data[12];
+    void CopyFrom(const void* val);
+};
+
+void __cdecl FUN_008344b0(Unassigned77Item12* first, Unassigned77Item12* last, const void* val)
+{
+    for (Unassigned77Item12* p = first; p != last; ++p) {
+        p->CopyFrom(val);
+    }
+}
+
+class Unassigned77DelB {
+public:
+    ~Unassigned77DelB();
+};
+
+extern Unassigned77DelB* g_u77SingletonB;
+
+void __cdecl FUN_0082df30()
+{
+    Unassigned77DelB* p = g_u77SingletonB;
+    g_u77SingletonB = 0;
+    if (p) {
+        delete p;
+    }
+}
+
+struct Unassigned77Vec4 {
+    float x, y, z, w;
+};
+
+class Unassigned77Vec4Arr {
+public:
+    unsigned char pad_00[0x28];
+    Unassigned77Vec4* m_items28;
+
+    void FUN_00831da0(int idx, const Unassigned77Vec4& v);
+};
+
+void Unassigned77Vec4Arr::FUN_00831da0(int idx, const Unassigned77Vec4& v)
+{
+    m_items28[idx].x = v.x;
+    m_items28[idx].y = v.y;
+    m_items28[idx].z = v.z;
+    m_items28[idx].w = v.w;
+}
+
+extern void* g_u77HandleTable;
+extern void __cdecl U77ShutdownA();
+extern void __cdecl U77ShutdownB();
+
+void __cdecl FUN_00837630()
+{
+    void* p = g_u77HandleTable;
+    g_u77HandleTable = 0;
+    if (p) {
+        ::operator delete(p);
+    }
+    U77ShutdownA();
+    U77ShutdownB();
+}

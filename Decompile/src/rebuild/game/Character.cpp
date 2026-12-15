@@ -217,3 +217,53 @@ CharacterVec3 Character::vfunc_100() {
     r.z = g_characterDefaultVec[2];
     return r;
 }
+
+void Character::vfunc_96(int *param_1, char param_2) {
+    CharacterGlobalMgr *mgr = g_characterGlobalMgr;
+    void *ptr = mgr->field_0x298;
+    if (ptr) {
+        if (param_2) {
+            *param_1 = *(int *)((char *)ptr + 0x30);
+        } else {
+            *param_1 = *(int *)((char *)ptr + 0x2c);
+        }
+    } else {
+        *param_1 = g_val_ace110;
+    }
+}
+
+float *Character::vfunc_95(float *param_1) {
+    CharacterVec3 local;
+    float f;
+    CharacterOwner04 *owner = field_04;
+    void *ptr2 = *(void **)((char *)owner + 0xd0);
+    if (ptr2) {
+        f = *(float *)((char *)ptr2 + 0x54);
+    } else {
+        f = g_characterDefaultVec[2];
+    }
+    Helper4f0410(&local);
+    param_1[0] = local.x;
+    param_1[1] = local.y;
+    param_1[2] = local.z + f;
+    return param_1;
+}
+
+void Character::vfunc_42() {
+    if (!g_characterGameFlow->IsIdle()) return;
+    CharacterStatic12 *s1 = vfunc_44();
+    CharacterStatic12 *s2 = vfunc_45();
+    int count = (s1->b - s1->a) / 2;
+    if (count == 0) return;
+    int i = 0;
+    do {
+        int limit = (s2->b - s2->a) / 4;
+        if (i >= limit) break;
+        int val = ((int *)s1)[i];
+        bool r0 = vfunc_40();
+        (void)r0;
+        short sval = ((short *)&s2->b)[i];
+        vfunc_41(sval);
+        ++i;
+    } while (i < count);
+}

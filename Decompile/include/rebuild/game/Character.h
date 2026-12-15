@@ -149,9 +149,12 @@ struct CharacterDamageInfo {
 struct CharacterGlobalMgr {
     bool Call4293f0();                   /* 0x004293f0 */
     void Call42b940(Character *target, CharacterDamageAttacker *attacker); /* 0x0042b940 */
+    char pad_0000[0x298];                /* +0x000..+0x297 */
+    void *field_0x298;                   /* +0x298 */
 };
 
 extern CharacterGlobalMgr *g_characterGlobalMgr; /* 0x00ad9b58 */
+extern int g_val_ace110;                 /* 0x00ace110 */
 
 class Character {
 public:
@@ -198,7 +201,7 @@ public:
     virtual void vfunc_38();
     virtual void vfunc_39();
     virtual bool vfunc_40();
-    virtual void vfunc_41();
+    virtual void vfunc_41(int a);
     virtual void vfunc_42();
     virtual void vfunc_43();
     virtual CharacterStatic12 *vfunc_44();
@@ -252,8 +255,8 @@ public:
     virtual void vfunc_92();
     virtual int vfunc_93();
     virtual void vfunc_94(int a, int b);
-    virtual void vfunc_95();
-    virtual void vfunc_96();
+    virtual float *vfunc_95(float *param_1);
+    virtual void vfunc_96(int *param_1, char param_2);
     virtual bool vfunc_97();
     virtual float vfunc_98();
     virtual void vfunc_99();
@@ -263,6 +266,7 @@ public:
     virtual bool vfunc_103();
 
     void Helper4f1a20();                 /* 0x004f1a20 */
+    void Helper4f0410(CharacterVec3 *out); /* 0x004f0410 */
     CharacterObj590 *Helper4f1990(int a); /* 0x004f1990 */
     void Helper4f1880();                 /* 0x004f1880 */
 

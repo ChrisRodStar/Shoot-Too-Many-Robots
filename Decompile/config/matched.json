@@ -18100,6 +18100,20 @@
       "unit": "misc/unassigned_0052.cpp"
     },
     {
+      "address": "0x00706c90",
+      "size": 47,
+      "symbol": "?FUN_00706c90@S_00706c90@@QAE_NH@Z",
+      "source": "src/rebuild/misc/unassigned_0052.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0052.cpp"
+    },
+    {
       "address": "0x0070d930",
       "size": 9,
       "symbol": "??0S_0070d930@@QAE@XZ",
@@ -27462,6 +27476,24 @@
       }
     },
     {
+      "address": "0x007bbcc0",
+      "size": 29,
+      "symbol": "?FUN_007bbcc0@@YAEHHH@Z",
+      "source": "src/rebuild/misc/unassigned_0070.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0070.cpp",
+      "relocations": {
+        "?g_bbcc0_1@@3PAHA": "0xb051b0",
+        "?g_bbcc0_2@@3PAHA": "0xb04db0"
+      }
+    },
+    {
       "address": "0x007bbce0",
       "size": 14,
       "symbol": "?vfunc_07@DispatcherBasic@@QAEPAXH@Z",
@@ -31847,6 +31879,25 @@
       }
     },
     {
+      "address": "0x0082df30",
+      "size": 39,
+      "symbol": "?FUN_0082df30@@YAXXZ",
+      "source": "src/rebuild/misc/unassigned_0077.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0077.cpp",
+      "relocations": {
+        "?g_u77SingletonB@@3PAVUnassigned77DelB@@A": "0x00c0f0dc",
+        "??1Unassigned77DelB@@QAE@XZ": "0x0082dec0",
+        "??3@YAXPAX@Z": "0x00821090"
+      }
+    },
+    {
       "address": "0x0082ecd0",
       "size": 32,
       "symbol": "?FUN_0082ecd0@@YA_NXZ",
@@ -31895,6 +31946,41 @@
         "/IDecompile/include"
       ],
       "unit": "misc/unassigned_0077.cpp"
+    },
+    {
+      "address": "0x0082f2e0",
+      "size": 36,
+      "symbol": "?FUN_0082f2e0@Unassigned77Timer@@QAEXXZ",
+      "source": "src/rebuild/misc/unassigned_0077.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0077.cpp",
+      "relocations": {
+        "__imp__QueryPerformanceCounter@4": "0x009cc110"
+      }
+    },
+    {
+      "address": "0x00830610",
+      "size": 35,
+      "symbol": "?FUN_00830610@@YAXPAPAVUnassigned77DelA@@@Z",
+      "source": "src/rebuild/misc/unassigned_0077.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0077.cpp",
+      "relocations": {
+        "??1Unassigned77DelA@@QAE@XZ": "0x00824fe0",
+        "??3@YAXPAX@Z": "0x00821090"
+      }
     },
     {
       "address": "0x00830640",
@@ -31970,6 +32056,23 @@
       "unit": "misc/unassigned_0077.cpp"
     },
     {
+      "address": "0x008344b0",
+      "size": 38,
+      "symbol": "?FUN_008344b0@@YAXPAVUnassigned77Item12@@0PBX@Z",
+      "source": "src/rebuild/misc/unassigned_0077.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0077.cpp",
+      "relocations": {
+        "?CopyFrom@Unassigned77Item12@@QAEXPBX@Z": "0x00833f60"
+      }
+    },
+    {
       "address": "0x00835340",
       "size": 39,
       "symbol": "??_GCSVTableValue@@UAEPAXI@Z",
@@ -32038,6 +32141,26 @@
         "/IDecompile/include"
       ],
       "unit": "misc/unassigned_0077.cpp"
+    },
+    {
+      "address": "0x00837630",
+      "size": 39,
+      "symbol": "?FUN_00837630@@YAXXZ",
+      "source": "src/rebuild/misc/unassigned_0077.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0077.cpp",
+      "relocations": {
+        "?g_u77HandleTable@@3PAXA": "0x00c0f190",
+        "??3@YAXPAX@Z": "0x00821090",
+        "?U77ShutdownA@@YAXXZ": "0x0082df30",
+        "?U77ShutdownB@@YAXXZ": "0x00827590"
+      }
     },
     {
       "address": "0x0083a650",
