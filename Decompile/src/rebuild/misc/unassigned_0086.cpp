@@ -131,3 +131,6 @@ void __cdecl FUN_008709f0x(void *a, void *b, void *c, void *d);
 void FUN_0088f1b0x(void *a, void *b, void *c, void *d) { FUN_008709f0x(b, c, (void *)((char *)a + 0x48), d); }
 void __cdecl FUN_00890430x(void *a, void *b, void *c, void *d, void *e);
 void FUN_00890760x(void *a, void *b, void *c, void *d) { FUN_00890430x((void *)0x890740, a, b, c, d); }
+void __cdecl FUN_0088b980x(void *a);
+void __cdecl FUN_008459e0x(void *a);
+int FUN_0088ae10x(void *a) { if (a) { FUN_0088b980x(a); FUN_008459e0x(a); return 1; } return 0; }
