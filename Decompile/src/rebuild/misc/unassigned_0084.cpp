@@ -125,3 +125,6 @@ struct S00878a40x { unsigned char p[0x14]; int f14; unsigned char p2[0x18]; unsi
 void FUN_00878a40x(S00878a40x *a) { if (!a) return; FUN_0084e140x(a); FUN_0084e140x(&a->f14); if (a->f30 & 1) FUN_008459e0x(a); }
 int FUN_00845c50x(void *a); int FUN_00845c60x(void *a, int b);
 int FUN_0087a890x(void *a, int b) { if (!a) return 0; int r = FUN_00845c50x(a); if (r <= b || b < 0) return 0; return FUN_00845c60x(a, b); }
+int FUN_0083e29ex(int a, int b, int c);
+struct S0087d290x { int f0; int f4; int f8; };
+int FUN_0087d290x(S0087d290x *a, S0087d290x *b) { if (b) { int t = FUN_0083e29ex(b->f0, a->f8, a->f0); (void)t; b->f0 += a->f0; } return a->f0; }
