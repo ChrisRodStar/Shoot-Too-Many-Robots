@@ -135,3 +135,6 @@ void FUN_009576b0x(void *a, void *b);
 int FUN_0094d9f0x(S0094d9f0x *a, void *b) { FUN_009576b0x(b, a->f60); return 1; }
 extern int (__cdecl *G00941fe0x)(void *a, void *b, void *c);
 int FUN_00941fe0x(void *a, void *b, void *c) { return G00941fe0x(a, b, c) == 0; }
+int FUN_009403f0x(void *a);
+struct S00942e80x { unsigned char p[0xc]; int f0c; };
+int FUN_00942e80x(S00942e80x *a) { int v = FUN_009403f0x((void *)0x947010); a->f0c = v; return v ? 0 : 0x1b; }
