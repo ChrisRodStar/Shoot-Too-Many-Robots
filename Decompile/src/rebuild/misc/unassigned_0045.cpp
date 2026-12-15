@@ -125,3 +125,15 @@ struct C006989a0 { void FUN_005d4a60(); void *FUN_006989a0(int flags); };
 void *C006989a0::FUN_006989a0(int flags) { *(void **)this = (void *)v_006989a0; FUN_005d4a60(); if (flags & 1) FUN_005d4400(this); return this; }
 struct C00698ea0 { void FUN_006973f0(); void *FUN_00698ea0(int flags); };
 void *C00698ea0::FUN_00698ea0(int flags) { FUN_006973f0(); if (flags & 1) FUN_005d4400(this); return this; }
+void FUN_00691620();
+void FUN_006917e0();
+void FUN_00691b80();
+void FUN_006929c0();
+void FUN_00696610();
+void FUN_006967e0();
+void FUN_00692570() { FUN_00691620(); }
+void FUN_00692580() { FUN_006917e0(); }
+void FUN_00692590() { FUN_00691b80(); }
+void FUN_006931a0() { FUN_006929c0(); }
+void FUN_006969a0() { FUN_00696610(); }
+void FUN_006969e0() { FUN_006967e0(); }

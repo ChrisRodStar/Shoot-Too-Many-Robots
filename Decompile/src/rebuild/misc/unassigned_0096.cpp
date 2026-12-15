@@ -5,3 +5,17 @@
  */
 struct S0092b1a0 { char pad[0x60]; int f; };
 int FUN_0092b1a0(S0092b1a0 *p) { return p->f; }
+void FUN_008e5da0();
+void FUN_0091ce70();
+void FUN_0092c630();
+void FUN_0092c660();
+void FUN_0092c680();
+void FUN_0092ea70();
+void FUN_00962d50();
+void FUN_0091d6f0() { FUN_0092c680(); }
+void FUN_0091d760() { FUN_0092c660(); }
+void FUN_0091d770() { FUN_008e5da0(); }
+void FUN_0091d7d0() { FUN_0092c630(); }
+void FUN_0091d7e0() { FUN_0092ea70(); }
+void FUN_009293c0() { FUN_0091ce70(); }
+void FUN_0092c870() { FUN_00962d50(); }

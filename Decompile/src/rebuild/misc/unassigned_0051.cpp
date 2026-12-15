@@ -106,3 +106,13 @@ void FUN_006f2340();
 void FUN_00821090(void *p);
 struct C006f2e50 { void FUN_006f2340(); void *FUN_006f2e50(int flags); };
 void *C006f2e50::FUN_006f2e50(int flags) { FUN_006f2340(); if (flags & 1) FUN_00821090(this); return this; }
+void FUN_006f3500();
+void FUN_006f3950();
+void FUN_006f3a10();
+void FUN_006f4d30();
+void FUN_006f5040();
+void FUN_006f3590() { FUN_006f3500(); }
+void FUN_006f3a00() { FUN_006f3950(); }
+void FUN_006f3a80() { FUN_006f3a10(); }
+void FUN_006f4de0() { FUN_006f4d30(); }
+void FUN_006f5220() { FUN_006f5040(); }

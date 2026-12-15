@@ -32,3 +32,5 @@ struct C008b10e0 { unsigned short f0; unsigned short f2; int pad4; int f8; C008b
 C008b10e0::C008b10e0() { f0 = 0; f2 = 0; f8 = 0; }
 struct C008b2e00 { float f0; float f4; float f8; float fc; float f10; int f14; C008b2e00(); };
 C008b2e00::C008b2e00() { f0 = 0; f14 = 0; f4 = 0; f8 = 0; fc = 0; f10 = 0; }
+void FUN_008b2f80();
+void FUN_008b3030();

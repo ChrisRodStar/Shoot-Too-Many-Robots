@@ -44,3 +44,17 @@ extern "C" { extern char d_00884d00[]; }
 int FUN_00884d00(void *p) { return FUN_00865010(p, d_00884d00); }
 extern "C" { extern char d_00885af0[]; }
 int FUN_00885af0(void *p) { return FUN_00865010(p, d_00885af0); }
+void FUN_00845c50();
+void FUN_0086b8c0();
+void FUN_0086bd00();
+void FUN_0087aa10();
+void FUN_0087aa70();
+void FUN_0087aaf0();
+void FUN_0087ab50();
+void FUN_0087f280() { FUN_0087aa70(); }
+void FUN_0087f290() { FUN_0087aa10(); }
+void FUN_0087f2a0() { FUN_0087ab50(); }
+void FUN_0087f2b0() { FUN_0087aaf0(); }
+void FUN_0087f3f0() { FUN_00845c50(); }
+void FUN_008827f0() { FUN_0086b8c0(); }
+void FUN_00882800() { FUN_0086bd00(); }
