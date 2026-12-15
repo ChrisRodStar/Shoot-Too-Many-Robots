@@ -60091,6 +60091,20 @@
       }
     },
     {
+      "address": "0x00847a30",
+      "size": 38,
+      "symbol": "?FUN_00847a30@@YAPAXPAX00@Z",
+      "source": "src/rebuild/misc/unassigned_0079.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0079.cpp"
+    },
+    {
       "address": "0x00847c70",
       "size": 22,
       "symbol": "?FUN_00847c70@@YAXPAX@Z",

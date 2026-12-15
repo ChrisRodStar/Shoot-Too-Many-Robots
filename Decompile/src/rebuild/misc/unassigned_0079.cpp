@@ -239,4 +239,7 @@ int FUN_00844bd0(S00844bd0 *p) { int ok = 1; if (p->f5c == 0 && p->f38) ok = p->
 extern "C" int strlen(const char *s);
 int FUN_00846210(char *p, int n);
 int FUN_00846270(char *p) { if (!p) return 0; return FUN_00846210(p, strlen(p)); }
+void *FUN_008478d0(void *a, void *b, void *c);
+void FUN_00847950(void *a);
+void *FUN_00847a30(void *a, void *b, void *c) { void *r = FUN_008478d0(a, b, c); FUN_00847950(a); return r; }
 
