@@ -51,3 +51,7 @@ int FUN_0092a6b0x(void *a1, void *a2) { int r = g0092a6b0x(0, 0, a1, a2, 0, 0); 
 extern unsigned int (__cdecl *g0092bd20x)(void);
 struct P0092bd20x { unsigned int a; unsigned int b; };
 struct P0092bd20x FUN_0092bd20x(void) { unsigned int x = g0092bd20x(); unsigned int q = x / 1000; struct P0092bd20x p; p.a = q; p.b = (x - q * 1000) * 1000; return p; }
+int __cdecl FUN_00960450x(void *a);
+struct T0092ea70x { void *f0; void *f8; void *f10; };
+struct S0092ea70x { unsigned char p[0x15c]; struct T0092ea70x arr[1]; };
+int FUN_0092ea70x(S0092ea70x *a, int i) { void *v = *(void **)((char *)a + 0x15c + i * 24); if (v) return FUN_00960450x(v) != 0; return 0; }
