@@ -318,3 +318,41 @@ void S008b1490x::f(SA008b1490x *a, void *b) { if (a->g2(0x13, b)) { a->g3(this, 
 struct SA008b1c90x { bool g2(int a, void *b); void g3(void *a, char *b, int c); void g5(); };
 struct S008b1c90x { int f0; int f4; int f8; int fc; int f10; void f(SA008b1c90x *a, void *b); };
 void S008b1c90x::f(SA008b1c90x *a, void *b) { if (a->g2(0x1e, b)) { a->g3(this, (char *)0x00a45128, 0); a->g3(&f4, (char *)0x00a45118, 0); a->g3(&f8, (char *)0x00a45108, 0); a->g3(&fc, (char *)0x00a450f8, 0); a->g3(&f10, (char *)0x00a450e8, 0); a->g5(); } }
+struct S008b2020x;
+struct SI008b2020x { int f0; int f4; int f8; int fc; int f10; int f14; int f18; int f1c; int f20; };
+struct SS008b2020x { SI008b2020x f0; float f24; float f28; float f2c; };
+struct SA008b2020x { int f0; int f4; SS008b2020x f8; int f38; unsigned short f3c; unsigned short f3e; int f40; int f44; int f48; float f4c; int f50; int f54; int f58; int f5c; int f60; int f64; int f68; };
+struct SB008b2020x { void h(SA008b2020x *a, S008b2020x *b); };
+struct S008b2020x { int f0; int f4; SS008b2020x f8; int f38; unsigned short f3c; unsigned short f3e; int f40; int f44; int f48; float f4c; int f50; int f54; int f58; int f5c; int f60; int f64; void go(SA008b2020x *a, SB008b2020x *b); };
+void S008b2020x::go(SA008b2020x *a, SB008b2020x *b) { SS008b2020x *src = &f8; SS008b2020x *dst = &a->f8; a->f54 = f4; dst->f0 = src->f0; dst->f24 = src->f24; dst->f28 = src->f28; dst->f2c = src->f2c; a->f38 = f38; a->f3c = f3c; a->f3e = f3e; a->f4c = f4c; a->f58 = f50; a->f5c = f54; a->f60 = f58; a->f64 = f5c; a->f68 = f64; b->h(a, this); }
+struct S008b1fa0x;
+struct SI008b1fa0x { int f0; int f4; int f8; int fc; int f10; int f14; int f18; int f1c; int f20; };
+struct SS008b1fa0x { SI008b1fa0x f0; float f24; float f28; float f2c; };
+struct SA008b1fa0x { int f0; int f4; SS008b1fa0x f8; int f38; unsigned short f3c; unsigned short f3e; int f40; int f44; int f48; float f4c; int f50; int f54; int f58; int f5c; int f60; int f64; int f68; };
+struct SB008b1fa0x { void h(S008b1fa0x *a, SA008b1fa0x *b); };
+struct S008b1fa0x { int f0; int f4; SS008b1fa0x f8; int f38; unsigned short f3c; unsigned short f3e; int f40; int f44; int f48; float f4c; int f50; int f54; int f58; int f5c; int f60; int f64; void go(SA008b1fa0x *a, SB008b1fa0x *b); };
+void S008b1fa0x::go(SA008b1fa0x *a, SB008b1fa0x *b) { SS008b1fa0x *src = &a->f8; SS008b1fa0x *dst = &f8; f4 = a->f54; dst->f0 = src->f0; dst->f24 = src->f24; dst->f28 = src->f28; dst->f2c = src->f2c; f38 = a->f38; f3c = a->f3c; f3e = a->f3e; f4c = a->f4c; f50 = a->f58; f54 = a->f5c; f58 = a->f60; f5c = a->f64; f64 = a->f68; b->h(this, a); }
+struct S008b2d80x;
+struct SI008b2d80x { int f0; int f4; int f8; int fc; int f10; int f14; int f18; int f1c; int f20; };
+struct SS008b2d80x { SI008b2d80x f0; float f24; float f28; float f2c; };
+struct SA008b2d80x { SS008b2d80x f0; int f30; float f34; int f38; unsigned short f3c; unsigned short f3e; int f40; unsigned short f44; int f48; int f4c; };
+struct SB008b2d80x { void h(SA008b2d80x *a, S008b2d80x *b); };
+struct S008b2d80x { char _p0[12]; int f0c; SS008b2d80x f10; char _p40[0xcc - 0x40]; float fcc; int fd0; unsigned short fd4; char _pd6[0xe8 - 0xd6]; unsigned short fe8; int fec; unsigned short ff0; void copyTo(SA008b2d80x *a, SB008b2d80x *b); };
+void S008b2d80x::copyTo(SA008b2d80x *a, SB008b2d80x *b) { SS008b2d80x *src = &f10; SS008b2d80x *dst = &a->f0; a->f4c = f0c; dst->f0 = src->f0; dst->f24 = src->f24; dst->f28 = src->f28; dst->f2c = src->f2c; a->f34 = fcc; a->f38 = fd0; a->f3c = fd4; a->f3e = fe8; a->f40 = fec; a->f44 = ff0; b->h(a, this); }
+struct S008b2d00x;
+struct SI008b2d00x { int f0; int f4; int f8; int fc; int f10; int f14; int f18; int f1c; int f20; };
+struct SS008b2d00x { SI008b2d00x f0; float f24; float f28; float f2c; };
+struct SA008b2d00x { SS008b2d00x f0; int f30; float f34; int f38; unsigned short f3c; unsigned short f3e; int f40; unsigned short f44; int f48; int f4c; };
+struct SB008b2d00x { void h(S008b2d00x *a, SA008b2d00x *b); };
+struct S008b2d00x { char _p0[12]; int f0c; SS008b2d00x f10; char _p40[0xcc - 0x40]; float fcc; int fd0; unsigned short fd4; char _pd6[0xe8 - 0xd6]; unsigned short fe8; int fec; unsigned short ff0; void go(SA008b2d00x *a, SB008b2d00x *b); };
+void S008b2d00x::go(SA008b2d00x *a, SB008b2d00x *b) { SS008b2d00x *src = &a->f0; SS008b2d00x *dst = &f10; f0c = a->f4c; dst->f0 = src->f0; dst->f24 = src->f24; dst->f28 = src->f28; dst->f2c = src->f2c; fcc = a->f34; fd0 = a->f38; fd4 = a->f3c; fe8 = a->f3e; fec = a->f40; ff0 = a->f44; b->h(this, a); }
+extern void (__cdecl *g_008a2650x)(char *, char *, int);
+void *FUN_008a8ce0(int a, char *b, int c, int d);
+void FUN_008a5ce0(char *a, int b);
+bool F008a6130x(int a, void *b, int c); void F008a8a70x(void *a);
+bool FUN_008a2650(int a, int b) { bool r = false; void *s = FUN_008a8ce0(b, (char *)0x009f5e20, 0, 0); if (s) { if (!a) g_008a2650x((char *)0x00a3fa88, (char *)0x00a3fa90, 0x1ee); else r = F008a6130x(a, s, b); F008a8a70x(s); } else FUN_008a5ce0((char *)0x00a3fad8, b); return r; }
+struct S008b0320x;
+struct SA008b0320x { bool g1(int a, void *b); void g2(int *a, char *b, int c); void g2b(int *a, char *b, int c); void g3(int *a, char *b, int c); void g4(); char _p0[0x98]; bool f98; };
+struct S008b0320x { int f0; int f4; void go(SA008b0320x *a, void *b); };
+void FUN_008a9a70(char *a, S008b0320x *b);
+void S008b0320x::go(SA008b0320x *a, void *b) { if (a->g1(3, b)) { int temp; if (a->f98) { a->g2(&temp, (char *)0x00a44ccc, 1); f0 = temp; } else { temp = 0; a->g2b(&temp, (char *)0x00a44ccc, 1); FUN_008a9a70((char *)temp, this); } a->g3(&f4, (char *)0x009ceb10, 1); a->g4(); } }
