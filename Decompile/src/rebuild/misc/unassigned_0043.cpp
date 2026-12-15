@@ -67,5 +67,18 @@ struct M0067c230 { char pad[0xc]; V0067c230 *f12; };
 struct B0067c230 { char pad[0x10]; M0067c230 *f10; };
 void FUN_0067c230(void *a, const char *b, void *c) { B0067c230 *base = a ? (B0067c230 *)((char *)a - 0x14) : (B0067c230 *)0; M0067c230 *m = base->f10; V0067c230 *t = m->f12; if (t) t->vf01(0x10, b, &c); }
 
+struct V0067c260 { virtual void vf00(); virtual void vf01(int, const char *, void **); };
+struct M0067c260 { char pad[0xc]; V0067c260 *f12; };
+struct B0067c260 { char pad[0x10]; M0067c260 *f10; };
+void FUN_0067c260(void *a, const char *b, void *c) { B0067c260 *base = a ? (B0067c260 *)((char *)a - 0x14) : (B0067c260 *)0; M0067c260 *m = base->f10; V0067c260 *t = m->f12; if (t) t->vf01(0x11, b, &c); }
+
+void FUN_005eb5a0(void *, const char *);
+extern "C" { extern char d_009fb840[]; }
+struct T0067d440 { virtual void vf00(void *, void *); virtual void vf01(void *, void *); virtual void vf02(void *, void *); virtual void vf03(void *, void *); };
+struct M0067d440 { virtual void vf00(); virtual void vf01(); virtual T0067d440 *vf02(); };
+struct H0067d440 { char pad[0x34]; M0067d440 *f34; };
+struct A0067d440 { char pad[0x10]; H0067d440 *f10; char pad14[0x314 - 0x14]; void *f314; };
+void __stdcall FUN_0067d440(A0067d440 *a, void *b) { M0067d440 *t = a->f10->f34; if (t) { T0067d440 *tg = t->vf02(); tg->vf03(a, b); } else { void *p = a->f314 ? a->f314 : (void *)((char *)a + 0x28); FUN_005eb5a0(p, d_009fb840); } }
+
 
 
