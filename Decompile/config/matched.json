@@ -58665,6 +58665,23 @@
       }
     },
     {
+      "address": "0x008c9560",
+      "size": 7,
+      "symbol": "?FUN_008c9560@C008c9560@@QAEXXZ",
+      "source": "src/rebuild/misc/unassigned_0089.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0089.cpp",
+      "relocations": {
+        "_v_008c9560": "0x00a461d4"
+      }
+    },
+    {
       "address": "0x008cdf20",
       "size": 31,
       "symbol": "??_GNxuPhysicsInstantiator@@UAEPAXI@Z",

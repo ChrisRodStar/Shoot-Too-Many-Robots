@@ -15,3 +15,7 @@ C008baf90::C008baf90() { f1c = 0; f20 = 0; f10 = 0; f14 = 0; f18 = 0; f0 = 0; f2
 
 struct C008c8db0 { float f0; float f4; float f8; bool FUN_008c8db0(); };
 bool C008c8db0::FUN_008c8db0() { return f0 < 0 && f4 < 0 && f8 < 0; }
+extern "C" { extern char v_008c9560[]; }
+struct C008c9560 { void FUN_008c9560(); };
+void C008c9560::FUN_008c9560() { *(void **)this = (void *)v_008c9560; }
+
