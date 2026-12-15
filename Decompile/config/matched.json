@@ -29538,6 +29538,20 @@
       }
     },
     {
+      "address": "0x0075e4d0",
+      "size": 44,
+      "symbol": "??0C0075e4d0x@@QAE@XZ",
+      "source": "src/rebuild/misc/unassigned_0060.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0060.cpp"
+    },
+    {
       "address": "0x0075e7e0",
       "size": 30,
       "symbol": "?vfunc_00@BaseAchievementSet@@QAEPAV1@D@Z",
