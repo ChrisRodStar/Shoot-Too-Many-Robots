@@ -30771,6 +30771,23 @@
       "unit": "misc/unassigned_0064.cpp"
     },
     {
+      "address": "0x00792e00",
+      "size": 31,
+      "symbol": "?FUN_00792e00@C00792e00@@QAEXPAX@Z",
+      "source": "src/rebuild/misc/unassigned_0064.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0064.cpp",
+      "relocations": {
+        "_d_00792e00": "0x00a12d30"
+      }
+    },
+    {
       "address": "0x00792f30",
       "size": 113,
       "symbol": "?vfunc_63@SteamSession@@QAEXXZ",
@@ -31195,6 +31212,23 @@
       "unit": "misc/unassigned_0064.cpp"
     },
     {
+      "address": "0x007950c0",
+      "size": 31,
+      "symbol": "?FUN_007950c0@C007950c0@@QAEXPAX@Z",
+      "source": "src/rebuild/misc/unassigned_0064.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0064.cpp",
+      "relocations": {
+        "_d_007950c0": "0x00a12dc0"
+      }
+    },
+    {
       "address": "0x007950f0",
       "size": 20,
       "symbol": "?FUN_007950f0@C007950f0@@QAEXPAUVunassigned0064@@@Z",
@@ -31223,6 +31257,23 @@
       "unit": "misc/unassigned_0064.cpp"
     },
     {
+      "address": "0x00795120",
+      "size": 31,
+      "symbol": "?FUN_00795120@C00795120@@QAEXPAX@Z",
+      "source": "src/rebuild/misc/unassigned_0064.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0064.cpp",
+      "relocations": {
+        "_d_00795120": "0x00a12e40"
+      }
+    },
+    {
       "address": "0x00795140",
       "size": 20,
       "symbol": "?FUN_00795140@C00795140@@QAEXPAUVunassigned0064@@@Z",
@@ -31249,6 +31300,23 @@
         "/IDecompile/include"
       ],
       "unit": "misc/unassigned_0064.cpp"
+    },
+    {
+      "address": "0x00795170",
+      "size": 31,
+      "symbol": "?FUN_00795170@C00795170@@QAEXPAX@Z",
+      "source": "src/rebuild/misc/unassigned_0064.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0064.cpp",
+      "relocations": {
+        "_d_00795170": "0x00a12ec4"
+      }
     },
     {
       "address": "0x00795190",
@@ -31293,6 +31361,23 @@
       "unit": "misc/unassigned_0064.cpp"
     },
     {
+      "address": "0x007951d0",
+      "size": 31,
+      "symbol": "?FUN_007951d0@C007951d0@@QAEXPAX@Z",
+      "source": "src/rebuild/misc/unassigned_0064.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0064.cpp",
+      "relocations": {
+        "_d_007951d0": "0x00a12f4c"
+      }
+    },
+    {
       "address": "0x00795250",
       "size": 20,
       "symbol": "?FUN_00795250@C00795250@@QAEXPAUVunassigned0064@@@Z",
@@ -31319,6 +31404,23 @@
         "/IDecompile/include"
       ],
       "unit": "misc/unassigned_0064.cpp"
+    },
+    {
+      "address": "0x00795280",
+      "size": 31,
+      "symbol": "?FUN_00795280@C00795280@@QAEXPAX@Z",
+      "source": "src/rebuild/misc/unassigned_0064.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0064.cpp",
+      "relocations": {
+        "_d_00795280": "0x00a12fd0"
+      }
     },
     {
       "address": "0x00795300",
@@ -31349,6 +31451,23 @@
       "unit": "misc/unassigned_0064.cpp"
     },
     {
+      "address": "0x00795330",
+      "size": 31,
+      "symbol": "?FUN_00795330@C00795330@@QAEXPAX@Z",
+      "source": "src/rebuild/misc/unassigned_0064.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0064.cpp",
+      "relocations": {
+        "_d_00795330": "0x00a13058"
+      }
+    },
+    {
       "address": "0x007953c0",
       "size": 20,
       "symbol": "?FUN_007953c0@C007953c0@@QAEXPAUVunassigned0064@@@Z",
@@ -31375,6 +31494,23 @@
         "/IDecompile/include"
       ],
       "unit": "misc/unassigned_0064.cpp"
+    },
+    {
+      "address": "0x007953f0",
+      "size": 31,
+      "symbol": "?FUN_007953f0@C007953f0@@QAEXPAX@Z",
+      "source": "src/rebuild/misc/unassigned_0064.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0064.cpp",
+      "relocations": {
+        "_d_007953f0": "0x00a130dc"
+      }
     },
     {
       "address": "0x00795480",
@@ -31419,6 +31555,23 @@
       "unit": "misc/unassigned_0064.cpp"
     },
     {
+      "address": "0x007954c0",
+      "size": 31,
+      "symbol": "?FUN_007954c0@C007954c0@@QAEXPAX@Z",
+      "source": "src/rebuild/misc/unassigned_0064.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0064.cpp",
+      "relocations": {
+        "_d_007954c0": "0x00a13158"
+      }
+    },
+    {
       "address": "0x00795560",
       "size": 20,
       "symbol": "?FUN_00795560@C00795560@@QAEXPAUVunassigned0064@@@Z",
@@ -31445,6 +31598,23 @@
         "/IDecompile/include"
       ],
       "unit": "misc/unassigned_0064.cpp"
+    },
+    {
+      "address": "0x00795590",
+      "size": 31,
+      "symbol": "?FUN_00795590@C00795590@@QAEXPAX@Z",
+      "source": "src/rebuild/misc/unassigned_0064.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0064.cpp",
+      "relocations": {
+        "_d_00795590": "0x00a131d4"
+      }
     },
     {
       "address": "0x00795620",
@@ -31475,6 +31645,23 @@
       "unit": "misc/unassigned_0064.cpp"
     },
     {
+      "address": "0x00795650",
+      "size": 31,
+      "symbol": "?FUN_00795650@C00795650@@QAEXPAX@Z",
+      "source": "src/rebuild/misc/unassigned_0064.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0064.cpp",
+      "relocations": {
+        "_d_00795650": "0x00a13248"
+      }
+    },
+    {
       "address": "0x007956e0",
       "size": 20,
       "symbol": "?FUN_007956e0@C007956e0@@QAEXPAUVunassigned0064@@@Z",
@@ -31501,6 +31688,23 @@
         "/IDecompile/include"
       ],
       "unit": "misc/unassigned_0064.cpp"
+    },
+    {
+      "address": "0x00795710",
+      "size": 31,
+      "symbol": "?FUN_00795710@C00795710@@QAEXPAX@Z",
+      "source": "src/rebuild/misc/unassigned_0064.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0064.cpp",
+      "relocations": {
+        "_d_00795710": "0x00a132c0"
+      }
     },
     {
       "address": "0x00795730",
@@ -31531,6 +31735,23 @@
       "unit": "misc/unassigned_0064.cpp"
     },
     {
+      "address": "0x00795760",
+      "size": 31,
+      "symbol": "?FUN_00795760@C00795760@@QAEXPAX@Z",
+      "source": "src/rebuild/misc/unassigned_0064.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0064.cpp",
+      "relocations": {
+        "_d_00795760": "0x00a1333c"
+      }
+    },
+    {
       "address": "0x007957e0",
       "size": 20,
       "symbol": "?FUN_007957e0@C007957e0@@QAEXPAUVunassigned0064@@@Z",
@@ -31557,6 +31778,23 @@
         "/IDecompile/include"
       ],
       "unit": "misc/unassigned_0064.cpp"
+    },
+    {
+      "address": "0x00795810",
+      "size": 31,
+      "symbol": "?FUN_00795810@C00795810@@QAEXPAX@Z",
+      "source": "src/rebuild/misc/unassigned_0064.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0064.cpp",
+      "relocations": {
+        "_d_00795810": "0x00a133c4"
+      }
     },
     {
       "address": "0x00795890",
@@ -31601,6 +31839,23 @@
       "unit": "misc/unassigned_0064.cpp"
     },
     {
+      "address": "0x007958d0",
+      "size": 31,
+      "symbol": "?FUN_007958d0@C007958d0@@QAEXPAX@Z",
+      "source": "src/rebuild/misc/unassigned_0064.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0064.cpp",
+      "relocations": {
+        "_d_007958d0": "0x00a13454"
+      }
+    },
+    {
       "address": "0x00795960",
       "size": 20,
       "symbol": "?FUN_00795960@C00795960@@QAEXPAUVunassigned0064@@@Z",
@@ -31627,6 +31882,23 @@
         "/IDecompile/include"
       ],
       "unit": "misc/unassigned_0064.cpp"
+    },
+    {
+      "address": "0x00795990",
+      "size": 31,
+      "symbol": "?FUN_00795990@C00795990@@QAEXPAX@Z",
+      "source": "src/rebuild/misc/unassigned_0064.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0064.cpp",
+      "relocations": {
+        "_d_00795990": "0x00a134dc"
+      }
     },
     {
       "address": "0x007959b0",
@@ -31657,6 +31929,23 @@
       "unit": "misc/unassigned_0064.cpp"
     },
     {
+      "address": "0x007959e0",
+      "size": 31,
+      "symbol": "?FUN_007959e0@C007959e0@@QAEXPAX@Z",
+      "source": "src/rebuild/misc/unassigned_0064.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0064.cpp",
+      "relocations": {
+        "_d_007959e0": "0x00a13564"
+      }
+    },
+    {
       "address": "0x00795a70",
       "size": 20,
       "symbol": "?FUN_00795a70@C00795a70@@QAEXPAUVunassigned0064@@@Z",
@@ -31683,6 +31972,23 @@
         "/IDecompile/include"
       ],
       "unit": "misc/unassigned_0064.cpp"
+    },
+    {
+      "address": "0x00795aa0",
+      "size": 31,
+      "symbol": "?FUN_00795aa0@C00795aa0@@QAEXPAX@Z",
+      "source": "src/rebuild/misc/unassigned_0064.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0064.cpp",
+      "relocations": {
+        "_d_00795aa0": "0x00a135ec"
+      }
     },
     {
       "address": "0x00795b30",
@@ -31713,6 +32019,23 @@
       "unit": "misc/unassigned_0064.cpp"
     },
     {
+      "address": "0x00795b60",
+      "size": 31,
+      "symbol": "?FUN_00795b60@C00795b60@@QAEXPAX@Z",
+      "source": "src/rebuild/misc/unassigned_0064.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0064.cpp",
+      "relocations": {
+        "_d_00795b60": "0x00a13688"
+      }
+    },
+    {
       "address": "0x00795bf0",
       "size": 20,
       "symbol": "?FUN_00795bf0@C00795bf0@@QAEXPAUVunassigned0064@@@Z",
@@ -31739,6 +32062,23 @@
         "/IDecompile/include"
       ],
       "unit": "misc/unassigned_0064.cpp"
+    },
+    {
+      "address": "0x00795c20",
+      "size": 31,
+      "symbol": "?FUN_00795c20@C00795c20@@QAEXPAX@Z",
+      "source": "src/rebuild/misc/unassigned_0064.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0064.cpp",
+      "relocations": {
+        "_d_00795c20": "0x00a13738"
+      }
     },
     {
       "address": "0x00795ca0",
