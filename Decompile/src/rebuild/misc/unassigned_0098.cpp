@@ -167,3 +167,7 @@ void FUN_00943b80x(S00943b80x *a) { int **t = a->f2c; a->f8 = 0; void *v = (char
 extern char *(__stdcall *G00944ca0a)(char *a, int b);
 extern char *(__cdecl *G00944ca0b)(char *a, int b);
 int FUN_00944ca0x(char *buf, int len) { buf[0] = 0; char *p = G00944ca0a(buf, len); buf[len - 1] = 0; if (p) return (int)p; p = G00944ca0b(buf, 0x2e); if (p) *p = 0; return 0; }
+struct B0094d740x { void *g(); };
+void *FUN_0086a630x(void *a);
+int FUN_008528d0x(void *a, void *b, void *c, void *d);
+int FUN_0094d740x(void *a, void *b) { int r = 0; if (b) { void *r1 = ((B0094d740x *)a)->g(); void *r2 = FUN_0086a630x(a); r = FUN_008528d0x(b, r1, (char *)a + 0x10, r2); } return r; }
