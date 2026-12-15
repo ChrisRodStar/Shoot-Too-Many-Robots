@@ -151,3 +151,24 @@ void C00715420::FUN_00715420() { f0 = 0x9ff4b4; _g_00af2618 = 0; f4->v2(); V0071
 
 struct C007152f0 { int f0; V007152f0 *f4; unsigned char f8; unsigned char f9; int fC; int f10; int f14; C007152f0 *FUN_007152f0(V007152f0 *a); };
 C007152f0 *C007152f0::FUN_007152f0(V007152f0 *a) { f0 = 0x9ff4b4; f4 = a; f8 = 0; f9 = 0; fC = 0; f10 = 0; f14 = 0; a->v1(); _g_00af2618 = this; return this; }
+struct C0070e870 { char pad[0x10]; double f10; char pad2[0x20]; unsigned char f38; int FUN_0070e870(int a, int b, int c, int d, int v, unsigned char f); };
+int C0070e870::FUN_0070e870(int a, int b, int c, int d, int v, unsigned char f) { f38 = f; double t = (double)(unsigned int)v; if (t <= f10) return (int)(f10 - t); return 0; }
+struct T0070e8e0 { void FUN_0070e8e0(int a, int b); };
+struct C0070e950 { void FUN_0070e950(int a, int b, int c); };
+void C0070e950::FUN_0070e950(int a, int b, int c) { ((T0070e8e0 *)this)->FUN_0070e8e0(a, b); }
+struct L007108f0 { int v[4]; };
+struct T00712270 { int FUN_00712270(L007108f0 *a, int b, int *c); };
+struct C007108f0 { char pad[0x64]; T00712270 sub; int FUN_007108f0(int a, int b); };
+int C007108f0::FUN_007108f0(int a, int b) { L007108f0 l; return sub.FUN_00712270(&l, a, &b); }
+struct C00710c80 { int FUN_00710490(int); bool FUN_00710bf0(int); bool FUN_00710c80(int); };
+bool C00710c80::FUN_00710c80(int a) { int p = FUN_00710490(a); if (p) return FUN_00710bf0(p); return 0; }
+struct P00715160 { int f0; P00715160(int v) : f0(v) {} };
+struct M00714f30 { virtual int v0(); virtual bool v1(); virtual int v2(); virtual M00714f30 *v3(); virtual int v4(); virtual M00714f30 *v5(); virtual int v6(); virtual int v7(); virtual int v8(); virtual int v9(); virtual int v10(); virtual int v11(); virtual int v12(); virtual int v13(); virtual int v14(); virtual int v15(); virtual int v16(); virtual int v17(); virtual int v18(); virtual int v19(int a, P00715160 p); virtual int v20(); virtual int v21(); virtual int v22(); virtual int v23(); virtual int v24(); virtual int v25(); virtual int v26(); virtual int v27(); virtual int v28(); virtual int v29(); virtual int v30(); virtual int v31(); virtual int v32(); virtual int v33(); virtual int v34(); virtual int v35(); virtual int v36(); virtual int v37(); virtual int v38(); virtual int v39(); virtual int v40(); virtual int v41(); virtual int v42(); virtual int v43(); virtual int v44(); virtual int v45(); virtual int v46(); virtual int v47(); virtual int v48(); virtual int v49(); virtual int v50(); virtual int v51(); virtual int v52(); virtual int v53(); virtual int v54(); virtual int v55(); virtual int v56(); virtual int v57(P00715160 p); bool FUN_00715210(P00715160 a); char pad[0x38]; int *f3c; char pad2[0x14]; unsigned char *f54; };
+struct G00714f30 { virtual int v0(); virtual bool v1(); virtual int v2(); virtual M00714f30 *v3(); virtual int v4(); virtual M00714f30 *v5(); };
+extern "C" { extern G00714f30 *_g_00af2418; }
+int FUN_00713340() { if (!_g_00af2418 || !_g_00af2418->v5() || _g_00af2418->v5()->v1()) return 1; return 0; }
+struct T00742120 { void FUN_00742120(); };
+struct T0071a6e0 { struct V007134d0 *FUN_0071a6e0(); };
+struct V007134d0 { virtual V007134d0 *v0(); virtual V007134d0 *v1(); virtual V007134d0 *v2(); virtual V007134d0 *v3(); virtual V007134d0 *v4(); virtual V007134d0 *v5(); };
+struct C007134d0 : V007134d0 { char pad[0x78]; T0071a6e0 *f7c; char pad2[4]; T00742120 *f84; V007134d0 *FUN_007134d0(); };
+V007134d0 *C007134d0::FUN_007134d0() { f84->FUN_00742120(); v3()->v4(); V007134d0 *r = v5()->v5(); if (f7c) return f7c->FUN_0071a6e0(); return r; }
