@@ -24,3 +24,31 @@ struct SDD_00637e60 { virtual ~SDD_00637e60(); };
 SDD_00637e60::~SDD_00637e60() {}
 struct SDD_006417f0 { virtual ~SDD_006417f0(); };
 SDD_006417f0::~SDD_006417f0() {}
+
+struct C00637710 { int FUN_00637710(int* o); };
+int C00637710::FUN_00637710(int* o) { *o = 0; return 0; }
+struct C00637720 { char pad[0x14]; int f14; int f18; void FUN_00637720(int* o); };
+void C00637720::FUN_00637720(int* o) { int a = f14; int b = f18; o[0] = a; o[1] = b; }
+struct C00637740 { int f0; void FUN_00637740(); };
+void C00637740::FUN_00637740() { f0 = (int)0x9f55ac; }
+struct C00637750 { void FUN_00637750(int* o); };
+void C00637750::FUN_00637750(int* o) { o[0] = 0; o[1] = 0; }
+struct C00637780 { char pad[0xc]; int fc; int f10; void FUN_00637780(int* o); };
+void C00637780::FUN_00637780(int* o) { o[0] = fc; o[1] = f10; }
+struct C00637810 { char pad[0x10]; int f10; int f14; void FUN_00637810(int* o); };
+void C00637810::FUN_00637810(int* o) { o[0] = f10; o[1] = f14; }
+struct C00637c50 { char pad[0x1c]; int f1c; int f20; void FUN_00637c50(int* o); };
+void C00637c50::FUN_00637c50(int* o) { o[0] = f1c; o[1] = f20; }
+struct C006379d0 { char pad[0x18]; int f18; int FUN_006379d0(); };
+int C006379d0::FUN_006379d0() { return (int)this - f18 + 0x4c; }
+
+struct C0063d300 { char pad[8]; int f8; int FUN_0063d300(); };
+int C0063d300::FUN_0063d300() { return (f8 & ~3) + 8; }
+struct C0063d740 { char pad[0x18]; int f18; bool FUN_0063d740(int a); };
+bool C0063d740::FUN_0063d740(int a) { f18 = 0x1003; return false; }
+struct C006413d0 { char pad[0xc]; unsigned fc; int FUN_006413d0(); };
+int C006413d0::FUN_006413d0() { return fc & 1; }
+struct C006413e0 { char pad[0xc]; unsigned fc; int FUN_006413e0(); };
+int C006413e0::FUN_006413e0() { return (fc >> 4) & 1; }
+struct C006413f0 { char pad[0xc]; unsigned fc; int FUN_006413f0(); };
+int C006413f0::FUN_006413f0() { return (fc >> 1) & 1; }

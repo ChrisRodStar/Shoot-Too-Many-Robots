@@ -21925,11 +21925,39 @@
       }
     },
     {
+      "address": "0x0063d300",
+      "size": 10,
+      "symbol": "?FUN_0063d300@C0063d300@@QAEHXZ",
+      "source": "src/rebuild/misc/unassigned_0038.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0038.cpp"
+    },
+    {
       "address": "0x0063d310",
       "size": 4,
       "symbol": "?get@S_0063d310@@QAEEXZ",
       "source": "src/rebuild/misc/unassigned_0038.cpp",
       "kind": "getter",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0038.cpp"
+    },
+    {
+      "address": "0x0063d740",
+      "size": 12,
+      "symbol": "?FUN_0063d740@C0063d740@@QAE_NH@Z",
+      "source": "src/rebuild/misc/unassigned_0038.cpp",
+      "kind": "function",
       "flags": [
         "/O2",
         "/TP",
@@ -21972,6 +22000,48 @@
       "symbol": "?get@S_006413c0@@QAEHXZ",
       "source": "src/rebuild/misc/unassigned_0038.cpp",
       "kind": "getter",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0038.cpp"
+    },
+    {
+      "address": "0x006413d0",
+      "size": 7,
+      "symbol": "?FUN_006413d0@C006413d0@@QAEHXZ",
+      "source": "src/rebuild/misc/unassigned_0038.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0038.cpp"
+    },
+    {
+      "address": "0x006413e0",
+      "size": 10,
+      "symbol": "?FUN_006413e0@C006413e0@@QAEHXZ",
+      "source": "src/rebuild/misc/unassigned_0038.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0038.cpp"
+    },
+    {
+      "address": "0x006413f0",
+      "size": 9,
+      "symbol": "?FUN_006413f0@C006413f0@@QAEHXZ",
+      "source": "src/rebuild/misc/unassigned_0038.cpp",
+      "kind": "function",
       "flags": [
         "/O2",
         "/TP",
