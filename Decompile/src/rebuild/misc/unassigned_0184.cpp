@@ -231,3 +231,25 @@ extern "C" { extern G_0184h g_009c9950; }
 void FUN_009c9950() { g_009c9950.FUN_0073cfd0(); if (g_009c9950.v) FUN_00820e60((void *)g_009c9950.v); }
 extern "C" { extern int g_009c9ad0; }
 void FUN_009c9ad0() { if (g_009c9ad0) FUN_00820e60((void *)g_009c9ad0); }
+extern "C" { extern int g_009c9600; extern char d_009c9600[]; }
+void FUN_009c9600() { g_009c9600 = (int)d_009c9600; }
+extern "C" { extern int g_009c9610; extern char d_009c9610[]; }
+void FUN_009c9610() { g_009c9610 = (int)d_009c9610; }
+extern "C" { extern int g_009c9620; extern char d_009c9620[]; }
+void FUN_009c9620() { g_009c9620 = (int)d_009c9620; }
+extern "C" { extern int g_009c9630; extern char d_009c9630[]; }
+void FUN_009c9630() { g_009c9630 = (int)d_009c9630; }
+extern "C" { extern int g_009c9640; extern char d_009c9640[]; }
+void FUN_009c9640() { g_009c9640 = (int)d_009c9640; }
+extern "C" { extern int g_009c9650; extern char d_009c9650[]; }
+void FUN_009c9650() { g_009c9650 = (int)d_009c9650; }
+extern "C" { extern int g_009c9660; extern char d_009c9660[]; }
+void FUN_009c9660() { g_009c9660 = (int)d_009c9660; }
+extern "C" { extern int g_009c96d0; extern char d_009c96d0[]; }
+void FUN_009c96d0() { g_009c96d0 = (int)d_009c96d0; }
+extern "C" { extern int g_009c96e0; extern char d_009c96e0[]; }
+void FUN_009c96e0() { g_009c96e0 = (int)d_009c96e0; }
+extern "C" { extern int g_009c96f0; extern char d_009c96f0[]; }
+void FUN_009c96f0() { g_009c96f0 = (int)d_009c96f0; }
+extern "C" { extern int g_009c9700; extern char d_009c9700[]; }
+void FUN_009c9700() { g_009c9700 = (int)d_009c9700; }
