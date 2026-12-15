@@ -159,3 +159,5 @@ void __cdecl FUN_00845ea0x(void *a, void *b);
 void __cdecl FUN_0084b0b0x(int a, void *b, void *c);
 struct S00897dd0x { unsigned char p[4]; void *f4; };
 void FUN_00897dd0x(S00897dd0x *a) { if (!a) return; FUN_00845ea0x(a->f4, (void *)0x897d80); FUN_0084b0b0x(0xb, a, (char *)a + 0xc); FUN_008459e0x(a); }
+void __cdecl FUN_00870970x(void *a, void *b, void *c, void *d, void *e);
+void FUN_0088f180x(void *a, void *b, void *c, void *d, void *e) { FUN_00870970x(b, c, d, (void *)((char *)a + 0x48), e); }
