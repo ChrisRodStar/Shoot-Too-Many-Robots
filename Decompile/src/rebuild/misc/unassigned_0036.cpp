@@ -42,6 +42,9 @@ struct I_0061fb50 { unsigned char p[12]; int v; };
 struct G2_0061fb50 { unsigned char p[28]; I_0061fb50 *ptr; int get(); };
 int G2_0061fb50::get() { return ptr->v; }
 
+struct R0061e770 { virtual void* vf0(); virtual void* vf1(); virtual void* vf2(); virtual int vf3(int); };
+struct C0061e770 { virtual R0061e770* get(); int FUN_0061e770(int); };
+int C0061e770::FUN_0061e770(int a) { R0061e770* o = get(); if (o) { return o->vf3(a); } return 0; }
 struct C0061e810 { unsigned char p[0x74]; int f74; unsigned char p2[4]; unsigned char f7c; void FUN_0061e810(); };
 void C0061e810::FUN_0061e810() { if (f74 <= 1) { f7c = 1; } }
 struct I0061ec60 { unsigned char p[16]; int v; };
@@ -76,6 +79,34 @@ void C0061f960::FUN_0061f960(int a) { C0061f230* t = this->t; if (!t) { return; 
 struct N3_0061fb30 { unsigned char p[0x1c]; int v; };
 struct N2_0061fb30 { unsigned char p[0x20]; N3_0061fb30* ptr; };
 struct N1_0061fb30 { unsigned char p[0xc]; N2_0061fb30* ptr; };
+typedef void (__thiscall *Fn0061f9d0)(void*, int);
+struct VT0061f9d0 { unsigned char p[4]; Fn0061f9d0 slot; };
+struct Sub0061f9d0 { VT0061f9d0* vt; };
+struct C0061f9d0 { unsigned char p[0x10]; Sub0061f9d0 sub; int FUN_0061f9d0(int); };
+int C0061f9d0::FUN_0061f9d0(int a) { sub.vt->slot(&sub, a); return a; }
+typedef int (__thiscall *Fn0061f9f0)(void*);
+struct VT0061f9f0 { unsigned char p[8]; Fn0061f9f0 slot; };
+struct Sub0061f9f0 { VT0061f9f0* vt; };
+struct C0061f9f0 { unsigned char p[0x10]; Sub0061f9f0 sub; int FUN_0061f9f0(); };
+int C0061f9f0::FUN_0061f9f0() { Fn0061f9f0 f = sub.vt->slot; return f(&sub); }
+typedef int (__thiscall *Fn0061fb60)(void*);
+struct VT0061fb60 { unsigned char p[0x28]; Fn0061fb60 slot; };
+struct B0061fb60 { VT0061fb60* vt; };
+struct A0061fb60 { unsigned char p[0xc]; B0061fb60* b; };
+struct C0061fb60 { unsigned char p[0x1c]; A0061fb60* a; int FUN_0061fb60(); };
+int C0061fb60::FUN_0061fb60() { return a->b->vt->slot(a->b); }
+typedef int (__thiscall *Fn0061fc00)(void*);
+struct VT0061fc00 { unsigned char p[0x20]; Fn0061fc00 slot; };
+struct B0061fc00 { VT0061fc00* vt; };
+struct A0061fc00 { unsigned char p[0xc]; B0061fc00* b; };
+struct C0061fc00 { unsigned char p[0x1c]; A0061fc00* a; int FUN_0061fc00(); };
+int C0061fc00::FUN_0061fc00() { return a->b->vt->slot(a->b); }
+typedef int (__thiscall *Fn0061fc10)(void*);
+struct VT0061fc10 { unsigned char p[0x44]; Fn0061fc10 slot; };
+struct B0061fc10 { VT0061fc10* vt; };
+struct A0061fc10 { unsigned char p[0xc]; B0061fc10* b; };
+struct C0061fc10 { unsigned char p[0x1c]; A0061fc10* a; int FUN_0061fc10(); };
+int C0061fc10::FUN_0061fc10() { return a->b->vt->slot(a->b); }
 struct C0061fb30 { unsigned char p[0x1c]; N1_0061fb30* ptr; int FUN_0061fb30(); };
 int C0061fb30::FUN_0061fb30() { return ptr->ptr->ptr->v; }
 struct N3_0061fc20 { unsigned char p[0x24]; int v; };
@@ -114,6 +145,36 @@ void C00626020::FUN_00626020(Node00626020* n) { n->id = ++counter; if (!head) { 
 struct C00626060 { unsigned char p[0x50]; int f50; unsigned char p2[4]; int f58; void FUN_00626060(int*); };
 void C00626060::FUN_00626060(int* out) { if (out) { *out = f50; } f50 = ++f58; }
 struct S00626080 { int v[13]; };
+typedef int (__thiscall *Fn00626200)(void*);
+struct VT00626200 { unsigned char p[0x124]; Fn00626200 slot; };
+struct O00626200 { VT00626200* vt; };
+struct C00626200 { unsigned char p[0x68]; O00626200* ptr; int FUN_00626200(); };
+int C00626200::FUN_00626200() { if (ptr) { return ptr->vt->slot(ptr); } return 0; }
+typedef unsigned char (__thiscall *Fn00626220)(void*);
+struct VT00626220 { unsigned char p[0x14c]; Fn00626220 slot; };
+struct O00626220 { VT00626220* vt; };
+struct C00626220 { unsigned char p[0x68]; O00626220* ptr; int FUN_00626220(); };
+int C00626220::FUN_00626220() { if (ptr) { return ptr->vt->slot(ptr); } return 0; }
+typedef void (__thiscall *Fn00626240)(void*, int);
+struct VT00626240 { unsigned char p[0x12c]; Fn00626240 slot; };
+struct O00626240 { VT00626240* vt; };
+struct C00626240 { unsigned char p[0x68]; O00626240* ptr; void FUN_00626240(int); };
+void C00626240::FUN_00626240(int a) { if (!ptr) { return; } ptr->vt->slot(ptr, a); }
+typedef void (__thiscall *Fn00626260)(void*, int);
+struct VT00626260 { unsigned char p[0x130]; Fn00626260 slot; };
+struct O00626260 { VT00626260* vt; };
+struct C00626260 { unsigned char p[0x68]; O00626260* ptr; void FUN_00626260(int); };
+void C00626260::FUN_00626260(int a) { if (!ptr) { return; } ptr->vt->slot(ptr, a); }
+typedef void (__thiscall *Fn006262a0)(void*, int);
+struct VT006262a0 { unsigned char p[0xb8]; Fn006262a0 slot; };
+struct O006262a0 { VT006262a0* vt; };
+struct C006262a0 { unsigned char p[0x68]; O006262a0* ptr; void FUN_006262a0(int); };
+void C006262a0::FUN_006262a0(int a) { if (!ptr) { return; } ptr->vt->slot(ptr, a); }
+typedef unsigned char (__thiscall *Fn006262c0)(void*);
+struct VT006262c0 { unsigned char p[8]; Fn006262c0 slot; };
+struct O006262c0 { VT006262c0* vt; };
+struct C006262c0 { unsigned char p[0x68]; O006262c0* ptr; int FUN_006262c0(); };
+int C006262c0::FUN_006262c0() { if (ptr) { return ptr->vt->slot(ptr); } return 0; }
 struct C00626080 { unsigned char p[0x78]; S00626080 src; void FUN_00626080(S00626080*); };
 void C00626080::FUN_00626080(S00626080* dst) { *dst = src; }
 struct C00626560 { unsigned char p[4]; unsigned char f; unsigned char* FUN_00626560(unsigned char*); };
