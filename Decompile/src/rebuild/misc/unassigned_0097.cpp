@@ -24,3 +24,4 @@ void FUN_0092f3e0x(S0092f3e0x *a, int x, int y) { a->f440 = x; a->f444 = y; }
 void __cdecl FUN_009455e0x(void *a);
 extern void (__cdecl *g009399c0x)(void *);
 void FUN_009399c0x(void *a) { if (!a) return; FUN_009455e0x(a); g009399c0x(a); }
+int FUN_009349c0x(S0093d750x *a, int *out, int flag) { if (!flag) return 0; *out = a->f130; return 1; }
