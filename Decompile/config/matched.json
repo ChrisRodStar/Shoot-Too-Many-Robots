@@ -8352,6 +8352,23 @@
       "unit": "game/settings/WeaponSettings.cpp"
     },
     {
+      "address": "0x005790d0",
+      "size": 11,
+      "symbol": "?FUN_005790d0@@YAXXZ",
+      "source": "src/rebuild/game/TraversalGameMode.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/TraversalGameMode.cpp",
+      "relocations": {
+        "_g_005790d0": "0x00adae70"
+      }
+    },
+    {
       "address": "0x0057b6f0",
       "size": 4,
       "symbol": "?get@S_0057b6f0@@QAEHXZ",
@@ -48399,6 +48416,24 @@
       "unit": "misc/unassigned_0171.cpp",
       "relocations": {
         "_d_009b3e90": "0x9c30f0"
+      }
+    },
+    {
+      "address": "0x009b3ea0",
+      "size": 22,
+      "symbol": "?FUN_009b3ea0@@YAXXZ",
+      "source": "src/rebuild/misc/unassigned_0171.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0171.cpp",
+      "relocations": {
+        "_g_009b3ea0": "0x00ad8ac4",
+        "_d_009b3ea0": "0x009c3100"
       }
     },
     {
