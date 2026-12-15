@@ -101,3 +101,7 @@ struct S00896280x { unsigned char p[0x24]; void *f24; };
 void *FUN_00896280x(S00896280x *a) { void *v = a->f24; if (!v) return v; return FUN_0084dc60x(v); }
 struct S008933e0x { unsigned char p[0xc]; void *f0c; void *f10; unsigned char f14; };
 void *FUN_008933e0x(S008933e0x *a) { if (!a) return a; if (a->f14 & 2) return a->f0c; return a->f10; }
+void __cdecl FUN_00864780x(void *a, void *b, void *c);
+void FUN_0088bd80x(void *a, void *b) { FUN_00864780x(a, b, (void *)0xa3ce30); }
+void __cdecl FUN_0084daf0x(void *a, void *b, void *c);
+void FUN_00890740x(void *a, void *b, void *c) { FUN_0084daf0x(c, a, b); }
