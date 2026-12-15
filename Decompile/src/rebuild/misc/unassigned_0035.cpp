@@ -29,3 +29,8 @@ struct T0061b0e0 { char pad[0x24]; int f24; };
 struct M0061b0e0 { char pad[0x20]; T0061b0e0* f20; };
 struct C0061b0e0 { char pad[0x10]; M0061b0e0* f10; int FUN_0061b0e0(); };
 int C0061b0e0::FUN_0061b0e0() { return (f10->f20->f24 & ~3) + 8; }
+
+struct C0061e070 { float f0; float f4; float f8; float fc; float f10; float f14; float f18; float f1c; void FUN_0061e070(); };
+void C0061e070::FUN_0061e070() { f0 = 1; f8 = 1; f10 = 1; f18 = 1; f4 = 0; fc = 0; f14 = 0; f1c = 0; }
+struct C0061e150 { float f0; float f4; float f8; float fc; float f10; float f14; float f18; float f1c; C0061e150(); };
+C0061e150::C0061e150() { f0 = 1; f8 = 1; f10 = 1; f18 = 1; f4 = 0; fc = 0; f14 = 0; f1c = 0; }

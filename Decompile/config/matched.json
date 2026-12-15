@@ -20417,6 +20417,34 @@
       "unit": "game/TextureCube.cpp"
     },
     {
+      "address": "0x0061e070",
+      "size": 28,
+      "symbol": "?FUN_0061e070@C0061e070@@QAEXXZ",
+      "source": "src/rebuild/misc/unassigned_0035.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0035.cpp"
+    },
+    {
+      "address": "0x0061e150",
+      "size": 30,
+      "symbol": "??0C0061e150@@QAE@XZ",
+      "source": "src/rebuild/misc/unassigned_0035.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0035.cpp"
+    },
+    {
       "address": "0x0061e4d0",
       "size": 5,
       "symbol": "?vfunc_01@SomervilleTitleManager@@UAE_NH@Z",
