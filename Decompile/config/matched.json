@@ -18867,6 +18867,20 @@
       }
     },
     {
+      "address": "0x005c7d80",
+      "size": 37,
+      "symbol": "?FUN_005c7d80@C005c7d80@@QAEXPAX@Z",
+      "source": "src/rebuild/misc/unassigned_0027.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0027.cpp"
+    },
+    {
       "address": "0x005c7db0",
       "size": 13,
       "symbol": "?vfunc_08@Engine@@UAEXE@Z",

@@ -9,4 +9,5 @@ C005c3b40::C005c3b40() { f14 = 0.0f; f0 = 0; f4 = 0; f8 = 0; fc = 0; fd = 0; fe 
 extern "C" { extern char v_005cb050[]; }
 struct C005cb050 { void FUN_5cb240(); void FUN_005cb050(); };
 void C005cb050::FUN_005cb050() { *(void **)this = (void *)v_005cb050; FUN_5cb240(); }
-
+struct C005c7d80 { char pad[0xf8]; unsigned char b0; unsigned char b1; unsigned short w; void FUN_005c7d80(void *o); };
+void C005c7d80::FUN_005c7d80(void *o) { *(unsigned char *)o = b0; *((unsigned char *)o + 1) = b1; *(unsigned short *)((char *)o + 2) = w; }
