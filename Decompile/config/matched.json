@@ -79800,6 +79800,54 @@
       }
     },
     {
+      "address": "0x008a5a70",
+      "size": 64,
+      "symbol": "?cleanup@Ex@@QAEXXZ",
+      "source": "src/rebuild/misc/unassigned_0088.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0088.cpp"
+    },
+    {
+      "address": "0x008a5b70",
+      "size": 65,
+      "symbol": "?FUN_008a5b70@@YAXXZ",
+      "source": "src/rebuild/misc/unassigned_0088.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0088.cpp",
+      "relocations": {
+        "?g_008a5b70x@@3USG008a5b70x@@A": "0xc12788"
+      }
+    },
+    {
+      "address": "0x008a5c90",
+      "size": 65,
+      "symbol": "?FUN_008a5c90@@YAXXZ",
+      "source": "src/rebuild/misc/unassigned_0088.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0088.cpp",
+      "relocations": {
+        "?g_008a5c90x@@3USG008a5c90x@@A": "0xc12794"
+      }
+    },
+    {
       "address": "0x008a6020",
       "size": 63,
       "symbol": "?FUN_008a6020@@YAHH@Z",
@@ -80041,6 +80089,48 @@
       "address": "0x008ab8a0",
       "size": 62,
       "symbol": "?FUN_008ab8a0@@YAPADH@Z",
+      "source": "src/rebuild/misc/unassigned_0088.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0088.cpp"
+    },
+    {
+      "address": "0x008abc60",
+      "size": 68,
+      "symbol": "?FUN_008abc60@@YAPADH@Z",
+      "source": "src/rebuild/misc/unassigned_0088.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0088.cpp"
+    },
+    {
+      "address": "0x008abf90",
+      "size": 74,
+      "symbol": "?FUN_008abf90@@YAPADH@Z",
+      "source": "src/rebuild/misc/unassigned_0088.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0088.cpp"
+    },
+    {
+      "address": "0x008ac620",
+      "size": 68,
+      "symbol": "?FUN_008ac620@@YAPADH@Z",
       "source": "src/rebuild/misc/unassigned_0088.cpp",
       "kind": "function",
       "flags": [

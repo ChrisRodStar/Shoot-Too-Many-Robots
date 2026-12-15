@@ -233,3 +233,16 @@ char *FUN_008ab8a0(int a) { char *r = 0; switch (a) { case 1: r = (char *)0x00a4
 char *FUN_008acf20(int a) { char *r = 0; switch (a) { case 1: r = (char *)0x00a437f0; break; case 2: r = (char *)0x00a437d4; break; case 4: r = (char *)0x00a437b8; break; case 8: r = (char *)0x00a4379c; break; case 16: r = (char *)0x00a43780; break; case 32: r = (char *)0x00a43758; break; } return r; }
 
 int FUN_008a6020(int a) { int r = 2; switch (a) { case 33: r = 2; break; case 34: r = 0; break; case 35: r = 1; break; case 36: r = 3; break; case 40: r = 4; break; case 38: r = 5; break; case 39: r = 6; break; case 41: r = 7; break; case 37: r = 2; break; } return r; }
+struct Ex { int f0; void *f4; int f8; void *fc; void cleanup(); };
+void Ex::cleanup() { if (f4) FUN_00821090(f4); if (fc) FUN_00821090(fc); f0 = 0; f4 = 0; f8 = 0; fc = 0; }
+struct SN008a5b70x { void *f0; };
+struct SG008a5b70x { void *f0; int f4; int f8; };
+extern SG008a5b70x g_008a5b70x;
+void FUN_008a5b70() { void *p = g_008a5b70x.f0; while (p) { void *next = ((SN008a5b70x *)p)->f0; FUN_00821090(p); p = next; } g_008a5b70x.f0 = 0; g_008a5b70x.f4 = 0; g_008a5b70x.f8 = 0; }
+struct SN008a5c90x { void *f0; };
+struct SG008a5c90x { void *f0; int f4; int f8; };
+extern SG008a5c90x g_008a5c90x;
+void FUN_008a5c90() { void *p = g_008a5c90x.f0; while (p) { void *next = ((SN008a5c90x *)p)->f0; FUN_00821090(p); p = next; } g_008a5c90x.f0 = 0; g_008a5c90x.f4 = 0; g_008a5c90x.f8 = 0; }
+char *FUN_008abc60(int a) { char *r = 0; switch (a) { case 1: r = (char *)0x00a43040; break; case 2: r = (char *)0x00a43028; break; case 4: r = (char *)0x00a43018; break; case 8: r = (char *)0x00a42ff8; break; case 16: r = (char *)0x00a42fdc; break; case 32: r = (char *)0x00a42fc0; break; case 64: r = (char *)0x00a42fa0; break; } return r; }
+char *FUN_008ac620(int a) { char *r = 0; switch (a) { case 1: r = (char *)0x00a43474; break; case 2: r = (char *)0x00a43454; break; case 4: r = (char *)0x00a43434; break; case 8: r = (char *)0x00a43414; break; case 16: r = (char *)0x00a433f8; break; case 32: r = (char *)0x00a433dc; break; case 64: r = (char *)0x00a433c4; break; } return r; }
+char *FUN_008abf90(int a) { char *r = 0; switch (a) { case 1: r = (char *)0x00a43198; break; case 2: r = (char *)0x00a4317c; break; case 4: r = (char *)0x00a43164; break; case 8: r = (char *)0x00a4314c; break; case 16: r = (char *)0x00a43134; break; case 32: r = (char *)0x00a4311c; break; case 64: r = (char *)0x00a43100; break; case 128: r = (char *)0x00a430e4; break; } return r; }
