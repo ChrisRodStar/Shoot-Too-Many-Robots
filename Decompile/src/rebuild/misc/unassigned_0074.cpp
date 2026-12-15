@@ -64,3 +64,22 @@ void S_007efac0::FUN_007efac0(const float* a, const float* b, const float* c, co
     m[14] = d[2];
     m[15] = d[3];
 }
+
+struct C007ef180 { int f0; int f4; void FUN_007ef180(); };
+void C007ef180::FUN_007ef180() { if ((unsigned int)f0 > 0) f4 = (int)this + 8; }
+struct S007eff20 { int f0; int f4; };
+void FUN_007eff20(S007eff20 *o) { o->f4 = 0x80; o->f0 = 0x13a0; }
+struct C007f0d10 { char pad[0x54]; int f54; bool FUN_007f0d10(); };
+bool C007f0d10::FUN_007f0d10() { return f54 > 0; }
+struct C007f0f30 { char pad[0x3c]; int f3c; int pad2; int f44; void FUN_007f0f30(int a, int b); };
+void C007f0f30::FUN_007f0f30(int a, int b) { f44 = a; f3c = b; }
+
+struct C007eeb60 { int *f0; char pad[0x14 - 0x4]; int f14; int FUN_007eeb60(); };
+int C007eeb60::FUN_007eeb60() { if (f14 != -1) return ((int *)((char *)f0 + 8))[7 * f14]; return 0; }
+
+struct C007f8c70 { char pad[0x4]; int f4; int FUN_007f8c70(); };
+int C007f8c70::FUN_007f8c70() { return f4 * 12 + 4; }
+struct C007fe7a0 { char pad[0x38]; int f38; int f3c; void FUN_007fe7a0(); };
+void C007fe7a0::FUN_007fe7a0() { f38 = 0; f3c = 0; }
+struct C007fef20 { char pad[0x4]; int f4; char pad2[0x48 - 0x8]; int f48; int f4c; void FUN_007fef20(); };
+void C007fef20::FUN_007fef20() { f48 = 0; f4c = 0; f4 = 0; }

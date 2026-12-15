@@ -536,3 +536,19 @@ bool __cdecl FUN_007d74e0(Unassigned73WrapDisloc* r)
 }
 struct S007e9730 { char pad[0x20]; int f; };
 int FUN_007e9730(S007e9730 *p) { return p->f; }
+
+extern "C" float _d_007e8920;
+struct S007e8920 { unsigned char f0; char pad[7]; float f8; };
+void FUN_007e8920(S007e8920 *o) { o->f0 = 0; o->f8 = _d_007e8920; }
+struct S007e9200 { int f0; int f4; };
+void FUN_007e9200(S007e9200 *o) { o->f0 = 0x3c; o->f4 = 0x4; }
+void FUN_007e9600(S007e9200 *o) { o->f0 = 0x8; o->f4 = 0x4; }
+struct S007e9280 { unsigned char f0; char pad[7]; unsigned char f8; };
+void FUN_007e9280(S007e9280 *o) { o->f0 = 0; o->f8 = 0; }
+void FUN_007e95d0(S007e9280 *o) { o->f0 = 0; }
+struct S007e9690 { char pad[0x28]; unsigned char f28; };
+void FUN_007e9690(S007e9690 *a, unsigned char *b, unsigned char *o) { *o = a->f28 ^ *b; }
+extern "C" int *_t_007ea200;
+int FUN_007ea200(unsigned short i) { return *(int *)((char *)_t_007ea200 + i * 4); }
+struct C007ea3b0 { unsigned int f0; int f4; void FUN_007ea3b0(); };
+void C007ea3b0::FUN_007ea3b0() { if (f0) f4 = (int)this + 0xc; else f4 = 0; }
