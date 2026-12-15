@@ -335,3 +335,7 @@ extern "C" { extern G_0185cv g_009cb220; }
 void FUN_009cb220() { g_009cb220.FUN_008214a0(); }
 extern "C" { extern int g_009cb160_p; extern int g_009cb160_x; extern int g_009cb160_y; extern void (*g_009cb160_fp)(void *); }
 void FUN_009cb160() { if (g_009cb160_p) g_009cb160_fp((void *)g_009cb160_p); g_009cb160_x = 0; g_009cb160_y = 0; g_009cb160_p = 0; }
+extern "C" { extern int g_009cb1a0_p; extern int g_009cb1a0_x; extern int g_009cb1a0_y; extern void (*g_009cb1a0_fp)(void *); }
+void FUN_009cb1a0() { if (g_009cb1a0_p) g_009cb1a0_fp((void *)g_009cb1a0_p); g_009cb1a0_x = 0; g_009cb1a0_y = 0; g_009cb1a0_p = 0; }
+extern "C" { extern int g_009cb1e0_p; extern int g_009cb1e0_x; extern int g_009cb1e0_y; extern void (*g_009cb1e0_fp)(void *); }
+void FUN_009cb1e0() { if (g_009cb1e0_p) g_009cb1e0_fp((void *)g_009cb1e0_p); g_009cb1e0_x = 0; g_009cb1e0_y = 0; g_009cb1e0_p = 0; }
