@@ -24,3 +24,5 @@ struct C0072ea30 { int f0; int *FUN_0072ea30(); };
 int *C0072ea30::FUN_0072ea30() { return (int *)f0; }
 struct C0072c910 { unsigned char p[0x90]; int f90; void *FUN_0072c910(); };
 void *C0072c910::FUN_0072c910() { return &f90; }
+struct C0072ea40 { unsigned char p[8]; int f8; int fC; void FUN_0072ea40(int a, int b); };
+void C0072ea40::FUN_0072ea40(int a, int b) { f8 = a; fC = b; }
