@@ -126,3 +126,15 @@ extern void *(__cdecl *g00940420x)(int a);
 struct N00940420x { void *f0; struct N00940420x *f4; struct N00940420x *f8; };
 struct L00940420x { struct N00940420x *f0; struct N00940420x *f4; void *f8; int f0c; };
 int FUN_00940420x(struct L00940420x *list, struct N00940420x *after, void *data) { struct N00940420x *n = (struct N00940420x *)g00940420x(0xc); if (!n) return 0; n->f0 = data; if (list->f0c == 0) { list->f0 = n; n->f4 = 0; list->f0->f8 = 0; list->f4 = n; list->f0c += 1; return 1; } struct N00940420x *next = after ? after->f8 : list->f0; n->f8 = next; n->f4 = after; if (!after) { list->f0->f4 = n; list->f0 = n; list->f0c += 1; return 1; } else if (after->f8) { after->f8->f4 = n; after->f8 = n; list->f0c += 1; return 1; } else { list->f4 = n; after->f8 = n; list->f0c += 1; return 1; } }
+struct S009380c0x { unsigned char p[8]; unsigned int f8; char *f0c; };
+extern int (__cdecl *g009380c0ax)(int);
+extern int (__cdecl *g009380c0bx)(char *a, int b, int c);
+int FUN_009418f0x(int a);
+int FUN_009380c0x(S009380c0x *a, int *out) { char *s = a->f0c; if (a->f8 > 3) { int (__cdecl *fn)(int) = g009380c0ax; if (fn((unsigned char)s[0]) && fn((unsigned char)s[1]) && fn((unsigned char)s[2]) && s[3] == 32) { *out = FUN_009418f0x(g009380c0bx(s, 0, 10)); return 1; } } return 0; }
+int FUN_00927400x(void *a, int b, char *c, int d, void *e);
+int FUN_00943ac0x(void *a);
+struct T00931d70x { unsigned char p[0xc]; int f0c; };
+struct I00931d70x { unsigned char p[0x866c]; struct T00931d70x *f866c; };
+struct S00931d70x { struct I00931d70x *f0; unsigned char p[0x1c0 - 4]; int f1c0; unsigned char p2[0x248 - 0x1c4]; int f248; unsigned char p3[0x418 - 0x24c]; int f418; int f41c; unsigned char p4[0x440 - 0x420]; int f440; };
+struct U00931d70x { unsigned char p[0x48]; int f48; };
+int FUN_00931d70x(struct S00931d70x *a, int a2) { struct S00931d70x *self = a; struct T00931d70x *t = self->f0->f866c; if (!t) return 0; if (a2) { self->f1c0 = 1; t->f0c = 0; return a2; } FUN_00927400x(self, self->f248, (char *)0xa52868, 5, &a); __int64 r64 = FUN_0092bd20x(); *(__int64 *)&self->f418 = r64; self->f440 = 0x10; struct U00931d70x *s = (struct U00931d70x *)((char *)self + 0x3f8); int r = 0; while (s->f48 != r) { r = FUN_00943ac0x(s); if (r) break; } t->f0c = 0; return r; }
