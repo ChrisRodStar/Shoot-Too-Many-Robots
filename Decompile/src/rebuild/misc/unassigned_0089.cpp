@@ -91,3 +91,5 @@ C008b7f70x::C008b7f70x() { FUN_008b7810(); C008b7f70Lx tmp; tmp.FUN_00740800(); 
 
 struct C008baf90x { int f0; int f4; int f8; int fc; int f10; int f14; int f18; float f1c; float f20; float f24; int f28; int f2c; C008baf90x(); };
 C008baf90x::C008baf90x() { float *pf = &f1c; f10 = 0; f14 = 0; f18 = 0; *pf = 0.0f; f20 = 0.0f; f0 = 0; f24 = 0.0f; f4 = 0; f8 = 0; fc = 0; f28 = 0; f2c = 0; }
+struct C008baa50x { int f0; int f4; int f8; int fc; int f10; int f14; int f18; int f1c; int f20; int f24; int f28; int f2c; float f30; float f34; float f38; float f3c; float f40; int f44; C008baa50x(); };
+C008baa50x::C008baa50x() { float *pf = &f30; int *pi = &f44; f0 = 0; f4 = 0; f8 = 0; fc = 0; f10 = 0; f14 = 0; f18 = 0; f1c = 0; f20 = 0; f24 = 0; f28 = 0; f2c = 0x6c; *pf = 0.0f; f34 = 0.0f; f38 = 0.0f; *pi = 0; f3c = 0.0f; f40 = 0.0f; }
