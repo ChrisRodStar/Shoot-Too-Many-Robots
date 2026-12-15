@@ -11,3 +11,5 @@ void FUN_009416e0();
 void FUN_00941760() { FUN_009416e0(); }
 void FUN_009354b0();
 void FUN_00935590() { FUN_009354b0(); }
+extern void (__cdecl *g0093d3e0x)(int a, int b);
+void FUN_0093d3e0x(void) { g0093d3e0x(1, 0xc); }
