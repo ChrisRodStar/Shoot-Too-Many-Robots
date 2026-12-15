@@ -207,3 +207,8 @@ struct T00866d30 { int f0; };
 struct U00866d30 { int f0; char pad[4]; int f8; };
 struct S00866d30 { T00866d30 *f0; U00866d30 *f4; };
 int FUN_00866d30(int *o1, int *o2, int *o3, int *o4, S00866d30 *src) { if (o1) *o1 = src->f0->f0; if (o2) { *o2 = src->f4->f8; *o3 = src->f4->f0; } if (o4) *o4 = (int)src->f0; return 1; }
+int FUN_00869980(int *p) { if (!p) return 0; return FUN_00845c50(*p); }
+struct T00866ba0 { char pad[8]; int f8; };
+struct S00866ba0 { T00866ba0 *f0; };
+int FUN_00852690(int);
+int FUN_00866ba0(int n, S00866ba0 *s) { if (n == 3) FUN_00852690(s->f0->f8); return 1; }

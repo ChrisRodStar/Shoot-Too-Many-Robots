@@ -71961,6 +71961,20 @@
       }
     },
     {
+      "address": "0x00866ba0",
+      "size": 31,
+      "symbol": "?FUN_00866ba0@@YAHHPAUS00866ba0@@@Z",
+      "source": "src/rebuild/misc/unassigned_0082.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0082.cpp"
+    },
+    {
       "address": "0x00866bc0",
       "size": 6,
       "symbol": "?FUN_00866bc0@@YAHXZ",
@@ -72380,6 +72394,20 @@
       "relocations": {
         "_d_00869470": "0x00a35a64"
       }
+    },
+    {
+      "address": "0x00869980",
+      "size": 21,
+      "symbol": "?FUN_00869980@@YAHPAH@Z",
+      "source": "src/rebuild/misc/unassigned_0082.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0082.cpp"
     },
     {
       "address": "0x00869a00",
