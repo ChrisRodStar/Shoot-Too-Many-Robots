@@ -207,3 +207,29 @@ void FUN_008a8a70(S008a8a70x *a) { if (!a) return; if (a->f211) FUN_00821090(a->
 
 
 
+
+struct S008a8bc0x { int f0; int f4; int f8; int fc; };
+__declspec(dllimport) int FUN_009cc538(int);
+int FUN_008a8bc0(S008a8bc0x *a) { int r = 0; if (a) { r = a->f0; if (r) return FUN_009cc538(r); r = a->fc; } return r; }
+
+char *FUN_008ab240(int a) { char *r = 0; switch (a) { case 0: r = (char *)0x00a42c2c; break; case 1: r = (char *)0x00a42c1c; break; case 2: r = (char *)0x00a42c0c; break; case 3: r = (char *)0x00a42bf8; break; case 4: r = (char *)0x00a42be8; break; case 5: r = (char *)0x00a42bd4; break; case 6: r = (char *)0x00a42bbc; break; } return r; }
+
+struct S008b07f0x;
+struct SA008b07f0x { int f0; int f4; int f8; int fc; int f10; int f14; int f18; int f1c; int f20; int f24; float f28; int f2c; float f30; };
+struct SB008b07f0x { void g(S008b07f0x *a, SA008b07f0x *b); void h(S008b07f0x *a, SA008b07f0x *b); };
+struct S008b07f0x { int f0; int f4; int f8; int fc; int f10; int f14; int f18; int f1c; int f20; int f24; int f28; int f2c; int f30; int f34; float f38; int f3c; int f40; int f44; int f48; int f4c; float f50; void f(SA008b07f0x *a, SB008b07f0x *b); };
+void S008b07f0x::f(SA008b07f0x *a, SB008b07f0x *b) { f34 = a->f24; f38 = a->f28; f50 = a->f30; b->g(this, a); f18 = a->f18; b->h(this, a); }
+
+struct S008b0830x;
+struct SA008b0830x { int f0; int f4; int f8; int fc; int f10; int f14; int f18; int f1c; int f20; int f24; float f28; int f2c; float f30; };
+struct SB008b0830x { void g(SA008b0830x *a, S008b0830x *b); void h(SA008b0830x *a, S008b0830x *b); };
+struct S008b0830x { int f0; int f4; int f8; int fc; int f10; int f14; int f18; int f1c; int f20; int f24; int f28; int f2c; int f30; int f34; float f38; int f3c; int f40; int f44; int f48; int f4c; float f50; void copyTo(SA008b0830x *a, SB008b0830x *b); };
+void S008b0830x::copyTo(SA008b0830x *a, SB008b0830x *b) { a->f18 = f18; b->g(a, this); a->f24 = f34; a->f28 = f38; a->f30 = f50; b->h(a, this); }
+
+char *FUN_008aab20(int a) { char *r = 0; switch (a) { case 1: r = (char *)0x00a42980; break; case 2: r = (char *)0x00a42968; break; case 4: r = (char *)0x00a42950; break; case 8: r = (char *)0x00a42938; break; case 16: r = (char *)0x00a42928; break; case 32: r = (char *)0x00a42908; break; } return r; }
+
+char *FUN_008ab8a0(int a) { char *r = 0; switch (a) { case 1: r = (char *)0x00a42e98; break; case 2: r = (char *)0x00a42e88; break; case 4: r = (char *)0x00a42e78; break; case 8: r = (char *)0x00a42e68; break; case 16: r = (char *)0x00a42e50; break; case 32: r = (char *)0x00a42e30; break; } return r; }
+
+char *FUN_008acf20(int a) { char *r = 0; switch (a) { case 1: r = (char *)0x00a437f0; break; case 2: r = (char *)0x00a437d4; break; case 4: r = (char *)0x00a437b8; break; case 8: r = (char *)0x00a4379c; break; case 16: r = (char *)0x00a43780; break; case 32: r = (char *)0x00a43758; break; } return r; }
+
+int FUN_008a6020(int a) { int r = 2; switch (a) { case 33: r = 2; break; case 34: r = 0; break; case 35: r = 1; break; case 36: r = 3; break; case 40: r = 4; break; case 38: r = 5; break; case 39: r = 6; break; case 41: r = 7; break; case 37: r = 2; break; } return r; }
