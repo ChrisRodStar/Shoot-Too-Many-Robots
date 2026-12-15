@@ -22327,6 +22327,20 @@
       }
     },
     {
+      "address": "0x005d77c0",
+      "size": 19,
+      "symbol": "?FUN_005d77c0@@YGXPAUB005d77c0@@PAX@Z",
+      "source": "src/rebuild/misc/unassigned_0029.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0029.cpp"
+    },
+    {
       "address": "0x005d77e0",
       "size": 21,
       "symbol": "?FUN_005d77e0@C005d77e0@@QAE_NXZ",
@@ -22344,6 +22358,20 @@
       "address": "0x005d8e10",
       "size": 12,
       "symbol": "?FUN_005d8e10@C005d8e10@@QAEXXZ",
+      "source": "src/rebuild/misc/unassigned_0029.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0029.cpp"
+    },
+    {
+      "address": "0x005d8e20",
+      "size": 14,
+      "symbol": "?FUN_005d8e20@C005d8e20@@QAEXXZ",
       "source": "src/rebuild/misc/unassigned_0029.cpp",
       "kind": "function",
       "flags": [
