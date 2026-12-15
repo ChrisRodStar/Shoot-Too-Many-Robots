@@ -23982,6 +23982,34 @@
       "unit": "misc/unassigned_0046.cpp"
     },
     {
+      "address": "0x0069ffa0",
+      "size": 31,
+      "symbol": "?FUN_0069ffa0@C0069ffa0@@QAEX_N@Z",
+      "source": "src/rebuild/misc/unassigned_0046.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0046.cpp"
+    },
+    {
+      "address": "0x0069ffc0",
+      "size": 39,
+      "symbol": "?FUN_0069ffc0@C0069ffc0@@QAEX_N@Z",
+      "source": "src/rebuild/misc/unassigned_0046.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0046.cpp"
+    },
+    {
       "address": "0x006a2cc0",
       "size": 41,
       "symbol": "??1GFxLoader@@UAE@XZ",
@@ -24013,6 +24041,48 @@
         "/IDecompile/include"
       ],
       "unit": "game/Player.cpp"
+    },
+    {
+      "address": "0x006a60e0",
+      "size": 42,
+      "symbol": "?FUN_006a60e0@C006a60e0@@QAEXXZ",
+      "source": "src/rebuild/misc/unassigned_0046.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0046.cpp"
+    },
+    {
+      "address": "0x006a6160",
+      "size": 28,
+      "symbol": "?FUN_006a6160@C006a6160@@QAEHXZ",
+      "source": "src/rebuild/misc/unassigned_0046.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0046.cpp"
+    },
+    {
+      "address": "0x006a7d00",
+      "size": 24,
+      "symbol": "?FUN_006a7d00@C006a7d00@@QAEHXZ",
+      "source": "src/rebuild/misc/unassigned_0046.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0046.cpp"
     },
     {
       "address": "0x006afb70",
