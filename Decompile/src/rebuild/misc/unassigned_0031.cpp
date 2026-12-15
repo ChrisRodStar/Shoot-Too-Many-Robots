@@ -226,3 +226,7 @@ struct P005e7f60 { int FUN_005f7eb0(); };
 struct T005e7f60 { int FUN_005eb190(int v); };
 struct C005e7f60 { unsigned char f0; char pad[3]; T005e7f60 *f4; int FUN_005e7f60(P005e7f60 *p); };
 int C005e7f60::FUN_005e7f60(P005e7f60 *p) { if (f0 == 7 && p && f4) return f4->FUN_005eb190(p->FUN_005f7eb0()); return 0; }
+extern int _vt_009f25b4;
+struct D005e8030 { virtual ~D005e8030(); void *FUN_005e8030(int flags); };
+D005e8030::~D005e8030() {}
+void *D005e8030::FUN_005e8030(int flags) { *(int **)this = &_vt_009f25b4; if (flags & 1) FUN_005d4400(this); return this; }
