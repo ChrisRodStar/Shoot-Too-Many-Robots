@@ -56311,6 +56311,20 @@
       }
     },
     {
+      "address": "0x008308f0",
+      "size": 12,
+      "symbol": "?FUN_008308f0@C008308f0@@QAEPAXXZ",
+      "source": "src/rebuild/misc/unassigned_0077.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0077.cpp"
+    },
+    {
       "address": "0x00830980",
       "size": 25,
       "symbol": "?FUN_00830980@C00830980@@QAEXXZ",
@@ -56390,6 +56404,48 @@
       "symbol": "?get@S_00831d70@@QAEEXZ",
       "source": "src/rebuild/misc/unassigned_0077.cpp",
       "kind": "getter",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0077.cpp"
+    },
+    {
+      "address": "0x00831d80",
+      "size": 7,
+      "symbol": "?FUN_00831d80@C00831d80@@QAEMXZ",
+      "source": "src/rebuild/misc/unassigned_0077.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0077.cpp"
+    },
+    {
+      "address": "0x00831de0",
+      "size": 10,
+      "symbol": "?FUN_00831de0@C00831de0@@QAEHXZ",
+      "source": "src/rebuild/misc/unassigned_0077.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0077.cpp"
+    },
+    {
+      "address": "0x00831e10",
+      "size": 13,
+      "symbol": "?FUN_00831e10@C00831e10@@QAEMH@Z",
+      "source": "src/rebuild/misc/unassigned_0077.cpp",
+      "kind": "function",
       "flags": [
         "/O2",
         "/TP",
@@ -56503,6 +56559,23 @@
         "??3@YAXPAX@Z": "0x00821090",
         "?U77ShutdownA@@YAXXZ": "0x0082df30",
         "?U77ShutdownB@@YAXXZ": "0x00827590"
+      }
+    },
+    {
+      "address": "0x00838350",
+      "size": 8,
+      "symbol": "?FUN_00838350@C00838350@@QAEXXZ",
+      "source": "src/rebuild/misc/unassigned_0077.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0077.cpp",
+      "relocations": {
+        "_pf_00838350": "0x009cc0ec"
       }
     },
     {

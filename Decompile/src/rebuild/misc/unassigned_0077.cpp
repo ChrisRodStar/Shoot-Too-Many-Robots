@@ -200,3 +200,14 @@ void FUN_00831d30() { FUN_008225d0(); }
 void FUN_00820e60(void *p);
 struct C00830980 { void *f0; void FUN_005ade50(); void FUN_00830980(); };
 void C00830980::FUN_00830980() { FUN_005ade50(); if (f0) FUN_00820e60(f0); }
+struct C00831d80 { char pad[0x84]; float f84; float FUN_00831d80(); };
+float C00831d80::FUN_00831d80() { return f84; }
+extern "C" { extern void *pf_00838350; }
+struct C00838350 { void FUN_00838350(); };
+void C00838350::FUN_00838350() { ((void (__stdcall *)(void *))pf_00838350)(this); }
+struct C00831de0 { char pad[0x34]; int f34; int f38; int FUN_00831de0(); };
+int C00831de0::FUN_00831de0() { return (f38 - f34) >> 2; }
+struct C008308f0 { void FUN_00714b30(); void *FUN_008308f0(); };
+void *C008308f0::FUN_008308f0() { FUN_00714b30(); return this; }
+struct C00831e10 { char pad[0x34]; float *f34; float FUN_00831e10(int i); };
+float C00831e10::FUN_00831e10(int i) { return f34[i]; }
