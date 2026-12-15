@@ -271,3 +271,27 @@ void C008fef50x::FUN_008fef50(N008fef00x *a) { N008fef00x *b = a->f0; N008fef00x
 struct G008fdce0x { void AddRef(); void Release(); };
 struct T008fdce0x { void *v; int f4; void *f8; void *fc; void *f10; G008fdce0x *f14; unsigned char p[4]; T008fdce0x *m(G008fdce0x *a); };
 T008fdce0x *T008fdce0x::m(G008fdce0x *a) { unsigned char *p = (unsigned char *)this; f14 = 0; if (a) a->AddRef(); if (f14) f14->Release(); unsigned char *q = p + 0x18; *(G008fdce0x **)(q - 4) = a; *(void **)p = q; f8 = (void *)0x8fda50; fc = (void *)0x8fdbc0; f10 = (void *)0x8fdc70; f4 = 0x800; return this; }
+struct C008fdc00x { int f0; int f4; void *f8; void *fc; void *f10; void *f14; void *f18; G008fdce0x *f1c; unsigned char f20; void *FUN_008fdc00(G008fdce0x *a); };
+void *C008fdc00x::FUN_008fdc00(G008fdce0x *a) { f1c = 0; if (a) a->AddRef(); if (f1c) f1c->Release(); f1c = a; f20 = 1; f8 = (void *)0x8fda40; fc = (void *)0x8fdb10; f10 = (void *)0x8fdb80; f14 = (void *)0x906720; f18 = (void *)0x5eb5a0; f4 = 0; f0 = 0; return this; }
+struct O008fd8a0x { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual int v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(int a, int b); void Releasex(); };
+struct I008fd8a0x { O008fd8a0x *f0; int f4; unsigned int f8; };
+void __cdecl FUN_00919830x(void *p);
+struct B008fd8a0x { void FUN_005d4a60x(); };
+struct C008fd8a0x { int f0; int f4; I008fd8a0x *f8; void FUN_008fd8a0(); };
+void C008fd8a0x::FUN_008fd8a0() { f0 = 0xa49f58; I008fd8a0x *p = f8; if (p) { if (p->f8 > 0) { int v = p->f0->v4(); v -= p->f8; p->f0->v14(v, 0); } FUN_00919830x(&f8->f4); I008fd8a0x *q = f8; if (q) { if (q->f0) q->f0->Releasex(); FUN_005d4400(q); } } ((B008fd8a0x *)this)->FUN_005d4a60x(); }
+struct O008fdb10x { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual unsigned int v10(unsigned char *buf, int size); };
+struct I008fdb10x { unsigned char *f0; int f4; char pad8[0x14]; O008fdb10x *f1c; unsigned char b20; unsigned char b21; unsigned char b22; unsigned char b23; unsigned char b24; };
+struct S008fdb10x { char pad[0x18]; I008fdb10x *f18; };
+unsigned char FUN_008fdb10(S008fdb10x *s) { I008fdb10x *p = s->f18; unsigned char *buf = (unsigned char *)p + 0x21; unsigned int r = p->f1c->v10(buf, 0x800); unsigned char m1 = 0xd9; if (r <= 0) { if (p->b20) return 0; *buf = 0xff; p->b22 = m1; r = 2; } if (p->b20 && r >= 4 && *buf == 0xff && p->b22 == m1 && p->b23 == 0xff && p->b24 == 0xd8) { unsigned char m2 = 0xd8; p->b22 = m2; p->b24 = m1; } p->f0 = buf; p->f4 = (int)r; p->b20 = 0; return 1; }
+void * __stdcall FUN_005d4390x(void *p, int size);
+void * __stdcall FUN_005d4470x(void *p, int size, int *flags);
+struct C008fb740x { void *f0; int pad4; unsigned int f8; void FUN_008fb740(void *a, unsigned int count); };
+void C008fb740x::FUN_008fb740(void *a, unsigned int count) { if (count == 0) { if (f0) { FUN_005d4400(f0); f0 = 0; } f8 = 0; return; } unsigned int cap = ((count + 3) >> 2) * 4; if (f0) { f0 = FUN_005d4390x(f0, cap * 2); f8 = cap; } else { int local = 2; f0 = FUN_005d4470x(a, cap * 2, &local); f8 = cap; } }
+struct A008fb7c0x { void *FUN_005d3ff0x(int size, int *flags); };
+extern A008fb7c0x *g_008fb7c0x;
+struct C008fb7c0x { void *f0; int pad4; unsigned int f8; void FUN_008fb7c0(void *a, unsigned int count); };
+void C008fb7c0x::FUN_008fb7c0(void *a, unsigned int count) { if (count == 0) { if (f0) { FUN_005d4400(f0); f0 = 0; } f8 = 0; return; } unsigned int cap = ((count + 3) >> 2) * 4; if (f0) { f0 = FUN_005d4390x(f0, cap * 8); f8 = cap; } else { int local = 2; f0 = g_008fb7c0x->FUN_005d3ff0x(cap * 8, &local); f8 = cap; } }
+struct A008fb980x { void *FUN_005d3ff0x(int size, int *flags); };
+extern A008fb980x *g_008fb980x;
+struct C008fb980x { void *f0; int pad4; unsigned int f8; void FUN_008fb980(void *a, unsigned int count); };
+void C008fb980x::FUN_008fb980(void *a, unsigned int count) { if (count == 0) { if (f0) { FUN_005d4400(f0); f0 = 0; } f8 = 0; return; } unsigned int cap = ((count + 3) >> 2) * 4; if (f0) { f0 = FUN_005d4390x(f0, cap * 20); f8 = cap; } else { int local = 2; f0 = g_008fb980x->FUN_005d3ff0x(cap * 20, &local); f8 = cap; } }
