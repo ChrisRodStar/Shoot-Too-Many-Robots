@@ -159,3 +159,5 @@ void FUN_008919a0x(void *a, void *b, void *c, void *d, void *e, void *f);
 void FUN_009484c0x(void *a, void *b, void *c, void *d) { FUN_008919a0x((void *)0x8738b0, (void *)0xa3dbf4, a, b, c, d); }
 void FUN_00949f20x(void *a, void *b, void *c, void *d) { FUN_00891770x((void *)0x873910, (void *)0xa3dbb4, a, b, c, d); }
 void FUN_00949f50x(void *a, void *b, void *c, void *d) { FUN_00891770x((void *)0x873ba0, (void *)0xa578ec, a, b, c, d); }
+void FUN_00892a40x(void *a, void *b, void *c, void *d, void *e, void *f, void *g, void *h, void *i);
+void FUN_009484f0x(void *a, void *b) { FUN_00892a40x((void *)0x8738d0, (void *)0xa3dbf4, a, b, 0, 0, 0, 0, 0); }

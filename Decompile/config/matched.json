@@ -88684,6 +88684,23 @@
       }
     },
     {
+      "address": "0x009484f0",
+      "size": 39,
+      "symbol": "?FUN_009484f0x@@YAXPAX0@Z",
+      "source": "src/rebuild/misc/unassigned_0098.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0098.cpp",
+      "relocations": {
+        "?FUN_00892a40x@@YAXPAX00000000@Z": "0x00892a40"
+      }
+    },
+    {
       "address": "0x00949f20",
       "size": 39,
       "symbol": "?FUN_00949f20x@@YAXPAX000@Z",
