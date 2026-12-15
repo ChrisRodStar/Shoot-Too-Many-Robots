@@ -94,3 +94,6 @@ void FUN_0087d3a0() { FUN_0085e5a0(); }
 void FUN_0088bab0(void *q, void *f);
 struct S0087ac40 { char pad[0xc]; void *fc; };
 void FUN_0087ac40(S0087ac40 *p, void *q) { FUN_0088bab0(q, p->fc); }
+int FUN_0087f3f0x(int a);
+struct S00875830x { unsigned char p[0xc]; int f0c; };
+int FUN_00875830x(S00875830x *a) { return FUN_0087f3f0x(a->f0c); }
