@@ -19,3 +19,9 @@ bool C005d77e0::FUN_005d77e0() { return f0 >= 10 && f0 <= 12; }
 
 struct C005d8fa0 { char pad[0x44]; float f44; float f48; float f4c; float f50; float f54; float f58; void FUN_005d8fa0(float* p); };
 void C005d8fa0::FUN_005d8fa0(float* p) { f44 = p[0]; f48 = p[1]; f4c = p[2]; f50 = p[3]; f54 = p[4]; f58 = p[5]; }
+void FUN_005d5c80();
+void __stdcall FUN_005d4400(void *p);
+struct C005d6490 { void FUN_005d5c80(); void *FUN_005d6490(int flags); };
+void *C005d6490::FUN_005d6490(int flags) { FUN_005d5c80(); if (flags & 1) FUN_005d4400(this); return this; }
+void FUN_005d5c80();
+void __stdcall FUN_005d4400(void *p);

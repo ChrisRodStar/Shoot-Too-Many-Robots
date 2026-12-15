@@ -57,3 +57,9 @@ struct C006413a0 { char pad[0x1c]; int f1c[3]; int f28; int FUN_006413a0(); };
 int C006413a0::FUN_006413a0() { return (unsigned)(f28 - 1) <= 2 ? f1c[f28] : 0; }
 struct C006413c0 { char pad[4]; int f4; int FUN_006413c0(); };
 int C006413c0::FUN_006413c0() { return f4; }
+void FUN_00639eb0();
+void FUN_00821090(void *p);
+struct C0063a1a0 { void FUN_00639eb0(); void *FUN_0063a1a0(int flags); };
+void *C0063a1a0::FUN_0063a1a0(int flags) { FUN_00639eb0(); if (flags & 1) FUN_00821090(this); return this; }
+void FUN_00639eb0();
+void FUN_00821090(void *p);

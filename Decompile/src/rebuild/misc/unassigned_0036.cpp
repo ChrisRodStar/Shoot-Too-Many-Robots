@@ -210,3 +210,11 @@ struct C00623930 { void FUN_006233d0(); void *FUN_00623930(int flags); };
 void *C00623930::FUN_00623930(int flags) { FUN_006233d0(); if (flags & 1) FUN_005d4400(this); return this; }
 struct C00624680 { void FUN_00623b00(); void *FUN_00624680(int flags); };
 void *C00624680::FUN_00624680(int flags) { FUN_00623b00(); if (flags & 1) FUN_005d4400(this); return this; }
+void FUN_0061e460();
+void FUN_0061ebe0();
+void FUN_0061fab0();
+void FUN_006202f0();
+void FUN_00620e90();
+void FUN_006233d0();
+void FUN_00623b00();
+void __stdcall FUN_005d4400(void *p);

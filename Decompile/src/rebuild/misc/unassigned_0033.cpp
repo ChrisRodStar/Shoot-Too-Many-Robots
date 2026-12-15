@@ -89,3 +89,9 @@ struct V005f8b90 { virtual int v0(); virtual int v1(); virtual int v2(); virtual
 struct P005f8b90 { char pad[0x10]; V005f8b90 sub; };
 struct C005f8b90 { char pad[0x4]; P005f8b90 *f4; int f8; void FUN_005f8b90(int a, int b, unsigned char c); };
 void C005f8b90::FUN_005f8b90(int a, int b, unsigned char c) { f4->sub.v7(f8, a, (unsigned char)(c | 1)); }
+void FUN_005fae10();
+void __stdcall FUN_005d4400(void *p);
+struct C005fd500 { void FUN_005fae10(); void *FUN_005fd500(int flags); };
+void *C005fd500::FUN_005fd500(int flags) { FUN_005fae10(); if (flags & 1) FUN_005d4400(this); return this; }
+void FUN_005fae10();
+void __stdcall FUN_005d4400(void *p);

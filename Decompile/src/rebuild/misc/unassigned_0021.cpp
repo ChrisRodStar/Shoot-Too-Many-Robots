@@ -15,3 +15,9 @@ float FUN_00580db0(int i) { return _g_00ae1054[i - 1]; }
 
 struct S0057c6e0 { int f0; unsigned char f4; unsigned char f5; unsigned short f6; };
 void FUN_0057c6e0(S0057c6e0* o, int v, int w) { o->f0 = v; o->f4 = (unsigned char)w; o->f5 = (unsigned char)(w >> 8); o->f6 = (unsigned short)(w >> 16); }
+void FUN_00581a80();
+void FUN_00821090(void *p);
+struct C00582510 { void FUN_00581a80(); void *FUN_00582510(int flags); };
+void *C00582510::FUN_00582510(int flags) { FUN_00581a80(); if (flags & 1) FUN_00821090(this); return this; }
+void FUN_00581a80();
+void FUN_00821090(void *p);

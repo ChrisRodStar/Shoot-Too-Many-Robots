@@ -23,3 +23,9 @@ extern "C" { extern int (__stdcall *_g_009cc5e0_fp)(int, int, int); extern int (
 struct S005ce3d0 { int f0; int f4; int f8; int fc; };
 struct C005ce3d0 { char pad[0x1c]; int f1c; int f20; int f24; int f28; char pad2[0x48 - 0x2c]; int f48; void FUN_005ce3d0(); };
 void C005ce3d0::FUN_005ce3d0() { S005ce3d0 rc; rc.f0 = f1c; rc.f4 = f20; rc.f8 = f24 + f1c; rc.fc = f28 + f20; _g_009cc5e0_fp((int)&rc, 0xca0000, 0); _g_009cc5d0_fp(f48, -2, rc.f0, rc.f4, rc.f8 - rc.f0, rc.fc - rc.f4, 0x100); }
+void FUN_005d1ce0();
+void FUN_00821090(void *p);
+struct C005d1d50 { void FUN_005d1ce0(); void *FUN_005d1d50(int flags); };
+void *C005d1d50::FUN_005d1d50(int flags) { FUN_005d1ce0(); if (flags & 1) FUN_00821090(this); return this; }
+void FUN_005d1ce0();
+void FUN_00821090(void *p);

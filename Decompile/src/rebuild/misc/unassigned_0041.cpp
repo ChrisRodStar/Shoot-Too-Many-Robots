@@ -73,3 +73,9 @@ struct C0065b0e0 { char pad[0xdc]; unsigned short fdc; void FUN_0065b0e0(bool b)
 void C0065b0e0::FUN_0065b0e0(bool b) { if (b) fdc |= 0x200; else fdc &= ~0x200; }
 struct C0065b140 { char pad[0xdc]; unsigned short fdc; void FUN_0065b140(bool b); };
 void C0065b140::FUN_0065b140(bool b) { if (b) fdc |= 0x800; else fdc &= ~0x800; }
+void FUN_00660b60();
+void __stdcall FUN_005d4400(void *p);
+struct C00660f90 { void FUN_00660b60(); void *FUN_00660f90(int flags); };
+void *C00660f90::FUN_00660f90(int flags) { FUN_00660b60(); if (flags & 1) FUN_005d4400(this); return this; }
+void FUN_00660b60();
+void __stdcall FUN_005d4400(void *p);
