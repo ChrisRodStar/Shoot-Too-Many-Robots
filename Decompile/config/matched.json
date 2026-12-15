@@ -41199,6 +41199,25 @@
       "unit": "game/ChangeLevelEventComponent.cpp"
     },
     {
+      "address": "0x00760c40",
+      "size": 49,
+      "symbol": "?FUN_00760c40@C00760c40x@@QAEXPAU1@@Z",
+      "source": "src/rebuild/misc/unassigned_0060.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0060.cpp",
+      "relocations": {
+        "?FUN_008225d0@S00760c40x@@QAEXPAX@Z": "0x008225d0",
+        "?FUN_005a7ca0@G00760c40x@@QAEXPAX0@Z": "0x005a7ca0",
+        "?_g_00af298c@@3PAUG00760c40x@@A": "0x00af298c"
+      }
+    },
+    {
       "address": "0x00760c80",
       "size": 30,
       "symbol": "?vfunc_00@C00760c80@@QAEPAXH@Z",

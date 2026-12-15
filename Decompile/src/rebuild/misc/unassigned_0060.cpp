@@ -58,3 +58,8 @@ struct C00768bb0x { unsigned char p[0x20]; int f20; int f24; int f28; void FUN_0
 void C00768bb0x::FUN_00768bb0(void *a) { ((S00768bb0x *)((char *)this + 0x10))->FUN_008225d0(a); f28 = f20; }
 void __cdecl FUN_0083de2cx(void *a, int b, void *c);
 void *FUN_0075fa80x(void *a) { void *r = FUN_00820e20x(a, 0x10, 0, 0, 0); if (r) FUN_0083de2cx(r, 0, a); return r; }
+struct S00760c40x { void FUN_008225d0(void *a); };
+struct G00760c40x { void FUN_005a7ca0(void *a, void *b, void *c); };
+extern G00760c40x *_g_00af298c;
+struct C00760c40x { unsigned char p[0x38]; int f38; void FUN_00760c40(C00760c40x *arg); };
+void C00760c40x::FUN_00760c40(C00760c40x *arg) { ((S00760c40x *)((char *)arg + 0x28))->FUN_008225d0((char *)this + 0x28); if (arg->f38) _g_00af298c->FUN_005a7ca0((char *)arg + 0x28, arg, (void *)0x760aa0); }
