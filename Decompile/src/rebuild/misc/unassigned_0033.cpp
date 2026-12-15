@@ -102,3 +102,7 @@ extern "C" { extern char d_005f7c60[]; }
 int FUN_005f7c60(void *p, void *q, void *r) { return FUN_005f7b20(p, q, r, d_005f7c60); }
 void FUN_0060bf10();
 void FUN_005faa60() { FUN_0060bf10(); }
+extern "C" { extern char vt1_005f8b60[]; extern char vt2_005f8b60[]; }
+struct C005f8b60 { void *f0; char pad[0xc]; void *f10; void FUN_0060c360(); void *vfunc_00(int flags); };
+void *C005f8b60::vfunc_00(int flags) { f0 = (void *)vt1_005f8b60; f10 = (void *)vt2_005f8b60; FUN_0060c360(); if (flags & 1) FUN_005d4400(this); return this; }
+

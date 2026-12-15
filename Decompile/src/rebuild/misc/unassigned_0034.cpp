@@ -49,3 +49,9 @@ struct C00608020 { void FUN_00602730(); void *FUN_00608020(int flags); };
 void *C00608020::FUN_00608020(int flags) { FUN_00602730(); if (flags & 1) FUN_005d4400(this); return this; }
 struct C0060e960 { void FUN_0060e8f0(); void *FUN_0060e960(int flags); };
 void *C0060e960::FUN_0060e960(int flags) { FUN_0060e8f0(); if (flags & 1) FUN_005d4400(this); return this; }
+extern "C" { extern char vt1_0060bb90[]; extern char vt2_0060bb90[]; }
+struct C0060bb90 { void *f0; char pad[0xc]; void *f10; void FUN_0060d8f0(); void *vfunc_00(int flags); };
+void *C0060bb90::vfunc_00(int flags) { f0 = (void *)vt1_0060bb90; f10 = (void *)vt2_0060bb90; FUN_0060d8f0(); if (flags & 1) FUN_005d4400(this); return this; }
+extern "C" { extern char vt1_0060d9c0[]; extern char vt2_0060d9c0[]; }
+struct C0060d9c0 { void *f0; char pad[0xc]; void *f10; void FUN_0060c360(); void *vfunc_00(int flags); };
+void *C0060d9c0::vfunc_00(int flags) { f0 = (void *)vt1_0060d9c0; f10 = (void *)vt2_0060d9c0; FUN_0060c360(); if (flags & 1) FUN_005d4400(this); return this; }
