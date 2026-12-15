@@ -306,3 +306,7 @@ void *FUN_00845840x(int a, void *b, int c);
 void FUN_00847160x(int a, int b, int c, void *d, int e);
 struct S008523f0x { int f0; int f4; int f8; int fc; int f10; int f14; int f18; int f1c; };
 S008523f0x *FUN_008523f0x() { void *r = FUN_00845840x(0x20, (void *)0xa2fe30, 0xba); if (!r) { FUN_00847160x(6, 0x6a, 0x41, (void *)0xa2fe30, 0xbd); return 0; } S008523f0x *s = (S008523f0x *)r; s->f0 = 0; s->f4 = 0; s->f8 = 1; s->fc = 0; s->f10 = 0; s->f14 = 0; s->f1c = 0; s->f18 = 1; return s; }
+int FUN_00866420x(int a, void *b, void *c);
+int FUN_00852660x(void *a, int b, int c);
+void FUN_00847160x(int a, int b, int c, void *d, int e);
+int FUN_00856500x(void *a1, void *a2, void *a3) { int r = FUN_00866420x(0, a2, a3); if (!r) { FUN_00847160x(0x10, 0xde, 0x8e, (void *)0xa30008, 0x235); return 0; } FUN_00852660x(a1, 0x198, r); return 1; }
