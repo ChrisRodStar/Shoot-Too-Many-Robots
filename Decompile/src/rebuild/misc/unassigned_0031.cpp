@@ -182,3 +182,7 @@ struct C005e4bf0 { char pad[4]; B005e4bf0 *f4; void FUN_005e4bf0(void *a); };
 void C005e4bf0::FUN_005e4bf0(void *a) { f4->FUN_0063b050(a, 0, 1); }
 struct C005e4a60 { int f0; int f4; int f8; char pad[4]; int f10; int f14; int f18; C005e4a60 *FUN_005e4a60(); };
 C005e4a60 *C005e4a60::FUN_005e4a60() { f0 = 0x9f23b4; f4 = 0; f8 = 0; f10 = 0; f14 = 0; f18 = 0; return this; }
+extern int _g_00ae6840;
+extern int _g_00ae6844[];
+extern int _g_00aee844;
+void FUN_005e4c70() { _g_00ae6840 = 0; int *p = _g_00ae6844; for (int i = 0xfff; i >= 0; i--) { *p = 0; p[1] = 0; p += 2; } _g_00aee844 = (int)&_g_00ae6840; }
