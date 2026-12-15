@@ -49,3 +49,9 @@ int FUN_00898170(S00898170 *o) { S00898170 *p = o; if (!p || p->f0 != 2) return 
 struct V0089a340 { virtual void v0(int x); };
 struct C0089a340 { V0089a340 *f0; void FUN_0089a340(); };
 void C0089a340::FUN_0089a340() { V0089a340 *p = f0; f0 = 0; if (p) p->v0(1); }
+int FUN_00848620(void *p, void *s);
+int FUN_00865010(void *p, void *s);
+extern "C" { extern char d_0088bda0[]; }
+int FUN_0088bda0(void *p) { return FUN_00865010(p, d_0088bda0); }
+extern "C" { extern char d_008902a0[]; }
+int FUN_008902a0(void *p) { return FUN_00848620(d_008902a0, p); }
