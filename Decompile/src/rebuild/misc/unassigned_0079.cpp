@@ -241,5 +241,29 @@ int FUN_00846210(char *p, int n);
 int FUN_00846270(char *p) { if (!p) return 0; return FUN_00846210(p, strlen(p)); }
 void *FUN_008478d0(void *a, void *b, void *c);
 void FUN_00847950(void *a);
+void __stdcall FUN_00843960(char *a, int b, char *c);
+int FUN_00843570(int b);
+void FUN_008434a0(int b);
+extern "C" { extern char g_00a20574[]; extern char g_00a20614[]; extern int (*g_00c0f8c4_fp)(int a, int b, int c, int d); extern int (*g_00c0f8b0_fp)(int a, int b, int c, int d); }
+void FUN_00843990(int a, int b, int c, int d) { if (b < 0) { if (!g_00c0f8c4_fp) return; int r = FUN_00843570(b); if (r) { g_00c0f8c4_fp(a, r, c, d); FUN_008434a0(b); return; } FUN_00843960(g_00a20574, 591, g_00a20614); } if (g_00c0f8b0_fp) g_00c0f8b0_fp(a, b, c, d); }
+extern "C" { extern int (*g_00c0f8b4_fp)(int *p, int a, int b, int c, int d); }
+int FUN_00843a10(int *p, int n, int a, int b, int c) { if (g_00c0f8b4_fp) return g_00c0f8b4_fp(p, n, a, b, c); FUN_00843990(9, a, b, c); int v = *p + n; *p = v; FUN_00843990(10, a, b, c); return v; }
 void *FUN_00847a30(void *a, void *b, void *c) { void *r = FUN_008478d0(a, b, c); FUN_00847950(a); return r; }
+struct S00842c00 { unsigned int f0; unsigned int f4; unsigned int f8; unsigned int fc; unsigned int f10; unsigned int f14; unsigned int f18; unsigned int f1c; unsigned int f20; unsigned int f24; unsigned int f28; unsigned int f2c; unsigned int f30; unsigned int f34; unsigned int f38; unsigned int f3c; int f40; int f44; int f48; int f4c; char pad50[0xd0 - 0x50]; int fd0; int fd4; };
+int FUN_00842c00(S00842c00 *p) { p->f0 = 0xf3bcc908; p->f4 = 0x6a09e667; p->f8 = 0x84caa73b; p->fc = 0xbb67ae85; p->f10 = 0xfe94f82b; p->f14 = 0x3c6ef372; p->f18 = 0x5f1d36f1; p->f1c = 0xa54ff53a; p->f20 = 0xade682d1; p->f24 = 0x510e527f; p->f28 = 0x2b3e6c1f; p->f2c = 0x9b05688c; p->f30 = 0xfb41bd6b; p->f34 = 0x1f83d9ab; p->f38 = 0x137e2179; p->f3c = 0x5be0cd19; p->f40 = 0; p->f44 = 0; p->f48 = 0; p->f4c = 0; p->fd0 = 0; p->fd4 = 0x40; return 1; }
+void FUN_0083f210(void *p, int n);
+extern "C" { extern char g_00c0f8e8[]; extern char g_00c0fcfc[]; extern int g_00c0fd10; extern int g_00c0fd14; extern double g_00c0fd20; extern int g_00c0fd18; extern int g_00c0fd1c; extern int g_00c0fd28; }
+extern "C" { extern int g_00acff48; extern int g_00acff4c; extern void (*g_00c0fd38_fp)(void *r, int size, char *file, int line, int flag); extern void *(*g_00acff54_fp)(int size, char *file, int line); }
+struct S00845840 { char f0; };
+void *FUN_00845840(int size, S00845840 *file, int line) { if (size <= 0) return 0; g_00acff48 = 0; if (g_00c0fd38_fp) { g_00acff4c = 0; g_00c0fd38_fp(0, size, (char *)file, line, 0); } void *r = g_00acff54_fp(size, (char *)file, line); if (g_00c0fd38_fp) g_00c0fd38_fp(r, size, (char *)file, line, 1); return r; }
+extern "C" { extern void (*g_00c0fd3c_fp)(void *a, void *b, int c, void *d, int e, int f); extern void *(*g_00acff5c_fp)(void *a, int b, void *c, int d); }
+void *FUN_008458b0(void *p, int size, void *a3, int a4) { if (!p) return FUN_00845840(size, a3, a4); if (size <= 0) return 0; if (g_00c0fd3c_fp) g_00c0fd3c_fp(p, 0, size, a3, a4, 0); void *r = g_00acff5c_fp(p, size, a3, a4); if (g_00c0fd3c_fp) g_00c0fd3c_fp(p, r, size, a3, a4, 1); return r; }
+void FUN_0083e29e(void *d, void *s, int n);
+void *FUN_00845930(void *p, int n, int size, void *file, int line) { if (!p) return FUN_00845840(size, file, line); if (size <= 0) return 0; if (g_00c0fd3c_fp) g_00c0fd3c_fp(p, 0, size, file, line, 0); void *r = g_00acff54_fp(size, (char *)file, line); if (r) { FUN_0083e29e(r, p, n); FUN_0083f210(p, n); g_00acff60_fp(p); } if (g_00c0fd3c_fp) g_00c0fd3c_fp(p, r, size, file, line, 1); return r; }
+struct S00845a40i { int f0; int f4; int f8; int fc; };
+struct S00845a40 { int f0; S00845a40i *f4; int f8; int fc; int f10; };
+void FUN_008459e0(S00845a40 *p);
+extern "C" { extern char g_00a20714[]; }
+void *FUN_00845a40(void *a) { S00845a40 *p = (S00845a40 *)FUN_00845840(20, g_00a20714, 125); if (!p) return 0; p->f4 = (S00845a40i *)FUN_00845840(16, g_00a20714, 127); if (!p->f4) { FUN_008459e0(p); return 0; } p->f4->f0 = 0; p->f4->f4 = 0; p->f4->f8 = 0; p->f4->fc = 0; p->f0 = 0; p->f8 = 0; p->f10 = (int)a; p->fc = 4; return p; }
+void FUN_00844e10() { FUN_0083f210(g_00c0f8e8, 1043); g_00c0fd10 = 0; g_00c0fd14 = 0; FUN_0083f210(g_00c0fcfc, 20); g_00c0fd20 = 0.0; g_00c0fd18 = 0; g_00c0fd1c = 0; g_00c0fd28 = 0; }
 
