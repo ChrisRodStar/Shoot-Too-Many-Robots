@@ -66,3 +66,5 @@ void FUN_00641380(void *p) { FUN_00641060(p, 0); }
 void FUN_00640ad0();
 void FUN_00640b40() { FUN_00640ad0(); }
 void FUN_00641390(void *p) { FUN_00641060(p, 1); }
+void __stdcall FUN_006416b0(int n);
+void FUN_006417a0() { FUN_006416b0(1); }
