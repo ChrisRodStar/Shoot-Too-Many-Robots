@@ -8939,6 +8939,20 @@
       "unit": "game/robots/StationaryRobot.cpp"
     },
     {
+      "address": "0x0055eb00",
+      "size": 13,
+      "symbol": "?FUN_0055eb00@C0055eb00@@QAEXE@Z",
+      "source": "src/rebuild/misc/unassigned_0019.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0019.cpp"
+    },
+    {
       "address": "0x0055ef50",
       "size": 79,
       "symbol": "?vfunc_82@GroundRobot@@UAEIXZ",
@@ -9209,6 +9223,34 @@
       "relocations": {
         "?Select@BrownTownBody@@QAEXH@Z": "0x007208e0"
       }
+    },
+    {
+      "address": "0x00560e60",
+      "size": 8,
+      "symbol": "?FUN_00560e60@C00560e60@@QAEXXZ",
+      "source": "src/rebuild/misc/unassigned_0019.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0019.cpp"
+    },
+    {
+      "address": "0x00560e70",
+      "size": 8,
+      "symbol": "?FUN_00560e70@C00560e70@@QAEXXZ",
+      "source": "src/rebuild/misc/unassigned_0019.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0019.cpp"
     },
     {
       "address": "0x005610a0",
