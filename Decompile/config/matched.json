@@ -80346,6 +80346,20 @@
       "unit": "misc/unassigned_0088.cpp"
     },
     {
+      "address": "0x008a8db0",
+      "size": 93,
+      "symbol": "?f@S008a8db0x@@QAEXPAUSD008a8db0x@@@Z",
+      "source": "src/rebuild/misc/unassigned_0088.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0088.cpp"
+    },
+    {
       "address": "0x008a9050",
       "size": 9,
       "symbol": "?vfunc_01@NxEffectorDesc@@UAEXXZ",
@@ -80781,6 +80795,25 @@
       }
     },
     {
+      "address": "0x008b1030",
+      "size": 107,
+      "symbol": "?go@S008b1030x@@QAEXPAUSA008b1030x@@PAX@Z",
+      "source": "src/rebuild/misc/unassigned_0088.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0088.cpp",
+      "relocations": {
+        "?g2@SA008b1030x@@QAE_NHPAX@Z": "0x008d96a0",
+        "?g3@SA008b1030x@@QAEXPAXPADH@Z": "0x008d8d80",
+        "?g5@SA008b1030x@@QAEXXZ": "0x008d9150"
+      }
+    },
+    {
       "address": "0x008b10a0",
       "size": 29,
       "symbol": "?copyFrom@S008b10a0x@@QAEXABU1@H@Z",
@@ -80956,6 +80989,28 @@
       "unit": "misc/unassigned_0088.cpp",
       "relocations": {
         "?copyTo@S008b2120x@@QAEXPAUSA008b2120x@@PAUSB008b2120x@@@Z": "0x008b2020"
+      }
+    },
+    {
+      "address": "0x008b2160",
+      "size": 92,
+      "symbol": "?go@S008b2160x@@QAEXPAUSA008b2160x@@PAX@Z",
+      "source": "src/rebuild/misc/unassigned_0088.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0088.cpp",
+      "relocations": {
+        "?g1@SA008b2160x@@QAEXPAUS008b2160x@@@Z": "0x008d7490",
+        "?g2@SA008b2160x@@QAE_NHPAX@Z": "0x008d96a0",
+        "?g3@SA008b2160x@@QAEXPAHPADH@Z": "0x008d8f30",
+        "?g3b@SA008b2160x@@QAEXPAHPADH@Z": "0x008d8dd0",
+        "?g4@S008b2160x@@QAEXPAUSA008b2160x@@H@Z": "0x008b1d80",
+        "?g5@SA008b2160x@@QAEXXZ": "0x008d9150"
       }
     },
     {
@@ -81240,6 +81295,25 @@
       }
     },
     {
+      "address": "0x008b3110",
+      "size": 107,
+      "symbol": "?go@S008b3110x@@QAEXPAUSA008b3110x@@PAX@Z",
+      "source": "src/rebuild/misc/unassigned_0088.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0088.cpp",
+      "relocations": {
+        "?g2@SA008b3110x@@QAE_NHPAX@Z": "0x008d96a0",
+        "?g3@SA008b3110x@@QAEXPAXPADH@Z": "0x008d8dd0",
+        "?g5@SA008b3110x@@QAEXXZ": "0x008d9150"
+      }
+    },
+    {
       "address": "0x008b3c50",
       "size": 77,
       "symbol": "?f@S008b3c50x@@QAEXPAUSA008b3c50x@@PAUSB008b3c50x@@@Z",
@@ -81415,6 +81489,45 @@
       "relocations": {
         "?FUN_008b3030@@YAXXZ": "0x008b3030",
         "?FUN_8b3030@@YAXXZ": "0x008b3030"
+      }
+    },
+    {
+      "address": "0x008b3d90",
+      "size": 89,
+      "symbol": "?go@S008b3d90x@@QAEXPAUSA008b3d90x@@PAX@Z",
+      "source": "src/rebuild/misc/unassigned_0088.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0088.cpp",
+      "relocations": {
+        "?g2@SA008b3d90x@@QAE_NHPAX@Z": "0x008d96a0",
+        "?g3@SA008b3d90x@@QAEXPAXPADH@Z": "0x008d8dd0",
+        "?g5@SA008b3d90x@@QAEXXZ": "0x008d9150"
+      }
+    },
+    {
+      "address": "0x008b3f00",
+      "size": 89,
+      "symbol": "?go@S008b3f00x@@QAEXPAUSA008b3f00x@@PAX@Z",
+      "source": "src/rebuild/misc/unassigned_0088.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0088.cpp",
+      "relocations": {
+        "?g2@SA008b3f00x@@QAE_NHPAX@Z": "0x008d96a0",
+        "?g3@SA008b3f00x@@QAEXPAXPADH@Z": "0x008d8dd0",
+        "?g3b@SA008b3f00x@@QAEXPAXPADH@Z": "0x008d8ce0",
+        "?g5@SA008b3f00x@@QAEXXZ": "0x008d9150"
       }
     },
     {

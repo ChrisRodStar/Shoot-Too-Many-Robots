@@ -284,3 +284,22 @@ void S008b2c40x::f(SA008b2c40x *a, SB008b2c40x *b) { f74 = a->f70; f78 = a->f74;
 struct SA008b1580x { bool g2(int a, void *b); void g3(void *a, char *b, int c); void g5(); };
 struct S008b1580x { int f0; int f4; int f8; void go(SA008b1580x *a, void *b); };
 void S008b1580x::go(SA008b1580x *a, void *b) { if (a->g2(0x16, b)) { a->g3(this, (char *)0x00a44f1c, 0); a->g3(&f4, (char *)0x00a44f14, 0); a->g3(&f8, (char *)0x00a44f08, 0); a->g5(); } }
+struct SA008b3d90x { bool g2(int a, void *b); void g3(void *a, char *b, int c); void g5(); };
+struct S008b3d90x { int f0; int f4; int f8; void go(SA008b3d90x *a, void *b); };
+void S008b3d90x::go(SA008b3d90x *a, void *b) { if (a->g2(0x3b, b)) { a->g3(this, (char *)0x009ceb10, 0); a->g3(&f4, (char *)0x009e6724, 0); a->g3(&f8, (char *)0x00a45344, 0); a->g5(); } }
+struct SA008b3f00x { bool g2(int a, void *b); void g3(void *a, char *b, int c); void g3b(void *a, char *b, int c); void g5(); };
+struct S008b3f00x { int f0; int f4; int f8; void go(SA008b3f00x *a, void *b); };
+void S008b3f00x::go(SA008b3f00x *a, void *b) { if (a->g2(0x3d, b)) { a->g3(this, (char *)0x00a45368, 0); a->g3(&f4, (char *)0x00a4535c, 0); a->g3b(&f8, (char *)0x00a45350, 0); a->g5(); } }
+struct S008b2160x;
+struct SA008b2160x { void g1(S008b2160x *a); bool g2(int a, void *b); void g3(int *a, char *b, int c); void g3b(int *a, char *b, int c); void g5(); };
+struct S008b2160x { char _p0[0x70]; int f70; int f74; int f78; int f7c; void g4(SA008b2160x *a, int b); void go(SA008b2160x *a, void *b); };
+void S008b2160x::go(SA008b2160x *a, void *b) { a->g1(this); if (a->g2(0x22, b)) { a->g3(&f70, (char *)0x009cfdf4, 1); a->g3b(&f7c, (char *)0x009f4668, 1); g4(a, 0); a->g5(); } }
+struct SD008a8db0x { float f0; float f4; float f8; float fc; float f10; float f14; float f18; float f1c; float f20; float f24; float f28; float f2c; float f30; float f34; float f38; float f3c; };
+struct S008a8db0x { float f0; float f4; float f8; float fc; float f10; float f14; float f18; float f1c; float f20; float f24; float f28; float f2c; void f(SD008a8db0x *a); };
+void S008a8db0x::f(SD008a8db0x *a) { a->f0 = f0; a->f10 = f4; a->f20 = f8; a->f4 = fc; a->f14 = f10; a->f24 = f14; a->f8 = f18; a->f18 = f1c; a->f28 = f20; a->f30 = f24; a->f34 = f28; a->f38 = f2c; a->f2c = 0.0f; a->f1c = 0.0f; a->fc = 0.0f; a->f3c = 1.0f; }
+struct SA008b1030x { bool g2(int a, void *b); void g3(void *a, char *b, int c); void g5(); };
+struct S008b1030x { int f0; int f4; int f8; int fc; void go(SA008b1030x *a, void *b); };
+void S008b1030x::go(SA008b1030x *a, void *b) { if (a->g2(0x11, b)) { a->g3(this, (char *)0x00a44ea4, 1); a->g3(&f4, (char *)0x00a44e9c, 1); a->g3(&f8, (char *)0x00a44e94, 1); a->g3(&fc, (char *)0x00a44e8c, 1); a->g5(); } }
+struct SA008b3110x { bool g2(int a, void *b); void g3(void *a, char *b, int c); void g5(); };
+struct S008b3110x { int f0; int f4; int f8; int fc; void go(SA008b3110x *a, void *b); };
+void S008b3110x::go(SA008b3110x *a, void *b) { if (a->g2(0x2f, b)) { a->g3(this, (char *)0x009ceb10, 0); a->g3(&f4, (char *)0x009e6724, 0); a->g3(&f8, (char *)0x00a44f1c, 0); a->g3(&fc, (char *)0x00a45318, 0); a->g5(); } }
