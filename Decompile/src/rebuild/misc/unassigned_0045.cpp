@@ -43,15 +43,24 @@ void C00690f00::FUN_00690f00(int* a, int* b, int* c, int* d) { *a = v2c; *b = v3
 struct C00690f30 { unsigned char p[0x2c]; int v2c; int v30; int v34; int v38; void FUN_00690f30(int*); };
 void C00690f30::FUN_00690f30(int* o) { o[1] = v2c; o[2] = v30; o[18] = v34; o[19] = v38; }
 struct C00693160 { int v0; int v4; int v8; int vc; int v10; int v14; int v18; int v1c; int v20; int v24; int v28; int v2c; int v30; unsigned char b34; unsigned char b35; C00693160(); };
-C00693160::C00693160() { v0 = 0; v4 = 0; v8 = 0; vc = 0; v10 = 0; v14 = 0; v18 = 0; v1c = 0; v20 = 0; v24 = 0; v28 = 0; v2c = 0; v30 = 0; b34 = 0; b35 = 0; }
+C00693160::C00693160() { v1c = 0; v20 = 0; v24 = 0; v8 = 0; v4 = 0; v0 = 0; v18 = 0; v14 = 0; v10 = 0; vc = 0; v28 = 0; v2c = 0; v30 = 0; b34 = 0; b35 = 0; }
 struct C00694700 { unsigned char p[0x50]; int v50; unsigned int c54; int FUN_00694700(int*); };
-int C00694700::FUN_00694700(int* o) { *o = c54; return c54 ? v50 : 0; }
+int C00694700::FUN_00694700(int* o) { *o = c54; if (c54 > 0) return v50; return 0; }
 struct C00694720 { unsigned char p[0x5c]; int v5c; unsigned int c60; int FUN_00694720(int*); };
-int C00694720::FUN_00694720(int* o) { *o = c60; return c60 ? v5c : 0; }
+int C00694720::FUN_00694720(int* o) { *o = c60; if (c60 > 0) return v5c; return 0; }
 struct C00694740 { unsigned char p[0x50]; int v50; unsigned int c54; unsigned char p2[4]; int v5c; unsigned int c60; void FUN_00694740(int*, int*, int*, int*); };
-void C00694740::FUN_00694740(int* a, int* b, int* c, int* d) { *b = c54; *d = c60; *a = c54 ? v50 : 0; *c = c60 ? v5c : 0; }
-struct C00694790 { unsigned char p[0x50]; int v50; unsigned int c54; unsigned char p2[4]; int v5c; unsigned int c60; void FUN_00694790(int*); };
-void C00694790::FUN_00694790(int* o) { o[18] = c54; o[19] = c60; o[1] = c54 ? v50 : 0; o[2] = c60 ? v5c : 0; }
+void C00694740::FUN_00694740(int* a, int* b, int* c, int* d) { *b = c54; *d = c60; *a = c54 > 0 ? v50 : 0; *c = c60 > 0 ? v5c : 0; }
 extern "C" { extern float d_00696ca0; }
 struct C00696ca0 { unsigned char p[8]; int v8; float FUN_00696ca0(); };
 float C00696ca0::FUN_00696ca0() { return d_00696ca0 / v8; }
+
+extern "C" { extern long (__stdcall *g_009cc1a4_fp)(void*, long); }
+struct C00690720 { unsigned char p[0x14]; long v14; void FUN_00690720(); };
+void C00690720::FUN_00690720() { g_009cc1a4_fp(&v14, 1); }
+struct F4_00690f90 { float a; float b; float c; float d; };
+struct C00690f90 { unsigned char p[0x40]; F4_00690f90 v; void FUN_00690f90(F4_00690f90*); };
+void C00690f90::FUN_00690f90(F4_00690f90* o) { v = *o; }
+struct C006947f0 { unsigned char p[0x6c]; float v6c; float v70; float v74; float v78; void FUN_006947f0(float*); };
+void C006947f0::FUN_006947f0(float* o) { v6c = o[0]; v70 = o[1]; v74 = o[2]; v78 = o[3]; }
+struct C00697cb0 { unsigned char p[8]; short v8; short va; short vc; short ve; void FUN_00697cb0(float*); };
+void C00697cb0::FUN_00697cb0(float* o) { o[0] = (float)v8; o[1] = (float)va; o[2] = (float)vc; o[3] = (float)ve; }

@@ -45,6 +45,11 @@ int G2_0061fb50::get() { return ptr->v; }
 struct R0061e770 { virtual void* vf0(); virtual void* vf1(); virtual void* vf2(); virtual int vf3(int); };
 struct C0061e770 { virtual R0061e770* get(); int FUN_0061e770(int); };
 int C0061e770::FUN_0061e770(int a) { R0061e770* o = get(); if (o) { return o->vf3(a); } return 0; }
+typedef void (__thiscall *Fn0061e860)(void*, int, int);
+struct VT0061e860 { unsigned char p[8]; Fn0061e860 slot; };
+struct O0061e860 { VT0061e860* vt; };
+struct C0061e860 { unsigned char p[4]; O0061e860* ptr; void FUN_0061e860(int, int, int, int); };
+void C0061e860::FUN_0061e860(int a1, int a2, int a3, int a4) { ptr->vt->slot(ptr, a2, a4); }
 struct C0061e810 { unsigned char p[0x74]; int f74; unsigned char p2[4]; unsigned char f7c; void FUN_0061e810(); };
 void C0061e810::FUN_0061e810() { if (f74 <= 1) { f7c = 1; } }
 struct I0061ec60 { unsigned char p[16]; int v; };

@@ -67,3 +67,13 @@ void __stdcall FUN_00793090(int) {}
 
 extern "C" { extern int g_00792250; }
 int FUN_00792250() { return g_00792250; }
+
+extern "C" { extern int g_00792260; }
+void FUN_00792260(int v) { g_00792260 = v; }
+extern "C" { extern void (*g_00792270_fp)(int); }
+void __stdcall FUN_00792270(int a, int b) { g_00792270_fp(a); }
+extern "C" { extern void (*g_00792290_fp)(int); }
+void __stdcall FUN_00792290(int a, int b) { if (a) g_00792290_fp(a); }
+struct V00793070 { virtual int v0(); virtual int v1(); virtual int v2(); virtual int v3(); virtual int v4(); virtual int v5(); virtual int v6(); virtual int v7(); virtual int v8(); virtual int v9(); virtual int v10(); virtual int v11(); virtual int v12(); virtual int v13(); virtual int v14(); virtual int v15(); virtual int v16(); virtual int v17(); virtual int v18(); virtual int v19(); virtual int v20(); virtual int v21(); virtual int v22(); virtual int v23(); virtual int v24(); virtual int v25(); virtual int v26(); virtual int v27(); virtual int v28(); };
+struct C00793070 { char pad[0xf90]; V00793070 *ff90; int FUN_00793070(); };
+int C00793070::FUN_00793070() { if (!ff90) return 0; return ff90->v28(); }
