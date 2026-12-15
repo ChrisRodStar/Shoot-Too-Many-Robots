@@ -55,7 +55,7 @@ struct C0078ce50 { char pad[0x4]; int f4; int fc; int f10; int f14; bool FUN_007
 bool C0078ce50::FUN_0078ce50() { if (f4 == 0) return false; if (fc != 0) return true; if (f10 != 0) return true; return f14 != 0; }
 struct T0078b8a0 { char pad[0x69]; unsigned char f69; };
 struct C0078b8a0 { T0078b8a0 *f0; char pad[8]; unsigned char fc; unsigned char FUN_0078b8a0(); };
-unsigned char C0078b8a0::FUN_0078b8a0() { unsigned char v = 0; if (fc) v = f0->f69; return v; }
+unsigned char C0078b8a0::FUN_0078b8a0() { if (fc) return f0->f69; return 0; }
 
 struct C0078e640 { char pad[0xc]; int fc; bool FUN_0078e640(int v); };
 bool C0078e640::FUN_0078e640(int v) { return v == fc; }
@@ -83,3 +83,19 @@ struct C0078b460 { void FUN_0078b260(); void *FUN_0078b460(int flags); };
 void *C0078b460::FUN_0078b460(int flags) { FUN_0078b260(); if (flags & 1) FUN_005d4400(this); return this; }
 void FUN_00787740();
 void FUN_007877d0() { FUN_00787740(); }
+struct U0078b4d0 { int FUN_0078e170(void *p); };
+struct T0078b4d0 { char pad[0x18]; U0078b4d0 *f18; };
+struct C0078b4d0 { T0078b4d0 *f0; char pad[0x8]; unsigned char fc; int FUN_0078b4d0(); };
+int C0078b4d0::FUN_0078b4d0() { if (fc) return f0->f18->FUN_0078e170(f0); return 0; }
+struct T0078b640 { bool FUN_007907f0(); };
+struct C0078b640 { T0078b640 *f0; char pad[0x8]; unsigned char fc; bool FUN_0078b640(); };
+bool C0078b640::FUN_0078b640() { if (fc) return f0->FUN_007907f0(); return true; }
+struct T0078b7e0 { int FUN_0078fad0(); };
+struct C0078b7e0 { T0078b7e0 *f0; char pad[0x8]; unsigned char fc; int FUN_0078b7e0(); };
+int C0078b7e0::FUN_0078b7e0() { if (fc) return f0->FUN_0078fad0(); return 0; }
+struct T0078b810 { int FUN_0078e930(); };
+struct C0078b810 { T0078b810 *f0; char pad[0x8]; unsigned char fc; int FUN_0078b810(); };
+int C0078b810::FUN_0078b810() { if (fc) return f0->FUN_0078e930(); return 0; }
+struct T0078bac0 { char pad[0x58]; void *f58; };
+struct C0078bac0 { T0078bac0 *f0; char pad[0x8]; unsigned char fc; void *FUN_0078bac0(); };
+void *C0078bac0::FUN_0078bac0() { if (fc) return f0->f58; return 0; }
