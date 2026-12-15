@@ -227,3 +227,44 @@ int FUN_009180d0(void *a);
 typedef int (__thiscall *F008fd4e0)(void *, int, int); struct Vt008fd4e0 { F008fd4e0 s[15]; }; struct O008fd4e0 { Vt008fd4e0 *v; };
 struct C008fd4e0 { O008fd4e0 *f0; int f4; int f8; int fc; int f10; int f14; char pad18[0x24]; int f3c; int f40; unsigned char f44; char pad45[3]; int f48; int f4c; int f50; int f54; void FUN_008fd4e0(); };
 void C008fd4e0::FUN_008fd4e0() { f48 = 0; f44 = 0; if (FUN_009180d0(&f4) != 0) { f48 = 1; return; } O008fd4e0 *o = f0; int v = f3c; f4 = 0; f8 = 0; f10 = 0; f14 = 0; o->v->s[14](o, v, 0); f40 = 0; f54 = 0; f50 = 0; f4c = 0; }
+typedef int (__thiscall *F008fdc70x)(void *, int *, int);
+struct V008fdc70x { F008fdc70x s[10]; };
+struct O008fdc70x { V008fdc70x *v; void FUN_005d4a90x(); };
+struct T008fdc70x { int f0; int f4; char pad[12]; O008fdc70x *f14; int f18; };
+struct S008fdc70x { char pad[0x18]; T008fdc70x *f18; };
+void FUN_008fdc70(S008fdc70x *s) { T008fdc70x *t = s->f18; int n = 0x800 - t->f4; if (n > 0) { if (t->f14->v->s[9](t->f14, &t->f18, n) != n) return; } if (t->f14) t->f14->FUN_005d4a90x(); FUN_005d4400(t); s->f18 = 0; }
+void FUN_00821090x(void *p);
+struct N008ff4c0x { N008ff4c0x *f0; N008ff4c0x *f4; };
+struct C008ff4c0x { char pad[0x14]; N008ff4c0x *f14; int f18; void FUN_008ff4c0(); };
+void C008ff4c0x::FUN_008ff4c0() { N008ff4c0x *n = f14->f0; f14->f0 = f14; f14->f4 = f14; f18 = 0; while (n != f14) { N008ff4c0x *next = n->f0; FUN_00821090x(n); n = next; } FUN_00821090x(f14); f14 = 0; }
+typedef int (__thiscall *F008f9e60a)(void *);
+struct V008f9e60a { F008f9e60a s[5]; };
+struct G008f9e60x { V008f9e60a *v; };
+extern "C" { extern G008f9e60x *g_008f9e60_ptr; }
+typedef int (__thiscall *F008f9e60b)(void *, int, void *, int, int);
+struct V008f9e60b { F008f9e60b s[31]; };
+struct R008f9e60x { V008f9e60b *v; };
+struct C008f9e60x { int pad0; int f4; };
+struct B008f9e60x { char pad[0x2c]; C008f9e60x *f2c; };
+struct A008f9e60x { int pad0; B008f9e60x *f4; };
+struct T008f9e60x { void FUN_007520b0x(void *a); };
+void FUN_008f9e60(T008f9e60x *a1, A008f9e60x *a2) { G008f9e60x *g = g_008f9e60_ptr; B008f9e60x *b = a2->f4; R008f9e60x *r = (R008f9e60x *)g->v->s[4](g); C008f9e60x *c = b->f2c; r->v->s[30](r, 1, c, 0, c->f4); a1->FUN_007520b0x(a2); r->v->s[30](r, 1, 0, 0, 0); }
+struct N008fef00x { N008fef00x *f0; N008fef00x *f4; N008fef00x *f8; char pad[0x21]; unsigned char b2d; };
+struct H008fef00x { int pad0; N008fef00x *f4; };
+struct C008fef00x { char pad[0x18]; H008fef00x *f18; void FUN_008fef00(N008fef00x *a); };
+void C008fef00x::FUN_008fef00(N008fef00x *a) { N008fef00x *b = a->f8; N008fef00x *n = b->f0; a->f8 = n; if (b->f0->b2d == 0) b->f0->f4 = a; b->f4 = a->f4; if (a == f18->f4) { f18->f4 = b; b->f0 = a; a->f4 = b; return; } if (a == a->f4->f0) { a->f4->f0 = b; b->f0 = a; a->f4 = b; return; } a->f4->f8 = b; b->f0 = a; a->f4 = b; }
+typedef void *(__thiscall *F008f9ad0a)(void *);
+struct V008f9ad0a { F008f9ad0a s[5]; };
+struct G008f9ad0x { V008f9ad0a *v; };
+typedef void *(__thiscall *F008f9ad0b)(void *, int, int);
+struct V008f9ad0b { F008f9ad0b s[28]; };
+struct R008f9ad0x { V008f9ad0b *v; };
+typedef float *(__thiscall *F008f9ad0c)(void *, int);
+typedef void (__thiscall *F008f9ad0d)(void *);
+struct V008f9ad0x { F008f9ad0d s0; F008f9ad0c s1; F008f9ad0d s2; };
+struct X008f9ad0x { V008f9ad0x *v; };
+extern "C" float f_009d49a8x;
+extern "C" float f_009d3e40x;
+void *FUN_008f9ad0() { G008f9e60x *g = g_008f9e60_ptr; R008f9ad0x *r = (R008f9ad0x *)g->v->s[4](g); X008f9ad0x *x = (X008f9ad0x *)r->v->s[27](r, 0x10, 4); float *p = x->v->s1(x, 0); p[0] = 0.0f; p[1] = 1.0f; p[2] = f_009d49a8x; p[3] = f_009d3e40x; x->v->s2(x); return x; }
+struct C008fef50x { char pad[0x18]; H008fef00x *f18; void FUN_008fef50(N008fef00x *a); };
+void C008fef50x::FUN_008fef50(N008fef00x *a) { N008fef00x *b = a->f0; N008fef00x *n = b->f8; a->f0 = n; if (b->f8->b2d == 0) b->f8->f4 = a; b->f4 = a->f4; if (a == f18->f4) { f18->f4 = b; b->f8 = a; a->f4 = b; return; } if (a == a->f4->f8) { a->f4->f8 = b; b->f8 = a; a->f4 = b; return; } a->f4->f0 = b; b->f8 = a; a->f4 = b; }
