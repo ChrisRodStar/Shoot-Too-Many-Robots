@@ -57,3 +57,22 @@ void C0068ee20::FUN_0068ee20(int *a, int *b) { if (a) *a = f3c; if (b) *b = f38;
 
 struct GRefCountImpl { void AddRef(); };
 void __stdcall FUN_00685770(GRefCountImpl* p) { p->AddRef(); }
+void FUN_00684ca0();
+void FUN_00688e60();
+void FUN_006891e0();
+void FUN_00689f30();
+void FUN_0068c910();
+void FUN_0068cd30();
+void __stdcall FUN_005d4400(void *p);
+struct C00684d90 { void FUN_00684ca0(); void *FUN_00684d90(int flags); };
+void *C00684d90::FUN_00684d90(int flags) { FUN_00684ca0(); if (flags & 1) FUN_005d4400(this); return this; }
+struct C00688ee0 { void FUN_00688e60(); void *FUN_00688ee0(int flags); };
+void *C00688ee0::FUN_00688ee0(int flags) { FUN_00688e60(); if (flags & 1) FUN_005d4400(this); return this; }
+struct C00689510 { void FUN_006891e0(); void *FUN_00689510(int flags); };
+void *C00689510::FUN_00689510(int flags) { FUN_006891e0(); if (flags & 1) FUN_005d4400(this); return this; }
+struct C0068a0a0 { void FUN_00689f30(); void *FUN_0068a0a0(int flags); };
+void *C0068a0a0::FUN_0068a0a0(int flags) { FUN_00689f30(); if (flags & 1) FUN_005d4400(this); return this; }
+struct C0068cb40 { void FUN_0068c910(); void *FUN_0068cb40(int flags); };
+void *C0068cb40::FUN_0068cb40(int flags) { FUN_0068c910(); if (flags & 1) FUN_005d4400(this); return this; }
+struct C0068cd90 { void FUN_0068cd30(); void *FUN_0068cd90(int flags); };
+void *C0068cd90::FUN_0068cd90(int flags) { FUN_0068cd30(); if (flags & 1) FUN_005d4400(this); return this; }

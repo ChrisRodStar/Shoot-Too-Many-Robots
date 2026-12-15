@@ -68,3 +68,5 @@ int C0070e4f0::FUN_0070e4f0(int *out) { unsigned int a = f8; unsigned int b = f4
 bool FUN_0070ebb0(int b, int a) { return a != b && ((unsigned int)(a - b) & 0xffffff) < 0x7fffff; }
 struct C0070eda0 { char pad[0x4]; unsigned int f4; unsigned int f8; unsigned int fc; unsigned int f10; unsigned int f14; unsigned int f18; unsigned int f1c; void FUN_0070eda0(); };
 void C0070eda0::FUN_0070eda0() { f4 = 0x67452301; f8 = 0xefcdab89; fc = 0x98badcfe; f10 = 0x10325476; f14 = 0xc3d2e1f0; f18 = 0; f1c = 0; }
+void FUN_00713380();
+void FUN_007134c0() { FUN_00713380(); }

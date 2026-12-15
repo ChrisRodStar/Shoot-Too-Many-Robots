@@ -46,3 +46,7 @@ C004109e0::C004109e0() { f0 = 0; f1 = 0; f2 = 0; f4 = 0; f6 = 0; }
 
 extern "C" { extern int g_00411140; }
 void FUN_00411140() { --g_00411140; }
+void FUN_004039f0();
+void FUN_00408d60();
+void FUN_00404730() { FUN_004039f0(); }
+void FUN_004092a0() { FUN_00408d60(); }

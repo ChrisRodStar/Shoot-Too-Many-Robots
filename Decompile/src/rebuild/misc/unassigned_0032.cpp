@@ -36,3 +36,17 @@ void C005f4f40::FUN_005f4f40(int* p) { f0 = p[0]; f4 = p[1]; }
 struct C0061e150 { float f0; float f4; float f8; float fc; float f10; float f14; float f18; float f1c; C0061e150(); };
 struct C005ebb40 { char pad[8]; int f8; char pad2[0x20]; C0061e150 f2c; C005ebb40(); };
 C005ebb40::C005ebb40() { f8 = 0; }
+void FUN_005eb540();
+void FUN_005f1b10();
+void FUN_005f59c0();
+void FUN_0060d360();
+void FUN_00821090(void *p);
+void __stdcall FUN_005d4400(void *p);
+struct C005ec0b0 { void FUN_005eb540(); void *FUN_005ec0b0(int flags); };
+void *C005ec0b0::FUN_005ec0b0(int flags) { FUN_005eb540(); if (flags & 1) FUN_005d4400(this); return this; }
+struct C005f1ce0 { void FUN_005f1b10(); void *FUN_005f1ce0(int flags); };
+void *C005f1ce0::FUN_005f1ce0(int flags) { FUN_005f1b10(); if (flags & 1) FUN_005d4400(this); return this; }
+struct C005f3d10 { void FUN_0060d360(); void *FUN_005f3d10(int flags); };
+void *C005f3d10::FUN_005f3d10(int flags) { FUN_0060d360(); if (flags & 1) FUN_00821090(this); return this; }
+struct C005f6170 { void FUN_005f59c0(); void *FUN_005f6170(int flags); };
+void *C005f6170::FUN_005f6170(int flags) { FUN_005f59c0(); if (flags & 1) FUN_005d4400(this); return this; }

@@ -41,3 +41,5 @@ S_00494e10_Elem *FUN_00494e10(S_00494e10_Elem *begin, S_00494e10_Elem *end, S_00
 typedef void (__fastcall* FP00499bc0)(void* self, float a);
 struct C00499bc0 { void* f0; FP00499bc0 f4; void FUN_00499bc0(float a); };
 void C00499bc0::FUN_00499bc0(float a) { f4(f0, a); }
+void FUN_0049a500();
+void FUN_00498ef0() { FUN_0049a500(); }
