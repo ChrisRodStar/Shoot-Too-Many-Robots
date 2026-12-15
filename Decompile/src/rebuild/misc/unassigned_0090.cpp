@@ -83,3 +83,13 @@ struct S008d5c30s { int f0; unsigned char p[0x11c - 4]; int f11c; };
 struct S008d5c30d { unsigned char p[0xc]; int fC; unsigned char p2[0xbc - 0x10]; int fbc; };
 struct C008d5c30 { int FUN_008d47b0(int v); int FUN_008d5950(int v); void FUN_008d5c30(S008d5c30d *dst, S008d5c30s *src); };
 void C008d5c30::FUN_008d5c30(S008d5c30d *dst, S008d5c30s *src) { dst->fC = FUN_008d47b0(src->f0); dst->fbc = FUN_008d5950(src->f11c); }
+struct S008d6460s { int f0; unsigned char p[0x138 - 4]; int f138; };
+struct S008d6460d { unsigned char p[0xc]; int fC; unsigned char p2[0xb4 - 0x10]; int fb4; };
+struct C008d6460 { int FUN_008d41a0(int v); int FUN_008d5950(int v); void FUN_008d6460(S008d6460d *dst, S008d6460s *src); };
+void C008d6460::FUN_008d6460(S008d6460d *dst, S008d6460s *src) { dst->fC = FUN_008d41a0(src->f0); dst->fb4 = FUN_008d5950(src->f138); }
+struct C008d6d40 { float f0; float f4; float f8; float fC; float f10; float f14; float f18; float f1c; float f20; void FUN_008d6d40(float *s); };
+void C008d6d40::FUN_008d6d40(float *s) { f0 = s[0]; f4 = s[1]; f8 = s[2]; fC = s[3]; f10 = s[4]; f14 = s[5]; f18 = s[6]; f1c = s[7]; f20 = s[8]; }
+struct C008d6d80 { float f0; float f4; float f8; float fC; float f10; float f14; float f18; float f1c; float f20; void FUN_008d6d80(float *d); };
+void C008d6d80::FUN_008d6d80(float *d) { d[0] = f0; d[1] = f4; d[2] = f8; d[3] = fC; d[4] = f10; d[5] = f14; d[6] = f18; d[7] = f1c; d[8] = f20; }
+struct T008d6690 { void FUN_008d6690(T008d6690 *a); };
+T008d6690 *__stdcall FUN_008d6770(T008d6690 *a, T008d6690 *end, T008d6690 *b) { T008d6690 *p = a; while (p != end) { b->FUN_008d6690(p); p = (T008d6690 *)((char *)p + 0x74); b = (T008d6690 *)((char *)b + 0x74); } return b; }
