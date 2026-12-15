@@ -1014,6 +1014,24 @@
       "unit": "misc/unassigned_0002.cpp"
     },
     {
+      "address": "0x00428260",
+      "size": 25,
+      "symbol": "?FUN_00428260@@YGXPAUB00428260@@@Z",
+      "source": "src/rebuild/misc/unassigned_0002.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0002.cpp",
+      "relocations": {
+        "?FUN_006f0cc0@@YAXXZ": "0x006f0cc0",
+        "?FUN_006f0ce0@@YAXXZ": "0x006f0ce0"
+      }
+    },
+    {
       "address": "0x004286e0",
       "size": 51,
       "symbol": "?ClientReceiveQuickmatchListName@SomervilleGameApp@@QAEXI@Z",
