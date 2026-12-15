@@ -1,0 +1,13 @@
+/* Rebuilt unit: misc/unassigned_0097.cpp
+ *
+ * One translation unit per inferred original source file. Every function
+ * in this file is byte-verified against the retail image.
+ */
+
+/* TODO(header): create include/rebuild/misc/unassigned_0097.h from RTTI, vtable and
+ * this-offset evidence before adding member functions. Private layouts
+ * are allowed only while the shared header does not exist (Q5 flag). */
+void FUN_009416e0();
+void FUN_00941760() { FUN_009416e0(); }
+void FUN_009354b0();
+void FUN_00935590() { FUN_009354b0(); }

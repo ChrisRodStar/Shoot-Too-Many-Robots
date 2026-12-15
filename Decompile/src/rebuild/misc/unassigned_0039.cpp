@@ -37,3 +37,5 @@ struct C006436a0 { void FUN_00643640(); void *FUN_006436a0(int flags); };
 void *C006436a0::FUN_006436a0(int flags) { FUN_00643640(); if (flags & 1) FUN_005d4400(this); return this; }
 struct C0064aec0 { void FUN_0064ae40(); void *FUN_0064aec0(int flags); };
 void *C0064aec0::FUN_0064aec0(int flags) { FUN_0064ae40(); if (flags & 1) FUN_005d4400(this); return this; }
+void FUN_0064a990();
+void FUN_0064aa00() { FUN_0064a990(); }

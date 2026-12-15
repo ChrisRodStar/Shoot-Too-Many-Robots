@@ -50,3 +50,5 @@ struct C005f3d10 { void FUN_0060d360(); void *FUN_005f3d10(int flags); };
 void *C005f3d10::FUN_005f3d10(int flags) { FUN_0060d360(); if (flags & 1) FUN_00821090(this); return this; }
 struct C005f6170 { void FUN_005f59c0(); void *FUN_005f6170(int flags); };
 void *C005f6170::FUN_005f6170(int flags) { FUN_005f59c0(); if (flags & 1) FUN_005d4400(this); return this; }
+void FUN_005f39d0();
+void FUN_005f3af0() { FUN_005f39d0(); }

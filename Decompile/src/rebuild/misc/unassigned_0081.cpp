@@ -61,3 +61,7 @@ void FUN_008586e0();
 void FUN_008586c0() { FUN_0084fbe0(); }
 void FUN_008586d0() { FUN_0084f820(); }
 void FUN_008587b0() { FUN_008586e0(); }
+void __stdcall FUN_0085b1b0(void *q);
+struct S008561b0 { char pad[0x14]; void *f14; };
+void __stdcall FUN_008561b0(S008561b0 *p) { FUN_0085b1b0(p->f14); }
+

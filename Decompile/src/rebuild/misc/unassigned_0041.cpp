@@ -79,3 +79,5 @@ struct C00660f90 { void FUN_00660b60(); void *FUN_00660f90(int flags); };
 void *C00660f90::FUN_00660f90(int flags) { FUN_00660b60(); if (flags & 1) FUN_005d4400(this); return this; }
 void FUN_00660b60();
 void __stdcall FUN_005d4400(void *p);
+void FUN_0065f9e0();
+void FUN_0065fa50() { FUN_0065f9e0(); }

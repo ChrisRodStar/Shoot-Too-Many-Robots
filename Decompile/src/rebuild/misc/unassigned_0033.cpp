@@ -100,3 +100,5 @@ extern "C" { extern char d_005f7c40[]; }
 int FUN_005f7c40(void *p, void *q, void *r) { return FUN_005f7b20(p, q, r, d_005f7c40); }
 extern "C" { extern char d_005f7c60[]; }
 int FUN_005f7c60(void *p, void *q, void *r) { return FUN_005f7b20(p, q, r, d_005f7c60); }
+void FUN_0060bf10();
+void FUN_005faa60() { FUN_0060bf10(); }

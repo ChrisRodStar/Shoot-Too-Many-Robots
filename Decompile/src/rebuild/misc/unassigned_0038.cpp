@@ -61,5 +61,7 @@ void FUN_00639eb0();
 void FUN_00821090(void *p);
 struct C0063a1a0 { void FUN_00639eb0(); void *FUN_0063a1a0(int flags); };
 void *C0063a1a0::FUN_0063a1a0(int flags) { FUN_00639eb0(); if (flags & 1) FUN_00821090(this); return this; }
-void FUN_00639eb0();
-void FUN_00821090(void *p);
+void FUN_00641060(void *p, int n);
+void FUN_00641380(void *p) { FUN_00641060(p, 0); }
+void FUN_00640ad0();
+void FUN_00640b40() { FUN_00640ad0(); }
