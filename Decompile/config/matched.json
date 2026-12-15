@@ -8023,6 +8023,20 @@
       "unit": "game/robots/RobotBehaviorBlimp.cpp"
     },
     {
+      "address": "0x00520c80",
+      "size": 26,
+      "symbol": "?FUN_00520c80@C00520c80@@QAEXXZ",
+      "source": "src/rebuild/misc/unassigned_0015.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0015.cpp"
+    },
+    {
       "address": "0x00522260",
       "size": 40,
       "symbol": "?FUN_00522260@C00522260@@QAEXXZ",
@@ -9254,6 +9268,34 @@
       "unit": "game/robots/RobotBehaviorSixPack.cpp"
     },
     {
+      "address": "0x00540750",
+      "size": 26,
+      "symbol": "?FUN_00540750@C00540750@@QAEXXZ",
+      "source": "src/rebuild/misc/unassigned_0017.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0017.cpp"
+    },
+    {
+      "address": "0x00540d00",
+      "size": 26,
+      "symbol": "?FUN_00540d00@C00540d00@@QAEXXZ",
+      "source": "src/rebuild/misc/unassigned_0017.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0017.cpp"
+    },
+    {
       "address": "0x00540e00",
       "size": 36,
       "symbol": "?vfunc_35@RobotBehaviorSixPack@@UAE?AUSixPackVec2@@XZ",
@@ -9411,6 +9453,20 @@
       "unit": "game/robots/RobotBehaviorTurret.cpp"
     },
     {
+      "address": "0x00547290",
+      "size": 26,
+      "symbol": "?FUN_00547290@C00547290@@QAEXXZ",
+      "source": "src/rebuild/misc/unassigned_0017.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0017.cpp"
+    },
+    {
       "address": "0x0054a310",
       "size": 25,
       "symbol": "?FUN_0054a310@C0054a310@@QAEXXZ",
@@ -9483,6 +9539,34 @@
         "/IDecompile/include"
       ],
       "unit": "game/robots/RobotBehaviorDriller.cpp"
+    },
+    {
+      "address": "0x0054aef0",
+      "size": 26,
+      "symbol": "?FUN_0054aef0@C0054aef0@@QAEXXZ",
+      "source": "src/rebuild/misc/unassigned_0017.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0017.cpp"
+    },
+    {
+      "address": "0x0054afc0",
+      "size": 26,
+      "symbol": "?FUN_0054afc0@C0054afc0@@QAEXXZ",
+      "source": "src/rebuild/misc/unassigned_0018.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0018.cpp"
     },
     {
       "address": "0x0054e7c0",
