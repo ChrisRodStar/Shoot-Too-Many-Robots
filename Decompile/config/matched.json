@@ -80975,6 +80975,20 @@
       "unit": "misc/unassigned_0088.cpp"
     },
     {
+      "address": "0x008ab9f0",
+      "size": 147,
+      "symbol": "?FUN_008ab9f0@@YAPADH@Z",
+      "source": "src/rebuild/misc/unassigned_0088.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0088.cpp"
+    },
+    {
       "address": "0x008abc60",
       "size": 68,
       "symbol": "?FUN_008abc60@@YAPADH@Z",
@@ -81020,6 +81034,20 @@
       "address": "0x008acf20",
       "size": 62,
       "symbol": "?FUN_008acf20@@YAPADH@Z",
+      "source": "src/rebuild/misc/unassigned_0088.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0088.cpp"
+    },
+    {
+      "address": "0x008ad0f0",
+      "size": 147,
+      "symbol": "?FUN_008ad0f0@@YAPADH@Z",
       "source": "src/rebuild/misc/unassigned_0088.cpp",
       "kind": "function",
       "flags": [
@@ -81916,6 +81944,40 @@
         "/IDecompile/include"
       ],
       "unit": "misc/unassigned_0088.cpp"
+    },
+    {
+      "address": "0x008b2f80",
+      "size": 162,
+      "symbol": "?copyTo@S008b2f80x@@QAEXPAUSA008b2f80x@@PAUSB008b2f80x@@@Z",
+      "source": "src/rebuild/misc/unassigned_0088.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0088.cpp",
+      "relocations": {
+        "?h@SB008b2f80x@@QAEXPAUS008b2f80x@@PAUSA008b2f80x@@@Z": "0x8d4910"
+      }
+    },
+    {
+      "address": "0x008b3030",
+      "size": 162,
+      "symbol": "?go@S008b3030x@@QAEXPAUSA008b3030x@@PAUSB008b3030x@@@Z",
+      "source": "src/rebuild/misc/unassigned_0088.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0088.cpp",
+      "relocations": {
+        "?h@SB008b3030x@@QAEXPAUSA008b3030x@@PAUS008b3030x@@@Z": "0x8d4940"
+      }
     },
     {
       "address": "0x008b30e0",
