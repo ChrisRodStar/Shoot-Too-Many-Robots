@@ -21,3 +21,7 @@ struct C007b39c0 { void FUN_007b3920(); void *FUN_007b39c0(int flags); };
 void *C007b39c0::FUN_007b39c0(int flags) { FUN_007b3920(); if (flags & 1) FUN_00821090(this); return this; }
 void FUN_007ae690();
 void FUN_007ae700() { FUN_007ae690(); }
+struct C007ad710 { void FUN_006ed9f0(); void *FUN_007ad710(); };
+void *C007ad710::FUN_007ad710() { FUN_006ed9f0(); return this; }
+struct C007ae3b0 { void FUN_007ad930(); void *FUN_007ae3b0(); };
+void *C007ae3b0::FUN_007ae3b0() { FUN_007ad930(); return this; }

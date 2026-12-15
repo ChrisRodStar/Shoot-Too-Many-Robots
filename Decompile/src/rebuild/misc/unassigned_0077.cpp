@@ -211,3 +211,6 @@ struct C008308f0 { void FUN_00714b30(); void *FUN_008308f0(); };
 void *C008308f0::FUN_008308f0() { FUN_00714b30(); return this; }
 struct C00831e10 { char pad[0x34]; float *f34; float FUN_00831e10(int i); };
 float C00831e10::FUN_00831e10(int i) { return f34[i]; }
+extern "C" { extern void *pf_00838360; }
+struct C00838360 { void FUN_00838360(); };
+void C00838360::FUN_00838360() { ((void (__stdcall *)(void *))pf_00838360)(this); }

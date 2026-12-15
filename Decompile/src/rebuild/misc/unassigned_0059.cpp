@@ -22,3 +22,5 @@ C00759380::C00759380(int a, int b, int c, int d, int e, int f, unsigned char g) 
 extern "C" { extern char v_00756880[]; }
 struct C00756880 { void FUN_00756880(); };
 void C00756880::FUN_00756880() { *(void **)this = (void *)v_00756880; }
+struct C00756a90 { char pad[0xe8]; float fe8; float FUN_00756a90(); };
+float C00756a90::FUN_00756a90() { return fe8; }

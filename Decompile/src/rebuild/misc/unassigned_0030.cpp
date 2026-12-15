@@ -39,3 +39,6 @@ struct C005de3b0 { void FUN_005ddff0(); void *FUN_005de3b0(int flags); };
 void *C005de3b0::FUN_005de3b0(int flags) { FUN_005ddff0(); if (flags & 1) FUN_005d4400(this); return this; }
 struct C005de7e0 { void FUN_005de480(); void *FUN_005de7e0(int flags); };
 void *C005de7e0::FUN_005de7e0(int flags) { FUN_005de480(); if (flags & 1) FUN_005d4400(this); return this; }
+extern "C" { extern void *pf_005e2710; }
+struct C005e2710 { void FUN_005e2710(); };
+void C005e2710::FUN_005e2710() { ((void (__stdcall *)(void *))pf_005e2710)(this); }

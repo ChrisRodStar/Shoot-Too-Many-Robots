@@ -189,3 +189,5 @@ struct C00703c90 { void FUN_00702a50(); void *FUN_00703c90(int flags); };
 void *C00703c90::FUN_00703c90(int flags) { FUN_00702a50(); if (flags & 1) FUN_00821090(this); return this; }
 struct C00706640 { void FUN_00705cc0(); void *FUN_00706640(int flags); };
 void *C00706640::FUN_00706640(int flags) { FUN_00705cc0(); if (flags & 1) FUN_00821090(this); return this; }
+struct C00703720 { void FUN_006ed200(); void *FUN_00703720(); };
+void *C00703720::FUN_00703720() { FUN_006ed200(); return this; }
