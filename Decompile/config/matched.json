@@ -70104,6 +70104,25 @@
       "unit": "misc/unassigned_0081.cpp"
     },
     {
+      "address": "0x00856440",
+      "size": 79,
+      "symbol": "?FUN_00856440x@@YAHPAX00@Z",
+      "source": "src/rebuild/misc/unassigned_0081.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0081.cpp",
+      "relocations": {
+        "?FUN_00866930x@@YAHPAX00@Z": "0x00866930",
+        "?FUN_00852660x@@YAHPAXHH@Z": "0x00852660",
+        "?FUN_00847160x@@YAXHHHPAXH@Z": "0x00847160"
+      }
+    },
+    {
       "address": "0x00856b70",
       "size": 34,
       "symbol": "?FUN_00856b70@@YAHPAUS00856b70@@@Z",
