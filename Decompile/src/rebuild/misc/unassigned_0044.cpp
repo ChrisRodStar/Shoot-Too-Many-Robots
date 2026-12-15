@@ -48,3 +48,9 @@ C006862d0::C006862d0() { f8 = 0; fc = 0; sub.SetIdentity(); f0 = 0; f1 = 2; f4 =
 
 struct C00686b40 { unsigned char f0; char pad[7]; int f8; int fc; GMatrix2D sub; void FUN_00686300(void *a); C00686b40(void *a); };
 C00686b40::C00686b40(void *a) { f8 = 0; fc = 0; sub.SetIdentity(); f0 = 0; FUN_00686300(a); }
+
+struct C0068ddb0 { int f0; int f4; unsigned short f8; unsigned short fa; C0068ddb0(unsigned short v); };
+C0068ddb0::C0068ddb0(unsigned short v) { f0 = 0; f4 = 0; f8 = 0; fa = v; }
+
+struct C0068ee20 { char pad[0x38]; int f38; int f3c; void FUN_0068ee20(int *a, int *b); };
+void C0068ee20::FUN_0068ee20(int *a, int *b) { if (a) *a = f3c; if (b) *b = f38; }

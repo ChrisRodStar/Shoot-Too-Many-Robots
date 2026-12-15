@@ -99,5 +99,15 @@ void __stdcall FUN_0067d5d0(A0067d440 *a, void *b) { M0067d440 *t = a->f10->f34;
 extern "C" { extern char d_009fb988[]; }
 void __stdcall FUN_0067d620(A0067d440 *a, void *b) { M0067d440 *t = a->f10->f34; if (t) { TX0067d440 *tg = (TX0067d440 *)t->vf02(); tg->vf06(a, b); } else { void *p = a->f314 ? a->f314 : (void *)((char *)a + 0x28); FUN_005eb5a0(p, d_009fb988); } }
 
+struct H0067caf0 { char pad[0x30]; TX0067d440 *f30; };
+struct A0067caf0 { char pad[0x10]; H0067caf0 *f10; char pad14[0x314 - 0x14]; void *f314; };
+extern "C" { extern char d_009fb68c[]; }
+void __stdcall FUN_0067caf0(A0067caf0 *a, void *b) { TX0067d440 *t = a->f10->f30; if (t) t->vf07(a, b); else { void *p = a->f314 ? a->f314 : (void *)((char *)a + 0x28); FUN_005eb5a0(p, d_009fb68c); } }
+
+struct Y00680240 { char pad[4]; int f4; };
+struct X00680240 { Y00680240 *f0; int f4; };
+struct C00680240 { X00680240 *f0; int f4; bool FUN_00680240(C00680240 *o); };
+bool C00680240::FUN_00680240(C00680240 *o) { if (f0 && f0->f0 && f4 <= f0->f0->f4) { } else if (!o->f0 || !o->f0->f0 || o->f4 > o->f0->f0->f4) return true; return f0 == o->f0 && f4 == o->f4; }
+
 
 
