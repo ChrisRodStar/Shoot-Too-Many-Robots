@@ -45,3 +45,32 @@ struct C006f1700 { char pad[0x688]; int f; void FUN_006f1700(int v); };
 void C006f1700::FUN_006f1700(int v) { f = v; }
 struct C006f62e0 { char pad[0x458]; int f; void FUN_006f62e0(int v); };
 void C006f62e0::FUN_006f62e0(int v) { f = v; }
+
+struct C006f1720 { char pad[0x14]; int f14[256]; bool FUN_006f1720(unsigned char i); };
+bool C006f1720::FUN_006f1720(unsigned char i) { return f14[i] != 0; }
+struct C006f17b0 { char pad[0x440]; int f440; int f444; void FUN_006f17b0(int a, int b); };
+void C006f17b0::FUN_006f17b0(int a, int b) { f440 = a; f444 = b; }
+extern "C" { extern int g_006f3a90; }
+void FUN_006f3a90(int v) { g_006f3a90 = v; }
+extern "C" { extern int (__stdcall *g_006f3bb0_fp)(void *); }
+struct C006f3bb0 { void FUN_006f3bb0(); };
+void C006f3bb0::FUN_006f3bb0() { g_006f3bb0_fp(this); }
+
+extern "C" { extern int (__stdcall *g_006f3bc0_fp)(void *); extern int (__stdcall *g_006f3bd0_fp)(void *); extern int (__stdcall *g_006f3bf0_fp)(void *); extern int (*g_006f3d70_fp)(void *); extern int (*g_006f3d80_fp)(void *, void *); extern int (__stdcall *g_006f3da0_fp)(void *); }
+struct C006f3bc0 { void FUN_006f3bc0(); };
+void C006f3bc0::FUN_006f3bc0() { g_006f3bc0_fp(this); }
+struct C006f3bd0 { void FUN_006f3bd0(); };
+void C006f3bd0::FUN_006f3bd0() { g_006f3bd0_fp(this); }
+struct C006f3bf0 { C006f3bf0 *FUN_006f3bf0(); };
+C006f3bf0 *C006f3bf0::FUN_006f3bf0() { g_006f3bf0_fp(this); return this; }
+int FUN_006f3d70(void *a) { int r = g_006f3d70_fp(a); return r; }
+int FUN_006f3d80(void *a, void *b) { int r = g_006f3d80_fp(a, b); return r; }
+int FUN_006f3da0(void *a) { return g_006f3da0_fp(a); }
+struct C006f58e0 { char pad[0x10]; short f10; void FUN_006f58e0(short v); };
+void C006f58e0::FUN_006f58e0(short v) { f10 = v; }
+struct C006f58f0 { char pad[0x10]; short f10; short FUN_006f58f0(); };
+short C006f58f0::FUN_006f58f0() { return f10; }
+struct C006f5b20 { char pad[0x560]; unsigned char f560; void FUN_006f5b20(unsigned char v); };
+void C006f5b20::FUN_006f5b20(unsigned char v) { f560 = v; }
+struct C006f5a00 { char pad[0xe]; short f0e; short FUN_006f5a00(); };
+short C006f5a00::FUN_006f5a00() { return f0e; }
