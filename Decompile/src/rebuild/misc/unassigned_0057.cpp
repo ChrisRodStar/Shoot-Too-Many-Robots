@@ -8,3 +8,15 @@ struct S_0073e4f0 { unsigned char p[44]; int v; int get(); };
 int S_0073e4f0::get() { return v; }
 void FUN_007414d0() {}
 void FUN_00742120() {}
+
+struct C0073a1a0 { char pad[0x60]; unsigned short f60; void FUN_0073a1a0(unsigned short *o); };
+void C0073a1a0::FUN_0073a1a0(unsigned short *o) { unsigned short v = f60; *o = v; }
+
+extern "C" int (*_g_009cc420_fp)(double x);
+bool FUN_0073d500(float f) { return (_g_009cc420_fp((double)f) & 0x207) == 0; }
+
+extern "C" int *_g_00af2418;
+int FUN_0073a580(int a, unsigned char *b) { *b = 0; return ((int *)((int *)_g_00af2418)[0x90 / 4])[0xe0 / 4]; }
+int FUN_0073a5a0(int a, unsigned char *b) { *b = 0; return ((int *)((int *)_g_00af2418)[0x90 / 4])[0xe4 / 4]; }
+int FUN_0073a5c0(int a, unsigned char *b) { *b = 0; return ((int *)((int *)_g_00af2418)[0x90 / 4])[0xe8 / 4]; }
+int FUN_0073a5e0(int a, unsigned char *b) { *b = 0; return ((int *)((int *)_g_00af2418)[0x90 / 4])[0xec / 4]; }

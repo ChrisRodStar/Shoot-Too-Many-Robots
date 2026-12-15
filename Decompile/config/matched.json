@@ -26141,6 +26141,91 @@
       }
     },
     {
+      "address": "0x0073a580",
+      "size": 26,
+      "symbol": "?FUN_0073a580@@YAHHPAE@Z",
+      "source": "src/rebuild/misc/unassigned_0057.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0057.cpp",
+      "relocations": {
+        "_g_00af2418": "0x00af2418"
+      }
+    },
+    {
+      "address": "0x0073a5a0",
+      "size": 26,
+      "symbol": "?FUN_0073a5a0@@YAHHPAE@Z",
+      "source": "src/rebuild/misc/unassigned_0057.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0057.cpp",
+      "relocations": {
+        "_g_00af2418": "0x00af2418"
+      }
+    },
+    {
+      "address": "0x0073a5c0",
+      "size": 26,
+      "symbol": "?FUN_0073a5c0@@YAHHPAE@Z",
+      "source": "src/rebuild/misc/unassigned_0057.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0057.cpp",
+      "relocations": {
+        "_g_00af2418": "0x00af2418"
+      }
+    },
+    {
+      "address": "0x0073a5e0",
+      "size": 26,
+      "symbol": "?FUN_0073a5e0@@YAHHPAE@Z",
+      "source": "src/rebuild/misc/unassigned_0057.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0057.cpp",
+      "relocations": {
+        "_g_00af2418": "0x00af2418"
+      }
+    },
+    {
+      "address": "0x0073d500",
+      "size": 30,
+      "symbol": "?FUN_0073d500@@YA_NM@Z",
+      "source": "src/rebuild/misc/unassigned_0057.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0057.cpp",
+      "relocations": {
+        "_g_009cc420_fp": "0x009cc420"
+      }
+    },
+    {
       "address": "0x0073d7a0",
       "size": 21,
       "symbol": "?vfunc_01@NxBoxShapeDesc@@UAEXXZ",

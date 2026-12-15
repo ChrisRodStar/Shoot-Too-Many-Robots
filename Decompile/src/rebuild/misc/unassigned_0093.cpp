@@ -52,3 +52,8 @@ extern "C" { extern void (*g_008fed80_fp)(int, int); }
 void __stdcall FUN_008fed80(int a, int b) { g_008fed80_fp(a, b); }
 struct C008fe6f0 { int f0; int f4; int f8; int fc; int f10; int f14; int f18; C008fe6f0(); };
 C008fe6f0::C008fe6f0() { f8 = -1; fc = -1; f0 = 0xa4a054; f14 = 0; f10 = 0; f18 = 0; }
+
+extern "C" float _d_008fb650;
+struct Elem008fb650 { int a; float b; int c; };
+struct C008fb650 { char pad[0x44]; Elem008fb650 *f44; float FUN_008fb650(int i); };
+float C008fb650::FUN_008fb650(int i) { if (i == -1) return _d_008fb650; return f44[i].b; }
