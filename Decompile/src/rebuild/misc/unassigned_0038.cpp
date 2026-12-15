@@ -132,3 +132,8 @@ struct V0063f9f0 {
 struct M0063f9f0 { char pad[0xc]; V0063f9f0 *fC; };
 struct C0063f9f0 { char pad[0x48]; M0063f9f0 *f48; char pad2[0x48]; int f94; int f98; void FUN_0063f9f0(); };
 void C0063f9f0::FUN_0063f9f0() { if (--f98 == 0) { f48->fC->v38(); f94 = 0; } }
+#include <string.h>
+struct C00637d30 { int f0; void *f4; unsigned char f8; char pad[3]; const char *fC; int f10; C00637d30 *FUN_00637d30(const char *s); };
+C00637d30 *C00637d30::FUN_00637d30(const char *s) { f4 = 0; f8 = 0; f0 = 0x9f5620; fC = s; f10 = s ? strlen(s) : 0; return this; }
+struct C00637d70 { int f0; void *f4; unsigned char f8; char pad[3]; const char *fC; int f10; C00637d70 *FUN_00637d70(void *p, const char *s); };
+C00637d70 *C00637d70::FUN_00637d70(void *p, const char *s) { f4 = p; f8 = 0; f0 = 0x9f5620; fC = s; f10 = s ? strlen(s) : 0; return this; }
