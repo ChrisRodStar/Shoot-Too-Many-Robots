@@ -202,3 +202,5 @@ struct T005e4bc0 { V005e4bc0 *f0; };
 struct C005e4bc0 { char pad[4]; T005e4bc0 *f4; char pad2[0x10]; int f18; void FUN_005e4bc0(int a, int b, int c); };
 void C005e4bc0::FUN_005e4bc0(int a, int b, int c) { f18 -= b; f4->f0->v2(a, b, c); }
 __int64 __stdcall FUN_005e5220(int a, int b, int c) { return -1; }
+struct C005eb6f0 { virtual void pad0(); virtual void pad1(); virtual void pad2(); virtual void pad3(); virtual void pad4(); virtual void pad5(); virtual void pad6(); virtual void pad7(); virtual void pad8(); virtual void pad9(); virtual void pad10(); virtual void pad11(); virtual void pad12(); virtual void pad13(); virtual void pad14(); virtual void pad15(); virtual void pad16(); virtual void pad17(); virtual char *v18(); void *FUN_005eb6f0(); };
+void *C005eb6f0::FUN_005eb6f0() { char *r = v18(); *(unsigned int *)(r + 0xab4) |= 0x400; return r + 0xab4; }
