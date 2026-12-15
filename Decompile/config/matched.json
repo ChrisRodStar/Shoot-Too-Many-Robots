@@ -24422,6 +24422,20 @@
       "unit": "misc/unassigned_0031.cpp"
     },
     {
+      "address": "0x005eb010",
+      "size": 16,
+      "symbol": "?FUN_005eb010@C005eb010@@QAEPAXXZ",
+      "source": "src/rebuild/misc/unassigned_0031.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0031.cpp"
+    },
+    {
       "address": "0x005eb070",
       "size": 7,
       "symbol": "?FUN_005eb070@C005eb070@@QAEHXZ",

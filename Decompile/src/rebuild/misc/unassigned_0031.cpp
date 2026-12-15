@@ -209,3 +209,6 @@ void C005e8b90::FUN_005e8b90() { unsigned char t = f0; if (t != 8 && t >= 5 && t
 void FUN_005fcbc0(void *a, void *b, int c);
 struct C005e8010 { char pad[0x18]; void *f18; void FUN_005e8010(int a, int b, int c); };
 void C005e8010::FUN_005e8010(int a, int b, int c) { FUN_005fcbc0(f18, (void *)0x9f2570, a); }
+struct V005eb010 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void *v4(); virtual void pad5(); virtual void pad6(); virtual void pad7(); virtual void pad8(); virtual void pad9(); virtual void pad10(); virtual void pad11(); virtual void pad12(); virtual void pad13(); virtual void pad14(); virtual void pad15(); virtual void pad16(); virtual void pad17(); virtual void pad18(); virtual void pad19(); virtual V005eb010 *v20(); };
+struct C005eb010 : V005eb010 { void *FUN_005eb010(); };
+void *C005eb010::FUN_005eb010() { return v20()->v4(); }
