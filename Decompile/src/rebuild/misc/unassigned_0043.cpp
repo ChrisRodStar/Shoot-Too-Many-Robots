@@ -120,3 +120,7 @@ struct C0067f930 { void FUN_0067f010(); void *FUN_0067f930(int flags); };
 void *C0067f930::FUN_0067f930(int flags) { FUN_0067f010(); if (flags & 1) FUN_005d4400(this); return this; }
 struct C00681e20 { void FUN_00681170(); void *FUN_00681e20(int flags); };
 void *C00681e20::FUN_00681e20(int flags) { FUN_00681170(); if (flags & 1) FUN_005d4400(this); return this; }
+void __stdcall FUN_0062ff40(void *p, int n);
+void __stdcall FUN_0067bf50(void *p) { FUN_0062ff40(p, 3); }
+void __stdcall FUN_006318a0(void *p, int n);
+void __stdcall FUN_0067bf60(void *p) { FUN_006318a0(p, 3); }

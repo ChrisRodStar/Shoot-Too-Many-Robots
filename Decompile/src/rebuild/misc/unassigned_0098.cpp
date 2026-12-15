@@ -113,3 +113,18 @@ int FUN_009487f0(char *s) { int i = 0; while (i < 8) { unsigned char c = (unsign
 void FUN_0094ebc0(void *q, void *f);
 struct S0094c4e0 { char pad[0xc]; void *fc; };
 void FUN_0094c4e0(S0094c4e0 *p, void *q) { FUN_0094ebc0(q, p->fc); }
+void FUN_0094edf0(void *q, void *f);
+struct S0094c520 { char pad[0xc]; void *fc; };
+void FUN_0094c520(S0094c520 *p, void *q) { FUN_0094edf0(q, p->fc); }
+void FUN_0094f370(void *q, void *f);
+struct S0094c570 { char pad[0xc]; void *fc; };
+void FUN_0094c570(S0094c570 *p, void *q) { FUN_0094f370(q, p->fc); }
+void FUN_0084c900(void *q, void *f);
+struct S0094c5b0 { char pad[0xc]; void *fc; };
+void FUN_0094c5b0(S0094c5b0 *p, void *q) { FUN_0084c900(q, p->fc); }
+void FUN_00950a80(void *q, void *f);
+struct S0094c610 { char pad[0xc]; void *fc; };
+void FUN_0094c610(S0094c610 *p, void *q) { FUN_00950a80(q, p->fc); }
+void FUN_00949700(void *q, void *f);
+struct S0094c650 { char pad[0xc]; void *fc; };
+void FUN_0094c650(S0094c650 *p, void *q) { FUN_00949700(q, p->fc); }

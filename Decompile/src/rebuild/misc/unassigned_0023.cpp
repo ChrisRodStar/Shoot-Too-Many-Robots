@@ -41,3 +41,6 @@ struct C0059d780 { char pad[0x5c]; unsigned short f5c; void FUN_0059d780(unsigne
 void C0059d780::FUN_0059d780(unsigned short* o) { *o = f5c; }
 struct C0059d880 { char pad[0x60]; unsigned short f60; void FUN_0059d880(unsigned short* o); };
 void C0059d880::FUN_0059d880(unsigned short* o) { *o = f60; }
+extern "C" { extern char v_005a1970[]; }
+struct C005a1970 { void FUN_005c5f60(); void *FUN_005a1970(); };
+void *C005a1970::FUN_005a1970() { FUN_005c5f60(); *(void **)this = (void *)v_005a1970; return this; }

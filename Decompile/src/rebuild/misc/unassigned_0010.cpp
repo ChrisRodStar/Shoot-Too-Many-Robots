@@ -37,3 +37,5 @@ void C004ef760::FUN_004ef760(float* o) { o[0] = f38; o[1] = f3c; o[2] = f40; }
 extern "C" { extern unsigned short _g_00adca2c; }
 struct C004ec700 { char pad[0x14]; unsigned char f14; char pad2[0x13]; unsigned char f28; char pad3[7]; unsigned char f30; unsigned char FUN_004ec700(unsigned short v); };
 unsigned char C004ec700::FUN_004ec700(unsigned short v) { if (_g_00adc9b4 == v) return f14; if (_g_00adca2c == v) return f30; if (_g_00adc9f8 == v) return f28; return 1; }
+void __stdcall FUN_004dfd00(void *p, int n);
+void __stdcall FUN_004e01a0(void *p) { FUN_004dfd00(p, 0); }

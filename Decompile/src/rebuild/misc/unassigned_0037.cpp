@@ -70,3 +70,7 @@ struct C00637640 { void FUN_00637050(); void *FUN_00637640(int flags); };
 void *C00637640::FUN_00637640(int flags) { FUN_00637050(); if (flags & 1) FUN_005d4400(this); return this; }
 void __stdcall FUN_006a37b0(void *p, int n);
 void __stdcall FUN_00631880(void *p) { FUN_006a37b0(p, 6); }
+void __stdcall FUN_0062ff40(void *p, int n);
+void __stdcall FUN_00631890(void *p) { FUN_0062ff40(p, 6); }
+void __stdcall FUN_006318a0(void *p, int n);
+void __stdcall FUN_00631b00(void *p) { FUN_006318a0(p, 6); }
