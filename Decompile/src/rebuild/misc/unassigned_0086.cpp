@@ -167,3 +167,5 @@ int FUN_0088b7e0x(S0088b7e0x *a) { if (!a) return 0; if (a->f8 == 0) { a->f8 = F
 void __cdecl FUN_0083de2cx(void *a, int b, int c);
 struct S0088bbe0x { unsigned int f0; unsigned int f4; unsigned int f8; unsigned int f0c; };
 int FUN_0088bbe0x(S0088bbe0x *a) { FUN_0083de2cx(a, 0, 0x5c); a->f0 = 0x67452301; a->f4 = 0xefcdab89; a->f8 = 0x98badcfe; a->f0c = 0x10325476; return 1; }
+struct S00896790x { unsigned char p[0xc]; int f0c; unsigned char p2[4]; int f14; unsigned char p3[8]; void *f20; };
+int FUN_00896790x(S00896790x *a) { if (!a) return 0; FUN_008459e0x(a->f20); a->f20 = 0; a->f0c = 0; a->f14 = 0; return 1; }
