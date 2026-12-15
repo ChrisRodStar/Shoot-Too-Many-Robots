@@ -261,3 +261,26 @@ struct SB008b3c50x { int f0; };
 struct S008b3c50x { char _p0[0x98]; float f98; float f9c; float fa0; float fa4; float fa8; int fac; int fb0; void f(SA008b3c50x *a, SB008b3c50x *b); void copyFrom(SA008b3c50x *a, SB008b3c50x *b); };
 void S008b3c50x::f(SA008b3c50x *a, SB008b3c50x *b) { f98 = a->f74; f9c = a->f78; fa0 = a->f7c; fa4 = a->f80; fa8 = a->f84; fb0 = a->f88; copyFrom(a, b); }
 int FUN_008a6090(int a) { int r = 8; switch (a) { case 52: r = 9; break; case 46: r = 2; break; case 54: r = 6; break; case 55: r = 8; break; case 56: r = 5; break; case 57: r = 4; break; case 58: r = 0; break; case 63: r = 1; break; case 65: r = 3; break; case 67: r = 7; break; } return r; }
+struct SA008b1840x { float f0; float f4; float f8; float fc; float f10; float f14; float f18; float f1c; int f20; int f24; int f28; };
+struct S008b1840x; struct SB008b1840x { void g(S008b1840x *a, SA008b1840x *b); };
+struct S008b1840x { int f0; int f4; int f8; int fc; float f10; float f14; float f18; float f1c; float f20; int f24; int f28; float f2c; float f30; float f34; int f38; void f(SA008b1840x *a, SB008b1840x *b); };
+void S008b1840x::f(SA008b1840x *a, SB008b1840x *b) { f10 = a->f0; f14 = a->f4; f18 = a->f8; f1c = a->fc; f20 = a->f10; f24 = a->f24; f28 = a->f28; f2c = a->f14; f30 = a->f18; f34 = a->f1c; f38 = a->f20; b->g(this, a); }
+struct SA008b18a0x { float f0; float f4; float f8; float fc; float f10; float f14; float f18; float f1c; int f20; int f24; int f28; };
+struct S008b18a0x; struct SB008b18a0x { void g(SA008b18a0x *a, S008b18a0x *b); };
+struct S008b18a0x { int f0; int f4; int f8; int fc; float f10; float f14; float f18; float f1c; float f20; int f24; int f28; float f2c; float f30; float f34; int f38; void copyTo(SA008b18a0x *a, SB008b18a0x *b); };
+void S008b18a0x::copyTo(SA008b18a0x *a, SB008b18a0x *b) { a->f0 = f10; a->f4 = f14; a->f8 = f18; a->fc = f1c; a->f10 = f20; a->f24 = f24; a->f28 = f28; a->f14 = f2c; a->f18 = f30; a->f1c = f34; a->f20 = f38; b->g(a, this); }
+struct SA008b2ca0x { char _p0[0x70]; float f70; float f74; float f78; unsigned short f7c; unsigned short f7e; int f80; };
+struct S008b2ca0x; struct SB008b2ca0x { void g(SA008b2ca0x *a, S008b2ca0x *b); };
+struct S008b2ca0x { char _p0[0x74]; float f74; float f78; float f7c; unsigned short f80; unsigned short f82; int f84; void copyTo(SA008b2ca0x *a, SB008b2ca0x *b); void copyFrom(SA008b2ca0x *a, SB008b2ca0x *b); };
+void S008b2ca0x::copyTo(SA008b2ca0x *a, SB008b2ca0x *b) { copyFrom(a, b); a->f70 = f74; a->f74 = f78; a->f78 = f7c; a->f7c = f80; a->f7e = f82; a->f80 = f84; b->g(a, this); }
+struct SA008b3ca0x { char _p0[0x74]; float f74; float f78; float f7c; float f80; float f84; int f88; };
+struct SB008b3ca0x { int f0; };
+struct S008b3ca0x { char _p0[0x98]; float f98; float f9c; float fa0; float fa4; float fa8; int fac; int fb0; void copyTo(SA008b3ca0x *a, SB008b3ca0x *b); void copyFrom(SA008b3ca0x *a, SB008b3ca0x *b); };
+void S008b3ca0x::copyTo(SA008b3ca0x *a, SB008b3ca0x *b) { copyFrom(a, b); a->f74 = f98; a->f78 = f9c; a->f7c = fa0; a->f80 = fa4; a->f84 = fa8; a->f88 = fb0; }
+struct SA008b2c40x { char _p0[0x70]; float f70; float f74; float f78; unsigned short f7c; unsigned short f7e; int f80; };
+struct S008b2c40x; struct SB008b2c40x { void g(S008b2c40x *a, SA008b2c40x *b); };
+struct S008b2c40x { char _p0[0x74]; float f74; float f78; float f7c; unsigned short f80; unsigned short f82; int f84; void f(SA008b2c40x *a, SB008b2c40x *b); void copyFrom(SA008b2c40x *a, SB008b2c40x *b); };
+void S008b2c40x::f(SA008b2c40x *a, SB008b2c40x *b) { f74 = a->f70; f78 = a->f74; f7c = a->f78; f80 = a->f7c; f82 = a->f7e; f84 = a->f80; b->g(this, a); copyFrom(a, b); }
+struct SA008b1580x { bool g2(int a, void *b); void g3(void *a, char *b, int c); void g5(); };
+struct S008b1580x { int f0; int f4; int f8; void go(SA008b1580x *a, void *b); };
+void S008b1580x::go(SA008b1580x *a, void *b) { if (a->g2(0x16, b)) { a->g3(this, (char *)0x00a44f1c, 0); a->g3(&f4, (char *)0x00a44f14, 0); a->g3(&f8, (char *)0x00a44f08, 0); a->g5(); } }
