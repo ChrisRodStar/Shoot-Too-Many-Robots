@@ -85,3 +85,7 @@ struct S00760aa0x { virtual void *v0(); virtual void *v1(); virtual void *v2(); 
 void S00760aa0x::test() { if (vf()) vg(); }
 struct S0075be10x { int a[5]; };
 void FUN_0075be10x(S0075be10x *dst, S0075be10x *dstEnd, S0075be10x *src) { while (dst != dstEnd) { *dst = *src; ++dst; } }
+void FUN_00820e60y(void *a);
+struct E00767020x { unsigned char p[4]; void *f4; unsigned char p2[0x10]; };
+struct S00767020x { E00767020x *f0; E00767020x *f4; void destroy(); };
+void S00767020x::destroy() { E00767020x *b = f0; E00767020x *e = f4; while (b != e) { if (b->f4) FUN_00820e60y(b->f4); ++b; } if (f0) FUN_00820e60y(f0); }
