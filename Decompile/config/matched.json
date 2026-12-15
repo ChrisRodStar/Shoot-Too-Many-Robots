@@ -41269,6 +41269,20 @@
       }
     },
     {
+      "address": "0x0075be10",
+      "size": 54,
+      "symbol": "?FUN_0075be10x@@YAXPAUS0075be10x@@00@Z",
+      "source": "src/rebuild/misc/unassigned_0060.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0060.cpp"
+    },
+    {
       "address": "0x0075cdd0",
       "size": 30,
       "symbol": "?vfunc_02@Mesh@@UAEPAXI@Z",
