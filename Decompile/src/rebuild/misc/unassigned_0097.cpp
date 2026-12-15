@@ -33,3 +33,7 @@ void *FUN_009403f0x(void *a) { struct T009403f0x *p = (struct T009403f0x *)g0094
 int __cdecl FUN_0091d2b0x(void *a, int b, int c);
 struct S0093d770x { unsigned char p[0x1c0]; int f1c0; };
 void FUN_0093d770x(S0093d770x *a, int b) { if (FUN_0091d2b0x(a, 0, b)) a->f1c0 = 1; }
+void __cdecl FUN_009404b0x(void *a, void *b, int c);
+extern void (__cdecl *g00940530x)(void *);
+struct S00940530x { unsigned char p[4]; void *f4; unsigned char p2[4]; unsigned int f0c; };
+void FUN_00940530x(S00940530x *a, int v) { if (a) { if (a->f0c > 0) { do { FUN_009404b0x(a, a->f4, v); } while (a->f0c > 0); } g00940530x(a); } }
