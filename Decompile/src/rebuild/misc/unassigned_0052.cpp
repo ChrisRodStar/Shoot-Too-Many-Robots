@@ -162,3 +162,11 @@ void S_00703600::FUN_00703600(void *dest) {
     ((int *)dest)[3] = e.d;
     ((int *)dest)[4] = e.e;
 }
+struct C00702210 { char pad[0x5d4]; int f; void FUN_00702210(int v); };
+void C00702210::FUN_00702210(int v) { f = v; }
+struct C00702220 { char pad[0x5d8]; int f; void FUN_00702220(int v); };
+void C00702220::FUN_00702220(int v) { f = v; }
+struct C00702230 { char pad[0x5dc]; int f; void FUN_00702230(int v); };
+void C00702230::FUN_00702230(int v) { f = v; }
+struct C00706770 { char pad[0x20b0]; int f; void FUN_00706770(int v); };
+void C00706770::FUN_00706770(int v) { f = v; }

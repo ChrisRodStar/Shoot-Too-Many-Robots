@@ -107,3 +107,6 @@ void FUN_00947010(int _a, S00947010 *p) { if (!p) return; if (p->f44) { g_009470
 struct S009468b0 { void *f0; };
 struct T009468b0 { char pad[0x8]; int f8; int fc; };
 int FUN_009468b0(S009468b0 *a, int *b) { T009468b0 *t = (T009468b0 *)a->f0; if (!t) return 0; int r = t->f8; *b = t->fc; a->f0 = *(void **)a->f0; return r; }
+
+extern "C" { extern unsigned char d_009487f0[]; }
+int FUN_009487f0(char *s) { int i = 0; while (i < 8) { unsigned char c = (unsigned char)s[i]; if (c != d_009487f0[c]) return 0; i++; } return 1; }

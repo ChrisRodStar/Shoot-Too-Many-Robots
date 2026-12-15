@@ -21,3 +21,7 @@ struct SDD_00626c60 { virtual ~SDD_00626c60(); };
 SDD_00626c60::~SDD_00626c60() {}
 struct SDD_00627ba0 { virtual ~SDD_00627ba0(); };
 SDD_00627ba0::~SDD_00627ba0() {}
+struct C00634510 { char pad[0x960]; int f; void FUN_00634510(int v); };
+void C00634510::FUN_00634510(int v) { f = v; }
+struct C00634550 { char pad[0x9f8]; int f; void FUN_00634550(int v); };
+void C00634550::FUN_00634550(int v) { f = v; }

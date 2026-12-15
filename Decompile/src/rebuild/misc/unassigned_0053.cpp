@@ -27,3 +27,5 @@ void S_00715400::set(int x) { v = x; }
 
 struct R_0070e7e0 { R_0070e7e0 *get(); };
 R_0070e7e0 *R_0070e7e0::get() { return this; }
+struct C0070dfc0 { char pad[0x9c8]; int f; void FUN_0070dfc0(); };
+void C0070dfc0::FUN_0070dfc0() { f = 4294967295; }

@@ -41,3 +41,7 @@ extern "C" { extern void (*g_006f3d50_fp)(); }
 void FUN_006f3d50() { g_006f3d50_fp(); }
 extern "C" { extern void (*g_006f3d60_fp)(); }
 void FUN_006f3d60() { g_006f3d60_fp(); }
+struct C006f1700 { char pad[0x688]; int f; void FUN_006f1700(int v); };
+void C006f1700::FUN_006f1700(int v) { f = v; }
+struct C006f62e0 { char pad[0x458]; int f; void FUN_006f62e0(int v); };
+void C006f62e0::FUN_006f62e0(int v) { f = v; }

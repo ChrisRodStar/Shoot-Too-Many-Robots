@@ -47,3 +47,10 @@ int FUN_009613f0(S009613f0 *a, S009613f0 *b) { int d = a->f8 - b->f8; if (!d) re
 extern "C" { extern char d_00963740[]; extern char d_00963770[]; }
 int FUN_00963740(int a) { return a == 0x301 ? (int)d_00963740 : 0; }
 int FUN_00963770(int a) { return a == 0x300 ? (int)d_00963770 : 0; }
+
+struct S00969c30 { char pad[0x4]; int f4; };
+int FUN_00969c30(S00969c30 *p, int v) { p->f4 = v; return 1; }
+
+extern "C" { extern char d_00969620[]; }
+struct S00969620 { char pad[0x4]; int f4; };
+int FUN_00969620(S00969620 *p) { return p ? p->f4 : (int)d_00969620; }
