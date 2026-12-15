@@ -41402,6 +41402,26 @@
       }
     },
     {
+      "address": "0x00760350",
+      "size": 50,
+      "symbol": "?FUN_00760350x@@YAXXZ",
+      "source": "src/rebuild/misc/unassigned_0060.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0060.cpp",
+      "relocations": {
+        "?FUN_00760170@G00760350x@@QAEXXZ": "0x00760170",
+        "?FUN_0075fea0@G00760350x@@QAEXXZ": "0x0075fea0",
+        "?FUN_00821090x@@YAXPAX@Z": "0x00821090",
+        "?_g_00b03d00x@@3PAUG00760350x@@A": "0x00b03d00"
+      }
+    },
+    {
       "address": "0x00760ac0",
       "size": 3,
       "symbol": "?vfunc_15@RoomBossCoordinator@@UAE_NXZ",

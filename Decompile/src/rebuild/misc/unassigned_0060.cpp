@@ -63,3 +63,7 @@ struct G00760c40x { void FUN_005a7ca0(void *a, void *b, void *c); };
 extern G00760c40x *_g_00af298c;
 struct C00760c40x { unsigned char p[0x38]; int f38; void FUN_00760c40(C00760c40x *arg); };
 void C00760c40x::FUN_00760c40(C00760c40x *arg) { ((S00760c40x *)((char *)arg + 0x28))->FUN_008225d0((char *)this + 0x28); if (arg->f38) _g_00af298c->FUN_005a7ca0((char *)arg + 0x28, arg, (void *)0x760aa0); }
+struct G00760350x { void FUN_00760170(); void FUN_0075fea0(); };
+extern G00760350x *_g_00b03d00x;
+void __cdecl FUN_00821090x(void *a);
+void FUN_00760350x() { _g_00b03d00x->FUN_00760170(); G00760350x *p = _g_00b03d00x; _g_00b03d00x = 0; if (p) { p->FUN_0075fea0(); FUN_00821090x(p); } }
