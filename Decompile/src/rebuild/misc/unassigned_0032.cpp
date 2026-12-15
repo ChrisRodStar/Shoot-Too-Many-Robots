@@ -32,3 +32,7 @@ struct C005f55d0 { bool FUN_005f55d0(int a, int b); };
 bool C005f55d0::FUN_005f55d0(int a, int b) { return this == (C005f55d0*)a; }
 struct C005f4f40 { int f0; int f4; void FUN_005f4f40(int* p); };
 void C005f4f40::FUN_005f4f40(int* p) { f0 = p[0]; f4 = p[1]; }
+
+struct C0061e150 { float f0; float f4; float f8; float fc; float f10; float f14; float f18; float f1c; C0061e150(); };
+struct C005ebb40 { char pad[8]; int f8; char pad2[0x20]; C0061e150 f2c; C005ebb40(); };
+C005ebb40::C005ebb40() { f8 = 0; }
