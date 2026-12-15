@@ -15,6 +15,10 @@ struct S0085b520 { char pad[0x4]; int f; };
 int FUN_0085b520(S0085b520 *p) { return p->f; }
 struct S0085b5b0 { char pad[0x14]; int f; };
 int FUN_0085b5b0(S0085b5b0 *p) { return p->f; }
-struct T00852eb0 { char pad[0x24]; int f; };
-struct S00852eb0 { char pad[0x8]; T00852eb0 *f8; };
-int FUN_00852eb0(S00852eb0 *p) { if (p) return p->f8->f; return 0; }
+struct S008531c0 { int f0; int f4; };
+int FUN_008531c0(S008531c0 *p) { return (p->f4 || p->f0 == 5) ? p->f0 : 0; }
+struct S008558d0 { int f0; };
+int FUN_008558d0(S008558d0 *p, int mode, int a3, int *out) { if (mode != 3) return -2; *out = 0x40; return 1; }
+struct S00856110 { char pad[0x14]; S0085b520 *f14; };
+int FUN_00856110(S00856110 *p) { return !FUN_0085b520(p->f14); }
+

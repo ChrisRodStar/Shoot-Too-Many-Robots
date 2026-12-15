@@ -37,3 +37,25 @@ int FUN_00865200() { return 10703684; }
 int FUN_00866bc0() { return 10703932; }
 int FUN_00866da0() { return 10704144; }
 int FUN_00868220() { return 10705000; }
+
+struct S0085ce90 { char pad[0x1c]; int f1c; };
+int FUN_0085ce90(S0085ce90 *p) { p->f1c |= 1; return 1; }
+int FUN_0085df40(int *a, int *b) { return *a - *b; }
+struct S00860130 { char pad[0x3c]; int f3c; };
+int FUN_00860130(S00860130 *p) { p->f3c |= 6; return 1; }
+void *FUN_00860260(void *p) { return (char *)p + 0x14; }
+
+struct T0085df50 { char pad[0x4]; int f4; int f8; };
+struct S0085df50 { T0085df50 *f0; };
+int FUN_0085df50(S0085df50 *a, S0085df50 *b) { T0085df50 *ta = a->f0; T0085df50 *tb = b->f0; int d = ta->f4 - tb->f4; if (d) return d; return ta->f8 - tb->f8; }
+struct S0085e080 { int f0; int f4; };
+int FUN_0085e080(S0085e080 *a, S0085e080 *b) { int d = a->f0 - b->f0; if (d) return d; return a->f4 - b->f4; }
+extern "C" { extern int d_00862430[]; }
+int FUN_00862430(unsigned int i) { return i <= 0x1e ? d_00862430[i] : 0; }
+struct S00862730 { char *f0; };
+int FUN_00862730(int n, S00862730 *p) { if (n < 2) return 0; char *s = p->f0; if (s[0] || s[1]) return 0; p->f0 = s + 2; return 1; }
+
+struct S008678f0 { char pad[0x8]; int f8; int f10; };
+void FUN_008678f0(S008678f0 *s, int *a, int *b) { if (a) *a = s->f8; if (b) *b = s->f10; }
+struct S00867920 { char pad[0x8]; int f8; };
+void FUN_00867920(S00867920 *s, int *a) { if (a) *a = s->f8; }

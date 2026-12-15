@@ -527,3 +527,22 @@ int FUN_005018b0(void *fn, Obj_005018b0 *o) {
     ((void (__thiscall *)(void *, int *))fn)((void *)f14, v);
     return 0;
 }
+
+struct Ft_00501910 { void FUN_006f0150(void *p, int sz, int one); };
+struct Obj_00501910 { Ft_00501910 *f0; unsigned char p[16]; int f14; };
+int FUN_00501910(void *fn, Obj_00501910 *o) {
+    int f14 = o->f14;
+    int v[2];
+    o->f0->FUN_006f0150(&v, 0x40, 1);
+    ((void (__thiscall *)(void *, int, int))fn)((void *)f14, v[0], v[1]);
+    return 0;
+}
+struct Ft_00501810 { void FUN_006f0150(void *p, int sz, int one); };
+struct Obj_00501810 { Ft_00501810 *f0; unsigned char p[16]; int f14; };
+int FUN_00501810(void *fn, int x, Obj_00501810 *o) {
+    int f14 = o->f14;
+    int v[2];
+    o->f0->FUN_006f0150(&v, 0x40, 1);
+    ((void (__thiscall *)(void *, int, int))fn)((void *)(x + f14), v[0], v[1]);
+    return 0;
+}
