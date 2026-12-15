@@ -272,3 +272,6 @@ struct C00791130 { void *f0; void *f4; int f8; int fc; C00791130 *FUN_00791130(v
 C00791130 *C00791130::FUN_00791130(void *a, A00791130 *b, S00791130 *s) { f0 = a ? s->f24 : 0; f4 = a; f8 = s->f28 + b->fc; fc = 0; return this; }
 
 
+struct C00792330 { void FUN_00792330(void *a); };
+struct C0078e8e0 { void FUN_0078e8e0(void *a); };
+void C0078e8e0::FUN_0078e8e0(void *a) { if (a) ((C00792330 *)((char *)this + 0x5c))->FUN_00792330(a); }

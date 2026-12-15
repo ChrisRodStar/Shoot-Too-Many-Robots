@@ -42181,6 +42181,23 @@
       "unit": "misc/unassigned_0063.cpp"
     },
     {
+      "address": "0x0078e8e0",
+      "size": 23,
+      "symbol": "?FUN_0078e8e0@C0078e8e0@@QAEXPAX@Z",
+      "source": "src/rebuild/misc/unassigned_0063.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0063.cpp",
+      "relocations": {
+        "?FUN_00792330@C00792330@@QAEXPAX@Z": "0x00792330"
+      }
+    },
+    {
       "address": "0x0078e930",
       "size": 7,
       "symbol": "?get@G2_0078e930@@QAEHXZ",
