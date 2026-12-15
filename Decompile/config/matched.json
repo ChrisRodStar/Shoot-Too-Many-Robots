@@ -24412,6 +24412,48 @@
       "unit": "misc/unassigned_0048.cpp"
     },
     {
+      "address": "0x006bc630",
+      "size": 26,
+      "symbol": "?FUN_006bc630@C006bc630@@QAEHI@Z",
+      "source": "src/rebuild/misc/unassigned_0048.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0048.cpp"
+    },
+    {
+      "address": "0x006c4eb0",
+      "size": 10,
+      "symbol": "?FUN_006c4eb0@C006c4eb0@@QAE_NXZ",
+      "source": "src/rebuild/misc/unassigned_0048.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0048.cpp"
+    },
+    {
+      "address": "0x006c55c0",
+      "size": 28,
+      "symbol": "??0C006c55c0@@QAE@XZ",
+      "source": "src/rebuild/misc/unassigned_0048.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0048.cpp"
+    },
+    {
       "address": "0x006c6a30",
       "size": 347,
       "symbol": "?SetHSV@GColor@@QAEXHHH@Z",
@@ -24626,6 +24668,20 @@
       "symbol": "?get@S_006c7bb0@@QAEHXZ",
       "source": "src/rebuild/misc/unassigned_0048.cpp",
       "kind": "getter",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0048.cpp"
+    },
+    {
+      "address": "0x006c87d0",
+      "size": 37,
+      "symbol": "??4C006c87d0@@QAEAAU0@ABUS006c87d0@@@Z",
+      "source": "src/rebuild/misc/unassigned_0048.cpp",
+      "kind": "function",
       "flags": [
         "/O2",
         "/TP",
