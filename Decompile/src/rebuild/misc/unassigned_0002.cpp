@@ -33,3 +33,12 @@ struct C0042a320 { char pad[0x2ec]; void** f2ec; void* FUN_0042a320(unsigned i);
 void* C0042a320::FUN_0042a320(unsigned i) { return i < 4 ? f2ec[i] : 0; }
 struct C00428130 { char pad[0xf4]; unsigned char b0; unsigned char b1; unsigned short w; void FUN_00428130(void *o); };
 void C00428130::FUN_00428130(void *o) { *(unsigned char *)o = b0; *((unsigned char *)o + 1) = b1; *(unsigned short *)((char *)o + 2) = w; }
+struct B00429150 { void FUN_004b8c50(); };
+struct C00429150 { char pad[0x310]; B00429150 *f310; void FUN_00429150(); };
+void C00429150::FUN_00429150() { if (f310) f310->FUN_004b8c50(); }
+struct S00428f50 { char pad[0x14]; void *f14; };
+extern "C" { extern S00428f50 *g_00428f50; }
+void *FUN_00428f50(void *a, unsigned char *b) { *b = 0; return g_00428f50->f14; }
+void FUN_0042a090(void *p);
+extern "C" { extern void *g_0042bf10; }
+void FUN_0042bf10(void *p) { void *t = g_0042bf10; if (t) FUN_0042a090(p); }

@@ -1159,6 +1159,23 @@
       }
     },
     {
+      "address": "0x00428f50",
+      "size": 17,
+      "symbol": "?FUN_00428f50@@YAPAXPAXPAE@Z",
+      "source": "src/rebuild/misc/unassigned_0002.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0002.cpp",
+      "relocations": {
+        "_g_00428f50": "0x00ad9b58"
+      }
+    },
+    {
       "address": "0x00428fb0",
       "size": 39,
       "symbol": "?ClientReceivePlayerCountForGameplayInitialization@SomervilleGameApp@@QAEXI@Z",
@@ -1176,6 +1193,20 @@
         "?NotifyPlayerCount@SessionEventSource@@QAEXH@Z": "0x0071d9f0",
         "?DAT_00af298c@@3PAXA": "0x00af298c"
       }
+    },
+    {
+      "address": "0x00429150",
+      "size": 16,
+      "symbol": "?FUN_00429150@C00429150@@QAEXXZ",
+      "source": "src/rebuild/misc/unassigned_0002.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0002.cpp"
     },
     {
       "address": "0x004291a0",
