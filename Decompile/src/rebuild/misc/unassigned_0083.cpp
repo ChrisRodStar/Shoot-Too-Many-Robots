@@ -216,3 +216,59 @@ int FUN_00871ec0(S00871ec0 *p) { FUN_0084e180(&p->f48); FUN_0084e180(&p->f74); F
 int FUN_0084e140(void *p);
 struct S00871ef0 { char pad[0x48]; char f48; char pad2[0x2b]; char f74; char pad3[0x13]; char f88; };
 void FUN_00871ef0(S00871ef0 *p) { FUN_0084e140(&p->f48); FUN_0084e140(&p->f74); FUN_0084e140(&p->f88); }
+int FUN_0084e0e0(void *p);
+struct S00871f20 { char pad[0x48]; char f48; char pad2[0x13]; int f5c; int f60; int f64; int f68; int f6c; int f70; char f74; char pad3[0x13]; char f88; };
+int FUN_00871f20(S00871f20 *p) { FUN_0084e0e0(&p->f48); FUN_0084e0e0(&p->f74); FUN_0084e0e0(&p->f88); p->f5c = 0; p->f60 = 0; p->f64 = 0; p->f68 = 0; p->f6c = 0; p->f70 = -1; return 0; }
+int FUN_0084e0b0(void *p);
+struct S00872220 { char pad[0x48]; char f48; };
+int FUN_00872220(S00872220 *p) { return FUN_0084e0b0(&p->f48) - 1; }
+struct S008722e0 { char pad[4]; char f4; char pad2[0x13]; char f18; char pad3[0x13]; char f2c; };
+int FUN_008722e0(S008722e0 *p) { FUN_0084e180(&p->f4); FUN_0084e180(&p->f18); FUN_0084e180(&p->f2c); return 1; }
+struct S00872310 { char pad[4]; char f4; char pad2[0x13]; char f18; char pad3[0x13]; char f2c; };
+void FUN_00872310(S00872310 *p) { FUN_0084e140(&p->f4); FUN_0084e140(&p->f18); FUN_0084e140(&p->f2c); }
+int FUN_00872d20(void *a, void *b, void *c, void *d, void *e);
+int FUN_008730d0(void *a1, void *a2, void *a3, void *a4) { return FUN_00872d20(a1, a2, a3, a3, a4); }
+int FUN_00882f90(void *a, void *b, void *c, void *d, void *e);
+struct S00873590 { char pad[0x5c]; char f5c; };
+int FUN_00873590(S00873590 *a1, void *a2, void *a3, void *a4, void *a5) { return FUN_00882f90(a2, a3, a4, &a1->f5c, a5); }
+int FUN_00882c90(void *a, void *b, void *c, void *d);
+struct S008735c0 { char pad[0x5c]; char f5c; };
+int FUN_008735c0(S008735c0 *a1, void *a2, void *a3, void *a4) { return FUN_00882c90(a2, a3, &a1->f5c, a4); }
+int FUN_00883440(void *a, void *b, void *c, void *d, void *e);
+struct S008735e0 { char pad[0x48]; char f48; };
+int FUN_008735e0(S008735e0 *a1, void *a2, void *a3, void *a4, void *a5) { return FUN_00883440(a2, a3, a4, &a1->f48, a5); }
+int FUN_00852690(int v);
+struct T008736d0 { char pad[0x1c]; int f1c; };
+struct S008736d0 { T008736d0 *f0; };
+int FUN_008736d0(int a1, S008736d0 *a2) { if (a1 == 3) FUN_00852690(a2->f0->f1c); return 1; }
+struct T00873720 { char pad[0x10]; int f10; };
+struct S00873720 { T00873720 *f0; };
+int FUN_008738f0(int v);
+int FUN_00873720(int a1, S00873720 *a2) { if (a1 == 3) FUN_008738f0(a2->f0->f10); return 1; }
+int FUN_0084f820(int a, int b);
+struct S00873be0 { int f0; };
+int FUN_00873be0(S00873be0 **a1, S00873be0 **a2) { return FUN_0084f820((*a1)->f0, (*a2)->f0); }
+struct S00873c00;
+struct T00873c00 { char pad[0x10]; int (__cdecl *f10)(S00873c00 *p); };
+struct S00873c00 { char pad[0x44]; T00873c00 *f44; };
+int FUN_00873c00(S00873c00 *p) { if (p->f44->f10) return p->f44->f10(p); return 0; }
+int FUN_00884d20(void *a, int b, int c, int d, void *e);
+extern "C" { extern char d_00873c60[]; }
+struct S00873c60 { int f0; int f4; int f8; };
+int FUN_00873c60(S00873c60 *p, void *q) { return FUN_00884d20(d_00873c60, p->f4, p->f8, p->f0, q); }
+int FUN_00845a20(int a, void *b);
+struct T00873e20 { char pad[0x14]; int f14; };
+struct S00873e20 { T00873e20 *f0; };
+int FUN_00873e20(int a1, S00873e20 *a2) { if (a2->f0 && a2->f0->f14 && a1 == 5) FUN_00845a20(a2->f0->f14, (void *)FUN_00873be0); return 1; }
+int FUN_0086f830(void *a, void *b);
+extern "C" { extern char d_00874050[]; }
+int FUN_00874050(void *p) { return FUN_0086f830(d_00874050, p); }
+extern "C" { extern char d_00874100[]; }
+int FUN_00874100(void *p) { return FUN_0086f830(d_00874100, p); }
+int FUN_008859a0(void *a, int b, void *c, int d);
+struct S00874370 { int f0; };
+struct T00874370 { char pad[4]; int f4; };
+int FUN_00874370(void *a1, S00874370 *a2, void *a3, void *a4, T00874370 *a5) { return FUN_008859a0(a1, a2->f0, a3, a5->f4) > 0 ? 2 : 0; }
+struct T008748f0 { char pad[0x1c]; int f1c; int f20; };
+struct S008748f0 { T008748f0 *f0; };
+int FUN_008748f0(int a1, S008748f0 *a2) { if (a1 == 3) { T008748f0 *t = a2->f0; if (t->f20) FUN_00852690(t->f20); if (t->f1c) FUN_008738f0(t->f1c); } return 1; }
