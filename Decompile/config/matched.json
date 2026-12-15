@@ -77152,6 +77152,25 @@
       }
     },
     {
+      "address": "0x00897dd0",
+      "size": 46,
+      "symbol": "?FUN_00897dd0x@@YAXPAUS00897dd0x@@@Z",
+      "source": "src/rebuild/misc/unassigned_0086.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0086.cpp",
+      "relocations": {
+        "?FUN_00845ea0x@@YAXPAX0@Z": "0x00845ea0",
+        "?FUN_0084b0b0x@@YAXHPAX0@Z": "0x0084b0b0",
+        "?FUN_008459e0x@@YAXPAX@Z": "0x008459e0"
+      }
+    },
+    {
       "address": "0x00898110",
       "size": 13,
       "symbol": "?FUN_00898110x@@YAPAHPAUS00898110x@@@Z",
