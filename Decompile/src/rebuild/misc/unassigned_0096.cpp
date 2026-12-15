@@ -46,3 +46,5 @@ int FUN_00929a90x(char c, S00929a90x *a) { if (a->f4 < a->f8) { *a->f0 = c; a->f
 void __cdecl FUN_00928e90x(void *a);
 struct S0091dd20x { void *f0; unsigned char p[4]; int f8; int f0c; int f10; };
 void FUN_0091dd20x(S0091dd20x *a) { a->f8 = 0; a->f0c = 0; if (a->f10 == 0) { FUN_00928e90x(a->f0); g00926060x(a); } }
+extern int (__cdecl *g0092a6b0x)(int a, int b, void *c, void *d, int e, int f);
+int FUN_0092a6b0x(void *a1, void *a2) { int r = g0092a6b0x(0, 0, a1, a2, 0, 0); if (r == 0 || r == -1) return 0; return r; }
