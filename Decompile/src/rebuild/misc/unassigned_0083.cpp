@@ -72,3 +72,40 @@ struct T0086a820 { char pad[0x18]; int f18; };
 struct S0086a820 { T0086a820 *f0; };
 int FUN_00866bd0(int v);
 int FUN_0086a820(S0086a820 *a) { if (!a) return 0; T0086a820 *t = a->f0; if (!t) return 0; return FUN_00866bd0(t->f18); }
+
+extern "C" { extern char d_0086a410[]; }
+int FUN_00864c60(void *p);
+int FUN_0086a410() { return FUN_00864c60(d_0086a410); }
+extern "C" { extern char d_0086a440[]; }
+int FUN_0086a440() { return FUN_00864c60(d_0086a440); }
+extern "C" { extern char d_0086a480[]; }
+int FUN_00864c60(void *p);
+int FUN_0086a480() { return FUN_00864c60(d_0086a480); }
+extern "C" { extern char d_0086bd70[]; }
+int FUN_0086bd70() { return FUN_00864c60(d_0086bd70); }
+extern "C" { extern char d_00874020[]; }
+int FUN_00874020() { return FUN_00864c60(d_00874020); }
+extern "C" { extern char d_008740d0[]; }
+int FUN_008740d0() { return FUN_00864c60(d_008740d0); }
+extern "C" { extern char d_00869e90[]; }
+int FUN_00865010(void *p, void *q);
+int FUN_00869e90(void *p) { return FUN_00865010(p, d_00869e90); }
+extern "C" { extern char d_0086a450[]; }
+int FUN_0086a450(void *p) { return FUN_00865010(p, d_0086a450); }
+extern "C" { extern char d_0086a490[]; }
+int FUN_0086a490(void *p) { return FUN_00865010(p, d_0086a490); }
+extern "C" { extern char d_0086a930[]; }
+int FUN_0086a930(void *p) { return FUN_00865010(p, d_0086a930); }
+extern "C" { extern char d_0086bd80[]; }
+int FUN_0086bd80(void *p) { return FUN_00865010(p, d_0086bd80); }
+extern "C" { extern char d_008738f0[]; }
+int FUN_008738f0(void *p) { return FUN_00865010(p, d_008738f0); }
+extern "C" { extern char d_00873bc0[]; }
+int FUN_00873bc0(void *p) { return FUN_00865010(p, d_00873bc0); }
+extern "C" { extern char d_00874030[]; }
+int FUN_00874030(void *p) { return FUN_00865010(p, d_00874030); }
+extern "C" { extern char d_008740e0[]; }
+int FUN_008740e0(void *p) { return FUN_00865010(p, d_008740e0); }
+extern "C" { extern char d_00874210[]; }
+int FUN_00845ea0(void *p, void *q);
+int FUN_00874210(void *p) { return FUN_00845ea0(p, d_00874210); }
