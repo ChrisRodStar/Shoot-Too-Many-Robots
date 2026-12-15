@@ -4,6 +4,10 @@
  * in this file is byte-verified against the retail image.
  */
 
+#include "rebuild/scaleform/GRefCountImpl.h"
+#include "rebuild/scaleform/GRefCountNTSImpl.h"
+
+
 struct S_00690ed0 { unsigned char p[40]; int v; int get(); };
 int S_00690ed0::get() { return v; }
 struct S_00696cc0 { unsigned char p[104]; int v; int get(); };
@@ -57,10 +61,13 @@ float C00696ca0::FUN_00696ca0() { return d_00696ca0 / v8; }
 extern "C" { extern long (__stdcall *g_009cc1a4_fp)(void*, long); }
 struct C00690720 { unsigned char p[0x14]; long v14; void FUN_00690720(); };
 void C00690720::FUN_00690720() { g_009cc1a4_fp(&v14, 1); }
-struct F4_00690f90 { float a; float b; float c; float d; };
-struct C00690f90 { unsigned char p[0x40]; F4_00690f90 v; void FUN_00690f90(F4_00690f90*); };
-void C00690f90::FUN_00690f90(F4_00690f90* o) { v = *o; }
-struct C006947f0 { unsigned char p[0x6c]; float v6c; float v70; float v74; float v78; void FUN_006947f0(float*); };
-void C006947f0::FUN_006947f0(float* o) { v6c = o[0]; v70 = o[1]; v74 = o[2]; v78 = o[3]; }
-struct C00697cb0 { unsigned char p[8]; short v8; short va; short vc; short ve; void FUN_00697cb0(float*); };
-void C00697cb0::FUN_00697cb0(float* o) { o[0] = (float)v8; o[1] = (float)va; o[2] = (float)vc; o[3] = (float)ve; }
+
+struct S00699af0 { void* a; void* b; void* c; int d; GRefCountImpl* e; };
+struct C00699af0 { void* a; void* b; void* c; int d; GRefCountImpl* e; C00699af0* FUN_00699af0(S00699af0*); };
+C00699af0* C00699af0::FUN_00699af0(S00699af0* s) { a = s->a; b = s->b; c = s->c; d = s->d; e = s->e; if (d == 0 && e) { e->AddRef(); } return this; }
+struct C00699d60 { unsigned char p[0x18]; GRefCountNTSImpl* f18; void FUN_00699d60(GRefCountNTSImpl*); };
+void C00699d60::FUN_00699d60(GRefCountNTSImpl* p) { if (p) { ++p->RefCount; } if (f18) { f18->Release(); } f18 = p; }
+
+struct N00698d10 { unsigned char* data; };
+struct C00698d10 { unsigned char p[0x30]; N00698d10* n; unsigned int cnt; int off; int FUN_00698d10(unsigned int); };
+int C00698d10::FUN_00698d10(unsigned int i) { if (i < cnt) { unsigned char* p = (unsigned char*)((char*)n->data + off + i * 8); return p[1] << 8 | p[0]; } return -1; }
