@@ -70,3 +70,5 @@ int FUN_009274b0x(void *a1, void *a2, void *a3, int *out) { int r = g009274b0a(a
 int __cdecl FUN_009279e0x(void *a, int b, void *c, void *d, void *e);
 struct S00927a70x { unsigned char p[0x134]; int f134; };
 void *FUN_00927a70x(S00927a70x *a1, int a2, void *a3, void *a4, int *a5) { int eq = a2 == a1->f134; *a5 = FUN_009279e0x(a1, eq, a3, a4, &a1); return a1; }
+struct S00920130x { unsigned char p[0x866c]; void *f866c; void *f8670; };
+void FUN_00920130x(S00920130x **pp) { S00920130x *p = *pp; if (p->f866c && p->f8670 != pp) { g00926060x(p->f866c); p->f866c = 0; } p->f8670 = pp; }
