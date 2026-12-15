@@ -192,3 +192,6 @@ struct C005eabc0 { unsigned char f0; char pad[3]; int f4; void FUN_005e83c0(); v
 void C005eabc0::FUN_005eabc0(int v) { if (f0 >= 5) FUN_005e83c0(); f4 = v; f0 = 4; }
 struct C005e8c10 { unsigned char f0; char pad[3]; int *f4; void FUN_005e83c0(); void FUN_005e8c10(int *v); };
 void C005e8c10::FUN_005e8c10(int *v) { if (f0 == 7 && f4 == v) return; FUN_005e83c0(); f0 = 7; f4 = v; if (v) (*v)++; }
+struct T005e52d0 { void FUN_005d4a90(); };
+struct C005e52d0 { char pad[8]; T005e52d0 *f8; void FUN_005d4a60(); void *FUN_005e52d0(int flags); };
+void *C005e52d0::FUN_005e52d0(int flags) { if (f8) f8->FUN_005d4a90(); FUN_005d4a60(); if (flags & 1) FUN_005d4400(this); return this; }
