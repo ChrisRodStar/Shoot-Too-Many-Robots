@@ -31,3 +31,5 @@ S0089bc30x *S0089bc30x::init() { ((B0089bc30x *)this)->base(); *(void **)this = 
 void FUN_008210d0x(void *a);
 struct S0089c8e0x { int f0; int f4; int f8; void clear(); };
 void S0089c8e0x::clear() { FUN_008210d0x((void *)f8); f8 = 0; f4 = 0; }
+struct S0089c900x { int f0; int f4; int f8; void clear(); };
+void S0089c900x::clear() { FUN_008210d0x((void *)f8); f8 = 0; f4 = 0; }
