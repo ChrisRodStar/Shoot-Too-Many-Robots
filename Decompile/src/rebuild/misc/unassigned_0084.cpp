@@ -100,3 +100,5 @@ int FUN_00875830x(S00875830x *a) { return FUN_0087f3f0x(a->f0c); }
 int FUN_0088bbe0x(int a);
 struct S0087ac20x { unsigned char p[0xc]; int f0c; };
 int FUN_0087ac20x(S0087ac20x *a) { return FUN_0088bbe0x(a->f0c); }
+int FUN_00858900x(void *a, void *b);
+int FUN_0087bd60x(void *a, void *b, void *c) { return FUN_00858900x(a, c); }
