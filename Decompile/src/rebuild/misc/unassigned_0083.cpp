@@ -272,3 +272,6 @@ int FUN_00874370(void *a1, S00874370 *a2, void *a3, void *a4, T00874370 *a5) { r
 struct T008748f0 { char pad[0x1c]; int f1c; int f20; };
 struct S008748f0 { T008748f0 *f0; };
 int FUN_008748f0(int a1, S008748f0 *a2) { if (a1 == 3) { T008748f0 *t = a2->f0; if (t->f20) FUN_00852690(t->f20); if (t->f1c) FUN_008738f0(t->f1c); } return 1; }
+void FUN_0084e140x(void *a); void FUN_008459e0x(void *a);
+struct S0086d930x { unsigned char p0[4]; int f4; unsigned char p1[0x10]; int f18; unsigned char p2[0x10]; int f2c; unsigned char p3[0x18]; unsigned char f48; };
+void FUN_0086d930x(S0086d930x *a) { if (!a) return; FUN_0084e140x(&a->f4); FUN_0084e140x(&a->f18); FUN_0084e140x(&a->f2c); if (a->f48 & 1) FUN_008459e0x(a); }
