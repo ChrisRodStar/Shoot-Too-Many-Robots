@@ -281,3 +281,7 @@ void *C0078e100::FUN_0078e100(void *a) { T0078e100 *p = FUN_0078e0b0(a); if (!p)
 struct U0078eff0b { unsigned char p[0xc]; int f1c; };
 struct C0078eff0 { unsigned char p[0x18]; T0078eff0 *f18; U0078eff0b *f1c; void *FUN_0078eff0(); };
 void *C0078eff0::FUN_0078eff0() { int t = f1c->f1c; if (t == -1) return 0; return *(void **)((char *)f18->fc + t + 4); }
+
+struct T0078e900 { unsigned char p[8]; int f8; int fC; };
+struct C0078e900 { unsigned char p[0x18]; T0078e900 *f18; int *f1c; void *FUN_0078e900(); };
+void *C0078e900::FUN_0078e900() { int v = *f1c; T0078e900 *p = f18; return FUN_0078e010((void *)p->f8, (void *)v, (void *)p->fC); }
