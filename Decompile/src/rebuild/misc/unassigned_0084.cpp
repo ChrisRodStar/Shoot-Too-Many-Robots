@@ -134,3 +134,8 @@ int FUN_0087d4c0x(void *a, S0087d4c0x *b, int c) { FUN_00858a10x((void *)0xa3aa1
 void FUN_00858810x(void *a, int b, int *c);
 struct S0087eb00x { int f0; int f4; };
 int FUN_0087eb00x(void *a, S0087eb00x *b, int c) { FUN_00858810x((void *)0xa3b128, b->f0, &c); FUN_00858a10x((void *)0xa3a740, b->f4, &c); return c; }
+void FUN_0084e0e0x(void *a);
+void FUN_0084e140x(void *a);
+struct S008784e0x { void *f0; };
+struct T008784e0x { unsigned char p[0x14]; unsigned char f14; };
+void FUN_008784e0x(S008784e0x *a, T008784e0x *b) { void *p = a->f0; if (p) { if (b->f14 & 1) FUN_0084e0e0x(p); else FUN_0084e140x(p); a->f0 = 0; } }
