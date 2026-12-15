@@ -286,3 +286,7 @@ int FUN_008693f0x(int a, void *b, void *c);
 int FUN_00852660x(void *a, int b, int c);
 void FUN_00847160x(int a, int b, int c, void *d, int e);
 int FUN_00857c10x(void *a1, void *a2, void *a3) { int r = FUN_008693f0x(0, a2, a3); if (!r) { FUN_00847160x(4, 0x93, 4, (void *)0xa304b8, 0x73); return 0; } FUN_00852660x(a1, 6, r); return 1; }
+int FUN_0084e620x(void *a, void *b);
+struct I00857910x { unsigned char p[8]; void *f8; void *fc; };
+struct S00857910x { unsigned char p[0x14]; I00857910x *f14; };
+int FUN_00857910x(S00857910x *b, S00857910x *a) { if (!FUN_0084e620x(b->f14->f8, a->f14->f8)) { if (!FUN_0084e620x(b->f14->fc, a->f14->fc)) return 1; } return 0; }
