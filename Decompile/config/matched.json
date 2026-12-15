@@ -60252,6 +60252,20 @@
       }
     },
     {
+      "address": "0x0082da40",
+      "size": 60,
+      "symbol": "?FUN_0082da40@C0082da40@@QAE_NH@Z",
+      "source": "src/rebuild/misc/unassigned_0077.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0077.cpp"
+    },
+    {
       "address": "0x0082df30",
       "size": 39,
       "symbol": "?FUN_0082df30@@YAXXZ",
