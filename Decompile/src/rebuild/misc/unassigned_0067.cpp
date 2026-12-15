@@ -349,3 +349,31 @@ void *C007a2440::FUN_007a2440(int flags) { FUN_007a2370(); if (flags & 1) FUN_00
 void FUN_00821090(void *p);
 struct C007a26c0 { void FUN_007a25e0(); void *FUN_007a26c0(int flags); };
 void *C007a26c0::FUN_007a26c0(int flags) { FUN_007a25e0(); if (flags & 1) FUN_00821090(this); return this; }
+struct C007a0590 { void FUN_007a0590(Vunassigned0067 *a); };
+void C007a0590::FUN_007a0590(Vunassigned0067 *a) { a->v99(this); }
+struct C007a0810 { void FUN_007a0810(Vunassigned0067 *a); };
+void C007a0810::FUN_007a0810(Vunassigned0067 *a) { a->v97(this); }
+struct C007a0a90 { void FUN_007a0a90(Vunassigned0067 *a); };
+void C007a0a90::FUN_007a0a90(Vunassigned0067 *a) { a->v95(this); }
+struct C007a0d10 { void FUN_007a0d10(Vunassigned0067 *a); };
+void C007a0d10::FUN_007a0d10(Vunassigned0067 *a) { a->v94(this); }
+struct C007a0f80 { void FUN_007a0f80(Vunassigned0067 *a); };
+void C007a0f80::FUN_007a0f80(Vunassigned0067 *a) { a->v93(this); }
+struct C007a11e0 { void FUN_007a11e0(Vunassigned0067 *a); };
+void C007a11e0::FUN_007a11e0(Vunassigned0067 *a) { a->v92(this); }
+struct C007a1440 { void FUN_007a1440(Vunassigned0067 *a); };
+void C007a1440::FUN_007a1440(Vunassigned0067 *a) { a->v90(this); }
+struct C007a16a0 { void FUN_007a16a0(Vunassigned0067 *a); };
+void C007a16a0::FUN_007a16a0(Vunassigned0067 *a) { a->v89(this); }
+struct C007a1910 { void FUN_007a1910(Vunassigned0067 *a); };
+void C007a1910::FUN_007a1910(Vunassigned0067 *a) { a->v88(this); }
+struct C007a1b90 { void FUN_007a1b90(Vunassigned0067 *a); };
+void C007a1b90::FUN_007a1b90(Vunassigned0067 *a) { a->v87(this); }
+struct C007a1e10 { void FUN_007a1e10(Vunassigned0067 *a); };
+void C007a1e10::FUN_007a1e10(Vunassigned0067 *a) { a->v85(this); }
+struct C007a20a0 { void FUN_007a20a0(Vunassigned0067 *a); };
+void C007a20a0::FUN_007a20a0(Vunassigned0067 *a) { a->v84(this); }
+struct C007a2310 { void FUN_007a2310(Vunassigned0067 *a); };
+void C007a2310::FUN_007a2310(Vunassigned0067 *a) { a->v80(this); }
+struct C007a2580 { void FUN_007a2580(Vunassigned0067 *a); };
+void C007a2580::FUN_007a2580(Vunassigned0067 *a) { a->v78(this); }
