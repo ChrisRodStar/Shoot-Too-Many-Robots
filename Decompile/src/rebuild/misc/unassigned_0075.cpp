@@ -124,3 +124,5 @@ int FUN_00821040(void *p) { return g_00b0ea74.FUN_0083aee0(p); }
 int FUN_00821090(void *p) { return g_00b0ea74.FUN_0083aee0(p); }
 int FUN_008210d0(void *p) { return g_00b0ea74.FUN_0083aee0(p); }
 int FUN_00820e60(void *p) { return g_00b0ea74.FUN_0083aee0(p); }
+void FUN_0081ffe0();
+void FUN_008202d0() { FUN_0081ffe0(); }
