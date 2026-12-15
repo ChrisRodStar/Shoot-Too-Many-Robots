@@ -372,3 +372,13 @@ void FUN_0084e140x(void *a);
 struct I00856ba0x { unsigned char p[8]; void *f8; void *fc; void *f10; void *f14; };
 struct S00856ba0x { unsigned char p[0x14]; I00856ba0x *f14; };
 void *FUN_00856ba0x(S00856ba0x *b, S00856ba0x *a) { void *p = FUN_0084e920x(a->f14->fc); if (!p) return p; if (b->f14->fc) FUN_0084e140x(b->f14->fc); b->f14->fc = p; void *p2 = FUN_0084e920x(a->f14->f10); if (!p2) return p2; if (b->f14->f10) FUN_0084e140x(b->f14->f10); b->f14->f10 = p2; void *p3 = FUN_0084e920x(a->f14->f14); if (!p3) return p3; if (b->f14->f14) FUN_0084e140x(b->f14->f14); b->f14->f14 = p3; return (void *)1; }
+int FUN_00843a10x(void *a, int b, int c, void *d, int e);
+void FUN_00844d10x(void *a);
+void FUN_0084b0b0x(int a, void *b, void *c);
+void FUN_0084e0e0x(void *a);
+void FUN_008459e0x(void *a);
+void FUN_00860190x(void *a);
+void FUN_00845800x(void *a);
+struct T00852d00x { unsigned char p[0x20]; void *f20; };
+struct S00852d00x { unsigned char p[8]; T00852d00x *f8; void *fc; void *f10; void *f14; void *f18; void *f1c; void *f20; void *f24; void *f28; void *f2c; unsigned char p2[0x4c-0x30]; void *f4c; void *f50; void *f54; };
+void FUN_00852d00x(S00852d00x *a) { if (!a) return; if (FUN_00843a10x((char *)a + 0x38, -1, 9, (void *)0xa2fe8c, 0xd6) > 0) return; if (a->f8->f20) ((void (*)(S00852d00x *))a->f8->f20)(a); if (a->fc) FUN_00844d10x(a->fc); FUN_0084b0b0x(6, a, (char *)a + 0x30); if (a->f10) FUN_0084e0e0x(a->f10); if (a->f14) FUN_0084e0e0x(a->f14); if (a->f18) FUN_0084e0e0x(a->f18); if (a->f1c) FUN_0084e0e0x(a->f1c); if (a->f20) FUN_0084e0e0x(a->f20); if (a->f24) FUN_0084e0e0x(a->f24); if (a->f28) FUN_0084e0e0x(a->f28); if (a->f2c) FUN_0084e0e0x(a->f2c); if (a->f50) FUN_00860190x(a->f50); if (a->f54) FUN_00860190x(a->f54); if (a->f4c) FUN_00845800x(a->f4c); FUN_008459e0x(a); }

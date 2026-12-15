@@ -69840,6 +69840,29 @@
       }
     },
     {
+      "address": "0x00852d00",
+      "size": 281,
+      "symbol": "?FUN_00852d00x@@YAXPAUS00852d00x@@@Z",
+      "source": "src/rebuild/misc/unassigned_0081.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0081.cpp",
+      "relocations": {
+        "?FUN_00843a10x@@YAHPAXHHH@Z": "0x00843a10",
+        "?FUN_00844d10x@@YAXPAX@Z": "0x00844d10",
+        "?FUN_0084b0b0x@@YAHPAX0@Z": "0x0084b0b0",
+        "?FUN_0084e0e0x@@YAXPAX@Z": "0x0084e0e0",
+        "?FUN_008459e0x@@YAXPAX@Z": "0x008459e0",
+        "?FUN_00860190x@@YAXPAX@Z": "0x00860190",
+        "?FUN_00845800x@@YAXPAX@Z": "0x00845800"
+      }
+    },
+    {
       "address": "0x00852e20",
       "size": 41,
       "symbol": "?FUN_00852e20@@YAHPAUS00852e20@@@Z",
