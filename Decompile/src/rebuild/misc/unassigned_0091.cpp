@@ -36,3 +36,19 @@ void *C008df260x::FUN_008df260(void *p) { FUN_008de860(p); f18 = 0; f1c = 0; *(v
 struct B008e26a0x { void grow(int n); };
 struct C008e26a0x { int *f0; int *f4; int *f8; void m(int *a); };
 void C008e26a0x::m(int *a) { int v = *a; int e = (int)f4; if ((unsigned)(int)f8 <= (unsigned)e) { e = ((int)f4 - (int)f0) >> 2; ((B008e26a0x *)this)->grow(e * 2 + 2); } *(int *)f4 = v; f4++; }
+unsigned char __stdcall FUN_008dfd30(int p) {
+ unsigned char r = 0;
+ switch (p) {
+ case 0: case 1: case 2: case 3: case 4: case 5: case 6: case 7: case 8: case 9: case 0xb: case 0xc: case 0xd: case 0xf: case 0x10: case 0x11: case 0x14: case 0x15: case 0x16: case 0x1b: case 0x1c: case 0x20: case 0x21: case 0x22: case 0x24: case 0x29: case 0x2b: case 0x2c: case 0x2d: case 0x2e: case 0x33: case 0x34: case 0x35: case 0x41: case 0x66: r = 1; break;
+ }
+ return r;
+}
+
+struct C008df7f0x { char pad[0x44]; float f44; float f48; float f4c; void FUN_008df7f0(void *p); };
+void C008df7f0x::FUN_008df7f0(void *p) { float v[3]; if (FUN_008f6dc0(p, 3, (void *)0x9fa4ac, v) != 0) { f44 += v[0]; f48 = v[1] + f48; f4c += v[2]; } }
+
+struct C008df450x { char pad[0x78]; float f78; float f7c; float f80; float f84; void FUN_008df450(void *p); };
+void C008df450x::FUN_008df450(void *p) { float v[4]; if (FUN_008f6dc0(p, 4, (void *)0x9fa4ac, v) != 0) { f78 = v[0]; f7c = v[1]; f80 = v[2]; f84 = v[3]; } }
+
+int __stdcall FUN_008ded00(float a, float b) { if (a == 0.0f && b == 0.0f) return 0; if (a == (float)1.1754944e-38 && b == (float)3.4028235e38) return 2; return 1; }
+

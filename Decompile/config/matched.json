@@ -82673,6 +82673,20 @@
       }
     },
     {
+      "address": "0x008ded00",
+      "size": 91,
+      "symbol": "?FUN_008ded00@@YGHMM@Z",
+      "source": "src/rebuild/misc/unassigned_0091.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0091.cpp"
+    },
+    {
       "address": "0x008dee40",
       "size": 6,
       "symbol": "?vfunc_01@C_InstanceRigidConstraint@@UAEHXZ",
@@ -82879,6 +82893,23 @@
       }
     },
     {
+      "address": "0x008df450",
+      "size": 76,
+      "symbol": "?FUN_008df450@C008df450x@@QAEXPAX@Z",
+      "source": "src/rebuild/misc/unassigned_0091.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0091.cpp",
+      "relocations": {
+        "FUN_008f6dc0": "0x8f6dc0"
+      }
+    },
+    {
       "address": "0x008df5e0",
       "size": 31,
       "symbol": "??_GC_Base@@UAEPAXI@Z",
@@ -82962,6 +82993,23 @@
       }
     },
     {
+      "address": "0x008df7f0",
+      "size": 72,
+      "symbol": "?FUN_008df7f0@C008df7f0x@@QAEXPAX@Z",
+      "source": "src/rebuild/misc/unassigned_0091.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0091.cpp",
+      "relocations": {
+        "FUN_008f6dc0": "0x8f6dc0"
+      }
+    },
+    {
       "address": "0x008df910",
       "size": 25,
       "symbol": "?FUN_008df910@C008df910@@QAEPAXPAX@Z",
@@ -83022,6 +83070,20 @@
         "/IDecompile/include"
       ],
       "unit": "physics/C_InstanceVisualScene.cpp"
+    },
+    {
+      "address": "0x008dfd30",
+      "size": 30,
+      "symbol": "?FUN_008dfd30@@YGEH@Z",
+      "source": "src/rebuild/misc/unassigned_0091.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0091.cpp"
     },
     {
       "address": "0x008e0b40",
