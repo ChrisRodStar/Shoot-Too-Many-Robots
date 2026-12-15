@@ -104,3 +104,14 @@ struct C007991e0 { void FUN_007991e0(Vunassigned0066 *a); };
 void C007991e0::FUN_007991e0(Vunassigned0066 *a) { a->v02(this); }
 struct C00799240 { void FUN_00799240(Vunassigned0066 *a); };
 void C00799240::FUN_00799240(Vunassigned0066 *a) { a->v01(this); }
+void FUN_00821090(void *p);
+struct C00799a10 { void FUN_00792e20(); void *FUN_00799a10(int flags); };
+void *C00799a10::FUN_00799a10(int flags) { FUN_00792e20(); if (flags & 1) FUN_00821090(this); return this; }
+struct C0079d220 { void FUN_00799380(); void *FUN_0079d220(int flags); };
+void *C0079d220::FUN_0079d220(int flags) { FUN_00799380(); if (flags & 1) FUN_00821090(this); return this; }
+struct C0079d240 { void FUN_00799410(); void *FUN_0079d240(int flags); };
+void *C0079d240::FUN_0079d240(int flags) { FUN_00799410(); if (flags & 1) FUN_00821090(this); return this; }
+struct C0079d260 { void FUN_00799490(); void *FUN_0079d260(int flags); };
+void *C0079d260::FUN_0079d260(int flags) { FUN_00799490(); if (flags & 1) FUN_00821090(this); return this; }
+struct C0079d280 { void FUN_007994f0(); void *FUN_0079d280(int flags); };
+void *C0079d280::FUN_0079d280(int flags) { FUN_007994f0(); if (flags & 1) FUN_00821090(this); return this; }
