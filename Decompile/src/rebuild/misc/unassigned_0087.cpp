@@ -28,3 +28,6 @@ struct B0089bc30x { void *v; void base(); };
 struct S0089bc30x : B0089bc30x { int f4; int f8; int fc; int f10; int f14; S0089bc30x *init(); };
 extern void *V0089bc30x[];
 S0089bc30x *S0089bc30x::init() { ((B0089bc30x *)this)->base(); *(void **)this = &V0089bc30x; unsigned char *p = (unsigned char *)this + 0xc; *(int *)p = 0; *(int *)(p + 4) = 0; *(int *)(p + 8) = 0; return this; }
+void FUN_008210d0x(void *a);
+struct S0089c8e0x { int f0; int f4; int f8; void clear(); };
+void S0089c8e0x::clear() { FUN_008210d0x((void *)f8); f8 = 0; f4 = 0; }
