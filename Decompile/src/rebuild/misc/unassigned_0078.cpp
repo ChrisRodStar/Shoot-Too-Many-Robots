@@ -170,3 +170,15 @@ void C0083b480::FUN_0083b480() { *(void **)this = (void *)v_0083b480; }
 extern "C" { extern char v_0083cf90[]; }
 struct C0083cf90 { void FUN_0083cf90(); };
 void C0083cf90::FUN_0083cf90() { *(void **)this = (void *)v_0083cf90; }
+int FUN_0083e06d() { return 1; }
+extern "C" { extern unsigned char g_0083c720; }
+void FUN_0083c720() { g_0083c720 = 0; }
+void FUN_0083ea08(int n);
+void FUN_0083de0c() { FUN_0083ea08(8); }
+struct C0083b340 { void *f0; void *f4; int f8; int fc; int f10; bool FUN_0083b340(); };
+bool C0083b340::FUN_0083b340() { f8 -= (int)this; fc -= (int)this; f10 -= (int)this; return true; }
+extern "C" { extern void *pf_00839df0; }
+struct C00839df0 { void *f0; void FUN_00839df0(); };
+void C00839df0::FUN_00839df0() { ((void (__stdcall *)(void *))pf_00839df0)(f0); }
+struct C0083a7f0 { void *FUN_0082ec40(); void *FUN_0083a7f0(); };
+void *C0083a7f0::FUN_0083a7f0() { void *r = FUN_0082ec40(); *(void **)this = r; return r; }
