@@ -172,3 +172,11 @@ void *C005e5120::FUN_005e5120() { return f8->v5(); }
 struct V005e7fe0 { virtual void *d0(); virtual void *v1(); };
 struct C005e7fe0 { char pad[0x18]; V005e7fe0 *f18; void *FUN_005e7fe0(); };
 void *C005e7fe0::FUN_005e7fe0() { return f18->v1(); }
+struct C005e8b80 { unsigned char f0; void FUN_005e83c0(); void FUN_005e8b80(); };
+void C005e8b80::FUN_005e8b80() { if (f0 >= 5) FUN_005e83c0(); }
+struct B005eb1b0 { void FUN_00625f10(void *p); };
+struct C005eb1b0 { void FUN_005eb1b0(void *q); };
+void C005eb1b0::FUN_005eb1b0(void *q) { ((B005eb1b0*)q)->FUN_00625f10((char*)this + 12); }
+struct B005e4bf0 { void FUN_0063b050(void *a, int b, int c); };
+struct C005e4bf0 { char pad[4]; B005e4bf0 *f4; void FUN_005e4bf0(void *a); };
+void C005e4bf0::FUN_005e4bf0(void *a) { f4->FUN_0063b050(a, 0, 1); }
