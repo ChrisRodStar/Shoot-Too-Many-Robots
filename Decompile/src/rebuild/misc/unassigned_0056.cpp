@@ -52,3 +52,4 @@ void C00736bb0::FUN_00736bb0() { FUN_005d0fa0((char *)this + 8); }
 struct C008382f0x { void FUN_008382f0(int v); void FUN_00838300(int v); };
 void FUN_0072c7a0(void *p, bool b) { C008382f0x *o = (C008382f0x *)((char *)p + 0x14); if (b) o->FUN_008382f0(0x20); else o->FUN_00838300(-0x21); }
 void FUN_0072c7f0(void *p, bool b) { C008382f0x *o = (C008382f0x *)((char *)p + 0x14); if (b) o->FUN_008382f0(0x40); else o->FUN_00838300(-0x41); }
+void FUN_0072c750(void *p, int v) { ((C008382f0x *)((char *)p + 0x14))->FUN_008382f0(v); }
