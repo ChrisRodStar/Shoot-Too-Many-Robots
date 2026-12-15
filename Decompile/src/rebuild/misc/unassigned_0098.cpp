@@ -150,3 +150,6 @@ char *FUN_00942f90x(char *buf, char ch, unsigned len) { char *p = buf + len - 1;
 extern void *(__cdecl *G00946fe0x)(int n);
 void *FUN_0083de2cx(void *a, int b, int c);
 void *FUN_00946fe0x() { void *p = G00946fe0x(0x50); if (!p) return p; FUN_0083de2cx(p, 0, 0x50); return p; }
+struct S0094da60x { unsigned char p[0x60]; void *f60; };
+void FUN_00959d00x(void *a, void *b, void *c, void *d);
+int FUN_0094da60x(S0094da60x *a, void *b, void *c, void *d) { FUN_00959d00x(a->f60, d, c, b); return 1; }
