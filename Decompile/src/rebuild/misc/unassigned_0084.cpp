@@ -118,3 +118,5 @@ int FUN_008764e0x(void *a, void *b, void *c, void *d, void *e) { return FUN_0084
 int FUN_00885b10x(void *a); int FUN_00885da0x(void *a);
 struct S00875800x { unsigned char p[4]; int f4; };
 int FUN_00875800x(S00875800x *a) { int t = a->f4; if (t == 0x18) return FUN_00885b10x(a); if (t == 0x17) return FUN_00885da0x(a); return 0; }
+int FUN_0087f720x(int a, void *b, void *c, void *d, void *e);
+int FUN_00875850x(int a, void *b, void *c, void *d, void *e) { return FUN_0087f720x(a + 0xc, b, c, d, e) != 0; }
