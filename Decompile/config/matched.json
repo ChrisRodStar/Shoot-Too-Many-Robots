@@ -7316,6 +7316,24 @@
       }
     },
     {
+      "address": "0x00526900",
+      "size": 12,
+      "symbol": "?FUN_00526900@C00526900@@QAEXXZ",
+      "source": "src/rebuild/misc/unassigned_0015.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0015.cpp",
+      "relocations": {
+        "_v_00526900": "0x009e1d2c",
+        "?FUN_55b650@C00526900@@QAEXXZ": "0x0055b650"
+      }
+    },
+    {
       "address": "0x00526910",
       "size": 63,
       "symbol": "?vfunc_06@RobotBehaviorCharger@@UAEXXZ",
@@ -12514,6 +12532,24 @@
       }
     },
     {
+      "address": "0x005a9d40",
+      "size": 12,
+      "symbol": "?FUN_005a9d40@C005a9d40@@QAEXXZ",
+      "source": "src/rebuild/misc/unassigned_0024.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0024.cpp",
+      "relocations": {
+        "_v_005a9d40": "0x009ea79c",
+        "?FUN_5b4090@C005a9d40@@QAEXXZ": "0x005b4090"
+      }
+    },
+    {
       "address": "0x005aa2c0",
       "size": 51,
       "symbol": "?vfunc_26@HealthPickup@@QAEXPAUHealthPickupTarget@@@Z",
@@ -15804,6 +15840,24 @@
         "/IDecompile/include"
       ],
       "unit": "game/PCPlatformContent.cpp"
+    },
+    {
+      "address": "0x005cb050",
+      "size": 12,
+      "symbol": "?FUN_005cb050@C005cb050@@QAEXXZ",
+      "source": "src/rebuild/misc/unassigned_0027.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0027.cpp",
+      "relocations": {
+        "_v_005cb050": "0x009eda3c",
+        "?FUN_5cb240@C005cb050@@QAEXXZ": "0x005cb240"
+      }
     },
     {
       "address": "0x005cb2c0",
@@ -26319,6 +26373,23 @@
       }
     },
     {
+      "address": "0x006f4b10",
+      "size": 7,
+      "symbol": "?FUN_006f4b10@C006f4b10@@QAEXXZ",
+      "source": "src/rebuild/misc/unassigned_0051.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0051.cpp",
+      "relocations": {
+        "_v_006f4b10": "0x009fea00"
+      }
+    },
+    {
       "address": "0x006f4cd0",
       "size": 10,
       "symbol": "?set@S_006f4cd0@@QAEXH@Z",
@@ -28158,6 +28229,23 @@
       }
     },
     {
+      "address": "0x00722da0",
+      "size": 7,
+      "symbol": "?FUN_00722da0@C00722da0@@QAEXXZ",
+      "source": "src/rebuild/misc/unassigned_0055.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0055.cpp",
+      "relocations": {
+        "_v_00722da0": "0x00a00bec"
+      }
+    },
+    {
       "address": "0x00722db0",
       "size": 5,
       "symbol": "?vfunc_01@ControllerVibrationManager@@UAEXXZ",
@@ -29075,6 +29163,24 @@
       "unit": "misc/unassigned_0056.cpp"
     },
     {
+      "address": "0x0072f470",
+      "size": 12,
+      "symbol": "?FUN_0072f470@C0072f470@@QAEXXZ",
+      "source": "src/rebuild/misc/unassigned_0056.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0056.cpp",
+      "relocations": {
+        "_v_0072f470": "0x00a012a0",
+        "?FUN_72f3b0@C0072f470@@QAEXXZ": "0x0072f3b0"
+      }
+    },
+    {
       "address": "0x0072f670",
       "size": 30,
       "symbol": "?vfunc_00@InputDevice@@UAEPAXI@Z",
@@ -29730,6 +29836,23 @@
       "unit": "misc/unassigned_0057.cpp"
     },
     {
+      "address": "0x007420b0",
+      "size": 7,
+      "symbol": "?FUN_007420b0@C007420b0@@QAEXXZ",
+      "source": "src/rebuild/misc/unassigned_0057.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0057.cpp",
+      "relocations": {
+        "_v_007420b0": "0x00a02ce8"
+      }
+    },
+    {
       "address": "0x007420c0",
       "size": 31,
       "symbol": "??_GPhysXShapeDesc@@UAEPAXI@Z",
@@ -30104,6 +30227,23 @@
       "unit": "physics/NxJointDesc.cpp",
       "relocations": {
         "?checkValid@NxJointDesc@@QAEIXZ": "0x00747f70"
+      }
+    },
+    {
+      "address": "0x0074b670",
+      "size": 7,
+      "symbol": "?FUN_0074b670@C0074b670@@QAEXXZ",
+      "source": "src/rebuild/misc/unassigned_0058.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0058.cpp",
+      "relocations": {
+        "_v_0074b670": "0x00a02ff4"
       }
     },
     {
@@ -30610,6 +30750,23 @@
       "unit": "game/SimpleFileReadJob.cpp"
     },
     {
+      "address": "0x00756880",
+      "size": 7,
+      "symbol": "?FUN_00756880@C00756880@@QAEXXZ",
+      "source": "src/rebuild/misc/unassigned_0059.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0059.cpp",
+      "relocations": {
+        "_v_00756880": "0x00a034dc"
+      }
+    },
+    {
       "address": "0x00756a80",
       "size": 7,
       "symbol": "?FUN_00756a80@C00756a80@@QAEMXZ",
@@ -31010,6 +31167,24 @@
       "unit": "game/IniFileContentLoader.cpp"
     },
     {
+      "address": "0x007640a0",
+      "size": 12,
+      "symbol": "?FUN_007640a0@C007640a0@@QAEXXZ",
+      "source": "src/rebuild/misc/unassigned_0060.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0060.cpp",
+      "relocations": {
+        "_v_007640a0": "0x00a05784",
+        "?FUN_5d26d0@C007640a0@@QAEXXZ": "0x005d26d0"
+      }
+    },
+    {
       "address": "0x007648b0",
       "size": 36,
       "symbol": "??_GDepthStencilSurface@@UAEPAXI@Z",
@@ -31087,6 +31262,24 @@
         "/IDecompile/include"
       ],
       "unit": "game/RenderDevice.cpp"
+    },
+    {
+      "address": "0x00768210",
+      "size": 12,
+      "symbol": "?FUN_00768210@C00768210@@QAEXXZ",
+      "source": "src/rebuild/misc/unassigned_0060.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0060.cpp",
+      "relocations": {
+        "_v_00768210": "0x00a05df4",
+        "?FUN_5d26d0@C00768210@@QAEXXZ": "0x005d26d0"
+      }
     },
     {
       "address": "0x007689e0",

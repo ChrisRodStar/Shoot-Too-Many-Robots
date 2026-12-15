@@ -20,3 +20,6 @@ int FUN_0073a580(int a, unsigned char *b) { *b = 0; return ((int *)((int *)_g_00
 int FUN_0073a5a0(int a, unsigned char *b) { *b = 0; return ((int *)((int *)_g_00af2418)[0x90 / 4])[0xe4 / 4]; }
 int FUN_0073a5c0(int a, unsigned char *b) { *b = 0; return ((int *)((int *)_g_00af2418)[0x90 / 4])[0xe8 / 4]; }
 int FUN_0073a5e0(int a, unsigned char *b) { *b = 0; return ((int *)((int *)_g_00af2418)[0x90 / 4])[0xec / 4]; }
+extern "C" { extern char v_007420b0[]; }
+struct C007420b0 { void FUN_007420b0(); };
+void C007420b0::FUN_007420b0() { *(void **)this = (void *)v_007420b0; }

@@ -37,3 +37,10 @@ void FUN_0075d5b0() { FUN_0075d390(); }
 void FUN_0075fab0() { FUN_00820e60(); }
 void FUN_0075fac0() { FUN_0083e29e(); }
 void FUN_0075fad0() { FUN_0083e29e(); }
+extern "C" { extern char v_007640a0[]; }
+struct C007640a0 { void FUN_5d26d0(); void FUN_007640a0(); };
+void C007640a0::FUN_007640a0() { *(void **)this = (void *)v_007640a0; FUN_5d26d0(); }
+extern "C" { extern char v_00768210[]; }
+struct C00768210 { void FUN_5d26d0(); void FUN_00768210(); };
+void C00768210::FUN_00768210() { *(void **)this = (void *)v_00768210; FUN_5d26d0(); }
+

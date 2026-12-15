@@ -11,3 +11,7 @@ int S_007329c0::get() { return v; }
 
 struct F_0072ea00 { unsigned char p[36]; float v; float get(); };
 float F_0072ea00::get() { return v; }
+extern "C" { extern char v_0072f470[]; }
+struct C0072f470 { void FUN_72f3b0(); void FUN_0072f470(); };
+void C0072f470::FUN_0072f470() { *(void **)this = (void *)v_0072f470; FUN_72f3b0(); }
+

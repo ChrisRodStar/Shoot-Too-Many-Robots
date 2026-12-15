@@ -71,4 +71,6 @@ void C00748230::FUN_00748230(float f) { sub->v141(f); sub->v81(); }
 struct V00751ae0 { virtual int v0(); virtual int v1(); virtual void v2(unsigned short x); virtual int v3(); virtual int v4(); virtual int v5(); virtual int v6(); virtual int v7(); virtual int v8(); virtual int v9(); virtual int v10(); virtual int v11(); virtual int v12(); virtual int v13(); virtual int v14(); virtual int v15(); virtual int v16(); virtual int v17(); virtual int v18(); virtual unsigned int v19(); virtual V00751ae0 **v20(); virtual void v21(unsigned short x); };
 struct C00751ae0 { char pad[0x60]; V00751ae0 *obj; unsigned short f64; void FUN_00751ae0(unsigned short x); };
 void C00751ae0::FUN_00751ae0(unsigned short x) { if (x == f64) return; f64 = x; if (obj) { unsigned int n = obj->v19(); V00751ae0 **arr = obj->v20(); for (unsigned int i = 0; i < n; i++) arr[i]->v2(x); obj->v21(x); } }
-
+extern "C" { extern char v_0074b670[]; }
+struct C0074b670 { void FUN_0074b670(); };
+void C0074b670::FUN_0074b670() { *(void **)this = (void *)v_0074b670; }
