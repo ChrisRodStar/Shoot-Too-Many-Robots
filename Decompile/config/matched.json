@@ -70308,6 +70308,23 @@
       }
     },
     {
+      "address": "0x00857bc0",
+      "size": 75,
+      "symbol": "?FUN_00857bc0x@@YAHPAUS00857bc0x@@0@Z",
+      "source": "src/rebuild/misc/unassigned_0081.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0081.cpp",
+      "relocations": {
+        "?FUN_0084e620x@@YAHPAX0@Z": "0x0084e620"
+      }
+    },
+    {
       "address": "0x00857c10",
       "size": 73,
       "symbol": "?FUN_00857c10x@@YAHPAX00@Z",

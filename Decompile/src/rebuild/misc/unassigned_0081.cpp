@@ -290,3 +290,7 @@ int FUN_0084e620x(void *a, void *b);
 struct I00857910x { unsigned char p[8]; void *f8; void *fc; };
 struct S00857910x { unsigned char p[0x14]; I00857910x *f14; };
 int FUN_00857910x(S00857910x *b, S00857910x *a) { if (!FUN_0084e620x(b->f14->f8, a->f14->f8)) { if (!FUN_0084e620x(b->f14->fc, a->f14->fc)) return 1; } return 0; }
+int FUN_0084e620x(void *a, void *b);
+struct I00857bc0x { unsigned char p[8]; void *f8; void *fc; void *f10; void *f14; };
+struct S00857bc0x { unsigned char p[0x14]; I00857bc0x *f14; };
+int FUN_00857bc0x(S00857bc0x *a, S00857bc0x *b) { if (!FUN_0084e620x(b->f14->f10, a->f14->f10)) { if (!FUN_0084e620x(b->f14->f14, a->f14->f14)) return 1; } return 0; }
