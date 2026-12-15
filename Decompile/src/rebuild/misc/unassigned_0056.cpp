@@ -30,3 +30,15 @@ struct C0072c4a0 { int f0; int f4; int f8; C0072c4a0 *FUN_0072c4a0(); };
 C0072c4a0 *C0072c4a0::FUN_0072c4a0() { f0 = -1; f4 = 0; f8 = 0; return this; }
 struct C007383f0 { unsigned char p[0xc]; float fC; float f10; C007383f0 *FUN_007383f0(); };
 C007383f0 *C007383f0::FUN_007383f0() { fC = 0.0f; f10 = 0.0f; return this; }
+struct T00732980 { bool FUN_00748900(); };
+struct C00732980 { unsigned char p[8]; T00732980 *f8; bool FUN_00732980(); };
+bool C00732980::FUN_00732980() { if (f8) return f8->FUN_00748900(); return false; }
+struct T00732990 { bool FUN_00748910(); };
+struct C00732990 { unsigned char p[8]; T00732990 *f8; bool FUN_00732990(); };
+bool C00732990::FUN_00732990() { if (f8) return f8->FUN_00748910(); return false; }
+struct T007329a0 { int FUN_00748fb0(); };
+struct C007329a0 { unsigned char p[8]; T007329a0 *f8; int FUN_007329a0(); };
+int C007329a0::FUN_007329a0() { if (f8) return f8->FUN_00748fb0(); return 0; }
+struct T007329b0 { int FUN_00748fd0(); };
+struct C007329b0 { unsigned char p[8]; T007329b0 *f8; int FUN_007329b0(); };
+int C007329b0::FUN_007329b0() { if (f8) return f8->FUN_00748fd0(); return 0; }
