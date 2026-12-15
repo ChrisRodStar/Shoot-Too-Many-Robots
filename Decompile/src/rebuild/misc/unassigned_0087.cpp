@@ -19,3 +19,5 @@ struct B0089dda0x { void init(int a); };
 extern void *V0089dda0x[];
 struct C0089dda0x { B0089dda0x b; C0089dda0x(); };
 C0089dda0x::C0089dda0x() { ((B0089dda0x *)this)->init(1); *(void **)this = &V0089dda0x; }
+struct B0089e3e0x { void g(int a, float b, int c); };
+void FUN_0089e3e0x(B0089e3e0x *t, float x) { t->g(0, x, 0); }
