@@ -327,3 +327,7 @@ void FUN_009c41c0() { if (g_009c41c0) FUN_00820e60((void *)g_009c41c0); }
 struct G_0178h { int v; void FUN_0073cfd0(); };
 extern "C" { extern G_0178h g_009c3f70; }
 void FUN_009c3f70() { g_009c3f70.FUN_0073cfd0(); if (g_009c3f70.v) FUN_00820e60((void *)g_009c3f70.v); }
+struct G_0178el { char pad[0x18]; void FUN_008214a0(); };
+struct G_0178lp { G_0178el *begin; G_0178el *end; };
+extern "C" { extern G_0178lp g_009c41e0; }
+void FUN_009c41e0() { G_0178el *p = g_009c41e0.begin; G_0178el *e = g_009c41e0.end; while (p != e) { p->FUN_008214a0(); ++p; } if (g_009c41e0.begin) FUN_00820e60(g_009c41e0.begin); }
