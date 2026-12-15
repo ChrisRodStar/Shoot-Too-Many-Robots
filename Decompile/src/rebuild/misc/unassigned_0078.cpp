@@ -126,3 +126,41 @@ extern "C" { extern void (*g_0083e590_fp)(); }
 void FUN_0083e590() { g_0083e590_fp(); }
 extern "C" { extern void (*g_0083e596_fp)(); }
 void FUN_0083e596() { g_0083e596_fp(); }
+
+extern "C" { extern int (__stdcall *g_00839780_fp)(void *); extern int (__stdcall *g_008397e0_fp)(void *); }
+struct C00839780 { void FUN_00839780(); };
+void C00839780::FUN_00839780() { g_00839780_fp(this); }
+struct C008397e0 { void *f0; void FUN_008397e0(); };
+void C008397e0::FUN_008397e0() { g_008397e0_fp(f0); }
+
+extern "C" { extern int (__stdcall *g_00839790_fp)(void *); extern int (__stdcall *g_008397a0_fp)(void *); extern int (__stdcall *g_008397b0_fp)(void *); extern int (__stdcall *g_00839850_fp)(void *); extern int (__stdcall *g_00839860_fp)(void *); }
+struct C00839790 { void FUN_00839790(); };
+void C00839790::FUN_00839790() { g_00839790_fp(this); }
+struct C008397a0 { bool FUN_008397a0(); };
+bool C008397a0::FUN_008397a0() { return g_008397a0_fp(this) != 0; }
+struct C008397b0 { void FUN_008397b0(); };
+void C008397b0::FUN_008397b0() { g_008397b0_fp(this); }
+struct C00839850 { void *f0; void FUN_00839850(); };
+void C00839850::FUN_00839850() { g_00839850_fp(f0); }
+struct C00839860 { void *f0; bool FUN_00839860(); };
+bool C00839860::FUN_00839860() { void *t = f0; return g_00839860_fp(t) != 0; }
+
+extern "C" { extern int (__stdcall *g_008397c0_fp)(void *); extern int (__stdcall *g_008397f0_fp)(void *); }
+struct C008397c0 { void *f0; C008397c0 *FUN_008397c0(void *v); };
+C008397c0 *C008397c0::FUN_008397c0(void *v) { f0 = v; g_008397c0_fp(v); return this; }
+struct C008397f0 { void *f0; bool f4; C008397f0 *FUN_008397f0(void *v); };
+C008397f0 *C008397f0::FUN_008397f0(void *v) { f0 = v; f4 = g_008397f0_fp(v) != 0; return this; }
+
+struct S0083b9c0 { int f0; int f4; };
+struct C0083b9c0 { int f0; int f4; void FUN_0083b9c0(S0083b9c0 *o); };
+void C0083b9c0::FUN_0083b9c0(S0083b9c0 *o) { int a = f0; int b = f4; o->f0 = a; o->f4 = b; }
+extern "C" { extern int (*g_0083c0e0_fp)(void *, int); }
+void FUN_0083c0e0(void *a) { g_0083c0e0_fp(a, 0x10); }
+struct S0083c2a0 { int f0; int f4; };
+void FUN_0083c2a0(S0083c2a0 *o) { o->f0 = 0x20; o->f4 = 0x80; }
+struct C0083b330 { char pad[0x8]; int f8; int fc; int f10; bool FUN_0083b330(); };
+bool C0083b330::FUN_0083b330() { f8 += (int)this; fc += (int)this; f10 += (int)this; return 1; }
+
+struct S0083c700 { int f0; int f4; int f8; };
+struct C0083c700 { int f0; int f4; int f8; C0083c700(S0083c700 *o); };
+C0083c700::C0083c700(S0083c700 *o) { f0 = o->f0; f4 = o->f4; f8 = o->f8; }

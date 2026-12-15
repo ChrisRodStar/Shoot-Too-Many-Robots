@@ -73,3 +73,21 @@ void C006b9da0::FUN_006b9da0() { int len = f4; if (len > 0 && f0[len - 1] == 0) 
 
 
 
+
+struct Sub_006b7270 { int f0; int f4; int f8; unsigned char fc; unsigned char p[3]; };
+struct C006b7270 { Sub_006b7270 subs[5]; unsigned char f50; void FUN_006b7270(C006b7270*); };
+void C006b7270::FUN_006b7270(C006b7270* a) { if (a->f50 & 1) { f50 |= 1; subs[0].f0 = a->subs[0].f0; subs[0].f4 = a->subs[0].f4; subs[0].f8 = a->subs[0].f8; subs[0].fc = a->subs[0].fc; } if (a->f50 & 2) { f50 |= 2; subs[1].f0 = a->subs[1].f0; subs[1].f4 = a->subs[1].f4; subs[1].f8 = a->subs[1].f8; subs[1].fc = a->subs[1].fc; } if (a->f50 & 4) { f50 |= 4; subs[2].f0 = a->subs[2].f0; subs[2].f4 = a->subs[2].f4; subs[2].f8 = a->subs[2].f8; subs[2].fc = a->subs[2].fc; } if (a->f50 & 8) { f50 |= 8; subs[3].f0 = a->subs[3].f0; subs[3].f4 = a->subs[3].f4; subs[3].f8 = a->subs[3].f8; subs[3].fc = a->subs[3].fc; } if (a->f50 & 0x10) { f50 |= 0x10; subs[4].f0 = a->subs[4].f0; subs[4].f4 = a->subs[4].f4; subs[4].f8 = a->subs[4].f8; subs[4].fc = a->subs[4].fc; } }
+
+
+
+
+
+
+extern "C" { extern double d_009ced18; }
+struct C006b0490 { unsigned char p[0x13a]; unsigned short f13a; unsigned char p2[3]; unsigned char f13f; void FUN_006b0490(float); };
+void C006b0490::FUN_006b0490(float x) { if (x == 1.0f) { f13f &= ~4; f13a = 20; } else { f13f |= 4; f13a = (unsigned short)(x * d_009ced18); } }
+
+
+
+struct S006b9f30 { int f0; int f4; };
+bool FUN_006b9f30(S006b9f30* a, S006b9f30* b) { if (a->f0 != b->f0) { return false; } const unsigned char* s1 = (const unsigned char*)((a->f4 & ~3) + 8); const unsigned char* s2 = (const unsigned char*)((b->f4 & ~3) + 8); while (1) { unsigned char c1 = *s1; if (c1 != *s2) { return false; } if (c1 == 0) { break; } ++s1; ++s2; } return true; }

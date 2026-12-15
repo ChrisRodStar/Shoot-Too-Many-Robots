@@ -47,7 +47,7 @@ void *FUN_00860260(void *p) { return (char *)p + 0x14; }
 
 struct T0085df50 { char pad[0x4]; int f4; int f8; };
 struct S0085df50 { T0085df50 *f0; };
-int FUN_0085df50(S0085df50 *a, S0085df50 *b) { T0085df50 *ta = a->f0; T0085df50 *tb = b->f0; int d = ta->f4 - tb->f4; if (d) return d; return ta->f8 - tb->f8; }
+int FUN_0085df50(S0085df50 *b, S0085df50 *a) { T0085df50 *tb = b->f0; T0085df50 *ta = a->f0; int d = ta->f4 - tb->f4; if (d) return d; return ta->f8 - tb->f8; }
 struct S0085e080 { int f0; int f4; };
 int FUN_0085e080(S0085e080 *a, S0085e080 *b) { int d = a->f0 - b->f0; if (d) return d; return a->f4 - b->f4; }
 extern "C" { extern int d_00862430[]; }
