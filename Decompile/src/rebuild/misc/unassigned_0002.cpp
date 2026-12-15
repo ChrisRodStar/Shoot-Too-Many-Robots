@@ -65,3 +65,6 @@ bool C00429400::FUN_00429400() { return f18 || f308->FUN_00517890(); }
 struct T0042b5d0 { unsigned char p[0x40]; unsigned char f40; };
 struct C0042b5d0 { unsigned char p[0x2ec]; T0042b5d0 **f2ec; void FUN_0042b5d0(unsigned i, unsigned char v); };
 void C0042b5d0::FUN_0042b5d0(unsigned i, unsigned char v) { if (i < 4) f2ec[i]->f40 = v; }
+struct V00428c30 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); };
+struct C00428c30 { unsigned char p[0x30c]; V00428c30 *f30c; void FUN_00428c30(bool b); };
+void C00428c30::FUN_00428c30(bool b) { if (b) { V00428c30 *p = f30c; if (p) p->v17(); } }
