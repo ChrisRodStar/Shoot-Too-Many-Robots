@@ -178,3 +178,33 @@ int FUN_0088e6f0x(S0088e6f0x *dst, S0088e6f0x *src) { if (FUN_0085a4a0x(dst, src
 void __cdecl FUN_0084d460x(void *a);
 struct S008910c0x { unsigned char f0; unsigned char p[3]; void *f4; void *f8; void *f0c; };
 void FUN_008910c0x(S008910c0x *a) { FUN_0084d460x(a->f4); if ((a->f0 & 4) == 0) FUN_00845ea0x(a->f8, (void *)0x87dfb0); FUN_00845ea0x(a->f0c, (void *)0x84d460); FUN_008459e0x(a); }
+int __cdecl FUN_00895c40x(void *a, void *b, int c);
+struct S00895d70x { int f0; unsigned char p[4]; void *f8; };
+int FUN_00895d70x(S00895d70x *a, void *b, int *out) { *out = 0; if (!a->f0) return 1; int r = FUN_00895c40x(b, (char *)a + 8, a->f0); if (r < 0) return -1; a->f0 = 0; *out = r; return 1; }
+int __cdecl FUN_00847160x(int a, int b, int c, void *d, int e);
+struct S008902c0x { unsigned char p[0x24]; int (__cdecl *f24)(void *a, void *b, int c, void *d); };
+S008902c0x *FUN_008902c0x(S008902c0x *a, void *b) { int (__cdecl *fn)(void *a, void *b, int c, void *d) = a->f24; if (fn && fn(a, &a, 0, b)) return a; FUN_00847160x(0x26, 0xb9, 0x92, (void *)0xa3d7c8, 0x7e); return 0; }
+struct S00897d80x { int f0; void *f4; unsigned char p[8]; void *f10; void *f14; void *f18; unsigned char f1c; };
+void FUN_00897d80x(S00897d80x *a) { if ((a->f1c & 1) != 0) { FUN_008459e0x(a->f4); if (a->f0 == 3) { FUN_008459e0x(a->f10); FUN_008459e0x(a->f14); FUN_008459e0x(a->f18); } } FUN_008459e0x(a); }
+int __cdecl FUN_008767f0x(int a, int b);
+int __cdecl FUN_00847160x(int a, int b, int c, void *d, int e);
+int __cdecl FUN_008843a0x(int a, int b, int c, int d);
+int FUN_00890390x(void *a, int b) { int r = b; if (!b) { r = FUN_008767f0x(0, 0); if (!r) { FUN_00847160x(0x21, 0x87, 0x41, (void *)0xa3d800, 0x8f); return 0; } } return FUN_008843a0x((int)a, 0x34, 0x17, r); }
+struct F00896130x { unsigned char p[4]; void *f4; };
+struct S00896130x { unsigned char p[0xc]; int f0c; unsigned char p2[4]; int f14; unsigned char p3[8]; F00896130x *f20; };
+int FUN_00896130x(S00896130x *a) { F00896130x *p = a->f20; if (!p) return 0; if (p->f4) FUN_008459e0x(p->f4); FUN_008459e0x(p); a->f0c = 0; a->f20 = 0; a->f14 = 0; return 1; }
+struct F0088b980x { unsigned char p[0x20]; int f20; };
+struct S0088b980x { unsigned char p[8]; F0088b980x *f8; };
+void __cdecl FUN_00849890x(void *a, void *b, void *c);
+void __cdecl FUN_00849850x(void *a, void *b);
+void __cdecl FUN_008497a0x(void *a);
+void __cdecl FUN_0088b980x(void *a) { S0088b980x *s = (S0088b980x *)a; if (!s) return; if (!s->f8) return; s->f8->f20 = 0; FUN_00849890x(s->f8, (void *)0x88b950, s->f8); FUN_00849850x(s->f8, (void *)0x88b970); return FUN_008497a0x(s->f8); }
+struct K0089a360x { short f0; short f2; int FUN_00410950x(); };
+struct N0089a360x { short f0; short f2; unsigned char p[8]; N0089a360x *fc; };
+struct R0089a360x { N0089a360x *f0; void *f4; int f8; };
+struct C0089a360x { N0089a360x **f0; unsigned char p[12]; int f10; R0089a360x *FUN_0089a360x(R0089a360x *out, K0089a360x *key); };
+R0089a360x *C0089a360x::FUN_0089a360x(R0089a360x *out, K0089a360x *key) { unsigned int idx = (unsigned int)key->FUN_00410950x() % (unsigned int)f10; N0089a360x *node = f0[idx]; if (node) { while (node && (key->f0 != node->f0 || key->f2 != node->f2)) node = node->fc; } out->f4 = this; out->f0 = node; out->f8 = idx; return out; }
+struct O00896730x { int f0; int f4; int f8; int fc; int f10; int f14; int f18; };
+struct S00896730x { unsigned char p[0xc]; int fc; unsigned char p2[4]; int f14; unsigned char p3[4]; int f1c; O00896730x *f20; };
+O00896730x *__cdecl FUN_00845840x(int a, void *b, int c);
+int FUN_00896730x(S00896730x *a) { O00896730x *o = FUN_00845840x(0xa5c, (void *)0xa3e384, 0x74); if (!o) return 0; o->f0 = 0; o->f8 = 0; o->fc = 0; o->f4 = 0; o->f18 = 1; o->f14 = 1; o->f10 = 0; a->f20 = o; a->fc = 1; a->f14 = 0; a->f1c = 0; return 1; }
