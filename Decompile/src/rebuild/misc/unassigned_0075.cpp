@@ -111,3 +111,16 @@ bool Unit0075State::FUN_0080a820() {
 
 extern "C" { extern void* (__cdecl* _g_009cc404_fp)(void*); }
 void* FUN_00820b30(char* p) { if (p == 0) return 0; void* r = _g_009cc404_fp(p - *(int*)(p - 4)); return (char*)r - *(int*)(p - 4); }
+struct G_0075gt { int FUN_0083ae90(void *p, int n); int FUN_0083ae90(void *p, void *q); int FUN_0083aee0(void *p); };
+extern "C" { extern G_0075gt g_00b0ea74; }
+int FUN_00820e20(void *p, void *q) { return g_00b0ea74.FUN_0083ae90(p, q); }
+int FUN_00820e70(void *p) { return g_00b0ea74.FUN_0083ae90(p, 16); }
+int FUN_00820e90(void *p) { return g_00b0ea74.FUN_0083ae90(p, 16); }
+int FUN_00820eb0(void *p) { return g_00b0ea74.FUN_0083ae90(p, 16); }
+int FUN_00820f10(void *p) { return g_00b0ea74.FUN_0083ae90(p, 16); }
+int FUN_00820f30(void *p) { return g_00b0ea74.FUN_0083ae90(p, 16); }
+int FUN_00821030(void *p) { return g_00b0ea74.FUN_0083aee0(p); }
+int FUN_00821040(void *p) { return g_00b0ea74.FUN_0083aee0(p); }
+int FUN_00821090(void *p) { return g_00b0ea74.FUN_0083aee0(p); }
+int FUN_008210d0(void *p) { return g_00b0ea74.FUN_0083aee0(p); }
+int FUN_00820e60(void *p) { return g_00b0ea74.FUN_0083aee0(p); }
