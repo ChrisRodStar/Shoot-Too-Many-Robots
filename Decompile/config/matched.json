@@ -8701,6 +8701,20 @@
       }
     },
     {
+      "address": "0x0052ceb0",
+      "size": 26,
+      "symbol": "?FUN_0052ceb0@C0052ceb0@@QAEXXZ",
+      "source": "src/rebuild/misc/unassigned_0016.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0016.cpp"
+    },
+    {
       "address": "0x0052fde0",
       "size": 30,
       "symbol": "?vfunc_00@C0052fde0@@QAEPAXH@Z",
