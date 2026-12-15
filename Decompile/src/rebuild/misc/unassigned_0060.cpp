@@ -81,3 +81,5 @@ bool FUN_0075bda0x(void *a, int *out) { S0075bda0x t; if (FUN_00839900x(a, &t.b)
 void __cdecl FUN_00820e60x(void *a);
 struct S00766ff0x { int f0; void *f4; unsigned char p[0x10]; };
 void FUN_00766ff0x(S00766ff0x *b, S00766ff0x *e) { while (b != e) { if (b->f4) FUN_00820e60x(b->f4); b++; } }
+struct S00760aa0x { virtual void *v0(); virtual void *v1(); virtual void *v2(); virtual void *v3(); virtual void *v4(); virtual void *v5(); virtual void *v6(); virtual void *v7(); virtual void *v8(); virtual void *v9(); virtual void *va(); virtual void *vb(); virtual void *vc(); virtual void *vd(); virtual void *ve(); virtual unsigned char vf(); virtual void vg(); void test(); };
+void S00760aa0x::test() { if (vf()) vg(); }

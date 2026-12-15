@@ -41495,6 +41495,20 @@
       }
     },
     {
+      "address": "0x00760aa0",
+      "size": 26,
+      "symbol": "?test@S00760aa0x@@QAEXXZ",
+      "source": "src/rebuild/misc/unassigned_0060.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0060.cpp"
+    },
+    {
       "address": "0x00760ac0",
       "size": 3,
       "symbol": "?vfunc_15@RoomBossCoordinator@@UAE_NXZ",
