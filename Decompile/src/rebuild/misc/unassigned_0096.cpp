@@ -67,3 +67,6 @@ void FUN_0091dfb0x(void *a) { int **p = (int **)((char *)a + 0x33c); int i = 0x2
 extern int (__stdcall *g009274b0a)(void *a, void *b, void *c, int d);
 extern int (__cdecl *g009274b0b)(void);
 int FUN_009274b0x(void *a1, void *a2, void *a3, int *out) { int r = g009274b0a(a1, a2, a3, 0); if (r == -1) return g009274b0b() == 10035 ? 81 : 56; *out = r; return 0; }
+int __cdecl FUN_009279e0x(void *a, int b, void *c, void *d, void *e);
+struct S00927a70x { unsigned char p[0x134]; int f134; };
+void *FUN_00927a70x(S00927a70x *a1, int a2, void *a3, void *a4, int *a5) { int eq = a2 == a1->f134; *a5 = FUN_009279e0x(a1, eq, a3, a4, &a1); return a1; }
