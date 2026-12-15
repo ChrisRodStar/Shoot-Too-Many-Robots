@@ -43,3 +43,6 @@ void FUN_0092f390x(S0092f390x *a) { a->f520 = 0; __int64 r = FUN_0092bd20x(); a-
 struct T0092fbf0x { int f0; unsigned char p[8]; int f0c; int f10; };
 struct S0092fbf0x { unsigned char p[0x10]; T0092fbf0x *f10; };
 int FUN_0092fbf0x(S0092fbf0x *a, int n) { T0092fbf0x *t = a->f10; if (!t) return 3; if ((t->f0 & (1 << n)) == 0) return 0; if (!t->f0c) return 0; ((int (__cdecl *)(S0092fbf0x *, int, int))t->f0c)(a, n, t->f10); return 0; }
+struct T0092fbb0x { int f0; unsigned char p[4]; int f8; int pad; int f10; };
+struct S0092fbb0x { unsigned char p[0x10]; T0092fbb0x *f10; };
+int FUN_0092fbb0x(S0092fbb0x *a, int n, int extra) { T0092fbb0x *t = a->f10; if (!t) return 3; if ((t->f0 & (1 << n)) == 0) return 0; if (!t->f8) return 0; ((int (__cdecl *)(S0092fbb0x *, int, int, int))t->f8)(a, n, extra, t->f10); return 0; }
