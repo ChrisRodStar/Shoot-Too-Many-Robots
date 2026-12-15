@@ -228,3 +228,21 @@ void FUN_00903800(int a,int b,int c) { L00903800x l; l.FUN_00791270x(); l.f0=5; 
 struct L00903530x { int f0; int f4; int f8; int fc; int f10; int f14; int f18; int f1c; int f20; int f24; void FUN_00791270x(); };
 struct V00903530x { virtual void v0(); virtual void v1(void *); };
 void FUN_00903530(int a,int b,int c) { L00903530x l; l.FUN_00791270x(); l.f0=5; l.f4=8; l.f8=a; l.f1c=b; l.f20=0xa4a504; l.f14=c; ((V00903530x *)FUN_00791a30x())->v1(&l); }
+struct L00903580x { int f0; int f4; int f8; int fc; int f10; int f14; int f18; int f1c; int f20; int f24; void FUN_00791270x(); };
+struct V00903580x { virtual void v0(); virtual void v1(void *); };
+void FUN_00903580(int a,int b,int c) { L00903580x l; l.FUN_00791270x(); l.f0=5; l.f4=8; l.f8=a; l.f1c=0xa4a50c; l.f20=c; l.f24=b; ((V00903580x *)FUN_00791a30x())->v1(&l); }
+struct L00903710x { int f0; int f4; int f8; int fc; int f10; int f14; int f18; int f1c; int f20; int f24; void FUN_00791270x(); };
+struct V00903710x { virtual void v0(); virtual void v1(void *); };
+void FUN_00903710(int a,int b,int c,int d) { L00903710x l; l.FUN_00791270x(); l.f8=a; l.f0=3; l.f4=11; l.f1c=b; l.f14=c; l.f18=d; ((V00903710x *)FUN_00791a30x())->v1(&l); }
+struct L00903760x { int f0; int f4; int f8; int fc; int f10; int f14; int f18; int f1c; int f20; int f24; void FUN_00791270x(); };
+struct V00903760x { virtual void v0(); virtual void v1(void *); };
+void FUN_00903760(int a,int b,int c,int d) { L00903760x l; l.FUN_00791270x(); l.f8=a; l.f0=4; l.f4=10; l.f24=b; l.f1c=c; l.f20=d; ((V00903760x *)FUN_00791a30x())->v1(&l); }
+struct L009037b0x { int f0; int f4; int f8; int fc; int f10; int f14; int f18; int f1c; int f20; int f24; void FUN_00791270x(); };
+struct V009037b0x { virtual void v0(); virtual void v1(void *); };
+void FUN_009037b0(int a,int b,int c,int d) { L009037b0x l; l.FUN_00791270x(); l.f8=a; l.f0=4; l.f4=10; l.f24=b; l.f1c=c; l.f14=d; ((V009037b0x *)FUN_00791a30x())->v1(&l); }
+struct L00903850x { int f0; int f4; int f8; int fc; int f10; int f14; int f18; int f1c; int f20; int f24; void FUN_00791270x(); };
+struct V00903850x { virtual void v0(); virtual void v1(void *); };
+void FUN_00903850(int a,int b,int c) { L00903850x l; l.FUN_00791270x(); l.f0=5; l.f4=10; l.f8=a; l.f1c=b; l.f20=0xa4a504; l.f14=c; ((V00903850x *)FUN_00791a30x())->v1(&l); }
+struct L009035d0x { int f0; int f4; int f8; int fc; int f10; int f14; int f18; int f1c; int f20; int f24; void FUN_00791270x(); };
+struct V009035d0x { virtual void v0(); virtual void v1(void *); };
+void FUN_009035d0(int a,int b,int c) { L009035d0x l; l.FUN_00791270x(); l.f0=5; l.f4=8; l.f8=a; l.f1c=0xa4a50c; l.f20=0xa4a504; l.f14=c; l.f24=b; ((V009035d0x *)FUN_00791a30x())->v1(&l); }
