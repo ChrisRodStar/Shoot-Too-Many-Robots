@@ -230,3 +230,4 @@ bool C0082da40::FUN_0082da40(int v) { for (int i = (int)(f4 - f0) - 1; i >= 0; i
 void FUN_00830570(int *dst, int *end, int *src) { while (dst != end) *dst++ = *src; }
 #include <math.h>
 float FUN_00830d00(const float *v) { double t = powf(v[3], v[0]); return (float)(t + t); }
+float FUN_00830cd0(const float *v) { double t = powf(v[2], v[0]); return (float)(t + t); }
