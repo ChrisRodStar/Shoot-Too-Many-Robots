@@ -68,3 +68,5 @@ void FUN_00640b40() { FUN_00640ad0(); }
 void FUN_00641390(void *p) { FUN_00641060(p, 1); }
 void __stdcall FUN_006416b0(int n);
 void FUN_006417a0() { FUN_006416b0(1); }
+struct C00639620 { char pad[5]; unsigned char f5; unsigned short f6; void FUN_006395b0(); void FUN_00638fc0(); void FUN_00639620(); };
+void C00639620::FUN_00639620() { if (f6 != 0) { f5 = 0xff; FUN_006395b0(); } else FUN_00638fc0(); }
