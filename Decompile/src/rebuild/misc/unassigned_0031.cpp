@@ -195,3 +195,5 @@ void C005e8c10::FUN_005e8c10(int *v) { if (f0 == 7 && f4 == v) return; FUN_005e8
 struct T005e52d0 { void FUN_005d4a90(); };
 struct C005e52d0 { char pad[8]; T005e52d0 *f8; void FUN_005d4a60(); void *FUN_005e52d0(int flags); };
 void *C005e52d0::FUN_005e52d0(int flags) { if (f8) f8->FUN_005d4a90(); FUN_005d4a60(); if (flags & 1) FUN_005d4400(this); return this; }
+struct C005e46e0 { char pad[0x220]; unsigned int f220; unsigned int FUN_005e3d30(); void FUN_005e46e0(unsigned int v); };
+void C005e46e0::FUN_005e46e0(unsigned int v) { unsigned int n = FUN_005e3d30(); f220 = ((n + v - 1) / n) * n; }
