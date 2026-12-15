@@ -77008,6 +77008,23 @@
       }
     },
     {
+      "address": "0x00898d90",
+      "size": 30,
+      "symbol": "?FUN_00898d90x@C00898d90x@@QAEXPAX@Z",
+      "source": "src/rebuild/misc/unassigned_0086.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0086.cpp",
+      "relocations": {
+        "?FUN_00481c40@D00898d90x@@QAEXPAX@Z": "0x00481c40"
+      }
+    },
+    {
       "address": "0x00898db0",
       "size": 24,
       "symbol": "?FUN_00898db0x@C00898db0x@@QAEXM@Z",
