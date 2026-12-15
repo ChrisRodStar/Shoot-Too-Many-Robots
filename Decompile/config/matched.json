@@ -18500,6 +18500,20 @@
       "unit": "misc/unassigned_0034.cpp"
     },
     {
+      "address": "0x0060f5d0",
+      "size": 33,
+      "symbol": "?FUN_0060f5d0@C0060f5d0@@QAEX_N@Z",
+      "source": "src/rebuild/misc/unassigned_0034.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0034.cpp"
+    },
+    {
       "address": "0x0060f690",
       "size": 5,
       "symbol": "?vfunc_05@GSysAlloc@@UAE_NHHH@Z",
@@ -18512,6 +18526,34 @@
         "/IDecompile/include"
       ],
       "unit": "scaleform/GSysAlloc.cpp"
+    },
+    {
+      "address": "0x0060f770",
+      "size": 19,
+      "symbol": "?FUN_0060f770@C0060f770@@QAEHXZ",
+      "source": "src/rebuild/misc/unassigned_0034.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0034.cpp"
+    },
+    {
+      "address": "0x0060f820",
+      "size": 17,
+      "symbol": "?FUN_0060f820@C0060f820@@QAEHXZ",
+      "source": "src/rebuild/misc/unassigned_0034.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0034.cpp"
     },
     {
       "address": "0x00610330",

@@ -28,3 +28,17 @@ double C00608a40::FUN_00608a40() { return d_00608a40; }
 void __stdcall FUN_00609630(unsigned char *a) { *a = 0; }
 struct S0060a9b0 { int f0; int f4; unsigned char f8; };
 void __stdcall FUN_0060a9b0(S0060a9b0 *a) { a->f8 = 0; a->f0 = 0; a->f4 = 0; }
+
+struct S0060f670 { char pad[0xc]; int fc; };
+bool FUN_0060f670(int a, S0060f670 *b) { return (b->fc - a) > 0; }
+
+struct C0060f5d0 { char pad[0x9c]; unsigned int flags; void FUN_0060f5d0(bool b); };
+void C0060f5d0::FUN_0060f5d0(bool b) { if (b) flags |= 0x800; else flags &= ~0x800; }
+struct C0060f640 { char pad[0x1d8]; unsigned char flags; void FUN_0060f640(bool b); };
+void C0060f640::FUN_0060f640(bool b) { unsigned int t = flags; if (b) t |= 0x20; else t &= 0xdf; flags = t; }
+struct T0060f770 { int f0; };
+struct C0060f770 { char pad[0x1c0]; T0060f770 *f1c0; int FUN_0060f770(); };
+int C0060f770::FUN_0060f770() { T0060f770 *t = f1c0; return t ? t->f0 : 100; }
+struct T0060f820 { char pad[0x4]; int f4; };
+struct C0060f820 { char pad[0x1c0]; T0060f820 *f1c0; int FUN_0060f820(); };
+int C0060f820::FUN_0060f820() { T0060f820 *t = f1c0; return t ? t->f4 : 0; }
