@@ -93,3 +93,12 @@ void *C006f5990::FUN_006f5990() { C006f3bc0 *s = &sub; s->FUN_006f3bc0(); void *
 struct S006f5d00 { int f0; int f4; int f8; int fc; };
 struct C006f5d00 { char pad[0x448]; int f448; int f44c; int f450; int f454; void FUN_006f5d00(S006f5d00 *o); };
 void C006f5d00::FUN_006f5d00(S006f5d00 *o) { S006f5d00 *p = o; p->f0 = f448; p->f4 = f44c; p->f8 = f450; p->fc = f454; }
+
+struct C006f6210 { char pad[0x45c]; unsigned char f45c; void FUN_006f6210(unsigned char a); };
+void C006f6210::FUN_006f6210(unsigned char a) { f45c = a; }
+struct C006f6300 { char pad[0x554]; int f554; int f558; void FUN_006f6300(int a, int b); };
+void C006f6300::FUN_006f6300(int a, int b) { f554 = a; f558 = b; }
+
+struct S006f7110 { int f0; int f4; };
+struct C006f7110 { char pad[0x41c]; S006f7110* f41c; unsigned f420; int FUN_006f7110(int a); };
+int C006f7110::FUN_006f7110(int a) { int r = -1; for (unsigned i = 0; i < f420; i++) { if (f41c[i].f4 == a) { r = i; break; } } return r; }
