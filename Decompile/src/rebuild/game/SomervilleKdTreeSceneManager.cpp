@@ -23,3 +23,5 @@ bool SomervilleKdTreeSceneManager::vfunc_13()
     }
     return true;
 }
+void FUN_007432f0();
+void FUN_00581ae0() { FUN_007432f0(); }

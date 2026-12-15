@@ -25,3 +25,5 @@ RobotBehaviorAerialPatrol::~RobotBehaviorAerialPatrol()
 {
     FUN_0055b650();
 }
+void FUN_00528870();
+void FUN_00528af0() { FUN_00528870(); }

@@ -10,3 +10,5 @@
 
 struct C005ae570 { void FUN_005ae090(); void *vfunc_00(int flags); };
 void *C005ae570::vfunc_00(int flags) { FUN_005ae090(); if (flags & 1) ::operator delete(this); return this; }
+void FUN_00760ac0();
+void FUN_005adf10() { FUN_00760ac0(); }

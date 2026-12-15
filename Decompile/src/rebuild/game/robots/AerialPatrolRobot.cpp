@@ -35,3 +35,5 @@ void AerialPatrolRobot::vfunc_133()
     }
     m_flags2ac = 0;
 }
+void FUN_005607d0();
+void FUN_0056a550() { FUN_005607d0(); }

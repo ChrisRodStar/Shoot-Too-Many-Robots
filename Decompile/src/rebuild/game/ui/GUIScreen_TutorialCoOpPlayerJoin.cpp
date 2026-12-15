@@ -10,3 +10,5 @@
 
 struct C004ded80 { void FUN_004deb80(); void *vfunc_00(int flags); };
 void *C004ded80::vfunc_00(int flags) { FUN_004deb80(); if (flags & 1) ::operator delete(this); return this; }
+void FUN_0044b990();
+void FUN_004dc270() { FUN_0044b990(); }

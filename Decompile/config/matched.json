@@ -5660,6 +5660,24 @@
       }
     },
     {
+      "address": "0x004dc270",
+      "size": 6,
+      "symbol": "?FUN_004dc270@@YAXXZ",
+      "source": "src/rebuild/game/ui/GUIScreen_TutorialCoOpPlayerJoin.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/ui/GUIScreen_TutorialCoOpPlayerJoin.cpp",
+      "relocations": {
+        "?FUN_0044b990@@YAXXZ": "0x0044b990",
+        "?FUN_44b990@@YAXXZ": "0x0044b990"
+      }
+    },
+    {
       "address": "0x004ded80",
       "size": 30,
       "symbol": "?vfunc_00@C004ded80@@QAEPAXH@Z",
@@ -6792,6 +6810,24 @@
       "unit": "game/KillboxWaveEventComponent.cpp"
     },
     {
+      "address": "0x004f99c0",
+      "size": 5,
+      "symbol": "?FUN_004f99c0@@YAXXZ",
+      "source": "src/rebuild/game/Projectile.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/Projectile.cpp",
+      "relocations": {
+        "?FUN_00595bd0@@YAXXZ": "0x00595bd0",
+        "?FUN_595bd0@@YAXXZ": "0x00595bd0"
+      }
+    },
+    {
       "address": "0x004fc9e0",
       "size": 37,
       "symbol": "?FUN_004fc9e0@@YAXPAXPAUS_004fc9e0@@H@Z",
@@ -7813,6 +7849,24 @@
       "unit": "misc/unassigned_0014.cpp"
     },
     {
+      "address": "0x00517d30",
+      "size": 6,
+      "symbol": "?FUN_00517d30@@YAXXZ",
+      "source": "src/rebuild/game/SomervilleCamera.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/SomervilleCamera.cpp",
+      "relocations": {
+        "?FUN_00517930@@YAXXZ": "0x00517930",
+        "?FUN_517930@@YAXXZ": "0x00517930"
+      }
+    },
+    {
       "address": "0x0051ecc0",
       "size": 7,
       "symbol": "?vfunc_09@SomervilleCamera@@UAEHXZ",
@@ -8434,6 +8488,24 @@
         "/IDecompile/include"
       ],
       "unit": "game/robots/RobotBehaviorAerialPatrol.cpp"
+    },
+    {
+      "address": "0x00528af0",
+      "size": 6,
+      "symbol": "?FUN_00528af0@@YAXXZ",
+      "source": "src/rebuild/game/robots/RobotBehaviorAerialPatrol.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/robots/RobotBehaviorAerialPatrol.cpp",
+      "relocations": {
+        "?FUN_00528870@@YAXXZ": "0x00528870",
+        "?FUN_528870@@YAXXZ": "0x00528870"
+      }
     },
     {
       "address": "0x0052aab0",
@@ -9405,6 +9477,24 @@
       "relocations": {
         "??3@YAXPAX@Z": "0x00821090",
         "?FUN_0054d830@C0054ee00@@QAEXXZ": "0x0054d830"
+      }
+    },
+    {
+      "address": "0x0054ee20",
+      "size": 6,
+      "symbol": "?FUN_0054ee20@@YAXXZ",
+      "source": "src/rebuild/game/robots/RobotBehaviorOverlord.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/robots/RobotBehaviorOverlord.cpp",
+      "relocations": {
+        "?FUN_0055bea0@@YAXXZ": "0x0055bea0",
+        "?FUN_55bea0@@YAXXZ": "0x0055bea0"
       }
     },
     {
@@ -11044,6 +11134,24 @@
       }
     },
     {
+      "address": "0x0056a550",
+      "size": 6,
+      "symbol": "?FUN_0056a550@@YAXXZ",
+      "source": "src/rebuild/game/robots/AerialPatrolRobot.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/robots/AerialPatrolRobot.cpp",
+      "relocations": {
+        "?FUN_005607d0@@YAXXZ": "0x005607d0",
+        "?FUN_5607d0@@YAXXZ": "0x005607d0"
+      }
+    },
+    {
       "address": "0x0056aab0",
       "size": 44,
       "symbol": "?vfunc_63@AerialPatrolRobot@@UAEXHM@Z",
@@ -11805,6 +11913,24 @@
         "/IDecompile/include"
       ],
       "unit": "game/NutPickup.cpp"
+    },
+    {
+      "address": "0x00581ae0",
+      "size": 6,
+      "symbol": "?FUN_00581ae0@@YAXXZ",
+      "source": "src/rebuild/game/SomervilleKdTreeSceneManager.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/SomervilleKdTreeSceneManager.cpp",
+      "relocations": {
+        "?FUN_007432f0@@YAXXZ": "0x007432f0",
+        "?FUN_7432f0@@YAXXZ": "0x007432f0"
+      }
     },
     {
       "address": "0x00581af0",
@@ -14033,6 +14159,24 @@
       }
     },
     {
+      "address": "0x0059fbe0",
+      "size": 6,
+      "symbol": "?FUN_0059fbe0@@YAXXZ",
+      "source": "src/rebuild/game/TutorialPopupEventComponent.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/TutorialPopupEventComponent.cpp",
+      "relocations": {
+        "?FUN_00760ad0@@YAXXZ": "0x00760ad0",
+        "?FUN_760ad0@@YAXXZ": "0x00760ad0"
+      }
+    },
+    {
       "address": "0x0059fbf0",
       "size": 5,
       "symbol": "?set@S_0059fbf0@@QAEXXZ",
@@ -14045,6 +14189,24 @@
         "/IDecompile/include"
       ],
       "unit": "game/TutorialPopupEventComponent.cpp"
+    },
+    {
+      "address": "0x0059fc00",
+      "size": 6,
+      "symbol": "?FUN_0059fc00@@YAXXZ",
+      "source": "src/rebuild/game/TutorialPopupEventComponent.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/TutorialPopupEventComponent.cpp",
+      "relocations": {
+        "?FUN_00760ac0@@YAXXZ": "0x00760ac0",
+        "?FUN_760ac0@@YAXXZ": "0x00760ac0"
+      }
     },
     {
       "address": "0x005a0320",
@@ -14694,6 +14856,60 @@
       }
     },
     {
+      "address": "0x005abed0",
+      "size": 6,
+      "symbol": "?FUN_005abed0@@YAXXZ",
+      "source": "src/rebuild/game/EnableDisableCollisionEventComponent.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/EnableDisableCollisionEventComponent.cpp",
+      "relocations": {
+        "?FUN_00760ac0@@YAXXZ": "0x00760ac0",
+        "?FUN_760ac0@@YAXXZ": "0x00760ac0"
+      }
+    },
+    {
+      "address": "0x005ac270",
+      "size": 6,
+      "symbol": "?FUN_005ac270@@YAXXZ",
+      "source": "src/rebuild/game/EnableDisableCollisionEventComponent.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/EnableDisableCollisionEventComponent.cpp",
+      "relocations": {
+        "?FUN_005ac010@@YAXXZ": "0x005ac010",
+        "?FUN_5ac010@@YAXXZ": "0x005ac010"
+      }
+    },
+    {
+      "address": "0x005ac280",
+      "size": 6,
+      "symbol": "?FUN_005ac280@@YAXXZ",
+      "source": "src/rebuild/game/EnableDisableCollisionEventComponent.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/EnableDisableCollisionEventComponent.cpp",
+      "relocations": {
+        "?FUN_005ac010@@YAXXZ": "0x005ac010",
+        "?FUN_5ac010@@YAXXZ": "0x005ac010"
+      }
+    },
+    {
       "address": "0x005ac350",
       "size": 30,
       "symbol": "?vfunc_00@C005ac350@@QAEPAXH@Z",
@@ -14837,6 +15053,24 @@
       }
     },
     {
+      "address": "0x005acec0",
+      "size": 6,
+      "symbol": "?FUN_005acec0@@YAXXZ",
+      "source": "src/rebuild/game/robots/KilledRobotsTrigger.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/robots/KilledRobotsTrigger.cpp",
+      "relocations": {
+        "?FUN_00756390@@YAXXZ": "0x00756390",
+        "?FUN_756390@@YAXXZ": "0x00756390"
+      }
+    },
+    {
       "address": "0x005adef0",
       "size": 30,
       "symbol": "?vfunc_00@C005adef0@@QAEPAXH@Z",
@@ -14852,6 +15086,24 @@
       "relocations": {
         "??3@YAXPAX@Z": "0x00821090",
         "?FUN_005ad1b0@C005adef0@@QAEXXZ": "0x005ad1b0"
+      }
+    },
+    {
+      "address": "0x005adf10",
+      "size": 6,
+      "symbol": "?FUN_005adf10@@YAXXZ",
+      "source": "src/rebuild/game/SpawnEventComponent.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/SpawnEventComponent.cpp",
+      "relocations": {
+        "?FUN_00760ac0@@YAXXZ": "0x00760ac0",
+        "?FUN_760ac0@@YAXXZ": "0x00760ac0"
       }
     },
     {
@@ -17029,6 +17281,42 @@
         "/IDecompile/include"
       ],
       "unit": "render/Campfire_FxParticleTrigger.cpp"
+    },
+    {
+      "address": "0x005bf360",
+      "size": 6,
+      "symbol": "?FUN_005bf360@@YAXXZ",
+      "source": "src/rebuild/render/Campfire_FxParticleTrigger.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Campfire_FxParticleTrigger.cpp",
+      "relocations": {
+        "?FUN_005bf020@@YAXXZ": "0x005bf020",
+        "?FUN_5bf020@@YAXXZ": "0x005bf020"
+      }
+    },
+    {
+      "address": "0x005bf370",
+      "size": 6,
+      "symbol": "?FUN_005bf370@@YAXXZ",
+      "source": "src/rebuild/render/Campfire_FxParticleTrigger.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "render/Campfire_FxParticleTrigger.cpp",
+      "relocations": {
+        "?FUN_005bf020@@YAXXZ": "0x005bf020",
+        "?FUN_5bf020@@YAXXZ": "0x005bf020"
+      }
     },
     {
       "address": "0x005bf4d0",
@@ -33858,6 +34146,24 @@
       }
     },
     {
+      "address": "0x0074d730",
+      "size": 6,
+      "symbol": "?FUN_0074d730@@YAXXZ",
+      "source": "src/rebuild/game/AttachmentComponent.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/AttachmentComponent.cpp",
+      "relocations": {
+        "?FUN_0074c080@@YAXXZ": "0x0074c080",
+        "?FUN_74c080@@YAXXZ": "0x0074c080"
+      }
+    },
+    {
       "address": "0x0074d740",
       "size": 30,
       "symbol": "?vfunc_00@C0074d740@@QAEPAXH@Z",
@@ -34329,6 +34635,24 @@
       "relocations": {
         "??3@YAXPAX@Z": "0x00821090",
         "?FUN_007543e0@C00754fb0@@QAEXXZ": "0x007543e0"
+      }
+    },
+    {
+      "address": "0x00754fd0",
+      "size": 6,
+      "symbol": "?FUN_00754fd0@@YAXXZ",
+      "source": "src/rebuild/game/ModelComponent.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/ModelComponent.cpp",
+      "relocations": {
+        "?FUN_00754570@@YAXXZ": "0x00754570",
+        "?FUN_754570@@YAXXZ": "0x00754570"
       }
     },
     {
@@ -48018,6 +48342,24 @@
         "/IDecompile/include"
       ],
       "unit": "online/callbacks/CCallback.cpp"
+    },
+    {
+      "address": "0x007b4d60",
+      "size": 6,
+      "symbol": "?FUN_007b4d60@@YAXXZ",
+      "source": "src/rebuild/game/Lobby2Client_Steam_Impl.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "game/Lobby2Client_Steam_Impl.cpp",
+      "relocations": {
+        "?FUN_007b4c90@@YAXXZ": "0x007b4c90",
+        "?FUN_7b4c90@@YAXXZ": "0x007b4c90"
+      }
     },
     {
       "address": "0x007b5a70",

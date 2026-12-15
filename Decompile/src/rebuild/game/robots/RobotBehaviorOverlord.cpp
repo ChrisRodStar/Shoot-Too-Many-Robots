@@ -48,3 +48,5 @@ void RobotBehaviorOverlord::vfunc_49()
 
 struct C0054fcd0 { void FUN_0054fb00(); void *vfunc_00(int flags); };
 void *C0054fcd0::vfunc_00(int flags) { FUN_0054fb00(); if (flags & 1) ::operator delete(this); return this; }
+void FUN_0055bea0();
+void FUN_0054ee20() { FUN_0055bea0(); }

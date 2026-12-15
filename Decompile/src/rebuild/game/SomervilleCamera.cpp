@@ -125,3 +125,5 @@ void SomervilleCamera::vfunc_16(void)
 
 struct C0051f0f0 { void FUN_00519e10(); void *vfunc_00(int flags); };
 void *C0051f0f0::vfunc_00(int flags) { FUN_00519e10(); if (flags & 1) ::operator delete(this); return this; }
+void FUN_00517930();
+void FUN_00517d30() { FUN_00517930(); }
