@@ -57572,6 +57572,23 @@
       }
     },
     {
+      "address": "0x0082ec80",
+      "size": 58,
+      "symbol": "?FUN_0082ec80@@YAHXZ",
+      "source": "src/rebuild/misc/unassigned_0077.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0077.cpp",
+      "relocations": {
+        "_imp__impq": "0x009cc178"
+      }
+    },
+    {
       "address": "0x0082ecd0",
       "size": 32,
       "symbol": "?FUN_0082ecd0@@YA_NXZ",
