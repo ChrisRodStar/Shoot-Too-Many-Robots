@@ -385,3 +385,22 @@ bool FUN_007d3510(S007d34f0 *o) { o->f14 = (char *)o + 0x20; return 1; }
 void FUN_007d3450(S007d3680 *o) { o->f0 = 0x20; o->f4 = 0x10; }
 struct S007d3430 { char pad[0x10]; float f10; };
 bool FUN_007d3430(S007d3430 *a, S007d3430 *b) { b->f10 = a->f10; return 1; }
+
+struct S007d4050 { int f0; int f4; char pad[0x14 - 0x8]; int f14; };
+bool FUN_007d4050(S007d4050 *o) { o->f14 += (int)o; o->f4 = 0; return 1; }
+bool FUN_007d4070(S007d4050 *o) { o->f14 -= (int)o; return 1; }
+bool FUN_007d56a0(S007d4050 *o) { o->f4 = 0; return 1; }
+bool FUN_007d41d0(S007d4050 *o) { o->f14 += (int)o; o->f4 = 0; return 1; }
+bool FUN_007d4350(S007d4050 *o) { o->f14 += (int)o; o->f4 = 0; return 1; }
+bool FUN_007d4370(S007d4050 *o) { o->f14 -= (int)o; return 1; }
+bool FUN_007d45a0(S007d4050 *o) { o->f14 -= (int)o; return 1; }
+bool FUN_007d5750(S007d4050 *o) { o->f4 = 0; return 1; }
+bool FUN_007d5800(S007d4050 *o) { o->f4 = 0; return 1; }
+bool FUN_007d5890(S007d4050 *o) { o->f4 = 0; return 1; }
+bool FUN_007d5a30(S007d4050 *o) { o->f4 = 0; return 1; }
+bool FUN_007d5a90(S007d4050 *o) { o->f4 = 0; return 1; }
+bool FUN_007d5ff0(S007d4050 *o) { o->f4 = 0; return 1; }
+bool FUN_007d61e0(S007d4050 *o) { o->f4 = 0; return 1; }
+
+void FUN_007d4080(S007d4050 *o, int n) { int sz = (n * 4 + 0x2f) & ~0xf; o->f0 = 0x20; o->f4 = 0x10; o->f0 = sz; }
+void FUN_007d4380(S007d4050 *o, int n) { int sz = (n * 4 + 0x2f) & ~0xf; o->f0 = 0x20; o->f4 = 0x10; o->f0 = sz; }
