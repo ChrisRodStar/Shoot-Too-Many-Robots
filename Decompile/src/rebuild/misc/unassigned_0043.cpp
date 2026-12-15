@@ -80,5 +80,24 @@ struct H0067d440 { char pad[0x34]; M0067d440 *f34; };
 struct A0067d440 { char pad[0x10]; H0067d440 *f10; char pad14[0x314 - 0x14]; void *f314; };
 void __stdcall FUN_0067d440(A0067d440 *a, void *b) { M0067d440 *t = a->f10->f34; if (t) { T0067d440 *tg = t->vf02(); tg->vf03(a, b); } else { void *p = a->f314 ? a->f314 : (void *)((char *)a + 0x28); FUN_005eb5a0(p, d_009fb840); } }
 
+struct TX0067d440 { virtual void vf00(void *, void *); virtual void vf01(void *, void *); virtual void vf02(void *, void *); virtual void vf03(void *, void *); virtual void vf04(void *, void *); virtual void vf05(void *, void *); virtual void vf06(void *, void *); virtual void vf07(void *, void *); virtual void vf08(void *, void *); };
+extern "C" { extern char d_009fb874[]; }
+void __stdcall FUN_0067d490(A0067d440 *a, void *b) { M0067d440 *t = a->f10->f34; if (t) { TX0067d440 *tg = (TX0067d440 *)t->vf02(); tg->vf02(a, b); } else { void *p = a->f314 ? a->f314 : (void *)((char *)a + 0x28); FUN_005eb5a0(p, d_009fb874); } }
+
+extern "C" { extern char d_009fb8a8[]; }
+void __stdcall FUN_0067d4e0(A0067d440 *a, void *b) { M0067d440 *t = a->f10->f34; if (t) { TX0067d440 *tg = (TX0067d440 *)t->vf02(); tg->vf04(a, b); } else { void *p = a->f314 ? a->f314 : (void *)((char *)a + 0x28); FUN_005eb5a0(p, d_009fb8a8); } }
+
+extern "C" { extern char d_009fb8dc[]; }
+void __stdcall FUN_0067d530(A0067d440 *a, void *b) { M0067d440 *t = a->f10->f34; if (t) { TX0067d440 *tg = (TX0067d440 *)t->vf02(); tg->vf07(a, b); } else { void *p = a->f314 ? a->f314 : (void *)((char *)a + 0x28); FUN_005eb5a0(p, d_009fb8dc); } }
+
+extern "C" { extern char d_009fb914[]; }
+void __stdcall FUN_0067d580(A0067d440 *a, void *b) { M0067d440 *t = a->f10->f34; if (t) { TX0067d440 *tg = (TX0067d440 *)t->vf02(); tg->vf08(a, b); } else { void *p = a->f314 ? a->f314 : (void *)((char *)a + 0x28); FUN_005eb5a0(p, d_009fb914); } }
+
+extern "C" { extern char d_009fb94c[]; }
+void __stdcall FUN_0067d5d0(A0067d440 *a, void *b) { M0067d440 *t = a->f10->f34; if (t) { TX0067d440 *tg = (TX0067d440 *)t->vf02(); tg->vf05(a, b); } else { void *p = a->f314 ? a->f314 : (void *)((char *)a + 0x28); FUN_005eb5a0(p, d_009fb94c); } }
+
+extern "C" { extern char d_009fb988[]; }
+void __stdcall FUN_0067d620(A0067d440 *a, void *b) { M0067d440 *t = a->f10->f34; if (t) { TX0067d440 *tg = (TX0067d440 *)t->vf02(); tg->vf06(a, b); } else { void *p = a->f314 ? a->f314 : (void *)((char *)a + 0x28); FUN_005eb5a0(p, d_009fb988); } }
+
 
 

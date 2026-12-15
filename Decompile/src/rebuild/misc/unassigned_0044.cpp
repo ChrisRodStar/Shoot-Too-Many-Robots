@@ -38,3 +38,13 @@ struct C0068f2f0 { float FUN_0068f2f0(); };
 float C0068f2f0::FUN_0068f2f0() { return d_0068f2f0; }
 struct S0068db10 { char pad[0x4]; int f4; int f8; char pad2[0x3c]; int f48; int f4c; };
 void __stdcall FUN_0068db10(S0068db10 *a) { a->f4 = 0; a->f8 = 0; a->f48 = 0; a->f4c = 0; }
+
+struct GMatrix2D { void SetIdentity(); };
+struct C00685740 { char pad[0x4]; GMatrix2D sub; C00685740 *FUN_00685740(); };
+C00685740 *C00685740::FUN_00685740() { sub.SetIdentity(); return this; }
+
+struct C006862d0 { unsigned char f0; unsigned char f1; unsigned short pad2; int f4; int f8; int fc; GMatrix2D sub; C006862d0(); };
+C006862d0::C006862d0() { f8 = 0; fc = 0; sub.SetIdentity(); f0 = 0; f1 = 2; f4 = 0; }
+
+struct C00686b40 { unsigned char f0; char pad[7]; int f8; int fc; GMatrix2D sub; void FUN_00686300(void *a); C00686b40(void *a); };
+C00686b40::C00686b40(void *a) { f8 = 0; fc = 0; sub.SetIdentity(); f0 = 0; FUN_00686300(a); }
