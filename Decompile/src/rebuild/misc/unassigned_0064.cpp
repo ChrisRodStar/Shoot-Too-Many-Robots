@@ -328,3 +328,8 @@ struct C007968a0 { void FUN_007968a0(Vunassigned0064 *a); };
 void C007968a0::FUN_007968a0(Vunassigned0064 *a) { a->v101(this); }
 struct C00796970 { void FUN_00796970(Vunassigned0064 *a); };
 void C00796970::FUN_00796970(Vunassigned0064 *a) { a->v100(this); }
+void *FUN_007b30b0(void *p);
+void *FUN_006efba0(void *a, char *s, void *x);
+struct C00792c50 { char pad[8]; void *f8; void FUN_00792c50(void *a); };
+extern "C" { extern char d_00792c50[]; }
+void C00792c50::FUN_00792c50(void *a) { FUN_006efba0(a, d_00792c50, FUN_007b30b0(f8)); }

@@ -30726,6 +30726,23 @@
       "unit": "misc/unassigned_0064.cpp"
     },
     {
+      "address": "0x00792c50",
+      "size": 31,
+      "symbol": "?FUN_00792c50@C00792c50@@QAEXPAX@Z",
+      "source": "src/rebuild/misc/unassigned_0064.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0064.cpp",
+      "relocations": {
+        "_d_00792c50": "0x00a12cb4"
+      }
+    },
+    {
       "address": "0x00792dd0",
       "size": 20,
       "symbol": "?FUN_00792dd0@C00792dd0@@QAEXPAUVunassigned0064@@@Z",
