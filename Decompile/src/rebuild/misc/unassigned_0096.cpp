@@ -62,3 +62,4 @@ void __cdecl FUN_00925ff0x(void *a, void *b, void *c);
 void __cdecl FUN_00926060y(void *a);
 struct S0091dd90x { void *f0; int f4; };
 void FUN_0091dd90x(S0091dd90x *a) { FUN_00925ff0x(a->f0, a, (void *)0x91dd70); FUN_00926060y(a->f0); a->f4 = 0; a->f0 = 0; }
+unsigned int FUN_00926080x(char *p, unsigned int len, unsigned int m) { char *e = p + len; unsigned int h = 0x1505; while (p < e) { h = (h << 5) + h ^ (signed char)*p; p++; } return h % m; }
