@@ -72,6 +72,20 @@ void C005f8c00::FUN_005f8c00() { if (f74) f74->v18()->flags |= 0x80000; }
 struct C005fd120 { int f0; int f4; int f8; int fc; int f10; int f14; unsigned char f18; char pad19[3]; int f1c; int f20; int f24; int f28; int f2c; int f30; int f34; int f38; int f3c; int f40; C005fd120(); };
 C005fd120::C005fd120() { f0 = 0; f4 = 0; f8 = 0; fc = 0; f14 = 0; f18 = 0; f1c = 0; f24 = 0; f28 = 0; f2c = 0; f30 = 0; f34 = 0; f38 = 0; f40 = 0; f10 = -1; f20 = 1000; f3c = 1000; }
 
-struct T005fe0b0 { char pad[0x8]; int f8; };
-struct C005fe0b0 { void *f0; T005fe0b0 *f4; int f8; T005fe0b0 *fc; C005fe0b0(C005fe0b0 *src); };
-C005fe0b0::C005fe0b0(C005fe0b0 *src) { f0 = src->f0; f4 = src->f4; ++src->f4->f8; f8 = src->f8; if (src->fc) src->fc->f8 = (src->fc->f8 + 1) & 0x8fffffff; fc = src->fc; }
+struct V005f7600 { virtual void v0(); virtual void v1(int a, int b, void **c); };
+struct S005f7600 { V005f7600 *f0; int f4; };
+void FUN_005f7600(S005f7600 *a, int b, void *c) { if (a->f0) a->f0->v1(a->f4, b, &c); }
+
+
+
+struct P005f92d0 { virtual void v0(); virtual void v1(int a, int b, void **c); };
+struct V005f92d0 { virtual int v0(); virtual int v1(); virtual int v2(); virtual int v3(); virtual int v4(); virtual int v5(); virtual int v6(); virtual int v7(); virtual int v8(); virtual int v9(); virtual int v10(); virtual int v11(); virtual int v12(); virtual int v13(); virtual int v14(); virtual int v15(); virtual int v16(); virtual int v17(); virtual int v18(); virtual int v19(); virtual int v20(); virtual int v21(); virtual int v22(); virtual int v23(); virtual int v24(); virtual int v25(); virtual int v26(); virtual int v27(); virtual int v28(); virtual int v29(); virtual int v30(); virtual int v31(); virtual int v32(); virtual int v33(); virtual int v34(); virtual int v35(); virtual int v36(); virtual int v37(); virtual int v38(); virtual P005f92d0 * v39(); };
+struct S005f92d0 { char pad[0x74]; V005f92d0 *f74; };
+void FUN_005f92d0(S005f92d0 *a, int b, void *c) { P005f92d0 *o = a->f74->v39(); if (o) o->v1(0x10, b, &c); }
+
+
+
+struct V005f8b90 { virtual int v0(); virtual int v1(); virtual int v2(); virtual int v3(); virtual int v4(); virtual int v5(); virtual int v6(); virtual void v7(int a, int b, unsigned char c); };
+struct P005f8b90 { char pad[0x10]; V005f8b90 sub; };
+struct C005f8b90 { char pad[0x4]; P005f8b90 *f4; int f8; void FUN_005f8b90(int a, int b, unsigned char c); };
+void C005f8b90::FUN_005f8b90(int a, int b, unsigned char c) { f4->sub.v7(f8, a, (unsigned char)(c | 1)); }

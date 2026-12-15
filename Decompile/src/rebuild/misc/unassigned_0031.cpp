@@ -70,7 +70,7 @@ struct V005eb070 { virtual int v0(); virtual int v1(); virtual int v2(); virtual
 struct C005eb070 : V005eb070 { int FUN_005eb070(); };
 int C005eb070::FUN_005eb070() { return v25(); }
 struct C005ead40 { char pad[0x964]; void *FUN_005ead40(unsigned int i); };
-void *C005ead40::FUN_005ead40(unsigned int i) { if (i < 4) return (char *)this + 0x964 + i * 36; return 0; }
+void *C005ead40::FUN_005ead40(unsigned int i) { return i < 4 ? (char *)this + 0x964 + i * 36 : 0; }
 
 struct C005eac40 { char pad[0x9c]; unsigned int flags; void FUN_005eac40(bool b); };
 void C005eac40::FUN_005eac40(bool b) { if (b) flags |= 0x4; else flags &= ~0x4; }
@@ -114,3 +114,16 @@ int C005eb610::FUN_005eb610() { return f20->v23(); }
 struct V005eb660 { virtual int v0(); virtual int v1(); virtual int v2(); virtual int v3(); virtual int v4(); virtual int v5(); virtual int v6(); virtual int v7(); virtual int v8(); virtual int v9(); virtual int v10(); virtual int v11(); virtual int v12(); virtual int v13(); virtual int v14(); virtual int v15(); virtual int v16(); virtual int v17(); virtual int v18(); virtual int v19(); virtual int v20(); virtual int v21(); virtual int v22(); virtual int v23(); virtual int v24(); virtual int v25(); virtual int v26(); virtual int v27(); virtual int v28(); virtual int v29x(int a); };
 struct C005eb660 : V005eb660 { int FUN_005eb660(int a, int b); };
 int C005eb660::FUN_005eb660(int a, int b) { return v29x(a); }
+
+struct C005e7480 { char pad[0x18]; int f18; int FUN_005e7480(void *p); };
+int FUN_005e73a0(char *s, int n);
+int C005e7480::FUN_005e7480(void *p) { char *s = (char *)p; if (!s) return f18; int n = 0; while (s[n]) n++; return FUN_005e73a0(s, n); }
+struct C005e7de0 { unsigned char f0; bool FUN_005e7de0(); };
+bool C005e7de0::FUN_005e7de0() { return f0 == 0 || f0 == 0xa; }
+extern "C" { extern long long (*g_005e4fd0_fp)(long long *); extern int (*g_005e4fc0_fp)(); }
+long long FUN_005e4fd0() { long long t; long long *p = &t; g_005e4fd0_fp(p); return *p; }
+
+struct C005e7e00 { unsigned char f0; bool FUN_005e7e00(); };
+bool C005e7e00::FUN_005e7e00() { return f0 == 3 || f0 == 4; }
+struct C005e7e20 { unsigned char f0; bool FUN_005e7e20(); };
+bool C005e7e20::FUN_005e7e20() { return f0 == 5 || f0 == 2 || f0 == 1 || f0 == 3 || f0 == 4; }

@@ -54,3 +54,22 @@ void C006b7320::FUN_006b7320(bool a, bool b) { if (((unsigned char)f68 & 1) == 0
 
 struct C006b7360 { unsigned char p[0x68]; unsigned short f68; void FUN_006b7360(int, int, int); };
 void C006b7360::FUN_006b7360(int, int, int c) { if ((c & 1) == 0) { unsigned short w = f68; bool b1 = ((w >> 1) & 1) != 0; bool b2 = ((w >> 5) & 1) != 0; if (b1 && b2) { w &= ~0x20; f68 = w; } } }
+
+
+extern "C" { extern unsigned short d_009f0240[]; }
+int __stdcall FUN_006b9df0(unsigned short c) { int node = d_009f0240[c >> 8]; if (node == 0) { return 0; } if (node == 1) { return 1; } return (d_009f0240[node + ((c >> 4) & 0xf)] & (1 << (c & 0xf))) != 0; }
+
+extern "C" { extern unsigned short d_009efe80[]; }
+int __stdcall FUN_006b9e40(unsigned short c) { int node = d_009efe80[c >> 8]; if (node == 0) { return 0; } if (node == 1) { return 1; } return (d_009efe80[node + ((c >> 4) & 0xf)] & (1 << (c & 0xf))) != 0; }
+
+extern "C" { extern unsigned short d_009f04c0[]; }
+int __stdcall FUN_006b9e90(unsigned short c) { int node = d_009f04c0[c >> 8]; if (node == 0) { return 0; } if (node == 1) { return 1; } return (d_009f04c0[node + ((c >> 4) & 0xf)] & (1 << (c & 0xf))) != 0; }
+
+extern "C" { extern unsigned short d_009ef7e0[]; }
+int __stdcall FUN_006b9ee0(unsigned short c) { int node = d_009ef7e0[c >> 8]; if (node == 0) { return 0; } if (node == 1) { return 1; } return (d_009ef7e0[node + ((c >> 4) & 0xf)] & (1 << (c & 0xf))) != 0; }
+
+struct C006b9da0 { unsigned short* f0; int f4; void FUN_006b9da0(); };
+void C006b9da0::FUN_006b9da0() { int len = f4; if (len > 0 && f0[len - 1] == 0) { --len; } int i = len - 1; while (i >= 0) { unsigned short ch = f0[i]; if (ch != 0xa && ch != 0xd) { break; } --f4; f0[i] = 0; --i; } }
+
+
+
