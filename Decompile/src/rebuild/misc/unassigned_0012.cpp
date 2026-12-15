@@ -213,3 +213,243 @@ void FUN_004fd490(void *a, S_004fd490 *b, int c) {
     b->b4 = 0;
     b->b5 = 0;
 }
+
+struct S_004fd4c0 { void *vt; unsigned char b4; unsigned char b5; };
+extern "C" { extern char g_004fd4c0[]; }
+void FUN_004fb740(void *a, S_004fd4c0 *b, int c);
+void FUN_004fd4c0(void *a, S_004fd4c0 *b, int c) {
+    if (c != 4) { FUN_004fb740(a, b, c); return; }
+    b->vt = g_004fd4c0;
+    b->b4 = 0;
+    b->b5 = 0;
+}
+
+struct S_004fd4f0 { void *vt; unsigned char b4; unsigned char b5; };
+extern "C" { extern char g_004fd4f0[]; }
+void FUN_004fb7b0(void *a, S_004fd4f0 *b, int c);
+void FUN_004fd4f0(void *a, S_004fd4f0 *b, int c) {
+    if (c != 4) { FUN_004fb7b0(a, b, c); return; }
+    b->vt = g_004fd4f0;
+    b->b4 = 0;
+    b->b5 = 0;
+}
+
+struct S_004fd520 { void *vt; unsigned char b4; unsigned char b5; };
+extern "C" { extern char g_004fd520[]; }
+void FUN_004fb820(void *a, S_004fd520 *b, int c);
+void FUN_004fd520(void *a, S_004fd520 *b, int c) {
+    if (c != 4) { FUN_004fb820(a, b, c); return; }
+    b->vt = g_004fd520;
+    b->b4 = 0;
+    b->b5 = 0;
+}
+
+struct S_004fd550 { void *vt; unsigned char b4; unsigned char b5; };
+extern "C" { extern char g_004fd550[]; }
+void FUN_004fb890(void *a, S_004fd550 *b, int c);
+void FUN_004fd550(void *a, S_004fd550 *b, int c) {
+    if (c != 4) { FUN_004fb890(a, b, c); return; }
+    b->vt = g_004fd550;
+    b->b4 = 0;
+    b->b5 = 0;
+}
+
+struct S_004fd580 { void *vt; unsigned char b4; unsigned char b5; };
+extern "C" { extern char g_004fd580[]; }
+void FUN_004fb900(void *a, S_004fd580 *b, int c);
+void FUN_004fd580(void *a, S_004fd580 *b, int c) {
+    if (c != 4) { FUN_004fb900(a, b, c); return; }
+    b->vt = g_004fd580;
+    b->b4 = 0;
+    b->b5 = 0;
+}
+
+struct S_004fd5b0 { void *vt; unsigned char b4; unsigned char b5; };
+extern "C" { extern char g_004fd5b0[]; }
+void FUN_004fb970(void *a, S_004fd5b0 *b, int c);
+void FUN_004fd5b0(void *a, S_004fd5b0 *b, int c) {
+    if (c != 4) { FUN_004fb970(a, b, c); return; }
+    b->vt = g_004fd5b0;
+    b->b4 = 0;
+    b->b5 = 0;
+}
+
+struct S_004fd5e0 { void *vt; unsigned char b4; unsigned char b5; };
+extern "C" { extern char g_004fd5e0[]; }
+void FUN_004fb9e0(void *a, S_004fd5e0 *b, int c);
+void FUN_004fd5e0(void *a, S_004fd5e0 *b, int c) {
+    if (c != 4) { FUN_004fb9e0(a, b, c); return; }
+    b->vt = g_004fd5e0;
+    b->b4 = 0;
+    b->b5 = 0;
+}
+
+struct S_004fd610 { void *vt; unsigned char b4; unsigned char b5; };
+extern "C" { extern char g_004fd610[]; }
+void FUN_004fba50(void *a, S_004fd610 *b, int c);
+void FUN_004fd610(void *a, S_004fd610 *b, int c) {
+    if (c != 4) { FUN_004fba50(a, b, c); return; }
+    b->vt = g_004fd610;
+    b->b4 = 0;
+    b->b5 = 0;
+}
+
+struct S_004fd640 { void *vt; unsigned char b4; unsigned char b5; };
+extern "C" { extern char g_004fd640[]; }
+void FUN_004fbac0(void *a, S_004fd640 *b, int c);
+void FUN_004fd640(void *a, S_004fd640 *b, int c) {
+    if (c != 4) { FUN_004fbac0(a, b, c); return; }
+    b->vt = g_004fd640;
+    b->b4 = 0;
+    b->b5 = 0;
+}
+
+struct S_004fd670 { void *vt; unsigned char b4; unsigned char b5; };
+extern "C" { extern char g_004fd670[]; }
+void FUN_004fbb30(void *a, S_004fd670 *b, int c);
+void FUN_004fd670(void *a, S_004fd670 *b, int c) {
+    if (c != 4) { FUN_004fbb30(a, b, c); return; }
+    b->vt = g_004fd670;
+    b->b4 = 0;
+    b->b5 = 0;
+}
+
+struct S_004fd6a0 { void *vt; unsigned char b4; unsigned char b5; };
+extern "C" { extern char g_004fd6a0[]; }
+void FUN_004fbba0(void *a, S_004fd6a0 *b, int c);
+void FUN_004fd6a0(void *a, S_004fd6a0 *b, int c) {
+    if (c != 4) { FUN_004fbba0(a, b, c); return; }
+    b->vt = g_004fd6a0;
+    b->b4 = 0;
+    b->b5 = 0;
+}
+
+struct S_004fd700 { void *vt; unsigned char b4; unsigned char b5; };
+extern "C" { extern char g_004fd700[]; }
+void FUN_004fbc90(void *a, S_004fd700 *b, int c);
+void FUN_004fd700(void *a, S_004fd700 *b, int c) {
+    if (c != 4) { FUN_004fbc90(a, b, c); return; }
+    b->vt = g_004fd700;
+    b->b4 = 0;
+    b->b5 = 0;
+}
+
+struct S_004fd730 { void *vt; unsigned char b4; unsigned char b5; };
+extern "C" { extern char g_004fd730[]; }
+void FUN_004fbd00(void *a, S_004fd730 *b, int c);
+void FUN_004fd730(void *a, S_004fd730 *b, int c) {
+    if (c != 4) { FUN_004fbd00(a, b, c); return; }
+    b->vt = g_004fd730;
+    b->b4 = 0;
+    b->b5 = 0;
+}
+
+struct S_004fd760 { void *vt; unsigned char b4; unsigned char b5; };
+extern "C" { extern char g_004fd760[]; }
+void FUN_004fbd70(void *a, S_004fd760 *b, int c);
+void FUN_004fd760(void *a, S_004fd760 *b, int c) {
+    if (c != 4) { FUN_004fbd70(a, b, c); return; }
+    b->vt = g_004fd760;
+    b->b4 = 0;
+    b->b5 = 0;
+}
+
+struct S_004fd790 { void *vt; unsigned char b4; unsigned char b5; };
+extern "C" { extern char g_004fd790[]; }
+void FUN_004fbde0(void *a, S_004fd790 *b, int c);
+void FUN_004fd790(void *a, S_004fd790 *b, int c) {
+    if (c != 4) { FUN_004fbde0(a, b, c); return; }
+    b->vt = g_004fd790;
+    b->b4 = 0;
+    b->b5 = 0;
+}
+
+struct S_004fd7c0 { void *vt; unsigned char b4; unsigned char b5; };
+extern "C" { extern char g_004fd7c0[]; }
+void FUN_004fbe50(void *a, S_004fd7c0 *b, int c);
+void FUN_004fd7c0(void *a, S_004fd7c0 *b, int c) {
+    if (c != 4) { FUN_004fbe50(a, b, c); return; }
+    b->vt = g_004fd7c0;
+    b->b4 = 0;
+    b->b5 = 0;
+}
+
+struct S_004fd7f0 { void *vt; unsigned char b4; unsigned char b5; };
+extern "C" { extern char g_004fd7f0[]; }
+void FUN_004fbec0(void *a, S_004fd7f0 *b, int c);
+void FUN_004fd7f0(void *a, S_004fd7f0 *b, int c) {
+    if (c != 4) { FUN_004fbec0(a, b, c); return; }
+    b->vt = g_004fd7f0;
+    b->b4 = 0;
+    b->b5 = 0;
+}
+
+struct S_004fd820 { void *vt; unsigned char b4; unsigned char b5; };
+extern "C" { extern char g_004fd820[]; }
+void FUN_004fbf30(void *a, S_004fd820 *b, int c);
+void FUN_004fd820(void *a, S_004fd820 *b, int c) {
+    if (c != 4) { FUN_004fbf30(a, b, c); return; }
+    b->vt = g_004fd820;
+    b->b4 = 0;
+    b->b5 = 0;
+}
+
+struct S_004fd850 { void *vt; unsigned char b4; unsigned char b5; };
+extern "C" { extern char g_004fd850[]; }
+void FUN_004fbfa0(void *a, S_004fd850 *b, int c);
+void FUN_004fd850(void *a, S_004fd850 *b, int c) {
+    if (c != 4) { FUN_004fbfa0(a, b, c); return; }
+    b->vt = g_004fd850;
+    b->b4 = 0;
+    b->b5 = 0;
+}
+
+struct S_004fd880 { void *vt; unsigned char b4; unsigned char b5; };
+extern "C" { extern char g_004fd880[]; }
+void FUN_004fc010(void *a, S_004fd880 *b, int c);
+void FUN_004fd880(void *a, S_004fd880 *b, int c) {
+    if (c != 4) { FUN_004fc010(a, b, c); return; }
+    b->vt = g_004fd880;
+    b->b4 = 0;
+    b->b5 = 0;
+}
+
+struct S_004fd8b0 { void *vt; unsigned char b4; unsigned char b5; };
+extern "C" { extern char g_004fd8b0[]; }
+void FUN_004fc080(void *a, S_004fd8b0 *b, int c);
+void FUN_004fd8b0(void *a, S_004fd8b0 *b, int c) {
+    if (c != 4) { FUN_004fc080(a, b, c); return; }
+    b->vt = g_004fd8b0;
+    b->b4 = 0;
+    b->b5 = 0;
+}
+
+struct S_004fd8e0 { void *vt; unsigned char b4; unsigned char b5; };
+extern "C" { extern char g_004fd8e0[]; }
+void FUN_004fc0f0(void *a, S_004fd8e0 *b, int c);
+void FUN_004fd8e0(void *a, S_004fd8e0 *b, int c) {
+    if (c != 4) { FUN_004fc0f0(a, b, c); return; }
+    b->vt = g_004fd8e0;
+    b->b4 = 0;
+    b->b5 = 0;
+}
+
+struct S_004fd910 { void *vt; unsigned char b4; unsigned char b5; };
+extern "C" { extern char g_004fd910[]; }
+void FUN_004fc160(void *a, S_004fd910 *b, int c);
+void FUN_004fd910(void *a, S_004fd910 *b, int c) {
+    if (c != 4) { FUN_004fc160(a, b, c); return; }
+    b->vt = g_004fd910;
+    b->b4 = 0;
+    b->b5 = 0;
+}
+
+struct S_004fd940 { void *vt; unsigned char b4; unsigned char b5; };
+extern "C" { extern char g_004fd940[]; }
+void FUN_004fc1d0(void *a, S_004fd940 *b, int c);
+void FUN_004fd940(void *a, S_004fd940 *b, int c) {
+    if (c != 4) { FUN_004fc1d0(a, b, c); return; }
+    b->vt = g_004fd940;
+    b->b4 = 0;
+    b->b5 = 0;
+}
