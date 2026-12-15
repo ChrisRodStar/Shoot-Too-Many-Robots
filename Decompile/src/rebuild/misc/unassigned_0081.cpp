@@ -326,3 +326,7 @@ void FUN_00847160x(int a, int b, int c, void *d, int e);
 struct T0085a500x { unsigned char p[0x64]; void *f64; };
 struct S0085a500x { T0085a500x *f0; };
 int FUN_0085a500x(S0085a500x *a, S0085a500x *b, void *c) { T0085a500x *t = a->f0; void *fp = t->f64; if (!fp) { FUN_00847160x(0x10, 0x77, 0x42, (void *)0xa30684, 0x417); return 0; } if (t != b->f0) { FUN_00847160x(0x10, 0x77, 0x65, (void *)0xa30684, 0x41c); return 0; } return ((int (*)(S0085a500x *, S0085a500x *, void *))fp)(a, b, c); }
+void FUN_00847160x(int a, int b, int c, void *d, int e);
+struct T0085a5d0x { unsigned char p[0x6c]; void *f6c; };
+struct S0085a5d0x { T0085a5d0x *f0; };
+int FUN_0085a5d0x(S0085a5d0x *a, S0085a5d0x *b, void *c) { T0085a5d0x *t = a->f0; void *fp = t->f6c; if (!fp) { FUN_00847160x(0x10, 0x78, 0x42, (void *)0xa30684, 0x437); return 0; } if (t != b->f0) { FUN_00847160x(0x10, 0x78, 0x65, (void *)0xa30684, 0x43c); return 0; } return ((int (*)(S0085a5d0x *, S0085a5d0x *, void *))fp)(a, b, c); }
