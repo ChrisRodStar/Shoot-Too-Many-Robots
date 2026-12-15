@@ -283,3 +283,43 @@ struct C00798800 { void FUN_00798800(Vunassigned0065 *a); };
 void C00798800::FUN_00798800(Vunassigned0065 *a) { a->v22(this); }
 struct C007988d0 { void FUN_007988d0(Vunassigned0065 *a); };
 void C007988d0::FUN_007988d0(Vunassigned0065 *a) { a->v21(this); }
+struct C007972f0 { void FUN_007972f0(Vunassigned0065 *a); };
+void C007972f0::FUN_007972f0(Vunassigned0065 *a) { a->v57(this); }
+struct C00797350 { void FUN_00797350(Vunassigned0065 *a); };
+void C00797350::FUN_00797350(Vunassigned0065 *a) { a->v56(this); }
+struct C007973b0 { void FUN_007973b0(Vunassigned0065 *a); };
+void C007973b0::FUN_007973b0(Vunassigned0065 *a) { a->v55(this); }
+struct C00797410 { void FUN_00797410(Vunassigned0065 *a); };
+void C00797410::FUN_00797410(Vunassigned0065 *a) { a->v54(this); }
+struct C00797470 { void FUN_00797470(Vunassigned0065 *a); };
+void C00797470::FUN_00797470(Vunassigned0065 *a) { a->v53(this); }
+struct C00797520 { void FUN_00797520(Vunassigned0065 *a); };
+void C00797520::FUN_00797520(Vunassigned0065 *a) { a->v52(this); }
+struct C00797580 { void FUN_00797580(Vunassigned0065 *a); };
+void C00797580::FUN_00797580(Vunassigned0065 *a) { a->v51(this); }
+struct C007975f0 { void FUN_007975f0(Vunassigned0065 *a); };
+void C007975f0::FUN_007975f0(Vunassigned0065 *a) { a->v50(this); }
+struct C00797650 { void FUN_00797650(Vunassigned0065 *a); };
+void C00797650::FUN_00797650(Vunassigned0065 *a) { a->v49(this); }
+struct C007976b0 { void FUN_007976b0(Vunassigned0065 *a); };
+void C007976b0::FUN_007976b0(Vunassigned0065 *a) { a->v48(this); }
+struct C00797710 { void FUN_00797710(Vunassigned0065 *a); };
+void C00797710::FUN_00797710(Vunassigned0065 *a) { a->v47(this); }
+struct C00797770 { void FUN_00797770(Vunassigned0065 *a); };
+void C00797770::FUN_00797770(Vunassigned0065 *a) { a->v46(this); }
+struct C007977d0 { void FUN_007977d0(Vunassigned0065 *a); };
+void C007977d0::FUN_007977d0(Vunassigned0065 *a) { a->v45(this); }
+struct C00797890 { void FUN_00797890(Vunassigned0065 *a); };
+void C00797890::FUN_00797890(Vunassigned0065 *a) { a->v44(this); }
+struct C00797950 { void FUN_00797950(Vunassigned0065 *a); };
+void C00797950::FUN_00797950(Vunassigned0065 *a) { a->v43(this); }
+struct C00797a30 { void FUN_00797a30(Vunassigned0065 *a); };
+void C00797a30::FUN_00797a30(Vunassigned0065 *a) { a->v42(this); }
+struct C00797b00 { void FUN_00797b00(Vunassigned0065 *a); };
+void C00797b00::FUN_00797b00(Vunassigned0065 *a) { a->v41(this); }
+struct C00797bd0 { void FUN_00797bd0(Vunassigned0065 *a); };
+void C00797bd0::FUN_00797bd0(Vunassigned0065 *a) { a->v40(this); }
+struct C00797ca0 { void FUN_00797ca0(Vunassigned0065 *a); };
+void C00797ca0::FUN_00797ca0(Vunassigned0065 *a) { a->v39(this); }
+struct C00797d70 { void FUN_00797d70(Vunassigned0065 *a); };
+void C00797d70::FUN_00797d70(Vunassigned0065 *a) { a->v38(this); }
