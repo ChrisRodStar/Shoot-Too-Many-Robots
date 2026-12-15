@@ -170,3 +170,12 @@ struct C00702230 { char pad[0x5dc]; int f; void FUN_00702230(int v); };
 void C00702230::FUN_00702230(int v) { f = v; }
 struct C00706770 { char pad[0x20b0]; int f; void FUN_00706770(int v); };
 void C00706770::FUN_00706770(int v) { f = v; }
+
+struct R007007b0 { int fr; };
+struct S007007b0 { int f0; R007007b0* f4; };
+struct C007007b0 { int f0; R007007b0* f4; C007007b0& FUN_007007b0(S007007b0* p); };
+C007007b0& C007007b0::FUN_007007b0(S007007b0* p) { f0 = p->f0; f4 = p->f4; if (f4) f4->fr++; return *this; }
+struct C00702240 { char pad[4]; int f4; bool FUN_00702240(); };
+bool C00702240::FUN_00702240() { return f4 == 0; }
+struct C00707400 { char pad[0x206c]; unsigned f206c; char pad2[0x110]; int f2180; bool FUN_00707400(); };
+bool C00707400::FUN_00707400() { return f206c > 0 || f2180 != 0; }
