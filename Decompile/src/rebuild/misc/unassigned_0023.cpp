@@ -24,3 +24,20 @@ struct S_0059d950 { unsigned char p[76]; int v; void set(int x); };
 void S_0059d950::set(int x) { v = x; }
 struct S_0059d960 { unsigned char p[80]; int v; void set(int x); };
 void S_0059d960::set(int x) { v = x; }
+
+struct T00595000 { char pad[0x1ff]; unsigned char f1ff; };
+struct C00595000 { char pad[0x88]; T00595000* f88; unsigned char FUN_00595000(); };
+unsigned char C00595000::FUN_00595000() { return f88->f1ff; }
+bool FUN_00599760(int x) { return x == 5; }
+
+int FUN_00594de0(bool b) { if (b) return 0x08e21000; return 0x28e21000; }
+bool FUN_00599740(int x) { return x < 5 || x > 6; }
+struct C00599090 { unsigned short f0; int f4; int f8; int fc; int f10; C00599090(); };
+C00599090::C00599090() { f0 = 0; f4 = 0; f8 = 0; fc = 0; f10 = 0; }
+
+int FUN_00599770(int x) { switch (x) { case 0: return 2; case 1: return 1; case 2: return 4; default: return 0; } }
+
+struct C0059d780 { char pad[0x5c]; unsigned short f5c; void FUN_0059d780(unsigned short* o); };
+void C0059d780::FUN_0059d780(unsigned short* o) { *o = f5c; }
+struct C0059d880 { char pad[0x60]; unsigned short f60; void FUN_0059d880(unsigned short* o); };
+void C0059d880::FUN_0059d880(unsigned short* o) { *o = f60; }

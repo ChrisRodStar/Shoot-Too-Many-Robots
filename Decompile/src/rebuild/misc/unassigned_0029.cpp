@@ -6,3 +6,16 @@
 
 struct SDD_005d67d0 { virtual ~SDD_005d67d0(); };
 SDD_005d67d0::~SDD_005d67d0() {}
+
+struct C005d3c30 { int f0; int f4; C005d3c30(); };
+C005d3c30::C005d3c30() { f0 = (int)0x9eedcc; f4 = 0; }
+struct C005d5120 { char pad[4]; int f4; bool FUN_005d5120(); };
+bool C005d5120::FUN_005d5120() { return f4; }
+
+struct C005d8f10 { unsigned char f0; void FUN_005d8f10(); };
+void C005d8f10::FUN_005d8f10() { f0 = 0; }
+struct C005d77e0 { int f0; bool FUN_005d77e0(); };
+bool C005d77e0::FUN_005d77e0() { return f0 >= 10 && f0 <= 12; }
+
+struct C005d8fa0 { char pad[0x44]; float f44; float f48; float f4c; float f50; float f54; float f58; void FUN_005d8fa0(float* p); };
+void C005d8fa0::FUN_005d8fa0(float* p) { f44 = p[0]; f48 = p[1]; f4c = p[2]; f50 = p[3]; f54 = p[4]; f58 = p[5]; }

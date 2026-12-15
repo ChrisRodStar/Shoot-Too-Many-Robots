@@ -5,3 +5,6 @@
  */
 
 void FUN_005a671c() {}
+
+struct C005aa550 { char pad[0x28]; int* f28; int* FUN_005aa550(int i); };
+int* C005aa550::FUN_005aa550(int i) { return f28 + i * 6; }
