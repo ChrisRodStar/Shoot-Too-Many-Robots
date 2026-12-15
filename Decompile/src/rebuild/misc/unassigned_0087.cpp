@@ -11,3 +11,5 @@ void *C0089dd80::FUN_0089dd80(int flags) { FUN_0089dc20(); if (flags & 1) FUN_00
 void FUN_00820e60(void *p);
 struct C0089a9e0 { void *f0; void FUN_0089a6b0(); void FUN_0089a9e0(); };
 void C0089a9e0::FUN_0089a9e0() { FUN_0089a6b0(); if (f0) FUN_00820e60(f0); }
+struct C008a1020x { void FUN_0089ed60x(float x); bool f(float x); };
+bool C008a1020x::f(float x) { FUN_0089ed60x(x); return true; }
