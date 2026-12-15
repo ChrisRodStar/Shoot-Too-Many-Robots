@@ -38,3 +38,6 @@ int FUN_0092c610x(void) { FUN_00962bd0x(); if (FUN_00962a50x() == 0) return 0; F
 void __cdecl FUN_00925f90x(void *a);
 extern void ( __cdecl *g00926060x)(void *);
 void FUN_00926060x(void *a) { if (!a) return; FUN_00925f90x(a); g00926060x(a); }
+struct T0091e9c0x { unsigned char p[0x24]; int (__cdecl *f24)(void *); };
+struct S0091e9c0x { unsigned char p[0x238]; T0091e9c0x *f238; };
+int FUN_0091e9c0x(S0091e9c0x *a) { int (__cdecl *f)(void *); if (a && (f = a->f238->f24)) return f(a); return 0; }
