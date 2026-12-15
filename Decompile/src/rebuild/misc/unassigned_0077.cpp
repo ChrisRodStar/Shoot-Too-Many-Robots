@@ -189,3 +189,7 @@ void __cdecl FUN_00837630()
     U77ShutdownA();
     U77ShutdownB();
 }
+extern "C" { extern void (*g_0082ec40_fp)(); }
+void FUN_0082ec40() { g_0082ec40_fp(); }
+extern "C" { extern void (*g_0082ec70_fp)(); }
+void FUN_0082ec70() { g_0082ec70_fp(); }

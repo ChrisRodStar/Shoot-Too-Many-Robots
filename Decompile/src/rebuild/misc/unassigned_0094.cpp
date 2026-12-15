@@ -21,3 +21,23 @@ S_00904750::S_00904750() : v(10790300) {}
 
 struct S_00903170 { unsigned char p[44]; unsigned char v; void set(unsigned char x); };
 void S_00903170::set(unsigned char x) { v = x; }
+extern "C" { extern void (*g_00904910_fp)(); }
+void FUN_00904910() { g_00904910_fp(); }
+extern "C" { extern void (*g_00904916_fp)(); }
+void FUN_00904916() { g_00904916_fp(); }
+extern "C" { extern void (*g_0090491c_fp)(); }
+void FUN_0090491c() { g_0090491c_fp(); }
+extern "C" { extern void (*g_009049a6_fp)(); }
+void FUN_009049a6() { g_009049a6_fp(); }
+extern "C" { extern void (*g_009049ac_fp)(); }
+void FUN_009049ac() { g_009049ac_fp(); }
+extern "C" { extern void (*g_009049b2_fp)(); }
+void FUN_009049b2() { g_009049b2_fp(); }
+extern "C" { extern void (*g_009049b8_fp)(); }
+void FUN_009049b8() { g_009049b8_fp(); }
+extern "C" { extern void (*g_009049be_fp)(); }
+void FUN_009049be() { g_009049be_fp(); }
+extern "C" { extern void (*g_009049c4_fp)(); }
+void FUN_009049c4() { g_009049c4_fp(); }
+extern "C" { extern void (*g_009049ca_fp)(); }
+void FUN_009049ca() { g_009049ca_fp(); }
