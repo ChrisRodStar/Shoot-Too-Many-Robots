@@ -127,3 +127,5 @@ void C00898d90x::FUN_00898d90x(void *a) { ((D00898d90x *)((char *)this + 0x90))-
 void __cdecl FUN_0084e410x(void *a, int b);
 struct S0088cef0x { unsigned char p[0x40]; int f40; };
 int FUN_0088cef0x(void *a, S0088cef0x *b) { b->f40 = 0; FUN_0084e410x((void *)((char *)b + 0x2c), 0); return 1; }
+void __cdecl FUN_008709f0x(void *a, void *b, void *c, void *d);
+void FUN_0088f1b0x(void *a, void *b, void *c, void *d) { FUN_008709f0x(b, c, (void *)((char *)a + 0x48), d); }
