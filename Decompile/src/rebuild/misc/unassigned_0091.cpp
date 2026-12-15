@@ -33,3 +33,6 @@ void C008e1240x::FUN_008e1240(void *p) { FUN_008f6dc0(p, 3, (void *)0x9fa4ac, (c
 extern "C" { extern char v_008df260[]; }
 struct C008df260x { int f0; int f4; int f8; int fc; int f10; int f14; int f18; int f1c; void FUN_008de860(void *p); void *FUN_008df260(void *p); };
 void *C008df260x::FUN_008df260(void *p) { FUN_008de860(p); f18 = 0; f1c = 0; *(void **)this = (void *)v_008df260; return this; }
+struct B008e26a0x { void grow(int n); };
+struct C008e26a0x { int *f0; int *f4; int *f8; void m(int *a); };
+void C008e26a0x::m(int *a) { int v = *a; int e = (int)f4; if ((unsigned)(int)f8 <= (unsigned)e) { e = ((int)f4 - (int)f0) >> 2; ((B008e26a0x *)this)->grow(e * 2 + 2); } *(int *)f4 = v; f4++; }

@@ -82071,6 +82071,23 @@
       }
     },
     {
+      "address": "0x008e26a0",
+      "size": 49,
+      "symbol": "?m@C008e26a0x@@QAEXPAH@Z",
+      "source": "src/rebuild/misc/unassigned_0091.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0091.cpp",
+      "relocations": {
+        "?grow@B008e26a0x@@QAEXH@Z": "0x008c8980"
+      }
+    },
+    {
       "address": "0x008e5710",
       "size": 27,
       "symbol": "?vfunc_01@UserStream@@UBEEXZ",
