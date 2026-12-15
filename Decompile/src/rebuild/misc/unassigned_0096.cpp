@@ -26,3 +26,5 @@ void __cdecl FUN_00927860x(void *a, void *b);
 int FUN_0092c660x(void *a) { FUN_00927860x(a, (void *)0xa513b0); return 0x35; }
 struct S0091d860x { unsigned char p[0x1c]; S0091d860x *f1c; };
 int FUN_0091d860x(S0091d860x *a) { int n = 0; S0091d860x *p = a; while (p) { p = p->f1c; n++; } return n; }
+void __cdecl FUN_00925d40x(int a, void *b, void *c, void *d);
+void FUN_0091dd50x(void) { FUN_00925d40x(7, (void *)0x926080, (void *)0x9260b0, (void *)0x91dd20); }
