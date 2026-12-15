@@ -96,3 +96,9 @@ S007f06e0 C007f06e0::FUN_007f06e0() { S007f06e0 r; r.f0 = f0; r.f4 = f4; r.f8 = 
 
 struct C007f7c90 { float f0; bool FUN_007f7c90(float a); };
 bool C007f7c90::FUN_007f7c90(float a) { return f0 < a; }
+void FUN_007ef800();
+void FUN_007ef8f0();
+void FUN_007fe580();
+void FUN_007ef9e0() { FUN_007ef800(); }
+void FUN_007ef9f0() { FUN_007ef8f0(); }
+void FUN_007fe7d0() { FUN_007fe580(); }

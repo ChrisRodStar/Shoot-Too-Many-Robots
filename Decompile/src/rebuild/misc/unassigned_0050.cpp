@@ -32,3 +32,10 @@ void C006ed4e0::FUN_006ed4e0(S0050b* p) { char* q = (char*)p; *(unsigned short*)
 
 struct C006f07c0 { int f0; void FUN_006f07c0(int v); };
 void C006f07c0::FUN_006f07c0(int v) { f0 = v; }
+void FUN_006ed120();
+void FUN_006ee940();
+void FUN_006eeb40();
+void FUN_006ed1f0() { FUN_006ed120(); }
+void FUN_006eeae0() { FUN_006ee940(); }
+void FUN_006eeba0() { FUN_006eeb40(); }
+void FUN_006ef9e0() { FUN_006ee940(); }

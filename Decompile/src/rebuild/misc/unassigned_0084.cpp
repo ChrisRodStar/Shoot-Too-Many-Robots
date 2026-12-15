@@ -85,3 +85,9 @@ extern "C" { extern char d_0087dfb0[]; }
 int FUN_0087dfb0(void *p) { return FUN_00865010(p, d_0087dfb0); }
 extern "C" { extern char d_0087eae0[]; }
 int FUN_0087eae0(void *p) { return FUN_00865010(p, d_0087eae0); }
+void FUN_0084f7f0();
+void FUN_0085e560();
+void FUN_0085e5a0();
+void FUN_0087d280() { FUN_0085e560(); }
+void FUN_0087d350() { FUN_0084f7f0(); }
+void FUN_0087d3a0() { FUN_0085e5a0(); }

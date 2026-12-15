@@ -182,3 +182,7 @@ void *FUN_006efba0(void *a, char *s, void *x);
 struct C00799280 { char pad[8]; void *f8; void FUN_00799280(void *a); };
 extern "C" { extern char d_00799280[]; }
 void C00799280::FUN_00799280(void *a) { FUN_006efba0(a, d_00799280, FUN_007b30b0(f8)); }
+void FUN_006eeae0();
+void FUN_00792b00();
+void FUN_00799910() { FUN_00792b00(); }
+void FUN_00799990() { FUN_006eeae0(); }

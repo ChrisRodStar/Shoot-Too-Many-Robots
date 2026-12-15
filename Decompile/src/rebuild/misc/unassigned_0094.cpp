@@ -41,3 +41,5 @@ extern "C" { extern void (*g_009049c4_fp)(); }
 void FUN_009049c4() { g_009049c4_fp(); }
 extern "C" { extern void (*g_009049ca_fp)(); }
 void FUN_009049ca() { g_009049ca_fp(); }
+void FUN_009092d0();
+void FUN_009078b0() { FUN_009092d0(); }

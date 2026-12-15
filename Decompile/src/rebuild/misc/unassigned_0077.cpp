@@ -193,3 +193,7 @@ extern "C" { extern void (*g_0082ec40_fp)(); }
 void FUN_0082ec40() { g_0082ec40_fp(); }
 extern "C" { extern void (*g_0082ec70_fp)(); }
 void FUN_0082ec70() { g_0082ec70_fp(); }
+void FUN_008225d0();
+void FUN_0082ebe0();
+void FUN_0082ec50() { FUN_0082ebe0(); }
+void FUN_00831d30() { FUN_008225d0(); }

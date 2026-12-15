@@ -55,3 +55,9 @@ int FUN_00853180(void *p, void *q) { return FUN_00864780(p, q, d_00853180); }
 int FUN_00863b70(void *p, void *q, void *r, void *s);
 extern "C" { extern char d_00853160[]; }
 int FUN_00853160(void *p, void *q, void *r) { return FUN_00863b70(p, q, r, d_00853160); }
+void FUN_0084f820();
+void FUN_0084fbe0();
+void FUN_008586e0();
+void FUN_008586c0() { FUN_0084fbe0(); }
+void FUN_008586d0() { FUN_0084f820(); }
+void FUN_008587b0() { FUN_008586e0(); }

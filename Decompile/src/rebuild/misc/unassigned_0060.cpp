@@ -30,3 +30,10 @@ void FUN_00768a50();
 void FUN_00821090(void *p);
 struct C00768b90 { void FUN_00768a50(); void *FUN_00768b90(int flags); };
 void *C00768b90::FUN_00768b90(int flags) { FUN_00768a50(); if (flags & 1) FUN_00821090(this); return this; }
+void FUN_0075d390();
+void FUN_00820e60();
+void FUN_0083e29e();
+void FUN_0075d5b0() { FUN_0075d390(); }
+void FUN_0075fab0() { FUN_00820e60(); }
+void FUN_0075fac0() { FUN_0083e29e(); }
+void FUN_0075fad0() { FUN_0083e29e(); }

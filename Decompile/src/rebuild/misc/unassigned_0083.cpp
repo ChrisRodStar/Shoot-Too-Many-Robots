@@ -127,3 +127,7 @@ extern "C" { extern char d_00873ba0[]; }
 int FUN_00873ba0(void *p, void *q, void *r) { return FUN_00863b70(p, q, r, d_00873ba0); }
 extern "C" { extern char d_00874090[]; }
 int FUN_00874090(void *p, void *q, void *r) { return FUN_00863b70(p, q, r, d_00874090); }
+void FUN_00845c20();
+void FUN_0084f6a0();
+void FUN_00871710() { FUN_0084f6a0(); }
+void FUN_00874200() { FUN_00845c20(); }

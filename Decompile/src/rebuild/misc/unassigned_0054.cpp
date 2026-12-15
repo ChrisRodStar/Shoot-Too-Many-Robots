@@ -66,3 +66,9 @@ void C007208e0::FUN_007208e0(int v) { --d_00af29fc[f10]; f10 = v; ++d_00af29fc[v
 struct V00720b60 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); };
 struct C00720b60 { char pad[0xbc]; V00720b60 *fbc; V00720b60 *fc0; V00720b60 *fc4; V00720b60 *fc8; V00720b60 *fcc; V00720b60 *fd0; V00720b60 *fd4; V00720b60 *fd8; V00720b60 *fdc; char pad2[4]; V00720b60 **fe4; V00720b60 **fe8; void FUN_00720b60(); };
 void C00720b60::FUN_00720b60() { if (fbc) fbc->v4(); if (fc0) fc0->v4(); if (fc4) fc4->v4(); if (fc8) fc8->v4(); if (fcc) fcc->v4(); if (fd0) fd0->v4(); if (fd4) fd4->v4(); if (fd8) fd8->v4(); if (fdc) fdc->v4(); unsigned int n = (unsigned int)(fe8 - fe4); for (unsigned int i = 0; i < n; ++i) fe4[i]->v4(); }
+void FUN_0071c470();
+void FUN_0071c750();
+void FUN_0071cb20();
+void FUN_0071c740() { FUN_0071c470(); }
+void FUN_0071cc10() { FUN_0071c750(); }
+void FUN_0071cc20() { FUN_0071cb20(); }

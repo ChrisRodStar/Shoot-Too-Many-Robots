@@ -27,3 +27,9 @@ void C00726690::FUN_00726690(int a, int b, int c) { f_f18 = a; f_f1c = b; f_f20 
 struct C00729c70 { char pad[0xc]; int fc; char pad2[0x24 - 0x10]; int f24; int FUN_00729c70(unsigned short i); int FUN_00729ca0(unsigned short i); };
 int C00729c70::FUN_00729c70(unsigned short i) { if (i != 0xffff) return fc + i * 0x185c; return 0; }
 int C00729c70::FUN_00729ca0(unsigned short i) { if (i != 0xffff) return f24 + i * 320; return 0; }
+void FUN_007271a0();
+void FUN_008214a0();
+void FUN_008fe710();
+void FUN_00722cc0() { FUN_008fe710(); }
+void FUN_00724f60() { FUN_008214a0(); }
+void FUN_00727240() { FUN_007271a0(); }

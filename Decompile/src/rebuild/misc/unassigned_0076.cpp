@@ -314,3 +314,7 @@ struct C00827120 { char pad[0xdc]; int fdc; int* FUN_00827120(); };
 int* C00827120::FUN_00827120() { return &fdc; }
 
 int FUN_0082a1f0(int a) { switch (a) { case 1: return 1; case 2: return 2; case 3: return 4; } return 0; }
+void FUN_00720400();
+void FUN_00822710();
+void FUN_00822790() { FUN_00822710(); }
+void FUN_008248f0() { FUN_00720400(); }
