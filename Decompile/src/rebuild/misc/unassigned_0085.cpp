@@ -31,3 +31,16 @@ extern "C" { extern char d_00884cb0[]; }
 int FUN_00884cb0() { return FUN_00864c60(d_00884cb0); }
 extern "C" { extern char d_00885ae0[]; }
 int FUN_00885ae0() { return FUN_00864c60(d_00885ae0); }
+int FUN_00865010(void *p, void *s);
+extern "C" { extern char d_00880eb0[]; }
+int FUN_00880eb0(void *p) { return FUN_00865010(p, d_00880eb0); }
+extern "C" { extern char d_00880ef0[]; }
+int FUN_00880ef0(void *p) { return FUN_00865010(p, d_00880ef0); }
+extern "C" { extern char d_00881960[]; }
+int FUN_00881960(void *p) { return FUN_00865010(p, d_00881960); }
+extern "C" { extern char d_00884cc0[]; }
+int FUN_00884cc0(void *p) { return FUN_00865010(p, d_00884cc0); }
+extern "C" { extern char d_00884d00[]; }
+int FUN_00884d00(void *p) { return FUN_00865010(p, d_00884d00); }
+extern "C" { extern char d_00885af0[]; }
+int FUN_00885af0(void *p) { return FUN_00865010(p, d_00885af0); }
