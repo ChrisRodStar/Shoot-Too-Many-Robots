@@ -78,3 +78,7 @@ struct C0063acf0 { int f0; int f4; C0063acf0 *FUN_0063acf0(int n); };
 C0063acf0 *C0063acf0::FUN_0063acf0(int n) { f0 = n; f4 = (1 << n) - 1; ((B0063acf0 *)((char *)this + 8))->FUN_005e3220(); return this; }
 struct C00637db0 { int f0; void *f4; unsigned char f8; char pad[3]; int fC; int f10; C00637db0 *FUN_00637db0(void *p, const int *q); };
 C00637db0 *C00637db0::FUN_00637db0(void *p, const int *q) { f4 = p; f8 = 0; f0 = 0x9f5620; fC = q[0]; f10 = q[1]; return this; }
+void FUN_00821090(void *p);
+struct B0063a090 { void FUN_006d2600(); };
+struct C0063a090 { int f0; void *FUN_0063a090(int flags); };
+void *C0063a090::FUN_0063a090(int flags) { ((B0063a090 *)((char *)this + 0x10))->FUN_006d2600(); f0 = 0x9f55ac; if (flags & 1) FUN_00821090(this); return this; }
