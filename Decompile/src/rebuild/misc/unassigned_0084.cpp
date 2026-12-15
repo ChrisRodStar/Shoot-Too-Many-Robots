@@ -123,3 +123,5 @@ int FUN_00875850x(int a, void *b, void *c, void *d, void *e) { return FUN_0087f7
 void FUN_0084e140x(void *a); void FUN_008459e0x(void *a);
 struct S00878a40x { unsigned char p[0x14]; int f14; unsigned char p2[0x18]; unsigned char f30; };
 void FUN_00878a40x(S00878a40x *a) { if (!a) return; FUN_0084e140x(a); FUN_0084e140x(&a->f14); if (a->f30 & 1) FUN_008459e0x(a); }
+int FUN_00845c50x(void *a); int FUN_00845c60x(void *a, int b);
+int FUN_0087a890x(void *a, int b) { if (!a) return 0; int r = FUN_00845c50x(a); if (r <= b || b < 0) return 0; return FUN_00845c60x(a, b); }
