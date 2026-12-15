@@ -56539,6 +56539,24 @@
       }
     },
     {
+      "address": "0x0082ed10",
+      "size": 20,
+      "symbol": "?FUN_0082ed10@@YA_NXZ",
+      "source": "src/rebuild/misc/unassigned_0077.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0077.cpp",
+      "relocations": {
+        "_imp__ticky": "0x009cc164",
+        "_g_0082ed10": "0x00c0f118"
+      }
+    },
+    {
       "address": "0x0082ed50",
       "size": 35,
       "symbol": "?FUN_0082ed50@Unassigned77Thread@@SGIPAV1@@Z",

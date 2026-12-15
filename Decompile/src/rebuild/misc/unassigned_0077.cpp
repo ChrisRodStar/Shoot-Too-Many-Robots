@@ -214,3 +214,5 @@ float C00831e10::FUN_00831e10(int i) { return f34[i]; }
 extern "C" { extern void *pf_00838360; }
 struct C00838360 { void FUN_00838360(); };
 void C00838360::FUN_00838360() { ((void (__stdcall *)(void *))pf_00838360)(this); }
+extern "C" { __declspec(dllimport) int ticky(); extern int g_0082ed10; }
+bool FUN_0082ed10() { return ticky() == g_0082ed10; }
