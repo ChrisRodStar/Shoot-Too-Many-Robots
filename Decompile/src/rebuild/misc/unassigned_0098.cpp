@@ -128,3 +128,5 @@ void FUN_0094c610(S0094c610 *p, void *q) { FUN_00950a80(q, p->fc); }
 void FUN_00949700(void *q, void *f);
 struct S0094c650 { char pad[0xc]; void *fc; };
 void FUN_0094c650(S0094c650 *p, void *q) { FUN_00949700(q, p->fc); }
+void FUN_00943bb0x(void *a, void *b, int *c);
+void FUN_00943ce0x(void *a, void *b, int c) { FUN_00943bb0x(a, b, &c); }
