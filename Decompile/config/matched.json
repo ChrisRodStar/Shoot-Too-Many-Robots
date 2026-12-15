@@ -26127,6 +26127,20 @@
       "unit": "misc/unassigned_0034.cpp"
     },
     {
+      "address": "0x0060f670",
+      "size": 17,
+      "symbol": "?FUN_0060f670@@YA_NHPAUC0060f670@@@Z",
+      "source": "src/rebuild/misc/unassigned_0034.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0034.cpp"
+    },
+    {
       "address": "0x0060f690",
       "size": 5,
       "symbol": "?vfunc_05@GSysAlloc@@UAE_NHHH@Z",

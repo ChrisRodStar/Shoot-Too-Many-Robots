@@ -198,3 +198,5 @@ C0060de70 *C0060de70::FUN_0060de70(void *a, void *b, void *c) { FUN_0060b410(a);
 
 void *C006095f0::FUN_006095f0() { int r = v2(); if (r >= 6 && r <= 42) return (char *)this - 0x10; return 0; }
 void *C006095d0::FUN_006095d0() { int r = v2(); if (r >= 2 && r <= 5) return (char *)this - 0x78; return 0; }
+struct C0060f670 { unsigned char p[0xc]; int fC; };
+bool FUN_0060f670(int a, C0060f670 *b) { return a < b->fC; }
