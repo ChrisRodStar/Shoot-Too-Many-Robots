@@ -113,3 +113,5 @@ int FUN_0087a4c0x(void *a, void *b, void *c) { return FUN_0087a390x(0, a, b, c, 
 void FUN_0084e180x(void *a);
 struct S00878a10x { unsigned char p[0x14]; int f14; unsigned char p2[0x10]; int f28; int f2c; int f30; };
 void FUN_00878a10x(S00878a10x *a) { FUN_0084e180x(a); FUN_0084e180x(&a->f14); a->f28 = 0; a->f30 = 0; }
+int FUN_0084aff0x(int a, void *b, void *c, void *d, void *e, void *f);
+int FUN_008764e0x(void *a, void *b, void *c, void *d, void *e) { return FUN_0084aff0x(5, a, b, c, d, e); }
