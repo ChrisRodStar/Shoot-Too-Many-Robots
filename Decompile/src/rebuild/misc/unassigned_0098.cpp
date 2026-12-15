@@ -153,3 +153,5 @@ void *FUN_00946fe0x() { void *p = G00946fe0x(0x50); if (!p) return p; FUN_0083de
 struct S0094da60x { unsigned char p[0x60]; void *f60; };
 void FUN_00959d00x(void *a, void *b, void *c, void *d);
 int FUN_0094da60x(S0094da60x *a, void *b, void *c, void *d) { FUN_00959d00x(a->f60, d, c, b); return 1; }
+void FUN_00891770x(void *a, void *b, void *c, void *d, void *e, void *f);
+void FUN_00948490x(void *a, void *b, void *c, void *d) { FUN_00891770x((void *)0x8738b0, (void *)0xa3dbf4, a, b, c, d); }
