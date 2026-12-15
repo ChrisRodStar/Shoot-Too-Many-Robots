@@ -37337,6 +37337,24 @@
       }
     },
     {
+      "address": "0x0072f540",
+      "size": 20,
+      "symbol": "?FUN_0072f540@C0072f540@@QAEPAU1@XZ",
+      "source": "src/rebuild/misc/unassigned_0056.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0056.cpp",
+      "relocations": {
+        "?FUN_0072f480@C0072f540@@QAEXH@Z": "0x0072f480",
+        "?_vt_00a012a0@@3HA": "0x00a012a0"
+      }
+    },
+    {
       "address": "0x0072f670",
       "size": 30,
       "symbol": "?vfunc_00@InputDevice@@UAEPAXI@Z",
