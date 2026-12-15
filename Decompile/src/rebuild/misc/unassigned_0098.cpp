@@ -146,3 +146,4 @@ struct S00946740x { int f0; int f4; int f8; int fc; };
 int FUN_00946740x(S00946740x *o, int v) { if (v == 0) return 1; o->f0 = v; o->f4 = 0; o->f8 = 0; o->fc = 0; return 0; }
 struct S00944be0x { void **vf; void *f4; };
 int FUN_00944be0x(S00944be0x *a, void *b, void *c) { ((int (__cdecl *)(void *, void *, void *))a->vf[1])(a->f4, b, c); return 0; }
+char *FUN_00942f90x(char *buf, char ch, unsigned len) { char *p = buf + len - 1; if (p >= buf) { do { if (*p == ch) return p; p--; } while (p >= buf); } return 0; }

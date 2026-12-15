@@ -87556,6 +87556,20 @@
       }
     },
     {
+      "address": "0x00942f90",
+      "size": 32,
+      "symbol": "?FUN_00942f90x@@YAPADPADDI@Z",
+      "source": "src/rebuild/misc/unassigned_0098.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0098.cpp"
+    },
+    {
       "address": "0x00943690",
       "size": 35,
       "symbol": "?FUN_00943690x@@YAXPAXH@Z",
