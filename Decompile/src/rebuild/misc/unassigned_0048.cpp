@@ -37,3 +37,9 @@ struct C006c8150 { void FUN_006c7d40(); void *FUN_006c8150(int flags); };
 void *C006c8150::FUN_006c8150(int flags) { FUN_006c7d40(); if (flags & 1) FUN_005d4400(this); return this; }
 void FUN_006bbb80();
 void FUN_006bbdb0() { FUN_006bbb80(); }
+struct V006c7b80 { virtual void *d0(); virtual void *v1(); };
+struct C006c7b80 { char pad[0xc]; V006c7b80 *fc; void *FUN_006c7b80(); };
+void *C006c7b80::FUN_006c7b80() { return fc->v1(); }
+struct V006c7b90 { virtual void *d0(); virtual void *d1(); virtual void *v2(); };
+struct C006c7b90 { char pad[0xc]; V006c7b90 *fc; void *FUN_006c7b90(); };
+void *C006c7b90::FUN_006c7b90() { return fc->v2(); }

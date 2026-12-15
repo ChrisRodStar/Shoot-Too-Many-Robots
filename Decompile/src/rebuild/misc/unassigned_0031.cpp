@@ -154,3 +154,21 @@ void C005e4b60::FUN_005e4b60() { f4->FUN_0063b7d0(); }
 struct B005e7fd0 { void FUN_005f7ea0(); };
 struct C005e7fd0 { char pad[0x18]; B005e7fd0 *f18; void FUN_005e7fd0(); };
 void C005e7fd0::FUN_005e7fd0() { f18->FUN_005f7ea0(); }
+struct V005e50a0 { virtual void *d0(); virtual void *d1(); virtual void *d2(); virtual void *d3(); virtual void *d4(); virtual void *d5(); virtual void *d6(); virtual void *d7(); virtual void *d8(); virtual void *d9(); virtual void *d10(); virtual void *d11(); virtual void *d12(); virtual void *d13(); virtual void *d14(); virtual void *d15(); virtual void *d16(); virtual void *d17(); virtual void *v18(); };
+struct C005e50a0 { char pad[8]; V005e50a0 *f8; void *FUN_005e50a0(); };
+void *C005e50a0::FUN_005e50a0() { return f8->v18(); }
+struct V005e50f0 { virtual void *d0(); virtual void *v1(); };
+struct C005e50f0 { char pad[0x8]; V005e50f0 *f8; void *FUN_005e50f0(); };
+void *C005e50f0::FUN_005e50f0() { return f8->v1(); }
+struct V005e5100 { virtual void *d0(); virtual void *d1(); virtual void *d2(); virtual void *v3(); };
+struct C005e5100 { char pad[0x8]; V005e5100 *f8; void *FUN_005e5100(); };
+void *C005e5100::FUN_005e5100() { return f8->v3(); }
+struct V005e5110 { virtual void *d0(); virtual void *d1(); virtual void *d2(); virtual void *d3(); virtual void *v4(); };
+struct C005e5110 { char pad[0x8]; V005e5110 *f8; void *FUN_005e5110(); };
+void *C005e5110::FUN_005e5110() { return f8->v4(); }
+struct V005e5120 { virtual void *d0(); virtual void *d1(); virtual void *d2(); virtual void *d3(); virtual void *d4(); virtual void *v5(); };
+struct C005e5120 { char pad[0x8]; V005e5120 *f8; void *FUN_005e5120(); };
+void *C005e5120::FUN_005e5120() { return f8->v5(); }
+struct V005e7fe0 { virtual void *d0(); virtual void *v1(); };
+struct C005e7fe0 { char pad[0x18]; V005e7fe0 *f18; void *FUN_005e7fe0(); };
+void *C005e7fe0::FUN_005e7fe0() { return f18->v1(); }

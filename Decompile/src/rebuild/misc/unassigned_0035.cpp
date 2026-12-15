@@ -49,3 +49,9 @@ struct C0061bb40 { void FUN_0061b7c0(); void *FUN_0061bb40(int flags); };
 void *C0061bb40::FUN_0061bb40(int flags) { FUN_0061b7c0(); if (flags & 1) FUN_005d4400(this); return this; }
 void FUN_0061aad0();
 void FUN_0061ab40() { FUN_0061aad0(); }
+struct V0061b070 { virtual void *d0(); virtual void *d1(); virtual void *d2(); virtual void *d3(); virtual void *d4(); virtual void *d5(); virtual void *d6(); virtual void *d7(); virtual void *v8(); };
+struct C0061b070 { char pad[0x10]; V0061b070 *f10; void *FUN_0061b070(); };
+void *C0061b070::FUN_0061b070() { return f10->v8(); }
+struct V0061b080 { virtual void *d0(); virtual void *d1(); virtual void *d2(); virtual void *d3(); virtual void *d4(); virtual void *d5(); virtual void *d6(); virtual void *d7(); virtual void *d8(); virtual void *d9(); virtual void *d10(); virtual void *d11(); virtual void *d12(); virtual void *d13(); virtual void *d14(); virtual void *d15(); virtual void *d16(); virtual void *v17(); };
+struct C0061b080 { char pad[0x10]; V0061b080 *f10; void *FUN_0061b080(); };
+void *C0061b080::FUN_0061b080() { return f10->v17(); }
