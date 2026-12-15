@@ -59,3 +59,5 @@ int FUN_0087dfd0() { return 10727240; }
 int FUN_0087dfe0() { return 10727308; }
 int FUN_0087ead0() { return 10727692; }
 int FUN_0087eca0() { return 10727892; }
+struct S00876520 { char pad[0x68]; int f; };
+int FUN_00876520(S00876520 *p) { return p->f; }

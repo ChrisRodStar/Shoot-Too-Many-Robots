@@ -84,3 +84,8 @@ short FUN_009418e0(short v) { return v; }
 int FUN_009418f0(int x) { return x & 0x7fffffff; }
 struct S00941c40 { char pad[0x530]; int a; int b; };
 void FUN_00941c40(S00941c40 *p) { p->a = 0; p->b = 0; }
+
+struct S00942a90 { char pad[0x18]; int f18; int f1c; int f20; int f24; };
+void FUN_00942a90(S00942a90 *p) { p->f18 = 0; p->f24 = 0; p->f1c = 1; }
+extern "C" { extern void (__cdecl *g_009455d0_fp)(int, int); }
+void FUN_009455d0() { g_009455d0_fp(1, 0x34); }

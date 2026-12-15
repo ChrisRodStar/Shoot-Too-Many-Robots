@@ -534,3 +534,5 @@ bool __cdecl FUN_007d74e0(Unassigned73WrapDisloc* r)
     r->m_ptr10 -= (unsigned int)r;
     return true;
 }
+struct S007e9730 { char pad[0x20]; int f; };
+int FUN_007e9730(S007e9730 *p) { return p->f; }

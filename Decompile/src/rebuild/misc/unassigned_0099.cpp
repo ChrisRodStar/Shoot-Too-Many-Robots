@@ -22,3 +22,5 @@ int FUN_00967d70() { return 10868672; }
 
 extern "C" { extern int g_0096ba10; }
 int FUN_0096ba10() { return g_0096ba10; }
+struct S009613e0 { char pad[0xec]; int f; };
+int FUN_009613e0(S009613e0 *p) { return p->f; }

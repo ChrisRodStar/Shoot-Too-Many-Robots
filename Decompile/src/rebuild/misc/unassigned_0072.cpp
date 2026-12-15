@@ -369,3 +369,5 @@ bool __cdecl FUN_007d6bf0(Unassigned72Wrap410* r)
     ((Unassigned72Sub770*)sub->m_p10)->Loc7BB770();
     return true;
 }
+struct S007d3ad0 { char pad[0x4]; int f; };
+void FUN_007d3ad0(S007d3ad0 *p) { p->f = 0; }

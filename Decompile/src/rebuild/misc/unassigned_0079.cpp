@@ -174,3 +174,5 @@ extern "C" { extern void (*g_0083ef1c_fp)(); }
 void FUN_0083ef1c() { g_0083ef1c_fp(); }
 extern "C" { extern void (*g_0083ef22_fp)(); }
 void FUN_0083ef22() { g_0083ef22_fp(); }
+struct S008457b0 { char pad[0x1c]; int f; };
+int FUN_008457b0(S008457b0 *p) { return p->f; }

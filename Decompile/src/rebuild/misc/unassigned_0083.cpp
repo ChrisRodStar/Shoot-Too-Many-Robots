@@ -41,3 +41,9 @@ int FUN_008748b0() { return 10717300; }
 int FUN_008748c0() { return 10717428; }
 int FUN_008748d0() { return 10717496; }
 int FUN_008748e0() { return 10717564; }
+struct S0086c7d0 { char pad[0x18]; int f; };
+int FUN_0086c7d0(S0086c7d0 *p) { return p->f; }
+struct S0086d5b0 { char pad[0xc]; int f; };
+int FUN_0086d5b0(S0086d5b0 *p) { return p->f; }
+struct S0086f190 { char pad[0x10]; int f; };
+int FUN_0086f190(S0086f190 *p) { return p->f; }
