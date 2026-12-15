@@ -31,3 +31,7 @@ void FUN_0091dd50x(void) { FUN_00925d40x(7, (void *)0x926080, (void *)0x9260b0, 
 struct T0091e9a0x { unsigned char p[0x20]; int (__cdecl *f20)(void *); };
 struct S0091e9a0x { unsigned char p[0x238]; T0091e9a0x *f238; };
 int FUN_0091e9a0x(S0091e9a0x *a) { int (__cdecl *f)(void *) = a->f238->f20; if (f) return f(a); return 0; }
+void __cdecl FUN_00962bd0x(void);
+int __cdecl FUN_00962a50x(void);
+void __cdecl FUN_00947f80x(void);
+int FUN_0092c610x(void) { FUN_00962bd0x(); if (FUN_00962a50x() == 0) return 0; FUN_00947f80x(); return 1; }
