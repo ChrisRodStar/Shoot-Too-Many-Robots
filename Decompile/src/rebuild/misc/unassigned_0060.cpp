@@ -73,3 +73,5 @@ C00768a10x::C00768a10x(S00768a10x *a) { FUN_00763f20(); *(int *)this = 0xa05e50;
 struct D00763ee0 { void FUN_008214a0x(); };
 struct C00763ee0 { void FUN_00763ee0(); };
 void C00763ee0::FUN_00763ee0() { *(int **)this = (int *)0xa05704; ((D00763ee0 *)((char *)this + 0xc))->FUN_008214a0x(); }
+bool __cdecl FUN_008399c0x(void *a, int *b);
+bool FUN_007669e0x(void *a, int *out) { int t; if (FUN_008399c0x(a, &t)) { *out = t; return 1; } return 0; }

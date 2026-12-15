@@ -41732,6 +41732,23 @@
       }
     },
     {
+      "address": "0x007669e0",
+      "size": 39,
+      "symbol": "?FUN_007669e0x@@YA_NPAXPAH@Z",
+      "source": "src/rebuild/misc/unassigned_0060.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0060.cpp",
+      "relocations": {
+        "?FUN_008399c0x@@YA_NPAXPAH@Z": "0x008399c0"
+      }
+    },
+    {
       "address": "0x007681a0",
       "size": 4,
       "symbol": "?vfunc_16@LightComponent@@QAEHXZ",
