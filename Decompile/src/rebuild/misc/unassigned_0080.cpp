@@ -263,3 +263,5 @@ struct S0084be60 { char pad[0x28]; int (*f28)(S0084be60 *, S0084be60 **, int, in
 S0084be60 *FUN_0084be60(S0084be60 *p, int a) { int (*cb)(S0084be60 *, S0084be60 **, int, int) = p->f28; if (cb && cb(p, &p, 0, a)) return p; FUN_00847160(0x26, 0xba, 0x93, &d_00a2f728, 0x7e); return 0; }
 void FUN_0084ab50x(void *a, void *b, int *c);
 void FUN_0084ac30x(void *a, void *b, int c) { FUN_0084ab50x(a, b, &c); }
+void FUN_00848a40x(void *a, void *b, void *c, void *d, void *e, void *f);
+void FUN_00848af0x(void *a, void *b, void *c, void *d, void *e) { FUN_00848a40x(a, b, c, d, e, 0); }
