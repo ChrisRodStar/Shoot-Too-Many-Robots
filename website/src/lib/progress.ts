@@ -469,6 +469,40 @@ export function unitsPath(root: string): string {
   return path.join(root, 'config', 'units.json');
 }
 
+interface FunctionIndex {
+  key: string;
+  count: number;
+  byAddress: Map<string, FunctionRecord>;
+  totalBytes: number;
+  named: number;
+  decompiled: number;
+  strings: number;
+  calls: number;
+  labels: number;
+  appliedNames: number;
+  namespaces: Array<[string, number]>;
+}
+
+interface UnitIndex {
+  key: string;
+  unitOf: Map<string, string>;
+  units: Array<{ name: string; functions: number; bytes: number }>;
+}
+
+interface SourceIndex {
+  key: string;
+  units: Array<{ name: string }>;
+}
+
+let cachedFunctionIndex: FunctionIndex | undefined;
+let cachedUnitIndex: UnitIndex | undefined;
+let cachedSourceIndex: SourceIndex | undefined;
+
+function fileKey(file: string): string {
+  const stat = statSync(file);
+  return `${stat.mtimeMs}:${stat.size}`;
+}
+
 function buildProgress(root: string): ProgressResult {
   const buildDir = path.join(root, 'build', 'game');
   const configDir = path.join(root, 'config');
@@ -495,10 +529,55 @@ function buildProgress(root: string): ProgressResult {
     };
   }
 
-  const functionsRaw = readFileSync(/* turbopackIgnore: true */ required.functions, 'utf8');
-  const functions: FunctionRecord[] = [];
-  for (const line of functionsRaw.split('\n')) {
-    if (line.trim()) functions.push(JSON.parse(line) as FunctionRecord);
+  const functionsKey = fileKey(required.functions);
+  let functionIndex = cachedFunctionIndex;
+  if (!functionIndex || functionIndex.key !== functionsKey) {
+    const functionsRaw = readFileSync(/* turbopackIgnore: true */ required.functions, 'utf8');
+    const functions: FunctionRecord[] = [];
+    for (const line of functionsRaw.split('\n')) {
+      if (line.trim()) functions.push(JSON.parse(line) as FunctionRecord);
+    }
+
+    const byAddress = new Map<string, FunctionRecord>();
+    let totalBytes = 0;
+    let named = 0;
+    let decompiled = 0;
+    let strings = 0;
+    let calls = 0;
+    let labels = 0;
+    let appliedNames = 0;
+    const namespaces = new Map<string, number>();
+    for (const fn of functions) {
+      byAddress.set(normalizeAddress(fn.addr), fn);
+      totalBytes += fn.size;
+      if (!fn.name.startsWith('FUN_') && !fn.name.startsWith('thunk_')) {
+        named += 1;
+        const scope = fn.name.split('::')[0];
+        if (scope && scope !== fn.name && !scope.toUpperCase().endsWith('.DLL')) {
+          namespaces.set(scope, (namespaces.get(scope) ?? 0) + 1);
+        }
+      }
+      if (fn.decompiled) decompiled += 1;
+      if ((fn.strings?.length ?? 0) > 0) strings += 1;
+      calls += fn.calls?.length ?? 0;
+      if (fn.name_source === 'vtable:RTTI') labels += 1;
+      if (fn.name_source) appliedNames += 1;
+    }
+
+    functionIndex = {
+      key: functionsKey,
+      count: functions.length,
+      byAddress,
+      totalBytes,
+      named,
+      decompiled,
+      strings,
+      calls,
+      labels,
+      appliedNames,
+      namespaces: [...namespaces.entries()].sort((a, b) => b[1] - a[1]),
+    };
+    cachedFunctionIndex = functionIndex;
   }
 
   const registry = readJson<{ functions?: MatchedRecord[]; cl_version?: string }>(required.matched);
@@ -514,48 +593,40 @@ function buildProgress(root: string): ProgressResult {
     sha256?: string;
   }>(required.project);
 
-  const byAddress = new Map<string, FunctionRecord>();
   // Units are the work item: config/units.json assigns every address.
-  const unitsRaw = readJson<{
-    units?: Array<{ name: string; functions?: string[]; bytes?: number }>;
-  }>(required.units);
-  const unitOf = new Map<string, string>();
+  const unitsKey = fileKey(required.units);
+  let unitIndex = cachedUnitIndex;
+  if (!unitIndex || unitIndex.key !== unitsKey) {
+    const unitsRaw = readJson<{
+      units?: Array<{ name: string; functions?: string[]; bytes?: number }>;
+    }>(required.units);
+    const unitOf = new Map<string, string>();
+    const units: Array<{ name: string; functions: number; bytes: number }> = [];
+    for (const u of unitsRaw.units ?? []) {
+      units.push({ name: u.name, functions: (u.functions ?? []).length, bytes: u.bytes ?? 0 });
+      for (const addr of u.functions ?? []) unitOf.set(normalizeAddress(addr), u.name);
+    }
+    unitIndex = { key: unitsKey, unitOf, units };
+    cachedUnitIndex = unitIndex;
+  }
+
+  const unitOf = unitIndex.unitOf;
   const unitStats = new Map<string, UnitProgress>();
-  for (const u of unitsRaw.units ?? []) {
+  for (const u of unitIndex.units) {
     unitStats.set(u.name, {
       name: u.name,
-      functions: (u.functions ?? []).length,
+      functions: u.functions,
       matched: 0,
-      bytes: u.bytes ?? 0,
+      bytes: u.bytes,
       matchedBytes: 0,
       percent: 0,
       header: existsSync(
         path.join(root, 'include', 'rebuild', `${path.basename(u.name).replace(/\.cpp$/, '')}.h`),
       ),
     });
-    for (const addr of u.functions ?? []) unitOf.set(normalizeAddress(addr), u.name);
   }
-  let totalBytes = 0;
-  let named = 0;
-  let decompiled = 0;
-  let strings = 0;
-  let calls = 0;
-  const namespaces = new Map<string, number>();
 
-  for (const fn of functions) {
-    byAddress.set(normalizeAddress(fn.addr), fn);
-    totalBytes += fn.size;
-    if (!fn.name.startsWith('FUN_') && !fn.name.startsWith('thunk_')) {
-      named += 1;
-      const scope = fn.name.split('::')[0];
-      if (scope && scope !== fn.name && !scope.toUpperCase().endsWith('.DLL')) {
-        namespaces.set(scope, (namespaces.get(scope) ?? 0) + 1);
-      }
-    }
-    if (fn.decompiled) decompiled += 1;
-    if ((fn.strings?.length ?? 0) > 0) strings += 1;
-    calls += fn.calls?.length ?? 0;
-  }
+  const { byAddress, totalBytes, named, decompiled, strings, calls } = functionIndex;
 
   const kinds = new Map<string, KindProgress>();
   const matchedFunctions: MatchedFunction[] = [];
@@ -603,18 +674,23 @@ function buildProgress(root: string): ProgressResult {
   const matchedUnits = units.filter((u) => u.matched > 0).length;
 
   const vtableFacts = readVtableFacts(required.vtables);
-  const labels = functions.filter((fn) => fn.name_source === 'vtable:RTTI').length;
-  const appliedNames = functions.filter((fn) => fn.name_source).length;
   const suggestions = countCsvRows(path.join(buildDir, 'suggested_names.csv'));
 
   // Reference-tree stats: the generated C is chunked into 250-function files.
   // That is the readable starting point, not the rebuild.
-  const sourceIndex = readJson<{ units?: Array<{ name: string }> }>(
-    path.join(buildDir, 'units.json'),
-  );
+  const sourceIndexFile = path.join(buildDir, 'units.json');
+  const sourceIndexKey = fileKey(sourceIndexFile);
+  let sourceIndex = cachedSourceIndex;
+  if (!sourceIndex || sourceIndex.key !== sourceIndexKey) {
+    sourceIndex = {
+      key: sourceIndexKey,
+      units: readJson<{ units?: Array<{ name: string }> }>(sourceIndexFile).units ?? [],
+    };
+    cachedSourceIndex = sourceIndex;
+  }
   let sourceBytes = 0;
   let sourceFiles = 0;
-  for (const file of sourceIndex.units ?? []) {
+  for (const file of sourceIndex.units) {
     try {
       sourceBytes += statSync(path.join(root, 'src', 'game', `${file.name}.c`)).size;
       sourceFiles += 1;
@@ -624,19 +700,19 @@ function buildProgress(root: string): ProgressResult {
   }
 
   const totals: ProgressTotals = {
-    functions: functions.length,
+    functions: functionIndex.count,
     bytes: totalBytes,
     matched: matchedFunctions.length,
     matchedBytes,
-    matchedPct: pct(matchedFunctions.length, functions.length),
+    matchedPct: pct(matchedFunctions.length, functionIndex.count),
     matchedBytesPct: pct(matchedBytes, totalBytes),
     named,
-    namedPct: pct(named, functions.length),
-    unnamed: functions.length - named,
-    unnamedPct: pct(functions.length - named, functions.length),
+    namedPct: pct(named, functionIndex.count),
+    unnamed: functionIndex.count - named,
+    unnamedPct: pct(functionIndex.count - named, functionIndex.count),
     decompiled,
-    failed: functions.length - decompiled,
-    decompiledPct: pct(decompiled, functions.length),
+    failed: functionIndex.count - decompiled,
+    decompiledPct: pct(decompiled, functionIndex.count),
     strings,
     calls,
     units: units.length,
@@ -646,9 +722,9 @@ function buildProgress(root: string): ProgressResult {
     vtables: vtableFacts.vtables,
     classes: vtableFacts.classes,
     slots: vtableFacts.slots,
-    labels,
+    labels: functionIndex.labels,
     suggestions,
-    exportsNamed: Math.max(0, named - appliedNames),
+    exportsNamed: Math.max(0, named - functionIndex.appliedNames),
   };
 
   const builtAt = Math.max(
@@ -678,10 +754,7 @@ function buildProgress(root: string): ProgressResult {
     totals,
     kinds: [...kinds.values()].sort((a, b) => b.count - a.count),
     matchedFunctions,
-    namespaces: [...namespaces.entries()]
-      .map(([name, count]) => ({ name, count }))
-      .sort((a, b) => b.count - a.count)
-      .slice(0, 8),
+    namespaces: functionIndex.namespaces.slice(0, 8).map(([name, count]) => ({ name, count })),
     agent: agents[0] ?? EMPTY_AGENT,
     agents,
     link: readLinkReport(root),

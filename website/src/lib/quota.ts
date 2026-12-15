@@ -216,28 +216,33 @@ async function fetchQuota(): Promise<QuotaStatus> {
   };
 }
 
-/** Cached for a minute; concurrent callers share one request. */
+/**
+ * Cached for a minute; concurrent callers share one request. Once a reading
+ * exists it is served while the next refresh runs, so a slow OpenRouter call
+ * never blocks a page render; only the cold start waits.
+ */
 export async function loadQuota(): Promise<QuotaStatus> {
   const now = Date.now();
   if (cache && now - cache.at < CACHE_MS) return cache.data;
-  if (inflight) return inflight;
 
-  inflight = fetchQuota()
-    .then((data) => {
-      cache = { at: Date.now(), data };
-      return data;
-    })
-    .catch((error: unknown) => {
-      const data = emptyStatus(
-        error instanceof Error ? error.message : String(error),
-        new Date().toISOString(),
-      );
-      cache = { at: Date.now(), data };
-      return data;
-    })
-    .finally(() => {
-      inflight = null;
-    });
+  if (!inflight) {
+    inflight = fetchQuota()
+      .then((data) => {
+        cache = { at: Date.now(), data };
+        return data;
+      })
+      .catch((error: unknown) => {
+        const data = emptyStatus(
+          error instanceof Error ? error.message : String(error),
+          new Date().toISOString(),
+        );
+        cache = { at: Date.now(), data };
+        return data;
+      })
+      .finally(() => {
+        inflight = null;
+      });
+  }
 
-  return inflight;
+  return cache?.data ?? inflight;
 }
