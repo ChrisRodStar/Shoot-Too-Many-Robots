@@ -218,3 +218,4 @@ extern "C" { __declspec(dllimport) int ticky(); extern int g_0082ed10; }
 bool FUN_0082ed10() { return ticky() == g_0082ed10; }
 void FUN_00831cd0(float *o, float a, float b, float c) { o[0] = a; o[1] = 0; o[2] = 0; o[3] = 0; o[4] = b; o[5] = 0; o[6] = 0; o[7] = 0; o[8] = c; }
 void FUN_00831d00(float *o, const float *v) { o[0] = v[0]; o[1] = 0; o[2] = 0; o[3] = 0; o[4] = v[1]; o[5] = 0; o[6] = 0; o[7] = 0; o[8] = v[2]; }
+void FUN_00833bb0(float *cur, float *end, const float *v) { while (cur != end) { cur[0] = v[0]; cur[1] = v[1]; cur[2] = v[2]; cur += 3; } }
