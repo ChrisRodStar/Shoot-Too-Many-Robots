@@ -363,3 +363,7 @@ void FUN_00847160x(int a, int b, int c, void *d, int e);
 struct T0085a340x { unsigned char p[0x54]; void *f54; };
 struct S0085a340x { T0085a340x *f0; };
 int FUN_0085a340x(S0085a340x *a, S0085a340x *b, S0085a340x *c, S0085a340x *d, void *e) { T0085a340x *t = a->f0; void *fp = t->f54; if (!fp) { FUN_00847160x(0x10, 0x70, 0x42, (void *)0xa30684, 0x3d7); return 0; } if (t == b->f0 && b->f0 == c->f0 && c->f0 == d->f0) return ((int (*)(S0085a340x *, S0085a340x *, S0085a340x *, S0085a340x *, void *))fp)(a, b, c, d, e); FUN_00847160x(0x10, 0x70, 0x65, (void *)0xa30684, 0x3dc); return 0; }
+void FUN_00847160x(int a, int b, int c, void *d, int e);
+struct T008524c0x { unsigned char p[0x40]; void *f40; void *f44; };
+struct S008524c0x { void *f0; unsigned char p[8]; T008524c0x *fc; };
+int FUN_008524c0x(S008524c0x *b, S008524c0x *a) { if (b->f0 != a->f0) { FUN_00847160x(6, 0x67, 0x65, (void *)0xa2fe30, 0x80); return 0; } if (a->fc && a->fc->f40) { if (((int (*)(S008524c0x *))a->fc->f40)(a)) { FUN_00847160x(6, 0x67, 0x67, (void *)0xa2fe30, 0x86); return 0; } } if (a->fc && a->fc->f44) return ((int (*)(S008524c0x *, S008524c0x *))a->fc->f44)(b, a); return 0; }
