@@ -206,3 +206,6 @@ struct C005eb6f0 { virtual void pad0(); virtual void pad1(); virtual void pad2()
 void *C005eb6f0::FUN_005eb6f0() { char *r = v18(); *(unsigned int *)(r + 0xab4) |= 0x400; return r + 0xab4; }
 struct C005e8b90 { unsigned char f0; void FUN_005e83c0(); void FUN_005e8b90(); };
 void C005e8b90::FUN_005e8b90() { unsigned char t = f0; if (t != 8 && t >= 5 && t != 6 && t != 9) FUN_005e83c0(); }
+void FUN_005fcbc0(void *a, void *b, int c);
+struct C005e8010 { char pad[0x18]; void *f18; void FUN_005e8010(int a, int b, int c); };
+void C005e8010::FUN_005e8010(int a, int b, int c) { FUN_005fcbc0(f18, (void *)0x9f2570, a); }
