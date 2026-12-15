@@ -27,3 +27,22 @@ int C006a7d00::FUN_006a7d00() { int n = f10 - 1; return n >= 0 && n < f10 ? fc[n
 struct O006a86f0 { int o0; int o4; int o8; int oc; int o10; int o14; int o18; int o1c; int o20; char pad[0x24]; int o44; };
 struct C006a86f0 { char pad[0x44]; int f44; void FUN_006a86f0(O006a86f0* o); };
 void C006a86f0::FUN_006a86f0(O006a86f0* o) { o->o0 = 0; o->o4 = 0; o->o8 = 0; o->oc = 0; o->o10 = (int)this + 0x10; o->o18 = 0; o->o14 = (int)this + 0x10; o->o20 = 0; o->o1c = (int)this; }
+void FUN_0069d030();
+void FUN_0069f6f0();
+void FUN_006a3e70();
+void FUN_006a6ad0();
+void FUN_006a6e20();
+void FUN_006a7c00();
+void __stdcall FUN_005d4400(void *p);
+struct C0069d200 { void FUN_0069d030(); void *FUN_0069d200(int flags); };
+void *C0069d200::FUN_0069d200(int flags) { FUN_0069d030(); if (flags & 1) FUN_005d4400(this); return this; }
+struct C0069f960 { void FUN_0069f6f0(); void *FUN_0069f960(int flags); };
+void *C0069f960::FUN_0069f960(int flags) { FUN_0069f6f0(); if (flags & 1) FUN_005d4400(this); return this; }
+struct C006a4090 { void FUN_006a3e70(); void *FUN_006a4090(int flags); };
+void *C006a4090::FUN_006a4090(int flags) { FUN_006a3e70(); if (flags & 1) FUN_005d4400(this); return this; }
+struct C006a6b30 { void FUN_006a6ad0(); void *FUN_006a6b30(int flags); };
+void *C006a6b30::FUN_006a6b30(int flags) { FUN_006a6ad0(); if (flags & 1) FUN_005d4400(this); return this; }
+struct C006a6ec0 { void FUN_006a6e20(); void *FUN_006a6ec0(int flags); };
+void *C006a6ec0::FUN_006a6ec0(int flags) { FUN_006a6e20(); if (flags & 1) FUN_005d4400(this); return this; }
+struct C006a7c60 { void FUN_006a7c00(); void *FUN_006a7c60(int flags); };
+void *C006a7c60::FUN_006a7c60(int flags) { FUN_006a7c00(); if (flags & 1) FUN_005d4400(this); return this; }

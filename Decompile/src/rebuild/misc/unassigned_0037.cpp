@@ -41,3 +41,30 @@ struct C006345f0 { char pad[0xab4]; unsigned fab4; void FUN_006345f0(bool b); };
 void C006345f0::FUN_006345f0(bool b) { if (b) fab4 |= 0x40; else fab4 &= ~0x40; }
 struct C00634610 { char pad[0x118]; int* f118; int* FUN_00634610(); };
 int* C00634610::FUN_00634610() { return f118 ? f118 + 2 : 0; }
+void FUN_005d4a60();
+void FUN_0062a790();
+void FUN_0062aa60();
+void FUN_0062ae10();
+void FUN_0062c0b0();
+void FUN_006302a0();
+void FUN_00631800();
+void FUN_00637050();
+void FUN_00821090(void *p);
+void __stdcall FUN_005d4400(void *p);
+extern "C" { extern char v_00627ee0[]; }
+struct C00627ee0 { void FUN_005d4a60(); void *FUN_00627ee0(int flags); };
+void *C00627ee0::FUN_00627ee0(int flags) { *(void **)this = (void *)v_00627ee0; FUN_005d4a60(); if (flags & 1) FUN_005d4400(this); return this; }
+struct C0062a810 { void FUN_0062a790(); void *FUN_0062a810(int flags); };
+void *C0062a810::FUN_0062a810(int flags) { FUN_0062a790(); if (flags & 1) FUN_005d4400(this); return this; }
+struct C0062aae0 { void FUN_0062aa60(); void *FUN_0062aae0(int flags); };
+void *C0062aae0::FUN_0062aae0(int flags) { FUN_0062aa60(); if (flags & 1) FUN_005d4400(this); return this; }
+struct C0062ae80 { void FUN_0062ae10(); void *FUN_0062ae80(int flags); };
+void *C0062ae80::FUN_0062ae80(int flags) { FUN_0062ae10(); if (flags & 1) FUN_005d4400(this); return this; }
+struct C0062c130 { void FUN_0062c0b0(); void *FUN_0062c130(int flags); };
+void *C0062c130::FUN_0062c130(int flags) { FUN_0062c0b0(); if (flags & 1) FUN_005d4400(this); return this; }
+struct C00630770 { void FUN_006302a0(); void *FUN_00630770(int flags); };
+void *C00630770::FUN_00630770(int flags) { FUN_006302a0(); if (flags & 1) FUN_00821090(this); return this; }
+struct C00631b10 { void FUN_00631800(); void *FUN_00631b10(int flags); };
+void *C00631b10::FUN_00631b10(int flags) { FUN_00631800(); if (flags & 1) FUN_00821090(this); return this; }
+struct C00637640 { void FUN_00637050(); void *FUN_00637640(int flags); };
+void *C00637640::FUN_00637640(int flags) { FUN_00637050(); if (flags & 1) FUN_005d4400(this); return this; }

@@ -106,3 +106,22 @@ void *C006972b0::FUN_006972b0(unsigned int i, int arg2) { if (i < f24) { C006907
 
 struct C00698d10 { char pad[0x30]; char **f30; unsigned int f34; int f38; int FUN_00698d10(unsigned int i); };
 int C00698d10::FUN_00698d10(unsigned int i) { if (i < f34) { unsigned char *p = (unsigned char *)*f30 + f38 + i * 8; return p[0] | (p[1] << 8); } return -1; }
+void FUN_005d4a60();
+void FUN_006901a0();
+void FUN_00690e30();
+void FUN_00694640();
+void FUN_006973f0();
+void __stdcall FUN_005d4400(void *p);
+struct C006911d0 { void FUN_005d4a60(); void *FUN_006911d0(int flags); };
+void *C006911d0::FUN_006911d0(int flags) { FUN_005d4a60(); if (flags & 1) FUN_005d4400(this); return this; }
+struct C006925d0 { void FUN_00690e30(); void *FUN_006925d0(int flags); };
+void *C006925d0::FUN_006925d0(int flags) { FUN_00690e30(); if (flags & 1) FUN_005d4400(this); return this; }
+struct C00694560 { void FUN_006901a0(); void *FUN_00694560(int flags); };
+void *C00694560::FUN_00694560(int flags) { FUN_006901a0(); if (flags & 1) FUN_005d4400(this); return this; }
+struct C006963e0 { void FUN_00694640(); void *FUN_006963e0(int flags); };
+void *C006963e0::FUN_006963e0(int flags) { FUN_00694640(); if (flags & 1) FUN_005d4400(this); return this; }
+extern "C" { extern char v_006989a0[]; }
+struct C006989a0 { void FUN_005d4a60(); void *FUN_006989a0(int flags); };
+void *C006989a0::FUN_006989a0(int flags) { *(void **)this = (void *)v_006989a0; FUN_005d4a60(); if (flags & 1) FUN_005d4400(this); return this; }
+struct C00698ea0 { void FUN_006973f0(); void *FUN_00698ea0(int flags); };
+void *C00698ea0::FUN_00698ea0(int flags) { FUN_006973f0(); if (flags & 1) FUN_005d4400(this); return this; }
