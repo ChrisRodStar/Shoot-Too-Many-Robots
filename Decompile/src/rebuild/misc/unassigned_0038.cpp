@@ -85,3 +85,6 @@ void *C0063a090::FUN_0063a090(int flags) { ((B0063a090 *)((char *)this + 0x10))-
 void __stdcall FUN_005d4400(void *p);
 struct C0063ea40 { char pad[0x160]; void *f160; void FUN_005d4a60(); void *FUN_0063ea40(int flags); };
 void *C0063ea40::FUN_0063ea40(int flags) { FUN_005d4400(f160); FUN_005d4a60(); if (flags & 1) FUN_005d4400(this); return this; }
+void FUN_0083e29e(void *a, void *b, void *c);
+struct C006379e0 { unsigned char f8; char pad[0xf]; void *f10; void FUN_006379e0(void *a, void *b); };
+void C006379e0::FUN_006379e0(void *a, void *b) { C006379e0 *t = (C006379e0 *)((char *)this - 4); if (t->f8) FUN_0083e29e(a, t->f10, b); }
