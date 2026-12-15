@@ -85590,6 +85590,24 @@
       "unit": "misc/unassigned_0096.cpp"
     },
     {
+      "address": "0x0091dd20",
+      "size": 38,
+      "symbol": "?FUN_0091dd20x@@YAXPAUS0091dd20x@@@Z",
+      "source": "src/rebuild/misc/unassigned_0096.cpp",
+      "kind": "function",
+      "flags": [
+        "/O2",
+        "/TP",
+        "/MD",
+        "/IDecompile/include"
+      ],
+      "unit": "misc/unassigned_0096.cpp",
+      "relocations": {
+        "?FUN_00928e90x@@YAXPAX@Z": "0x00928e90",
+        "?g00926060x@@3P6AXPAX@ZA": "0x00ad20dc"
+      }
+    },
+    {
       "address": "0x0091dd50",
       "size": 26,
       "symbol": "?FUN_0091dd50x@@YAXXZ",
