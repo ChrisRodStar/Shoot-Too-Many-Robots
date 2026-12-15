@@ -41,3 +41,5 @@ void FUN_00926060x(void *a) { if (!a) return; FUN_00925f90x(a); g00926060x(a); }
 struct T0091e9c0x { unsigned char p[0x24]; int (__cdecl *f24)(void *); };
 struct S0091e9c0x { unsigned char p[0x238]; T0091e9c0x *f238; };
 int FUN_0091e9c0x(S0091e9c0x *a) { int (__cdecl *f)(void *); if (a && (f = a->f238->f24)) return f(a); return 0; }
+struct S00929a90x { char *f0; unsigned int f4; unsigned int f8; };
+int FUN_00929a90x(char c, S00929a90x *a) { if (a->f4 < a->f8) { *a->f0 = c; a->f0++; a->f4++; return (unsigned char)c; } return -1; }
