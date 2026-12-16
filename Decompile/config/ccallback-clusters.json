@@ -1,0 +1,358 @@
+{
+ "group": "CCallback wide bracket 3312B (51 bodies, dispositions.jsonl)",
+ "source_files": [
+  "Decompile/src/rebuild/misc/unassigned_0066.cpp"
+ ],
+ "existing_header": "Decompile/include/rebuild/online/callbacks/CCallback.h",
+ "existing_source": "Decompile/src/rebuild/online/callbacks/CCallback.cpp",
+ "clusters": [
+  {
+   "cluster_id": "CC-01",
+   "addresses": [
+    "0x00798e50",
+    "0x00798e60",
+    "0x00798e80",
+    "0x00798ea0"
+   ],
+   "proposed_class": "CCallback instantiation (unidentified Owner), Event=Notification_RoomMessage",
+   "proposed_unit": "Decompile/include/rebuild/online/callbacks/CCallback.h (template) + explicit instantiations in Decompile/src/rebuild/online/callbacks/CCallback.cpp",
+   "proposed_slots": "name-getter(6B const .rdata ptr)/logger(31B)/v-dispatch(17B)/id-or-size getter(6B const 153..163) \u2014 slot correspondence to vfunc_00/01/02 unproven; v-dispatch most resembles a Run/handler slot",
+   "evidence": [
+    "0x00798e50 [6B] name-getter const 10577532 (0xa1667c)",
+    "0x00798e60 [31B] log \"['Notification_Console_RoomMessage result=%s']\" via FUN_006efba0/FUN_007b30b0(f8)",
+    "0x00798e80 [17B] v-dispatch a->v11(this) via Vunassigned0066",
+    "0x00798ea0 [6B] small const 153",
+    "functions.jsonl strings: [['Notification_Console_RoomMessage'], ['Notification_Console_RoomMessage result=%s']]",
+    "address adjacency: max internal gap 0x20; gaps>0x100: none; contiguous 0x60-stride repetition across all 12 groups",
+    "neighbour 0x00798e40 (not in 51) is the already-matched CCallback<SteamAchievementManager,UserAchievementStored_t>::vfunc_02 in vtable 0x00a19064 slot 2 \u2014 same emitter region, supporting (not proving) CCallback-family attribution",
+    "dispositions.jsonl evidence: same-file bracket 0x798e40-0x799b30, console notification strings"
+   ],
+   "confidence": "medium (Event name from strings); low (Owner unidentified; template slot mapping unproven \u2014 logger/v-dispatch shapes do not match current CCallback.h m_owner/m_handler template)",
+   "notes": "4-slot group complete within the 51. Body shapes (f8 owner field, FUN_006efba0 logger, Vunassigned0066 v-dispatch) differ from the matched CCallback template bodies; propose sibling notification-callback helpers or template extension, do not force into vfunc_00/01/02 without further caller/vtable evidence."
+  },
+  {
+   "cluster_id": "CC-02",
+   "addresses": [
+    "0x00798eb0",
+    "0x00798ec0",
+    "0x00798ee0",
+    "0x00798f00"
+   ],
+   "proposed_class": "CCallback instantiation (unidentified Owner), Event=Notification_ChatEvent",
+   "proposed_unit": "Decompile/include/rebuild/online/callbacks/CCallback.h (template) + explicit instantiations in Decompile/src/rebuild/online/callbacks/CCallback.cpp",
+   "proposed_slots": "name-getter(6B const .rdata ptr)/logger(31B)/v-dispatch(17B)/id-or-size getter(6B const 153..163) \u2014 slot correspondence to vfunc_00/01/02 unproven; v-dispatch most resembles a Run/handler slot",
+   "evidence": [
+    "0x00798eb0 [6B] name-getter const 10577692 (0xa1671c)",
+    "0x00798ec0 [31B] log \"['Notification_Console_ChatEvent result=%s']\" via FUN_006efba0/FUN_007b30b0(f8)",
+    "0x00798ee0 [17B] v-dispatch a->v10(this) via Vunassigned0066",
+    "0x00798f00 [6B] small const 154",
+    "functions.jsonl strings: [['Notification_Console_ChatEvent'], ['Notification_Console_ChatEvent result=%s']]",
+    "address adjacency: max internal gap 0x20; gaps>0x100: none; contiguous 0x60-stride repetition across all 12 groups",
+    "neighbour 0x00798e40 (not in 51) is the already-matched CCallback<SteamAchievementManager,UserAchievementStored_t>::vfunc_02 in vtable 0x00a19064 slot 2 \u2014 same emitter region, supporting (not proving) CCallback-family attribution",
+    "dispositions.jsonl evidence: same-file bracket 0x798e40-0x799b30, console notification strings"
+   ],
+   "confidence": "medium (Event name from strings); low (Owner unidentified; template slot mapping unproven \u2014 logger/v-dispatch shapes do not match current CCallback.h m_owner/m_handler template)",
+   "notes": "4-slot group complete within the 51. Body shapes (f8 owner field, FUN_006efba0 logger, Vunassigned0066 v-dispatch) differ from the matched CCallback template bodies; propose sibling notification-callback helpers or template extension, do not force into vfunc_00/01/02 without further caller/vtable evidence."
+  },
+  {
+   "cluster_id": "CC-03",
+   "addresses": [
+    "0x00798f10",
+    "0x00798f20",
+    "0x00798f40",
+    "0x00798f60"
+   ],
+   "proposed_class": "CCallback instantiation (unidentified Owner), Event=Notification_MuteListChanged",
+   "proposed_unit": "Decompile/include/rebuild/online/callbacks/CCallback.h (template) + explicit instantiations in Decompile/src/rebuild/online/callbacks/CCallback.cpp",
+   "proposed_slots": "name-getter(6B const .rdata ptr)/logger(31B)/v-dispatch(17B)/id-or-size getter(6B const 153..163) \u2014 slot correspondence to vfunc_00/01/02 unproven; v-dispatch most resembles a Run/handler slot",
+   "evidence": [
+    "0x00798f10 [6B] name-getter const 10577844 (0xa167b4)",
+    "0x00798f20 [31B] log \"['Notification_Console_MuteListChanged result=%s']\" via FUN_006efba0/FUN_007b30b0(f8)",
+    "0x00798f40 [17B] v-dispatch a->v09(this) via Vunassigned0066",
+    "0x00798f60 [6B] small const 155",
+    "functions.jsonl strings: [['Notification_Console_MuteListChanged'], ['Notification_Console_MuteListChanged result=%s']]",
+    "address adjacency: max internal gap 0x20; gaps>0x100: none; contiguous 0x60-stride repetition across all 12 groups",
+    "neighbour 0x00798e40 (not in 51) is the already-matched CCallback<SteamAchievementManager,UserAchievementStored_t>::vfunc_02 in vtable 0x00a19064 slot 2 \u2014 same emitter region, supporting (not proving) CCallback-family attribution",
+    "dispositions.jsonl evidence: same-file bracket 0x798e40-0x799b30, console notification strings"
+   ],
+   "confidence": "medium (Event name from strings); low (Owner unidentified; template slot mapping unproven \u2014 logger/v-dispatch shapes do not match current CCallback.h m_owner/m_handler template)",
+   "notes": "4-slot group complete within the 51. Body shapes (f8 owner field, FUN_006efba0 logger, Vunassigned0066 v-dispatch) differ from the matched CCallback template bodies; propose sibling notification-callback helpers or template extension, do not force into vfunc_00/01/02 without further caller/vtable evidence."
+  },
+  {
+   "cluster_id": "CC-04",
+   "addresses": [
+    "0x00798f70",
+    "0x00798f80",
+    "0x00798fa0",
+    "0x00798fc0"
+   ],
+   "proposed_class": "CCallback instantiation (unidentified Owner), Event=Notification_Local_Users_Changed",
+   "proposed_unit": "Decompile/include/rebuild/online/callbacks/CCallback.h (template) + explicit instantiations in Decompile/src/rebuild/online/callbacks/CCallback.cpp",
+   "proposed_slots": "name-getter(6B const .rdata ptr)/logger(31B)/v-dispatch(17B)/id-or-size getter(6B const 153..163) \u2014 slot correspondence to vfunc_00/01/02 unproven; v-dispatch most resembles a Run/handler slot",
+   "evidence": [
+    "0x00798f70 [6B] name-getter const 10578012 (0xa1685c)",
+    "0x00798f80 [31B] log \"['Notification_Console_Local_Users_Changed result=%s']\" via FUN_006efba0/FUN_007b30b0(f8)",
+    "0x00798fa0 [17B] v-dispatch a->v08(this) via Vunassigned0066",
+    "0x00798fc0 [6B] small const 156",
+    "functions.jsonl strings: [['Notification_Console_Local_Users_Changed'], ['Notification_Console_Local_Users_Changed result=%s']]",
+    "address adjacency: max internal gap 0x20; gaps>0x100: none; contiguous 0x60-stride repetition across all 12 groups",
+    "neighbour 0x00798e40 (not in 51) is the already-matched CCallback<SteamAchievementManager,UserAchievementStored_t>::vfunc_02 in vtable 0x00a19064 slot 2 \u2014 same emitter region, supporting (not proving) CCallback-family attribution",
+    "dispositions.jsonl evidence: same-file bracket 0x798e40-0x799b30, console notification strings"
+   ],
+   "confidence": "medium (Event name from strings); low (Owner unidentified; template slot mapping unproven \u2014 logger/v-dispatch shapes do not match current CCallback.h m_owner/m_handler template)",
+   "notes": "4-slot group complete within the 51. Body shapes (f8 owner field, FUN_006efba0 logger, Vunassigned0066 v-dispatch) differ from the matched CCallback template bodies; propose sibling notification-callback helpers or template extension, do not force into vfunc_00/01/02 without further caller/vtable evidence."
+  },
+  {
+   "cluster_id": "CC-05",
+   "addresses": [
+    "0x00798fd0",
+    "0x00798fe0",
+    "0x00799000",
+    "0x00799020"
+   ],
+   "proposed_class": "CCallback instantiation (unidentified Owner), Event=Notification_ReceivedDataMessageFromUser",
+   "proposed_unit": "Decompile/include/rebuild/online/callbacks/CCallback.h (template) + explicit instantiations in Decompile/src/rebuild/online/callbacks/CCallback.cpp",
+   "proposed_slots": "name-getter(6B const .rdata ptr)/logger(31B)/v-dispatch(17B)/id-or-size getter(6B const 153..163) \u2014 slot correspondence to vfunc_00/01/02 unproven; v-dispatch most resembles a Run/handler slot",
+   "evidence": [
+    "0x00798fd0 [6B] name-getter const 10578188 (0xa1690c)",
+    "0x00798fe0 [31B] log \"['Notification_ReceivedDataMessageFromUser result=%s']\" via FUN_006efba0/FUN_007b30b0(f8)",
+    "0x00799000 [17B] v-dispatch a->v07(this) via Vunassigned0066",
+    "0x00799020 [6B] small const 157",
+    "functions.jsonl strings: [['Notification_ReceivedDataMessageFromUser'], ['Notification_ReceivedDataMessageFromUser result=%s']]",
+    "address adjacency: max internal gap 0x20; gaps>0x100: none; contiguous 0x60-stride repetition across all 12 groups",
+    "neighbour 0x00798e40 (not in 51) is the already-matched CCallback<SteamAchievementManager,UserAchievementStored_t>::vfunc_02 in vtable 0x00a19064 slot 2 \u2014 same emitter region, supporting (not proving) CCallback-family attribution",
+    "dispositions.jsonl evidence: same-file bracket 0x798e40-0x799b30, console notification strings"
+   ],
+   "confidence": "medium (Event name from strings); low (Owner unidentified; template slot mapping unproven \u2014 logger/v-dispatch shapes do not match current CCallback.h m_owner/m_handler template)",
+   "notes": "4-slot group complete within the 51. Body shapes (f8 owner field, FUN_006efba0 logger, Vunassigned0066 v-dispatch) differ from the matched CCallback template bodies; propose sibling notification-callback helpers or template extension, do not force into vfunc_00/01/02 without further caller/vtable evidence."
+  },
+  {
+   "cluster_id": "CC-06",
+   "addresses": [
+    "0x00799030",
+    "0x00799040",
+    "0x00799060",
+    "0x00799080"
+   ],
+   "proposed_class": "CCallback instantiation (unidentified Owner), Event=Notification_MemberJoinedParty",
+   "proposed_unit": "Decompile/include/rebuild/online/callbacks/CCallback.h (template) + explicit instantiations in Decompile/src/rebuild/online/callbacks/CCallback.cpp",
+   "proposed_slots": "name-getter(6B const .rdata ptr)/logger(31B)/v-dispatch(17B)/id-or-size getter(6B const 153..163) \u2014 slot correspondence to vfunc_00/01/02 unproven; v-dispatch most resembles a Run/handler slot",
+   "evidence": [
+    "0x00799030 [6B] name-getter const 10578364 (0xa169bc)",
+    "0x00799040 [31B] log \"['Notification_Console_MemberJoinedParty result=%s']\" via FUN_006efba0/FUN_007b30b0(f8)",
+    "0x00799060 [17B] v-dispatch a->v06(this) via Vunassigned0066",
+    "0x00799080 [6B] small const 158",
+    "functions.jsonl strings: [['Notification_Console_MemberJoinedParty'], ['Notification_Console_MemberJoinedParty result=%s']]",
+    "address adjacency: max internal gap 0x20; gaps>0x100: none; contiguous 0x60-stride repetition across all 12 groups",
+    "neighbour 0x00798e40 (not in 51) is the already-matched CCallback<SteamAchievementManager,UserAchievementStored_t>::vfunc_02 in vtable 0x00a19064 slot 2 \u2014 same emitter region, supporting (not proving) CCallback-family attribution",
+    "dispositions.jsonl evidence: same-file bracket 0x798e40-0x799b30, console notification strings"
+   ],
+   "confidence": "medium (Event name from strings); low (Owner unidentified; template slot mapping unproven \u2014 logger/v-dispatch shapes do not match current CCallback.h m_owner/m_handler template)",
+   "notes": "4-slot group complete within the 51. Body shapes (f8 owner field, FUN_006efba0 logger, Vunassigned0066 v-dispatch) differ from the matched CCallback template bodies; propose sibling notification-callback helpers or template extension, do not force into vfunc_00/01/02 without further caller/vtable evidence."
+  },
+  {
+   "cluster_id": "CC-07",
+   "addresses": [
+    "0x00799090",
+    "0x007990a0",
+    "0x007990c0",
+    "0x007990e0"
+   ],
+   "proposed_class": "CCallback instantiation (unidentified Owner), Event=Notification_MemberLeftParty",
+   "proposed_unit": "Decompile/include/rebuild/online/callbacks/CCallback.h (template) + explicit instantiations in Decompile/src/rebuild/online/callbacks/CCallback.cpp",
+   "proposed_slots": "name-getter(6B const .rdata ptr)/logger(31B)/v-dispatch(17B)/id-or-size getter(6B const 153..163) \u2014 slot correspondence to vfunc_00/01/02 unproven; v-dispatch most resembles a Run/handler slot",
+   "evidence": [
+    "0x00799090 [6B] name-getter const 10578532 (0xa16a64)",
+    "0x007990a0 [31B] log \"['Notification_Console_MemberLeftParty result=%s']\" via FUN_006efba0/FUN_007b30b0(f8)",
+    "0x007990c0 [17B] v-dispatch a->v05(this) via Vunassigned0066",
+    "0x007990e0 [6B] small const 159",
+    "functions.jsonl strings: [['Notification_Console_MemberLeftParty'], ['Notification_Console_MemberLeftParty result=%s']]",
+    "address adjacency: max internal gap 0x20; gaps>0x100: none; contiguous 0x60-stride repetition across all 12 groups",
+    "neighbour 0x00798e40 (not in 51) is the already-matched CCallback<SteamAchievementManager,UserAchievementStored_t>::vfunc_02 in vtable 0x00a19064 slot 2 \u2014 same emitter region, supporting (not proving) CCallback-family attribution",
+    "dispositions.jsonl evidence: same-file bracket 0x798e40-0x799b30, console notification strings"
+   ],
+   "confidence": "medium (Event name from strings); low (Owner unidentified; template slot mapping unproven \u2014 logger/v-dispatch shapes do not match current CCallback.h m_owner/m_handler template)",
+   "notes": "4-slot group complete within the 51. Body shapes (f8 owner field, FUN_006efba0 logger, Vunassigned0066 v-dispatch) differ from the matched CCallback template bodies; propose sibling notification-callback helpers or template extension, do not force into vfunc_00/01/02 without further caller/vtable evidence."
+  },
+  {
+   "cluster_id": "CC-08",
+   "addresses": [
+    "0x007990f0",
+    "0x00799100",
+    "0x00799120",
+    "0x00799140"
+   ],
+   "proposed_class": "CCallback instantiation (unidentified Owner), Event=Notification_Game_Started",
+   "proposed_unit": "Decompile/include/rebuild/online/callbacks/CCallback.h (template) + explicit instantiations in Decompile/src/rebuild/online/callbacks/CCallback.cpp",
+   "proposed_slots": "name-getter(6B const .rdata ptr)/logger(31B)/v-dispatch(17B)/id-or-size getter(6B const 153..163) \u2014 slot correspondence to vfunc_00/01/02 unproven; v-dispatch most resembles a Run/handler slot",
+   "evidence": [
+    "0x007990f0 [6B] name-getter const 10578700 (0xa16b0c)",
+    "0x00799100 [31B] log \"['Notification_Console_Game_Started result=%s']\" via FUN_006efba0/FUN_007b30b0(f8)",
+    "0x00799120 [17B] v-dispatch a->v04(this) via Vunassigned0066",
+    "0x00799140 [6B] small const 160",
+    "functions.jsonl strings: [['Notification_Console_Game_Started'], ['Notification_Console_Game_Started result=%s']]",
+    "address adjacency: max internal gap 0x20; gaps>0x100: none; contiguous 0x60-stride repetition across all 12 groups",
+    "neighbour 0x00798e40 (not in 51) is the already-matched CCallback<SteamAchievementManager,UserAchievementStored_t>::vfunc_02 in vtable 0x00a19064 slot 2 \u2014 same emitter region, supporting (not proving) CCallback-family attribution",
+    "dispositions.jsonl evidence: same-file bracket 0x798e40-0x799b30, console notification strings"
+   ],
+   "confidence": "medium (Event name from strings); low (Owner unidentified; template slot mapping unproven \u2014 logger/v-dispatch shapes do not match current CCallback.h m_owner/m_handler template)",
+   "notes": "4-slot group complete within the 51. Body shapes (f8 owner field, FUN_006efba0 logger, Vunassigned0066 v-dispatch) differ from the matched CCallback template bodies; propose sibling notification-callback helpers or template extension, do not force into vfunc_00/01/02 without further caller/vtable evidence."
+  },
+  {
+   "cluster_id": "CC-09",
+   "addresses": [
+    "0x00799150",
+    "0x00799160",
+    "0x00799180",
+    "0x007991a0"
+   ],
+   "proposed_class": "CCallback instantiation (unidentified Owner), Event=Notification_Game_Ending",
+   "proposed_unit": "Decompile/include/rebuild/online/callbacks/CCallback.h (template) + explicit instantiations in Decompile/src/rebuild/online/callbacks/CCallback.cpp",
+   "proposed_slots": "name-getter(6B const .rdata ptr)/logger(31B)/v-dispatch(17B)/id-or-size getter(6B const 153..163) \u2014 slot correspondence to vfunc_00/01/02 unproven; v-dispatch most resembles a Run/handler slot",
+   "evidence": [
+    "0x00799150 [6B] name-getter const 10578860 (0xa16bac)",
+    "0x00799160 [31B] log \"['Notification_Console_Game_Ending result=%s']\" via FUN_006efba0/FUN_007b30b0(f8)",
+    "0x00799180 [17B] v-dispatch a->v03(this) via Vunassigned0066",
+    "0x007991a0 [6B] small const 161",
+    "functions.jsonl strings: [['Notification_Console_Game_Ending'], ['Notification_Console_Game_Ending result=%s']]",
+    "address adjacency: max internal gap 0x20; gaps>0x100: none; contiguous 0x60-stride repetition across all 12 groups",
+    "neighbour 0x00798e40 (not in 51) is the already-matched CCallback<SteamAchievementManager,UserAchievementStored_t>::vfunc_02 in vtable 0x00a19064 slot 2 \u2014 same emitter region, supporting (not proving) CCallback-family attribution",
+    "dispositions.jsonl evidence: same-file bracket 0x798e40-0x799b30, console notification strings"
+   ],
+   "confidence": "medium (Event name from strings); low (Owner unidentified; template slot mapping unproven \u2014 logger/v-dispatch shapes do not match current CCallback.h m_owner/m_handler template)",
+   "notes": "4-slot group complete within the 51. Body shapes (f8 owner field, FUN_006efba0 logger, Vunassigned0066 v-dispatch) differ from the matched CCallback template bodies; propose sibling notification-callback helpers or template extension, do not force into vfunc_00/01/02 without further caller/vtable evidence."
+  },
+  {
+   "cluster_id": "CC-10",
+   "addresses": [
+    "0x007991b0",
+    "0x007991c0",
+    "0x007991e0",
+    "0x00799200"
+   ],
+   "proposed_class": "CCallback instantiation (unidentified Owner), Event=Notification_Game_Ended",
+   "proposed_unit": "Decompile/include/rebuild/online/callbacks/CCallback.h (template) + explicit instantiations in Decompile/src/rebuild/online/callbacks/CCallback.cpp",
+   "proposed_slots": "name-getter(6B const .rdata ptr)/logger(31B)/v-dispatch(17B)/id-or-size getter(6B const 153..163) \u2014 slot correspondence to vfunc_00/01/02 unproven; v-dispatch most resembles a Run/handler slot",
+   "evidence": [
+    "0x007991b0 [6B] name-getter const 10579020 (0xa16c4c)",
+    "0x007991c0 [31B] log \"['Notification_Console_Game_Ended result=%s']\" via FUN_006efba0/FUN_007b30b0(f8)",
+    "0x007991e0 [17B] v-dispatch a->v02(this) via Vunassigned0066",
+    "0x00799200 [6B] small const 162",
+    "functions.jsonl strings: [['Notification_Console_Game_Ended'], ['Notification_Console_Game_Ended result=%s']]",
+    "address adjacency: max internal gap 0x20; gaps>0x100: none; contiguous 0x60-stride repetition across all 12 groups",
+    "neighbour 0x00798e40 (not in 51) is the already-matched CCallback<SteamAchievementManager,UserAchievementStored_t>::vfunc_02 in vtable 0x00a19064 slot 2 \u2014 same emitter region, supporting (not proving) CCallback-family attribution",
+    "dispositions.jsonl evidence: same-file bracket 0x798e40-0x799b30, console notification strings"
+   ],
+   "confidence": "medium (Event name from strings); low (Owner unidentified; template slot mapping unproven \u2014 logger/v-dispatch shapes do not match current CCallback.h m_owner/m_handler template)",
+   "notes": "4-slot group complete within the 51. Body shapes (f8 owner field, FUN_006efba0 logger, Vunassigned0066 v-dispatch) differ from the matched CCallback template bodies; propose sibling notification-callback helpers or template extension, do not force into vfunc_00/01/02 without further caller/vtable evidence."
+  },
+  {
+   "cluster_id": "CC-11",
+   "addresses": [
+    "0x00799210",
+    "0x00799220",
+    "0x00799240",
+    "0x00799260"
+   ],
+   "proposed_class": "CCallback instantiation (unidentified Owner), Event=Notification_Got_Room_Invite",
+   "proposed_unit": "Decompile/include/rebuild/online/callbacks/CCallback.h (template) + explicit instantiations in Decompile/src/rebuild/online/callbacks/CCallback.cpp",
+   "proposed_slots": "name-getter(6B const .rdata ptr)/logger(31B)/v-dispatch(17B)/id-or-size getter(6B const 153..163) \u2014 slot correspondence to vfunc_00/01/02 unproven; v-dispatch most resembles a Run/handler slot",
+   "evidence": [
+    "0x00799210 [6B] name-getter const 10579172 (0xa16ce4)",
+    "0x00799220 [31B] log \"['Notification_Console_Got_Room_Invite result=%s']\" via FUN_006efba0/FUN_007b30b0(f8)",
+    "0x00799240 [17B] v-dispatch a->v01(this) via Vunassigned0066",
+    "0x00799260 [6B] small const 163",
+    "functions.jsonl strings: [['Notification_Console_Got_Room_Invite'], ['Notification_Console_Got_Room_Invite result=%s']]",
+    "address adjacency: max internal gap 0x20; gaps>0x100: none; contiguous 0x60-stride repetition across all 12 groups",
+    "neighbour 0x00798e40 (not in 51) is the already-matched CCallback<SteamAchievementManager,UserAchievementStored_t>::vfunc_02 in vtable 0x00a19064 slot 2 \u2014 same emitter region, supporting (not proving) CCallback-family attribution",
+    "dispositions.jsonl evidence: same-file bracket 0x798e40-0x799b30, console notification strings"
+   ],
+   "confidence": "medium (Event name from strings); low (Owner unidentified; template slot mapping unproven \u2014 logger/v-dispatch shapes do not match current CCallback.h m_owner/m_handler template)",
+   "notes": "4-slot group complete within the 51. Body shapes (f8 owner field, FUN_006efba0 logger, Vunassigned0066 v-dispatch) differ from the matched CCallback template bodies; propose sibling notification-callback helpers or template extension, do not force into vfunc_00/01/02 without further caller/vtable evidence."
+  },
+  {
+   "cluster_id": "CC-12",
+   "addresses": [
+    "0x00799270",
+    "0x00799280"
+   ],
+   "proposed_class": "CCallback instantiation (unidentified Owner), Event=Notification_Accepted_Room_Invite",
+   "proposed_unit": "Decompile/include/rebuild/online/callbacks/CCallback.h (template) + explicit instantiations in Decompile/src/rebuild/online/callbacks/CCallback.cpp",
+   "proposed_slots": "name-getter(6B const .rdata ptr)/logger(31B)/v-dispatch(17B)/id-or-size getter(6B const 153..163) \u2014 slot correspondence to vfunc_00/01/02 unproven; v-dispatch most resembles a Run/handler slot",
+   "evidence": [
+    "0x00799270 [6B] name-getter const 10579340 (0xa16d8c)",
+    "0x00799280 [31B] log \"['Notification_Console_Accepted_Room_Invite result=%s']\" via FUN_006efba0/FUN_007b30b0(f8)",
+    "functions.jsonl strings: [['Notification_Console_Accepted_Room_Invite'], ['Notification_Console_Accepted_Room_Invite result=%s']]",
+    "address adjacency: max internal gap 0x10; gaps>0x100: none; contiguous 0x60-stride repetition across all 12 groups",
+    "neighbour 0x00798e40 (not in 51) is the already-matched CCallback<SteamAchievementManager,UserAchievementStored_t>::vfunc_02 in vtable 0x00a19064 slot 2 \u2014 same emitter region, supporting (not proving) CCallback-family attribution",
+    "dispositions.jsonl evidence: same-file bracket 0x798e40-0x799b30, console notification strings"
+   ],
+   "confidence": "medium (Event name from strings); low (Owner unidentified; template slot mapping unproven \u2014 logger/v-dispatch shapes do not match current CCallback.h m_owner/m_handler template)",
+   "notes": "TRUNCATED: only name+log slots are in the 51; dispatch/id slots lie outside the bracket (next addr 0x007992f0 is a 134B unrelated body). Body shapes (f8 owner field, FUN_006efba0 logger, Vunassigned0066 v-dispatch) differ from the matched CCallback template bodies; propose sibling notification-callback helpers or template extension, do not force into vfunc_00/01/02 without further caller/vtable evidence."
+  },
+  {
+   "cluster_id": "CC-13",
+   "addresses": [
+    "0x007992a0"
+   ],
+   "proposed_class": "CCallback instantiation (unidentified Owner), Event=Client_Login handler (conditional logger)",
+   "proposed_unit": "Decompile/include/rebuild/online/callbacks/CCallback.h + Decompile/src/rebuild/online/callbacks/CCallback.cpp (explicit instantiation)",
+   "proposed_slots": "conditional log Run variant (56B): if (f8) log 'Client_Login result=%s' else log 'Login success'",
+   "evidence": [
+    "0x007992a0 [56B] if(f8) FUN_006efba0(a,d_007992a0,FUN_007b30b0(f8)) else FUN_006efba0(a,d2_007992a0)",
+    "relocations _d_007992a0=0x00a12cb4, _d2_007992a0=0x00a16e3c",
+    "functions.jsonl strings ['Client_Login result=%s','Login success'], calls [007b30b0,006efba0]",
+    "terminates the 12-group notification run (gap 0x660 to next 51 addr 0x00799910)"
+   ],
+   "confidence": "medium (login event from strings); low (Owner/slot unproven)",
+   "notes": "Distinct conditional shape vs the 31B unconditional loggers; keep separate from CC-01..12."
+  },
+  {
+   "cluster_id": "CC-14",
+   "addresses": [
+    "0x00799910",
+    "0x00799990"
+   ],
+   "proposed_class": "unidentified thunk pair (not CCallback template bodies)",
+   "proposed_unit": "TBD \u2014 likely online/callbacks neighbours of 0x007992b00/0x006eeae0 call targets; do not migrate into CCallback.cpp without caller evidence",
+   "proposed_slots": "6B unconditional tail-call thunks",
+   "evidence": [
+    "0x00799910 [6B] FUN_00799910(){FUN_00792b00();} reloc ?FUN_00792b00@@YAXXZ=0x00792b00",
+    "0x00799990 [6B] FUN_00799990(){FUN_006eeae0();} reloc ?FUN_006eeae0@@YAXXZ=0x006eeae0 (thunk_FUN_006ee940 per functions.jsonl)",
+    "no strings, no vtable slots (vtable_slots.csv), no direct callers in functions.jsonl"
+   ],
+   "confidence": "low",
+   "notes": "Grouped only by identical 6B tail-thunk shape and adjacency across the >0x100 gap after 0x007992a0; underlying targets differ."
+  },
+  {
+   "cluster_id": "CC-15",
+   "addresses": [
+    "0x00799a10"
+   ],
+   "proposed_class": "unidentified scalar-deleting destructor (compiler runtime shape)",
+   "proposed_unit": "exclude from CCallback (compiler/runtime boilerplate per AGENTS.md real-codebase rules)",
+   "proposed_slots": "scalar-deleting dtor: FUN_00792e20(); if(flags&1) FUN_00821090(this); return this",
+   "evidence": [
+    "0x00799a10 [30B] void *C00799a10::FUN_00799a10(int flags){FUN_00792e20(); if(flags&1) FUN_00821090(this); return this;}",
+    "functions.jsonl calls [00821090,00792e20]; no strings/vtable slot"
+   ],
+   "confidence": "medium (shape is canonical MSVC scalar-deleting dtor)",
+   "notes": "Not a CCallback slot body; recommend boilerplate exclusion rather than class migration."
+  },
+  {
+   "cluster_id": "CC-16",
+   "addresses": [
+    "0x00799aa0"
+   ],
+   "proposed_class": "unidentified container/vector erase helper (not CCallback)",
+   "proposed_unit": "TBD \u2014 container helper owning E{int,int} array + f4 end pointer; exclude from CCallback.cpp",
+   "proposed_slots": "erase-range: shift elements left, --f4 (48B)",
+   "evidence": [
+    "0x00799aa0 [48B] C00799aa0{pad[4]; E00799aa0 *f4} erase loop over E{int a;int b;}",
+    "functions.jsonl caller [00794650]; no strings, no vtable slot"
+   ],
+   "confidence": "medium (body shape); low (owning class unknown)",
+   "notes": "Layout incompatible with CCallback (m_owner+0x0c/m_handler+0x10); demote out of CCallback unit."
+  }
+ ]
+}

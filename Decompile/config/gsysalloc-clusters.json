@@ -1,0 +1,195 @@
+{
+ "group": "GSysAlloc wide bracket 19728B (23 bodies, dispositions.jsonl)",
+ "source_files": [
+  "Decompile/src/rebuild/misc/unassigned_0034.cpp"
+ ],
+ "existing_header": "Decompile/include/rebuild/scaleform/GSysAlloc.h (empty interface; vtable 0x009ce204, 14 slots)",
+ "gsysalloc_proper": [
+  "NONE of the 23 \u2014 proof: real GSysAlloc vtable is 0x009ce204 (class-catalog.json + vtable_slots.csv: slots 3=0x0060a980,5=0x0060f690, neither in the 23); no 23-body has a relocation to 0x009ce204; collections by vtable pair (9f3ed8/9f3e80, 9f3fb0/9f3ff8, 9f4050/9f3ff8, 9f3d98) are incompatible with a single empty-interface layout"
+ ],
+ "clusters": [
+  {
+   "cluster_id": "GS-01",
+   "addresses": [
+    "0x0060bb40",
+    "0x0060bb90"
+   ],
+   "proposed_class": "unidentified cluster 1 (MI pair A: vt1 0x009f3ed8 / vt2 0x009f3e80)",
+   "proposed_unit": "TBD new header/source under scaleform neighbourhood (bank_0034); NOT GSysAlloc (vtable 0x009ce204)",
+   "proposed_slots": "ctor(58B, also _g=0x009f3d88, FUN_005ff490(...,7)) + scalar-deleting dtor(40B, vfunc_00)",
+   "evidence": [
+    "0x0060bb40 relocations {_vt1_0060bb40:0x009f3ed8,_vt2_0060bb40:0x009f3e80,_g_0060bb40:0x009f3d88}; body: FUN_0060deb0(a,&FUN_0060b940) then f0=vt1,f10=vt2",
+    "0x0060bb90 relocations {_vt1_0060bb90:0x009f3ed8,_vt2_0060bb90:0x009f3e80}; body: f0=vt1,f10=vt2,FUN_0060d8f0(),if(flags&1)free",
+    "layout: f0 vtable@+0x00, f10 secondary vtable@+0x10 (multiple inheritance); neither vtable in class-catalog.json nor vtable_slots.csv (PTR_FUN labels only in data_symbols.csv)"
+   ],
+   "confidence": "medium (pairing by identical vtable pair); low (class name unknown)",
+   "notes": "Cross-link: bb90 dtor calls 0x0060d8f0 (GS-02). Prior wave: span contains >=6 incompatible layouts \u2014 keep separate from GS-02/03."
+  },
+  {
+   "cluster_id": "GS-02",
+   "addresses": [
+    "0x0060d850",
+    "0x0060d8f0",
+    "0x0060d9c0"
+   ],
+   "proposed_class": "unidentified cluster 2 (MI pair B: vt1 0x009f3fb0 / vt2 0x009f3ff8)",
+   "proposed_unit": "TBD new header/source (bank_0034); NOT GSysAlloc",
+   "proposed_slots": "ctor(32B via FUN_0060b410) + dtor-body(19B via FUN_0060c360) + scalar-deleting dtor(40B, vfunc_00)",
+   "evidence": [
+    "0x0060d850 relocations {_vt1:0x009f3fb0,_vt2:0x009f3ff8}; FUN_0060b410(a) then f0/f10=vts",
+    "0x0060d8f0 relocations {_vt1:0x009f3fb0,_vt2:0x009f3ff8}; f0/f10=vts then FUN_0060c360()",
+    "0x0060d9c0 relocations {_vt1:0x009f3fb0,_vt2:0x009f3ff8}; f0/f10=vts then FUN_0060c360(),if(flags&1)free",
+    "layout: f0@+0x00, f10@+0x10 MI pair; callers: d8f0 <- 005db340,0060bb90(GS-01),00651e60,..."
+   ],
+   "confidence": "medium (identical vtable pair + shared callee 0060c360); low (name unknown)",
+   "notes": "Shares secondary vtable 0x009f3ff8 with GS-03 \u2014 likely base/derived relation, different primary => different class."
+  },
+  {
+   "cluster_id": "GS-03",
+   "addresses": [
+    "0x0060d8c0",
+    "0x0060de70"
+   ],
+   "proposed_class": "unidentified cluster 3 (MI pair C: vt1 0x009f4050 / vt2 0x009f3ff8)",
+   "proposed_unit": "TBD new header/source (bank_0034); NOT GSysAlloc",
+   "proposed_slots": "ctor(39B: f30=0) + ctor(54B: f30=c, f10.FUN_005db100(a,b))",
+   "evidence": [
+    "0x0060d8c0 relocations {_vt1:0x009f4050,_vt2:0x009f3ff8}; FUN_0060b410(a), f0/f10=vts, f30=0; layout f0@+0x00,f10@+0x10,f30:int@+0x30",
+    "0x0060de70 relocations {_vt1:0x009f4050,_vt2:0x009f3ff8}; FUN_0060b410(a), f0=vt1, f10.f0=vt2, f30=c, f10.FUN_005db100(a,b)",
+    "shared FUN_0060b410 base-init with GS-02; callers: d8c0 <- 00609a00,00675450; de70 <- 005ff490,0060aa20"
+   ],
+   "confidence": "medium (identical vtable pair); low (name unknown)",
+   "notes": "Primary vtable differs from GS-02 (9f4050 vs 9f3fb0) despite shared secondary/base-init \u2014 separate class."
+  },
+  {
+   "cluster_id": "GS-04",
+   "addresses": [
+    "0x0060a990"
+   ],
+   "proposed_class": "unidentified cluster 4 (single vtable 0x009f3d98)",
+   "proposed_unit": "TBD new header/source (bank_0034); NOT GSysAlloc",
+   "proposed_slots": "dtor-like(19B): f0=vt(0x009f3d98); if(f4) f4->FUN_005dacf0()",
+   "evidence": [
+    "0x0060a990 relocations {_v_0060a990:0x009f3d98}; layout f0 vtable@+0x00, f4 owned ptr@+0x04",
+    "neighbour 0x0060a970 (not in 23) has same shape with v_0060a970 + f4=0 \u2014 pair outside this set"
+   ],
+   "confidence": "low-medium (singleton; vtable value is hard evidence, class unknown)",
+   "notes": "Release callee 005dacf0 matches GS-06 dcd0 \u2014 possible shared owned-object protocol, insufficient to merge."
+  },
+  {
+   "cluster_id": "GS-05",
+   "addresses": [
+    "0x0060bf10",
+    "0x0060d570"
+   ],
+   "proposed_class": "unidentified cluster 5 (owned-member destructors)",
+   "proposed_unit": "TBD; NOT GSysAlloc",
+   "proposed_slots": "dtor(34B)/dtor(58B): f18 cleanup FUN_005f9240(); if(f28){FUN_00609a30(); free(f28)}; d570 also frees f4c->f0,f4c",
+   "evidence": [
+    "0x0060bf10 layout {pad[0x18],U f18,FUN_005f9240; B* f28,FUN_00609a30}; callers 005db310,005f3e70,005faa60,0060e980,00615d90,00615ed0",
+    "0x0060d570 layout {pad[0x18],U f18,B* f28,pad2[0x20],P* f4c@+0x4c}; first frees f4c chain then same f18/f28 sequence"
+   ],
+   "confidence": "medium (identical f18/f28 teardown sequence)",
+   "notes": "No vtable relocations in either body \u2014 destructor helpers without vt sets in these bodies; owning class(es) unproven (could be two classes sharing teardown idiom)."
+  },
+  {
+   "cluster_id": "GS-06",
+   "addresses": [
+    "0x0060dcd0",
+    "0x0060dcf0"
+   ],
+   "proposed_class": "unidentified cluster 6 (dual owned-pointer release)",
+   "proposed_unit": "TBD; NOT GSysAlloc",
+   "proposed_slots": "release(28B each): if(f0) f0->Release(); if(f4) f4->Release(); \u2014 callees differ (005dacf0 vs 005da920)",
+   "evidence": [
+    "0x0060dcd0 {B*f0@+0x00,B*f4@+0x04} FUN_005dacf0 x2; callers 005e8480(x16-field),005e8580,...",
+    "0x0060dcf0 same layout FUN_005da920 x2; callers 005e84b0,005e8580,..."
+   ],
+   "confidence": "medium (twin layout+shape)",
+   "notes": "Adjacent addresses (0x20 apart) with paired caller sites (5e8480/5e84b0) suggest sibling types; callee difference keeps classes distinct."
+  },
+  {
+   "cluster_id": "GS-07",
+   "addresses": [
+    "0x0060d910",
+    "0x0060d920",
+    "0x0060e8e0",
+    "0x0060f670"
+   ],
+   "proposed_class": "unidentified cluster 7 (small accessors/comparators, free functions)",
+   "proposed_unit": "TBD \u2014 free/helper functions, no class home proven; NOT GSysAlloc",
+   "proposed_slots": "get f18(10B) / equals v13&&f30(46B) / get v@+0x54(84B pad) / compare (fc-a)>0",
+   "evidence": [
+    "0x0060d910 __stdcall return p->f18 (pad[0x18],void*f18); no relocations",
+    "0x0060d920 a->v13() && f30==a->f30; S layout vtable+13 slots, f30@+0x30",
+    "0x0060e8e0 return v at +0x54 (p[84] then int); dispositions evidence: Ghidra kind getter, symbol ?get@S_0060e8e0@@QAEHXZ",
+    "0x0060f670 (b->fc-a)>0 with fc@+0x0c; also a< variant at file tail"
+   ],
+   "confidence": "low (grouped by size/shape only; offsets incompatible: +0x18,+0x30,+0x54,+0x0c)",
+   "notes": "Weak cluster: retained together only as 'no-vtable small helpers' to avoid 4 singletons; split before migration if owners emerge."
+  },
+  {
+   "cluster_id": "GS-08",
+   "addresses": [
+    "0x0060bbc0",
+    "0x0060c090"
+   ],
+   "proposed_class": "unidentified cluster 8 (construction helpers without vtable sets)",
+   "proposed_unit": "TBD; NOT GSysAlloc",
+   "proposed_slots": "factory(45B: alloc 0x30 via FUN_005d3ff0 then FUN_0060b4f0(p)) / copy-ctor(38B: f4->fc++ refcount, f8 copy FUN_0060b200)",
+   "evidence": [
+    "0x0060bbc0 {pad[0x78],T*f78->f290 allocator}; t->FUN_005d3ff0(0x30,0) then q->FUN_0060b4f0(p)",
+    "0x0060c090 {f0,f4 refcounted(T.fc@+0x08),f8}; f4->fc++; f8.FUN_0060b200(&a->f8); callers 0060c0c0,0060c8c0"
+   ],
+   "confidence": "low (both construct, but callees/layouts unrelated)",
+   "notes": "Weak cluster by elimination (construction-shaped, no vt reloc); recommend splitting into singletons at migration."
+  },
+  {
+   "cluster_id": "GS-09",
+   "addresses": [
+    "0x0060a9b0",
+    "0x0060a9d0",
+    "0x0060d950"
+   ],
+   "proposed_class": "unidentified cluster 9 (free-function helpers: zero/switch/state)",
+   "proposed_unit": "TBD \u2014 free functions; NOT GSysAlloc",
+   "proposed_slots": "zero-init f0/f4/f8(17B) / switch(a) 0..4 dispatch(56B) / state-set f0=5 + refcount++(45B)",
+   "evidence": [
+    "0x0060a9b0 __stdcall a->f8=0,a->f0=0,a->f4=0; layout {f0,f4,f8:uchar}",
+    "0x0060a9d0 switch calls 0060a650,00609f30,0060a050,0060a750,0060a160",
+    "0x0060d950 {f4 T*,f18 U*f78->f14c}; if(f0>=5)release; f0=5; f4=w->f14c; f4->fc++"
+   ],
+   "confidence": "low (heterogeneous free functions; grouped as no-vtable/no-caller helpers)",
+   "notes": "No shared layout or callee; cluster is a remainder bucket \u2014 split before migration."
+  },
+  {
+   "cluster_id": "GS-10",
+   "addresses": [
+    "0x0060f5d0"
+   ],
+   "proposed_class": "unidentified cluster 10 (flag setter, singleton)",
+   "proposed_unit": "TBD; NOT GSysAlloc",
+   "proposed_slots": "set/clear flags bit 0x800 at +0x9c (bool arg)",
+   "evidence": [
+    "0x0060f5d0 {pad[0x9c],flags@+0x9c} if(b)flags|=0x800 else flags&=~0x800; callers 0061a520,0064aba0,006615e0"
+   ],
+   "confidence": "low (singleton; offset+bit are evidence, class unknown)",
+   "notes": "Neighbour 0x0060f640 (bit 0x20 at +0x1d8, not in 23) suggests a flag-setter family outside this set."
+  },
+  {
+   "cluster_id": "GS-11",
+   "addresses": [
+    "0x0060e960"
+   ],
+   "proposed_class": "unidentified cluster 11 (scalar-deleting dtor wrapper, singleton)",
+   "proposed_unit": "TBD \u2014 pair body 0x0060e8f0 is outside the 23; NOT GSysAlloc proper",
+   "proposed_slots": "sd-dtor(30B): FUN_0060e8f0(); if(flags&1)free(this)",
+   "evidence": [
+    "0x0060e960 calls FUN_0060e8f0 (full dtor, calls 005d4400,005e7290,0060da60,005d4a70,005eb160,0060c360) then FUN_005d4400(this) if flags&1",
+    "shape matches generic MSVC scalar-deleting dtor (cf. GSysAlloc vfunc_12 at 0x00401060) \u2014 shape alone is not GSysAlloc evidence"
+   ],
+   "confidence": "medium (sd-dtor shape); low (owning class unknown)",
+   "notes": "Do NOT label GSysAlloc: no reloc to 0x009ce204, not a GSysAlloc vtable slot."
+  }
+ ]
+}
