@@ -295,3 +295,15 @@ struct A008fb980x { void *FUN_005d3ff0x(int size, int *flags); };
 extern A008fb980x *g_008fb980x;
 struct C008fb980x { void *f0; int pad4; unsigned int f8; void FUN_008fb980(void *a, unsigned int count); };
 void C008fb980x::FUN_008fb980(void *a, unsigned int count) { if (count == 0) { if (f0) { FUN_005d4400(f0); f0 = 0; } f8 = 0; return; } unsigned int cap = ((count + 3) >> 2) * 4; if (f0) { f0 = FUN_005d4390x(f0, cap * 20); f8 = cap; } else { int local = 2; f0 = g_008fb980x->FUN_005d3ff0x(cap * 20, &local); f8 = cap; } }
+struct C008fb900x { void *f0; int pad4; unsigned int f8; void FUN_008fb900(void *a, unsigned int count); };
+void C008fb900x::FUN_008fb900(void *a, unsigned int count) { if (count == 0) { if (f0) { FUN_005d4400(f0); f0 = 0; } f8 = 0; return; } unsigned int cap = ((count + 3) >> 2) * 4; if (f0) { f0 = FUN_005d4390x(f0, cap * 24); f8 = cap; } else { int local = 2; f0 = FUN_005d4470x(a, cap * 24, &local); f8 = cap; } }
+struct P008fd440x { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual int v4(); void AddRef(); void Release(); };
+struct S008fd440x { int f0; int f4; int pad8; int fc; int f10; char pad14[12]; int f20; int f24; void *f28; int f2c; int f30; int f34; };
+struct C008fd440x { P008fd440x *f0; S008fd440x sub; int f3c; int f40; unsigned char b44; char pad45[3]; int f48; int f4c; int f50; int f54; void *FUN_008fd440(P008fd440x *p); };
+void *C008fd440x::FUN_008fd440(P008fd440x *p) { f0 = 0; if (p) { p->AddRef(); if (f0) f0->Release(); } f0 = p; f3c = p->v4(); f40 = 0; b44 = 0; f48 = 0; S008fd440x *s = &sub; s->f20 = 0x8fd3c0; s->f24 = 0x8fd3e0; s->f28 = this; s->f0 = 0; s->f4 = 0; s->fc = 0; s->f10 = 0; s->f2c = 0; s->f30 = 0; s->f34 = 0; if (FUN_00918200((int)s, 0xa49f4c, 0x38)) { f48 = 1; return this; } f54 = 0; f50 = 0; f4c = 0; return this; }
+struct G008fd220x { void *FUN_005d3ff0x(int a, int b); };
+extern "C" { extern G008fd220x *g_008fd220x; }
+struct Src008fd220x { int pad0; int f4; int f8; int fc; int f10; };
+struct S008fd220x { char pad[0x38]; int f38; char pad3c[0x28]; int f64; int f68; int f6c; int f70; void *FUN_008fcfc0(void *a, void *b, int c, int d); void Release(); };
+struct C008fd220x { char pad[0x120]; Src008fd220x *f120; Src008fd220x *FUN_008fb6d0(int a1); void *FUN_008fd220(int a1, int a2); };
+void *C008fd220x::FUN_008fd220(int a1, int a2) { void *p = g_008fd220x->FUN_005d3ff0x(0x74, 0); S008fd220x *r; if (p) { r = (S008fd220x *)((S008fd220x *)p)->FUN_008fcfc0(this, (char *)this + 0xc, a1, (a2 & 0x303) | 0x30); if (r) { if (r->f38 == 0) { r->Release(); return 0; } } } else { r = 0; } Src008fd220x *s = FUN_008fb6d0(a1); if (s) { r->f6c = s->fc; r->f70 = s->f10; r->f64 = s->f4; r->f68 = s->f8; } else { Src008fd220x *s2 = f120; r->f6c = s2->fc; r->f70 = s2->f10; r->f64 = s2->f4; r->f68 = s2->f8; } return r; }
