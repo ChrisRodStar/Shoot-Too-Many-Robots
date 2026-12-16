@@ -49,6 +49,15 @@ def now() -> str:
     return _dt.datetime.now(_dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
+def session_owner() -> str:
+    """Stable session id without requiring a per-command export."""
+    for name in ("SMR_AGENT_ID", "OPENCODE_SESSION_ID", "SMR_SESSION_ID"):
+        value = os.environ.get(name, "").strip()
+        if value:
+            return value
+    return ""
+
+
 def load_functions() -> dict[str, dict]:
     rows = {}
     for line in FUNCS.read_text().splitlines():
@@ -263,9 +272,14 @@ def brief(stats: dict, targets: list[dict], plan: dict) -> str:
         f"{Path(cfg).with_name('plan.json')} --manifest <candidates.json>",
         f"  python3 Decompile/tools/match/submit.py --addr <addr> --source Decompile/{src} "
         f"--tag <tag>",
+        "  python3 Decompile/tools/match/submit_batch.py "
+        f"--source Decompile/{src} --tag <tag> --manifest <batch.json> --merge",
+        "    (batch manifest: {\"0x<addr>\": \"<symbol>\"} or {\"0x<addr>\": {\"symbol\":...,\"relocations\":{...}}})",
         "  python3 Decompile/tools/match/merge.py --tag <tag>",
         f"  python3 Decompile/tools/rebuild/start.py --unit {stats['name']} --verify",
         "",
+        "Work in batches: one bash call can inspect or submit several targets;",
+        "save the standards/workflow docs for when the brief leaves a question open.",
         "Standards: Decompile/docs/STANDARDS.md. Workflow: Decompile/docs/AGENT-WORKFLOW.md.",
     ]
     return "\n".join(lines)
@@ -387,14 +401,15 @@ def main() -> int:
         if chosen is None:
             raise SystemExit(f"unknown unit {args.unit!r}")
         held = claims.load(chosen["name"])
-        owner = args.claim or os.environ.get("SMR_AGENT_ID", "")
+        owner = args.claim or session_owner()
         if held and not args.allow_claimed and held.get("owner") != owner:
             raise SystemExit(
                 f"{chosen['name']} is claimed by {held.get('owner')} since "
                 f"{held.get('startedAt')}; pass --allow-claimed or pick another unit")
         if args.release:
             claims.release(chosen["name"])
-            print(f"released {chosen['name']}")
+            print(f"released {chosen['name']}",
+                  file=sys.stderr if args.json else sys.stdout)
             return 0
     else:
         if not ranked:
@@ -405,7 +420,7 @@ def main() -> int:
                 "skipped (--allow-dirty), and --cold starts a header-only unit")
         chosen = ranked[0]
 
-    owner = args.claim or os.environ.get("SMR_AGENT_ID", "")
+    owner = args.claim or session_owner()
     held = claims.load(chosen["name"])
     if owner and (args.claim or held is None):
         record = claims.claim(
@@ -415,7 +430,8 @@ def main() -> int:
             os.environ.get("SMR_OPENROUTER_MODEL", "")
             or (held or {}).get("model", ""))
         print(f"claimed {chosen['name']} for {owner} "
-              f"({record['keyLabel'] or 'no key label'})")
+              f"({record['keyLabel'] or 'no key label'})",
+              file=sys.stderr if args.json else sys.stdout)
     if callers is not None and "unfinished_external_callers" not in chosen:
         chosen["unfinished_external_callers"] = dependency_count(chosen, callers)
     targets = target_rows(chosen, rows, reg_by_addr, args.limit, callers, rpc)

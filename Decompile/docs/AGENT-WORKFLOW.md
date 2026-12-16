@@ -4,13 +4,48 @@ Run commands from the repository root. For inputs and generated indexes, see
 [setup](../README.md#setup). Start from a passing registry so you can attribute
 new failures to your changes.
 
-## Select and inspect the unit
+## Fast path
 
-Set `SMR_AGENT_ID` to a unique session ID. Publish a
-[heartbeat](#session-heartbeat) before choosing a unit.
+If you were told to "help decompile", this is the whole start:
 
 ```sh
-python3 Decompile/tools/match/verify.py
+python3 Decompile/tools/rebuild/start.py
+```
+
+The brief names the unit source, header, targets, and commands; start with it
+instead of reading this file and `STANDARDS.md` front to back. Session identity
+comes from `SMR_AGENT_ID`, then `OPENCODE_SESSION_ID`; export a unique
+`SMR_AGENT_ID` only when the harness provides neither. Publish a heartbeat
+before choosing a unit when working manually.
+
+## Saving model requests
+
+Each model turn costs one provider request (and DeepAI/OpenRouter free tiers
+cap those per day), so prefer fewer, larger turns:
+
+- Put related shell steps and several independent tool calls in one turn.
+- Write or generate bodies first, then submit them together:
+
+  ```sh
+  python3 Decompile/tools/match/submit_batch.py \
+    --source Decompile/src/rebuild/<unit> --tag <tag> \
+    --manifest <batch.json> --merge
+  ```
+
+  The manifest is a JSON object mapping each address to its symbol string or
+  to an object with `symbol`, `relocations`, and `kind`, e.g.
+  `{"0x007969b0": {"relocations": {"_d_007969b0": "0x00a19f20"}}}`.
+  `--merge` merges the fragment once after all entries; a single
+  `submit.py --check` is still the way to get full failure detail for one
+  address.
+- Stop after two or three distinct failed attempts at an address and move on.
+  Do not sleep or poll delegated workers; spawn subagents only for parallel
+  batches and hand them the exact unit and commands.
+- Keep command output small and do not re-read files already in context.
+
+## Select and inspect the unit
+
+```sh
 python3 Decompile/tools/rebuild/start.py
 ```
 

@@ -158,7 +158,8 @@ def main() -> int:
     REG.write_text(json.dumps(reg, indent=2) + "\n", encoding="utf-8")
 
     if not args.no_verify:
-        res = subprocess.run([sys.executable, str(VERIFY), "--summary", str(SUMMARY)])
+        res = subprocess.run([sys.executable, str(VERIFY), "--quiet",
+                              "--summary", str(SUMMARY)])
         if res.returncode != 0:
             REG.write_text(backup, encoding="utf-8")
             SUMMARY.unlink(missing_ok=True)

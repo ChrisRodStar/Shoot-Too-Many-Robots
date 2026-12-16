@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import argparse
 import fcntl
+import hashlib
 import json
 import os
 import subprocess
@@ -66,6 +67,28 @@ def find_symbol(coff: Coff, record: dict, wanted: str | None) -> str:
             return name
     raise SystemExit(f"no symbol for {record['name']} in the object; have: {names}\n"
                      f"pass --symbol")
+
+
+def compiler_source_path(source: Path, repo_rel: str) -> str:
+    """Return a compiler-visible repo-relative path for the source.
+
+    Linked worktrees often keep ``work/dev`` as a symlink to the primary
+    checkout, which is outside the compiler container's bind mount. Scratch
+    candidates there compile from a stable copy under ``work/match`` instead;
+    cache keys still follow the source bytes.
+    """
+    if source.is_relative_to(DEC):
+        return repo_rel
+    data = source.read_bytes()
+    digest = hashlib.sha256(data).hexdigest()[:16]
+    slot = ROOT / "work/match/scratch" / digest
+    slot.mkdir(parents=True, exist_ok=True)
+    copied = slot / source.name
+    if not copied.is_file() or copied.read_bytes() != data:
+        tmp = copied.with_name(f"{copied.name}.{os.getpid()}.tmp")
+        tmp.write_bytes(data)
+        os.replace(tmp, copied)
+    return copied.relative_to(ROOT).as_posix()
 
 
 def main() -> int:
@@ -138,7 +161,8 @@ def main() -> int:
     inherited = expected if source.suffix.lower() == Path(expected).suffix.lower() else None
     flags = compiler_flags(source, args.flags, args.include, registry, inherited)
     # Use the same spelling as verify.py so both commands reuse the object.
-    compile_path = f"Decompile/{source_rel}" if (source.is_relative_to(DEC) or args.candidate) else repo_rel
+    # Scratch candidates compile from a container-visible copy (see helper).
+    compile_path = compiler_source_path(source, repo_rel)
     obj, cached = compile_repo(compile_path, flags, force=args.force_build, quiet=True)
     if cached and not (args.quiet or args.json):
         print("  compile: cached")
