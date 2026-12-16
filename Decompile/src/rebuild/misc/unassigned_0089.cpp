@@ -114,3 +114,16 @@ void C008b5450x::FUN_008b5450(C008b5450Ax *a1, int a2) { if (a1->FUN_008d96a0(0x
 struct C008b6b70Ax { bool FUN_008d96a0(int a, int b); void FUN_008d8d80(void *a, int b, int c); void FUN_008d9150(); };
 struct C008b6b70x { int f0; int f4; int f8; void FUN_008b6b70(C008b6b70Ax *a1, int a2); };
 void C008b6b70x::FUN_008b6b70(C008b6b70Ax *a1, int a2) { if (a1->FUN_008d96a0(0x69, a2)) { a1->FUN_008d8d80(this, 0xa456d4, 0); a1->FUN_008d8d80(&f4, 0xa456c8, 0); a1->FUN_008d8d80(&f8, 0xa456bc, 0); a1->FUN_008d9150(); } }
+struct C008b8c90Ax { char pad[0x98]; unsigned char f98; bool FUN_008d96a0(int a,int b); char *FUN_008d9a40(char *a,int b,int c); void FUN_008d9150(); };
+char *FUN_008d7170(char *a);
+struct C008b8c90x { char pad[0x14]; int f14; void FUN_008b8b60(C008b8c90Ax *a,int b); void FUN_008b8c90(C008b8c90Ax *a1,char *a2); };
+void C008b8c90x::FUN_008b8c90(C008b8c90Ax *a1,char *a2){ a1->FUN_008d96a0(0x30,0); if(a2 && !a1->f98) a1->FUN_008d9a40(FUN_008d7170(a2),0xa44cc8,1); FUN_008b8b60(a1,0xa45328); ((C008b8c90x *)((char *)this+0x14))->FUN_008b8b60(a1,0xa45320); a1->FUN_008d9150(); }
+struct C008b8e20Ax { char pad[0x98]; unsigned char f98; bool FUN_008d96a0(int a,int b); char *FUN_008d9a40(char *a,int b,int c); void FUN_008d9150(); };
+struct C008b8e20x { char pad[0x10]; int f10; void FUN_008b8d20(C008b8e20Ax *a,int b); void FUN_008b8e20(C008b8e20Ax *a1,char *a2); };
+void C008b8e20x::FUN_008b8e20(C008b8e20Ax *a1,char *a2){ a1->FUN_008d96a0(0x3c,0); if(a2 && !a1->f98) a1->FUN_008d9a40(FUN_008d7170(a2),0xa44cc8,1); FUN_008b8d20(a1,0xa45328); ((C008b8e20x *)((char *)this+0x10))->FUN_008b8d20(a1,0xa45320); a1->FUN_008d9150(); }
+extern void (__cdecl *g008bb270)(void *a);
+struct C008bb270Vx { void *b; int e; int c; void clear(void (__cdecl *p)(void *a)){ if(b) p(b); b=0; e=0; c=0; } };
+struct C008bb270x { C008bb270Vx f0; C008bb270Vx f0c; int f18; int f1c; int f20; int f24; C008bb270Vx f28; C008bb270Vx f34; void FUN_008bb270(); };
+void C008bb270x::FUN_008bb270(){ void (__cdecl *p)(void *a)=g008bb270; f34.clear(p); f28.clear(p); f0c.clear(p); f0.clear(p); }
+struct C008beb40x { int f0; int f4; C008bb270Vx f8; C008bb270Vx f14; int f20; C008bb270Vx f24; C008bb270Vx f30; void FUN_008beb40(); };
+void C008beb40x::FUN_008beb40(){ void (__cdecl *p)(void *a)=g008bb270; f30.clear(p); f24.clear(p); f14.clear(p); f8.clear(p); }
