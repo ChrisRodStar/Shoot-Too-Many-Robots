@@ -127,3 +127,12 @@ struct C008bb270x { C008bb270Vx f0; C008bb270Vx f0c; int f18; int f1c; int f20; 
 void C008bb270x::FUN_008bb270(){ void (__cdecl *p)(void *a)=g008bb270; f34.clear(p); f28.clear(p); f0c.clear(p); f0.clear(p); }
 struct C008beb40x { int f0; int f4; C008bb270Vx f8; C008bb270Vx f14; int f20; C008bb270Vx f24; C008bb270Vx f30; void FUN_008beb40(); };
 void C008beb40x::FUN_008beb40(){ void (__cdecl *p)(void *a)=g008bb270; f30.clear(p); f24.clear(p); f14.clear(p); f8.clear(p); }
+struct Inner008ca150x { void *f0; int f4; int f8; int fc; int f10; int f14; int f18; int f1c; int f20; int f24; int f28; int f2c; int f30; int f34; void **f38; void **f3c; };
+struct Loc008ca150x { Inner008ca150x *f0; int f4; };
+struct C008ca150x { int f0; Inner008ca150x *f4; void FUN_008c9e90(int a1, void *a2, void *a3, void *a4, Loc008ca150x *a5); void FUN_008ca150(int a1, int a2); };
+void C008ca150x::FUN_008ca150(int a1, int a2) { Loc008ca150x loc; loc.f0 = f4; loc.f4 = 0; unsigned int cnt = (unsigned int)(f4->f3c - f4->f38); for (unsigned int i = 0; i < cnt; ++i) { FUN_008c9e90(a1, f4->f38[i], f4->f0, (void *)a2, &loc); } }
+struct Sub008c8840x { int f0; int f4; int f8; bool FUN_00740e30(); };
+struct C008c8840x { int f0; int f4; int f8; int fc; int f10; int f14; int f18; int f1c; int f20; int f24; int f28; int f2c; int f30; int f34; int f38; int f3c; int f40; int f44; int f48; int f4c; int f50; int f54; int f58; int f5c; int f60; int f64; int f68; int f6c; int f70; float f74; float f78; Sub008c8840x f7c; int f88; int FUN_00747f70(); int FUN_008c8840(); };
+int C008c8840x::FUN_008c8840() { if (f74 < 0) return 1; if (f78 < 0) return 2; if (f78 > f74) { if (f88 == 3) return 3; } if (!f7c.FUN_00740e30()) return 5; return FUN_00747f70() * 6; }
+struct C008bac40x { C008bb270Vx f0; C008bb270Vx fc; int f18; int f1c; int f20; int f24; C008bb270Vx f28; int f34; int f38; int f3c; int f40; C008bb270Vx f44; int f50; int f54; C008bb270Vx f58; void FUN_008bac40(); };
+void C008bac40x::FUN_008bac40(){ void (__cdecl *p)(void *a)=g008bb270; f58.clear(p); f44.clear(p); f28.clear(p); fc.clear(p); f0.clear(p); }
