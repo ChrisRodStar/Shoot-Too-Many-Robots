@@ -55,6 +55,16 @@ candidates, 608 vtables, 7,715 slots, 527 classes with vtables, and 26 without.
 It maps each class to a proposed subsystem header/source and identifies the
 first migration slice.
 
+The legacy-misc triage is tracked at
+[Decompile/config/misc-triage.json](../config/misc-triage.json), with the
+human-readable analysis in [MISC-TRIAGE.md](MISC-TRIAGE.md). Of the 8,160
+matched `misc/` functions, the candidate split is 4,174 boilerplate functions
+(to exclude), 3,620 real game/engine functions (to migrate or investigate),
+67 templates/std helpers, and 299 unknown. Only 189 functions are strictly
+bracketed by same-file named neighbors; 402 of 410 misc vtable slots point at
+the `_purecall` stub and are not migration evidence. The triage report defines
+the per-address disposition schema and migration order.
+
 ## Milestones
 
 ### M0 — Direction, baseline, and guardrails
@@ -220,6 +230,8 @@ two or three failed attempts at one address.
   unit rows for migration planning
 - `Decompile/config/class-catalog.json` / [CLASS-CATALOG.md](CLASS-CATALOG.md) —
   class/vtable/RTTI catalog and proposed subsystem paths
+- `Decompile/config/misc-triage.json` / [MISC-TRIAGE.md](MISC-TRIAGE.md) —
+  legacy-misc boilerplate/real-code triage and disposition schema
 - `python3 Decompile/tools/match/verify.py` — byte verification oracle
 - `python3 Decompile/tools/match/link_report.py` — linkability gaps
 

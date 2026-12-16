@@ -98,6 +98,8 @@ Use `--names`, `--labels`, or `--layouts` to supply alternate evidence and
 - [Codebase roadmap](docs/CODEBASE-ROADMAP.md)
 - [Class catalog and subsystem plan](docs/CLASS-CATALOG.md)
 - [Machine-readable class catalog](config/class-catalog.json)
+- [Legacy misc-bucket triage](docs/MISC-TRIAGE.md)
+- [Machine-readable misc triage](config/misc-triage.json)
 - [Source standards](docs/STANDARDS.md)
 - [Retail image and compiler findings](docs/FINDINGS.md)
 - [Online unit source trials](docs/ONLINE-MATCHING.md)

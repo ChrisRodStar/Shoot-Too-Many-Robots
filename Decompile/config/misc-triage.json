@@ -1,0 +1,1780 @@
+{
+ "generated": "2026-12-15",
+ "scope": {
+  "registry_functions": 9938,
+  "registry_bytes": 255700,
+  "misc_functions": 8160,
+  "misc_bytes": 185018,
+  "misc_source_files": 125,
+  "named_unit_functions": 1778,
+  "named_unit_bytes": 70682
+ },
+ "buckets": {
+  "real": {
+   "functions": 3620,
+   "bytes": 118198,
+   "share_of_misc_functions": 44.36,
+   "share_of_misc_bytes": 63.88,
+   "confidence": {
+    "high": {
+     "functions": 2018,
+     "bytes": 56938
+    },
+    "medium": {
+     "functions": 1602,
+     "bytes": 61260
+    }
+   },
+   "rule": "Inside a same-source-file bracket, or has a vtable slot, data reference, string reference or a known in-binary caller, or a Ghidra kind of method/ctor/dtor/getter/setter/vfunc.",
+   "examples": [
+    {
+     "address": "0x4825d0",
+     "note": "Player.cpp bracket 0x4824b0-0x482660"
+    },
+    {
+     "address": "0x798e60",
+     "note": "CCallback bracket, logs \"Notification_Console_ChatEvent result=%s\""
+    }
+   ]
+  },
+  "static_init": {
+   "functions": 986,
+   "bytes": 26032,
+   "share_of_misc_functions": 12.08,
+   "share_of_misc_bytes": 14.07,
+   "confidence": {
+    "high": {
+     "functions": 986,
+     "bytes": 26032
+    }
+   },
+   "rule": "Calls _atexit (0x83de15) and pushes a .text destructor address: per-global dynamic-initializer wrapper.",
+   "examples": [
+    {
+     "address": "0x9b3870",
+     "note": "push \"nonlocal\"; mov ecx,global; call 0x821270 (std::string ctor); push dtor; call _atexit"
+    }
+   ]
+  },
+  "static_init_copy": {
+   "functions": 398,
+   "bytes": 20332,
+   "share_of_misc_functions": 4.88,
+   "share_of_misc_bytes": 10.99,
+   "confidence": {
+    "medium": {
+     "functions": 398,
+     "bytes": 20332
+    }
+   },
+   "rule": "Tail region, no calls or jumps, >=2 absolute memory writes, >=8 bytes: compiler-emitted global-storage copy.",
+   "examples": [
+    {
+     "address": "0x9b3900",
+     "note": "57-byte straight-line multi-word global copy, no calls"
+    }
+   ]
+  },
+  "static_teardown": {
+   "functions": 2051,
+   "bytes": 12380,
+   "share_of_misc_functions": 25.13,
+   "share_of_misc_bytes": 6.69,
+   "confidence": {
+    "high": {
+     "functions": 2051,
+     "bytes": 12380
+    }
+   },
+   "rule": "Registered through an atexit slot, or an 8-byte \"mov ecx,<global>; jmp <dtor>\" trampoline, or calls eh_vector_destructor_iterator (0x83dcf0).",
+   "examples": [
+    {
+     "address": "0x983111",
+     "note": "mov ecx,0xada8a0; jmp 0x8214a0 (~std::string)"
+    },
+    {
+     "address": "0x9c5470",
+     "note": "first of 999 identical 16-byte entries ending at 0x9c939f"
+    }
+   ]
+  },
+  "template": {
+   "functions": 67,
+   "bytes": 2327,
+   "share_of_misc_functions": 0.82,
+   "share_of_misc_bytes": 1.26,
+   "confidence": {
+    "medium": {
+     "functions": 67,
+     "bytes": 2327
+    }
+   },
+   "rule": "No ownership evidence but inside the std::/operator new-delete neighbourhood 0x820e60-0x82a290, or a std::string SSO/container idiom.",
+   "examples": [
+    {
+     "address": "0x4022d0",
+     "note": "std::string::c_str (SSO test [this+0x14] <= 0x10)"
+    },
+    {
+     "address": "0x8214a0",
+     "note": "~std::string"
+    }
+   ]
+  },
+  "compiler_thunk": {
+   "functions": 259,
+   "bytes": 2160,
+   "share_of_misc_functions": 3.17,
+   "share_of_misc_bytes": 1.17,
+   "confidence": {
+    "high": {
+     "functions": 259,
+     "bytes": 2160
+    }
+   },
+   "rule": "Ghidra thunk_ prefix, or <=12 bytes with a single jmp, no call and <=3 instructions (tail-call/adjustor thunk).",
+   "examples": [
+    {
+     "address": "0x87d280",
+     "note": "jmp 0x85e560, 5-byte tail-call thunk"
+    },
+    {
+     "address": "0x5e4b40",
+     "note": "mov ecx,[ecx+4]; jmp 0x63b750, this-adjustor thunk"
+    }
+   ]
+  },
+  "unknown": {
+   "functions": 299,
+   "bytes": 1579,
+   "share_of_misc_functions": 3.66,
+   "share_of_misc_bytes": 0.85,
+   "confidence": {
+    "low": {
+     "functions": 299,
+     "bytes": 1579
+    }
+   },
+   "rule": "Unreferenced, no bracket, no data reference, no vtable, <=8 bytes and not a recognised thunk.",
+   "examples": [
+    {
+     "address": "0x551280",
+     "note": "4-byte const-return stub with no references"
+    }
+   ]
+  },
+  "crt_import_thunk": {
+   "functions": 161,
+   "bytes": 961,
+   "share_of_misc_functions": 1.97,
+   "share_of_misc_bytes": 0.52,
+   "confidence": {
+    "high": {
+     "functions": 161,
+     "bytes": 961
+    }
+   },
+   "rule": "Symbol name matches ^[A-Z0-9_]+\\.DLL:: - a linker-emitted IAT jump thunk.",
+   "examples": [
+    {
+     "address": "0x6f3d40",
+     "note": "MSVCR90.DLL::malloc"
+    },
+    {
+     "address": "0x75fac0",
+     "note": "MSVCR90.DLL::memcpy"
+    }
+   ]
+  },
+  "scalar_delete": {
+   "functions": 24,
+   "bytes": 744,
+   "share_of_misc_functions": 0.29,
+   "share_of_misc_bytes": 0.4,
+   "confidence": {
+    "high": {
+     "functions": 24,
+     "bytes": 744
+    }
+   },
+   "rule": "Ghidra scalar_delete kind, or symbol contains ??_G (scalar/vector deleting destructor).",
+   "examples": [
+    {
+     "address": "0x5d67d0",
+     "note": "31-byte scalar deleting destructor"
+    }
+   ]
+  },
+  "empty_stub": {
+   "functions": 294,
+   "bytes": 294,
+   "share_of_misc_functions": 3.6,
+   "share_of_misc_bytes": 0.16,
+   "confidence": {
+    "high": {
+     "functions": 294,
+     "bytes": 294
+    }
+   },
+   "rule": "Ghidra noop kind of size <=1 (int3 padding or a bare ret).",
+   "examples": [
+    {
+     "address": "0x405660",
+     "note": "1-byte ret/int3 padding"
+    }
+   ]
+  },
+  "crt_runtime": {
+   "functions": 1,
+   "bytes": 11,
+   "share_of_misc_functions": 0.01,
+   "share_of_misc_bytes": 0.01,
+   "confidence": {
+    "high": {
+     "functions": 1,
+     "bytes": 11
+    }
+   },
+   "rule": "The CRT entry point and runtime handlers themselves (entry, __security_check_cookie, _atexit, __CxxFrameHandler3, _purecall).",
+   "examples": [
+    {
+     "address": "0x83e167",
+     "note": "CRT entry"
+    }
+   ]
+  }
+ },
+ "totals": {
+  "boilerplate": {
+   "functions": 4174,
+   "bytes": 62914
+  },
+  "residual": {
+   "functions": 3986,
+   "bytes": 122104
+  }
+ },
+ "regions": [
+  {
+   "range": "0x401000-0x800000",
+   "functions": 2444,
+   "bytes": 60282,
+   "buckets": {
+    "real": {
+     "functions": 2186,
+     "bytes": 58503
+    },
+    "scalar_delete": {
+     "functions": 22,
+     "bytes": 682
+    },
+    "unknown": {
+     "functions": 131,
+     "bytes": 559
+    },
+    "compiler_thunk": {
+     "functions": 67,
+     "bytes": 440
+    },
+    "crt_import_thunk": {
+     "functions": 7,
+     "bytes": 39
+    },
+    "template": {
+     "functions": 2,
+     "bytes": 30
+    },
+    "empty_stub": {
+     "functions": 29,
+     "bytes": 29
+    }
+   }
+  },
+  {
+   "range": "0x800000-0x830000",
+   "functions": 141,
+   "bytes": 4311,
+   "buckets": {
+    "real": {
+     "functions": 57,
+     "bytes": 2250
+    },
+    "template": {
+     "functions": 58,
+     "bytes": 1995
+    },
+    "compiler_thunk": {
+     "functions": 4,
+     "bytes": 20
+    },
+    "unknown": {
+     "functions": 4,
+     "bytes": 18
+    },
+    "empty_stub": {
+     "functions": 16,
+     "bytes": 16
+    },
+    "crt_import_thunk": {
+     "functions": 2,
+     "bytes": 12
+    }
+   }
+  },
+  {
+   "range": "0x830000-0x900000",
+   "functions": 1368,
+   "bytes": 49306,
+   "buckets": {
+    "real": {
+     "functions": 1119,
+     "bytes": 47556
+    },
+    "crt_import_thunk": {
+     "functions": 140,
+     "bytes": 838
+    },
+    "unknown": {
+     "functions": 64,
+     "bytes": 411
+    },
+    "template": {
+     "functions": 7,
+     "bytes": 302
+    },
+    "compiler_thunk": {
+     "functions": 31,
+     "bytes": 182
+    },
+    "crt_runtime": {
+     "functions": 1,
+     "bytes": 11
+    },
+    "empty_stub": {
+     "functions": 6,
+     "bytes": 6
+    }
+   }
+  },
+  {
+   "range": "0x900000-0x9a0000",
+   "functions": 559,
+   "bytes": 12315,
+   "buckets": {
+    "real": {
+     "functions": 238,
+     "bytes": 9574
+    },
+    "compiler_thunk": {
+     "functions": 150,
+     "bytes": 1446
+    },
+    "unknown": {
+     "functions": 100,
+     "bytes": 591
+    },
+    "static_teardown": {
+     "functions": 57,
+     "bytes": 570
+    },
+    "crt_import_thunk": {
+     "functions": 12,
+     "bytes": 72
+    },
+    "scalar_delete": {
+     "functions": 2,
+     "bytes": 62
+    }
+   }
+  },
+  {
+   "range": "0x9a0000-0x9cb22a",
+   "functions": 3648,
+   "bytes": 58804,
+   "buckets": {
+    "static_init": {
+     "functions": 986,
+     "bytes": 26032
+    },
+    "static_init_copy": {
+     "functions": 398,
+     "bytes": 20332
+    },
+    "static_teardown": {
+     "functions": 1994,
+     "bytes": 11810
+    },
+    "real": {
+     "functions": 20,
+     "bytes": 315
+    },
+    "empty_stub": {
+     "functions": 243,
+     "bytes": 243
+    },
+    "compiler_thunk": {
+     "functions": 7,
+     "bytes": 72
+    }
+   }
+  }
+ ],
+ "vtable_slots": {
+  "misc_slots": 410,
+  "purecall_stub_slots": 402,
+  "purecall_stub": "0x83dc8c",
+  "real_bodies": 8
+ },
+ "attribution": {
+  "bracketed": {
+   "functions": 189,
+   "bytes": 5671,
+   "high": 184,
+   "medium": 5
+  },
+  "proximity": {
+   "functions": 773,
+   "bytes": 20041,
+   "rule": "nearest matched named sibling <=0x200, each body assigned once"
+  }
+ },
+ "top_units": [
+  {
+   "unit": "Player",
+   "classes": [
+    "Player"
+   ],
+   "sources": [
+    "Player.cpp"
+   ],
+   "proximity": {
+    "functions": 31,
+    "bytes": 1384,
+    "rule": "nearest matched named sibling <=0x200, disjoint"
+   },
+   "bracketed": {
+    "functions": 49,
+    "bytes": 2169,
+    "high": 49,
+    "rule": "two adjacent named functions of the same source file with the body between them"
+   },
+   "named_functions": 74,
+   "vtable": [
+    {
+     "vtable": "0x9db52c",
+     "slots": 19
+    },
+    {
+     "vtable": "0x9db57c",
+     "slots": 115
+    }
+   ],
+   "base_classes": [
+    "Character",
+    "Component",
+    "GameComponent",
+    "ICampfireActor"
+   ],
+   "ref_source": null,
+   "strings": [],
+   "examples": [
+    "0x4825d0",
+    "0x482650",
+    "0x4826f0"
+   ],
+   "misc_files": [
+    "unassigned_0006.cpp",
+    "unassigned_0010.cpp"
+   ],
+   "confidence": "high",
+   "rank": 1,
+   "evidence": "Player.cpp named functions interleave with misc bodies at 0x482360-0x494560; 49 bodies sit inside same-file brackets, e.g. 0x4825d0 between 0x4824b0 and 0x482660. Two vtables (0x9db52c, 19 slots; 0x9db57c, 115 slots).",
+   "action": "migrate",
+   "overlap": false
+  },
+  {
+   "unit": "CCallback",
+   "classes": [
+    "CCallback"
+   ],
+   "sources": [
+    "CCallback.cpp"
+   ],
+   "proximity": {
+    "functions": 35,
+    "bytes": 774,
+    "rule": "nearest matched named sibling <=0x200, disjoint"
+   },
+   "bracketed": {
+    "functions": 51,
+    "bytes": 843,
+    "high": 51,
+    "rule": "two adjacent named functions of the same source file with the body between them"
+   },
+   "named_functions": 8,
+   "vtable": [
+    {
+     "vtable": "0xa16e70",
+     "slots": 3
+    },
+    {
+     "vtable": "0xa16e80",
+     "slots": 3
+    },
+    {
+     "vtable": "0xa16e90",
+     "slots": 3
+    },
+    {
+     "vtable": "0xa19044",
+     "slots": 3
+    }
+   ],
+   "base_classes": [
+    "CCallbackBase"
+   ],
+   "ref_source": null,
+   "strings": [
+    "Notification_Console_RoomChatMessage",
+    "Notification_Console_RoomChatMessage result=%s",
+    "Notification_Console_RoomMessage",
+    "Notification_Console_RoomMessage result=%s",
+    "Notification_Console_ChatEvent"
+   ],
+   "examples": [
+    "0x798d50",
+    "0x798d70",
+    "0x798d80"
+   ],
+   "misc_files": [
+    "unassigned_0066.cpp",
+    "unassigned_0068.cpp"
+   ],
+   "confidence": "high",
+   "rank": 2,
+   "evidence": "Same-file bracket 0x798e40-0x799b30 (51 bodies) immediately followed by console notification strings: \"Notification_Console_ChatEvent result=%s\", \"Client_Login result=%s\". 19 vtables of 3 slots each.",
+   "action": "migrate",
+   "overlap": false
+  },
+  {
+   "unit": "SomervilleGameApp",
+   "classes": [
+    "SomervilleGameApp"
+   ],
+   "sources": [
+    "SomervilleGameApp.cpp"
+   ],
+   "proximity": {
+    "functions": 27,
+    "bytes": 962,
+    "rule": "nearest matched named sibling <=0x200, disjoint"
+   },
+   "bracketed": {
+    "functions": 19,
+    "bytes": 615,
+    "high": 17,
+    "rule": "two adjacent named functions of the same source file with the body between them"
+   },
+   "named_functions": 34,
+   "vtable": [
+    {
+     "vtable": "0x9d147c",
+     "slots": 32
+    }
+   ],
+   "base_classes": [
+    "GameApp"
+   ],
+   "ref_source": null,
+   "strings": [],
+   "examples": [
+    "0x428810",
+    "0x428bd0",
+    "0x428c30"
+   ],
+   "misc_files": [
+    "unassigned_0002.cpp",
+    "unassigned_0003.cpp",
+    "unassigned_0029.cpp",
+    "unassigned_0033.cpp"
+   ],
+   "confidence": "high",
+   "rank": 3,
+   "evidence": "Named functions 0x4284c0-0x430060; 19 bodies bracketed. Vtable 0x9d147c, 32 slots; base GameApp. The 0x7153e0-0x715480 tail cluster is the same unit (3 bodies).",
+   "action": "migrate",
+   "overlap": false
+  },
+  {
+   "unit": "SteamSession",
+   "classes": [
+    "SteamSession"
+   ],
+   "sources": [
+    "SteamSession.cpp"
+   ],
+   "proximity": {
+    "functions": 17,
+    "bytes": 349,
+    "rule": "nearest matched named sibling <=0x200, disjoint"
+   },
+   "bracketed": {
+    "functions": 17,
+    "bytes": 376,
+    "high": 17,
+    "rule": "two adjacent named functions of the same source file with the body between them"
+   },
+   "named_functions": 42,
+   "vtable": [
+    {
+     "vtable": "0xa18534",
+     "slots": 166
+    },
+    {
+     "vtable": "0xa187d4",
+     "slots": 65
+    }
+   ],
+   "base_classes": [
+    "PCSession",
+    "SessionInterface"
+   ],
+   "ref_source": null,
+   "strings": [
+    "Client_ChangeHandle",
+    "Client_ChangeHandle result=%s",
+    "Friends_GetInvites",
+    "Friends_GetInvites result=%s",
+    "Friends_GetFriends"
+   ],
+   "examples": [
+    "0x792d30",
+    "0x792dd0",
+    "0x792df0"
+   ],
+   "misc_files": [
+    "unassigned_0064.cpp",
+    "unassigned_0068.cpp",
+    "unassigned_0069.cpp"
+   ],
+   "confidence": "high",
+   "rank": 4,
+   "evidence": "0x792f30-0x7949d0 and 0x7a2940-0x7a4010 blocks; strings \"Client_ChangeHandle result=%s\", \"Friends_GetInvites\". Vtable 0xa18534, 166 slots; bases PCSession/SessionInterface.",
+   "action": "migrate",
+   "overlap": false
+  },
+  {
+   "unit": "PhysX C_* wrappers",
+   "classes": [
+    "C_Scene",
+    "C_NameArray",
+    "C_RigidBody",
+    "C_PhysicsMaterial"
+   ],
+   "sources": [
+    "C_Scene.cpp",
+    "C_NameArray.cpp",
+    "C_RigidBody.cpp",
+    "C_PhysicsMaterial.cpp",
+    "C_Base.cpp",
+    "C_Shape.cpp",
+    "C_PhysicsScene.cpp"
+   ],
+   "proximity": {
+    "functions": 70,
+    "bytes": 1247,
+    "note": "overlapping family total across C_Scene/C_NameArray/C_RigidBody/C_PhysicsMaterial anchor neighbourhoods"
+   },
+   "bracketed": {
+    "functions": 0,
+    "bytes": 0,
+    "high": 0,
+    "rule": "two adjacent named functions of the same source file with the body between them"
+   },
+   "named_functions": 11,
+   "vtable": [
+    {
+     "vtable": "0xa47948",
+     "slots": 3
+    },
+    {
+     "vtable": "0xa476d0",
+     "slots": 4
+    },
+    {
+     "vtable": "0xa478a0",
+     "slots": 3
+    },
+    {
+     "vtable": "0xa47794",
+     "slots": 3
+    }
+   ],
+   "base_classes": [
+    "C_Base",
+    "C_Array"
+   ],
+   "ref_source": null,
+   "strings": [
+    "Platform_Startup",
+    "Platform_Startup result=%s",
+    "Platform_Shutdown",
+    "Platform_Shutdown result=%s",
+    "System_CreateDatabase"
+   ],
+   "examples": [
+    "0x795090",
+    "0x7950b0",
+    "0x7950c0"
+   ],
+   "misc_files": [
+    "unassigned_0064.cpp",
+    "unassigned_0067.cpp"
+   ],
+   "confidence": "medium",
+   "rank": 5,
+   "evidence": "Interleaved C_Base/C_Scene/C_NameArray/C_RigidBody/C_PhysicsMaterial code around 0x8de8f0-0x8e2100. Roughly 70 candidate bodies; neighbourhood counts overlap heavily because the classes share one emitted strip.",
+   "action": "investigate",
+   "overlap": true
+  },
+  {
+   "unit": "GThread",
+   "classes": [
+    "GThread"
+   ],
+   "sources": [
+    "GThread.cpp"
+   ],
+   "proximity": {
+    "functions": 18,
+    "bytes": 593,
+    "rule": "nearest matched named sibling <=0x200, disjoint"
+   },
+   "bracketed": {
+    "functions": 5,
+    "bytes": 182,
+    "high": 5,
+    "rule": "two adjacent named functions of the same source file with the body between them"
+   },
+   "named_functions": 11,
+   "vtable": [],
+   "base_classes": [],
+   "ref_source": null,
+   "strings": [],
+   "examples": [
+    "0x5d6710",
+    "0x5d67c0",
+    "0x5d67d0"
+   ],
+   "misc_files": [
+    "unassigned_0029.cpp",
+    "unassigned_0031.cpp"
+   ],
+   "confidence": "high",
+   "rank": 6,
+   "evidence": "Scaleform thread helpers at 0x5d6500-0x5d6800 next to GThread.cpp named functions; 5 bodies bracketed, 18 within 0x200. Shared with GMutex/GEvent in unassigned_0029.cpp.",
+   "action": "migrate",
+   "overlap": false
+  },
+  {
+   "unit": "SteamAchievementManager",
+   "classes": [
+    "SteamAchievementManager"
+   ],
+   "sources": [
+    "SteamAchievementManager.cpp"
+   ],
+   "proximity": {
+    "functions": 4,
+    "bytes": 177,
+    "rule": "nearest matched named sibling <=0x200, disjoint"
+   },
+   "bracketed": {
+    "functions": 3,
+    "bytes": 174,
+    "high": 3,
+    "rule": "two adjacent named functions of the same source file with the body between them"
+   },
+   "named_functions": 6,
+   "vtable": [
+    {
+     "vtable": "0xa19074",
+     "slots": 9
+    }
+   ],
+   "base_classes": [
+    "AchievementManager"
+   ],
+   "ref_source": "work/refs/seoulengine/SeoulEngine/Code/Steam/SteamAchievementManager.cpp",
+   "strings": [],
+   "examples": [
+    "0x7a6960",
+    "0x7a6aa0",
+    "0x7a6d90"
+   ],
+   "misc_files": [
+    "unassigned_0068.cpp"
+   ],
+   "confidence": "high",
+   "rank": 7,
+   "evidence": "0x7a68a0-0x7a6e10 block, 3 bracketed bodies, vtable 0xa19074 (9 slots). Reference source available: SeoulEngine/Code/Steam/SteamAchievementManager.cpp.",
+   "action": "migrate",
+   "overlap": false
+  },
+  {
+   "unit": "EnginePCSteam",
+   "classes": [
+    "EnginePCSteam"
+   ],
+   "sources": [
+    "EnginePCSteam.cpp"
+   ],
+   "proximity": {
+    "functions": 5,
+    "bytes": 175,
+    "rule": "nearest matched named sibling <=0x200, disjoint"
+   },
+   "bracketed": {
+    "functions": 3,
+    "bytes": 156,
+    "high": 1,
+    "rule": "two adjacent named functions of the same source file with the body between them"
+   },
+   "named_functions": 6,
+   "vtable": [
+    {
+     "vtable": "0xa1917c",
+     "slots": 26
+    }
+   ],
+   "base_classes": [
+    "Engine",
+    "EnginePC"
+   ],
+   "ref_source": null,
+   "strings": [],
+   "examples": [
+    "0x7a7380",
+    "0x7a79a0",
+    "0x7a8880"
+   ],
+   "misc_files": [
+    "unassigned_0068.cpp"
+   ],
+   "confidence": "high",
+   "rank": 8,
+   "evidence": "0x7a7010-0x7a8900 block; 3 bracketed bodies, vtable 0xa1917c (26 slots), bases Engine/EnginePC.",
+   "action": "migrate",
+   "overlap": false
+  },
+  {
+   "unit": "GEvent",
+   "classes": [
+    "GEvent"
+   ],
+   "sources": [
+    "GEvent.cpp"
+   ],
+   "proximity": {
+    "functions": 5,
+    "bytes": 211,
+    "rule": "nearest matched named sibling <=0x200, disjoint"
+   },
+   "bracketed": {
+    "functions": 4,
+    "bytes": 139,
+    "high": 4,
+    "rule": "two adjacent named functions of the same source file with the body between them"
+   },
+   "named_functions": 4,
+   "vtable": [],
+   "base_classes": [],
+   "ref_source": null,
+   "strings": [],
+   "examples": [
+    "0x5d4da0",
+    "0x5d5100",
+    "0x5d5120"
+   ],
+   "misc_files": [
+    "unassigned_0029.cpp"
+   ],
+   "confidence": "high",
+   "rank": 9,
+   "evidence": "0x5d4cd0-0x5d5100; 4 bracketed bodies. No vtable (plain event object), shares unassigned_0029.cpp with GThread/GMutex.",
+   "action": "migrate",
+   "overlap": false
+  },
+  {
+   "unit": "RobotBehaviorSixPack",
+   "classes": [
+    "RobotBehaviorSixPack"
+   ],
+   "sources": [
+    "RobotBehaviorSixPack.cpp"
+   ],
+   "proximity": {
+    "functions": 4,
+    "bytes": 119,
+    "rule": "nearest matched named sibling <=0x200, disjoint"
+   },
+   "bracketed": {
+    "functions": 5,
+    "bytes": 145,
+    "high": 5,
+    "rule": "two adjacent named functions of the same source file with the body between them"
+   },
+   "named_functions": 13,
+   "vtable": [
+    {
+     "vtable": "0x9e30c4",
+     "slots": 53
+    }
+   ],
+   "base_classes": [
+    "RobotBehavior"
+   ],
+   "ref_source": null,
+   "strings": [],
+   "examples": [
+    "0x53fda0",
+    "0x53fdd0",
+    "0x53fe00"
+   ],
+   "misc_files": [
+    "unassigned_0017.cpp"
+   ],
+   "confidence": "high",
+   "rank": 10,
+   "evidence": "0x53fb90-0x546740; 5 bracketed bodies, vtable 0x9e30c4 (53 slots), base RobotBehavior.",
+   "action": "migrate",
+   "overlap": false
+  },
+  {
+   "unit": "D3D9Device",
+   "classes": [
+    "D3D9Device"
+   ],
+   "sources": [
+    "D3D9Device.cpp"
+   ],
+   "proximity": {
+    "functions": 2,
+    "bytes": 136,
+    "rule": "nearest matched named sibling <=0x200, disjoint"
+   },
+   "bracketed": {
+    "functions": 2,
+    "bytes": 136,
+    "high": 2,
+    "rule": "two adjacent named functions of the same source file with the body between them"
+   },
+   "named_functions": 47,
+   "vtable": [
+    {
+     "vtable": "0x9ee4ec",
+     "slots": 54
+    }
+   ],
+   "base_classes": [
+    "RenderDevice"
+   ],
+   "ref_source": null,
+   "strings": [],
+   "examples": [
+    "0x5ce3d0",
+    "0x5ce530"
+   ],
+   "misc_files": [
+    "unassigned_0028.cpp"
+   ],
+   "confidence": "high",
+   "rank": 11,
+   "evidence": "0x5ce3d0-0x5ce530; 2 bracketed bodies, vtable 0x9ee4ec (54 slots), base RenderDevice.",
+   "action": "migrate",
+   "overlap": false
+  },
+  {
+   "unit": "DiskSyncFile",
+   "classes": [
+    "DiskSyncFile"
+   ],
+   "sources": [
+    "DiskSyncFile.cpp"
+   ],
+   "proximity": {
+    "functions": 6,
+    "bytes": 263,
+    "rule": "nearest matched named sibling <=0x200, disjoint"
+   },
+   "bracketed": {
+    "functions": 2,
+    "bytes": 119,
+    "high": 2,
+    "rule": "two adjacent named functions of the same source file with the body between them"
+   },
+   "named_functions": 10,
+   "vtable": [
+    {
+     "vtable": "0xa1f414",
+     "slots": 14
+    }
+   ],
+   "base_classes": [
+    "SyncFile"
+   ],
+   "ref_source": null,
+   "strings": [],
+   "examples": [
+    "0x82c4b0",
+    "0x82c4d0",
+    "0x82c520"
+   ],
+   "misc_files": [
+    "unassigned_0076.cpp"
+   ],
+   "confidence": "high",
+   "rank": 12,
+   "evidence": "0x82c4b0-0x82c530; 2 bracketed bodies, vtable 0xa1f414 (14 slots), base SyncFile.",
+   "action": "migrate",
+   "overlap": false
+  },
+  {
+   "unit": "PhysXScene",
+   "classes": [
+    "PhysXScene"
+   ],
+   "sources": [
+    "PhysXScene.cpp"
+   ],
+   "proximity": {
+    "functions": 6,
+    "bytes": 106,
+    "rule": "nearest matched named sibling <=0x200, disjoint"
+   },
+   "bracketed": {
+    "functions": 5,
+    "bytes": 102,
+    "high": 5,
+    "rule": "two adjacent named functions of the same source file with the body between them"
+   },
+   "named_functions": 6,
+   "vtable": [
+    {
+     "vtable": "0xa02efc",
+     "slots": 23
+    }
+   ],
+   "base_classes": [],
+   "ref_source": null,
+   "strings": [],
+   "examples": [
+    "0x748190",
+    "0x7481e0",
+    "0x7481f0"
+   ],
+   "misc_files": [
+    "unassigned_0058.cpp"
+   ],
+   "confidence": "high",
+   "rank": 13,
+   "evidence": "0x748190-0x748200; 5 bracketed bodies, vtable 0xa02efc (23 slots).",
+   "action": "migrate",
+   "overlap": false
+  },
+  {
+   "unit": "RobotBehaviorBlimp",
+   "classes": [
+    "RobotBehaviorBlimp"
+   ],
+   "sources": [
+    "RobotBehaviorBlimp.cpp"
+   ],
+   "proximity": {
+    "functions": 3,
+    "bytes": 93,
+    "rule": "nearest matched named sibling <=0x200, disjoint"
+   },
+   "bracketed": {
+    "functions": 3,
+    "bytes": 93,
+    "high": 3,
+    "rule": "two adjacent named functions of the same source file with the body between them"
+   },
+   "named_functions": 21,
+   "vtable": [
+    {
+     "vtable": "0x9e1a64",
+     "slots": 53
+    }
+   ],
+   "base_classes": [
+    "RobotBehavior"
+   ],
+   "ref_source": null,
+   "strings": [],
+   "examples": [
+    "0x520230",
+    "0x520260",
+    "0x520290"
+   ],
+   "misc_files": [
+    "unassigned_0015.cpp"
+   ],
+   "confidence": "high",
+   "rank": 14,
+   "evidence": "0x520060-0x526240; 3 bracketed bodies, vtable 0x9e1a64 (53 slots), base RobotBehavior.",
+   "action": "migrate",
+   "overlap": false
+  },
+  {
+   "unit": "GameApp",
+   "classes": [
+    "GameApp"
+   ],
+   "sources": [
+    "GameApp.cpp"
+   ],
+   "proximity": {
+    "functions": 4,
+    "bytes": 137,
+    "rule": "nearest matched named sibling <=0x200, disjoint"
+   },
+   "bracketed": {
+    "functions": 1,
+    "bytes": 53,
+    "high": 1,
+    "rule": "two adjacent named functions of the same source file with the body between them"
+   },
+   "named_functions": 4,
+   "vtable": [
+    {
+     "vtable": "0x9ff4b4",
+     "slots": 28
+    }
+   ],
+   "base_classes": [],
+   "ref_source": null,
+   "strings": [],
+   "examples": [
+    "0x440100",
+    "0x440130",
+    "0x715400"
+   ],
+   "misc_files": [
+    "unassigned_0003.cpp",
+    "unassigned_0053.cpp"
+   ],
+   "confidence": "high",
+   "rank": 15,
+   "evidence": "0x440100-0x440160 and 0x7153e0-0x715480; 1 bracketed body plus 4 in proximity, vtable 0x9ff4b4 (28 slots).",
+   "action": "migrate",
+   "overlap": false
+  },
+  {
+   "unit": "CampfireMoment",
+   "classes": [
+    "CampfireMoment"
+   ],
+   "sources": [
+    "CampfireMoment.cpp"
+   ],
+   "proximity": {
+    "functions": 22,
+    "bytes": 348,
+    "rule": "nearest matched named sibling <=0x200, disjoint"
+   },
+   "bracketed": {
+    "functions": 0,
+    "bytes": 0,
+    "high": 0,
+    "rule": "two adjacent named functions of the same source file with the body between them"
+   },
+   "named_functions": 3,
+   "vtable": [
+    {
+     "vtable": "0x9e7ff4",
+     "slots": 1
+    },
+    {
+     "vtable": "0x9e7ffc",
+     "slots": 2
+    },
+    {
+     "vtable": "0x9e800c",
+     "slots": 17
+    }
+   ],
+   "base_classes": [
+    "Component",
+    "EventComponent",
+    "IFxUserData",
+    "IPreviewHandler"
+   ],
+   "ref_source": null,
+   "strings": [
+    "Notification_Console_MemberJoinedRoom",
+    "Notification_Console_MemberJoinedRoom result=%s",
+    "Notification_Console_MemberLeftRoom",
+    "Notification_Console_MemberLeftRoom result=%s",
+    "Notification_Console_KickedOutOfRoom"
+   ],
+   "examples": [
+    "0x798a50",
+    "0x798a70",
+    "0x798a80"
+   ],
+   "misc_files": [
+    "unassigned_0066.cpp"
+   ],
+   "confidence": "low",
+   "rank": 16,
+   "evidence": "3 named functions, one at 0x798c50 inside the shared console/notification strip; 22 proximity hits there are probably CCallback, so treat ownership as unproven.",
+   "action": "investigate",
+   "overlap": false
+  },
+  {
+   "unit": "Lobby2Client_Steam",
+   "classes": [
+    "Lobby2Client_Steam"
+   ],
+   "sources": [
+    "Lobby2Client_Steam.cpp"
+   ],
+   "proximity": {
+    "functions": 11,
+    "bytes": 265,
+    "rule": "nearest matched named sibling <=0x200, disjoint"
+   },
+   "bracketed": {
+    "functions": 0,
+    "bytes": 0,
+    "high": 0,
+    "rule": "two adjacent named functions of the same source file with the body between them"
+   },
+   "named_functions": 4,
+   "vtable": [
+    {
+     "vtable": "0xa1beb4",
+     "slots": 29
+    }
+   ],
+   "base_classes": [
+    "Lobby2Plugin",
+    "PluginInterface2"
+   ],
+   "ref_source": null,
+   "strings": [],
+   "examples": [
+    "0x61e6d0",
+    "0x61e6f0",
+    "0x61e770"
+   ],
+   "misc_files": [
+    "unassigned_0036.cpp",
+    "unassigned_0069.cpp",
+    "unassigned_0070.cpp"
+   ],
+   "confidence": "low",
+   "rank": 17,
+   "evidence": "0x61e6d0-0x61ec80 block; 11 proximity bodies, vtable 0xa1beb4 (29 slots), bases Lobby2Plugin/PluginInterface2.",
+   "action": "investigate",
+   "overlap": false
+  },
+  {
+   "unit": "TiXml family",
+   "classes": [
+    "TiXmlDocument",
+    "TiXmlBase",
+    "TiXmlNode"
+   ],
+   "sources": [
+    "TiXmlDocument.cpp",
+    "TiXmlBase.cpp",
+    "TiXmlComment.cpp",
+    "TiXmlUnknown.cpp",
+    "TiXmlNode.cpp",
+    "TiXmlElement.cpp",
+    "TiXmlText.cpp",
+    "TiXmlAttribute.cpp"
+   ],
+   "proximity": {
+    "functions": 6,
+    "bytes": 250,
+    "rule": "nearest matched named sibling <=0x200, disjoint"
+   },
+   "bracketed": {
+    "functions": 0,
+    "bytes": 0,
+    "high": 0,
+    "rule": "two adjacent named functions of the same source file with the body between them"
+   },
+   "named_functions": 9,
+   "vtable": [
+    {
+     "vtable": "0xa48edc",
+     "slots": 17
+    },
+    {
+     "vtable": "0xa48c30",
+     "slots": 9
+    },
+    {
+     "vtable": "0xa48da4",
+     "slots": 19
+    }
+   ],
+   "base_classes": [
+    "TiXmlBase",
+    "TiXmlNode"
+   ],
+   "ref_source": null,
+   "strings": [],
+   "examples": [
+    "0x8f2b90",
+    "0x8f2bc0",
+    "0x8f2c70"
+   ],
+   "misc_files": [
+    "unassigned_0092.cpp"
+   ],
+   "confidence": "medium",
+   "rank": 18,
+   "evidence": "TinyXML block 0x8f2b90-0x8f89f0, strings \".\\\\Tools\\\\NxuStream2\\\\NXU_tinyxml.cpp\", \"sentinel.next == &sentinel\"; 14 bodies inside the 0x8f34c0-0x8f66b0 class-anchor neighbourhood, 6 within 0x200 of a matched TiXml sibling.",
+   "action": "migrate",
+   "overlap": true
+  },
+  {
+   "unit": "FxParticleEmitter",
+   "classes": [
+    "FxParticleEmitter"
+   ],
+   "sources": [
+    "FxParticleEmitter.cpp"
+   ],
+   "proximity": {
+    "functions": 1,
+    "bytes": 47,
+    "rule": "nearest matched named sibling <=0x200, disjoint"
+   },
+   "bracketed": {
+    "functions": 1,
+    "bytes": 47,
+    "high": 1,
+    "rule": "two adjacent named functions of the same source file with the body between them"
+   },
+   "named_functions": 8,
+   "vtable": [
+    {
+     "vtable": "0xa3ecac",
+     "slots": 15
+    },
+    {
+     "vtable": "0xa3ecec",
+     "slots": 18
+    }
+   ],
+   "base_classes": [
+    "Component",
+    "FxComponentBase",
+    "FxParticleComponentBase",
+    "IPoseable"
+   ],
+   "ref_source": null,
+   "strings": [],
+   "examples": [
+    "0x89e840"
+   ],
+   "misc_files": [
+    "unassigned_0087.cpp"
+   ],
+   "confidence": "high",
+   "rank": 19,
+   "evidence": "1 bracketed body at 0x89e840; vtables 0xa3ecac (15 slots) and 0xa3ecec (18 slots); bases Component/FxComponentBase.",
+   "action": "migrate",
+   "overlap": false
+  },
+  {
+   "unit": "FxFactory",
+   "classes": [
+    "FxFactory"
+   ],
+   "sources": [
+    "FxFactory.cpp"
+   ],
+   "proximity": {
+    "functions": 3,
+    "bytes": 219,
+    "rule": "nearest matched named sibling <=0x200, disjoint"
+   },
+   "bracketed": {
+    "functions": 0,
+    "bytes": 0,
+    "high": 0,
+    "rule": "two adjacent named functions of the same source file with the body between them"
+   },
+   "named_functions": 66,
+   "vtable": [
+    {
+     "vtable": "0x9e7b74",
+     "slots": 4
+    },
+    {
+     "vtable": "0x9e7b9c",
+     "slots": 4
+    },
+    {
+     "vtable": "0x9e7bc4",
+     "slots": 4
+    },
+    {
+     "vtable": "0x9e7bec",
+     "slots": 4
+    }
+   ],
+   "base_classes": [
+    "ComponentFactory"
+   ],
+   "ref_source": "work/refs/seoulengine/SeoulEngine/Code/Fx/FxFactory.cpp",
+   "strings": [],
+   "examples": [
+    "0x89a340",
+    "0x89a360",
+    "0x89a3b0"
+   ],
+   "misc_files": [
+    "unassigned_0086.cpp"
+   ],
+   "confidence": "medium",
+   "rank": 20,
+   "evidence": "0x8989c0-0x89bde0 cluster (10 bodies), vtable 0x9e7b74 (4 slots), base ComponentFactory. Reference source: SeoulEngine/Code/Fx/FxFactory.cpp.",
+   "action": "migrate",
+   "overlap": false
+  },
+  {
+   "unit": "SteamProfiles",
+   "classes": [
+    "SteamProfiles"
+   ],
+   "sources": [
+    "SteamProfiles.cpp"
+   ],
+   "proximity": {
+    "functions": 10,
+    "bytes": 212,
+    "rule": "nearest matched named sibling <=0x200, disjoint"
+   },
+   "bracketed": {
+    "functions": 0,
+    "bytes": 0,
+    "high": 0,
+    "rule": "two adjacent named functions of the same source file with the body between them"
+   },
+   "named_functions": 39,
+   "vtable": [
+    {
+     "vtable": "0xa1942c",
+     "slots": 49
+    }
+   ],
+   "base_classes": [
+    "PCProfiles",
+    "ProfilesInterface"
+   ],
+   "ref_source": null,
+   "strings": [],
+   "examples": [
+    "0x8fe6d0",
+    "0x8fe6e0",
+    "0x8fe6f0"
+   ],
+   "misc_files": [
+    "unassigned_0093.cpp"
+   ],
+   "confidence": "low",
+   "rank": 21,
+   "evidence": "10 proximity bodies, vtable 0xa1942c (49 slots), bases PCProfiles/ProfilesInterface. Named functions are scattered (0x7ab7a0-0x8fea10), so no bracket.",
+   "action": "investigate",
+   "overlap": false
+  },
+  {
+   "unit": "BrownTown",
+   "classes": [
+    "BrownTown"
+   ],
+   "sources": [
+    "BrownTown.cpp"
+   ],
+   "proximity": {
+    "functions": 6,
+    "bytes": 69,
+    "rule": "nearest matched named sibling <=0x200, disjoint"
+   },
+   "bracketed": {
+    "functions": 3,
+    "bytes": 23,
+    "high": 3,
+    "rule": "two adjacent named functions of the same source file with the body between them"
+   },
+   "named_functions": 46,
+   "vtable": [
+    {
+     "vtable": "0x9e42b4",
+     "slots": 19
+    },
+    {
+     "vtable": "0x9e4304",
+     "slots": 134
+    }
+   ],
+   "base_classes": [
+    "Character",
+    "Component",
+    "GameComponent",
+    "ICampfireActor",
+    "Robot"
+   ],
+   "ref_source": null,
+   "strings": [],
+   "examples": [
+    "0x5612c0",
+    "0x6f4b10",
+    "0x6f4cd0"
+   ],
+   "misc_files": [
+    "unassigned_0019.cpp",
+    "unassigned_0051.cpp"
+   ],
+   "confidence": "medium",
+   "rank": 22,
+   "evidence": "3 bracketed bodies (0x56xxxx), 6 proximity, vtables 0x9e42b4 (19 slots) and 0x9e4304 (134 slots), bases Character/Component.",
+   "action": "migrate",
+   "overlap": false
+  },
+  {
+   "unit": "GMutex",
+   "classes": [
+    "GMutex"
+   ],
+   "sources": [
+    "GMutex.cpp"
+   ],
+   "proximity": {
+    "functions": 5,
+    "bytes": 147,
+    "rule": "nearest matched named sibling <=0x200, disjoint"
+   },
+   "bracketed": {
+    "functions": 0,
+    "bytes": 0,
+    "high": 0,
+    "rule": "two adjacent named functions of the same source file with the body between them"
+   },
+   "named_functions": 5,
+   "vtable": [],
+   "base_classes": [],
+   "ref_source": null,
+   "strings": [],
+   "examples": [
+    "0x5d6490",
+    "0x5d6500",
+    "0x5d6510"
+   ],
+   "misc_files": [
+    "unassigned_0029.cpp"
+   ],
+   "confidence": "medium",
+   "rank": 23,
+   "evidence": "0x5d6490-0x5d6550; 5 proximity bodies, no vtable; shares unassigned_0029.cpp with GThread/GEvent.",
+   "action": "migrate",
+   "overlap": false
+  },
+  {
+   "unit": "NxUserAllocator",
+   "classes": [
+    "NxUserAllocator"
+   ],
+   "sources": [
+    "NxUserAllocator.cpp"
+   ],
+   "proximity": {
+    "functions": 2,
+    "bytes": 133,
+    "rule": "nearest matched named sibling <=0x200, disjoint"
+   },
+   "bracketed": {
+    "functions": 0,
+    "bytes": 0,
+    "high": 0,
+    "rule": "two adjacent named functions of the same source file with the body between them"
+   },
+   "named_functions": 2,
+   "vtable": [
+    {
+     "vtable": "0xa01404",
+     "slots": 8
+    }
+   ],
+   "base_classes": [],
+   "ref_source": null,
+   "strings": [],
+   "examples": [
+    "0x733660",
+    "0x7337e0"
+   ],
+   "misc_files": [
+    "unassigned_0056.cpp"
+   ],
+   "confidence": "medium",
+   "rank": 24,
+   "evidence": "0x733660-0x7337e0; 2 proximity bodies, vtable 0xa01404 (8 slots). Part of the PhysX allocator layer; migrate with the PhysX block.",
+   "action": "investigate",
+   "overlap": false
+  },
+  {
+   "unit": "PackageSyncFile",
+   "classes": [
+    "PackageSyncFile"
+   ],
+   "sources": [
+    "PackageSyncFile.cpp"
+   ],
+   "proximity": {
+    "functions": 0,
+    "bytes": 0,
+    "rule": "nearest matched named sibling <=0x200, disjoint"
+   },
+   "bracketed": {
+    "functions": 0,
+    "bytes": 0,
+    "high": 0,
+    "rule": "two adjacent named functions of the same source file with the body between them"
+   },
+   "named_functions": 1,
+   "vtable": [
+    {
+     "vtable": "0xa1f30c",
+     "slots": 14
+    }
+   ],
+   "base_classes": [
+    "SyncFile"
+   ],
+   "ref_source": null,
+   "strings": [],
+   "examples": [],
+   "misc_files": [],
+   "confidence": "medium",
+   "rank": 25,
+   "evidence": "Only one named function and a 14-slot vtable (0xa1f30c); 9 class-anchor neighbours around 0x82a0f0-0x82a1f0. Investigate before migrating.",
+   "action": "investigate",
+   "overlap": false
+  }
+ ],
+ "misattribution_traps": [
+  {
+   "unit": "NetworkAnimSyncComponent",
+   "functions": 39,
+   "bytes": 624,
+   "reason": "One named function at 0x7970d0; all 39 hits are one-sided. The 0x796e??-0x7972?? region carries Console_CreateRoom/GetLobbyMemberData strings, i.e. the CCallback/Lobby2 console cluster."
+  },
+  {
+   "unit": "GAcquireInterface",
+   "functions": 38,
+   "bytes": 618,
+   "reason": "Two named functions total (0x4011f0, 0x7975e0); the 38 hits near 0x4011f0 belong to the Scaleform/GSysAlloc neighbourhood."
+  },
+  {
+   "unit": "SomervillePC",
+   "functions": 34,
+   "bytes": 508,
+   "reason": "One-sided proximity only; strict bracketing keeps 2 bodies."
+  },
+  {
+   "unit": "CampfireMoment",
+   "functions": 22,
+   "bytes": 348,
+   "reason": "Its 0x798c50 named function sits in the shared notification strip; the strings are CCallback notifications, not CampfireMoment."
+  }
+ ],
+ "migration_order": [
+  {
+   "phase": 1,
+   "title": "Cheap, unambiguous wins",
+   "units": [
+    "CCallback",
+    "SteamSession",
+    "SteamAchievementManager",
+    "EnginePCSteam",
+    "GThread",
+    "GEvent",
+    "GMutex",
+    "D3D9Device",
+    "DiskSyncFile",
+    "PhysXScene"
+   ],
+   "why": "Small same-file brackets; several carry the strings or reference source that name their methods."
+  },
+  {
+   "phase": 2,
+   "title": "Large gameplay units",
+   "units": [
+    "Player",
+    "SomervilleGameApp",
+    "RobotBehaviorSixPack",
+    "RobotBehaviorBlimp",
+    "BrownTown",
+    "GameApp",
+    "FxParticleEmitter"
+   ],
+   "why": "Largest body counts. Header first, then vfunc slots, then the free methods."
+  },
+  {
+   "phase": 3,
+   "title": "Library-style clusters",
+   "units": [
+    "TiXml family",
+    "FxFactory",
+    "SteamProfiles",
+    "Lobby2Client_Steam",
+    "NxUserAllocator",
+    "PackageSyncFile"
+   ],
+   "why": "Whole-file blobs; TiXml and FxFactory have reference source or distinctive strings."
+  },
+  {
+   "phase": 4,
+   "title": "Physics wrapper layer",
+   "units": [
+    "PhysX C_* wrappers",
+    "PhysXScene",
+    "NxuPhysicsInstantiator"
+   ],
+   "why": "Interleaved around 0x8de8f0-0x8e2100; split by class only after the C_Base header exists."
+  },
+  {
+   "phase": 5,
+   "title": "Boilerplate disposition (exclude, do not migrate)",
+   "units": [
+    "static_init",
+    "static_init_copy",
+    "static_teardown",
+    "empty_stub",
+    "compiler_thunk",
+    "crt_import_thunk",
+    "scalar_delete",
+    "crt_runtime"
+   ],
+   "why": "Compiler/runtime output; record as excluded and keep out of the registry."
+  }
+ ],
+ "disposition_schema": {
+  "unit": "string - class or file name",
+  "sources": "[string] - existing Decompile/src/rebuild paths that should own the bodies",
+  "addresses": "[string] - exact function starts",
+  "bucket": "one of the bucket keys",
+  "confidence": "high | medium | low",
+  "evidence": "[string] - bracket, vtable, string, data ref or reference source",
+  "action": "migrate | exclude | investigate",
+  "notes": "string - first difference or open question when blocked"
+ }
+}
