@@ -65,6 +65,16 @@ bracketed by same-file named neighbors; 402 of 410 misc vtable slots point at
 the `_purecall` stub and are not migration evidence. The triage report defines
 the per-address disposition schema and migration order.
 
+The per-address sidecar is now generated at
+[Decompile/config/dispositions.jsonl](../config/dispositions.jsonl) by
+`Decompile/tools/rebuild/generate_dispositions.py` (validate with
+`Decompile/tools/rebuild/validate_dispositions.py`): 8,160 rows — 220
+`migrate` (same-file bracket + existing source + header), 4,188 `exclude`
+(boilerplate buckets), 3,752 `investigate` (real code without enough
+attribution yet). Bucket deltas vs the triage targets are medium-confidence
+rule effects only; `static_init`, `scalar_delete`, `empty_stub`, and
+`crt_runtime` anchors match exactly.
+
 ## Milestones
 
 ### M0 — Direction, baseline, and guardrails
@@ -232,6 +242,9 @@ two or three failed attempts at one address.
   class/vtable/RTTI catalog and proposed subsystem paths
 - `Decompile/config/misc-triage.json` / [MISC-TRIAGE.md](MISC-TRIAGE.md) —
   legacy-misc boilerplate/real-code triage and disposition schema
+- `Decompile/config/dispositions.jsonl` — per-address migrate/exclude/
+  investigate sidecar for all 8,160 legacy misc matches (regenerate with
+  `generate_dispositions.py`, check with `validate_dispositions.py`)
 - `python3 Decompile/tools/match/verify.py` — byte verification oracle
 - `python3 Decompile/tools/match/link_report.py` — linkability gaps
 
