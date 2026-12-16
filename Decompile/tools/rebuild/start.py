@@ -9,11 +9,12 @@ This is the entry point for the unit-first rebuild (the f3/f4decomp shape):
     python3 Decompile/tools/rebuild/start.py --json
     python3 Decompile/tools/rebuild/start.py --verify
 
-It ranks inferred units by the bytes they still need, prefers units that have
-a shared header and at least one verified seed, creates ``src/rebuild/<unit>``,
-and writes a machine plan plus a per-unit verify config under
-``work/dev/units/<slug>/``. The printed brief is the task: work the listed
-targets, in the unit file, until the unit is done.
+It ranks named inferred class/subsystem units by the bytes they still need,
+prefers units that have a shared header and at least one verified seed, creates
+``src/rebuild/<unit>``, and writes a machine plan plus a per-unit verify config
+under ``work/dev/units/<slug>/``. Frozen ``misc/unassigned_*`` units are never
+selected; ``--legacy-misc`` is a read-only inspection mode. The printed brief
+is the task: work the listed targets in the unit file until the unit is done.
 
 Nothing here matches code by itself. It decides *where* the next byte should be
 written, so an agent never has to pick addresses by eye.
@@ -106,11 +107,30 @@ def unit_stats(unit: dict, reg_by_addr: dict) -> dict:
 
 
 def score(stats: dict) -> float:
-    named = 0.0 if stats["name"].startswith("misc/") else 1.0
     seed_weight = 1.0 + min(stats["matched_c_functions"], 12) / 12.0
     header_weight = 1.35 if stats["header_exists"] else 1.0
-    bucket = 1.0 + 0.6 * named
-    return stats["left_bytes"] * seed_weight * header_weight * bucket
+    return stats["left_bytes"] * seed_weight * header_weight
+
+
+def legacy_misc_rows(units: list[dict], reg_by_addr: dict,
+                     limit: int | None = None) -> list[dict]:
+    rows = []
+    for u in units:
+        if not unitfile.is_legacy_misc(u["name"]):
+            continue
+        s = unit_stats(u, reg_by_addr)
+        rows.append({
+            "unit": s["name"],
+            "source": unitfile.unit_source(s["name"]),
+            "functions": s["functions"],
+            "matched_functions": s["matched_functions"],
+            "bytes": s["bytes"],
+            "matched_bytes": s["matched_bytes"],
+            "percent": s["percent"],
+            "frozen": True,
+        })
+    rows.sort(key=lambda r: (-r["matched_bytes"], r["unit"]))
+    return rows if limit is None or limit <= 0 else rows[:limit]
 
 
 def unfinished_callers(rows: dict, reg_by_addr: dict) -> dict[str, set[str]]:
@@ -223,11 +243,13 @@ def brief(stats: dict, targets: list[dict], plan: dict) -> str:
         f"({'exists' if plan['header']['exists'] else 'MISSING'})",
         f"  verify   python3 Decompile/tools/match/verify.py --config {cfg}",
         "",
-        "THE RULE",
-        "  The unit is the work item. Write every body into the unit source above,",
-        "  never into a new per-function shard. The unit must compile and verify as",
-        "  one translation unit. Keep assembly, hard-coded image addresses, and",
-        "  codegen steering out of new matches.",
+        "THE REAL-CODEBASE RULE",
+        "  The unit is a real named class/subsystem file, not a per-function shard.",
+        "  Never create or add to misc/unassigned_* buckets or synthetic C00xxxxxx",
+        "  structs. Write every body into the unit source above with its shared",
+        "  header in sync; verification is an oracle, not the organizing principle.",
+        "  Keep assembly, hard-coded image addresses, and codegen steering out of",
+        "  new matches. Roadmap: Decompile/docs/CODEBASE-ROADMAP.md",
         "",
     ]
     if "unfinished_external_callers" in t:
@@ -318,7 +340,9 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--unit", help="work this inferred unit instead of ranking")
-    ap.add_argument("--all", action="store_true", help="include misc/unassigned_* units")
+    ap.add_argument("--legacy-misc", action="store_true",
+                    help="read-only inspection of frozen misc/unassigned_* migration units")
+    ap.add_argument("--all", action="store_true", help=argparse.SUPPRESS)
     ap.add_argument("--by-callers", action="store_true",
                     help="rank by unique unfinished external callers and include units without seeds")
     ap.add_argument("--priority", choices=("rpc",),
@@ -342,11 +366,49 @@ def main() -> int:
     args = ap.parse_args()
     if args.priority and args.by_callers:
         ap.error("choose --priority rpc or --by-callers")
+    if args.all:
+        ap.error("--all is retired: misc/unassigned units are frozen; "
+                 "use --legacy-misc for read-only inspection")
 
     reg = unitfile.registry()
     reg_by_addr = {e["address"].lower(): e for e in reg["functions"]}
     rows = load_functions()
     units = unitfile.load_units()
+    if args.legacy_misc:
+        all_rows = legacy_misc_rows(units, reg_by_addr)
+        if args.unit:
+            all_rows = [r for r in all_rows
+                        if r["unit"] == args.unit or Path(r["unit"]).name == args.unit]
+            if not all_rows:
+                raise SystemExit(f"unknown legacy misc unit {args.unit!r}")
+        listed = all_rows[:args.top] if args.top > 0 else all_rows
+        totals = {
+            "units": len(all_rows),
+            "matched_functions": sum(r["matched_functions"] for r in all_rows),
+            "matched_bytes": sum(r["matched_bytes"] for r in all_rows),
+        }
+        if args.json:
+            print(json.dumps({
+                "mode": "legacy-misc-inspection",
+                "frozen": True,
+                "totals": totals,
+                "units": listed,
+            }, indent=2))
+            return 0
+        print(f"LEGACY MISC UNITS (read-only inspection) — {totals['units']} unit(s), "
+              f"{totals['matched_functions']:,} matched function(s), "
+              f"{totals['matched_bytes']:,} B")
+        print("  Frozen migration queue: do not add new bodies here. Migrate matched")
+        print("  code into named class/subsystem units, or exclude compiler/runtime")
+        print("  boilerplate. See Decompile/docs/CODEBASE-ROADMAP.md and")
+        print("  python3 Decompile/tools/rebuild/codebase_status.py --legacy")
+        for r in listed:
+            print(f"  {r['unit']:42s} {r['matched_functions']:5d} matched  "
+                  f"{r['matched_bytes']:>7,} B  {r['percent']:5.1f}%")
+        if len(listed) < len(all_rows):
+            print(f"  ... {len(all_rows) - len(listed)} more; pass --top 0 for all")
+        return 0
+
     callers = unfinished_callers(rows, reg_by_addr) if args.by_callers else None
     rpc = None
     if args.priority == "rpc":
@@ -360,7 +422,7 @@ def main() -> int:
         s = unit_stats(u, reg_by_addr)
         if s["left_bytes"] <= 0:
             continue
-        if not args.all and s["name"].startswith("misc/"):
+        if unitfile.is_legacy_misc(s["name"]):
             continue
         if rpc is not None:
             eligible = [a for a in s["targets"] if a in rpc and a in rows]
@@ -411,6 +473,11 @@ def main() -> int:
             print(f"released {chosen['name']}",
                   file=sys.stderr if args.json else sys.stdout)
             return 0
+        if unitfile.is_legacy_misc(chosen["name"]):
+            raise SystemExit(
+                f"refused: {chosen['name']} is a frozen legacy misc unit; new work "
+                "must target a named class/subsystem unit. Use --legacy-misc for "
+                "read-only inspection.")
     else:
         if not ranked:
             if rpc is not None:

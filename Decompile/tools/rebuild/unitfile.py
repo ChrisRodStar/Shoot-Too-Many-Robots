@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """Unit-file helpers: one translation unit per inferred source file.
 
-The rebuild deliverable is a unit, not a function. Every address in
-``config/units.json`` belongs to exactly one inferred unit, and every unit has
-exactly one source file under ``src/rebuild/``. New matches are written there;
-the old per-function shard tree lives outside this project, in the
-external ``~/Documents/Shoot Many Robots Legacy/`` archive outside the repository.
+The rebuild deliverable is a real named class/subsystem unit with a shared
+header, not a function shard. Every address in ``config/units.json`` belongs to
+exactly one inferred unit, and every unit has one source file under
+``src/rebuild/``. New matches are written only to named units with a header;
+``misc/unassigned_*`` buckets are a frozen legacy migration queue. The old
+per-function shard tree lives outside this project, in the external
+``~/Documents/Shoot Many Robots Legacy/`` archive outside the repository.
 
 This module is the single place that maps an address to its unit, its source
 path and its header, so the tools cannot disagree about where code belongs.
@@ -60,6 +62,32 @@ def header_path(unit_name: str) -> Path:
 
 def has_header(unit_name: str) -> bool:
     return header_path(unit_name).is_file()
+
+
+def is_legacy_misc(unit_name: str) -> bool:
+    """True for frozen ``misc/unassigned_*`` migration-debt units."""
+    return bool(unit_name) and Path(unit_name).parts[0] == "misc"
+
+
+def policy_problem(unit_name: str) -> str | None:
+    """Return why a new match may not be written to this unit, or None.
+
+    The editable codebase is class/subsystem-first: new work goes into a named
+    unit with a shared header under ``include/rebuild/``. The old ``misc/``
+    buckets are a frozen migration queue, not a destination for new matches.
+    """
+    if is_legacy_misc(unit_name):
+        return (
+            f"unit {unit_name} is a frozen legacy misc bucket; new matches "
+            "must go into a real named class/subsystem unit (migrate existing "
+            "bodies with codebase_status.py --legacy)")
+    if not has_header(unit_name):
+        rel = Path(unit_name).with_suffix(".h").as_posix()
+        return (
+            f"unit {unit_name} has no shared header "
+            f"Decompile/include/rebuild/{rel}; create the real class header "
+            "before adding bodies")
+    return None
 
 
 def ensure_unit(unit_name: str) -> Path:

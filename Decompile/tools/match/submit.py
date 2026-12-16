@@ -153,6 +153,9 @@ def main() -> int:
             f"  write it into Decompile/{expected}, not {source_rel}.\n"
             f"  Per-function shards are legacy debt; --candidate is only for the\n"
             f"  automated loop, which moves the body into the unit before merging.")
+    policy = unitfile.policy_problem(unit["name"])
+    if policy:
+        raise SystemExit(f"REFUSED by codebase policy: {policy}")
     if args.kind in unitfile.DEBT_KINDS:
         raise SystemExit(
             f"kind {args.kind!r} is legacy debt (assembly or compiler-generated);\n"

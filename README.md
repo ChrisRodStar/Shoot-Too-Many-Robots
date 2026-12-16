@@ -1,11 +1,16 @@
 # Shoot Too Many Robots
 
-A unit-first, byte-exact decompilation of the 2012 PC release of *Shoot Many
-Robots* by Demiurge Studios. The project reconstructs readable C++ translation
-units and verifies their compiled functions against the retail executable.
-The playable static-recompilation port lives separately at
-`/Users/dev/Desktop/SMR`.
+A class-first reconstruction of the 2012 PC release of *Shoot Many Robots* by
+Demiurge Studios. The goal is a real, human-readable, editable C++ codebase
+with real classes, shared headers, methods, functions, and subsystem files —
+not a pile of per-function placeholders.
 
+The original source is unavailable, so this is a reconstructed codebase rather
+than a byte-for-byte source replica. Inferred names are used when supported by
+evidence. Byte-exact verification against the retail executable remains an
+internal correctness oracle.
+
+- [Codebase roadmap and milestones](Decompile/docs/CODEBASE-ROADMAP.md)
 - [Decompilation setup and live progress commands](Decompile/README.md)
 - [Agent instructions](AGENTS.md)
 - [Run the progress dashboard](website/README.md)

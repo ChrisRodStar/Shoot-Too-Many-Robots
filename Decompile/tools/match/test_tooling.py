@@ -12,13 +12,17 @@ from pathlib import Path
 from unittest.mock import patch
 
 import cache
+import merge
 import submit
 import submit_batch
 from score import instruction_context, x87_branch
 from settings import compiler_flags, relocation_map
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "rebuild"))
+import codebase_status  # noqa: E402
+import start  # noqa: E402
 import try_unit  # noqa: E402
+import unitfile  # noqa: E402
 
 
 class ToolingTests(unittest.TestCase):
@@ -171,6 +175,122 @@ class ToolingTests(unittest.TestCase):
         self.assertEqual(len(lines), 2)
         status, lines = submit_batch.summarize_output("MATCH 0x00401000 ?f: 5 bytes\n")
         self.assertEqual((status, len(lines)), ("MATCH", 1))
+
+    def test_legacy_misc_units_are_frozen_and_headers_are_required(self):
+        self.assertTrue(unitfile.is_legacy_misc("misc/unassigned_0000.cpp"))
+        self.assertFalse(unitfile.is_legacy_misc("game/Player.cpp"))
+        with tempfile.TemporaryDirectory() as tmp:
+            headers = Path(tmp)
+            with patch.object(unitfile, "HEADERS", headers):
+                self.assertIn("frozen legacy misc",
+                              unitfile.policy_problem("misc/unassigned_0000.cpp"))
+                self.assertIn("no shared header",
+                              unitfile.policy_problem("game/Player.cpp"))
+                header = headers / "game/Player.h"
+                header.parent.mkdir(parents=True)
+                header.write_text("class Player {};\n")
+                self.assertIsNone(unitfile.policy_problem("game/Player.cpp"))
+
+    def test_codebase_status_separates_named_work_from_legacy_debt(self):
+        units = [
+            {"name": "game/A.cpp", "bytes": 100, "functions": ["0x1", "0x2"]},
+            {"name": "game/B.cpp", "bytes": 50, "functions": ["0x3"]},
+            {"name": "misc/unassigned_0000.cpp", "bytes": 200,
+             "functions": ["0x4", "0x5"]},
+        ]
+        reg = {"functions": [
+            {"address": "0x1", "size": 10, "unit": "game/A.cpp",
+             "source": "src/rebuild/game/A.cpp"},
+            {"address": "0x3", "size": 20, "unit": "game/B.cpp",
+             "source": "src/rebuild/game/B.cpp"},
+            {"address": "0x4", "size": 30, "unit": "misc/unassigned_0000.cpp",
+             "source": "src/rebuild/misc/unassigned_0000.cpp"},
+            {"address": "0x5", "size": 5,
+             "source": "src/rebuild/misc/unassigned_0000.cpp"},
+        ]}
+        with tempfile.TemporaryDirectory() as tmp:
+            rebuild = Path(tmp)
+            (rebuild / "misc").mkdir()
+            (rebuild / "misc/unassigned_0000.cpp").write_text("// legacy\n")
+            status = codebase_status.summarize(
+                units, reg,
+                header_exists=lambda name: name == "game/A.cpp",
+                rebuild_root=rebuild)
+        self.assertEqual(status["registry"]["matched_functions"], 4)
+        self.assertEqual(status["registry"]["matched_bytes"], 65)
+        self.assertEqual(status["real_codebase"]["named_matched_functions"], 2)
+        self.assertEqual(status["real_codebase"]["named_matched_bytes"], 30)
+        self.assertEqual(status["legacy_misc"]["matched_functions"], 2)
+        self.assertEqual(status["legacy_misc"]["matched_bytes"], 35)
+        self.assertEqual(status["real_codebase"]["missing_header_units"], ["game/B.cpp"])
+        self.assertEqual(status["legacy_misc"]["files_on_disk"], 1)
+        self.assertEqual(status["policy"]["new_misc_submissions"], "blocked")
+
+    def test_start_legacy_inspection_only_lists_misc_rows(self):
+        units = [
+            {"name": "game/A.cpp", "bytes": 100, "functions": ["0x1"]},
+            {"name": "misc/unassigned_0001.cpp", "bytes": 200, "functions": ["0x2"]},
+            {"name": "misc/unassigned_0000.cpp", "bytes": 100, "functions": ["0x3"]},
+        ]
+        reg_by_addr = {
+            "0x1": {"address": "0x1", "size": 10, "kind": "function"},
+            "0x2": {"address": "0x2", "size": 30, "kind": "function"},
+            "0x3": {"address": "0x3", "size": 20, "kind": "function"},
+        }
+        rows = start.legacy_misc_rows(units, reg_by_addr)
+        self.assertEqual([r["unit"] for r in rows],
+                         ["misc/unassigned_0001.cpp", "misc/unassigned_0000.cpp"])
+        self.assertTrue(all(r["frozen"] for r in rows))
+        self.assertEqual(start.legacy_misc_rows(units, reg_by_addr, 1)[0]["unit"],
+                         "misc/unassigned_0001.cpp")
+
+    def test_merge_refuses_misc_and_headerless_units(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            dec = root / "Decompile"
+            (dec / "config").mkdir(parents=True)
+            fragments = root / "work/dev/fragments"
+            fragments.mkdir(parents=True)
+            src_dir = dec / "src/rebuild"
+            (src_dir / "misc").mkdir(parents=True)
+            (src_dir / "game").mkdir(parents=True)
+            (src_dir / "misc/unassigned_0000.cpp").write_text(
+                "/* 0x00401000 f */\nvoid f() {}\n")
+            (src_dir / "game/Headerless.cpp").write_text(
+                "/* 0x00401010 g */\nvoid g() {}\n")
+            units = [
+                {"name": "misc/unassigned_0000.cpp", "bytes": 10,
+                 "functions": ["0x00401000"]},
+                {"name": "game/Headerless.cpp", "bytes": 10,
+                 "functions": ["0x00401010"]},
+            ]
+            (dec / "config/units.json").write_text(json.dumps({"units": units}))
+            reg = {"flags": ["/TP"], "functions": []}
+            reg_path = dec / "config/matched.json"
+            reg_path.write_text(json.dumps(reg))
+            frag = {"flags": ["/TP"], "functions": [
+                {"address": "0x00401000", "size": 6, "symbol": "?f@@YAXXZ",
+                 "source": "src/rebuild/misc/unassigned_0000.cpp",
+                 "kind": "function", "flags": ["/TP"]},
+                {"address": "0x00401010", "size": 6, "symbol": "?g@@YAXXZ",
+                 "source": "src/rebuild/game/Headerless.cpp",
+                 "kind": "function", "flags": ["/TP"]},
+            ]}
+            (fragments / "bad.json").write_text(json.dumps(frag))
+            out = io.StringIO()
+            with patch.object(merge, "ROOT", root), \
+                    patch.object(merge, "REG", reg_path), \
+                    patch.object(merge, "FRAGMENTS", fragments), \
+                    patch.object(unitfile, "UNITS", dec / "config/units.json"), \
+                    patch.object(unitfile, "HEADERS", dec / "include/rebuild"), \
+                    patch.object(sys, "argv", ["merge.py", "--tag", "bad", "--dry-run"]), \
+                    contextlib.redirect_stdout(out), \
+                    contextlib.redirect_stderr(out):
+                self.assertEqual(merge.main(), 2)
+            report = out.getvalue()
+            self.assertIn("frozen legacy misc", report)
+            self.assertIn("no shared header", report)
+            self.assertEqual(json.loads(reg_path.read_text())["functions"], [])
 
 
 if __name__ == "__main__":

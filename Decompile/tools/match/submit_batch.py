@@ -6,8 +6,11 @@ session from spending one request per function: write or generate the candidate
 bodies, list their addresses in a manifest, then run this once.
 
     python3 Decompile/tools/match/submit_batch.py \
-        --source Decompile/src/rebuild/misc/unassigned_0064.cpp \
-        --tag day0064 --manifest work/dev/scratch/batch.json --merge
+        --source Decompile/src/rebuild/game/Player.cpp \
+        --tag player-batch --manifest work/dev/scratch/batch.json --merge
+
+New work must use a named class/subsystem unit with a shared header; legacy
+``misc/`` units are frozen and refused by submit/merge.
 
 The manifest is either an object mapping address to a symbol string or a
 settings object, or a list of objects with an ``addr`` key:

@@ -4,19 +4,43 @@ Run commands from the repository root. For inputs and generated indexes, see
 [setup](../README.md#setup). Start from a passing registry so you can attribute
 new failures to your changes.
 
+The deliverable is a real, editable C++ codebase: named class/subsystem units
+with shared headers and readable methods/globals. The old `misc/unassigned_*`
+tree is a frozen legacy migration queue. See
+[the codebase roadmap](CODEBASE-ROADMAP.md) for milestones and rules.
+
 ## Fast path
 
-If you were told to "help decompile", this is the whole start:
+If you were told to "help decompile" (reconstruct the codebase), this is the
+whole start:
 
 ```sh
 python3 Decompile/tools/rebuild/start.py
 ```
 
-The brief names the unit source, header, targets, and commands; start with it
-instead of reading this file and `STANDARDS.md` front to back. Session identity
-comes from `SMR_AGENT_ID`, then `OPENCODE_SESSION_ID`; export a unique
-`SMR_AGENT_ID` only when the harness provides neither. Publish a heartbeat
-before choosing a unit when working manually.
+The brief names the named unit source, shared header, targets, and commands;
+start with it instead of reading this file and `STANDARDS.md` front to back.
+The selector never chooses `misc/` units. Session identity comes from
+`SMR_AGENT_ID`, then `OPENCODE_SESSION_ID`; export a unique `SMR_AGENT_ID` only
+when the harness provides neither. Publish a heartbeat before choosing a unit
+when working manually.
+
+## Real-codebase policy
+
+- New work must target a named class/subsystem unit with a shared header under
+  `Decompile/include/rebuild/`.
+- `submit.py` and `merge.py` refuse entries in `misc/` units and entries in
+  units without a shared header. Do not try to work around those guards.
+- If the chosen unit's header is missing, create the real class header first
+  from RTTI, vtables, base classes, callers, strings, and field-offset
+  evidence. Do not add a synthetic `C00xxxxxx` struct or `ClassCallees` shim.
+- Work class by class. While working a class, migrate any existing matched
+  `misc/` bodies that belong to it into the real class files, and identify
+  compiler/runtime boilerplate to exclude rather than copying it into source.
+- Use `python3 Decompile/tools/rebuild/codebase_status.py` to measure real named
+  code versus frozen legacy debt. Use
+  `python3 Decompile/tools/rebuild/start.py --legacy-misc` only for read-only
+  inspection of the frozen migration queue. `start.py --all` is retired.
 
 ## Saving model requests
 
@@ -49,13 +73,15 @@ cap those per day), so prefer fewer, larger turns:
 python3 Decompile/tools/rebuild/start.py
 ```
 
-`start.py` prints the source path, header, and next targets. It can create the
-unit file and writes its plan and verification config under
+`start.py` prints the named unit source, shared header, and next targets. It
+can create the unit file and writes its plan and verification config under
 `work/dev/units/<slug>/`. Follow the brief's order. Use `--unit` when the
-user assigns a specific unit and `--by-callers` when prioritizing shared
+user assigns a specific named unit and `--by-callers` when prioritizing shared
 dependencies. For a naming-first session, use `start.py --priority rpc` to
 select smaller unmatched functions with RPC registration evidence and prefer
-units with existing headers. Use `start.py` to select and claim work.
+units with existing headers. Use `start.py` to select and claim work. Frozen
+`misc/` units are excluded; `--unit misc/...` is refused for work, and
+`--legacy-misc` only prints an inspection report.
 
 For each target address, read the retail instructions with `disasm.py` and
 inspect `decompile.py explain` and `decompile.py callers` for context.

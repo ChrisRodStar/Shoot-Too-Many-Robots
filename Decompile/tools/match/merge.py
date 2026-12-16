@@ -117,6 +117,10 @@ def main() -> int:
                     problems.append(f"{tag}: {addr} conflicts with registry "
                                     f"({existing[addr]['symbol']} vs {e['symbol']})")
                 continue
+            policy = unitfile.policy_problem(unit["name"])
+            if policy:
+                problems.append(f"{tag}: {addr} refused by codebase policy: {policy}")
+                continue
             lint = lint_source(src.read_text(encoding="utf-8", errors="replace"),
                                e["symbol"], e["address"], e.get("kind"))
             if not lint["ok"]:
