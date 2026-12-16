@@ -96,6 +96,8 @@ Use `--names`, `--labels`, or `--layouts` to supply alternate evidence and
 ## Reference
 
 - [Codebase roadmap](docs/CODEBASE-ROADMAP.md)
+- [Class catalog and subsystem plan](docs/CLASS-CATALOG.md)
+- [Machine-readable class catalog](config/class-catalog.json)
 - [Source standards](docs/STANDARDS.md)
 - [Retail image and compiler findings](docs/FINDINGS.md)
 - [Online unit source trials](docs/ONLINE-MATCHING.md)

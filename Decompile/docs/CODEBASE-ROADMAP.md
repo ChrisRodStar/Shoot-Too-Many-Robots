@@ -48,6 +48,13 @@ compiler/runtime boilerplate and excluded from the editable tree.
 The baseline is kept only to verify existing work and measure migration. The
 deliverable is a named-unit source tree with zero `misc/` entries.
 
+The initial class/vtable/RTTI catalog is tracked at
+[Decompile/config/class-catalog.json](../config/class-catalog.json), with the
+human-readable analysis in [CLASS-CATALOG.md](CLASS-CATALOG.md): 553 class
+candidates, 608 vtables, 7,715 slots, 527 classes with vtables, and 26 without.
+It maps each class to a proposed subsystem header/source and identifies the
+first migration slice.
+
 ## Milestones
 
 ### M0 — Direction, baseline, and guardrails
@@ -63,7 +70,9 @@ Deliverables:
   matches
 - tooling that refuses new submissions without a real named unit and shared
   header, and reports legacy-vs-real progress
-- initial class/vtable/RTTI catalog and triage of the existing matches
+- initial class/vtable/RTTI catalog tracked at
+  `Decompile/config/class-catalog.json` ([summary](CLASS-CATALOG.md))
+- triage of the existing matches
 
 Done when:
 
@@ -201,16 +210,32 @@ two or three failed attempts at one address.
 ## Tooling entry points
 
 - `python3 Decompile/tools/rebuild/start.py` — choose a real named unit
+- `python3 Decompile/tools/rebuild/start.py --legacy-misc` — read-only inspection
+  of the frozen `misc/` migration queue
 - `python3 Decompile/tools/rebuild/codebase_status.py` — legacy vs real
   codebase progress and policy debt
 - `python3 Decompile/tools/rebuild/codebase_status.py --json` — machine-readable
   status
+- `python3 Decompile/tools/rebuild/codebase_status.py --legacy` — frozen misc
+  unit rows for migration planning
+- `Decompile/config/class-catalog.json` / [CLASS-CATALOG.md](CLASS-CATALOG.md) —
+  class/vtable/RTTI catalog and proposed subsystem paths
 - `python3 Decompile/tools/match/verify.py` — byte verification oracle
 - `python3 Decompile/tools/match/link_report.py` — linkability gaps
 
-## First migration slice
+## First migration slice: `MovementState` family
 
-The initial catalog and triage reports identify the first class clusters to
-migrate from `misc/`. Start with clusters that already have matched bodies and
-clear vtable/RTTI evidence, create their real headers, migrate the bodies, and
-verify each batch before moving to another class.
+The first class-first migration slice is the 17-class `MovementState` family
+under `game/player/movement/`: 113 slots, 87 matched, 54 named members (27
+matched), 27 missing bodies, 13 existing headers, 14 existing sources, and 5
+classes already complete by evidence.
+
+The immediate setup work is to create the real
+`include/rebuild/game/player/movement/` and `src/rebuild/game/player/movement/`
+directories, give all 17 classes real headers that share the `MovementState`
+base and recovered field layouts, migrate the existing matched bodies without
+changing behavior, create the four missing headers (`HeldByRobot`, `Slide`,
+`StunnedSlide`, `HangTime`), and create the three missing sources (`HeldByRobot`,
+`Slide`, `StunnedSlide`). Matched `misc/` bodies that belong to the family
+should be migrated; compiler wrappers are excluded rather than copied into
+editable source. Verify each batch before moving to the next class cluster.
