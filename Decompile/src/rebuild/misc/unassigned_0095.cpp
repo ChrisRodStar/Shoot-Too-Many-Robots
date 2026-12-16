@@ -91,12 +91,3 @@ struct S00910d00a { unsigned char p[0x1a0]; S00910d00b *f1a0; };
 void FUN_00910d00(S00910d00a *a, int b, int *c, int d, int *e, int *f) { a->f1a0->fn(a, b, *c, e + *f); (*f)++; (*c)++; }
 extern int (__cdecl *G0091c8e0)(int);
 unsigned int FUN_0091c8e0() { unsigned int v = G0091c8e0(0); v = v * 0x41c64e6d + 0x3039; v = v * 0x41c64e6d + 0x3039; v = v * 0x41c64e6d + 0x3039; g_0091c8c0 = v; return v; }
-struct S0091a7a0x { unsigned char p[4]; int f4; int *get(); };
-int *S0091a7a0x::get() { return &f4; }
-struct S0091a7b0x { unsigned char p[0x20]; unsigned char f20; unsigned char get(); };
-unsigned char S0091a7b0x::get() { return f20; }
-struct S0091a7c0x { unsigned char p[0x28]; double f28; double get(); };
-double S0091a7c0x::get() { return f28; }
-struct S0091a7d0x { unsigned char p[0x30]; int f30; int *get(); };
-int *S0091a7d0x::get() { return &f30; }
-int FUN_0090f0e0x(int a, int b, int c) { return c; }
