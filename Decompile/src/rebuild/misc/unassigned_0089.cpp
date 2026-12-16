@@ -136,3 +136,13 @@ struct C008c8840x { int f0; int f4; int f8; int fc; int f10; int f14; int f18; i
 int C008c8840x::FUN_008c8840() { if (f74 < 0) return 1; if (f78 < 0) return 2; if (f78 > f74) { if (f88 == 3) return 3; } if (!f7c.FUN_00740e30()) return 5; return FUN_00747f70() * 6; }
 struct C008bac40x { C008bb270Vx f0; C008bb270Vx fc; int f18; int f1c; int f20; int f24; C008bb270Vx f28; int f34; int f38; int f3c; int f40; C008bb270Vx f44; int f50; int f54; C008bb270Vx f58; void FUN_008bac40(); };
 void C008bac40x::FUN_008bac40(){ void (__cdecl *p)(void *a)=g008bb270; f58.clear(p); f44.clear(p); f28.clear(p); fc.clear(p); f0.clear(p); }
+struct S008b60c0x { int f0; int f4; int f8; int fc; int f10; int f14; float f18; float f1c; float f20; float f24; float f28; float f2c; float f30; float f34; float f38; float f3c; float f40; float f44; float f48; float f4c; float f50; };
+struct C008b60c0x;
+struct D008b60c0x { int f0; int f4; int f8; int fc; int f10; float f14; float f18; float f1c; float f20; float f24; float f28; float f2c; float f30; float f34; float f38; float f3c; float f40; float f44; float f48; float f4c; void FUN_008b60c0(S008b60c0x *a1, C008b60c0x *a2); };
+struct C008b60c0x { int f0; void FUN_008d49b0(D008b60c0x *a, S008b60c0x *b); };
+void D008b60c0x::FUN_008b60c0(S008b60c0x *a1, C008b60c0x *a2) { f8 = a1->fc; f14 = a1->f18; f18 = a1->f1c; f1c = a1->f20; f20 = a1->f24; f24 = a1->f28; f28 = a1->f2c; f2c = a1->f30; f30 = a1->f34; f34 = a1->f38; f38 = a1->f3c; f3c = a1->f40; f40 = a1->f44; f44 = a1->f48; f48 = a1->f4c; f4c = a1->f50; a2->FUN_008d49b0(this, a1); }
+struct D008b6140x { int f0; int f4; int f8; int fc; int f10; int f14; float f18; float f1c; float f20; float f24; float f28; float f2c; float f30; float f34; float f38; float f3c; float f40; float f44; float f48; float f4c; float f50; };
+struct C008b6140x;
+struct S008b6140x { int f0; int f4; int f8; int fc; int f10; float f14; float f18; float f1c; float f20; float f24; float f28; float f2c; float f30; float f34; float f38; float f3c; float f40; float f44; float f48; float f4c; void FUN_008b6140(D008b6140x *a1, C008b6140x *a2); };
+struct C008b6140x { int f0; void FUN_008d49e0(D008b6140x *a, S008b6140x *b); };
+void S008b6140x::FUN_008b6140(D008b6140x *a1, C008b6140x *a2) { a1->fc = f8; a1->f18 = f14; a1->f1c = f18; a1->f20 = f1c; a1->f24 = f20; a1->f28 = f24; a1->f2c = f28; a1->f30 = f2c; a1->f34 = f30; a1->f38 = f34; a1->f3c = f38; a1->f40 = f3c; a1->f44 = f40; a1->f48 = f44; a1->f4c = f48; a1->f50 = f4c; a2->FUN_008d49e0(a1, this); }
