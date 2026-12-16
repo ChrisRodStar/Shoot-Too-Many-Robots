@@ -148,7 +148,9 @@ class PlayerList70 {
 
 class PlayerWeapon {
  public:
-    char m_pad00[0x300];
+    char m_pad00[0x30];
+    float m_field30;               // +0x030 0x00483af0
+    char m_pad34[0x2cc];
     int m_field300;                // +0x300 SwitchToPrimaryWeapon
 };
 
@@ -249,7 +251,13 @@ class PlayerBody {
  public:
     char m_pad000[0x48];
     bool m_field48;                // +0x048 vfunc_102
-    char m_pad049[0x1bb];
+    char m_pad049[0x15f];
+    float m_field1a8;              // +0x1a8 0x00483480
+    char m_pad1ac[0x14];
+    int m_field1c0;                // +0x1c0 0x004834a0
+    char m_pad1c4[0x18];
+    float m_field1dc;              // +0x1dc 0x00482760
+    char m_pad1e0[0x24];
     float m_field204;              // +0x204 vfunc_63
     char m_pad208[0x18];
     float m_field220;              // +0x220 vfunc_90
@@ -269,9 +277,13 @@ class PlayerBody {
     char m_pad71c[0x08];
     int m_field724;                // +0x724 vfunc_45/vfunc_105
     float m_vec730[3];             // +0x730 vfunc_100
-    char m_pad73c[0x30];
+    char m_pad73c[0x24];
+    float m_field760;              // +0x760 0x00483af0 m_body->
+    char m_pad764[0x8];
     float m_field764;              // +0x764 vfunc_52
-    char m_pad768[0x244];
+    char m_pad768[0xe8];
+    float m_field850;              // +0x850 0x004841a0 m_body->
+    char m_pad854[0x158];
     PlayerBodySub m_field9ac;      // +0x9ac vfunc_94
 };
 
@@ -280,7 +292,10 @@ class PlayerBody {
 class PlayerLevelStats {
  public:
     ~PlayerLevelStats();
-    char m_pad00[0x10];
+    char m_pad00[0x4];
+    int m_field7cc;                // +0x7cc 0x00482720 (Player+0x7cc)
+    int m_field7d0;                // +0x7d0 0x004826f0 / 0x00482700
+    int m_field7d4;                // +0x7d4 0x00482710
     int m_field10;                 // +0x7d8
     char m_field14;                // +0x7dc
     char m_pad15[0x0b];
@@ -403,7 +418,7 @@ class PlayerOwner {
     PlayerOwnerField120 *m_fieldcc;   // +0x0cc PlayerActor::vfunc_15
     void *m_fieldd0;                  // +0x0d0 vfunc_27
     void *m_fieldd4;                  // +0x0d4
-    char m_pad0d8[0x4];
+    void *m_fieldd8;                  // +0x0d8 0x00483380
     void *m_fielddc;                  // +0x0dc vfunc_27
 };
 
@@ -415,6 +430,14 @@ class PlayerComponent164 {
     void *m_vptr;
 };
 
+struct PlayerMove74B {
+    char m_pad00[0x28];
+    float x; float y; float z;
+};
+struct PlayerMove74A {
+    char m_pad00[0xdc];
+    void *m_obj;
+};
 class Player {
  public:
     void **vptr;                   // +0x000 primary vtable 0x009db57c
@@ -443,7 +466,9 @@ class Player {
     char m_pad090[0xc];
     PlayerWeapon **m_weaponsBegin; // +0x09c SwitchToPrimaryWeapon
     PlayerWeapon **m_weaponsEnd;   // +0x0a0 SwitchToPrimaryWeapon
-    char m_pada4[0x14];
+    char m_pada4[0x4];
+    int m_fielda8;                 // +0x0a8 0x00483af0 fa8
+    char m_padac[0xc];
     bool m_fieldb8;                // +0x0b8 vfunc_71
     char m_pad0b9[0xf];
     PlayerSound3D m_soundC8;       // +0x0c8 vfunc_94
@@ -455,7 +480,10 @@ class Player {
     int m_field120;                // +0x120 vfunc_49
     char m_pad124[0x4];
     int m_field128;                // +0x128 vfunc_114
-    char m_pad12c[0x38];
+    float m_field12c[3];           // +0x12c 0x00483f60
+    char m_pad138[0x4];
+    float m_field13c;              // +0x13c 0x00482760
+    char m_pad140[0x24];
     PlayerComponent164 m_component164; // +0x164
     char m_pad168[0x4];
     void *m_field16c;              // +0x16c vfunc_51
@@ -463,16 +491,26 @@ class Player {
     float m_field174;              // +0x174 vfunc_56
     char m_pad178[0x1a8];
     PlayerBody *m_body;            // +0x320
-    char m_pad324[0x3c];
+    char m_pad324[0x1f];
+    unsigned char m_field343;      // +0x343 0x004827b0
+    unsigned char m_field344;      // +0x344 0x004827b0
+    char m_pad345[0x13];
+    float m_field358;              // +0x358 0x004841a0
+    char m_pad35c[0x4];
     float m_field360;              // +0x360 vfunc_50
     float m_field364;              // +0x364 vfunc_50
-    float m_field368;              // +0x368 vfunc_71
-    char m_pad36c[0x1b0];
+    float m_field368;              // +0x368 vfunc_71 / 0x004841a0 f36c
+    char m_pad36c[0x8];
+    float m_field374;              // +0x374 0x004841a0
+    float m_field378;              // +0x378 0x004841a0
+    char m_pad37c[0x1a0];
     PlayerSound3D m_sound51c;      // +0x51c vfunc_108
     PlayerSound3D m_sound53c;      // +0x53c vfunc_106
     char m_pad55c[0x100];
     PlayerSound3D m_sound65c;      // +0x65c vfunc_102
-    char m_pad67c[0x60];
+    char m_pad67c[0x40];
+    char m_field6bc[0x4];          // +0x6bc 0x00483380 subobject
+    char m_pad6c0[0x1c];
     PlayerSound3D m_sound6dc;      // +0x6dc PlayUseHealthPackFailEffects
     char m_pad6fc[0x14];
     unsigned m_field710;           // +0x710 vfunc_04
@@ -486,18 +524,31 @@ class Player {
     unsigned short m_field766;     // +0x766 vfunc_50
     char m_pad768[0xa];
     unsigned short m_field772;     // +0x772 vfunc_52
-    char m_pad774[0x6];
+    char m_pad774[0x2];
+    unsigned short m_field776;     // +0x776 0x00483af0
+    char m_pad778[0x2];
     unsigned short m_field77a;     // +0x77a vfunc_50
     unsigned short m_field77c;     // +0x77c vfunc_50
     unsigned short m_field77e;     // +0x77e vfunc_52
     unsigned short m_field780;     // +0x780 vfunc_52
     char m_pad782[0xa];
     PlayerEquipped *m_equipped;    // +0x78c
-    char m_pad790[0x1c];
+    char m_pad790[0x8];
+    int m_field798;                // +0x798 0x00483af0
+    char m_pad79c[0x8];
+    float m_field7a4;              // +0x7a4 0x00483af0
+    char m_pad7a8[0x4];
     float m_field7ac;              // +0x7ac vfunc_52
-    char m_pad7b0[0x18];
+    char m_pad7b0[0xc];
+    float m_field7bc[3];           // +0x7bc 0x00483f90
     PlayerLevelStats m_levelStats; // +0x7c8
-    char m_pad80c[0xbc];
+    char m_pad80c[0x8];
+    int m_field814;                // +0x814 0x00483990
+    char m_pad818[0x35];
+    bool m_field84d;               // +0x84d 0x00482780
+    char m_pad84e[0x44];
+    unsigned short m_field892;     // +0x892 0x00482780/0x004841a0
+    char m_pad894[0x34];
     PlayerMoveNode m_moveList;     // +0x8c8 ClientAcknowledgeMove
     int m_moveCount;               // +0x908 ServerMove
     unsigned short m_lastMoveSeq;  // +0x90c ServerMove
@@ -521,12 +572,15 @@ class Player {
     int m_fieldb9c;                // +0xb9c vfunc_14
     char m_padba0[0x4];
     bool m_fieldba4;               // +0xba4 vfunc_48
-    char m_padba5[0x7];
+    char m_padba5[0x3];
+    int m_fieldba8;                // +0xba8 0x004827b0
     bool m_fieldbac;               // +0xbac ShowLevelSelectScreen
     char m_padbad[0x3];
     float m_fieldbb0;              // +0xbb0 Stun
     char m_padbb4[0x10];
     bool m_fieldbc4;               // +0xbc4 RemoteTeleportComplete
+    char m_padbc5[0x1017];
+    unsigned char m_fieldbbdc;     // +0xbbdc 0x00483380
 
     void vfunc_01();
     void *vfunc_00(char flags);
@@ -636,4 +690,36 @@ class Player {
     PlayerWeapon *FUN_004f1990(unsigned index);
     void FUN_00491bd0(PlayerWeaponHandle h);
     void vfunc_33(char flag, PlayerMsg33 *msg);
+    int Get16c();
+    void Set7d0(int v);
+    int Get7d0();
+    void Set7d4(int v);
+    void Set7cc(int v);
+    void CopyField13cFromBody();
+    bool Get84d();
+    void UpdateFlagsFromGlobal();
+    void StopSub6bcAndClear();
+    float GetBody1a8();
+    void CallStats30();
+    int GetBody1c0Scaled();
+    void CallV69Four();
+    int Get814();
+    void SyncWeapon7a4();
+    bool Toggle934(int flags);
+    void Refresh934FromStats();
+    void Set12cVec(float *p);
+    void Set7bcVec(float *p);
+    int *Get7bcPtr();
+    void ResetAim358();
+    void ApplyMove74(PlayerMove74A *a, PlayerMove74B *b);
+    bool IsEquippedKind8910();
+    void CallBody8d0AndStats2();
+    void Add7cc(int v);
+    bool Is16cNonzero();
+    void vfunc_40Dispatch();
 };
+
+bool PlayerIsArmedGlobal();
+Player *FindPlayerBy16c(int key);
+Player *FindPlayerById(short key);
+bool AllPlayersV40();
